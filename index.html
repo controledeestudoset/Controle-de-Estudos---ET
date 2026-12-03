@@ -637,6 +637,13 @@ main{padding:28px 30px 72px}
 .ini-frase-txt span{color:var(--text-muted);font-size:.82rem;margin-left:6px}
 .ini-frase-act{display:flex;gap:6px;flex:none}
 .ini-frase-act .btn-sec{padding:5px 10px;font-size:.76rem}
+.ini-hab{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:stretch}
+.ini-hab-card{flex:1 1 220px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--accent) 5%,var(--bg-card));border:1px solid color-mix(in srgb,var(--border) 75%,transparent)}
+.ini-hab-l{min-width:0;flex:1}
+.ini-hab-t{font-size:.74rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.04em}
+.ini-hab-v{font-size:.92rem;font-weight:700;color:var(--text-main);margin-top:2px;line-height:1.3}
+.ini-hab-s{font-size:.74rem;color:var(--text-muted);margin-top:2px}
+.ini-hab-pq{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-style:italic;font-weight:500;font-size:.84rem}
 
 .ini-hero{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:20px;align-items:stretch}
 @media(max-width:860px){.ini-hero{grid-template-columns:1fr}}
@@ -980,7 +987,7 @@ function newState() {
   return {
     v: 3, upd: 0, updK: {}, delD: [], sync: { on: false, fileId: '', baseMod: '', baseUpd: 0, last: 0, erro: '', merge: 0 },
     fase: 'pre', materias: MAT_DEFAULT.slice(),
-    plano: { nome: '', inicio: '' }, frases: [],
+    plano: { nome: '', inicio: '' }, frases: [], porque: '', leiSeca: [],
     revs: [], diario: [], assuntos: {}, assuntoMeta: {}, cpRev: [], rgRev: [], sitV: 0, posFim: [], posIni: '', posIniTs: 0, guia: { ok: {}, iniciado: false, fim: false, visto: 0 }, aviso: { lido: false, ts: 0 },
     plan: { modo: 'ciclo', cicloDesde: '', ordem: [], ciclo_ok: 1, dias: [[], [], [], [], [], [], []], grupos: {}, metas: [], revs: [], disp: { dias: [true, true, true, true, true, true, false], blk: 60 } },
     controle: { cores: {},
@@ -1037,7 +1044,7 @@ function save() {
 function normalize(o) {
   const d = newState();
   const m = (a, b) => { for (const k in a) { if (b[k] === undefined) b[k] = a[k]; else if (a[k] && typeof a[k] === 'object' && !Array.isArray(a[k]) && typeof b[k] === 'object') m(a[k], b[k]); } return b; };
-  m(d, o); if (o.pos && o.pos.edital && Array.isArray(o.pos.edital.rows)) o.pos.edital.rows = o.pos.edital.rows.filter(r => r.materia || r.qtd || r.pts || r.peso || r.dif || r.ext || r.definido); delete o.tasks; (o.diario || []).forEach(e => { delete e.taskId; }); (o.revs || []).forEach(r => { r.taskId = null; }); o.plano = { nome: (o.plano && o.plano.nome) || '', inicio: (o.plano && o.plano.inicio) || '' }; if (!Array.isArray(o.frases)) o.frases = []; if (!o.assuntos || typeof o.assuntos !== 'object' || Array.isArray(o.assuntos)) o.assuntos = {}; if (!o.assuntoMeta || typeof o.assuntoMeta !== 'object' || Array.isArray(o.assuntoMeta)) o.assuntoMeta = {}; if (!Array.isArray(o.cpRev)) o.cpRev = []; if (!Array.isArray(o.rgRev)) o.rgRev = [];
+  m(d, o); if (o.pos && o.pos.edital && Array.isArray(o.pos.edital.rows)) o.pos.edital.rows = o.pos.edital.rows.filter(r => r.materia || r.qtd || r.pts || r.peso || r.dif || r.ext || r.definido); delete o.tasks; (o.diario || []).forEach(e => { delete e.taskId; }); (o.revs || []).forEach(r => { r.taskId = null; }); o.plano = { nome: (o.plano && o.plano.nome) || '', inicio: (o.plano && o.plano.inicio) || '' }; if (!Array.isArray(o.frases)) o.frases = []; if (typeof o.porque !== 'string') o.porque = ''; if (!Array.isArray(o.leiSeca)) o.leiSeca = []; if (!o.assuntos || typeof o.assuntos !== 'object' || Array.isArray(o.assuntos)) o.assuntos = {}; if (!o.assuntoMeta || typeof o.assuntoMeta !== 'object' || Array.isArray(o.assuntoMeta)) o.assuntoMeta = {}; if (!Array.isArray(o.cpRev)) o.cpRev = []; if (!Array.isArray(o.rgRev)) o.rgRev = [];
   return o;
 }
 
@@ -1198,6 +1205,23 @@ function streak() {
   if (!days.has(d)) d = addDaysISO(d, -1);
   while (days.has(d)) { n++; d = addDaysISO(d, -1); }
   return n;
+}
+function correnteCalc() {
+  const hj = todayISO(), ontem = addDaysISO(hj, -1);
+  const days = new Set(S.diario.filter(e => e.data && /^\d{4}-\d{2}-\d{2}$/.test(e.data) && e.data <= hj && (num(e.min) > 0 || num(e.q) > 0)).map(e => e.data));
+  if (!days.size) return { atual: 0, recorde: 0, folgaUsada: false };
+  const first = [...days].sort()[0];
+  let cur = 0, rec = 0; const folga = {};
+  for (let d = first; d <= ontem; d = addDaysISO(d, 1)) {
+    const wk = semIni(d);
+    if (days.has(d)) { cur++; if (cur > rec) rec = cur; }
+    else if (cur > 0) {
+      if (!folga[wk]) folga[wk] = true;
+      else cur = 0;
+    }
+  }
+  if (days.has(hj)) { cur++; if (cur > rec) rec = cur; }
+  return { atual: cur, recorde: rec, folgaUsada: !!folga[semIni(hj)] };
 }
 
 /* ================= INTEGRAÇÕES ================= */
@@ -1687,9 +1711,204 @@ function dsInsights() {
   const ds = Object.keys(by); if (!ds.length) return '<p class="hint">Registre estudos para ver seus melhores dias.</p>';
   ds.forEach(d => { const w = new Date(d + 'T00:00:00').getDay(); wd[w] += by[d]; wn[w]++; });
   const best = ds.reduce((a, b) => by[b] > by[a] ? b : a), tot = ds.reduce((s, d) => s + by[d], 0), bw = wd.indexOf(Math.max(...wd)), nm = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
-  const t = todayISO(), sem = dsAgg(addDaysISO(t, -6), t).min, ant = dsAgg(addDaysISO(t, -13), addDaysISO(t, -7)).min, st = streak();
+  const t = todayISO(), sem = dsAgg(addDaysISO(t, -6), t).min, ant = dsAgg(addDaysISO(t, -13), addDaysISO(t, -7)).min, st = correnteCalc().atual;
   const li = (a, b) => `<div class="ds-ins"><span>${a}</span><b>${b}</b></div>`;
-  return li('🔥 Dias seguidos estudando', st + (st === 1 ? ' dia' : ' dias')) + li('📅 Dias com estudo', ds.length) + li('⏱️ Média por dia de estudo', fmtH(tot / ds.length / 60)) + li('🏆 Dia mais produtivo', fmtDate(best).slice(0, 5) + ' · ' + fmtH(by[best] / 60)) + li('📈 Dia da semana mais forte', nm[bw]) + li('🗓️ Média semanal (7 dias)', fmtH(sem / 60) + (ant ? ` <small>(anterior ${fmtH(ant / 60)})</small>` : ''));
+  return li('🔥 Corrente (1 folga/sem)', st + (st === 1 ? ' dia' : ' dias')) + li('📅 Dias com estudo', ds.length) + li('⏱️ Média por dia de estudo', fmtH(tot / ds.length / 60)) + li('🏆 Dia mais produtivo', fmtDate(best).slice(0, 5) + ' · ' + fmtH(by[best] / 60)) + li('📈 Dia da semana mais forte', nm[bw]) + li('🗓️ Média semanal (7 dias)', fmtH(sem / 60) + (ant ? ` <small>(anterior ${fmtH(ant / 60)})</small>` : ''));
+}
+function dsDiagnostico() {
+  const t0 = todayISO(), d60 = addDaysISO(t0, -59), ref = s => `<div class="hint" style="margin-top:8px">📘 <b>Referência do método Estudo Total:</b> ${s}</div>`;
+  const allD = DIA().filter(e => dsOk(e)), d60Es = allD.filter(e => e.data && e.data >= d60 && e.data <= t0);
+  const d60All = DIA().filter(e => e.data && e.data >= d60 && e.data <= t0);
+  const pre = S.fase !== 'pos';
+
+  /* 4a. Termômetro "Estou pronto para fazer provas?" */
+  let cTerm = '';
+  if (!pre) {
+    cTerm = `<div class="card"><h3>🌡️ Estou pronto para fazer provas?</h3><div class="empty" style="padding:18px">Disponível na fase <b>Pré-edital</b> (no Pós-edital você já está na fase da prova definida no Edital).</div>${ref('fazer provas quando a maioria das matérias da base já estiver em Estudo Sólido com ≥ 70%.')}</div>`;
+  } else {
+    const seen = new Set(), base = [];
+    S.controle.ciclo.rows.forEach(r => { const k = normA(r.materia); if (k && !seen.has(k)) { seen.add(k); base.push(r); } });
+    if (!base.length) {
+      cTerm = `<div class="card"><h3>🌡️ Estou pronto para fazer provas?</h3><div class="empty" style="padding:18px">Adicione matérias ao seu Ciclo de Estudos para acompanhar este termômetro.<div style="margin-top:10px"><button class="btn-primary" onclick="goCtl('ciclo')">Abrir Ciclo de Estudos</button></div></div>${ref('fazer provas quando a maioria das matérias da base já estiver em Estudo Sólido com ≥ 70%.')}</div>`;
+    } else {
+      const stList = base.map(r => {
+        const sol = r.fase === 'Sólido', k = normA(r.materia);
+        let q = 0, a = 0;
+        d60All.forEach(e => { if (!e.taskId && normA(e.materia) === k && ['Sólido', 'Questões', 'Revisão Teórica'].includes(e.forma)) { q += num(e.q); a += num(e.a); } });
+        const pct = q ? a / q * 100 : null;
+        let st, cls;
+        if (!sol) { st = '🌱 Em Estudo Novo'; cls = 'n'; }
+        else if (q < 20) { st = '⏳ Sólida (<20Q)'; cls = 'n'; }
+        else if (pct >= 70) { st = '✅ Pronta'; cls = 'g'; }
+        else { st = '🟡 Sólida < 70%'; cls = 'y'; }
+        return { m: r.materia, sol, q, a, pct, st, cls, pronta: cls === 'g' };
+      });
+      const prontas = stList.filter(x => x.pronta).length, totB = stList.length, pBase = totB ? prontas / totB * 100 : 0;
+      const pronto = totB > 0 && prontas / totB >= 0.7;
+      cTerm = `<div class="card"><h3>🌡️ Estou pronto para fazer provas?</h3>
+        <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:12px">
+          <div style="flex:0 0 185px">${orbCard({ title: 'Base pronta', val: `${prontas}/${totB}`, sub: `${fmt(pBase, 0)}% do ciclo`, pct: pBase, color: pronto ? 'var(--ok)' : 'var(--warning)', footer: `<span class="pill ${pronto ? 'g' : 'y'}">${pronto ? 'Pronto p/ provas' : 'Em consolidação'}</span>` })}</div>
+          <div style="flex:1;min-width:210px">
+            <div class="aviso-ciclo" style="${pronto ? 'border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 12%,transparent)' : ''}">${pronto ? '✅ <b>Sim!</b> A maior parte da sua base está sólida com ≥ 70% — já pode começar a fazer provas anteriores/simulados.' : '⏳ <b>Ainda não:</b> continue consolidando as matérias em Estudo Sólido até atingir ≥ 70% de acerto (mín. 20 questões nos últimos 60 dias).'}</div>
+            <div class="tbl-wrap" style="max-height:210px;overflow-y:auto"><table class="tbl"><thead><tr><th>Matéria</th><th>60d</th><th>%</th><th>Status</th></tr></thead><tbody>${stList.map(x => `<tr><td><b>${esc(x.m)}</b></td><td class="calc">${x.q || '—'}</td><td>${pctPill(x.pct)}</td><td><span class="pill ${x.cls}">${x.st}</span></td></tr>`).join('')}</tbody></table></div>
+          </div>
+        </div>
+        ${ref('fazer provas quando a maioria das matérias da base estiver em Estudo Sólido com ≥ 70% de acerto.')}
+      </div>`;
+    }
+  }
+
+  /* 4b. Velocidade de estudo (últimos 60 dias) */
+  let pdfPg = 0, pdfMin = 0, vidV = 0, vidMin = 0; const pdfMat = {};
+  const vmn = e => num(e.vmin) > 0 ? num(e.vmin) : (num(e.pf) > num(e.pi) ? num(e.pf) - num(e.pi) : 0);
+  d60Es.forEach(e => {
+    const m = num(e.min); if (!(m > 0)) return;
+    if (e.forma === 'PDF' && num(e.pf) > num(e.pi)) {
+      const pg = num(e.pf) - num(e.pi); pdfPg += pg; pdfMin += m;
+      if (e.materia) { const o = pdfMat[e.materia] || (pdfMat[e.materia] = { pg: 0, min: 0 }); o.pg += pg; o.min += m; }
+    } else if (e.forma === 'Videoaula') {
+      const vm = vmn(e); if (vm > 0) { vidV += vm; vidMin += m; }
+    }
+  });
+  const pagH = pdfMin ? pdfPg / (pdfMin / 60) : null, minH = vidMin ? vidV / (vidMin / 60) : null;
+  const pdfCls = pagH == null ? 'n' : pagH < 7 ? 'r' : pagH < 10 ? 'y' : 'g';
+  const vidCls = minH == null ? 'n' : minH < 60 ? 'r' : 'g';
+  const pdfRows = Object.entries(pdfMat).filter(([, o]) => o.min >= 60).map(([m, o]) => ({ m, v: o.pg / (o.min / 60), pg: o.pg, min: o.min })).sort((a, b) => a.v - b.v);
+  const cVel = `<div class="card"><h3>⚡ Velocidade de estudo <small class="ds-sub">· últimos 60 dias</small></h3>
+    ${(pagH == null && minH == null) ? '<div class="empty" style="padding:18px">Preencha página inicial/final (PDF) ou o tempo de vídeo assistido ao registrar suas sessões para calcular seu ritmo.</div>' : `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px">
+      <div class="kpi-card"><div class="kpi-title">📄 Leitura (PDF)</div><div class="kpi-value" style="font-size:1.35rem">${pagH == null ? '—' : fmt(pagH, 1) + ' pág/h'}</div><div class="kpi-sub">${pagH == null ? 'sem páginas nos últimos 60d' : `<span class="pill ${pdfCls}">${pagH < 7 ? 'Abaixo de 7 pág/h' : pagH < 10 ? 'Atenção (7–10)' : 'Bom ritmo (≥10)'}</span>`}</div></div>
+      <div class="kpi-card"><div class="kpi-title">🎬 Videoaula</div><div class="kpi-value" style="font-size:1.35rem">${minH == null ? '—' : fmt(minH, 0) + ' min/h'}</div><div class="kpi-sub">${minH == null ? 'sem duração de vídeo (60d)' : `<span class="pill ${vidCls}">${minH < 60 ? 'Abaixo de 60 min/h' : 'Bom ritmo (≥60)'}</span>`}</div></div>
+    </div>
+    ${pagH != null && pagH < 7 ? '<div class="aviso-ciclo" style="border-color:color-mix(in srgb,var(--danger) 55%,transparent);background:color-mix(in srgb,var(--danger) 10%,transparent)">⚠️ <b>Leitura lenta (&lt; 7 pág/h):</b> vale rever o método de leitura (grifos/resumos em excesso, distrações).</div>' : ''}
+    ${minH != null && minH < 60 ? '<div class="aviso-ciclo" style="border-color:color-mix(in srgb,var(--danger) 55%,transparent);background:color-mix(in srgb,var(--danger) 10%,transparent)">⚠️ <b>Vídeo (&lt; 60 min/h):</b> você está levando mais tempo que a duração do vídeo (pausas/anotações em excesso); tente velocidade 1,5x.</div>' : ''}
+    ${pdfRows.length ? `<div class="tbl-wrap" style="max-height:150px;overflow-y:auto"><table class="tbl"><thead><tr><th>Matéria (PDF ≥ 1h)</th><th>Páginas</th><th>Ritmo</th></tr></thead><tbody>${pdfRows.map(x => `<tr><td>${esc(x.m)}</td><td class="calc">${fmt(x.pg, 0)}</td><td><span class="pill ${x.v < 7 ? 'r' : x.v < 10 ? 'y' : 'g'}">${fmt(x.v, 1)} pág/h</span></td></tr>`).join('')}</tbody></table></div>` : ''}`}
+    ${ref('~10 pág/h em PDF (abaixo de 7 pág/h vale rever o método de leitura) e ≥ 60 min de vídeo por hora estudada.')}
+  </div>`;
+
+  /* 4c. Perda de horas brutas -> líquidas */
+  const H = num(S.fase === 'pos' ? S.pos.edital.horas : S.controle.horas);
+  let cPerda = '';
+  if (!(H > 0)) {
+    cPerda = `<div class="card"><h3>⏱️ Perda de horas brutas → líquidas</h3><div class="empty" style="padding:18px">Preencha suas <b>Horas brutas semanais</b> no ${S.fase === 'pos' ? 'Edital Pós' : 'Ciclo de Estudos'} para acompanhar a conversão em horas líquidas.<div style="margin-top:10px"><button class="btn-primary" onclick="${S.fase === 'pos' ? "goPos('edital')" : "goCtl('ciclo')"}">Definir horas brutas semanais</button></div></div>${ref('perder até ~30% das horas brutas é normal.')}</div>`;
+  } else {
+    const iniCur = semIni(t0), semH = [];
+    for (let w = 1; w <= 4; w++) {
+      const a = addDaysISO(iniCur, -7 * w), b = addDaysISO(a, 6);
+      const minW = DIA().filter(e => e.data && e.data >= a && e.data <= b).reduce((s, e) => s + num(e.min), 0);
+      if (minW > 0) semH.push(minW / 60);
+    }
+    if (semH.length < 2) {
+      cPerda = `<div class="card"><h3>⏱️ Perda de horas brutas → líquidas</h3><div class="empty" style="padding:18px">Dados insuficientes (precisa de pelo menos <b>2 semanas completas</b> seg–dom com registro no Diário).</div>${ref('perder até ~30% das horas brutas é normal.')}</div>`;
+    } else {
+      const media = semH.reduce((s, x) => s + x, 0) / semH.length, perda = (1 - media / H) * 100;
+      let badge = '', alertBox = '';
+      if (media > H) {
+        badge = '<span class="pill y">Acima das brutas</span>';
+        alertBox = `<div class="aviso-ciclo">⚠️ Suas horas líquidas (${fmt(media, 1)}h/sem) superam as brutas informadas (${fmt(H, 1)}h/sem); confira se o campo do ${S.fase === 'pos' ? 'Edital' : 'Ciclo'} está com horas <b>BRUTAS</b>.</div>`;
+      } else if (perda <= 30) {
+        badge = `<span class="pill g">✅ Dentro do esperado (${fmt(perda, 0)}% de perda)</span>`;
+      } else {
+        badge = `<span class="pill r">⚠️ Perda de ${fmt(perda, 0)}% (&gt; 30%)</span>`;
+        alertBox = `<div class="aviso-ciclo" style="border-color:color-mix(in srgb,var(--danger) 55%,transparent);background:color-mix(in srgb,var(--danger) 10%,transparent)">⚠️ <b>Perda acima de 30%:</b> muita energia está vazando entre blocos. Tente deixar o celular longe, usar Pomodoro e rever seus horários.</div>`;
+      }
+      cPerda = `<div class="card"><h3>⏱️ Perda de horas brutas → líquidas</h3>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+          <div><b style="font-size:1.35rem">${media > H ? '0%' : fmt(Math.max(0, perda), 0) + '%'}</b> <span class="mu">de perda semanal</span></div>
+          ${badge}
+        </div>
+        ${alertBox}
+        <p class="hint-p" style="margin:6px 0 0">Comparando suas <b>${fmt(H, 1)}h brutas/sem</b> (${S.fase === 'pos' ? 'Edital' : 'Ciclo'}) com a média de <b>${fmt(media, 1)}h líquidas/sem</b> do Diário (últimas ${semH.length} semanas completas).</p>
+        ${ref('perder até ~30% é normal; acima disso indica excesso de pausas ou distrações.')}
+      </div>`;
+    }
+  }
+
+  /* 4d. Diagnóstico de lacunas (< 70%) — ignora Avulso e sem matéria */
+  const novoMap = {};
+  allD.forEach(e => {
+    if (!e.materia || e.taskId || !num(e.q)) return;
+    if (e.forma !== 'PDF' && e.forma !== 'Videoaula') return;
+    const nA = parseAulaNum(e.aula), aNorm = normA(e.assunto);
+    if (nA == null && !aNorm) return;
+    const key = normA(e.materia) + '|' + (nA != null ? '#' + nA : '@' + aNorm);
+    const o = novoMap[key] || (novoMap[key] = { m: e.materia, n: nA, ass: e.assunto || '', q: 0, a: 0, src: 'Diário' });
+    if (!o.ass && e.assunto) o.ass = e.assunto;
+    o.q += num(e.q); o.a += num(e.a);
+  });
+  const novoFlags = Object.values(novoMap).filter(o => o.q >= 10 && (o.a / o.q * 100) < 70).map(o => ({ ...o, pct: o.a / o.q * 100 }));
+  const flaggedKeys = new Set(novoFlags.map(o => normA(o.m) + '|' + (o.n != null ? '#' + o.n : '@' + normA(o.ass))));
+  discStore().forEach(d => {
+    d.aulas.forEach(a => {
+      if (a.t !== 'a' || !isNum(a.pc) || num(a.pc) >= 70) return;
+      const nA = parseAulaNum(a.n), k1 = normA(d.nome) + '|#' + nA, k2 = normA(d.nome) + '|@' + normA(a.nome);
+      if (flaggedKeys.has(k1) || (a.nome && flaggedKeys.has(k2))) return;
+      flaggedKeys.add(k1);
+      novoFlags.push({ m: d.nome, n: nA, ass: a.nome || '', q: 0, a: 0, pct: num(a.pc), src: 'Checkpoint' });
+    });
+  });
+  novoFlags.sort((a, b) => a.pct - b.pct);
+  const novoCountMat = {}; novoFlags.forEach(o => { novoCountMat[o.m] = (novoCountMat[o.m] || 0) + 1; });
+  const novoAlerts = Object.entries(novoCountMat).filter(([, n]) => n >= 3).map(([m]) => m);
+
+  const solMap = {};
+  d60Es.forEach(e => {
+    if (!e.materia || e.taskId || !num(e.q)) return;
+    if (!['Sólido', 'Questões', 'Revisão Teórica'].includes(e.forma)) return;
+    const mk = normA(e.materia), o = solMap[mk] || (solMap[mk] = { m: e.materia, q: 0, a: 0, ass: {} });
+    o.q += num(e.q); o.a += num(e.a);
+    const ak = normA(e.assunto);
+    if (ak) { const ao = o.ass[ak] || (o.ass[ak] = { nome: e.assunto.trim(), q: 0, a: 0 }); ao.q += num(e.q); ao.a += num(e.a); }
+  });
+  const lacGrandes = [], lacMedias = [];
+  Object.values(solMap).forEach(o => {
+    if (o.q < 20) return;
+    const p = o.a / o.q * 100;
+    if (p < 70) lacGrandes.push({ m: o.m, q: o.q, a: o.a, pct: p });
+    else {
+      Object.values(o.ass).forEach(ao => {
+        if (ao.q >= 20 && (ao.a / ao.q * 100) < 70) lacMedias.push({ m: o.m, ass: ao.nome, q: ao.q, a: ao.a, pct: ao.a / ao.q * 100 });
+      });
+    }
+  });
+  lacGrandes.sort((a, b) => a.pct - b.pct); lacMedias.sort((a, b) => a.pct - b.pct);
+
+  const cLac = `<div class="card"><h3>🔍 Diagnóstico de lacunas (&lt; 70%)</h3>
+    <div style="margin-bottom:12px">
+      <div style="font-weight:700;font-size:.86rem;margin-bottom:6px">🌱 Estudo Novo <small class="mu">(aulas com ≥ 10Q ou Checkpoint &lt; 70%)</small></div>
+      ${novoAlerts.length ? `<div class="aviso-ciclo">⚠️ Várias aulas abaixo de 70% em <b>${novoAlerts.map(esc).join(', ')}</b> — avalie trocar o material/professor ou o método de estudo.</div>` : ''}
+      ${novoFlags.length ? `<div class="tbl-wrap" style="max-height:175px;overflow-y:auto"><table class="tbl"><thead><tr><th>Aula sinalizada</th><th>%</th><th>Ação sugerida</th></tr></thead><tbody>${novoFlags.map(o => `<tr><td><b>${esc(o.m)}</b> · ${o.n != null ? 'Aula ' + o.n : ''}${o.ass ? (o.n != null ? ' — ' : '') + esc(o.ass) : ''}</td><td>${pctPill(o.pct)} <small class="mu">${o.q ? `(${o.a}/${o.q})` : `(${o.src})`}</small></td><td style="font-size:.78rem">Na Revisão Geral, refaça <b>TODAS</b> as questões marcadas desta aula.</td></tr>`).join('')}</tbody></table></div>` : '<div class="hint">Nenhuma aula do Estudo Novo sinalizada abaixo de 70%.</div>'}
+    </div>
+    <div style="padding-top:10px;border-top:1px solid color-mix(in srgb,var(--border) 55%,transparent)">
+      <div style="font-weight:700;font-size:.86rem;margin-bottom:6px">📘 Estudo Sólido / Questões <small class="mu">(últimos 60 dias · mín. 20Q)</small></div>
+      ${(lacGrandes.length || lacMedias.length) ? `<div class="tbl-wrap" style="max-height:195px;overflow-y:auto"><table class="tbl"><thead><tr><th>Tipo</th><th>Alvo</th><th>%</th><th>Ação sugerida</th></tr></thead><tbody>
+        ${lacGrandes.map(x => `<tr><td><span class="pill r">Lacuna grande</span></td><td><b>${esc(x.m)}</b></td><td>${pctPill(x.pct)} <small class="mu">(${x.a}/${x.q})</small></td><td style="font-size:.78rem">Revisão teórica geral pelo material de revisão + mais tempo no Ciclo.</td></tr>`).join('')}
+        ${lacMedias.map(x => `<tr><td><span class="pill y">Lacuna média</span></td><td><b>${esc(x.m)}</b> · ${esc(x.ass)}</td><td>${pctPill(x.pct)} <small class="mu">(${x.a}/${x.q})</small></td><td style="font-size:.78rem">Revisão teórica pontual do tópico + bateria sequencial (~40 questões) só dele.</td></tr>`).join('')}
+      </tbody></table></div>` : '<div class="hint">Nenhuma lacuna média ou grande detectada nos últimos 60 dias.</div>'}
+    </div>
+    <div class="hint" style="margin-top:8px">Para ver lacunas por assunto, registre Questões com o assunto preenchido. Amostras pequenas não geram alerta.</div>
+    ${ref('70% é o piso mínimo; diferenciar lacuna média e grande direciona a correção exata.')}
+  </div>`;
+
+  /* 4e. Motivo dos erros */
+  const ecTot = { 'Conteúdo': 0, 'Atenção': 0, 'Interpretação': 0 }; let ecSum = 0;
+  allD.forEach(e => {
+    if (!e.ec || !(num(e.q) > num(e.a))) return;
+    if (ecTot[e.ec] !== undefined) { const er = num(e.q) - num(e.a); ecTot[e.ec] += er; ecSum += er; }
+  });
+  const ecCols = { 'Conteúdo': '#ef4444', 'Atenção': '#f59e0b', 'Interpretação': '#38bdf8' };
+  const ecItems = Object.entries(ecTot).map(([l, v]) => ({ l, v, pct: ecSum ? v / ecSum * 100 : 0, c: ecCols[l] })).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  const cErros = `<div class="card"><h3>🧠 Motivo dos erros</h3>
+    ${ecSum ? `${dsHB(ecItems, i => `${fmt(i.pct, 0)}% <small>(${fmt(i.v, 0)} erro(s))</small>`)}
+      <div style="margin-top:10px;display:grid;gap:4px;font-size:.78rem;color:var(--text-muted)">
+        <div>• <b style="color:var(--text-main)">Conteúdo:</b> revisão teórica do tópico.</div>
+        <div>• <b style="color:var(--text-main)">Atenção:</b> leitura atenta, ritmo e marcar palavras-chave.</div>
+        <div>• <b style="color:var(--text-main)">Interpretação:</b> treinar o estilo da banca e o comando da questão.</div>
+      </div>` : '<div class="empty" style="padding:18px">Marque o motivo dos erros ao registrar questões para ver este resumo.</div>'}
+    ${ref('mapear se o erro foi de conteúdo, atenção ou interpretação evita repetir o mesmo erro.')}
+  </div>`;
+
+  return `<div class="grid2">${cTerm}${cVel}</div><div class="grid2">${cPerda}${cErros}</div>${cLac}`;
 }
 function dsHB(items, f, col, lim) {
   if (!items.length || !items.some(i => i.v > 0)) return '<div class="empty" style="padding:18px">Sem dados no período.</div>';
@@ -1876,7 +2095,7 @@ function pageDesempenho() {
   const chips = [...mats].sort((x, y) => x.localeCompare(y, 'pt-BR'));
   const filt = chips.length > 1 ? `<div class="ds-filt"><span>Filtrar matérias:</span>${chips.map(m => `<button class="chip ${UI.dsMat && UI.dsMat.includes(m) ? 'on' : ''}" data-m="${esc(m)}" onclick="dsTog(this.dataset.m)">${esc(m)}</button>`).join('')}${UI.dsMat && UI.dsMat.length ? '<button class="chip clr" onclick="UI.dsMat=[];render()">✕ limpar</button>' : '<small>(todas)</small>'}</div>` : '';
   const dtab = UI.dsTab || 'geral';
-  const DS_TABS = [['geral', '📊 Visão Geral'], ['materias', '📚 Matérias e Assuntos'], ['evolucao', '📈 Evolução e Ritmo'], ['boxplot', '📦 Constância (Box Plot)']];
+  const DS_TABS = [['geral', '📊 Visão Geral'], ['materias', '📚 Matérias e Assuntos'], ['evolucao', '📈 Evolução e Ritmo'], ['boxplot', '📦 Constância (Box Plot)'], ['diag', '🩺 Diagnóstico ET']];
 
   const tabGeral = `
     <div class="grid2"><div class="card"><h3>Horas por dia — últimos 7 dias</h3><div class="rel-chart">${dsBars(dsDias(7), 'h')}</div></div><div class="card"><h3>Questões por dia — últimos 7 dias <span class="legend" style="display:inline-flex;margin:0 0 0 8px"><span><i style="background:var(--ok)"></i>acertos</span><span><i style="background:#ef4444"></i>erros</span></span></h3><div class="rel-chart">${dsBars(dsDias(7), 'q')}</div></div></div>
@@ -1894,7 +2113,7 @@ function pageDesempenho() {
     <div class="grid2"><div class="card"><h3>Horas acumuladas</h3>${lineChart(serie)}</div><div class="card"><h3>Distribuição do tempo</h3>${donut([{ l: 'Estudo novo', v: ev.hPdf + ev.hVid }, { l: 'Revisão', v: ev.hRev }, { l: 'Questões', v: ev.hQ }, { l: 'Avulso', v: ev.hAv }])}</div></div>
     <div class="card"><h3>Métricas de ritmo e consistência</h3><div class="ds-tiles" style="margin-bottom:0">${tiles}</div></div>`;
 
-  const bodyTab = dtab === 'materias' ? tabMaterias : dtab === 'evolucao' ? tabEvolucao : dtab === 'boxplot' ? dsBoxPlot() : tabGeral;
+  const bodyTab = dtab === 'materias' ? tabMaterias : dtab === 'evolucao' ? tabEvolucao : dtab === 'boxplot' ? dsBoxPlot() : dtab === 'diag' ? dsDiagnostico() : tabGeral;
 
   const hSem = num(S.fase === 'pos' ? S.pos.edital.horas : S.controle.horas) || 28;
   const hMetaPer = per === 'hoje' ? hSem / 7 : per === 'sem' ? hSem : per === 'mes' ? hSem * 4.3 : per === '90' ? hSem * 12.8 : 0;
@@ -2254,7 +2473,20 @@ function ctlSelecao() {
   ${u.length ? u.map(([m, n]) => `<div class="uniq-row"><span class="cnt">${n}</span><span class="n"><span class="mat-nome mc-${corMat(m, n)}" data-m="${esc(m)}" onclick="toggleCor(this.dataset.m)">${esc(m)}</span>${UI.corOpen === m ? `<span class="cor-dots">${COR_OPC.map(([k, l]) => `<button class="cor-dot cd-${k} ${corMat(m, n) === k ? 'sel' : ''}" title="${l}" data-m="${esc(m)}" onclick="setCor(this.dataset.m,'${k}')"></button>`).join('')}${(S.controle.cores || {})[m] ? `<button class="cor-auto" title="Voltar à cor automática (pela incidência)" data-m="${esc(m)}" onclick="setCor(this.dataset.m,'auto')">↺</button>` : ''}</span>` : ''}</span>${inCiclo.has(m) ? `<button class="pill g" style="border:none;cursor:pointer" title="Clique para retirar do Ciclo" data-m="${esc(m)}" onclick="remCiclo(this.dataset.m)">✔ no ciclo ✕</button>` : `<button class="btn-mini" data-m="${esc(m)}" onclick="sendCiclo(this.dataset.m)">+ Ciclo</button>`}</div>`).join('') : '<div class="empty" style="padding:18px">Preencha as matérias dos editais.</div>'}</div></div>`;
 }
 function setValP(path, val) { setP(path, val); save(); softRender(); }
-function toggleFaseCiclo(i) { const r = S.controle.ciclo.rows[i]; if (!r) return; r.fase = r.fase === 'Sólido' ? 'Novo' : 'Sólido'; save(); softRender(); }
+function toggleFaseCiclo(i) {
+  const r = S.controle.ciclo.rows[i]; if (!r) return;
+  r.fase = r.fase === 'Sólido' ? 'Novo' : 'Sólido';
+  if (r.fase === 'Sólido') {
+    if (r.status !== 'Teoria ok' && r.status !== 'Finalizada') r.status = 'Teoria ok';
+  } else {
+    const dd = r.materia ? S.pre.disc.find(x => normA(x.nome) === normA(r.materia)) : null;
+    if (!(dd && dd.fim) && r.status === 'Teoria ok') {
+      const ini = S.controle.ciclo.inicio;
+      r.status = r.materia && S.diario.some(e => e.materia === r.materia && (!ini || e.data >= ini)) ? 'Iniciada' : 'Pendente';
+    }
+  }
+  save(); softRender();
+}
 function difPicker(path, val) {
   const v = num(val);
   const tit = ['', '1 — Muito fácil', '2 — Fácil', '3 — Média', '4 — Difícil', '5 — Muito difícil'];
@@ -2284,12 +2516,20 @@ function ctlCiclo() {
     <td>${NIN(`controle.ciclo.rows.${i}.definido`, { ph: r.materia ? fmt(x.sug, 2) : '' })}</td><td class="calc" ${r.materia ? `title="Total acumulado no ciclo: ${fmt(x.real, 1)}h"${bateu ? ' style="color:var(--ok)"' : ''}` : ''}>${r.materia ? fmt(realSem, 1) + 'h' : ''}</td>
     <td style="min-width:105px">${progHtml}</td><td style="min-width:118px">${SEL(`controle.ciclo.rows.${i}.status`, STATUS, { blank: false })}</td><td><button class="btn-x" onclick="delCicloRow(${i})">✕</button></td></tr>`;
   }).join('');
-  return `<div class="kpi-grid"><div class="kpi-card"><div class="kpi-title">Horas brutas semanais</div>${NIN('controle.horas', { cls: 'num', ph: '30' })}</div>${kpi('Qtd sugerida em Estudo Novo', k.qtdNovoSug, `Atual: ${k.qtdNovo} matéria(s) em "Novo"`, k.qtdNovo > k.qtdNovoSug && k.qtdNovoSug ? 'warn' : '')}${kpi('Qtd matérias no ciclo', k.qtdMat)}${kpi(`Ciclo nº ${c.numero}`, c.inicio ? 'desde ' + fmtDate(c.inicio) : 'todo o histórico', 'horas realizadas vêm do Diário')}</div>
-  <div class="head-actions" style="margin-bottom:14px"><button class="btn-primary" onclick="addCicloRow()">➕ Matéria no ciclo</button><button class="btn-sec" onclick="setTab('controle','selecao')">Ver Seleção de matérias</button><button class="btn-danger" onclick="newCiclo()">🔄 Iniciar novo ciclo</button></div>
+  const semHoras = !(num(S.controle.horas) > 0);
+  const nv = c.rows.filter(r => r.materia && r.fase !== 'Sólido').length, so = c.rows.filter(r => r.materia && r.fase === 'Sólido').length;
+  const frag = !semHoras ? c.rows.map((r, i) => ({ m: r.materia, f: r.fase, def: k.rows[i].def })).filter(x => x.m && x.f !== 'Sólido' && x.def < 3) : [];
+  const temMat = c.rows.some(r => r.materia);
+  const sugBtns = `<div class="head-actions" style="justify-content:center;margin-top:12px;flex-wrap:wrap"><button type="button" class="btn-primary" onclick="cicloSugerido('fiscal')">💼 Usar ciclo inicial — Área Fiscal</button><button type="button" class="btn-primary" onclick="cicloSugerido('controle')">⚖️ Usar ciclo inicial — Área de Controle</button></div>`;
+  return `<div class="kpi-grid"><div class="kpi-card"${semHoras ? ' style="border:2px solid var(--warning);box-shadow:0 0 0 3px color-mix(in srgb,var(--warning) 18%,transparent)"' : ''}><div class="kpi-title">Horas brutas semanais${semHoras ? ' <span style="color:var(--warning)">*</span>' : ''}</div>${NIN('controle.horas', { cls: 'num', ph: 'Digite aqui (ex: 30)' })}${semHoras ? '<div class="kpi-sub" style="color:var(--warning);font-weight:700;margin-top:6px">⚠️ Preencha para calcular o ciclo</div>' : ''}</div>${kpi('Qtd sugerida em Estudo Novo', k.qtdNovoSug, `Atual: ${k.qtdNovo} matéria(s) em "Novo"`, k.qtdNovo > k.qtdNovoSug && k.qtdNovoSug ? 'warn' : '')}${kpi('Qtd matérias no ciclo', k.qtdMat)}${kpi(`Ciclo nº ${c.numero}`, c.inicio ? 'desde ' + fmtDate(c.inicio) : 'todo o histórico', 'horas realizadas vêm do Diário')}</div>
+  ${semHoras ? '<div class="aviso-ciclo" style="border-color:var(--warning)">⏰ <b>Falta definir sua carga semanal:</b> digite quantas horas você estuda por semana no primeiro quadro acima (<b>Horas brutas semanais</b>) para o sistema calcular as horas sugeridas de cada matéria.</div>' : ''}
+  <div class="head-actions" style="margin-bottom:14px"><button class="btn-primary" onclick="addCicloRow()">➕ Matéria no ciclo</button><button class="btn-sec" onclick="cicloSugeridoEscolher()">✨ Ciclo inicial sugerido</button><button class="btn-sec" onclick="setTab('controle','selecao')">Ver Seleção de matérias</button><button class="btn-danger" onclick="newCiclo()">🔄 Iniciar novo ciclo</button></div>
   ${avisoPendentes()}
-  ${(() => { const nv = c.rows.filter(r => r.materia && r.fase !== 'Sólido').length, so = c.rows.filter(r => r.materia && r.fase === 'Sólido').length; return nv > 6 ? `<div class="aviso-ciclo">⚠️ Você tem ${nv} matérias em <b>Novo</b> no ciclo. O ideal é estudar no máximo <b>6 em Novo</b> ao mesmo tempo.${so ? ` <span class="mu">(As ${so} em Sólido não entram nessa conta.)</span>` : ''}</div>` : ''; })()}
-  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Matéria</th><th>Fase</th><th>Dificuldade <span class="qm" data-tip="Escala de 1 (fácil) a 5 (muito difícil).">?</span></th><th>Extensão <span class="qm" data-tip="Coloque aqui o número de aulas da matéria.">?</span></th><th>Sugerido (h)</th><th>Definido (h)</th><th>Realizado (sem) <span class="qm" data-tip="Horas líquidas estudadas nesta semana (seg a dom). Passe o mouse no valor para ver o total acumulado.">?</span></th><th>Progresso <span class="qm" data-tip="Aulas finalizadas em relação ao total de aulas (Extensão) da matéria.">?</span></th><th>Status <span class="qm" data-tip="Muda sozinho: Iniciada → Finalizada → Teoria ok. Veja o fluxo completo em 'Como funciona'.">?</span></th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted)">Nenhuma matéria no ciclo. Adicione aqui ou envie da Seleção de matérias.</td></tr>'}</tbody>
+  ${nv > 6 ? `<div class="aviso-ciclo">⚠️ Você tem ${nv} matérias em <b>Novo</b> no ciclo. O ideal é estudar no máximo <b>6 em Novo</b> ao mesmo tempo.${so ? ` <span class="mu">(As ${so} em Sólido não entram nessa conta.)</span>` : ''}</div>` : ''}
+  ${frag.length ? `<div class="aviso-ciclo">✂️ <b>Ciclo fragmentado:</b> ${frag.length} matéria(s) em <b>Novo</b> com menos de 3h/semana (${frag.map(x => `${esc(x.m)} ${fmt(x.def, 1)}h`).join(', ')}). No método, cada matéria em Estudo Novo deve ter pelo menos <b>3h por semana</b>, senão o avanço fica lento demais. Considere colocar menos matérias em Novo ao mesmo tempo ou aumentar suas horas semanais.</div>` : ''}
+  <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Matéria</th><th>Fase</th><th>Dificuldade <span class="qm" data-tip="Escala de 1 (fácil) a 5 (muito difícil).">?</span></th><th>Extensão <span class="qm" data-tip="Coloque aqui o número de aulas da matéria.">?</span></th><th>Sugerido (h)</th><th>Definido (h)</th><th>Realizado (sem) <span class="qm" data-tip="Horas líquidas estudadas nesta semana (seg a dom). Passe o mouse no valor para ver o total acumulado.">?</span></th><th>Progresso <span class="qm" data-tip="Aulas finalizadas em relação ao total de aulas (Extensão) da matéria.">?</span></th><th>Status <span class="qm" data-tip="Muda sozinho: Iniciada → Finalizada → Teoria ok. Veja o fluxo completo em 'Como funciona'.">?</span></th><th></th></tr></thead><tbody>${rows || `<tr><td colspan="12" style="text-align:center;padding:24px;color:var(--text-muted)"><div>Nenhuma matéria no ciclo. Adicione acima, envie da Seleção de matérias ou comece com um ciclo sugerido:</div>${sugBtns}</td></tr>`}</tbody>
 </table></div>
+  ${!temMat && rows ? `<div class="card" style="text-align:center;padding:16px;margin-top:12px"><div class="mu">Quer começar rápido com as matérias iniciais do método?</div>${sugBtns}</div>` : ''}
   ${c.rows.length ? `<div class="ciclo-total"><span class="t">Total do ciclo</span><span>Sugerido <b>${fmt(k.tot.sug, 1)}h</b></span><span>Definido <b>${fmt(k.tot.def, 1)}h</b></span><span>Realizado na semana <b>${fmt(totRealSem, 1)}h</b></span></div>` : ''}`;
 }
 function acertoRing(p) {
@@ -2749,6 +2989,10 @@ function renAssunto(el) {
 function syncStatus() {
   const sync = (rows, ini, st) => rows.forEach(r => {
     if (!r.materia) return;
+    if (r.fase === 'Sólido') {
+      if (r.status !== 'Teoria ok' && r.status !== 'Finalizada') r.status = 'Teoria ok';
+      return;
+    }
     /* matéria finalizada na Revisão Checkpoint (d.fim) => Finalizada no Ciclo/Edital */
     const dd = S[st].disc.find(x => normA(x.nome) === normA(r.materia));
     if (dd && dd.fim) { r.status = rgInfo(dd).st === 'done' ? 'Teoria ok' : 'Finalizada'; return; }
@@ -2882,6 +3126,7 @@ function toast(msg, label, fn) {
 let confFn = null;
 function confirmar(msg, fn, ok, titulo) {
   $('confT').textContent = titulo || 'Tem certeza?'; $('confM').innerHTML = msg; $('confOk').textContent = ok || 'Confirmar';
+  $('confOk').style.display = fn === null ? 'none' : '';
   confFn = fn; $('confOk').onclick = () => { closeModal('confModal'); const f = confFn; confFn = null; if (f) f(); }; $('confModal').classList.add('active');
 }
 function closeModal(id) { $(id).classList.remove('active'); }
@@ -2900,7 +3145,30 @@ function addEdMat(i) { S.controle.editais[i].materias.push(''); UI.focusFk = `co
 function delEdMat(i, j) { S.controle.editais[i].materias.splice(j, 1); save(); render(); }
 const newCicloRow = m => ({ materia: m || '', fase: 'Novo', dif: '', ext: '', definido: '', extraH: '', status: 'Pendente' });
 function sendCiclo(m) { S.controle.ciclo.removidas = (S.controle.ciclo.removidas || []).filter(x => x !== m); if (!S.controle.ciclo.rows.some(r => r.materia === m)) S.controle.ciclo.rows.push(newCicloRow(m)); ensureMateria(m); save(); render(); }
-function remCiclo(m) { const c = S.controle.ciclo; c.rows = c.rows.filter(r => r.materia !== m); c.removidas = c.removidas || []; if (!c.removidas.includes(m)) c.removidas.push(m); save(); render(); toast(`"${m}" retirada do Ciclo.`); }
+const CICLO_SUG = {
+  fiscal: ['Língua Portuguesa', 'Raciocínio Lógico', 'Direito Constitucional', 'Direito Administrativo', 'Direito Tributário', 'Contabilidade Geral'],
+  controle: ['Língua Portuguesa', 'Raciocínio Lógico', 'Direito Constitucional', 'Direito Administrativo', 'Contabilidade Geral', 'Administração Financeira e Orçamentária (AFO)']
+};
+function cicloSugeridoEscolher() {
+  confirmar(`Escolha a área para carregar as matérias iniciais recomendadas (o que você já tiver no ciclo será mantido):<div class="head-actions" style="margin-top:14px;flex-wrap:wrap"><button type="button" class="btn-primary" onclick="closeModal('confModal');cicloSugerido('fiscal')">💼 Área Fiscal</button><button type="button" class="btn-primary" onclick="closeModal('confModal');cicloSugerido('controle')">⚖️ Área de Controle</button></div>`, null, 'Fechar', 'Ciclo inicial sugerido');
+}
+function cicloSugerido(area) {
+  const lista = CICLO_SUG[area]; if (!lista) return;
+  const nome = area === 'fiscal' ? 'Área Fiscal' : 'Área de Controle';
+  const ja = new Set(S.controle.ciclo.rows.map(r => normA(r.materia)));
+  const novas = lista.filter(m => !ja.has(normA(m)));
+  if (!novas.length) { toast(`Todas as matérias do ciclo inicial (${nome}) já estão no seu ciclo.`); return; }
+  confirmar(`Serão adicionadas ao Ciclo (<b>${nome}</b>):<br><br>• ${lista.map(m => ja.has(normA(m)) ? `${esc(m)} <small class="mu">(já no ciclo)</small>` : `<b>${esc(m)}</b>`).join('<br>• ')}<br><br><small class="mu">Nenhuma matéria atual será removida.</small>`, () => {
+    addAoCiclo(novas); save(); render(); toast(`✨ ${novas.length} matéria(s) adicionada(s) (${nome}).`);
+  }, 'Adicionar ao ciclo', `Ciclo inicial — ${nome}`);
+}
+function remCiclo(m) {
+  const c = S.controle.ciclo;
+  const sol = c.rows.some(r => normA(r.materia) === normA(m) && r.fase === 'Sólido');
+  const go = () => { c.rows = c.rows.filter(r => r.materia !== m); c.removidas = c.removidas || []; if (!c.removidas.includes(m)) c.removidas.push(m); save(); render(); toast(`"${m}" retirada do Ciclo.`); };
+  if (!sol) { go(); return; }
+  confirmar(`📘 <b>${esc(m)}</b> está em <b>Estudo Sólido</b>.<br><br>No método Estudo Total, matéria sólida <b>não sai do ciclo</b>: ela continua com menos tempo (o sistema já reduz o peso dela automaticamente) para você não esquecer o conteúdo.<br><br>Deseja retirar mesmo assim?`, go, 'Retirar mesmo assim', 'Matéria sólida');
+}
 /* incidência: níveis distintos de contagem (maior → menor) → vermelho, laranja, amarelo, verde, branco */
 function corMat(m, n) {
   const man = (S.controle.cores || {})[m]; if (man) return man;
@@ -2934,9 +3202,13 @@ function setCor(m, k) { if (!S.controle.cores) S.controle.cores = {}; if (k === 
 function addCicloRow() { S.controle.ciclo.rows.push(newCicloRow()); UI.focusFk = `controle.ciclo.rows.${S.controle.ciclo.rows.length - 1}.materia`; save(); render(); }
 function delCicloRow(i) {
   const c = S.controle.ciclo, r = c.rows[i]; if (!r) return;
-  confirmar(`Tem certeza que deseja retirar <b>${esc(r.materia || 'esta linha')}</b> do Ciclo de Estudos? As horas dela continuam no Diário; você pode trazê-la de volta depois.`, () => {
+  const sol = r.fase === 'Sólido';
+  const msg = sol
+    ? `📘 <b>${esc(r.materia || 'Esta matéria')}</b> está em <b>Estudo Sólido</b>.<br><br>No método Estudo Total, matéria sólida <b>não sai do ciclo</b>: ela continua com menos tempo (o sistema já reduz o peso dela automaticamente) para você não esquecer o conteúdo.<br><br>Deseja retirar mesmo assim?`
+    : `Tem certeza que deseja retirar <b>${esc(r.materia || 'esta linha')}</b> do Ciclo de Estudos? As horas dela continuam no Diário; você pode trazê-la de volta depois.`;
+  confirmar(msg, () => {
     const m = r.materia; if (m && !(c.removidas || (c.removidas = [])).includes(m)) c.removidas.push(m); c.rows.splice(i, 1); save(); render(); toast('Matéria retirada do Ciclo.');
-  }, 'Retirar');
+  }, sol ? 'Retirar mesmo assim' : 'Retirar', sol ? 'Matéria sólida' : 'Tem certeza?');
 }
 function newCiclo() {
   const c = S.controle.ciclo;
@@ -3005,7 +3277,7 @@ document.addEventListener('drop', e => { const d = e.target.closest && e.target.
 window.addEventListener('DOMContentLoaded', () => { initAcesso(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); carregarTema(); load(); drLoad(); if (!avLido() && !S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'aviso'; else if (!S.guia.visto) { S.guia.visto = 1; if (!S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'guia'; save(); } if (sitMigrar() | reconcileFim() | plNorm()) save(); render(); tmTick(); if (S.sync.on) setTimeout(() => syncNow(false), 800); const rgA = rgPend().filter(x => x.ag); if (UI.posIniAviso) setTimeout(() => toast(`Pós-edital já ativo: o Desempenho agora mostra só os dados desde ${fmtDate(S.posIni)}. Ajuste a data em Finalizar Pós-edital, se precisar.`), 300); if (rgA.length) setTimeout(() => toast(`🏆 Chegou o dia da Revisão Geral: ${rgA.map(x => x.m).join(', ')}. Faça e registre em Revisão Checkpoint.`), 600); });
 /* ================= REGISTRAR ESTUDO (cronômetro + lançamento integrado) ================= */
 const DKEY = 'estudo_rascunho_v1';
-const dr0 = () => ({ materia: '', aula: '', assunto: '', forma: 'PDF', fim: false, formaManual: false, pi: '', pf: '', vi: '', vf: '', vmin: '', ac: '', er: '', obs: '', data: '', minManual: '', sit: 'auto', pctCampo: 'p1', chkRev: true, chkAula: true, t: { run: false, start: 0, acc: 0 }, pomo: { on: false, min: 50, run: false, start: 0, acc: 0, done: false } });
+const dr0 = () => ({ materia: '', aula: '', assunto: '', forma: 'PDF', fim: false, formaManual: false, pi: '', pf: '', vi: '', vf: '', vmin: '', ac: '', er: '', ec: '', obs: '', data: '', minManual: '', sit: 'auto', pctCampo: 'p1', chkRev: true, chkAula: true, t: { run: false, start: 0, acc: 0 }, pomo: { on: false, min: 50, run: false, start: 0, acc: 0, done: false } });
 let DR = dr0();
 function drLoad() { try { const r = localStorage.getItem(DKEY); if (r) { DR = Object.assign(dr0(), JSON.parse(r)); DR.t = Object.assign({ run: false, start: 0, acc: 0 }, DR.t); DR.pomo = Object.assign(dr0().pomo, DR.pomo); } } catch (e) { } }
 function drSave() { try { localStorage.setItem(DKEY, JSON.stringify(DR)); } catch (e) { } }
@@ -3073,7 +3345,9 @@ function drLive() {
   const q = num(DR.ac) + num(DR.er), pg = isNum(DR.pi) && isNum(DR.pf) ? Math.max(0, num(DR.pf) - num(DR.pi)) : null, vd = isNum(DR.vi) && isNum(DR.vf) && num(DR.vf) >= num(DR.vi) ? num(DR.vf) - num(DR.vi) + 1 : null;
   const set = (id, t) => { const e = $(id); if (e) e.textContent = t; };
   set('drPg', pg == null ? '' : `= ${fmt(pg, 0)} página(s)`); set('drVd', vd == null ? '' : `= ${fmt(vd, 0)} videoaula(s)`); set('drQ', q ? `${q} questões · ${Math.round(num(DR.ac) / q * 100)}% de acerto` : '');
+  const eb = $('drErroBox'); if (eb) eb.style.display = num(DR.er) > 0 ? 'block' : 'none';
 }
+function drEc(v) { DR.ec = DR.ec === v ? '' : v; drSave(); render(); }
 function parseAulaNum(a) { const m = String(a || '').match(/\d+/); return m ? parseInt(m[0]) : null; }
 const FORMA_ICO = { 'PDF': '📄', 'Videoaula': '🎬', 'Revisão Teórica': '🔁', 'Questões': '❓', 'Avulso': '🗂️', 'Sólido': '📘' };
 function drFormaPillsHtml(mat, atual) {
@@ -3148,6 +3422,7 @@ function saveEstudo() {
   if (isNum(d.vi) && isNum(d.vf) && num(d.vf) < num(d.vi)) { toast('A videoaula final é menor que a inicial.'); return; }
   if (materia) ensureMateria(materia);
   const e = sol ? { materia, aula: '', assunto: '', forma: 'Sólido', pi: '', pf: '', vi: '', vf: '', vmin: '', data: d.data || todayISO(), min, q: q || '', a: q ? num(d.ac) : '', obs: d.obs.trim(), taskId: null, fim: false } : { materia, aula: String(d.aula || '').trim(), assunto: d.assunto.trim(), forma: d.forma, pi: d.pi, pf: d.pf, vi: d.vi, vf: d.vf, vmin: d.vmin, data: d.data || todayISO(), min, q: q || '', a: q ? num(d.ac) : '', obs: d.obs.trim(), taskId: null, fim: sa ? false : !!d.fim };
+  if (num(d.er) > 0 && d.ec) e.ec = d.ec;
   e.ts = Date.now(); e.id = uid(); S.diario.push(e); if (!sa) lembrarAssunto(materia, e.assunto, parseAulaNum(e.aula));
   const fx = ['Diário e Evolução'];
   const cr = materia ? S.controle.ciclo.rows.find(r => r.materia === materia) : null;
@@ -3211,7 +3486,7 @@ function pageEstudo() {
       <div id="drHint"></div>
       ${d.forma === 'PDF' ? `<div class="dr-sub"><div class="dr-sub-h"><span>📄 Leitura (PDF)</span><span id="drPg" style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--accent)"></span></div><div class="form-row">${f('Página inicial', inp('pi', { type: 'number' }))}${f('Página final', inp('pf', { type: 'number' }))}</div></div>` : ''}
       ${d.forma === 'Videoaula' ? `<div class="dr-sub"><div class="dr-sub-h"><span>🎬 Videoaula</span><span id="drVd" style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--accent)"></span></div><div class="form-row">${f('Nº inicial', inp('vi', { type: 'number' }))}${f('Nº final', inp('vf', { type: 'number' }))}</div>${f('Tempo de vídeo assistido (hh:mm, opcional)', tin('vmin', 'Para calcular seu ritmo'))}</div>` : ''}
-      <div class="dr-sub"><div class="dr-sub-h"><span>❓ Questões</span><span id="drQ" style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--accent)">${q ? `${q} questões · ${Math.round(num(d.ac) / q * 100)}% de acerto` : ''}</span></div><div class="form-row">${f('Acertos', inp('ac', { type: 'number', ph: '0' }))}${f('Erros', inp('er', { type: 'number', ph: '0' }))}</div></div>
+      <div class="dr-sub"><div class="dr-sub-h"><span>❓ Questões</span><span id="drQ" style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--accent)">${q ? `${q} questões · ${Math.round(num(d.ac) / q * 100)}% de acerto` : ''}</span></div><div class="form-row">${f('Acertos', inp('ac', { type: 'number', ph: '0' }))}${f('Erros', inp('er', { type: 'number', ph: '0' }))}</div><div id="drErroBox" style="display:${num(d.er) > 0 ? 'block' : 'none'};margin-top:8px"><div style="font-size:.76rem;color:var(--text-muted);margin-bottom:5px">Motivo principal dos erros (opcional):</div><div style="display:flex;gap:6px;flex-wrap:wrap">${['Conteúdo', 'Atenção', 'Interpretação'].map(v => `<button type="button" class="chip ${d.ec === v ? 'on' : ''}" onclick="drEc('${v}')">${v}</button>`).join('')}</div></div></div>
       <div class="dr-sub"><div class="dr-sub-h"><span>📝 Observação</span></div><textarea class="cell" rows="2" placeholder="Dúvidas, pontos de atenção, o que errou, o que revisar…" oninput="drSet('obs',this.value)">${esc(d.obs)}</textarea></div>
       <div class="dr-foot">
         ${sol || sa ? '' : `<details class="adv" style="margin:0;border-top:none;padding-top:0"><summary>Opções avançadas (situação da aula e coluna de % acerto)</summary>
@@ -3260,6 +3535,32 @@ function fraseDoDia() {
 }
 function novaFrase() { UI.fraseOff++; render(); }
 function addFrase() { confirmar('<input id="frIn" class="cell" maxlength="200" placeholder="Escreva sua frase motivacional" style="width:100%">', () => { const t = ($('frIn').value || '').trim(); if (t) { S.frases.push(t); save(); toast('Frase adicionada.'); render(); } }, 'Adicionar', 'Nova frase motivacional (entra na rotação do quadro)'); setTimeout(() => { const i = $('frIn'); if (i) i.focus(); }, 50); }
+function toggleLeiSeca() {
+  const hj = todayISO();
+  if (!Array.isArray(S.leiSeca)) S.leiSeca = [];
+  if (S.leiSeca.includes(hj)) S.leiSeca = S.leiSeca.filter(x => x !== hj);
+  else S.leiSeca = [...new Set([...S.leiSeca, hj])].sort().slice(-400);
+  save(); render();
+}
+function editPorque() {
+  confirmar('<textarea id="pqIn" class="cell" rows="3" maxlength="300" placeholder="Ex.: Estabilidade para minha família, realizar o sonho da aprovação…" style="width:100%">' + esc(S.porque || '') + '</textarea>', () => {
+    S.porque = ($('pqIn').value || '').trim(); save(); toast(S.porque ? '🎯 Grande porquê salvo!' : 'Grande porquê limpo.'); render();
+  }, 'Salvar', 'Meu grande porquê (por que você quer ser aprovado?)');
+  setTimeout(() => { const i = $('pqIn'); if (i) { i.focus(); i.selectionStart = i.selectionEnd = i.value.length; } }, 50);
+}
+function iniHabitos() {
+  const hj = todayISO(), iniS = semIni(hj), fimS = addDaysISO(iniS, 6);
+  const c = correnteCalc();
+  const lsArr = Array.isArray(S.leiSeca) ? S.leiSeca : [];
+  const lsHoje = lsArr.includes(hj), lsSem = new Set(lsArr.filter(d => d >= iniS && d <= fimS)).size;
+  const pq = (S.porque || '').trim();
+  const c1 = `<div class="ini-hab-card" title="Conta qualquer dia com registro no Diário. Você pode faltar 1 dia por semana (seg–dom) sem quebrar a corrente."><div class="ini-hab-l"><div class="ini-hab-t">🔥 Corrente</div><div class="ini-hab-v">${c.atual} ${c.atual === 1 ? 'dia seguido' : 'dias seguidos'} · Recorde: ${c.recorde}</div><div class="ini-hab-s">Folga da semana: <b>${c.folgaUsada ? 'usada' : 'disponível'}</b></div></div></div>`;
+  const c2 = `<div class="ini-hab-card"><div class="ini-hab-l"><div class="ini-hab-t">📜 Lei Seca (10 min)</div><div class="ini-hab-s" style="margin-top:4px"><b>${lsSem}/7</b> nesta semana</div></div><button type="button" class="${lsHoje ? 'pill g' : 'btn-sec'}" style="cursor:pointer;${lsHoje ? 'border:none;padding:6px 12px;font-size:.78rem' : 'padding:6px 10px;font-size:.78rem'}" onclick="toggleLeiSeca()">${lsHoje ? '✅ Feito hoje' : '☐ Fiz hoje'}</button></div>`;
+  const c3 = pq
+    ? `<div class="ini-hab-card"><div class="ini-hab-l"><div class="ini-hab-t">🎯 Meu grande porquê</div><div class="ini-hab-v ini-hab-pq" title="${esc(pq)}">${esc(pq)}</div></div><button type="button" class="btn-sec" style="padding:5px 9px;font-size:.76rem" title="Editar meu grande porquê" onclick="editPorque()">✏️</button></div>`
+    : `<div class="ini-hab-card"><div class="ini-hab-l"><div class="ini-hab-t">🎯 Meu grande porquê</div><div style="margin-top:4px"><button type="button" class="btn-sec" style="padding:5px 10px;font-size:.78rem" onclick="editPorque()">✍️ Escreva o seu grande porquê</button></div></div></div>`;
+  return `<div class="ini-hab">${c1}${c2}${c3}</div>`;
+}
 function setWk(n) { UI.wk = n === 0 ? 0 : UI.wk + n; render(); }
 function progressoMat() {
   return discStore().map(d => ({ m: d.nome, r: discResumo(d) })).filter(x => x.r.total);
@@ -3311,6 +3612,7 @@ function pageInicio() {
   ${armAviso()}
   ${plRetaFinal()}
   <div class="ini-frase"><div class="ini-frase-txt">💡 “${esc(fr[0])}”${fr[1] ? `<span>— ${esc(fr[1])}</span>` : ''}</div><div class="ini-frase-act"><button class="btn-sec" title="Outra frase" onclick="novaFrase()">🔄</button><button class="btn-sec" title="Adicionar minha frase" onclick="addFrase()">➕ Frase</button></div></div>
+  ${iniHabitos()}
   ${guiaCard()}
   <div class="ini-hero">${heroNext}${heroWeek}</div>
   ${modoCiclo ? `<div class="card"><h3>🎡 Roda do Ciclo <small class="ds-sub">· clique em qualquer matéria para estudar agora</small></h3>${cicloWheelSvg()}</div>` : plInicioCard()}
@@ -4170,8 +4472,12 @@ function plHojeChips() {
   if (!ms.length && S.plan.modo === 'ciclo') {
     const E = plCicloEst();
     ms = E.fila.slice(0, 6);
-    if (ms.length < 6 && E.ord.length > ms.length) {
-      E.ord.forEach(m => { if (ms.length < 6 && !ms.includes(m)) ms.push(m); });
+    if (ms.length < 6 && E.ordem.length > ms.length) {
+      const si = Math.max(0, E.ordem.indexOf(E.prox));
+      for (let s = 1; s < E.ordem.length && ms.length < 6; s++) {
+        const m = E.ordem[(si + s) % E.ordem.length];
+        if (!ms.includes(m)) ms.push(m);
+      }
     }
   }
   if (!ms.length) ms = plFalta().filter(x => x.falta > 0).sort((a, b) => b.falta - a.falta).slice(0, 6).map(x => x.m);
@@ -4188,7 +4494,13 @@ function plInicioCard() {
   const fixo = its.length;
   if (!fixo && S.plan.modo === 'ciclo') {
     const E = plCicloEst(), fila = E.fila.slice(0, 6);
-    if (fila.length < 6 && E.ord.length > fila.length) E.ord.forEach(m => { if (fila.length < 6 && !fila.includes(m)) fila.push(m); });
+    if (fila.length < 6 && E.ordem.length > fila.length) {
+      const si = Math.max(0, E.ordem.indexOf(E.prox));
+      for (let s = 1; s < E.ordem.length && fila.length < 6; s++) {
+        const m = E.ordem[(si + s) % E.ordem.length];
+        if (!fila.includes(m)) fila.push(m);
+      }
+    }
     its = fila.map((m, k) => ({ k: m, t: k ? 'em seguida' : '▶ próxima' }));
   }
   else if (!fixo) its = plFalta().filter(x => x.falta > 0).sort((a, b) => b.falta - a.falta).slice(0, 6).map(x => ({ k: x.m, t: 'faltam ' + plHoras(x.falta) }));
