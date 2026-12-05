@@ -954,6 +954,9 @@ html[data-mode=light] .rx-cross-only{color:#b45309}
 .rx-ai-steps{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:.77rem;color:var(--text-soft);line-height:1.4}
 .rx-ai-step{flex:1 1 170px;background:color-mix(in srgb,var(--bg-input) 75%,transparent);border:1px solid color-mix(in srgb,var(--border) 65%,transparent);border-radius:8px;padding:6px 9px}
 .rx-ai-step b{color:var(--text-main)}
+@keyframes rxFlashAnim{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--primary) 65%,transparent);background:color-mix(in srgb,var(--primary) 14%,transparent)}100%{box-shadow:0 0 0 12px transparent;background:transparent}}
+.rx-flash{animation:rxFlashAnim .95s ease-out;border-radius:12px}
+.as-ed-btn.on{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,var(--bg-input));font-weight:700}
 .rx-ai-pre{margin-top:8px;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:.74rem;line-height:1.45;white-space:pre-wrap;color:var(--text-soft);max-height:210px;overflow-y:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 
 </style></head><body>
@@ -3232,31 +3235,42 @@ function posEdital() {
     const i = UI.edSel, r = e.rows[i], x = k.rows[i], p = `pos.edital.rows.${i}`, fg = (l, h) => `<div class="form-group"><label>${l}</label>${h}</div>`;
     const autoShare = (hasDisc && !discTodo && r.emDisc && k.discIdx.length) ? (num(e.discPontos) / k.discIdx.length) : 0;
     const mName = (r.materia || '').trim();
-    return `<div class="head-actions" style="margin-bottom:14px"><button class="btn-sec" onclick="UI.edSel=-1;render()">← Voltar</button><button class="btn-danger" onclick="delEdRow(${i})">🗑️ Excluir esta matéria</button></div>
-    <div class="card"><h3>📘 ${esc(mName || '(sem nome)')} ${r.prova ? `<span class="pill b" style="margin-left:6px">${esc(r.prova)}</span>` : ''}${hasDisc && !discTodo && r.emDisc ? `<span class="pill y" style="margin-left:4px">✍️ Discursiva</span>` : ''}</h3>
-      <div class="kpi-grid" style="margin-bottom:14px">
+    const isFilled = !!(mName && (isNum(r.qtd) || isNum(r.peso) || isNum(r.dif) || isNum(r.ext) || r.prova));
+    const showForm = !isFilled || !!UI.edFormOpen;
+    return `<div class="head-actions" style="margin-bottom:14px"><button class="btn-sec" onclick="UI.edSel=-1;UI.edFormOpen=false;render()">← Voltar</button><button class="btn-danger" onclick="delEdRow(${i})">🗑️ Excluir esta matéria</button></div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+        <h3 style="margin:0">📘 ${esc(mName || '(sem nome)')} ${r.prova ? `<span class="pill b" style="margin-left:6px">${esc(r.prova)}</span>` : ''}${hasDisc && !discTodo && r.emDisc ? `<span class="pill y" style="margin-left:4px">✍️ Discursiva</span>` : ''}</h3>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          ${!showForm && (isNum(r.dif) || isNum(r.ext) || r.status) ? `<span style="font-size:.76rem;color:var(--text-muted)">${isNum(r.dif) ? `Dif. ${r.dif}/5 · ` : ''}${isNum(r.ext) ? `${r.ext} aulas · ` : ''}${esc(r.status || 'Pendente')}</span>` : ''}
+          ${isFilled ? `<button type="button" class="btn-sec" style="padding:5px 11px;font-size:.78rem" onclick="UI.edFormOpen=${!showForm};render()">${showForm ? '▲ Minimizar edição' : '✏️ Editar matéria'}</button>` : ''}
+        </div>
+      </div>
+      <div class="kpi-grid" style="margin-bottom:${showForm ? '14px' : '0'}">
         ${kpi('Pontos na prova', fmt(x.tot, 1) + ' pts', `${fmt(x.obj, 1)} obj${x.disc ? ' + ' + fmt(x.disc, 1) + ' disc' : ''}`)}
         ${kpi('% da nota total', fmt(x.rel * 100, 1) + '%', k.totalProva ? `de ${fmt(k.totalProva, 1)} pts totais` : 'defina questões/pesos')}
         ${kpi('Horas / semana', mName ? fmt(x.def, 1) + 'h' : '—', isNum(r.definido) ? 'definido por você' : 'calculado pelo peso')}
         ${kpi('Realizado', mName ? fmtH(x.real) : '—', 'vindo do Diário')}
       </div>
-      ${fg('Nome da matéria', IN(p + '.materia', { list: true, h: 'mat' }))}
-      <h3 style="margin-top:16px">Estrutura na Prova</h3>
-      <div class="ed-grid">
-        ${fg('Prova (P1 / P2 / P3)', SEL(p + '.prova', ['P1', 'P2', 'P3'], { blank: '— Sem divisão —' }))}
-        ${fg('Qtd de questões', NIN(p + '.qtd'))}
-        ${fg('Peso por questão', NIN(p + '.peso', { ph: '1' }))}
-        ${hasDisc && !discTodo ? `<div class="form-group"><label>Cai na Discursiva?</label><label class="chk" style="margin-top:6px"><input type="checkbox" ${r.emDisc ? 'checked' : ''} onchange="posToggleDisc(${i})"> Sim, entra na discursiva</label></div>` : ''}
-        ${hasDisc && !discTodo && r.emDisc ? fg('Pontos da Discursiva', NIN(p + '.discPts', { ph: autoShare ? fmt(autoShare, 1) + ' (auto)' : 'Ex: 10' })) : ''}
-      </div>
-      <h3 style="margin-top:10px">Planejamento de Estudo</h3>
-      <div class="ed-grid">
-        ${fg('Dificuldade (1–5)', difPicker(p + '.dif', r.dif))}
-        ${fg('Extensão (nº de aulas)', NIN(p + '.ext'))}
-        ${fg('Horas por semana (vazio = auto)', NIN(p + '.definido', { ph: mName ? fmt(x.sug, 1) + 'h (auto)' : '' }))}
-        ${fg('Situação', SEL(p + '.status', STATUS, { blank: false }))}
-      </div>
-      <div class="head-actions" style="margin-top:14px"><button class="btn-primary btn-big" onclick="edSalvar()">💾 Salvar matéria</button></div>
+      ${showForm ? `<div style="padding-top:12px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)">
+        ${fg('Nome da matéria', IN(p + '.materia', { list: true, h: 'mat' }))}
+        <h3 style="margin-top:14px">Estrutura na Prova</h3>
+        <div class="ed-grid">
+          ${fg('Prova (P1 / P2 / P3)', SEL(p + '.prova', ['P1', 'P2', 'P3'], { blank: '— Sem divisão —' }))}
+          ${fg('Qtd de questões', NIN(p + '.qtd'))}
+          ${fg('Peso por questão', NIN(p + '.peso', { ph: '1' }))}
+          ${hasDisc && !discTodo ? `<div class="form-group"><label>Cai na Discursiva?</label><label class="chk" style="margin-top:6px"><input type="checkbox" ${r.emDisc ? 'checked' : ''} onchange="posToggleDisc(${i})"> Sim, entra na discursiva</label></div>` : ''}
+          ${hasDisc && !discTodo && r.emDisc ? fg('Pontos da Discursiva', NIN(p + '.discPts', { ph: autoShare ? fmt(autoShare, 1) + ' (auto)' : 'Ex: 10' })) : ''}
+        </div>
+        <h3 style="margin-top:10px">Planejamento de Estudo</h3>
+        <div class="ed-grid">
+          ${fg('Dificuldade (1–5)', difPicker(p + '.dif', r.dif))}
+          ${fg('Extensão (nº de aulas)', NIN(p + '.ext'))}
+          ${fg('Horas por semana (vazio = auto)', NIN(p + '.definido', { ph: mName ? fmt(x.sug, 1) + 'h (auto)' : '' }))}
+          ${fg('Situação', SEL(p + '.status', STATUS, { blank: false }))}
+        </div>
+        <div class="head-actions" style="margin-top:14px"><button class="btn-primary btn-big" onclick="edSalvar()">💾 Salvar e minimizar</button></div>
+      </div>` : ''}
     </div>
     ${mName ? rxRenderPosMatEmenta(mName) : ''}`;
   }
@@ -3570,7 +3584,7 @@ function posDossiePrio(e, k, vis) {
         const isSel = pMat === z.m;
         const pctStr = z.tPct != null ? `${pctPill(z.tPct)} <div style="font-size:.7rem;color:var(--text-muted)">${fmt(z.tQ, 0)}Q${z.tecVia === 'materia' ? ' (geral)' : ''}</div>` : '<span class="pill n">Sem TEC</span>';
         return `<tr class="ds-row" style="${isSel ? 'background:color-mix(in srgb,var(--primary) 12%,var(--bg-card))' : ''}">
-          <td style="font-weight:600;cursor:pointer" data-m="${esc(z.m)}" onclick="${z.s.tot ? "UI.posPrioMat=(UI.posPrioMat===this.dataset.m?'':this.dataset.m);UI.posPrioLim=50;render()" : `edOpen(${z.i})`}">
+          <td style="font-weight:600;cursor:pointer" data-m="${esc(z.m)}" onclick="${z.s.tot ? "posPrioFilterMat(this.dataset.m)" : `edOpen(${z.i})`}">
             ${z.r.prova ? `<span class="pill n" style="font-size:.65rem;padding:0 5px;margin-right:4px">${esc(z.r.prova)}</span>` : ''}${esc(z.m)}
             ${hasDisc && z.r.emDisc ? ` <span class="pill y" style="font-size:.64rem;padding:0 5px">✍️ Disc</span>` : ''}
           </td>
@@ -3580,8 +3594,8 @@ function posDossiePrio(e, k, vis) {
           <td class="calc" style="font-weight:800;color:${z.ptsRisco >= 6 ? '#f87171' : z.ptsRisco >= 3 ? '#fbbf24' : 'var(--text-main)'}">${z.x.tot ? fmt(z.ptsRisco, 1) + ' pts' : '—'}</td>
           <td style="text-align:center"><span class="pill ${z.acao[1]}" title="${esc(z.acao[2])}">${z.acao[0]}</span></td>
           <td style="white-space:nowrap;text-align:right">
-            ${z.s.tot ? `<button type="button" class="as-ed-btn" data-m="${esc(z.m)}" onclick="UI.posPrioMat=(UI.posPrioMat===this.dataset.m?'':this.dataset.m);UI.posPrioLim=50;render()">${isSel ? '✔ Filtrando' : '🎯 Tópicos'}</button>` : ''}
-            <button type="button" class="as-ed-btn" onclick="edOpen(${z.i})" title="Abrir ficha da matéria">›</button>
+            ${z.s.tot ? `<button type="button" class="as-ed-btn ${isSel ? 'on' : ''}" data-m="${esc(z.m)}" onclick="posPrioFilterMat(this.dataset.m)" title="${isSel ? 'Clique para limpar o filtro e mostrar todas as matérias abaixo' : 'Filtra o ranking abaixo só para esta matéria e rola até lá'}">${isSel ? '✔ Filtrado (✕)' : '🎯 Ver tópicos ↓'}</button>` : ''}
+            <button type="button" class="as-ed-btn" onclick="edOpen(${z.i})" title="Abrir página individual desta matéria">Abrir ›</button>
           </td>
         </tr>`;
       }).join('')}</tbody>
@@ -3589,7 +3603,7 @@ function posDossiePrio(e, k, vis) {
 
     ${!emMats.length
       ? `<div class="empty" style="padding:20px">Cole ou importe a ementa verticalizada em <b>1. Edital</b> para gerar também o <b>Ranking de Tópicos Prioritários</b> cruzado com o TEC.</div>`
-      : `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      : `<div id="posPrioTopicsBox" style="scroll-margin-top:16px;padding:6px 4px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
           <div>
             <h4 style="margin:0;font-size:1.02rem">🔥 Ranking de Tópicos para Priorizar Agora ${pMat ? `— <span style="color:var(--accent)">${esc(pMat)}</span>` : ''}</h4>
             <div style="font-size:.77rem;color:var(--text-muted)">Ordenado por: <b>Peso da matéria (Obj + Disc) × Estrelas (★) × Déficit real no TEC / Ementa</b></div>
@@ -3645,7 +3659,7 @@ function posDossiePrio(e, k, vis) {
             <button type="button" class="as-play" data-m="${esc(x.m)}" data-n="${esc(x.texto)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)">▶ Estudar</button>
           </div>`;
         }).join('') || '<div class="empty" style="padding:18px">Nenhum tópico neste filtro — ótimo sinal!</div>'}
-        ${shown.length > lim ? `<div style="display:flex;justify-content:center;gap:8px;margin-top:10px"><button type="button" class="btn-sec" onclick="UI.posPrioLim=${lim + 60};rxRenderKeepScroll()">Mostrar mais (+60 de ${shown.length - lim})</button><button type="button" class="btn-sec" onclick="UI.posPrioLim=${shown.length};rxRenderKeepScroll()">Ver todos (${shown.length})</button></div>` : ''}`}`;
+        ${shown.length > lim ? `<div style="display:flex;justify-content:center;gap:8px;margin-top:10px"><button type="button" class="btn-sec" onclick="UI.posPrioLim=${lim + 60};rxRenderKeepScroll()">Mostrar mais (+60 de ${shown.length - lim})</button><button type="button" class="btn-sec" onclick="UI.posPrioLim=${shown.length};rxRenderKeepScroll()">Ver todos (${shown.length})</button></div>` : ''}</div>`}`;
 }
 
 function posDossie() {
@@ -3804,12 +3818,12 @@ function posDossie() {
         </div>
         ${rxStackedBar(emStats, 14)}
         <div class="pos-blk-grid" style="margin-top:10px">
-          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#10b981 45%,var(--border))" onclick="UI.posDosSt='dom';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos em Domínio"><small>🟢 Domínio / Muito bom</small><b style="color:#34d399">${emStats.bons}</b><span>${fmt(emStats.bons / emStats.tot * 100, 0)}%</span></div>
-          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#f59e0b 45%,var(--border))" onclick="UI.posDosSt='med';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos Bom / Médio"><small>🟡 Bom / Médio</small><b style="color:#fbbf24">${emStats.med}</b><span>${fmt(emStats.med / emStats.tot * 100, 0)}%</span></div>
-          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#ef4444 45%,var(--border))" onclick="UI.posDosSt='mal';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos Vou mal / Ruim"><small>🔴 Vou mal / Ruim</small><b style="color:#f87171">${emStats.mal}</b><span>${fmt(emStats.mal / emStats.tot * 100, 0)}%</span></div>
-          ${emStats.visto ? `<div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#38bdf8 45%,var(--border))" onclick="UI.posDosSt='visto';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos apenas Vistos"><small>👁️ Visto (sem nota)</small><b style="color:#38bdf8">${emStats.visto}</b><span>${fmt(emStats.visto / emStats.tot * 100, 0)}%</span></div>` : ''}
-          <div class="pos-blk-card hi" style="cursor:pointer" onclick="UI.posDosSt='nv';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar somente tópicos Não vistos"><small>⬜ Não vistos</small><b>${emStats.gaps}</b><span>${fmt(emStats.gaps / emStats.tot * 100, 0)}%</span></div>
-          ${emStats.pouco ? `<div class="pos-blk-card" style="cursor:pointer" onclick="UI.posDosSt='pouco';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos com menos de 10 questões no TEC"><small>📉 &lt;10Q no TEC</small><b>${emStats.pouco}</b><span>${fmt(emStats.pouco / emStats.tot * 100, 0)}%</span></div>` : ''}
+          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#10b981 45%,var(--border))" onclick="posDosFilterSt('dom')" title="Filtrar e ir até os tópicos em Domínio"><small>🟢 Domínio / Muito bom</small><b style="color:#34d399">${emStats.bons}</b><span>${fmt(emStats.bons / emStats.tot * 100, 0)}%</span></div>
+          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#f59e0b 45%,var(--border))" onclick="posDosFilterSt('med')" title="Filtrar e ir até os tópicos Bom / Médio"><small>🟡 Bom / Médio</small><b style="color:#fbbf24">${emStats.med}</b><span>${fmt(emStats.med / emStats.tot * 100, 0)}%</span></div>
+          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#ef4444 45%,var(--border))" onclick="posDosFilterSt('mal')" title="Filtrar e ir até os tópicos Vou mal / Ruim"><small>🔴 Vou mal / Ruim</small><b style="color:#f87171">${emStats.mal}</b><span>${fmt(emStats.mal / emStats.tot * 100, 0)}%</span></div>
+          ${emStats.visto ? `<div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#38bdf8 45%,var(--border))" onclick="posDosFilterSt('visto')" title="Filtrar e ir até os tópicos apenas Vistos"><small>👁️ Visto (sem nota)</small><b style="color:#38bdf8">${emStats.visto}</b><span>${fmt(emStats.visto / emStats.tot * 100, 0)}%</span></div>` : ''}
+          <div class="pos-blk-card hi" style="cursor:pointer" onclick="posDosFilterSt('nv')" title="Filtrar e ir até somente os tópicos Não vistos"><small>⬜ Não vistos</small><b>${emStats.gaps}</b><span>${fmt(emStats.gaps / emStats.tot * 100, 0)}%</span></div>
+          ${emStats.pouco ? `<div class="pos-blk-card" style="cursor:pointer" onclick="posDosFilterSt('pouco')" title="Filtrar e ir até os tópicos com menos de 10 questões no TEC"><small>📉 &lt;10Q no TEC</small><b>${emStats.pouco}</b><span>${fmt(emStats.pouco / emStats.tot * 100, 0)}%</span></div>` : ''}
         </div>
       </div>
 
@@ -3828,7 +3842,7 @@ function posDossie() {
         <tbody>${emRows.map(z => {
           const s = z.s, isSel = dMatSel === z.m;
           return `<tr class="ds-row" style="${isSel ? 'background:color-mix(in srgb,var(--primary) 12%,var(--bg-card))' : ''}">
-            <td style="font-weight:600;cursor:pointer" data-m="${esc(z.m)}" onclick="${s.tot ? "UI.posDosMat=(UI.posDosMat===this.dataset.m?'':this.dataset.m);UI.posDosLim=80;render()" : (z.rowIdx >= 0 ? `edOpen(${z.rowIdx})` : '')}">${z.r && z.r.prova ? `<span class="pill n" style="font-size:.65rem;padding:0 5px;margin-right:4px">${esc(z.r.prova)}</span>` : ''}${esc(z.m)}${z.x && z.x.tot && k.totalProva ? ` <small style="color:var(--text-muted);font-weight:500">(${fmt(z.x.rel * 100, 1)}%)</small>` : ''}</td>
+            <td style="font-weight:600;cursor:pointer" data-m="${esc(z.m)}" onclick="${s.tot ? "posDosFilterMat(this.dataset.m)" : (z.rowIdx >= 0 ? `edOpen(${z.rowIdx})` : '')}">${z.r && z.r.prova ? `<span class="pill n" style="font-size:.65rem;padding:0 5px;margin-right:4px">${esc(z.r.prova)}</span>` : ''}${esc(z.m)}${z.x && z.x.tot && k.totalProva ? ` <small style="color:var(--text-muted);font-weight:500">(${fmt(z.x.rel * 100, 1)}%)</small>` : ''}</td>
             <td>${s.tot ? `${rxStackedBar(s, 7)}<div style="font-size:.71rem;color:var(--text-muted);margin-top:2px;display:flex;justify-content:space-between"><span>${s.vistos}/${s.tot} vistos</span><b>${fmt(s.cobertoPct, 0)}%</b></div>` : '<span class="pill n">Sem ementa</span>'}</td>
             <td class="calc" style="color:#34d399">${s.tot ? s.bons : '—'}</td>
             <td class="calc" style="color:#fbbf24">${s.tot ? s.med : '—'}</td>
@@ -3836,8 +3850,8 @@ function posDossie() {
             <td class="calc" style="${s.falta ? 'color:var(--text-main);font-weight:800' : 'color:var(--text-muted)'}">${s.tot ? s.falta : '—'}</td>
             <td class="calc">${s.tecPct != null ? pctPill(s.tecPct) : '—'}</td>
             <td style="white-space:nowrap;text-align:right">
-              ${s.tot ? `<button type="button" class="as-ed-btn" data-m="${esc(z.m)}" onclick="UI.posDosMat=(UI.posDosMat===this.dataset.m?'':this.dataset.m);UI.posDosLim=80;render()" title="Filtrar os tópicos abaixo por esta matéria">${isSel ? '✔ Filtrando' : '🔍 Tópicos'}</button>` : ''}
-              ${z.rowIdx >= 0 ? ` <button type="button" class="as-ed-btn" onclick="edOpen(${z.rowIdx})" title="Abrir ficha da matéria">›</button>` : ''}
+              ${s.tot ? `<button type="button" class="as-ed-btn ${isSel ? 'on' : ''}" data-m="${esc(z.m)}" onclick="posDosFilterMat(this.dataset.m)" title="${isSel ? 'Clique para limpar o filtro e mostrar todas as matérias abaixo' : 'Filtra o explorador abaixo só para esta matéria e rola até lá'}">${isSel ? '✔ Filtrado (✕)' : '🔍 Ver tópicos ↓'}</button>` : ''}
+              ${z.rowIdx >= 0 ? ` <button type="button" class="as-ed-btn" onclick="edOpen(${z.rowIdx})" title="Abrir página individual desta matéria">Abrir ›</button>` : ''}
             </td>
           </tr>`;
         }).join('')}</tbody>
@@ -3853,14 +3867,16 @@ function posDossie() {
         </tr></tfoot>
       </table></div>
 
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-        <h4 style="margin:0;font-size:.92rem">🔎 Explorador de tópicos ${dMatSel ? `— <span style="color:var(--accent)">${esc(dMatSel)}</span>` : '<small class="ds-sub">(todas as matérias)</small>'}</h4>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-          ${dMatSel ? `<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="UI.posDosMat='';UI.posDosLim=80;render()">✕ Ver todas as matérias</button>` : ''}
-          <button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="UI.posDossieTab='prio';render()">🎯 Prioridades & Correlação TEC ›</button>
+      <div id="posDosTopicsBox" style="scroll-margin-top:16px;padding:6px 4px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <h4 style="margin:0;font-size:.92rem">🔎 Explorador de tópicos ${dMatSel ? `— <span style="color:var(--accent)">${esc(dMatSel)}</span>` : '<small class="ds-sub">(todas as matérias)</small>'}</h4>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            ${dMatSel ? `<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="UI.posDosMat='';UI.posDosLim=80;render()">✕ Ver todas as matérias</button>` : ''}
+            <button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="UI.posDossieTab='prio';render()">🎯 Prioridades & Correlação TEC ›</button>
+          </div>
         </div>
-      </div>
-      ${rxRenderAllTopicsForEd('__pos__', { id: '__pos__', materias: emBag }, dMatSel ? [dMatSel] : emMatsWithTopics, [], 'posDos')}`;
+        ${rxRenderAllTopicsForEd('__pos__', { id: '__pos__', materias: emBag }, dMatSel ? [dMatSel] : emMatsWithTopics, [], 'posDos')}
+      </div>`;
 
   const cardsHtml = vis.map(i => {
     const r = e.rows[i], x = k.rows[i];
@@ -3917,8 +3933,35 @@ function posToggleDisc(i) {
   if (!r.emDisc) r.discPts = '';
   save(); render();
 }
-function edSalvar() { const r = S.pos.edital.rows[UI.edSel]; if (!r || !(r.materia || '').trim()) { toast('Dê um nome à matéria antes de salvar.'); return; } const n = r.materia; UI.edSel = -1; save(); render(); window.scrollTo(0, 0); toast('✅ Matéria salva: ' + n); }
-function edOpen(i) { UI.edSel = i; UI.posMatEmAddOpen = false; UI.posMatEmF = 'all'; UI.posMatEmQ = ''; render(); window.scrollTo(0, 0); }
+function edSalvar() { const r = S.pos.edital.rows[UI.edSel]; if (!r || !(r.materia || '').trim()) { toast('Dê um nome à matéria antes de salvar.'); return; } const n = r.materia; UI.edFormOpen = false; save(); render(); toast('✅ Matéria salva: ' + n); }
+function edOpen(i) { UI.edSel = i; UI.edFormOpen = false; UI.posMatEmAddOpen = false; UI.posMatEmF = 'all'; UI.posMatEmQ = ''; render(); window.scrollTo(0, 0); }
+function posScrollTo(id) {
+  setTimeout(() => {
+    const el = $(id);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.classList.remove('rx-flash');
+    void el.offsetWidth;
+    el.classList.add('rx-flash');
+  }, 45);
+}
+function posDosFilterMat(m) {
+  const next = UI.posDosMat === m ? '' : m;
+  UI.posDosMat = next; UI.posDosLim = 80;
+  render();
+  if (next) posScrollTo('posDosTopicsBox');
+}
+function posDosFilterSt(st) {
+  UI.posDosSt = st; UI.posDosMat = ''; UI.posDosLim = 80;
+  render();
+  posScrollTo('posDosTopicsBox');
+}
+function posPrioFilterMat(m) {
+  const next = UI.posPrioMat === m ? '' : m;
+  UI.posPrioMat = next; UI.posPrioLim = 50;
+  render();
+  if (next) posScrollTo('posPrioTopicsBox');
+}
 function edImportar() { const sel = $('edImp'); if (sel) edImportarFonte(sel.value); }
 UI.estModo = '';
 function estPuxarSemanasProva() {
