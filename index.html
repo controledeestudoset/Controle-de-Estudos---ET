@@ -1049,7 +1049,6 @@ const CHAVES_AUTORIZADAS = [
   'ET-ISIS-152',
   'ET-HEITOR-001',
   'ET-AMANDA-248'
-  
 ];
 
 /* Limpa hífen, espaços e pontuação para comparar a chave sem erro */
@@ -1162,7 +1161,7 @@ function newState() {
     pre: { disc: [] },
     pos: {
       preparando: false,
-      edital: { prova: '', minimos: '', minimoQtd: '', discursivas: '', discMaterias: '', estrutura: '', horas: '', inicio: '', tipoProva: 'ME', penalidade: '1', discModo: 'especificas', discPontos: '', minP1: '', minP2: '', minP3: '', minGeral: '', minDisc: '', ementas: {}, rows: [] },
+      edital: { nome: '', prova: '', minimos: '', minimoQtd: '', discursivas: '', discMaterias: '', estrutura: '', horas: '', inicio: '', tipoProva: 'ME', penalidade: '1', discModo: 'especificas', discPontos: '', minP1: '', minP2: '', minP3: '', minGeral: '', minDisc: '', ementas: {}, rows: [] },
       est: {
         real: { pag: '', min: '', pagH: '', minH: '', horasSem: '' },
         aprox: { aulasPdf: '', aulasVid: '', pagAula: '', minAula: '', pagH: '', minH: '', horasSem: '' },
@@ -1726,7 +1725,7 @@ function posTransferirEZerar(irInicio = true) {
   S.rgRev.forEach(x => { if (x.f === 'pos') x.f = 'pre'; });
   if (typeof rxPromoverPos === 'function') rxPromoverPos();
   const r = posResumo();
-  if (r.mats || r.aulas) S.posFim = (S.posFim || []).concat([{ data: todayISO(), mats: r.mats, aulas: r.aulas }]);
+  if (r.mats || r.aulas) S.posFim = (S.posFim || []).concat([{ nome: posEditalNome(), data: todayISO(), mats: r.mats, aulas: r.aulas }]);
   S.pos = newState().pos; S.fase = 'pre'; S.posIni = ''; S.posIniTs = 0; UI.cpSel = ''; UI.edSel = -1; UI.posEmPrev = null; UI.posEmViewMat = '';
   save();
   if (irInicio) nav('pos'); else render();
@@ -1779,7 +1778,7 @@ function pageFinPos() {
         </div>
       </div>
       ${temAntigo ? `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>📦 Dados antigos ocultos</b><div style="font-size:.82rem;color:var(--text-muted)">Existem ${r.mats} matéria(s) e ${r.aulas} aula(s) de um Pós-edital antigo salvas no navegador.</div></div><button class="btn-danger" onclick="posFinalizarAsk()">🏁 Passar para o Pré-edital e zerar</button></div></div>` : ''}
-      ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas.</div>`).join('')}</div>` : ''}</div>`;
+      ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${h.nome ? `<b>${esc(h.nome)}</b> · ` : ''}${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas.</div>`).join('')}</div>` : ''}</div>`;
     }
     const ok = r.mats > 0;
     return `<div class="container">${head('Ativar Pós-edital', 'Revise seu novo edital e ative a fase Pós-edital quando estiver pronto.', '', 'finpos')}
@@ -1787,14 +1786,14 @@ function pageFinPos() {
     <div class="pl-note ${ok ? '' : 'warn'}">${ok ? '✔' : '⚠️'} Edital preenchido: <b>${r.mats}</b> matéria(s) cadastrada(s). ${ok ? '' : '<a href="#" onclick="goPos(\'edital\');return false">Preencher o Edital</a>'}</div>
     ${(() => { const em = S.pos.edital.ementas || {}, nM = Object.keys(em).filter(k => (em[k] || []).length).length, nT = Object.values(em).reduce((s, a) => s + (a ? a.length : 0), 0); return `<div class="pl-note ${nT ? '' : 'warn'}" style="margin-top:6px">${nT ? '✔' : '💡'} Ementa verticalizada: <b>${nT}</b> tópico(s) em <b>${nM}</b> matéria(s). ${nT ? '' : '<a href="#" onclick="goPos(\'edital\');return false">Colar ementa no Edital</a>'}</div>`; })()}
     <div class="head-actions" style="margin-top:14px"><button class="btn-sec" onclick="goPos('edital')">📝 Editar Edital</button><button class="btn-primary" onclick="posIniciarAsk()">▶️ Ativar Pós-edital</button><button class="btn-danger" onclick="posDescartarPreparo()">🗑️ Descartar e zerar</button></div></div>
-    ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas.</div>`).join('')}</div>` : ''}</div>`;
+    ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${h.nome ? `<b>${esc(h.nome)}</b> · ` : ''}${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas.</div>`).join('')}</div>` : ''}</div>`;
   }
   const dp = S.diario.filter(e => (e.data || '') >= (S.posIni || '')), hp = dp.reduce((s, e) => s + num(e.min), 0) / 60;
   return `<div class="container">${head('Finalizar Pós-edital', 'Encerre a fase do edital, transfira o que estudou para o Pré-edital e zere esta área para o próximo concurso.', '', 'finpos')}
   <div class="card"><h3>🎯 Situação do Pós-edital${S.posIni ? ' <small class="ds-sub">· iniciado em ' + fmtDate(S.posIni) + '</small>' : ''}</h3><div class="kpi-grid">${kpi('Matérias no Edital', r.mats, 'serão zeradas')}${kpi('Aulas no Pós', r.aulas, 'vão para o Pré-edital')}${kpi('Registros no Pós', dp.length, 'somam aos dados gerais', 'good')}${kpi('Horas no Pós', fmtH(hp), 'somam aos dados gerais', 'good')}</div>
   <div style="margin-top:12px;max-width:260px"><label class="lbl-sm">Início do Pós-edital <span class="qm" data-tip="Só os registros do Diário a partir desta data entram no Desempenho e nas métricas enquanto o Pós-edital estiver ativo. Ajuste se precisar.">?</span></label><input type="date" class="cell" value="${S.posIni || ''}" onchange="posSetIni(this.value)"></div>
   <div class="head-actions" style="margin-top:14px"><button class="btn-sec" onclick="exportJSON()">💾 Baixar cópia de segurança</button><button class="btn-danger" onclick="posFinalizarAsk()">🏁 Finalizar Pós-edital e zerar</button></div></div>
-  ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas.</div>`).join('')}</div>` : ''}</div>`;
+  ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${h.nome ? `<b>${esc(h.nome)}</b> · ` : ''}${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas.</div>`).join('')}</div>` : ''}</div>`;
 }
 function posSetIni(v) { S.posIni = v; S.posIniTs = 0; save(); render(); toast('Início do Pós-edital ajustado: vale a partir do começo do dia ' + fmtDate(v) + '.'); }
 /* ================= PÁGINAS ================= */
@@ -3018,6 +3017,16 @@ function pagePre() {
   const t = UI.tab.pre;
   return `<div class="container">${head('Pré-edital', 'Registre seu progresso em cada matéria: o que já foi estudado/revisado e os % de acerto em cada aula/assunto.')}${discOverview('pre')}</div>`;
 }
+function posEditalNome() { return ((S.pos && S.pos.edital && S.pos.edital.nome) || '').trim(); }
+function posRenameModal() {
+  const cur = posEditalNome();
+  confirmar(`<div class="form-group"><label>Nome do concurso / Pós-edital</label><input id="posNmIn" class="cell" maxlength="80" placeholder="Ex.: SEFAZ AL — Auditor Fiscal" value="${esc(cur)}"></div>`, () => {
+    S.pos.edital.nome = ($('posNmIn') ? $('posNmIn').value : '').trim();
+    save(); render();
+    toast(S.pos.edital.nome ? '✅ Pós-edital renomeado para: ' + S.pos.edital.nome : 'Nome do Pós-edital limpo.');
+  }, 'Salvar nome', '✏️ Nomear Pós-edital');
+  setTimeout(() => { const i = $('posNmIn'); if (i) { i.focus(); i.select(); } }, 40);
+}
 function pagePos() {
   const ativo = S.fase === 'pos';
   const prep = !ativo && !!S.pos.preparando;
@@ -3032,7 +3041,7 @@ function pagePos() {
       </div>
     </div>
     ${temAntigo ? `<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><b>📦 Dados antigos detectados (ocultos)</b><div style="font-size:.82rem;color:var(--text-muted);margin-top:2px">Há ${r.mats} matéria(s) e ${r.aulas} aula(s) guardadas de um Pós-edital anterior. Deseja passar o progresso para o Pré-edital e limpar?</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-danger" onclick="posFinalizarAsk()">🏁 Passar para o Pré-edital e zerar</button><button class="btn-sec" onclick="S.pos.preparando=true;save();render()">👀 Abrir rascunho antigo</button></div></div></div>` : ''}
-    ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas para o Pré-edital.</div>`).join('')}</div>` : ''}
+    ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${h.nome ? `<b>${esc(h.nome)}</b> · ` : ''}${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas para o Pré-edital.</div>`).join('')}</div>` : ''}
     </div>`;
   }
   const t = UI.tab.pos;
@@ -3042,7 +3051,11 @@ function pagePos() {
     ? `<button class="btn-danger" onclick="posFinalizarAsk()">🏁 Finalizar Pós-edital</button>`
     : `<button class="btn-primary" onclick="posIniciarAsk()">▶️ Ativar Pós-edital</button><button class="btn-sec" onclick="posDescartarPreparo()">🗑️ Zerar</button>`;
   const prepBar = prep ? `<div class="pos-prep-bar"><div><b>🛠️ Montando novo Pós-edital</b><div style="font-size:.8rem;color:var(--text-muted)">Cadastre somente as matérias, pesos e ementas deste concurso. Quando terminar, clique em <b>Ativar Pós-edital</b>.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-primary" onclick="posIniciarAsk()">▶️ Ativar Pós-edital</button><button class="btn-sec" onclick="posDescartarPreparo()">🗑️ Cancelar e zerar</button></div></div>` : '';
-  return `<div class="container">${head('Pós-edital', ativo ? 'Pós-edital ativo' + (S.posIni ? ' desde ' + fmtDate(S.posIni) : '') + ' · ao finalizar, o progresso vai para o Pré-edital e esta área zera novamente.' : 'Preparando novo Pós-edital.', actBtn, 'finpos')}${prepBar}<div class="ds-toolbar"><div class="ds-tabs">${ptabs.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="UI.tab.pos='${k}';render()">${l}</button>`).join('')}</div></div>${body}</div>`;
+  const posNm = posEditalNome();
+  const posTitle = posNm
+    ? `Pós-edital — ${esc(posNm)} <button type="button" class="btn-icon-edit" title="Renomear Pós-edital" onclick="posRenameModal()">✎</button>`
+    : `Pós-edital <button type="button" class="btn-mini" style="vertical-align:middle;margin-left:6px" onclick="posRenameModal()">✏️ Dar nome (ex: SEFAZ AL)</button>`;
+  return `<div class="container">${head(posTitle, ativo ? 'Pós-edital ativo' + (S.posIni ? ' desde ' + fmtDate(S.posIni) : '') + ' · ao finalizar, o progresso vai para o Pré-edital e esta área zera novamente.' : 'Preparando novo Pós-edital.', actBtn, 'finpos')}${prepBar}<div class="ds-toolbar"><div class="ds-tabs">${ptabs.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="UI.tab.pos='${k}';UI.edSel=-1;render()">${l}</button>`).join('')}</div></div>${body}</div>`;
 }
 UI.edSel = -1;
 UI.posMatView = 'tbl';
@@ -3135,6 +3148,7 @@ function edImportarFonte(v) {
       fonteLbl = ed.nome;
       nomes = Object.keys(ed.materias).filter(m => (ed.materias[m] || []).length);
       srcEmentas = ed.materias;
+      if (isReplace || !e.nome) e.nome = ed.nome;
     }
   } else if (v === 'ciclo') {
     fonteLbl = 'Ciclo de Estudos';
@@ -3263,6 +3277,7 @@ function posEdital() {
       ${autoS ? `<span class="pill b">⏳ ${autoS.dias} dias (${fmt(autoS.sem, 1)} sem.) até a prova</span>` : ''}
     </div>
     <div class="ed-grid" style="margin-bottom:0">
+      <div class="form-group" style="grid-column:span 2"><label>Nome do concurso / edital</label>${IN('pos.edital.nome', { ph: 'Ex: SEFAZ AL — Auditor Fiscal' })}</div>
       <div class="form-group"><label>Carga semanal (horas)</label>${NIN('pos.edital.horas', { cls: '', ph: 'Ex: 35' })}</div>
       <div class="form-group"><label>Início do pós-edital</label>${IN('pos.edital.inicio', { type: 'date' })}</div>
       <div class="form-group"><label>Data da prova</label>${IN('pos.edital.prova', { type: 'date' })}</div>
@@ -3410,8 +3425,8 @@ function posEdital() {
     </div>` : ''}
 
     <div class="pos-foot-nav">
-      <button type="button" class="btn-sec" onclick="UI.tab.pos='estimativa';render();window.scrollTo(0,0)">⏱️ Avançar: 2. Estimativa de Tempo →</button>
-      <button type="button" class="btn-primary" onclick="UI.tab.pos='visao';render();window.scrollTo(0,0)">🎯 Ver 3. Dossiê & Visão Geral →</button>
+      <button type="button" class="btn-sec" onclick="UI.tab.pos='estimativa';UI.edSel=-1;render();window.scrollTo(0,0)">⏱️ Avançar: 2. Estimativa de Tempo →</button>
+      <button type="button" class="btn-primary" onclick="UI.tab.pos='visao';UI.edSel=-1;render();window.scrollTo(0,0)">🎯 Ver 3. Dossiê & Visão Geral →</button>
     </div>
   </div>`;
 
@@ -3419,6 +3434,220 @@ function posEdital() {
 }
 
 /* ---------- 3. DOSSIÊ & VISÃO GERAL (substitui a antiga "Visão geral" vazia) ---------- */
+function posDossiePrio(e, k, vis) {
+  const emBag = e.ementas || {};
+  const hasTec = !!(S.raiox && S.raiox.tec && S.raiox.tec.totalQ > 0);
+  const hasDisc = e.discursivas === 'Sim' && e.discModo !== 'todo';
+
+  /* 1) Matriz Estratégica por Matéria: Peso na Prova × Desempenho TEC × Cobertura da Ementa */
+  let totPtsRisco = 0, pondNum = 0, pondDen = 0, totTecQ = 0, totTecA = 0;
+  const matRows = vis.map(i => {
+    const r = e.rows[i], x = k.rows[i], m = r.materia;
+    const arr = emBag[m] || [];
+    const s = rxEmentaMatSummary(m, arr, '__pos__');
+    let tQ = s.tecQ, tA = s.tecA, tPct = s.tecPct, tecVia = tQ > 0 ? 'ementa' : '';
+    if (!tQ && hasTec) {
+      const tm = rxTecMateriasPara(m);
+      tQ = tm.reduce((acc, z) => acc + num(z.q), 0);
+      tA = tm.reduce((acc, z) => acc + num(z.a), 0);
+      tPct = tQ > 0 ? (tA / tQ * 100) : null;
+      if (tQ > 0) tecVia = 'materia';
+    }
+    if (tQ > 0) {
+      totTecQ += tQ; totTecA += tA;
+      if (x.tot > 0) { pondNum += x.tot * (tPct / 100); pondDen += x.tot; }
+    }
+    const discBoost = (hasDisc && r.emDisc) ? 1.2 : 1;
+    const deficit = tPct != null
+      ? Math.max(0.05, (100 - tPct) / 100) * (s.tot ? (0.65 + 0.35 * (1 - s.cobertoPct / 100)) : 1)
+      : (s.tot ? Math.max(0.12, 1 - s.cobertoPct / 100) : 0.65);
+    const ptsRisco = x.tot * deficit;
+    const prioScore = ptsRisco * discBoost;
+    totPtsRisco += ptsRisco;
+
+    let acao = ['⚪ Sem TEC', 'n', 'Importe/mapeie o TEC ou marque os tópicos'];
+    if (tPct != null) {
+      if (tPct < 70 || (s.tot > 0 && s.cobertoPct < 50 && x.rel >= 0.06)) acao = ['🔴 Atacar já', 'r', 'Baixo acerto / lacuna alta com peso forte'];
+      else if (tPct < 80 || (s.tot > 0 && s.falta > 0 && x.rel >= 0.06)) acao = ['🟠 Alto retorno', 'y', 'Subir para 80%+ rende muitos pontos'];
+      else if (tPct >= 80 && (!s.tot || s.cobertoPct >= 75)) acao = ['🟢 Manutenção', 'g', 'Bom domínio — manter por questões'];
+      else acao = ['🟡 Fechar gaps', 'y', 'Acerto bom — cobrir tópicos não vistos'];
+    } else if (s.tot > 0) {
+      if (s.mal > 0 || s.cobertoPct < 50) acao = ['🔴 Atacar já', 'r', 'Muitos tópicos não vistos ou ruins'];
+      else if (s.falta > 0) acao = ['🟠 Fechar gaps', 'y', 'Cobrir tópicos restantes da ementa'];
+      else acao = ['🟢 Coberta', 'g', 'Ementa 100% vista'];
+    }
+    return { i, m, r, x, s, tQ, tA, tPct, tecVia, ptsRisco, prioScore, acao };
+  }).sort((a, b) => b.prioScore - a.prioScore || b.x.tot - a.x.tot);
+
+  const mediaPond = pondDen > 0 ? (pondNum / pondDen * 100) : null;
+  const pMat = UI.posPrioMat && emBag[UI.posPrioMat] && emBag[UI.posPrioMat].length ? UI.posPrioMat : '';
+  const pFilt = UI.posPrioF || 'pend';
+
+  /* 2) Ranking de Tópicos Prioritários (Correlação direta Peso × TEC × Estrelas ★) */
+  const defWeight = { nv: 1.0, mal: 1.08, ruim: 1.05, pouco: 0.78, visto: 0.65, med: 0.58, bom: 0.48, mbom: 0.20, otimo: 0.12, dom: 0.06 };
+  const matInfo = {};
+  S.pos.edital.rows.forEach((r, idx) => {
+    if (!r.materia) return;
+    matInfo[rxNorm(r.materia)] = { rel: k.rows[idx].rel, pts: k.rows[idx].tot, emDisc: !!(hasDisc && r.emDisc), prova: r.prova || '' };
+  });
+  const emMats = Object.keys(emBag).filter(m => (emBag[m] || []).length).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  const scanMats = pMat ? [pMat] : emMats;
+  const ranked = [];
+  let cAllPend = 0, cMal = 0, cNv = 0, cPouco = 0, cMed = 0;
+
+  scanMats.forEach(m => {
+    const mi = matInfo[rxNorm(m)] || { rel: 0.04, pts: 0, emDisc: false, prova: '' };
+    const matWeight = Math.max(0.5, mi.rel * 100) * (mi.emDisc ? 1.25 : 1);
+    (emBag[m] || []).forEach((it, idx) => {
+      const c = rxCorrelateTopic(m, it);
+      const ck = c.cl.k;
+      const isWeak = ['nv', 'mal', 'ruim', 'pouco', 'visto', 'med', 'bom'].includes(ck);
+      if (isWeak) cAllPend++;
+      if (ck === 'mal' || ck === 'ruim') cMal++;
+      else if (ck === 'nv') cNv++;
+      else if (ck === 'pouco') cPouco++;
+      else if (ck === 'med' || ck === 'bom') cMed++;
+
+      const starMult = 1 + (c.stars || 0) * 0.22;
+      let dMult = defWeight[ck] ?? 0.5;
+      /* Refina o peso pelo déficit real de % no TEC quando houver >=10Q */
+      if (c.q >= 10 && c.pct != null && (ck === 'mal' || ck === 'med')) {
+        dMult = dMult * (0.75 + (100 - c.pct) / 100);
+      }
+      const score = matWeight * starMult * dMult;
+      const man = it.stManual || rxGetOv(m, it.texto).st || '';
+      ranked.push({ m, texto: it.texto, idx, c, man, mi, score });
+    });
+  });
+  ranked.sort((a, b) => b.score - a.score);
+
+  const shown = ranked.filter(x => {
+    if (UI.posPrioOnlyDisc && !x.mi.emDisc) return false;
+    const ck = x.c.cl.k;
+    if (pFilt === 'pend') return ['nv', 'mal', 'ruim', 'pouco', 'visto', 'med', 'bom'].includes(ck);
+    if (pFilt === 'mal') return ck === 'mal' || ck === 'ruim';
+    if (pFilt === 'nv') return ck === 'nv';
+    if (pFilt === 'pouco') return ck === 'pouco';
+    if (pFilt === 'med') return ck === 'med' || ck === 'bom';
+    return true;
+  });
+
+  const tecBanner = !hasTec
+    ? `<div class="aviso-ciclo" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div>🌳 <b>Planilha do TEC ainda não importada.</b> Importe suas estatísticas do TEC Concursos para cruzar automaticamente o <b>peso de cada matéria na prova</b> com o seu <b>% de acerto real</b> por tópico.</div>
+        <label class="btn-primary" style="cursor:pointer;white-space:nowrap"><input type="file" accept=".xlsx,.xlsm,.xls" hidden onchange="rxPickTec(this)">📂 Importar TEC (.xlsx)</label>
+      </div>`
+    : `<div class="rx-info-strip" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+        <div>🌳 <b>Correlação ativa com o TEC</b> (${fmt(S.raiox.tec.totalQ, 0)}Q importadas)${mediaPond != null ? ` · Nota estimada ponderada pelo peso do edital: <b>${fmt(mediaPond, 1)}%</b>` : ''}${totPtsRisco > 0 && k.totalProva ? ` · <b style="color:#f87171">${fmt(totPtsRisco, 1)} de ${fmt(k.totalProva, 1)} pts em risco</b>` : ''}</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <label class="btn-sec" style="cursor:pointer;padding:4px 9px;font-size:.75rem"><input type="file" accept=".xlsx,.xlsm,.xls" hidden onchange="rxPickTec(this)">🔄 Atualizar TEC</label>
+          <button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="UI.rxTab='tec';UI.rxMapOpen=true;nav('raiox')">🔗 Mapear matérias</button>
+        </div>
+      </div>`;
+
+  const fBtn = (fk, lbl, cnt) => `<button type="button" class="as-pill ${pFilt === fk ? 'on' : ''}" onclick="UI.posPrioF='${fk}';UI.posPrioLim=50;render()">${lbl} <b>${cnt}</b></button>`;
+  const lim = UI.posPrioLim || 50;
+
+  return `${tecBanner}
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <div>
+        <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-weight:700">Matriz de retorno na prova</div>
+        <h4 style="margin:2px 0 0;font-size:1.05rem">⚖️ Onde atacar primeiro (Peso na Prova × Desempenho no TEC)</h4>
+      </div>
+      <span class="hint" style="margin:0">Ordenado por <b>Pontos em Risco</b> · clique em uma matéria para filtrar os tópicos abaixo</span>
+    </div>
+    <div class="tbl-wrap" style="margin-bottom:18px"><table class="tbl">
+      <thead><tr>
+        <th>Matéria</th>
+        <th style="text-align:center">Peso na Prova</th>
+        <th style="text-align:center">Desempenho TEC</th>
+        <th style="min-width:130px">Cobertura Ementa</th>
+        <th style="text-align:center">Pts em Risco <span class="qm" data-tip="Estimativa de pontos ameaçados na prova cruzando o peso da matéria (Obj + Disc) com sua taxa de erro no TEC e tópicos não vistos.">?</span></th>
+        <th style="text-align:center">Prioridade</th>
+        <th></th>
+      </tr></thead>
+      <tbody>${matRows.map(z => {
+        const isSel = pMat === z.m;
+        const pctStr = z.tPct != null ? `${pctPill(z.tPct)} <div style="font-size:.7rem;color:var(--text-muted)">${fmt(z.tQ, 0)}Q${z.tecVia === 'materia' ? ' (geral)' : ''}</div>` : '<span class="pill n">Sem TEC</span>';
+        return `<tr class="ds-row" style="${isSel ? 'background:color-mix(in srgb,var(--primary) 12%,var(--bg-card))' : ''}">
+          <td style="font-weight:600;cursor:pointer" data-m="${esc(z.m)}" onclick="${z.s.tot ? "UI.posPrioMat=(UI.posPrioMat===this.dataset.m?'':this.dataset.m);UI.posPrioLim=50;render()" : `edOpen(${z.i})`}">
+            ${z.r.prova ? `<span class="pill n" style="font-size:.65rem;padding:0 5px;margin-right:4px">${esc(z.r.prova)}</span>` : ''}${esc(z.m)}
+            ${hasDisc && z.r.emDisc ? ` <span class="pill y" style="font-size:.64rem;padding:0 5px">✍️ Disc</span>` : ''}
+          </td>
+          <td class="calc"><b>${fmt(z.x.tot, 1)} pts</b><div style="font-size:.7rem;color:var(--text-muted)">${k.totalProva ? fmt(z.x.rel * 100, 1) + '% da nota' : '—'}</div></td>
+          <td class="calc">${pctStr}</td>
+          <td>${z.s.tot ? `${rxStackedBar(z.s, 7)}<div style="font-size:.7rem;color:var(--text-muted);margin-top:2px">${z.s.vistos}/${z.s.tot} vistos · ${z.s.mal ? `<b style="color:#f87171">${z.s.mal} mal</b>` : `${z.s.falta} falta(m)`}</div>` : '<span style="font-size:.74rem;color:var(--text-muted)">Sem ementa</span>'}</td>
+          <td class="calc" style="font-weight:800;color:${z.ptsRisco >= 6 ? '#f87171' : z.ptsRisco >= 3 ? '#fbbf24' : 'var(--text-main)'}">${z.x.tot ? fmt(z.ptsRisco, 1) + ' pts' : '—'}</td>
+          <td style="text-align:center"><span class="pill ${z.acao[1]}" title="${esc(z.acao[2])}">${z.acao[0]}</span></td>
+          <td style="white-space:nowrap;text-align:right">
+            ${z.s.tot ? `<button type="button" class="as-ed-btn" data-m="${esc(z.m)}" onclick="UI.posPrioMat=(UI.posPrioMat===this.dataset.m?'':this.dataset.m);UI.posPrioLim=50;render()">${isSel ? '✔ Filtrando' : '🎯 Tópicos'}</button>` : ''}
+            <button type="button" class="as-ed-btn" onclick="edOpen(${z.i})" title="Abrir ficha da matéria">›</button>
+          </td>
+        </tr>`;
+      }).join('')}</tbody>
+    </table></div>
+
+    ${!emMats.length
+      ? `<div class="empty" style="padding:20px">Cole ou importe a ementa verticalizada em <b>1. Edital</b> para gerar também o <b>Ranking de Tópicos Prioritários</b> cruzado com o TEC.</div>`
+      : `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div>
+            <h4 style="margin:0;font-size:1.02rem">🔥 Ranking de Tópicos para Priorizar Agora ${pMat ? `— <span style="color:var(--accent)">${esc(pMat)}</span>` : ''}</h4>
+            <div style="font-size:.77rem;color:var(--text-muted)">Ordenado por: <b>Peso da matéria (Obj + Disc) × Estrelas (★) × Déficit real no TEC / Ementa</b></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            ${pMat ? `<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="UI.posPrioMat='';UI.posPrioLim=50;render()">✕ Todas as matérias</button>` : ''}
+            ${hasDisc && k.discIdx.length ? `<label class="chk" style="margin:0;font-size:.78rem"><input type="checkbox" ${UI.posPrioOnlyDisc ? 'checked' : ''} onchange="UI.posPrioOnlyDisc=this.checked;render()"> ✍️ Só Discursiva</label>` : ''}
+          </div>
+        </div>
+        <div class="chips" style="margin-bottom:10px">
+          <button type="button" class="chip ${!pMat ? 'on' : ''}" onclick="UI.posPrioMat='';UI.posPrioLim=50;render()">Todas (${emMats.length})</button>
+          ${emMats.map(m => `<button type="button" class="chip ${m === pMat ? 'on' : ''}" data-m="${esc(m)}" onclick="UI.posPrioMat=(UI.posPrioMat===this.dataset.m?'':this.dataset.m);UI.posPrioLim=50;render()">${esc(m)}</button>`).join('')}
+        </div>
+        <div class="as-pills" style="margin-bottom:12px">
+          ${fBtn('pend', '🔥 Pendentes', cAllPend)}
+          ${fBtn('mal', '🔴 Vou mal / Ruim', cMal)}
+          ${fBtn('nv', '⬜ Não vistos', cNv)}
+          ${fBtn('pouco', '📉 <10Q no TEC', cPouco)}
+          ${fBtn('med', '🟡 Bom / Médio', cMed)}
+          ${fBtn('all', 'Todos', ranked.length)}
+        </div>
+        ${shown.slice(0, lim).map((x, rank) => {
+          const isVisto = x.c.cl.visto;
+          const dAttr = `data-ed="__pos__" data-m="${esc(x.m)}"`;
+          const rateHtml = `<div class="rx-qrate">
+            <button type="button" class="rx-qb ${isVisto ? 'on-v' : ''}" ${dAttr} onclick="rxTopicToggleVisto(this.dataset.ed,this.dataset.m,${x.idx},${isVisto ? 1 : 0})">${isVisto ? '👁️ Visto' : '⬜ Visto?'}</button>
+            ${isVisto ? `
+              <button type="button" class="rx-qb ${x.c.cl.k === 'ruim' ? 'on-r' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${x.idx},'ruim')">Ruim</button>
+              <button type="button" class="rx-qb ${x.c.cl.k === 'bom' ? 'on-b' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${x.idx},'bom')">Bom</button>
+              <button type="button" class="rx-qb ${x.c.cl.k === 'otimo' ? 'on-o' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${x.idx},'otimo')">Domínio</button>
+            ` : ''}
+            ${x.man && x.c.q >= 10 ? `<button type="button" class="rx-qb" ${dAttr} onclick="rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'auto')" title="Voltar ao % do TEC">↺</button>` : ''}
+          </div>`;
+          const starsHtml = `<span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${x.c.stars >= n ? 'on' : ''}" ${dAttr} onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${x.idx},${x.c.stars === n ? 0 : n})">★</button>`).join('')}</span>`;
+          const badgeTxt = x.c.cl.isTec && x.c.q >= 10 ? `${x.c.cl.lbl} · ${fmt(x.c.pct, 0)}%` : x.c.cl.lbl;
+          const tecChip = x.c.matched
+            ? `<span class="rx-match-chip" title="TEC · ${esc(x.c.tecMat)} · ${esc(x.c.tecTopic)}">🌳 <b>${esc(x.c.tecTopic.length > 44 ? x.c.tecTopic.slice(0, 43) + '…' : x.c.tecTopic)}</b>${x.c.q ? ` · ${x.c.q}Q (${fmt(x.c.pct, 0)}%)` : ''}</span>`
+            : (x.c.dia ? `<span class="rx-match-chip">📖 Visto no Diário</span>` : '');
+          return `<div class="rx-prio-row">
+            <div class="rx-prio-rank ${rank < 5 ? 'top' : ''}">#${rank + 1}</div>
+            <div style="min-width:0">
+              <div style="font-size:.75rem;color:var(--text-muted);display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+                <b style="color:var(--accent)">${esc(x.m)}</b>
+                ${x.mi.prova ? `<span class="pill n" style="font-size:.65rem;padding:0 5px">${esc(x.mi.prova)}</span>` : ''}
+                ${x.mi.emDisc ? `<span class="pill y" style="font-size:.65rem;padding:0 5px">✍️ Disc</span>` : ''}
+                ${x.mi.pts ? `<span>${fmt(x.mi.pts, 1)} pts (${fmt(x.mi.rel * 100, 1)}%)</span>` : ''}
+              </div>
+              <div style="font-weight:600;margin-top:2px">${esc(x.texto)}</div>
+              ${tecChip ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${tecChip}<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular</button></div>` : `<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular TEC/Diário</button>`}
+            </div>
+            <div style="text-align:center"><span class="pill ${x.c.cl.cls}">${esc(badgeTxt)}</span>${x.c.q >= 10 ? `<div style="font-size:.7rem;color:var(--text-muted);margin-top:2px">${x.c.q}Q no TEC</div>` : ''}</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">${rateHtml}${starsHtml}</div>
+            <button type="button" class="as-play" data-m="${esc(x.m)}" data-n="${esc(x.texto)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)">▶ Estudar</button>
+          </div>`;
+        }).join('') || '<div class="empty" style="padding:18px">Nenhum tópico neste filtro — ótimo sinal!</div>'}
+        ${shown.length > lim ? `<div style="display:flex;justify-content:center;gap:8px;margin-top:10px"><button type="button" class="btn-sec" onclick="UI.posPrioLim=${lim + 60};rxRenderKeepScroll()">Mostrar mais (+60 de ${shown.length - lim})</button><button type="button" class="btn-sec" onclick="UI.posPrioLim=${shown.length};rxRenderKeepScroll()">Ver todos (${shown.length})</button></div>` : ''}`}`;
+}
+
 function posDossie() {
   const e = S.pos.edital, k = editalCalc(), est = estCalc();
   const hasDisc = e.discursivas === 'Sim', discTodo = e.discModo === 'todo';
@@ -3432,7 +3661,7 @@ function posDossie() {
     return `<div class="card"><div class="empty" style="padding:28px">
       <p><b>Seu Dossiê ainda está vazio.</b></p>
       <p style="font-size:.86rem">Preencha as matérias, questões e pesos na aba <b>1. Edital</b> para gerar o mapa estratégico de pontos, mínimos e horas.</p>
-      <button type="button" class="btn-primary" onclick="UI.tab.pos='edital';render()">📋 Ir para 1. Edital</button>
+      <button type="button" class="btn-primary" onclick="UI.tab.pos='edital';UI.edSel=-1;render()">📋 Ir para 1. Edital</button>
     </div></div>`;
   }
 
@@ -3448,7 +3677,7 @@ function posDossie() {
     : orbCard({ title: 'Carga semanal', val: hAlvo ? fmt(hAlvo, 0) + 'h' : '—', sub: 'por semana', pct: hAlvo > 0 ? 100 : 0, color: '#38bdf8', footer: 'defina a data da prova em 1. Edital' });
 
   const orbCob = emStats.tot > 0
-    ? orbCard({ title: 'Cobertura da Ementa', val: fmt(emStats.cobertoPct, 0) + '%', sub: `${emStats.vistos}/${emStats.tot} tópicos`, pct: emStats.cobertoPct, color: '#10b981', footer: `${emStats.gaps} não visto(s) · ${emStats.mal} ruim` })
+    ? orbCard({ title: 'Cobertura da Ementa', val: fmt(emStats.cobertoPct, 0) + '%', sub: `${emStats.vistos}/${emStats.tot} vistos`, pct: emStats.cobertoPct, color: '#10b981', footer: `🟢 ${emStats.bons} · 🟡 ${emStats.med} · 🔴 ${emStats.mal} · ⬜ ${emStats.falta}`, onclick: "UI.posDossieTab='ementa';render()", active: UI.posDossieTab === 'ementa', tip: 'Clique para abrir Cobertura & Desempenho dos Tópicos' })
     : orbCard({ title: 'Já realizado', val: fmtH(k.tot.real), sub: 'no Diário', pct: k.tot.real > 0 ? 100 : 0, color: '#10b981', footer: e.inicio ? `desde ${fmtDate(e.inicio)}` : 'todo o histórico' });
 
   /* 4º Orbe: Viabilidade de prazo (40/60) com a melhor estimativa disponível */
@@ -3546,9 +3775,96 @@ function posDossie() {
           }).join('')}
           </tbody><tfoot><tr><td>Soma da Discursiva</td><td style="text-align:center">${fmt(k.discSumObj, 1)}</td><td style="text-align:center;color:#fbbf24">${fmt(k.discSumDisc, 1)}</td><td style="text-align:center;color:var(--primary)">${fmt(k.discSumTot, 1)}</td><td style="text-align:center">${fmt(k.discPctTotal, 1)}%</td></tr></tfoot></table></div>`);
 
+  /* 4ª aba do Dossiê: Cobertura & Desempenho Geral dos Tópicos */
+  const emBag = e.ementas || {};
+  const emMatsAll = [...new Set([...vis.map(i => e.rows[i].materia), ...Object.keys(emBag)].filter(Boolean))];
+  const emRows = emMatsAll.map(m => {
+    const rowIdx = e.rows.findIndex(r => r.materia === m);
+    const r = rowIdx >= 0 ? e.rows[rowIdx] : null;
+    const x = rowIdx >= 0 ? k.rows[rowIdx] : null;
+    const arr = emBag[m] || [];
+    const s = rxEmentaMatSummary(m, arr, '__pos__');
+    return { m, rowIdx, r, x, s };
+  });
+  const dMatSel = UI.posDosMat && emBag[UI.posDosMat] && emBag[UI.posDosMat].length ? UI.posDosMat : '';
+  const emMatsWithTopics = emRows.filter(z => z.s.tot > 0).map(z => z.m);
+  const tabEmenta = !emStats.tot
+    ? `<div class="empty" style="padding:22px">
+        <p><b>Nenhuma ementa verticalizada carregada neste Pós-edital ainda.</b></p>
+        <p style="font-size:.84rem">Importe um edital do Raio X ou cole a ementa em <b>1. Edital</b> para acompanhar aqui o que falta estudar e o desempenho geral por tópico.</p>
+        <button type="button" class="btn-primary" onclick="UI.tab.pos='edital';UI.edSel=-1;UI.posEmOpen=true;render()">📋 Colar / importar ementa em 1. Edital</button>
+      </div>`
+    : `<div style="margin-bottom:14px">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <div>
+            <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-weight:700">Desempenho geral dos tópicos do edital</div>
+            <h4 style="margin:2px 0 0;font-size:1.12rem">${emStats.vistos} de ${emStats.tot} tópicos vistos (${fmt(emStats.cobertoPct, 1)}%) · <span style="color:var(--danger)">${emStats.falta} falta(m) ver</span>${emStats.mal ? ` · <span style="color:#f87171">${emStats.mal} vou mal/ruim</span>` : ''}</h4>
+          </div>
+          ${emStats.tecPct != null ? `<span class="pill ${pctCls(emStats.tecPct)}" style="font-size:.8rem;padding:4px 10px">🌳 Média TEC nos tópicos: ${fmt(emStats.tecPct, 1)}% (${fmt(emStats.tecQ, 0)}Q)</span>` : ''}
+        </div>
+        ${rxStackedBar(emStats, 14)}
+        <div class="pos-blk-grid" style="margin-top:10px">
+          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#10b981 45%,var(--border))" onclick="UI.posDosSt='dom';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos em Domínio"><small>🟢 Domínio / Muito bom</small><b style="color:#34d399">${emStats.bons}</b><span>${fmt(emStats.bons / emStats.tot * 100, 0)}%</span></div>
+          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#f59e0b 45%,var(--border))" onclick="UI.posDosSt='med';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos Bom / Médio"><small>🟡 Bom / Médio</small><b style="color:#fbbf24">${emStats.med}</b><span>${fmt(emStats.med / emStats.tot * 100, 0)}%</span></div>
+          <div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#ef4444 45%,var(--border))" onclick="UI.posDosSt='mal';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos Vou mal / Ruim"><small>🔴 Vou mal / Ruim</small><b style="color:#f87171">${emStats.mal}</b><span>${fmt(emStats.mal / emStats.tot * 100, 0)}%</span></div>
+          ${emStats.visto ? `<div class="pos-blk-card" style="cursor:pointer;border-color:color-mix(in srgb,#38bdf8 45%,var(--border))" onclick="UI.posDosSt='visto';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos apenas Vistos"><small>👁️ Visto (sem nota)</small><b style="color:#38bdf8">${emStats.visto}</b><span>${fmt(emStats.visto / emStats.tot * 100, 0)}%</span></div>` : ''}
+          <div class="pos-blk-card hi" style="cursor:pointer" onclick="UI.posDosSt='nv';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar somente tópicos Não vistos"><small>⬜ Não vistos</small><b>${emStats.gaps}</b><span>${fmt(emStats.gaps / emStats.tot * 100, 0)}%</span></div>
+          ${emStats.pouco ? `<div class="pos-blk-card" style="cursor:pointer" onclick="UI.posDosSt='pouco';UI.posDosMat='';UI.posDosLim=80;render()" title="Filtrar tópicos com menos de 10 questões no TEC"><small>📉 &lt;10Q no TEC</small><b>${emStats.pouco}</b><span>${fmt(emStats.pouco / emStats.tot * 100, 0)}%</span></div>` : ''}
+        </div>
+      </div>
+
+      <h4 style="margin:14px 0 8px;font-size:.92rem">📋 Cobertura e desempenho por matéria</h4>
+      <div class="tbl-wrap" style="margin-bottom:16px"><table class="tbl">
+        <thead><tr>
+          <th>Matéria</th>
+          <th style="min-width:155px">Cobertura</th>
+          <th style="text-align:center">🟢 Domínio</th>
+          <th style="text-align:center">🟡 Bom/Méd</th>
+          <th style="text-align:center">🔴 Mal/Ruim</th>
+          <th style="text-align:center">⬜ Falta</th>
+          <th style="text-align:center">% TEC</th>
+          <th></th>
+        </tr></thead>
+        <tbody>${emRows.map(z => {
+          const s = z.s, isSel = dMatSel === z.m;
+          return `<tr class="ds-row" style="${isSel ? 'background:color-mix(in srgb,var(--primary) 12%,var(--bg-card))' : ''}">
+            <td style="font-weight:600;cursor:pointer" data-m="${esc(z.m)}" onclick="${s.tot ? "UI.posDosMat=(UI.posDosMat===this.dataset.m?'':this.dataset.m);UI.posDosLim=80;render()" : (z.rowIdx >= 0 ? `edOpen(${z.rowIdx})` : '')}">${z.r && z.r.prova ? `<span class="pill n" style="font-size:.65rem;padding:0 5px;margin-right:4px">${esc(z.r.prova)}</span>` : ''}${esc(z.m)}${z.x && z.x.tot && k.totalProva ? ` <small style="color:var(--text-muted);font-weight:500">(${fmt(z.x.rel * 100, 1)}%)</small>` : ''}</td>
+            <td>${s.tot ? `${rxStackedBar(s, 7)}<div style="font-size:.71rem;color:var(--text-muted);margin-top:2px;display:flex;justify-content:space-between"><span>${s.vistos}/${s.tot} vistos</span><b>${fmt(s.cobertoPct, 0)}%</b></div>` : '<span class="pill n">Sem ementa</span>'}</td>
+            <td class="calc" style="color:#34d399">${s.tot ? s.bons : '—'}</td>
+            <td class="calc" style="color:#fbbf24">${s.tot ? s.med : '—'}</td>
+            <td class="calc" style="color:#f87171">${s.tot ? s.mal : '—'}</td>
+            <td class="calc" style="${s.falta ? 'color:var(--text-main);font-weight:800' : 'color:var(--text-muted)'}">${s.tot ? s.falta : '—'}</td>
+            <td class="calc">${s.tecPct != null ? pctPill(s.tecPct) : '—'}</td>
+            <td style="white-space:nowrap;text-align:right">
+              ${s.tot ? `<button type="button" class="as-ed-btn" data-m="${esc(z.m)}" onclick="UI.posDosMat=(UI.posDosMat===this.dataset.m?'':this.dataset.m);UI.posDosLim=80;render()" title="Filtrar os tópicos abaixo por esta matéria">${isSel ? '✔ Filtrando' : '🔍 Tópicos'}</button>` : ''}
+              ${z.rowIdx >= 0 ? ` <button type="button" class="as-ed-btn" onclick="edOpen(${z.rowIdx})" title="Abrir ficha da matéria">›</button>` : ''}
+            </td>
+          </tr>`;
+        }).join('')}</tbody>
+        <tfoot><tr>
+          <td>Total do Edital</td>
+          <td style="font-size:.78rem">${emStats.vistos}/${emStats.tot} vistos (${fmt(emStats.cobertoPct, 0)}%)</td>
+          <td style="text-align:center;color:#34d399">${emStats.bons}</td>
+          <td style="text-align:center;color:#fbbf24">${emStats.med}</td>
+          <td style="text-align:center;color:#f87171">${emStats.mal}</td>
+          <td style="text-align:center">${emStats.falta}</td>
+          <td style="text-align:center">${emStats.tecPct != null ? pctPill(emStats.tecPct) : '—'}</td>
+          <td></td>
+        </tr></tfoot>
+      </table></div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+        <h4 style="margin:0;font-size:.92rem">🔎 Explorador de tópicos ${dMatSel ? `— <span style="color:var(--accent)">${esc(dMatSel)}</span>` : '<small class="ds-sub">(todas as matérias)</small>'}</h4>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+          ${dMatSel ? `<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="UI.posDosMat='';UI.posDosLim=80;render()">✕ Ver todas as matérias</button>` : ''}
+          <button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="UI.posDossieTab='prio';render()">🎯 Prioridades & Correlação TEC ›</button>
+        </div>
+      </div>
+      ${rxRenderAllTopicsForEd('__pos__', { id: '__pos__', materias: emBag }, dMatSel ? [dMatSel] : emMatsWithTopics, [], 'posDos')}`;
+
   const cardsHtml = vis.map(i => {
     const r = e.rows[i], x = k.rows[i];
-    const ms = r.materia ? rxEmentaMatSummary(r.materia, (e.ementas || {})[r.materia] || []) : null;
+    const ms = r.materia ? rxEmentaMatSummary(r.materia, (e.ementas || {})[r.materia] || [], '__pos__') : null;
     return `<button class="rel-card" onclick="edOpen(${i})">
       <div class="rel-name"><span>${esc(r.materia || '(sem nome)')}</span><span class="rel-go">›</span></div>
       <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:-6px">
@@ -3560,7 +3876,7 @@ function posDossie() {
         <div><div class="rel-big">${r.materia ? fmt(x.def, 1) + 'h' : '—'}</div><div class="rel-lbl">horas / sem</div></div>
         <div style="text-align:right"><div class="rel-big" style="color:${x.tot ? relCor(x.rel) : 'var(--text-muted)'}">${x.tot ? fmt(x.rel * 100, 1) + '%' : '—'}</div><div class="rel-lbl">${x.tot ? fmt(x.tot, 1) + ' pts' : 'peso'}</div></div>
       </div>
-      ${ms && ms.tot ? `<div class="rel-meta">${bar(ms.vistos, ms.tot)}<span>${ms.vistos}/${ms.tot} vistos</span></div>` : ''}
+      ${ms && ms.tot ? `<div>${rxStackedBar(ms, 7)}<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:4px;font-size:.73rem;color:var(--text-muted)"><span><b>${ms.vistos}/${ms.tot}</b> vistos (${fmt(ms.cobertoPct, 0)}%)</span><span>🟢${ms.bons} 🟡${ms.med} 🔴${ms.mal} ⬜${ms.falta}</span></div></div>` : ''}
       <div><span class="pill ${r.status === 'Finalizada' || r.status === 'Teoria ok' ? 'g' : r.status === 'Iniciada' ? 'y' : 'n'}">${esc(r.status || 'Pendente')}</span> <span class="rel-lbl">· realizado ${fmtH(x.real)}</span></div>
     </button>`;
   }).join('');
@@ -3576,16 +3892,18 @@ function posDossie() {
       <h3 style="margin:0">📊 Dossiê Estratégico da Prova</h3>
       <div class="ds-tabs" style="margin:0">
         <button class="${dossieTab === 'peso' ? 'on' : ''}" onclick="UI.posDossieTab='peso';render()">🎨 Onde estão os pontos</button>
+        <button class="${dossieTab === 'prio' ? 'on' : ''}" onclick="UI.posDossieTab='prio';render()">🎯 Prioridades & TEC</button>
+        <button class="${dossieTab === 'ementa' ? 'on' : ''}" onclick="UI.posDossieTab='ementa';render()">📑 Cobertura & Tópicos${emStats.tot ? ` (${fmt(emStats.cobertoPct, 0)}%)` : ''}</button>
         <button class="${dossieTab === 'provas' ? 'on' : ''}" onclick="UI.posDossieTab='provas';render()">📋 P1 / P2 / P3 & Mínimos</button>
         <button class="${dossieTab === 'disc' ? 'on' : ''}" onclick="UI.posDossieTab='disc';render()">✍️ Discursiva</button>
       </div>
     </div>
-    ${dossieTab === 'provas' ? tabProvas : dossieTab === 'disc' ? tabDisc : tabPeso}
+    ${dossieTab === 'prio' ? posDossiePrio(e, k, vis) : dossieTab === 'ementa' ? tabEmenta : dossieTab === 'provas' ? tabProvas : dossieTab === 'disc' ? tabDisc : tabPeso}
   </div>
   <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <div><h3 style="margin:0">📚 Mapa das Matérias</h3><div style="font-size:.78rem;color:var(--text-muted);margin-top:2px">Clique em qualquer matéria para abrir os detalhes e a ementa verticalizada dela.</div></div>
-      <button type="button" class="btn-sec" style="font-size:.78rem" onclick="UI.tab.pos='edital';UI.posTblTab='horas';render()">✏️ Ajustar pesos e horas</button>
+      <button type="button" class="btn-sec" style="font-size:.78rem" onclick="UI.tab.pos='edital';UI.edSel=-1;UI.posTblTab='horas';render()">✏️ Ajustar pesos e horas</button>
     </div>
     <div class="rel-grid">${cardsHtml}</div>
   </div>
@@ -3600,7 +3918,7 @@ function posToggleDisc(i) {
   save(); render();
 }
 function edSalvar() { const r = S.pos.edital.rows[UI.edSel]; if (!r || !(r.materia || '').trim()) { toast('Dê um nome à matéria antes de salvar.'); return; } const n = r.materia; UI.edSel = -1; save(); render(); window.scrollTo(0, 0); toast('✅ Matéria salva: ' + n); }
-function edOpen(i) { UI.edSel = i; render(); window.scrollTo(0, 0); }
+function edOpen(i) { UI.edSel = i; UI.posMatEmAddOpen = false; UI.posMatEmF = 'all'; UI.posMatEmQ = ''; render(); window.scrollTo(0, 0); }
 function edImportar() { const sel = $('edImp'); if (sel) edImportarFonte(sel.value); }
 UI.estModo = '';
 function estPuxarSemanasProva() {
@@ -3726,7 +4044,7 @@ function posEstimativa() {
       <div class="form-group"><label>Carga otimista (h / sem · opcional)</label>${NIN('pos.est.disp.otimista', { cls: '', ph: 'Ex: 45' })}</div>
     </div>
     <div class="est-quick-row">
-      ${!autoS ? `<button type="button" class="btn-sec" style="font-size:.78rem" onclick="UI.tab.pos='edital';render()">📅 Definir datas em 1. Edital</button>` : (isNum(E.disp.semanas) && Math.abs(num(E.disp.semanas) - autoS.sem) > 0.05 ? `<button type="button" class="btn-sec" style="font-size:.78rem" onclick="estPuxarSemanasProva()">↺ Voltar para ${fmt(autoS.sem, 1)} sem. do Edital</button>` : '')}
+      ${!autoS ? `<button type="button" class="btn-sec" style="font-size:.78rem" onclick="UI.tab.pos='edital';UI.edSel=-1;render()">📅 Definir datas em 1. Edital</button>` : (isNum(E.disp.semanas) && Math.abs(num(E.disp.semanas) - autoS.sem) > 0.05 ? `<button type="button" class="btn-sec" style="font-size:.78rem" onclick="estPuxarSemanasProva()">↺ Voltar para ${fmt(autoS.sem, 1)} sem. do Edital</button>` : '')}
       ${hEdital && isNum(E.disp.realista) && num(E.disp.realista) !== hEdital ? `<button type="button" class="btn-sec" style="font-size:.78rem" onclick="estPuxarCargaEdital()">↺ Voltar para ${fmt(hEdital, 0)}h/sem do Edital</button>` : ''}
       <button type="button" class="btn-sec" style="font-size:.78rem" onclick="estPuxarMediaSemanalDiario()">📊 Usar minha média semanal do Diário</button>
     </div>
@@ -3770,15 +4088,15 @@ function posEstimativa() {
     </div>
     ${hNec > 0 ? `<div class="ciclo-total" style="margin-top:12px"><span class="t">Total de Estudo Novo</span><span>PDF <b>${fmtH(cur.hPdf)}</b></span><span>Vídeo <b>${fmtH(cur.hVid)}</b></span><span>Total necessário <b>${fmtH(cur.h)}</b></span>${cur.semPos ? `<span>Semanas (regra ${pctNovo}/${pctRev}) <b>${fmt(cur.semPos, 1)} sem.</b></span>` : ''}</div>` : ''}
     <div class="pos-foot-nav">
-      <button type="button" class="btn-sec" onclick="UI.tab.pos='edital';render();window.scrollTo(0,0)">← Voltar: 1. Edital</button>
-      <button type="button" class="btn-primary" onclick="UI.tab.pos='visao';render();window.scrollTo(0,0)">🎯 Ver 3. Dossiê & Visão Geral →</button>
+      <button type="button" class="btn-sec" onclick="UI.tab.pos='edital';UI.edSel=-1;render();window.scrollTo(0,0)">← Voltar: 1. Edital</button>
+      <button type="button" class="btn-primary" onclick="UI.tab.pos='visao';UI.edSel=-1;render();window.scrollTo(0,0)">🎯 Ver 3. Dossiê & Visão Geral →</button>
     </div>
   </div>`;
 
   return `<div class="est-hero ${vCls}">
     <div class="est-hero-top">
       <div><div class="est-hero-title">${vTit}</div><div class="est-hero-sub">${vSub}</div></div>
-      ${hNec > 0 && sem > 0 && realH > 0 ? `<button type="button" class="btn-sec" onclick="UI.tab.pos='visao';render()">🎯 Abrir 3. Dossiê</button>` : ''}
+      ${hNec > 0 && sem > 0 && realH > 0 ? `<button type="button" class="btn-sec" onclick="UI.tab.pos='visao';UI.edSel=-1;render()">🎯 Abrir 3. Dossiê</button>` : ''}
     </div>
     ${vDet}
   </div>
@@ -4101,17 +4419,17 @@ function doSoft() {
   if (fk) { const el = document.querySelector(`[data-fk="${CSS.escape(fk)}"]`); if (el) { try { el.focus({ preventScroll: true }); if (el.tagName === 'INPUT' && el.type === 'text') el.select(); } catch (e) { } } }
   window.scrollTo(0, sy);
 }
-function nav(p, sub) { if (p === 'importar' || p === 'exportar') { UI.ie = p; p = 'impexp'; } if (p === 'sync' && SYNC_BLOQ) { toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.'); return; } if (p !== 'plano') UI.tab.plano = 'hoje'; UI.page = p; if (p !== 'controle') UI.ctlOpen = false; if (p !== 'pos' && p !== 'finpos') UI.posOpen = false; if (p !== 'plano') UI.planOpen = false; UI.impOpen = p === 'impexp'; UI.cfgOpen = ['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(p); if (sub) UI.impKind = sub; document.body.classList.remove('menu-open'); render(); window.scrollTo(0, 0); }
+function nav(p, sub) { if (p === 'importar' || p === 'exportar') { UI.ie = p; p = 'impexp'; } if (p === 'sync' && SYNC_BLOQ) { toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.'); return; } if (p !== 'plano') UI.tab.plano = 'hoje'; UI.page = p; if (p !== 'controle') UI.ctlOpen = false; if (p !== 'pos' && p !== 'finpos') { UI.posOpen = false; UI.edSel = -1; } if (p !== 'plano') UI.planOpen = false; UI.impOpen = p === 'impexp'; UI.cfgOpen = ['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(p); if (sub) UI.impKind = sub; document.body.classList.remove('menu-open'); render(); window.scrollTo(0, 0); }
 function goCtl(t) { UI.tab.controle = t; UI.ctlOpen = true; nav('controle'); }
 const GRP = { controle: 'ctlOpen', plano: 'planOpen', pos: 'posOpen' };
 const POS_TABS = [['edital', '1. Edital'], ['estimativa', '2. Estimativa de Tempo'], ['visao', '3. Dossiê & Visão Geral']];
-function goPos(t) { UI.tab.pos = t; UI.posOpen = true; nav('pos'); }
+function goPos(t) { UI.tab.pos = t; UI.edSel = -1; UI.posOpen = true; nav('pos'); }
 function toggleCfg() { UI.cfgOpen = !UI.cfgOpen; renderSidebar(); }
 function clickImp() { if (UI.page === 'impexp' && UI.impOpen) { UI.impOpen = false; renderSidebar(); } else nav('importar'); }
 function toggleGrupo(p) { UI[GRP[p]] = !UI[GRP[p]]; renderSidebar(); }
 /* clique no nome do menu: se já está nele e aberto, recolhe; senão abre a página e expande */
 function clickGrupo(p) { if (UI.page === p && UI[GRP[p]]) { UI[GRP[p]] = false; renderSidebar(); document.body.classList.remove('menu-open'); return; } if (p === 'controle') goCtl(UI.tab.controle || 'diario'); else if (p === 'plano') goPlano(UI.tab.plano || 'hoje'); else if (p === 'pos') goPos(UI.tab.pos || 'edital'); else nav(p); }
-function setTab(k, t) { UI.tab[k] = t; render(); }
+function setTab(k, t) { UI.tab[k] = t; if (k === 'pos') UI.edSel = -1; render(); }
 /* Instruções e avisos: o AVISO (depois de lido) e o COMECE AQUI (depois de finalizado) ficam guardados aqui */
 function instrGrupo() {
   const itens = [];
@@ -4131,8 +4449,9 @@ function provaChip() {
   if (S.fase !== 'pos') return '';
   const d = S.pos.edital.prova, n = typeof plDiasProva === 'function' ? plDiasProva() : null;
   if (UI.provaEd || n == null) return `<div class="prova-chip"><label>📅 Data da prova</label><input class="cell" type="date" value="${esc(d || '')}" onchange="provaSave(this.value)">${n != null ? '<button class="btn-mini" onclick="UI.provaEd=false;render()">ok</button>' : ''}</div>`;
+  const nm = posEditalNome();
   const t = n > 1 ? `Faltam <b>${n}</b> dias para a prova` : n === 1 ? 'Falta <b>1</b> dia — <b>amanhã</b> é a prova!' : n === 0 ? '<b>Hoje é a prova!</b> 🍀' : `Prova realizada há <b>${-n}</b> dia(s)`;
-  return `<div class="prova-chip ${n >= 0 && n <= 30 ? 'urg' : ''}" title="Clique para alterar a data da prova" onclick="UI.provaEd=true;render()">⏳ ${t}<small>${fmtDate(d)}</small></div>`;
+  return `<div class="prova-chip ${n >= 0 && n <= 30 ? 'urg' : ''}" title="Clique para alterar a data da prova" onclick="UI.provaEd=true;render()">${nm ? `<div style="font-weight:800;font-size:.78rem;margin-bottom:2px">🎯 ${esc(nm)}</div>` : ''}⏳ ${t}<small>${fmtDate(d)}</small></div>`;
 }
 function provaSave(v) { S.pos.edital.prova = v; UI.provaEd = !v; save(); render(); }
 
@@ -7379,14 +7698,39 @@ function rxParseBlocoMulti(raw) {
   return groups;
 }
 
-/* ---------- Resumos de Ementa ---------- */
+/* ---------- Resumos de Ementa & Helpers de Filtro ---------- */
+function rxMatchFilter(c, stF) {
+  if (!stF || stF === 'all') return true;
+  const k = c.cl.k;
+  if (stF === 'mal') return k === 'mal' || k === 'ruim';
+  if (stF === 'med') return k === 'med' || k === 'bom';
+  if (stF === 'dom') return k === 'dom' || k === 'mbom' || k === 'otimo';
+  if (stF === 'visto') return k === 'visto';
+  if (stF === 'nv') return k === 'nv';
+  if (stF === 'pouco') return k === 'pouco';
+  if (stF === 'falta') return k === 'nv' || k === 'pouco';
+  if (stF === 'gaps' || stF === 'faltam') return k === 'nv' || k === 'pouco' || k === 'mal' || k === 'ruim';
+  if (stF === 'vistos') return !!c.cl.visto;
+  return true;
+}
+function rxStackedBar(s, h = 8) {
+  if (!s || !s.tot) return '';
+  const p = v => (v / s.tot * 100).toFixed(2) + '%';
+  const segs = [
+    [s.bons, '#10b981', `Domínio/Muito bom: ${s.bons}`],
+    [s.med, '#f59e0b', `Bom/Médio: ${s.med}`],
+    [s.mal, '#ef4444', `Vou mal/Ruim: ${s.mal}`],
+    [s.visto, '#38bdf8', `Visto: ${s.visto}`]
+  ].filter(x => x[0] > 0);
+  return `<div class="ev-stack" style="height:${h}px;margin:0;gap:1px;background:color-mix(in srgb,var(--border) 75%,var(--bg-input))">${segs.map(([v, col, tip]) => `<div style="width:${p(v)};background:${col}" title="${esc(tip)}"></div>`).join('')}</div>`;
+}
 function rxEmentaMatSummary(mat, items, cachePrefix) {
   items = items || [];
   rxEnsureCache();
   const cKey = (cachePrefix || '') + '|' + items.length + '|' + (items[0] ? items[0].id : '') + '|' + RX_OV_REV + '|' + rxNorm(mat);
   let hit = RX_SUM_CACHE.get(cKey);
   if (hit) return hit;
-  let tot = items.length, bons = 0, med = 0, mal = 0, visto = 0, gaps = 0, pouco = 0;
+  let tot = items.length, bons = 0, med = 0, mal = 0, visto = 0, gaps = 0, pouco = 0, tecQ = 0, tecA = 0;
   for (let i = 0; i < tot; i++) {
     const c = rxCorrelateTopic(mat, items[i]);
     const k = c.cl.k;
@@ -7396,21 +7740,24 @@ function rxEmentaMatSummary(mat, items, cachePrefix) {
     else if (k === 'visto') visto++;
     else if (k === 'pouco') pouco++;
     else gaps++;
+    if (c.q > 0) { tecQ += num(c.q); tecA += num(c.a); }
   }
-  const vistos = tot - gaps - pouco;
-  hit = { tot, bons, med, mal, visto, gaps, pouco, vistos, cobertoPct: tot ? vistos / tot * 100 : 0 };
+  const falta = gaps + pouco;
+  const vistos = tot - falta;
+  hit = { tot, bons, med, mal, visto, gaps, pouco, falta, vistos, cobertoPct: tot ? vistos / tot * 100 : 0, tecQ, tecA, tecPct: tecQ ? tecA / tecQ * 100 : null };
   if (RX_SUM_CACHE.size > 400) RX_SUM_CACHE.clear();
   RX_SUM_CACHE.set(cKey, hit);
   return hit;
 }
 function rxPosEmentaStats() {
   const em = S.pos.edital.ementas || {};
-  let tot = 0, vistos = 0, bons = 0, med = 0, mal = 0, visto = 0, gaps = 0, pouco = 0;
+  let tot = 0, vistos = 0, bons = 0, med = 0, mal = 0, visto = 0, gaps = 0, pouco = 0, tecQ = 0, tecA = 0;
   Object.entries(em).forEach(([m, arr]) => {
-    const s = rxEmentaMatSummary(m, arr || []);
-    tot += s.tot; vistos += s.vistos; bons += s.bons; med += s.med; mal += s.mal; visto += s.visto; gaps += s.gaps; pouco += s.pouco;
+    const s = rxEmentaMatSummary(m, arr || [], '__pos__');
+    tot += s.tot; vistos += s.vistos; bons += s.bons; med += s.med; mal += s.mal; visto += s.visto; gaps += s.gaps; pouco += s.pouco; tecQ += s.tecQ; tecA += s.tecA;
   });
-  return { tot, vistos, bons, med, mal, visto, gaps, pouco, cobertoPct: tot ? vistos / tot * 100 : 0 };
+  const falta = gaps + pouco;
+  return { tot, vistos, bons, med, mal, visto, gaps, pouco, falta, cobertoPct: tot ? vistos / tot * 100 : 0, tecQ, tecA, tecPct: tecQ ? tecA / tecQ * 100 : null };
 }
 
 function rxPromoverPos() {
@@ -7451,7 +7798,7 @@ function rxRenderPosEmentaCard() {
         </div>
         <button type="button" class="btn-sec" style="font-size:.76rem;padding:5px 10px" onclick="UI.rxTab='prio';UI.rxPrioEd='__pos__';nav('raiox')">🎯 Ranking de Prioridades ›</button>
       </div>
-      ${UI.posEmViewMat && em[UI.posEmViewMat] ? rxRenderTopicList('__pos__', UI.posEmViewMat, em[UI.posEmViewMat]) : rxRenderAllTopicsForEd('__pos__', { id: '__pos__', materias: em }, viewMats, [])}
+      ${rxRenderAllTopicsForEd('__pos__', { id: '__pos__', materias: em }, UI.posEmViewMat && em[UI.posEmViewMat] ? [UI.posEmViewMat] : viewMats, [], 'posEm')}
     </div>` : '';
 
   return `<div class="card" style="padding:11px 16px">
@@ -7486,17 +7833,42 @@ function rxRenderPosEmentaCard() {
 }
 function rxRenderPosMatEmenta(mat) {
   const em = (S.pos.edital.ementas || {})[mat] || [];
-  const ms = rxEmentaMatSummary(mat, em);
+  const ms = rxEmentaMatSummary(mat, em, '__pos__');
+  const stF = UI.posMatEmF || 'all';
+  const showAdd = !em.length || !!UI.posMatEmAddOpen;
+  const fBtn = (k, lbl, n) => `<button type="button" class="as-pill ${stF === k ? 'on' : ''}" onclick="UI.posMatEmF='${k}';render()">${lbl}${n != null ? ` <b>${n}</b>` : ''}</button>`;
+  const filterBar = em.length ? `
+    <div style="margin-bottom:10px">${rxStackedBar(ms, 8)}</div>
+    <div class="rx-search-row">
+      <input class="cell" placeholder="🔎 Filtrar tópico em ${esc(mat)}…" value="${esc(UI.posMatEmQ || '')}" oninput="UI.posMatEmQ=this.value;UI.focusFk='posMatEmQ';render()" data-fk="posMatEmQ">
+      <div class="as-pills">
+        ${fBtn('all', 'Todos', ms.tot)}
+        ${fBtn('nv', '⬜ Não vistos', ms.gaps)}
+        ${ms.pouco ? fBtn('pouco', '📉 <10Q', ms.pouco) : ''}
+        ${fBtn('mal', '🔴 Vou mal / Ruim', ms.mal)}
+        ${fBtn('med', '🟡 Bom / Médio', ms.med)}
+        ${fBtn('dom', '🟢 Domínio', ms.bons)}
+        ${ms.visto ? fBtn('visto', '👁️ Visto', ms.visto) : ''}
+      </div>
+    </div>` : '';
   return `<div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-      <h3 style="margin:0">📑 Ementa Verticalizada — ${esc(mat)}</h3>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${ms.tot ? `<span class="pill g">${ms.bons} domínio</span><span class="pill y">${ms.med} bom/méd.</span><span class="pill r">${ms.mal} ruim/mal</span>${ms.visto ? `<span class="pill visto">${ms.visto} visto</span>` : ''}<span class="pill n">${ms.gaps} não visto</span><span style="font-size:.76rem;color:var(--text-muted);margin-left:4px;display:inline-flex;align-items:center">Ruim · Bom · Domínio<span class="qm" data-tip="Classificação manual (Visto · Ruim · Bom · Domínio):&#10;• 👁️ Visto / ⬜ Visto? — marca se você já estudou o tópico (clique de novo para voltar a Não visto).&#10;• 🔴 Ruim — viu a teoria, mas ainda erra bastante ou sente insegurança (&lt; 70%). Prioridade alta de revisão.&#10;• 🟡 Bom — entende a base e acerta a maioria, mas ainda precisa consolidar (70% a 84%).&#10;• 🟢 Domínio — assunto sólido e acertos consistentes (85%+). Só manter em revisão espaçada.&#10;• ↺ — desfaz a marcação manual e volta ao % automático do TEC (quando houver ≥ 10Q).">?</span></span>` : '<span class="pill n">Sem ementa</span>'}</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <h3 style="margin:0">📑 Ementa Verticalizada — ${esc(mat)}</h3>
+        ${ms.tot ? `<span class="pill b">${fmt(ms.cobertoPct, 0)}% visto (${ms.vistos}/${ms.tot})</span>` : '<span class="pill n">Sem ementa</span>'}
+        ${ms.tecPct != null ? `<span class="pill ${pctCls(ms.tecPct)}" title="${ms.tecA}/${ms.tecQ} questões no TEC">🌳 TEC ${fmt(ms.tecPct, 0)}% (${ms.tecQ}Q)</span>` : ''}
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+        ${ms.tot ? `<span style="font-size:.76rem;color:var(--text-muted);display:inline-flex;align-items:center">Ruim · Bom · Domínio<span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span></span>` : ''}
+        ${em.length ? `<button type="button" class="btn-sec" style="padding:5px 10px;font-size:.76rem" onclick="UI.posMatEmAddOpen=!UI.posMatEmAddOpen;render()">${showAdd ? '▲ Ocultar adicionar' : '➕ Adicionar tópicos'}</button>` : ''}
+      </div>
     </div>
-    <div style="margin-bottom:10px">
-      <textarea id="posMatEmTxt" class="cell" style="min-height:72px" placeholder="Cole aqui a ementa de ${esc(mat)} para adicionar/verticalizar os tópicos…"></textarea>
+    ${showAdd ? `<div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 75%,transparent)">
+      <textarea id="posMatEmTxt" class="cell" style="min-height:72px" placeholder="Cole aqui tópicos extras de ${esc(mat)} para adicionar/verticalizar…"></textarea>
       <div class="head-actions" style="margin-top:6px"><button type="button" class="btn-primary" data-m="${esc(mat)}" onclick="rxAddEmentaDireta('__pos__',this.dataset.m,'posMatEmTxt')">➕ Verticalizar e adicionar tópicos</button></div>
-    </div>
-    ${em.length ? rxRenderTopicList('__pos__', mat, em) : '<div class="empty" style="padding:18px">Cole a ementa acima para ver a correlação automática com suas aulas e com o TEC.</div>'}
+    </div>` : ''}
+    ${filterBar}
+    ${em.length ? rxRenderTopicList('__pos__', mat, em, null, { stF, q: UI.posMatEmQ || '' }) : '<div class="empty" style="padding:18px">Cole a ementa acima (ou importe o edital completo em <b>1. Edital</b>) para ver a correlação automática com suas aulas e com o TEC.</div>'}
   </div>`;
 }
 
@@ -7568,7 +7940,7 @@ function rxAddEmentaDireta(edId, mat, taId) {
       added++;
     }
   });
-  save(); render();
+  UI.posMatEmAddOpen = false; rxInvalidateCache(); save(); render();
   toast(`✅ ${added} tópico(s) verticalizados em ${mat}!`);
 }
 
@@ -7761,8 +8133,10 @@ function rxClusterAction(refsJson, action, arg) {
 }
 
 /* Renderiza lista de tópicos de UM edital (com badges cruzados dos outros editais, se houver) */
-function rxRenderTopicList(edId, mat, items, crossEds) {
+function rxRenderTopicList(edId, mat, items, crossEds, opts) {
   if (!items || !items.length) return '<div class="empty" style="padding:18px">Nenhum tópico nesta matéria.</div>';
+  const stF = (opts && opts.stF) || 'all';
+  const qNorm = rxNorm((opts && opts.q) || '');
   let otherPresence = null;
   const others = (crossEds || []).filter(e => e.id !== edId);
   if (others.length) {
@@ -7777,8 +8151,10 @@ function rxRenderTopicList(edId, mat, items, crossEds) {
     }
   }
 
-  return items.map((it, idx) => {
+  const outRows = items.map((it, idx) => {
     const c = rxCorrelateTopic(mat, it);
+    if (qNorm && !rxNorm(it.texto).includes(qNorm)) return '';
+    if (!rxMatchFilter(c, stF)) return '';
     const starsHtml = `<span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades; clique de novo para zerar">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" title="Incidência na banca: ${n}★ (+${n * 22}% em Prioridades; clique de novo para zerar)" data-ed="${esc(edId)}" data-m="${esc(mat)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${c.stars === n ? 0 : n})">★</button>`).join('')}</span>`;
     const isVisto = c.cl.visto;
     const man = it.stManual || rxGetOv(mat, it.texto).st || '';
@@ -7834,7 +8210,8 @@ function rxRenderTopicList(edId, mat, items, crossEds) {
         <button type="button" class="btn-x" title="Remover tópico" ${dAttr} onclick="rxTopicDel(this.dataset.ed,this.dataset.m,${idx})">✕</button>
       </div>
     </div>`;
-  }).join('');
+  }).filter(Boolean).join('');
+  return outRows || '<div class="empty" style="padding:18px">Nenhum tópico encontrado neste filtro.</div>';
 }
 
 function rxRenderKeepScroll() { const sy = window.scrollY; render(); window.scrollTo(0, sy); }
@@ -8145,7 +8522,9 @@ function rxToggleMap(edMat, tecMat, forceAdd) {
 function rxAllEditais() {
   const out = [];
   if (S.fase === 'pos' || S.pos.preparando) {
-    out.push({ id: '__pos__', nome: (S.fase === 'pos' ? '🎯 Pós-edital Ativo' : '🛠️ Pós-edital (rascunho)') + (S.pos.edital.prova ? ' (' + fmtDate(S.pos.edital.prova) + ')' : ''), materias: S.pos.edital.ementas || {}, isPos: true });
+    const pNm = posEditalNome();
+    const baseNm = pNm ? ((S.fase === 'pos' ? '🎯 ' : '🛠️ ') + pNm) : (S.fase === 'pos' ? '🎯 Pós-edital Ativo' : '🛠️ Pós-edital (rascunho)');
+    out.push({ id: '__pos__', nome: baseNm + (S.pos.edital.prova ? ' (' + fmtDate(S.pos.edital.prova) + ')' : ''), materias: S.pos.edital.ementas || {}, isPos: true });
   }
   (S.raiox.editais || []).forEach(e => out.push({ id: e.id, nome: e.nome, banca: e.banca || '', materias: e.materias || {}, isPos: false }));
   return out;
@@ -8166,9 +8545,12 @@ function rxUniToggleEd(id) {
   render();
 }
 
-function rxRenderAllTopicsForEd(edId, ed, mats, crossEds) {
-  const qNorm = rxNorm(UI.rxEdQ || '');
-  const stF = UI.rxEdSt || 'all';
+function rxRenderAllTopicsForEd(edId, ed, mats, crossEds, uiPfx) {
+  const kQ = (uiPfx || 'rxEd') + 'Q';
+  const kSt = (uiPfx || 'rxEd') + 'St';
+  const kLim = (uiPfx || 'rxEd') + 'Lim';
+  const qNorm = rxNorm(UI[kQ] || '');
+  const stF = UI[kSt] || 'all';
   const flat = [];
   let cDom = 0, cBom = 0, cMal = 0, cVisto = 0, cPouco = 0, cNv = 0;
 
@@ -8187,14 +8569,25 @@ function rxRenderAllTopicsForEd(edId, ed, mats, crossEds) {
       else cNv++;
 
       if (qNorm && !rxNorm(it.texto).includes(qNorm) && !rxNorm(m).includes(qNorm)) continue;
-      if (stF === 'gaps' && !['nv', 'mal', 'ruim', 'pouco'].includes(k)) continue;
-      if (stF === 'vistos' && !c.cl.visto) continue;
-      if (stF === 'dom' && !['dom', 'mbom', 'otimo'].includes(k)) continue;
+      if (!rxMatchFilter(c, stF)) continue;
       flat.push({ m, idx, it, c });
     }
   }
 
-  const lim = UI.rxEdLim || 80;
+  const kSort = (uiPfx || 'rxEd') + 'Sort';
+  const defaultUrg = (stF === 'faltam' || stF === 'gaps' || stF === 'mal');
+  const sortMode = UI[kSort] || (defaultUrg ? 'urg' : 'az');
+  if (sortMode === 'urg') {
+    const rk = { mal: 0, ruim: 1, pouco: 2, nv: 3, visto: 4, med: 5, bom: 6, mbom: 7, otimo: 8, dom: 9 };
+    flat.sort((a, b) => {
+      const ra = rk[a.c.cl.k] ?? 5, rb = rk[b.c.cl.k] ?? 5;
+      if (ra !== rb) return ra - rb;
+      if (a.c.pct != null && b.c.pct != null && a.c.pct !== b.c.pct) return a.c.pct - b.c.pct;
+      if (b.c.stars !== a.c.stars) return b.c.stars - a.c.stars;
+      return a.m.localeCompare(b.m, 'pt-BR');
+    });
+  }
+  const lim = UI[kLim] || 80;
   const page = flat.slice(0, lim);
   const rowsHtml = page.map(({ m, idx, it, c }) => {
     const starsHtml = `<span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades; clique de novo para zerar">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${c.stars === n ? 0 : n})">★</button>`).join('')}</span>`;
@@ -8229,23 +8622,40 @@ function rxRenderAllTopicsForEd(edId, ed, mats, crossEds) {
 
   const moreHtml = flat.length > lim
     ? `<div style="display:flex;justify-content:center;gap:8px;margin-top:12px">
-        <button type="button" class="btn-sec" onclick="UI.rxEdLim=${lim + 100};rxRenderKeepScroll()">Mostrar mais (+100 de ${flat.length - lim} restantes)</button>
-        <button type="button" class="btn-sec" onclick="UI.rxEdLim=${flat.length};rxRenderKeepScroll()">Ver todos (${flat.length})</button>
+        <button type="button" class="btn-sec" onclick="UI.${kLim}=${lim + 100};rxRenderKeepScroll()">Mostrar mais (+100 de ${flat.length - lim} restantes)</button>
+        <button type="button" class="btn-sec" onclick="UI.${kLim}=${flat.length};rxRenderKeepScroll()">Ver todos (${flat.length})</button>
       </div>`
     : '';
 
+  const cFalta = cNv + cPouco;
+  const totAll = cDom + cBom + cMal + cVisto + cFalta;
+  const fBtn = (k, lbl, n) => `<button type="button" class="as-pill ${stF === k ? 'on' : ''}" onclick="UI.${kSt}='${k}';UI.${kSort}='';UI.${kLim}=80;render()">${lbl}${n != null ? ` <b>${n}</b>` : ''}</button>`;
+  const stNames = { faltam: '⚠️ Falta atacar (Vou mal + Não vistos + <10Q)', nv: '⬜ Somente Não vistos', pouco: '📉 Somente <10Q no TEC', mal: '🔴 Vou mal / Ruim', med: '🟡 Bom / Médio', dom: '🟢 Domínio', visto: '👁️ Visto' };
+  const activeStrip = (stF !== 'all' || qNorm)
+    ? `<div class="rx-info-strip" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;padding:6px 11px">
+        <span>🔎 Exibindo <b>${flat.length} de ${totAll}</b> tópico(s)${stF !== 'all' ? ` · filtro: <b>${stNames[stF] || stF}</b>` : ''}${qNorm ? ` · busca: <b>"${esc(UI[kQ])}"</b>` : ''}${sortMode === 'urg' ? ' · <i>pior desempenho primeiro</i>' : ''}</span>
+        <div style="display:flex;gap:6px;align-items:center">
+          <button type="button" class="btn-sec" style="padding:3px 8px;font-size:.73rem" onclick="UI.${kSort}='${sortMode === 'urg' ? 'az' : 'urg'}';render()">${sortMode === 'urg' ? '⇅ Ordem: Pior primeiro' : '⇅ Ordem: A–Z'}</button>
+          <button type="button" class="btn-sec" style="padding:3px 8px;font-size:.73rem" onclick="UI.${kSt}='all';UI.${kQ}='';UI.${kSort}='';UI.${kLim}=80;render()">✕ Limpar</button>
+        </div>
+      </div>`
+    : `<div style="display:flex;justify-content:flex-end;margin:-4px 0 8px">
+        <button type="button" class="btn-sec" style="padding:3px 9px;font-size:.73rem" onclick="UI.${kSort}='${sortMode === 'urg' ? 'az' : 'urg'}';render()">${sortMode === 'urg' ? '⇅ Ordenado: Pior % primeiro' : '⇅ Ordenar por pior % primeiro'}</button>
+      </div>`;
   return `<div class="rx-search-row">
-    <input class="cell" placeholder="🔎 Filtrar tópico ou matéria…" value="${esc(UI.rxEdQ || '')}" oninput="UI.rxEdQ=this.value;UI.rxEdLim=80;UI.focusFk='rxEdQ';render()" data-fk="rxEdQ">
+    <input class="cell" placeholder="🔎 Filtrar tópico ou matéria…" value="${esc(UI[kQ] || '')}" oninput="UI.${kQ}=this.value;UI.${kLim}=80;UI.focusFk='${kQ}';render()" data-fk="${kQ}">
     <div class="as-pills">
-      <button type="button" class="as-pill ${stF === 'all' ? 'on' : ''}" onclick="UI.rxEdSt='all';UI.rxEdLim=80;render()">Todos</button>
-      <button type="button" class="as-pill ${stF === 'gaps' ? 'on' : ''}" onclick="UI.rxEdSt='gaps';UI.rxEdLim=80;render()">🔴 Gaps <b>${cNv + cMal + cPouco}</b></button>
-      <button type="button" class="as-pill ${stF === 'vistos' ? 'on' : ''}" onclick="UI.rxEdSt='vistos';UI.rxEdLim=80;render()">👁️ Vistos <b>${cDom + cBom + cMal + cVisto}</b></button>
-      <button type="button" class="as-pill ${stF === 'dom' ? 'on' : ''}" onclick="UI.rxEdSt='dom';UI.rxEdLim=80;render()">🟢 Domínio <b>${cDom}</b></button>
-    </div>
-    <div style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-      <span class="pill g">${cDom} domínio</span><span class="pill y">${cBom} bom/méd.</span><span class="pill r">${cMal} ruim/mal</span>${cVisto ? `<span class="pill visto">${cVisto} visto</span>` : ''}<span class="pill n">${cNv} não visto(s)</span>
+      ${fBtn('all', 'Todos', totAll)}
+      ${fBtn('nv', '⬜ Não vistos', cNv)}
+      ${cPouco ? fBtn('pouco', '📉 <10Q', cPouco) : ''}
+      ${fBtn('mal', '🔴 Vou mal / Ruim', cMal)}
+      ${fBtn('med', '🟡 Bom / Médio', cBom)}
+      ${fBtn('dom', '🟢 Domínio', cDom)}
+      ${cVisto ? fBtn('visto', '👁️ Visto', cVisto) : ''}
+      ${fBtn('faltam', '⚠️ Falta atacar', cFalta + cMal)}
     </div>
   </div>
+  ${activeStrip}
   ${rowsHtml || '<div class="empty" style="padding:18px">Nenhum tópico encontrado neste filtro.</div>'}
   ${moreHtml}`;
 }
@@ -8328,6 +8738,7 @@ function rxTabEditais() {
     });
 
     const f = UI.rxUniFilt || 'all';
+    const uSt = UI.rxUniSt || 'all';
     const qNorm = rxNorm(UI.rxUniQ || '');
     const shown = clusters.filter(cl => {
       const presIds = Object.keys(cl.present);
@@ -8335,6 +8746,7 @@ function rxTabEditais() {
       if (f === 'diff' && presIds.length >= selEds.length) return false;
       if (f === 'gaps' && !['nv', 'mal', 'ruim', 'pouco'].includes(cl.tec.cl.k)) return false;
       if (f.startsWith('only:')) { const id = f.slice(5); if (presIds.length !== 1 || presIds[0] !== id) return false; }
+      if (uSt !== 'all' && !rxMatchFilter(cl.tec, uSt)) return false;
       if (qNorm && !rxNorm(cl.label).includes(qNorm) && !rxNorm(cl.mat).includes(qNorm)) return false;
       return true;
     }).sort((a, b) => Object.keys(b.present).length - Object.keys(a.present).length || a.mat.localeCompare(b.mat, 'pt-BR') || a.label.localeCompare(b.label, 'pt-BR'));
@@ -8440,13 +8852,13 @@ function rxTabEditais() {
           <button type="button" class="as-pill ${f === 'gaps' ? 'on' : ''}" onclick="UI.rxUniFilt='gaps';UI.rxUniLim=80;render()">🔴 Gaps <b>${cntGaps}</b></button>
         </div>
         <div style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;align-items:center">
-          <span class="pill g">${cntDom} domínio</span>
-          <span class="pill y">${cntBom} bom/méd.</span>
-          <span class="pill r">${cntRuim} ruim/mal</span>
-          ${cntVisto ? `<span class="pill visto">${cntVisto} visto</span>` : ''}
-          ${cntPouco ? `<span class="pill pouco">${cntPouco} &lt;10Q</span>` : ''}
-          <span class="pill n">${cntNv} não visto(s)</span>
-          <span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span><span style="font-size:.76rem;color:var(--text-muted);margin-left:6px;display:inline-flex;align-items:center"><b style="color:#f59e0b;margin-right:3px">★</b> Incidência<span class="qm" data-tip="${RX_STARS_TIP}">?</span></span>
+          <button type="button" class="as-pill ${uSt === 'nv' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='nv'?'all':'nv');UI.rxUniLim=80;render()" title="Filtrar somente Não vistos">⬜ Não vistos <b>${cntNv}</b></button>
+          ${cntPouco ? `<button type="button" class="as-pill ${uSt === 'pouco' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='pouco'?'all':'pouco');UI.rxUniLim=80;render()" title="Filtrar somente <10Q">📉 &lt;10Q <b>${cntPouco}</b></button>` : ''}
+          <button type="button" class="as-pill ${uSt === 'mal' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='mal'?'all':'mal');UI.rxUniLim=80;render()" title="Filtrar somente Vou mal / Ruim">🔴 Mal/Ruim <b>${cntRuim}</b></button>
+          <button type="button" class="as-pill ${uSt === 'med' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='med'?'all':'med');UI.rxUniLim=80;render()" title="Filtrar somente Bom / Médio">🟡 Bom/Méd. <b>${cntBom}</b></button>
+          <button type="button" class="as-pill ${uSt === 'dom' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='dom'?'all':'dom');UI.rxUniLim=80;render()" title="Filtrar somente Domínio">🟢 Domínio <b>${cntDom}</b></button>
+          ${cntVisto ? `<button type="button" class="as-pill ${uSt === 'visto' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='visto'?'all':'visto');UI.rxUniLim=80;render()">👁️ Visto <b>${cntVisto}</b></button>` : ''}
+          <span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span><span style="font-size:.76rem;color:var(--text-muted);margin-left:4px;display:inline-flex;align-items:center"><b style="color:#f59e0b;margin-right:3px">★</b><span class="qm" data-tip="${RX_STARS_TIP}">?</span></span>
         </div>
       </div>
       ${uniRowsHtml || '<div class="empty" style="padding:20px">Nenhum tópico encontrado neste filtro.</div>'}
@@ -8483,13 +8895,22 @@ function rxTabEditais() {
   const topicsBody = !mats.length
     ? '<div class="empty" style="padding:22px">Nenhuma ementa colada neste edital ainda. Use o botão <b>📋 Copiar prompt p/ IA</b> acima e cole a resposta!</div>'
     : (activeMs
-      ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px">
-          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="pill g">${activeMs.bons} domínio</span><span class="pill y">${activeMs.med} bom/méd.</span><span class="pill r">${activeMs.mal} ruim/mal</span>${activeMs.visto ? `<span class="pill visto">${activeMs.visto} visto</span>` : ''}${activeMs.pouco ? `<span class="pill pouco">${activeMs.pouco} &lt;10Q</span>` : ''}<span class="pill n">${activeMs.gaps} não visto(s)</span><span style="font-size:.76rem;color:var(--text-muted);margin-left:4px;display:inline-flex;align-items:center">Ruim · Bom · Domínio<span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span><span style="font-size:.76rem;color:var(--text-muted);margin-left:6px;display:inline-flex;align-items:center"><b style="color:#f59e0b;margin-right:3px">★</b> Incidência<span class="qm" data-tip="${RX_STARS_TIP}">?</span></span></span></div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap">
-            <button type="button" class="btn-sec" style="font-size:.76rem" data-m="${esc(UI.rxEdMat)}" onclick="rxRenameMat('${esc(cur.id)}',this.dataset.m)">✏️ Renomear matéria</button>
-            <button type="button" class="btn-sec" style="font-size:.76rem" data-m="${esc(UI.rxEdMat)}" onclick="rxClearMat('${esc(cur.id)}',this.dataset.m)">🗑️ Excluir esta matéria</button>
+      ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <div class="as-pills">
+            <button type="button" class="as-pill ${(UI.rxEdSt || 'all') === 'all' ? 'on' : ''}" onclick="UI.rxEdSt='all';render()">Todos <b>${activeMs.tot}</b></button>
+            <button type="button" class="as-pill ${UI.rxEdSt === 'nv' ? 'on' : ''}" onclick="UI.rxEdSt='nv';render()">⬜ Não vistos <b>${activeMs.gaps}</b></button>
+            ${activeMs.pouco ? `<button type="button" class="as-pill ${UI.rxEdSt === 'pouco' ? 'on' : ''}" onclick="UI.rxEdSt='pouco';render()">📉 &lt;10Q <b>${activeMs.pouco}</b></button>` : ''}
+            <button type="button" class="as-pill ${UI.rxEdSt === 'mal' ? 'on' : ''}" onclick="UI.rxEdSt='mal';render()">🔴 Vou mal / Ruim <b>${activeMs.mal}</b></button>
+            <button type="button" class="as-pill ${UI.rxEdSt === 'med' ? 'on' : ''}" onclick="UI.rxEdSt='med';render()">🟡 Bom / Médio <b>${activeMs.med}</b></button>
+            <button type="button" class="as-pill ${UI.rxEdSt === 'dom' ? 'on' : ''}" onclick="UI.rxEdSt='dom';render()">🟢 Domínio <b>${activeMs.bons}</b></button>
+            ${activeMs.visto ? `<button type="button" class="as-pill ${UI.rxEdSt === 'visto' ? 'on' : ''}" onclick="UI.rxEdSt='visto';render()">👁️ Visto <b>${activeMs.visto}</b></button>` : ''}
           </div>
-        </div>${rxRenderTopicList(cur.id, UI.rxEdMat, cur.materias[UI.rxEdMat], edsWithTopics)}`
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span style="font-size:.75rem;color:var(--text-muted);display:inline-flex;align-items:center">Ruim · Bom · Domínio<span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span><span style="margin-left:6px;display:inline-flex;align-items:center"><b style="color:#f59e0b;margin-right:3px">★</b><span class="qm" data-tip="${RX_STARS_TIP}">?</span></span></span>
+            <button type="button" class="btn-sec" style="font-size:.76rem" data-m="${esc(UI.rxEdMat)}" onclick="rxRenameMat('${esc(cur.id)}',this.dataset.m)">✏️ Renomear</button>
+            <button type="button" class="btn-sec" style="font-size:.76rem" data-m="${esc(UI.rxEdMat)}" onclick="rxClearMat('${esc(cur.id)}',this.dataset.m)">🗑️ Excluir</button>
+          </div>
+        </div>${rxRenderTopicList(cur.id, UI.rxEdMat, cur.materias[UI.rxEdMat], edsWithTopics, { stF: UI.rxEdSt || 'all', q: UI.rxEdQ || '' })}`
       : rxRenderAllTopicsForEd(cur.id, cur, mats, edsWithTopics));
 
   return `<div class="card">
