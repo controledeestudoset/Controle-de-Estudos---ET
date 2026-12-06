@@ -957,8 +957,31 @@ html[data-mode=light] .rx-cross-only{color:#b45309}
 @keyframes rxFlashAnim{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--primary) 65%,transparent);background:color-mix(in srgb,var(--primary) 14%,transparent)}100%{box-shadow:0 0 0 12px transparent;background:transparent}}
 .rx-flash{animation:rxFlashAnim .95s ease-out;border-radius:12px}
 .as-ed-btn.on{border-color:var(--primary);color:var(--primary);background:color-mix(in srgb,var(--primary) 14%,var(--bg-input));font-weight:700}
+.rxt-tree-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;margin-bottom:10px;border-radius:12px;background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 80%,transparent)}
+.rxt-tree-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rxt-wrap{position:relative;border-radius:14px;overflow:hidden;border:1px solid color-mix(in srgb,var(--border) 85%,transparent);background:radial-gradient(circle at 22% 28%,color-mix(in srgb,var(--accent) 8%,var(--bg-input)) 0%,var(--bg-main) 88%);height:630px;user-select:none}
+.rxt-wrap.full{position:fixed;inset:12px;height:auto;z-index:950;box-shadow:0 24px 70px rgba(0,0,0,.78);border-color:color-mix(in srgb,var(--primary) 55%,var(--border))}
+.rxt-canvas{display:block;width:100%;height:100%;cursor:grab}
+.rxt-canvas.drag{cursor:grabbing}
+.rxt-canvas.ptr{cursor:pointer}
+.rxt-tl{position:absolute;top:12px;left:12px;display:flex;gap:8px;align-items:center;z-index:3}
+.rxt-exp-btn{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--primary),var(--accent));color:var(--on-primary);border:none;padding:7px 14px;border-radius:10px;font-size:.8rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.38);transition:transform .14s,filter .14s}
+.rxt-exp-btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.rxt-wrap.full .rxt-exp-btn{background:var(--bg-card);color:var(--text-main);border:1.5px solid var(--accent)}
+.rxt-leg{position:absolute;top:12px;right:12px;display:flex;gap:10px;flex-wrap:wrap;z-index:3;background:color-mix(in srgb,var(--bg-card) 88%,transparent);backdrop-filter:blur(6px);border:1px solid color-mix(in srgb,var(--border) 80%,transparent);border-radius:10px;padding:6px 11px;font-size:.73rem;color:var(--text-soft)}
+.rxt-leg span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.rxt-leg i{display:inline-block;width:9px;height:9px;border-radius:50%}
+.rxt-zoom{position:absolute;right:12px;bottom:12px;display:inline-flex;align-items:center;gap:4px;z-index:3;background:color-mix(in srgb,var(--bg-card) 92%,transparent);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--border) 85%,transparent);border-radius:11px;padding:5px 7px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.rxt-zoom .ng-cbtn{padding:5px 9px;font-size:.75rem;border-radius:7px}
+.rxt-info{position:absolute;left:12px;bottom:12px;width:min(380px,calc(100% - 24px));max-height:220px;overflow-y:auto;background:color-mix(in srgb,var(--bg-card) 96%,transparent);backdrop-filter:blur(12px);border:1.5px solid color-mix(in srgb,var(--accent) 55%,var(--border));border-radius:12px;padding:10px 13px;z-index:4;font-size:.8rem;display:none;box-shadow:0 14px 36px rgba(0,0,0,.55)}
+.rxt-info.on{display:block}
+.rxt-info h4{margin:0 0 4px;font-size:.9rem;line-height:1.3;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rxt-tip{position:absolute;left:12px;bottom:12px;z-index:2;font-size:.72rem;color:var(--text-muted);background:color-mix(in srgb,var(--bg-card) 82%,transparent);backdrop-filter:blur(4px);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:8px;padding:5px 10px;pointer-events:none;transition:opacity .15s}
+.rxt-wrap.has-sel .rxt-tip{opacity:0}
+@media(max-width:760px){.rxt-leg,.rxt-tip{display:none}.rxt-wrap{height:520px}}
 .rx-ai-pre{margin-top:8px;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:.74rem;line-height:1.45;white-space:pre-wrap;color:var(--text-soft);max-height:210px;overflow-y:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 
+@media(max-width:920px){div:has(>.orb-grid.orb3){grid-template-columns:1fr!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
 <div id="lockScreen" class="lock-overlay" style="display:flex;">
@@ -1530,10 +1553,14 @@ function donut(items) {
   }).join('');
   return `<div style="display:flex;gap:20px;align-items:center;flex-wrap:wrap"><div class="orb-seg-wrap"><svg viewBox="0 0 128 128"><circle r="${R}" cx="64" cy="64" fill="none" stroke="var(--border)" stroke-width="11" opacity=".35"/>${arcs}</svg><div class="orb-seg-in"><div class="orb-seg-val">${fmt(tot, 0)}h</div><div class="orb-seg-sub">total</div></div></div><div class="legend" style="flex-direction:column;margin:0;gap:7px">${items.map((it, k) => `<span><i style="background:${PAL[k % PAL.length]}"></i><b>${esc(it.l)}</b> — ${fmt(it.v, 1)}h <small style="color:var(--text-muted)">(${fmt(it.v / tot * 100, 0)}%)</small></span>`).join('')}</div></div>`;
 }
-function barChart(items, unit = 'h') {
-  if (!items.length || !items.some(i => i.v > 0)) return '<div class="empty" style="padding:22px">Sem dados ainda.</div>';
-  const W = 560, H = 190, L = 34, B = 26, T = 12, max = Math.max(...items.map(i => i.v)) || 1, bw = (W - L - 8) / items.length;
-  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${[0, .5, 1].map(f => `<line x1="${L}" x2="${W - 4}" y1="${T + (H - T - B) * (1 - f)}" y2="${T + (H - T - B) * (1 - f)}" stroke="var(--border)" stroke-width=".6"/><text x="${L - 5}" y="${T + (H - T - B) * (1 - f) + 3}" text-anchor="end">${fmt(max * f, 0)}${unit}</text>`).join('')}${items.map((it, i) => { const h = (H - T - B) * it.v / max; return `<rect x="${L + i * bw + 5}" y="${H - B - h}" width="${bw - 10}" height="${h}" rx="3" fill="#10b981"><title>${esc(it.l)}: ${fmt(it.v, 1)}${unit}</title></rect><text x="${L + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(it.l)}</text>`; }).join('')}</svg>`;
+function barChart(items, unit = 'h', refVal = 0) {
+  if (!items.length || (!items.some(i => i.v > 0) && !(refVal > 0))) return '<div class="empty" style="padding:22px">Sem dados ainda.</div>';
+  const W = 560, H = 190, L = 34, B = 26, T = 12, max = Math.max(...items.map(i => i.v), refVal || 0) || 1, bw = (W - L - 8) / items.length;
+  const refY = refVal > 0 ? T + (H - T - B) * (1 - refVal / max) : 0;
+  const refLine = refVal > 0
+    ? `<line x1="${L}" x2="${W - 4}" y1="${refY.toFixed(1)}" y2="${refY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5 3"/><text x="${W - 6}" y="${Math.max(T + 9, refY - 4).toFixed(1)}" text-anchor="end" fill="#f59e0b" font-size="9.5" font-weight="700">Meta ${fmt(refVal, 1)}${unit}</text>`
+    : '';
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}">${[0, .5, 1].map(f => `<line x1="${L}" x2="${W - 4}" y1="${T + (H - T - B) * (1 - f)}" y2="${T + (H - T - B) * (1 - f)}" stroke="var(--border)" stroke-width=".6"/><text x="${L - 5}" y="${T + (H - T - B) * (1 - f) + 3}" text-anchor="end">${fmt(max * f, 0)}${unit}</text>`).join('')}${items.map((it, i) => { const h = (H - T - B) * it.v / max; const fillCol = refVal > 0 ? (it.v >= refVal ? '#10b981' : '#38bdf8') : '#10b981'; return `<rect x="${L + i * bw + 5}" y="${H - B - h}" width="${bw - 10}" height="${h}" rx="3" fill="${fillCol}"><title>${esc(it.l)}: ${fmt(it.v, 1)}${unit}${refVal > 0 ? (it.v >= refVal ? ' (bateu a meta)' : ' (abaixo da meta)') : ''}</title></rect><text x="${L + i * bw + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(it.l)}</text>`; }).join('')}${refLine}</svg>`;
 }
 /* ================= IMPORTAÇÃO DE PLANILHAS EXCEL (.xlsx) =================
    Usa a biblioteca SheetJS (carregada por CDN no <head>). Os "parsers" trabalham
@@ -1819,7 +1846,12 @@ function closeHelp() {
   if (d) { d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
   if (bg) bg.classList.remove('open');
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeHelp(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    if (UI.rxTreeFull) { UI.rxTreeFull = false; render(); }
+    closeHelp();
+  }
+});
 
 function openHelpKey(key) {
   const H = {
@@ -1903,6 +1935,13 @@ function openHelpKey(key) {
         <li><b>Ciclo de Matérias:</b> só a ordem da fila, super flexível com imprevistos.</li>
         <li><b>Rígido:</b> dia e ordem fixos na grade semanal (use blocos de <i>Folga</i> para imprevistos).</li>
         <li><b>Híbrido:</b> grade fixa para Estudo Novo + blocos flexíveis de <i>Estudo Sólido</i> para as matérias já concluídas.</li>
+      </ul>
+      <h4>⭐ Sinergia automática no Pós-edital</h4>
+      <ul>
+        <li><b>Ordenar pelo Dossiê:</b> reordena a fila priorizando matérias da Zona Crítica (maior peso/risco e discursiva), mantendo você livre para personalizar.</li>
+        <li><b>Tópico #1 prioritário:</b> se houver ementa cadastrada, cada card de Hoje mostra o tópico mais crítico para estudar com um clique.</li>
+        <li><b>Termômetro Novo × Revisão:</b> na aba <i>Semana</i>, compara suas horas reais com a divisão definida na Estimativa de Tempo.</li>
+        <li><b>Modo Reta Final (≤ 21 dias):</b> sugere blocos de Ciclo de Erros e Revisão Teórica focados nos pontos críticos (pode ser desativado).</li>
       </ul>
       <h4>🎯 Diretrizes recomendadas</h4>
       <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana, sem colocar matérias parecidas (“primos”) coladas no mesmo dia, e faça reavaliações semanais.</p>`],
@@ -2407,6 +2446,74 @@ function dsBoxPlot() {
     </details>
   </div>`;
 }
+
+function dsRadarChart(items, mode) {
+  if (!items || items.length < 3) {
+    return `<div class="empty" style="padding:24px;border:none">Precisa de pelo menos 3 matérias com horas ou questões para desenhar a teia.</div>`;
+  }
+  const W = 360, H = 260, cx = 180, cy = 132, R = 96;
+  const n = items.length;
+  const angle = i => (Math.PI * 2 / n) * i - Math.PI / 2;
+
+  /* Níveis concêntricos (teia) */
+  const rings = [0.25, 0.50, 0.75, 1.0].map(lvl => {
+    const pts = [];
+    for (let i = 0; i < n; i++) {
+      const a = angle(i);
+      pts.push(`${(cx + Math.cos(a) * R * lvl).toFixed(1)},${(cy + Math.sin(a) * R * lvl).toFixed(1)}`);
+    }
+    const isOuter = lvl === 1.0;
+    return `<polygon points="${pts.join(' ')}" fill="none" stroke="var(--border)" stroke-width="${isOuter ? '1.4' : '0.8'}" opacity="${isOuter ? '0.75' : '0.45'}" stroke-dasharray="${isOuter ? 'none' : '3 3'}"/>`;
+  }).join('');
+
+  /* Eixos radiais */
+  const axes = items.map((it, i) => {
+    const a = angle(i);
+    const x = cx + Math.cos(a) * R, y = cy + Math.sin(a) * R;
+    return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-width="0.8" opacity="0.5"/>`;
+  }).join('');
+
+  /* Polígono de dados */
+  const dataPts = [];
+  const vertexNodes = [];
+  items.forEach((it, i) => {
+    const a = angle(i);
+    const valRatio = Math.max(0.04, Math.min(1.15, (it.val || 0) / 100));
+    const vx = cx + Math.cos(a) * (R * Math.min(1.0, valRatio));
+    const vy = cy + Math.sin(a) * (R * Math.min(1.0, valRatio));
+    dataPts.push(`${vx.toFixed(1)},${vy.toFixed(1)}`);
+
+    /* Rótulo externo */
+    const lx = cx + Math.cos(a) * (R + 18);
+    const ly = cy + Math.sin(a) * (R + 18);
+    const anchor = Math.abs(Math.cos(a)) < 0.25 ? 'middle' : (Math.cos(a) > 0 ? 'start' : 'end');
+    const shortName = it.lbl.length > 14 ? it.lbl.slice(0, 13) + '…' : it.lbl;
+
+    const tip = `${it.lbl}\n${it.tipVal}`;
+    vertexNodes.push(`<g>
+      <title>${esc(tip)}</title>
+      <circle cx="${vx.toFixed(1)}" cy="${vy.toFixed(1)}" r="4" fill="${it.color || 'var(--accent)'}" stroke="#fff" stroke-width="1.5" style="cursor:pointer"/>
+      <text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" text-anchor="${anchor}" font-size="9.5" font-weight="600" fill="var(--text-soft)" style="user-select:none">${esc(shortName)}</text>
+    </g>`);
+  });
+
+  const polyPts = dataPts.join(' ');
+  const polyColor = mode === 'horas' ? '#38bdf8' : '#10b981';
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-width:390px;height:auto;display:block;margin:0 auto">
+    <defs>
+      <radialGradient id="radarGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="${polyColor}" stop-opacity="0.38"/>
+        <stop offset="100%" stop-color="${polyColor}" stop-opacity="0.08"/>
+      </radialGradient>
+    </defs>
+    ${rings}
+    ${axes}
+    <polygon points="${polyPts}" fill="url(#radarGrad)" stroke="${polyColor}" stroke-width="2.4" stroke-linejoin="round"/>
+    ${vertexNodes.join('')}
+  </svg>`;
+}
+
 function pageDesempenho() {
   const per = UI.dsPer || 'mes', [a, b, pa, pb] = dsRange(per), cur = dsAgg(a, b);
   const ev = evolucao(), q = questoesMat(), qT = Object.values(q).reduce((s, x) => s + x.q, 0), aT = Object.values(q).reduce((s, x) => s + x.a, 0);
@@ -2458,11 +2565,60 @@ function pageDesempenho() {
   const qPct = qT ? Math.min(100, (cur.q / qT) * 100) : 0;
   const aPct = aulasT ? Math.min(100, aulasE / aulasT * 100) : 0;
 
+  /* Dados para o Radar ao lado dos Orbes */
+  const rMode = UI.dsRadarMode || 'horas';
+  const perMult = per === 'hoje' ? (1 / 7) : per === 'sem' ? 1 : per === 'mes' ? 4.3 : per === '90' ? 12.8 : Math.max(1, (span || 7) / 7);
+  const planMap = {};
+  planMaterias().forEach(pm => { planMap[normA(pm.m)] = num(pm.def); });
+  const radarMats = (S.fase === 'pos' ? S.pos.edital.rows : S.controle.ciclo.rows).filter(r => r.materia).slice(0, 8);
+  const fallbackMats = radarMats.length >= 3 ? radarMats : rows.slice(0, 8).map(x => ({ materia: x.m }));
+  const radarItems = fallbackMats.map(rm => {
+    const m = rm.materia;
+    const g = dsAgg(a, b, m);
+    if (rMode === 'horas') {
+      const hReal = g.min / 60;
+      /* Meta semanal da matéria (Pré ou Pós-edital) escalada pelo período selecionado */
+      const semMeta = planMap[normA(m)] || 3;
+      const defH = semMeta * perMult;
+      const ratio = defH > 0 ? (hReal / defH) * 100 : (hReal > 0 ? 100 : 0);
+      return {
+        lbl: m,
+        val: ratio,
+        color: ratio >= 90 ? 'var(--ok)' : ratio >= 50 ? 'var(--warning)' : 'var(--danger)',
+        tipVal: `${fmtH(hReal)} estudadas / ${fmt(defH, 1)}h meta (${perL}) — ${Math.round(ratio)}%`
+      };
+    } else {
+      const p = g.q ? (g.ac / g.q * 100) : null;
+      return {
+        lbl: m,
+        val: p != null ? p : 0,
+        color: p != null ? pctCol(p) : '#64748b',
+        tipVal: p != null ? `${fmt(p, 0)}% de acerto (${g.ac}/${g.q}Q)` : 'Sem questões no período'
+      };
+    }
+  }).filter(Boolean);
   return `<div class="container">${head('Desempenho', 'Fase atual: <b>' + (S.fase === 'pos' ? 'Pós-edital' : 'Pré-edital') + '</b> · indicadores de horas, questões, constância e evolução.', `<div class="mode-sw" style="margin:0">${DS_PER.map(([k, l]) => `<button class="${k === per ? 'on' : ''}" onclick="UI.dsPer='${k}';render()">${l}</button>`).join('')}</div>`, 'desempenho')}
-  <div class="orb-grid orb3">
-    ${orbCard({ title: 'Aproveitamento', val: pc == null ? '—' : fmt(pc, 0) + '%', sub: cur.q ? `${fmt(cur.ac, 0)}/${fmt(cur.q, 0)} questões` : 'sem questões', pct: pc || 0, color: pc == null ? '#64748b' : pctCol(pc), footer: `<span class="pill ${nivel[1]}">${nivel[0]}</span>${per !== 'tudo' && qT ? ` <span style="margin-left:4px">· total: ${fmt(qT, 0)}Q</span>` : ''}` })}
-    ${orbCard({ title: 'Horas líquidas', val: fmtH(cur.min / 60), sub: hMetaPer ? `meta ${fmt(hMetaPer, 0)}h` : `${ev.serie.length} dias`, pct: hPct, color: '#38bdf8', footer: hMetaPer ? `${Math.round(hPct)}% da meta (${perL})` : `total acumulado` })}
-    ${orbCard({ title: S.fase === 'pos' ? 'Progresso no edital' : 'Progresso nas matérias', val: aulasT ? Math.round(aPct) + '%' : '—', sub: aulasT ? `${aulasE}/${aulasT} aulas` : 'sem aulas', pct: aPct, color: '#10b981', footer: aulasT ? `${Math.max(0, aulasT - aulasE)} aula(s) restante(s)` : 'cadastre aulas/assuntos' })}
+  <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(290px,1fr);gap:14px;margin-bottom:16px;align-items:stretch">
+    <div class="orb-grid orb3" style="margin-bottom:0">
+      ${orbCard({ title: 'Aproveitamento', val: pc == null ? '—' : fmt(pc, 0) + '%', sub: cur.q ? `${fmt(cur.ac, 0)}/${fmt(cur.q, 0)} questões` : 'sem questões', pct: pc || 0, color: pc == null ? '#64748b' : pctCol(pc), footer: `<span class="pill ${nivel[1]}">${nivel[0]}</span>${per !== 'tudo' && qT ? ` <span style="margin-left:4px">· total: ${fmt(qT, 0)}Q</span>` : ''}` })}
+      ${orbCard({ title: 'Horas líquidas', val: fmtH(cur.min / 60), sub: hMetaPer ? `meta ${fmt(hMetaPer, 0)}h` : `${ev.serie.length} dias`, pct: hPct, color: '#38bdf8', footer: hMetaPer ? `${Math.round(hPct)}% da meta (${perL})` : `total acumulado` })}
+      ${orbCard({ title: S.fase === 'pos' ? 'Progresso no edital' : 'Progresso nas matérias', val: aulasT ? Math.round(aPct) + '%' : '—', sub: aulasT ? `${aulasE}/${aulasT} aulas` : 'sem aulas', pct: aPct, color: '#10b981', footer: aulasT ? `${Math.max(0, aulasT - aulasE)} aula(s) restante(s)` : 'cadastre aulas/assuntos' })}
+    </div>
+    <div class="card" style="margin-bottom:0;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+        <div style="font-weight:700;font-size:.84rem;color:var(--text-main);display:flex;align-items:center;gap:6px">🕸️ Teia de Equilíbrio <small style="font-weight:500;color:var(--text-muted)">· ${perL}</small></div>
+        <div class="mode-sw" style="margin:0">
+          <button type="button" class="${(UI.dsRadarMode || 'horas') === 'horas' ? 'on' : ''}" onclick="UI.dsRadarMode='horas';render()" title="Mostra se você está cumprindo a meta de horas em cada matéria">⏱️ Horas / Meta</button>
+          <button type="button" class="${UI.dsRadarMode === 'acerto' ? 'on' : ''}" onclick="UI.dsRadarMode='acerto';render()" title="Mostra seu aproveitamento (%) em cada matéria">% Acerto</button>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center">
+        ${dsRadarChart(radarItems, rMode)}
+      </div>
+      <div style="font-size:.72rem;color:var(--text-muted);text-align:center;margin-top:4px">
+        ${rMode === 'horas' ? 'Quanto mais perto da borda (100%), mais você cumpriu as horas planejadas.' : 'Pontas esticadas = alta taxa de acerto. Bicos para dentro = lacunas.'}
+      </div>
+    </div>
   </div>
   <div class="ds-sec-bar">
     <div class="ds-stat">📖 Páginas lidas: <b>${fmt(cur.pg, 0)}</b> ${per === 'tudo' ? '' : `<small>(total ${fmt(ev.pag, 0)})</small>`}</div>
@@ -3237,22 +3393,58 @@ function posEdital() {
     const mName = (r.materia || '').trim();
     const isFilled = !!(mName && (isNum(r.qtd) || isNum(r.peso) || isNum(r.dif) || isNum(r.ext) || r.prova));
     const showForm = !isFilled || !!UI.edFormOpen;
-    return `<div class="head-actions" style="margin-bottom:14px"><button class="btn-sec" onclick="UI.edSel=-1;UI.edFormOpen=false;render()">← Voltar</button><button class="btn-danger" onclick="delEdRow(${i})">🗑️ Excluir esta matéria</button></div>
-    <div class="card">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-        <h3 style="margin:0">📘 ${esc(mName || '(sem nome)')} ${r.prova ? `<span class="pill b" style="margin-left:6px">${esc(r.prova)}</span>` : ''}${hasDisc && !discTodo && r.emDisc ? `<span class="pill y" style="margin-left:4px">✍️ Discursiva</span>` : ''}</h3>
+    const pctNota = k.totalProva ? (x.rel * 100) : 0;
+
+    return `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px">
+      <button type="button" class="btn-sec" onclick="UI.edSel=-1;UI.edFormOpen=false;render()">← Voltar à lista</button>
+      <button type="button" class="btn-danger" onclick="delEdRow(${i})">🗑️ Excluir matéria</button>
+    </div>
+
+    <div class="card" style="padding:18px 22px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <h3 style="margin:0;font-size:1.22rem;letter-spacing:-.015em">📘 ${esc(mName || '(sem nome)')}</h3>
+          ${r.prova ? `<span class="pill b" style="font-size:.74rem;padding:2px 9px">${esc(r.prova)}</span>` : ''}
+          ${hasDisc && !discTodo && r.emDisc ? `<span class="pill y" style="font-size:.74rem;padding:2px 9px">✍️ Discursiva</span>` : ''}
+        </div>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-          ${!showForm && (isNum(r.dif) || isNum(r.ext) || r.status) ? `<span style="font-size:.76rem;color:var(--text-muted)">${isNum(r.dif) ? `Dif. ${r.dif}/5 · ` : ''}${isNum(r.ext) ? `${r.ext} aulas · ` : ''}${esc(r.status || 'Pendente')}</span>` : ''}
-          ${isFilled ? `<button type="button" class="btn-sec" style="padding:5px 11px;font-size:.78rem" onclick="UI.edFormOpen=${!showForm};render()">${showForm ? '▲ Minimizar edição' : '✏️ Editar matéria'}</button>` : ''}
+          <span class="pill ${r.status === 'Teoria ok' || r.status === 'Finalizada' ? 'g' : r.status === 'Iniciada' ? 'y' : 'n'}">${esc(r.status || 'Pendente')}</span>
+          ${isFilled ? `<button type="button" class="btn-sec" style="padding:5px 12px;font-size:.78rem" onclick="UI.edFormOpen=${!showForm};render()">${showForm ? '▲ Ocultar formulário' : '✏️ Editar dados'}</button>` : ''}
         </div>
       </div>
-      <div class="kpi-grid" style="margin-bottom:${showForm ? '14px' : '0'}">
-        ${kpi('Pontos na prova', fmt(x.tot, 1) + ' pts', `${fmt(x.obj, 1)} obj${x.disc ? ' + ' + fmt(x.disc, 1) + ' disc' : ''}`)}
-        ${kpi('% da nota total', fmt(x.rel * 100, 1) + '%', k.totalProva ? `de ${fmt(k.totalProva, 1)} pts totais` : 'defina questões/pesos')}
-        ${kpi('Horas / semana', mName ? fmt(x.def, 1) + 'h' : '—', isNum(r.definido) ? 'definido por você' : 'calculado pelo peso')}
-        ${kpi('Realizado', mName ? fmtH(x.real) : '—', 'vindo do Diário')}
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:${showForm ? '16px' : '4px'}">
+        <div style="background:var(--bg-input);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--border));border-radius:12px;padding:12px 14px">
+          <div style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);font-weight:700">Pontos na Prova</div>
+          <div style="font-size:1.45rem;font-weight:800;color:var(--accent);margin-top:2px">${fmt(x.tot, 1)} <small style="font-size:.78rem;color:var(--text-muted);font-weight:600">pts</small></div>
+          <div style="font-size:.72rem;color:var(--text-muted);margin-top:2px">${fmt(x.obj, 1)} obj${x.disc ? ' + ' + fmt(x.disc, 1) + ' disc' : ''}</div>
+        </div>
+
+        <div style="background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 75%,transparent);border-radius:12px;padding:12px 14px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);font-weight:700">% da Nota</span>
+            <span style="font-size:.74rem;font-weight:800;color:var(--text-main)">${fmt(pctNota, 1)}%</span>
+          </div>
+          <div style="height:7px;background:var(--border);border-radius:9999px;overflow:hidden;margin:8px 0 5px">
+            <div style="height:100%;width:${Math.min(100, pctNota).toFixed(1)}%;background:linear-gradient(90deg,var(--accent),var(--primary));border-radius:9999px"></div>
+          </div>
+          <div style="font-size:.72rem;color:var(--text-muted)">${k.totalProva ? `de ${fmt(k.totalProva, 1)} pts totais` : 'defina questões/pesos'}</div>
+        </div>
+
+        <div style="background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 75%,transparent);border-radius:12px;padding:12px 14px">
+          <div style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);font-weight:700">Meta Semanal</div>
+          <div style="font-size:1.45rem;font-weight:800;color:var(--primary);margin-top:2px">${mName ? fmt(x.def, 1) + 'h' : '—'}</div>
+          <div style="font-size:.72rem;color:var(--text-muted);margin-top:2px">${isNum(r.definido) ? 'definido manualmente' : 'calculado pelo peso'}</div>
+        </div>
+
+        <div style="background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 75%,transparent);border-radius:12px;padding:12px 14px">
+          <div style="font-size:.69rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);font-weight:700">Estudado</div>
+          <div style="font-size:1.45rem;font-weight:800;color:var(--text-main);margin-top:2px">${mName ? fmtH(x.real) : '—'}</div>
+          <div style="font-size:.72rem;color:var(--text-muted);margin-top:2px">registrado no Diário</div>
+        </div>
       </div>
-      ${showForm ? `<div style="padding-top:12px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)">
+
+      ${showForm ? `<div style="padding-top:14px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)">
         ${fg('Nome da matéria', IN(p + '.materia', { list: true, h: 'mat' }))}
         <h3 style="margin-top:14px">Estrutura na Prova</h3>
         <div class="ed-grid">
@@ -3269,7 +3461,7 @@ function posEdital() {
           ${fg('Horas por semana (vazio = auto)', NIN(p + '.definido', { ph: mName ? fmt(x.sug, 1) + 'h (auto)' : '' }))}
           ${fg('Situação', SEL(p + '.status', STATUS, { blank: false }))}
         </div>
-        <div class="head-actions" style="margin-top:14px"><button class="btn-primary btn-big" onclick="edSalvar()">💾 Salvar e minimizar</button></div>
+        <div class="head-actions" style="margin-top:14px"><button class="btn-primary btn-big" onclick="edSalvar()">💾 Salvar alterações</button></div>
       </div>` : ''}
     </div>
     ${mName ? rxRenderPosMatEmenta(mName) : ''}`;
@@ -3652,7 +3844,7 @@ function posDossiePrio(e, k, vis) {
                 ${x.mi.pts ? `<span>${fmt(x.mi.pts, 1)} pts (${fmt(x.mi.rel * 100, 1)}%)</span>` : ''}
               </div>
               <div style="font-weight:600;margin-top:2px">${esc(x.texto)}</div>
-              ${tecChip ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${tecChip}<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular</button></div>` : `<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular TEC/Diário</button>`}
+              ${tecChip ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${tecChip}<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular aula/tópico</button></div>` : `<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular aula/tópico</button>`}
             </div>
             <div style="text-align:center"><span class="pill ${x.c.cl.cls}">${esc(badgeTxt)}</span>${x.c.q >= 10 ? `<div style="font-size:.7rem;color:var(--text-muted);margin-top:2px">${x.c.q}Q no TEC</div>` : ''}</div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">${rateHtml}${starsHtml}</div>
@@ -3662,6 +3854,198 @@ function posDossiePrio(e, k, vis) {
         ${shown.length > lim ? `<div style="display:flex;justify-content:center;gap:8px;margin-top:10px"><button type="button" class="btn-sec" onclick="UI.posPrioLim=${lim + 60};rxRenderKeepScroll()">Mostrar mais (+60 de ${shown.length - lim})</button><button type="button" class="btn-sec" onclick="UI.posPrioLim=${shown.length};rxRenderKeepScroll()">Ver todos (${shown.length})</button></div>` : ''}</div>`}`;
 }
 
+
+/* Algoritmo de Treemap Bipartido para SVG */
+function posCalcTreemap(items, x, y, w, h) {
+  if (!items || !items.length) return [];
+  if (items.length === 1) {
+    return [{ item: items[0], x, y, w, h }];
+  }
+  const total = items.reduce((s, it) => s + (it.val || 0), 0);
+  if (total <= 0) return [];
+
+  const half = total / 2;
+  let accum = 0, splitIdx = 1;
+  for (let i = 0; i < items.length; i++) {
+    accum += items[i].val || 0;
+    if (accum >= half) { splitIdx = i + 1; break; }
+  }
+  if (splitIdx >= items.length) splitIdx = items.length - 1;
+  if (splitIdx <= 0) splitIdx = 1;
+
+  const g1 = items.slice(0, splitIdx);
+  const g2 = items.slice(splitIdx);
+  const t1 = g1.reduce((s, it) => s + (it.val || 0), 0);
+  const t2 = g2.reduce((s, it) => s + (it.val || 0), 0);
+
+  const res = [];
+  if (w >= h) {
+    const w1 = total > 0 ? (w * (t1 / total)) : w / 2;
+    const w2 = Math.max(0, w - w1);
+    res.push(...posCalcTreemap(g1, x, y, w1, h));
+    res.push(...posCalcTreemap(g2, x + w1, y, w2, h));
+  } else {
+    const h1 = total > 0 ? (h * (t1 / total)) : h / 2;
+    const h2 = Math.max(0, h - h1);
+    res.push(...posCalcTreemap(g1, x, y, w, h1));
+    res.push(...posCalcTreemap(g2, x, y + h1, w, h2));
+  }
+  return res;
+}
+
+function posTreemapSvg(items, totalPts) {
+  if (!items || !items.length) {
+    return '<div class="empty" style="padding:24px">Preencha matérias e questões em 1. Edital para gerar o Treemap.</div>';
+  }
+  const W = 840, H = 420;
+  const rects = posCalcTreemap(items, 0, 0, W, H);
+
+  const svgBoxes = rects.map(r => {
+    const it = r.item;
+    const pad = 3;
+    const rx = r.x + pad, ry = r.y + pad, rw = Math.max(2, r.w - pad * 2), rh = Math.max(2, r.h - pad * 2);
+    const pct = totalPts > 0 ? (it.val / totalPts * 100) : 0;
+    const tip = `${it.materia}\n${fmt(it.val, 1)} pts (${fmt(pct, 1)}% da prova)${it.tPct != null ? ` · Acerto: ${fmt(it.tPct, 0)}%` : ''}`;
+    
+    /* Decisão de rótulos baseada na área do retângulo */
+    const showTitle = rw >= 55 && rh >= 30;
+    const showDetails = rw >= 85 && rh >= 55;
+    const isTiny = rw < 55 || rh < 30;
+
+    return `<g style="cursor:pointer" onclick="edOpen(${it.idx})">
+      <title>${esc(tip)}</title>
+      <rect x="${rx.toFixed(1)}" y="${ry.toFixed(1)}" width="${rw.toFixed(1)}" height="${rh.toFixed(1)}" rx="7" fill="${it.bgCol}" stroke="var(--bg-card)" stroke-width="2" opacity="0.9" style="transition:all .15s" onmouseover="this.setAttribute('opacity','1');this.setAttribute('stroke','var(--accent)')" onmouseout="this.setAttribute('opacity','0.9');this.setAttribute('stroke','var(--bg-card)')"/>
+      ${showTitle ? `<text x="${(rx + 8).toFixed(1)}" y="${(ry + 18).toFixed(1)}" fill="#fff" font-size="${rw >= 140 ? '12.5' : '10.5'}" font-weight="700">${esc(it.materia.length > (rw / 8.5) ? it.materia.slice(0, Math.floor(rw / 9.5)) + '…' : it.materia)}</text>` : ''}
+      ${showDetails ? `<text x="${(rx + 8).toFixed(1)}" y="${(ry + 35).toFixed(1)}" fill="#f1f5f9" font-size="11" font-weight="800">${fmt(it.val, 1)} pts <tspan fill="#cbd5e1" font-size="9.5" font-weight="600">(${fmt(pct, 1)}%)</tspan></text>
+      ${it.tPct != null ? `<text x="${(rx + 8).toFixed(1)}" y="${(ry + 50).toFixed(1)}" fill="${it.tPct >= 80 ? '#6ee7b7' : it.tPct >= 70 ? '#fde047' : '#fca5a5'}" font-size="9.5" font-weight="700">★ ${fmt(it.tPct, 0)}% acerto</text>` : `<text x="${(rx + 8).toFixed(1)}" y="${(ry + 50).toFixed(1)}" fill="#94a3b8" font-size="9.5">Sem TEC</text>`}` : (isTiny && rw >= 24 && rh >= 18 ? `<text x="${(rx + rw/2).toFixed(1)}" y="${(ry + rh/2 + 3.5).toFixed(1)}" fill="#fff" text-anchor="middle" font-size="9" font-weight="700">${fmt(it.val, 0)}p</text>` : '')}
+    </g>`;
+  }).join('');
+
+  return `<div style="overflow-x:auto">
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:680px;height:auto;display:block;border-radius:12px;background:var(--bg-input);padding:3px">
+      ${svgBoxes}
+    </svg>
+  </div>`;
+}
+
+function posScatterPlotSvg(matRows, totalProva) {
+  if (!matRows || matRows.length < 2) {
+    return '<div class="empty" style="padding:24px">Preencha matérias e questões no Edital para gerar a Matriz de Quadrantes.</div>';
+  }
+  const W = 860, H = 460;
+  const padL = 56, padR = 28, padT = 38, padB = 54;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  const maxRel = Math.max(12, ...matRows.map(m => m.relPct)) * 1.15;
+  const meanRel = matRows.reduce((s, m) => s + m.relPct, 0) / matRows.length;
+  const cutX = Math.max(2, Math.min(maxRel * 0.85, Math.round(meanRel * 10) / 10));
+  const cutY = 70;
+
+  const scaleX = val => padL + (Math.max(0, Math.min(maxRel, val)) / maxRel) * plotW;
+  const scaleY = val => padT + (1 - Math.max(0, Math.min(100, val)) / 100) * plotH;
+
+  const lineX = scaleX(cutX);
+  const lineY = scaleY(cutY);
+
+  /* Quadrantes de fundo com respiro para os rótulos de canto */
+  const qBG = `
+    <rect x="${lineX.toFixed(1)}" y="${padT}" width="${Math.max(0, padL + plotW - lineX).toFixed(1)}" height="${Math.max(0, lineY - padT).toFixed(1)}" fill="rgba(16,185,129,0.06)"/>
+    <text x="${(padL + plotW - 10).toFixed(1)}" y="${(padT + 15).toFixed(1)}" text-anchor="end" fill="#34d399" font-size="10" font-weight="700" opacity="0.85">🟢 FORTALEZA (≥70% · Maior peso)</text>
+
+    <rect x="${lineX.toFixed(1)}" y="${lineY.toFixed(1)}" width="${Math.max(0, padL + plotW - lineX).toFixed(1)}" height="${Math.max(0, padT + plotH - lineY).toFixed(1)}" fill="rgba(239,68,68,0.08)"/>
+    <text x="${(padL + plotW - 10).toFixed(1)}" y="${(padT + plotH - 10).toFixed(1)}" text-anchor="end" fill="#f87171" font-size="10" font-weight="800" opacity="0.9">🔴 ZONA CRÍTICA (&lt;70% · Maior peso)</text>
+
+    <rect x="${padL}" y="${lineY.toFixed(1)}" width="${Math.max(0, lineX - padL).toFixed(1)}" height="${Math.max(0, padT + plotH - lineY).toFixed(1)}" fill="rgba(245,158,11,0.04)"/>
+    <text x="${(padL + 10).toFixed(1)}" y="${(padT + plotH - 10).toFixed(1)}" text-anchor="start" fill="#fbbf24" font-size="9.5" font-weight="600" opacity="0.8">🟡 ATENÇÃO SECUNDÁRIA (&lt;70%)</text>
+
+    <rect x="${padL}" y="${padT}" width="${Math.max(0, lineX - padL).toFixed(1)}" height="${Math.max(0, lineY - padT).toFixed(1)}" fill="rgba(56,189,248,0.04)"/>
+    <text x="${(padL + 10).toFixed(1)}" y="${(padT + 15).toFixed(1)}" text-anchor="start" fill="#38bdf8" font-size="9.5" font-weight="600" opacity="0.8">⚪ GARANTIDO (≥70%)</text>
+  `;
+
+  /* Linhas de corte (70% acerto e média de peso) */
+  const gridLines = `
+    <line x1="${lineX.toFixed(1)}" y1="${padT}" x2="${lineX.toFixed(1)}" y2="${padT + plotH}" stroke="var(--text-muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.55"/>
+    <line x1="${padL}" y1="${lineY.toFixed(1)}" x2="${padL + plotW}" y2="${lineY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.75"/>
+    <text x="${(lineX + 5).toFixed(1)}" y="${(padT + 28).toFixed(1)}" fill="var(--text-muted)" font-size="8.5" font-weight="600">Média ${fmt(cutX, 1)}%</text>
+  `;
+
+  /* Eixo Y: 0, 25, 50, 70 (corte), 100 — evitando encavalar 70% com 75% */
+  const yTicks = [0, 25, 50, 70, 100];
+  const ticksY = yTicks.map(yVal => {
+    const yPos = scaleY(yVal);
+    const isCut = yVal === 70;
+    return `<line x1="${padL - 4}" y1="${yPos.toFixed(1)}" x2="${padL}" y2="${yPos.toFixed(1)}" stroke="${isCut ? '#f59e0b' : 'var(--border)'}"/><text x="${padL - 8}" y="${(yPos + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" font-weight="${isCut ? '800' : '600'}" fill="${isCut ? '#fbbf24' : 'var(--text-muted)'}">${yVal}%</text>`;
+  }).join('');
+
+  /* Eixo X: espaçamento inteligente para não bater no rótulo da média */
+  let ticksX = '';
+  const stepX = maxRel <= 15 ? 5 : maxRel <= 30 ? 5 : 10;
+  for (let xVal = stepX; xVal <= maxRel; xVal += stepX) {
+    const xPos = scaleX(xVal);
+    if (Math.abs(xPos - lineX) < 38) continue;
+    ticksX += `<line x1="${xPos.toFixed(1)}" y1="${padT + plotH}" x2="${xPos.toFixed(1)}" y2="${padT + plotH + 4}" stroke="var(--border)"/><text x="${xPos.toFixed(1)}" y="${padT + plotH + 15}" text-anchor="middle" font-size="9.5" fill="var(--text-muted)">${xVal}%</text>`;
+  }
+
+  /* Calcula posições e evita sobreposição vertical de rótulos próximos */
+  const placed = matRows.map(m => {
+    const cx = scaleX(m.relPct);
+    const basePct = m.tPct != null ? m.tPct : 50;
+    const cy = scaleY(basePct);
+    const rad = Math.max(6, Math.min(15, 5 + Math.sqrt(m.pts || 1) * 1.4));
+    const isCrit = m.relPct >= cutX && (m.tPct == null || m.tPct < cutY);
+    const col = m.tPct == null ? '#94a3b8' : (m.tPct >= 80 ? '#10b981' : (m.tPct >= 70 ? '#f59e0b' : '#ef4444'));
+    const shortLbl = m.materia.length > 18 ? m.materia.slice(0, 17) + '…' : m.materia;
+    return { ...m, cx, cy, rad, isCrit, col, shortLbl, lblY: cy - rad - 5, lblBelow: false };
+  }).sort((a, b) => a.cx - b.cx || a.cy - b.cy);
+
+  /* Ajusta labels para não colidirem entre si */
+  for (let i = 0; i < placed.length; i++) {
+    const a = placed[i];
+    for (let j = 0; j < i; j++) {
+      const b = placed[j];
+      if (Math.abs(a.cx - b.cx) < 88 && Math.abs(a.lblY - b.lblY) < 13) {
+        if (!a.lblBelow && (a.cy + a.rad + 14) < (padT + plotH - 22)) {
+          a.lblBelow = true;
+          a.lblY = a.cy + a.rad + 12;
+        } else {
+          a.lblY = b.lblY - 13;
+        }
+      }
+    }
+    /* Mantém rótulo dentro da área útil do gráfico */
+    a.lblY = Math.max(padT + 22, Math.min(padT + plotH - 22, a.lblY));
+  }
+
+  const dots = placed.map(m => {
+    const tip = `${m.materia}\n• Peso na Prova: ${fmt(m.pts, 1)} pts (${fmt(m.relPct, 1)}%)\n• Aproveitamento: ${m.tPct != null ? fmt(m.tPct, 1) + '%' : 'Sem dados TEC (ref. 50%)'}`;
+    const textAnchor = m.cx > padL + plotW - 90 ? 'end' : (m.cx < padL + 90 ? 'start' : 'middle');
+    const tx = textAnchor === 'end' ? (m.cx - m.rad - 4) : (textAnchor === 'start' ? (m.cx + m.rad + 4) : m.cx);
+    const ty = textAnchor === 'middle' ? m.lblY : (m.cy + 3.5);
+    const circleEl = m.tPct == null
+      ? `<circle cx="${m.cx.toFixed(1)}" cy="${m.cy.toFixed(1)}" r="${m.rad.toFixed(1)}" fill="var(--bg-card)" fill-opacity="0.92" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 2" style="transition:all .15s" onmouseover="this.setAttribute('stroke','var(--accent)')" onmouseout="this.setAttribute('stroke','#94a3b8')"/><text x="${m.cx.toFixed(1)}" y="${(m.cy + 3).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#94a3b8" style="pointer-events:none">?</text>`
+      : `<circle cx="${m.cx.toFixed(1)}" cy="${m.cy.toFixed(1)}" r="${m.rad.toFixed(1)}" fill="${m.col}" fill-opacity="0.82" stroke="#fff" stroke-width="${m.isCrit ? '2.2' : '1.4'}" style="transition:all .15s" onmouseover="this.setAttribute('fill-opacity','1')" onmouseout="this.setAttribute('fill-opacity','0.82')"/>`;
+    return `<g style="cursor:pointer" onclick="edOpen(${m.idx})">
+      <title>${esc(tip)}</title>
+      ${circleEl}
+      <text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="${textAnchor}" font-size="9.5" font-weight="700" fill="var(--text-main)" style="user-select:none;pointer-events:none;paint-order:stroke;stroke:var(--bg-card);stroke-width:3px;stroke-linejoin:round">${esc(m.shortLbl)}</text>
+    </g>`;
+  }).join('');
+
+  const hasSemTec = matRows.some(m => m.tPct == null);
+  return `<div style="overflow-x:auto">
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:680px;height:auto;display:block;border-radius:12px;background:var(--bg-card);border:1px solid var(--border)">
+      ${qBG}
+      ${gridLines}
+      <line x1="${padL}" y1="${padT + plotH}" x2="${padL + plotW}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1.4"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT + plotH}" stroke="var(--border)" stroke-width="1.4"/>
+      ${ticksY}
+      ${ticksX}
+      <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--text-muted)">Peso na Prova (% dos Pontos Totais)</text>
+      <text x="16" y="${(padT + plotH / 2).toFixed(1)}" text-anchor="middle" transform="rotate(-90 16 ${(padT + plotH / 2).toFixed(1)})" font-size="10.5" font-weight="700" fill="var(--text-muted)">Aproveitamento (%)</text>
+      ${dots}
+    </svg>
+  </div>${hasSemTec ? '<div class="hint" style="margin-top:6px">⚪ Círculo tracejado (<b>?</b>) = matéria sem questões mapeadas no TEC (posicionada em 50% apenas como referência visual).</div>' : ''}`;
+}
 function posDossie() {
   const e = S.pos.edital, k = editalCalc(), est = estCalc();
   const hasDisc = e.discursivas === 'Sim', discTodo = e.discModo === 'todo';
@@ -3725,27 +4109,91 @@ function posDossie() {
 
   /* Dossiê Estratégico */
   const dossieTab = UI.posDossieTab || 'peso';
-  const maxPts = Math.max(1, ...vis.map(i => k.rows[i].tot));
+  const pesoView = UI.posPesoView || 'bar';
+  const blkOpts = [['all', 'Todos']];
+  ['P1', 'P2', 'P3'].forEach(pr => { if (k.byProva[pr] && k.byProva[pr].idx.length) blkOpts.push([pr, pr]); });
+  if (hasDisc && !discTodo && k.discIdx.length) blkOpts.push(['disc', '✍️ Discursiva']);
+  const blkFilt = blkOpts.some(x => x[0] === UI.posPesoBlk) ? UI.posPesoBlk : 'all';
+  const visPeso = (blkFilt === 'all' ? vis : blkFilt === 'disc' ? vis.filter(i => e.rows[i].emDisc) : vis.filter(i => e.rows[i].prova === blkFilt))
+    .slice()
+    .sort((a, b) => (blkFilt === 'disc' ? k.rows[b].disc - k.rows[a].disc : k.rows[b].tot - k.rows[a].tot) || k.rows[b].rel - k.rows[a].rel);
+  const totalBlk = blkFilt === 'all' ? k.totalProva : visPeso.reduce((s, i) => s + (blkFilt === 'disc' ? k.rows[i].disc : k.rows[i].tot), 0);
+  const maxPts = Math.max(1, ...visPeso.map(i => blkFilt === 'disc' ? k.rows[i].disc : k.rows[i].tot));
   const heatCol = pts => {
     const r = pts / maxPts;
     return r >= 0.8 ? '#dc2626' : r >= 0.55 ? '#f97316' : r >= 0.35 ? '#eab308' : '#a16207';
   };
-  const tabPeso = `
-    <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-      <div><div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-weight:700">Onde estão os pontos</div><h4 style="margin:2px 0 0;font-size:1.15rem">${fmt(k.totalProva, 1)} pontos em disputa <small class="ds-sub">(${fmt(k.sumObj, 1)} obj${k.sumDisc ? ' + ' + fmt(k.sumDisc, 1) + ' disc' : ''})</small></h4></div>
-      <div class="legend" style="margin:0"><span><i style="background:#dc2626"></i>Maior peso</span><span><i style="background:#f97316"></i>Alto</span><span><i style="background:#eab308"></i>Médio</span>${k.sumDisc ? `<span><i style="background:#f59e0b;border:1px dashed #fff"></i>+ Discursiva</span>` : ''}</div>
-    </div>
-    ${vis.map(i => {
+
+  /* Preparação dos dados para Treemap e Scatter Plot */
+  const treemapItems = visPeso.map(i => {
+    const r = e.rows[i], x = k.rows[i];
+    const ptsShow = blkFilt === 'disc' ? x.disc : x.tot;
+    const tm = (S.raiox && S.raiox.tec && S.raiox.tec.totalQ > 0) ? rxTecMateriasPara(r.materia) : [];
+    const tQ = tm.reduce((acc, z) => acc + num(z.q), 0);
+    const tA = tm.reduce((acc, z) => acc + num(z.a), 0);
+    const tPct = tQ > 0 ? (tA / tQ * 100) : null;
+    return {
+      idx: i,
+      materia: r.materia || '(sem nome)',
+      val: ptsShow || 0.1,
+      tPct,
+      bgCol: heatCol(ptsShow)
+    };
+  }).filter(it => it.val > 0);
+
+  const scatterItems = visPeso.map(i => {
+    const r = e.rows[i], x = k.rows[i];
+    const ptsShow = blkFilt === 'disc' ? x.disc : x.tot;
+    const tm = (S.raiox && S.raiox.tec && S.raiox.tec.totalQ > 0) ? rxTecMateriasPara(r.materia) : [];
+    const tQ = tm.reduce((acc, z) => acc + num(z.q), 0);
+    const tA = tm.reduce((acc, z) => acc + num(z.a), 0);
+    const tPct = tQ > 0 ? (tA / tQ * 100) : null;
+    const relPct = totalBlk > 0 ? (ptsShow / totalBlk * 100) : 0;
+    return {
+      idx: i,
+      materia: r.materia || '(sem nome)',
+      pts: ptsShow,
+      relPct,
+      tPct
+    };
+  });
+
+  const tabPesoContent = pesoView === 'treemap'
+    ? posTreemapSvg(treemapItems, totalBlk)
+    : pesoView === 'scatter'
+      ? posScatterPlotSvg(scatterItems, totalBlk)
+      : `
+    ${visPeso.map(i => {
       const r = e.rows[i], x = k.rows[i];
-      const wObj = x.obj / maxPts * 100, wDisc = x.disc / maxPts * 100;
-      const pctTot = k.totalProva ? x.tot / k.totalProva * 100 : 0;
+      const ptsShow = blkFilt === 'disc' ? x.disc : x.tot;
+      const wObj = blkFilt === 'disc' ? 0 : (x.obj / maxPts * 100);
+      const wDisc = x.disc / maxPts * 100;
+      const pctTot = totalBlk ? ptsShow / totalBlk * 100 : 0;
       return `<div class="pos-dossie-row" style="cursor:pointer" onclick="edOpen(${i})" title="Clique para ver detalhes e ementa de ${esc(r.materia)}">
         <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.prova ? `<span class="pill n" style="font-size:.66rem;padding:0 5px;margin-right:4px">${esc(r.prova)}</span>` : ''}${esc(r.materia || '(sem nome)')}</div>
-        <div class="pos-bar-track"><div class="pos-bar-obj" style="width:${wObj.toFixed(1)}%;background:${heatCol(x.tot)}" title="Objetiva: ${fmt(x.obj, 1)} pts"></div>${x.disc ? `<div class="pos-bar-disc" style="width:${wDisc.toFixed(1)}%" title="Discursiva: +${fmt(x.disc, 1)} pts"></div>` : ''}</div>
-        <div style="text-align:right;font-weight:800;white-space:nowrap">${fmt(x.tot, 1)} <small style="color:var(--text-muted);font-weight:600">(${fmt(pctTot, 1)}%)</small></div>
+        <div class="pos-bar-track">${wObj > 0 ? `<div class="pos-bar-obj" style="width:${wObj.toFixed(1)}%;background:${heatCol(ptsShow)}" title="Objetiva: ${fmt(x.obj, 1)} pts"></div>` : ''}${x.disc ? `<div class="pos-bar-disc" style="width:${wDisc.toFixed(1)}%${wObj <= 0 ? ';border-left:none' : ''}" title="Discursiva: +${fmt(x.disc, 1)} pts"></div>` : ''}</div>
+        <div style="text-align:right;font-weight:800;white-space:nowrap">${fmt(ptsShow, 1)} <small style="color:var(--text-muted);font-weight:600">(${fmt(pctTot, 1)}%)</small></div>
       </div>`;
     }).join('')}
-    ${discTodo && k.sumDisc ? `<div class="pos-dossie-row"><div style="font-weight:700;color:#fbbf24">✍️ Discursiva (Edital todo)</div><div class="pos-bar-track"><div class="pos-bar-disc" style="width:${Math.min(100, k.sumDisc / maxPts * 100).toFixed(1)}%;border-left:none"></div></div><div style="text-align:right;font-weight:800">${fmt(k.sumDisc, 1)} <small style="color:var(--text-muted)">(${fmt(k.sumDisc / k.totalProva * 100, 1)}%)</small></div></div>` : ''}
+    ${blkFilt === 'all' && discTodo && k.sumDisc ? `<div class="pos-dossie-row"><div style="font-weight:700;color:#fbbf24">✍️ Discursiva (Edital todo)</div><div class="pos-bar-track"><div class="pos-bar-disc" style="width:${Math.min(100, k.sumDisc / maxPts * 100).toFixed(1)}%;border-left:none"></div></div><div style="text-align:right;font-weight:800">${fmt(k.sumDisc, 1)} <small style="color:var(--text-muted)">(${fmt(k.sumDisc / k.totalProva * 100, 1)}%)</small></div></div>` : ''}
+  `;
+
+  const tabPeso = `
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:12px">
+      <div>
+        <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);font-weight:700">Onde estão os pontos${blkFilt !== 'all' ? ' · ' + (blkFilt === 'disc' ? 'Discursiva' : blkFilt) : ''}</div>
+        <h4 style="margin:2px 0 0;font-size:1.15rem">${fmt(totalBlk, 1)} pontos em disputa <small class="ds-sub">${blkFilt === 'all' ? `(${fmt(k.sumObj, 1)} obj${k.sumDisc ? ' + ' + fmt(k.sumDisc, 1) + ' disc' : ''})` : `de ${fmt(k.totalProva, 1)} totais`}</small></h4>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        ${blkOpts.length > 2 ? `<div class="mode-sw" style="margin:0">${blkOpts.map(([bk, bl]) => `<button type="button" class="${blkFilt === bk ? 'on' : ''}" onclick="UI.posPesoBlk='${bk}';render()">${bl}</button>`).join('')}</div>` : ''}
+        <div class="mode-sw" style="margin:0">
+          <button type="button" class="${pesoView === 'bar' ? 'on' : ''}" onclick="UI.posPesoView='bar';render()">📊 Barras</button>
+          <button type="button" class="${pesoView === 'treemap' ? 'on' : ''}" onclick="UI.posPesoView='treemap';render()">🔲 Treemap</button>
+          <button type="button" class="${pesoView === 'scatter' ? 'on' : ''}" onclick="UI.posPesoView='scatter';render()">🎯 Quadrantes</button>
+        </div>
+      </div>
+    </div>
+    ${tabPesoContent}
     <div class="pos-blk-grid">
       ${['P1', 'P2', 'P3'].filter(pr => k.byProva[pr].idx.length).map(pr => {
         const b = k.byProva[pr], pc = k.totalProva ? b.obj / k.totalProva * 100 : 0;
@@ -4220,23 +4668,236 @@ function relDetalhe(m) {
   if (UI.relSol && relSolidoBtn(m)) return relDetalheSolido(m, x);
   if (UI.relSol) UI.relSol = false;
   const p = x.q ? x.a / x.q * 100 : null, as = relAssuntos(m), hoje = todayISO();
-  const wks = []; for (let k = 7; k >= 0; k--) { const end = addDaysISO(hoje, -7 * k), st = addDaysISO(end, -6); wks.push({ l: end.slice(8) + '/' + end.slice(5, 7), v: DIA().filter(e => e.materia === m && e.data >= st && e.data <= end).reduce((s, e) => s + num(e.min), 0) / 60 }); }
+  
+  /* Semanas passadas */
+  const wks = [];
+  for (let k = 7; k >= 0; k--) {
+    const end = addDaysISO(hoje, -7 * k), st = addDaysISO(end, -6);
+    wks.push({
+      l: end.slice(8) + '/' + end.slice(5, 7),
+      v: DIA().filter(e => e.materia === m && e.data >= st && e.data <= end).reduce((s, e) => s + num(e.min), 0) / 60
+    });
+  }
+
+  /* Uso do tempo */
   const tt = x.novo + x.rev + x.qh + x.av || 1;
-  const uso = [['📖 Estudo novo', x.novo], ['🔁 Revisão', x.rev], ['❓ Questões', x.qh], ['🗂️ Avulso', x.av]].map(([l, v]) => `<div class="rel-uso"><span>${l}</span>${bar(v, tt)}<b>${fmtH(v)}</b></div>`).join('');
+  const pctNovo = Math.round(x.novo / tt * 100);
+  const pctRev = Math.round(x.rev / tt * 100);
+  const pctQ = Math.round(x.qh / tt * 100);
+  const pctAv = Math.round(x.av / tt * 100);
+
+  /* Progresso segmentado das aulas */
+  const d = discStore().find(z => z.nome.toLowerCase() === m.toLowerCase());
+  const aulasTotais = d ? d.aulas.filter(a => a.t === 'a') : [];
+  const nAulas = aulasTotais.length || x.pa.n || 0;
+  const nTeoriaOk = d ? d.aulas.filter(a => a.t === 'a' && a.sit === 'Teoria ok').length : (x.r ? x.r.ok : 0);
+  const nRev = d ? d.aulas.filter(a => a.t === 'a' && (a.sit === 'Revisar Checkpoint' || a.sit === 'Revisão Geral')).length : (x.r ? x.r.rev : 0);
+  const nEst = Math.max(0, Math.min(nAulas - nTeoriaOk - nRev, x.pa.est - nTeoriaOk - nRev));
+  
+  /* Meta semanal */
+  const metaH = x.meta || 0;
+  const semH = x.sem || 0;
+  const metaPct = metaH > 0 ? Math.round(semH / metaH * 100) : 0;
+  const superavit = semH > metaH && metaH > 0 ? semH - metaH : 0;
+
+  /* Card 1: Horas Líquidas & Ritmo */
+  const maxWk = Math.max(0.1, ...wks.map(w => w.v));
+  const sparkPoints = wks.map((w, idx) => {
+    const cx = 10 + idx * 16;
+    const cy = 32 - (w.v / maxWk * 24);
+    return `${cx},${cy.toFixed(1)}`;
+  }).join(' ');
+
+  /* Donut de Teia / Aulas Teoria OK */
+  const okPct = nAulas > 0 ? Math.round(nTeoriaOk / nAulas * 100) : 0;
+  const cOk = 2 * Math.PI * 18;
+  const offOk = cOk * (1 - Math.min(100, okPct) / 100);
+
   return `<div class="container">${head(esc(m), 'Dashboard da matéria: tempo, questões, aulas e relatório por aula/assunto.')}
   <div class="head-actions" style="margin-bottom:14px"><button class="btn-sec" onclick="UI.relSel='';render()">← Todas as matérias</button>${relSolidoBtn(m)}</div>
-  <div class="kpi-grid">${kpi('Horas líquidas', fmtH(x.h), `${x.sess} sessão(ões)`)}${kpi('Esta semana (seg a dom)', fmtH(x.sem), x.meta ? `meta ${fmtH(x.meta)} no ${S.fase === 'pos' ? 'Edital' : 'Ciclo'}` : `sem meta no ${S.fase === 'pos' ? 'Edital' : 'Ciclo'}`)}${kpi('Último estudo', x.ult ? fmtDate(x.ult).slice(0, 5) : '—', x.ult ? (UI.relDias = Math.round((new Date(hoje) - new Date(x.ult)) / 864e5)) === 0 ? 'hoje' : 'há ' + UI.relDias + ' dia(s)' : 'nunca estudada')}
-  ${kpi('Aulas "Teoria ok"', x.r ? `${x.r.ok} / ${x.r.total}` : '—', x.r ? 'na planilha da fase atual' : 'sem planilha')}${kpi('Aulas/assuntos finalizados', x.fim, `de ${as.filter(a => a.nome !== '(sem assunto)').length} aula(s)/assunto(s)`)}${kpi('Checkpoints a fazer', x.rv, x.rv ? 'bloco(s) de aulas prontos' : 'nenhum no momento', x.rv ? 'warn' : 'good')}</div>
-  ${x.pa.n ? `<div class="card"><h3>📈 Progresso da matéria</h3><div class="rel-meta" style="margin:0">${bar(x.pa.est, x.pa.n)}<span><b>${x.pa.est} de ${x.pa.n}</b> aulas/assuntos estudados (${fmt(x.pa.est / x.pa.n * 100, 0)}%) · ${x.pa.fim} finalizado(s)</span></div><div class="hint" style="margin-top:6px">Conta as aulas/assuntos cadastrados que já têm ao menos um registro de estudo. Cadastre todas em Controle Estudo Total → Aulas/Assuntos por matéria.</div></div>` : ''}
-  ${x.meta ? `<div class="card"><h3>🎯 Meta semanal do ${S.fase === 'pos' ? 'Edital' : 'Ciclo'}</h3><div class="rel-meta" style="margin:0">${barMeta(x.sem, x.meta)}<span>${fmtH(x.sem)} de ${fmtH(x.meta)} (${fmt(x.sem / x.meta * 100, 0)}%)</span></div></div>` : ''}
-  <div class="grid2" style="align-items:start"><div class="card"><h3>✅ Taxa de acerto</h3><div class="rel-ring">${acertoRing(p)}<div><div class="rel-big" style="color:var(--pc-g)">${x.a}</div><div class="rel-lbl">acertos</div><div class="rel-big" style="color:var(--pc-r);margin-top:8px">${x.q - x.a}</div><div class="rel-lbl">erros</div></div></div>
-    ${x.r ? `<div class="rel-pcs"><span>1ª resolução ${pctPill(x.r.p1)}</span><span>Checkpoint ${pctPill(x.r.pc)}</span><span>Rev. geral ${pctPill(x.r.prg)}</span></div>` : ''}</div>
-  <div class="card"><h3>⏳ Como você usou o tempo</h3>${uso}</div></div>
-  <div class="card"><h3>Horas por semana (últimas 8)</h3><div class="rel-chart">${barChart(wks)}</div></div>
+  
+  <!-- Grid Superior: KPIs Modernizados com Gráficos Embutidos -->
+  <div class="kpi-grid" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px">
+    <div class="kpi-card" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div class="kpi-title">Horas Líquidas</div>
+        <div class="kpi-value" style="font-size:1.6rem">${fmtH(x.h)}</div>
+        <div class="kpi-sub">${x.sess} sessão(ões) registradas</div>
+      </div>
+      <svg viewBox="0 0 135 38" style="width:72px;height:28px;overflow:visible">
+        <polyline points="${sparkPoints}" fill="none" stroke="var(--accent)" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">Esta Semana (${S.fase === 'pos' ? 'Edital' : 'Ciclo'})</div>
+      <div class="kpi-value" style="font-size:1.6rem;color:${metaPct >= 100 ? 'var(--ok)' : 'var(--text-main)'}">${fmtH(x.sem)}</div>
+      <div class="kpi-sub">${metaH > 0 ? `${metaPct}% da meta (${fmtH(metaH)})${superavit > 0 ? ` · <b style="color:var(--ok)">+${fmtH(superavit)}</b>` : ''}` : 'Sem meta no ciclo'}</div>
+    </div>
+
+    <div class="kpi-card" style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <div class="kpi-title">Teoria Concluída</div>
+        <div class="kpi-value" style="font-size:1.6rem;color:#10b981">${nTeoriaOk}/${nAulas || '—'}</div>
+        <div class="kpi-sub">${okPct}% aulas em Teoria OK</div>
+      </div>
+      <svg viewBox="0 0 44 44" style="width:38px;height:38px;transform:rotate(-90deg)">
+        <circle cx="22" cy="22" r="18" fill="none" stroke="var(--border)" stroke-width="4.5" opacity="0.4"/>
+        <circle cx="22" cy="22" r="18" fill="none" stroke="#10b981" stroke-width="4.5" stroke-dasharray="${cOk.toFixed(1)}" stroke-dashoffset="${offOk.toFixed(1)}" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">Revisão Checkpoint</div>
+      <div class="kpi-value" style="font-size:1.6rem;color:${x.rv ? '#f59e0b' : 'var(--ok)'}">${x.rv ? x.rv : '0'}</div>
+      <div class="kpi-sub">${x.rv ? `<span class="pill y">${x.rv} bloco(s) para revisar</span>` : '<span class="pill g">Tudo em dia</span>'}</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-title">Último Estudo</div>
+      <div class="kpi-value" style="font-size:1.4rem">${x.ult ? fmtDate(x.ult).slice(0, 5) : '—'}</div>
+      <div class="kpi-sub">${x.ult ? ((UI.relDias = Math.round((new Date(hoje) - new Date(x.ult)) / 864e5)) === 0 ? '<b style="color:var(--ok)">estudada hoje</b>' : `há ${UI.relDias} dia(s)`) : 'nunca estudada'}</div>
+    </div>
+  </div>
+
+  <!-- Bloco 1: Progresso Segmentado das Aulas (Linha de Vida do Método) -->
+  ${nAulas > 0 ? `<div class="card" style="margin-bottom:14px;padding:14px 18px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <h3 style="margin:0;font-size:.95rem">📈 Ciclo de Aulas da Matéria</h3>
+      <span style="font-size:.78rem;color:var(--text-muted)"><b>${x.pa.est} de ${nAulas}</b> aulas iniciadas (${fmt(x.pa.est / nAulas * 100, 0)}%) · <b>${x.fim}</b> finalizadas</span>
+    </div>
+    <!-- Barra multi-estado -->
+    <div style="position:relative;height:12px;background:var(--bg-input);border-radius:9999px;overflow:hidden;display:flex;margin-bottom:8px">
+      ${nTeoriaOk > 0 ? `<div style="width:${(nTeoriaOk / nAulas * 100).toFixed(1)}%;background:#10b981" title="Teoria OK: ${nTeoriaOk} aulas"></div>` : ''}
+      ${nRev > 0 ? `<div style="width:${(nRev / nAulas * 100).toFixed(1)}%;background:#f59e0b" title="Em Checkpoint/Revisão Geral: ${nRev} aulas"></div>` : ''}
+      ${nEst > 0 ? `<div style="width:${(nEst / nAulas * 100).toFixed(1)}%;background:#38bdf8" title="Em Estudo Inicial: ${nEst} aulas"></div>` : ''}
+    </div>
+    <div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:.73rem;color:var(--text-muted)">
+      <span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#10b981;margin-right:4px"></i>Teoria OK: <b>${nTeoriaOk}</b></span>
+      <span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#f59e0b;margin-right:4px"></i>Aguardando Checkpoint: <b>${nRev}</b></span>
+      <span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:#38bdf8;margin-right:4px"></i>Em Estudo Inicial: <b>${nEst}</b></span>
+      <span><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--border);margin-right:4px"></i>Não iniciadas: <b>${Math.max(0, nAulas - x.pa.est)}</b></span>
+    </div>
+  </div>` : ''}
+
+  <!-- Bloco 2: Meta Semanal com Medidor de Superávit / Bullet Bar -->
+  ${metaH > 0 ? `<div class="card" style="margin-bottom:14px;padding:14px 18px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <h3 style="margin:0;font-size:.95rem">🎯 Meta Semanal do ${S.fase === 'pos' ? 'Edital' : 'Ciclo'}</h3>
+      <span style="font-size:.82rem;font-weight:700;color:${metaPct >= 100 ? 'var(--ok)' : 'var(--text-main)'}">
+        ${fmtH(semH)} de ${fmtH(metaH)} (${metaPct}%)${superavit > 0 ? ` · <span style="color:#10b981">Superávit: +${fmtH(superavit)}</span>` : ''}
+      </span>
+    </div>
+    <!-- Barra estilo medidor de corte -->
+    <div style="position:relative;height:12px;background:var(--bg-input);border-radius:9999px;overflow:hidden;border:1px solid var(--border)">
+      <div style="height:100%;width:${Math.min(100, metaPct)}%;background:${metaPct >= 100 ? 'linear-gradient(90deg, #10b981, #34d399)' : 'linear-gradient(90deg, #f59e0b, #38bdf8)'};border-radius:9999px"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:.72rem;color:var(--text-muted);margin-top:4px">
+      <span>0h</span>
+      <span style="font-weight:700;color:var(--text-soft)">Meta semanal: ${fmtH(metaH)} (100%)</span>
+      <span>${metaPct > 100 ? fmtH(semH) : fmtH(metaH * 1.5)}</span>
+    </div>
+  </div>` : ''}
+
+  <!-- Bloco 3: Taxa de Acerto e Distribuição do Tempo Lado a Lado -->
+  <div class="grid2" style="align-items:stretch;margin-bottom:14px">
+    <!-- Taxa de Acerto com Comparativo de Fases -->
+    <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <h3 style="font-size:.95rem;margin-bottom:12px">✅ Taxa de Acerto & Desempenho</h3>
+        <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap">
+          ${acertoRing(p)}
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="pill g" style="min-width:65px;text-align:center">${x.a}</span>
+              <span style="font-size:.82rem;color:var(--text-soft)">acertos</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="pill r" style="min-width:65px;text-align:center">${x.q - x.a}</span>
+              <span style="font-size:.82rem;color:var(--text-soft)">erros</span>
+            </div>
+            <div style="font-size:.76rem;color:var(--text-muted);margin-top:2px">Total de <b>${x.q}</b> questões resolvidas</div>
+          </div>
+        </div>
+      </div>
+      <!-- Comparativo entre fases do método -->
+      ${x.r ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)">
+        <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);font-weight:700;margin-bottom:8px">Evolução por Fase de Estudo</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center">
+          <div style="background:var(--bg-input);padding:7px;border-radius:8px">
+            <div style="font-size:.68rem;color:var(--text-muted)">1ª Resolução</div>
+            <div style="font-size:.95rem;font-weight:800;color:var(--text-main);margin-top:2px">${x.r.p1 != null ? fmt(x.r.p1, 0) + '%' : '—'}</div>
+          </div>
+          <div style="background:var(--bg-input);padding:7px;border-radius:8px">
+            <div style="font-size:.68rem;color:var(--text-muted)">Checkpoint</div>
+            <div style="font-size:.95rem;font-weight:800;color:#38bdf8;margin-top:2px">${x.r.pc != null ? fmt(x.r.pc, 0) + '%' : '—'}</div>
+          </div>
+          <div style="background:var(--bg-input);padding:7px;border-radius:8px">
+            <div style="font-size:.68rem;color:var(--text-muted)">Rev. Geral</div>
+            <div style="font-size:.95rem;font-weight:800;color:#10b981;margin-top:2px">${x.r.prg != null ? fmt(x.r.prg, 0) + '%' : '—'}</div>
+          </div>
+        </div>
+      </div>` : ''}
+    </div>
+
+    <!-- Composição do Tempo de Estudo -->
+    <div class="card" style="margin-bottom:0;display:flex;flex-direction:column;justify-content:space-between">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px">
+          <h3 style="font-size:.95rem;margin:0">⏳ Composição do Tempo</h3>
+          <span style="font-size:.78rem;color:var(--text-muted)">Total: <b>${fmtH(x.h)}</b></span>
+        </div>
+        <!-- Barra empilhada 100% -->
+        <div style="height:14px;background:var(--bg-input);border-radius:9999px;overflow:hidden;display:flex;margin-bottom:14px">
+          ${x.novo > 0 ? `<div style="width:${pctNovo}%;background:#38bdf8" title="Estudo Novo: ${fmtH(x.novo)} (${pctNovo}%)"></div>` : ''}
+          ${x.rev > 0 ? `<div style="width:${pctRev}%;background:#f59e0b" title="Revisão: ${fmtH(x.rev)} (${pctRev}%)"></div>` : ''}
+          ${x.qh > 0 ? `<div style="width:${pctQ}%;background:#10b981" title="Questões: ${fmtH(x.qh)} (${pctQ}%)"></div>` : ''}
+          ${x.av > 0 ? `<div style="width:${pctAv}%;background:#94a3b8" title="Avulso: ${fmtH(x.av)} (${pctAv}%)"></div>` : ''}
+        </div>
+        <!-- Cards compactos de cada modalidade -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div style="background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:9px;padding:8px 10px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--text-muted)"><i style="width:8px;height:8px;border-radius:50%;background:#38bdf8"></i>Estudo Novo</div>
+            <div style="font-size:1.05rem;font-weight:700;margin-top:2px">${fmtH(x.novo)} <small style="font-size:.72rem;color:var(--text-muted)">(${pctNovo}%)</small></div>
+          </div>
+          <div style="background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:9px;padding:8px 10px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--text-muted)"><i style="width:8px;height:8px;border-radius:50%;background:#f59e0b"></i>Revisão</div>
+            <div style="font-size:1.05rem;font-weight:700;margin-top:2px">${fmtH(x.rev)} <small style="font-size:.72rem;color:var(--text-muted)">(${pctRev}%)</small></div>
+          </div>
+          <div style="background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:9px;padding:8px 10px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--text-muted)"><i style="width:8px;height:8px;border-radius:50%;background:#10b981"></i>Questões</div>
+            <div style="font-size:1.05rem;font-weight:700;margin-top:2px">${fmtH(x.qh)} <small style="font-size:.72rem;color:var(--text-muted)">(${pctQ}%)</small></div>
+          </div>
+          <div style="background:var(--bg-input);border:1px solid color-mix(in srgb,var(--border) 70%,transparent);border-radius:9px;padding:8px 10px">
+            <div style="display:flex;align-items:center;gap:6px;font-size:.74rem;color:var(--text-muted)"><i style="width:8px;height:8px;border-radius:50%;background:#94a3b8"></i>Avulso</div>
+            <div style="font-size:1.05rem;font-weight:700;margin-top:2px">${fmtH(x.av)} <small style="font-size:.72rem;color:var(--text-muted)">(${pctAv}%)</small></div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:.72rem;color:var(--text-muted);margin-top:8px;text-align:center">Equilíbrio ideal: teoria nova inicial + consolidação rápida por questões e revisões.</div>
+    </div>
+  </div>
+
+  <!-- Bloco 4: Histórico Semanal de Horas da Matéria (Últimas 8 semanas) -->
+  <div class="card" style="margin-bottom:14px;padding:14px 18px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px">
+      <h3 style="font-size:.95rem;margin:0">📅 Ritmo Semanal da Matéria (Últimas 8 semanas)</h3>
+      ${metaH > 0 ? `<span style="font-size:.74rem;color:var(--text-muted)">Meta semanal: <b>${fmtH(metaH)}</b></span>` : ''}
+    </div>
+    <div class="rel-chart">${barChart(wks, 'h', metaH)}</div>
+  </div>
+
   ${typeof rxRelMatCard === 'function' ? rxRelMatCard(m) : ''}
-  <div class="card"><h3>📚 Relatório por aula/assunto</h3><p class="hint">Acertos e erros de cada aula/assunto registrado nesta matéria.</p>
-  ${as.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nº</th><th>Aula/Assunto</th><th>Material</th><th>Tempo</th><th>Sessões</th><th>Acertos</th><th>Erros</th><th>% acerto</th><th>Situação</th></tr></thead><tbody>${as.map(a => `<tr><td class="calc">${a.an || '—'}</td><td style="font-weight:600">${esc(a.nome)}</td><td class="calc">${[a.pag ? a.pag + ' pág.' : '', a.vid ? a.vid + ' vídeo(s)' : ''].filter(Boolean).join(' · ') || '—'}</td><td class="calc">${a.min ? fmtH(a.min / 60) : '—'}</td><td class="calc">${a.n || '—'}</td><td class="calc">${a.q ? a.a : '—'}</td><td class="calc">${a.q ? a.q - a.a : '—'}</td><td>${a.q ? pctPill(a.a / a.q * 100) : '—'}</td><td>${a.fim ? '<span class="pill g">Finalizado</span>' : a.n ? '<span class="pill y">Em andamento</span>' : '<span class="pill n">Sem estudo</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nenhuma aula/assunto registrado ainda. Preencha o campo Aula/Assunto em Registrar estudo.</div>'}</div></div>`;
+
+  <!-- Tabela de Aulas / Assuntos da Matéria -->
+  <div class="card">
+    <h3>📚 Relatório por aula/assunto</h3>
+    <p class="hint">Acertos e erros de cada aula/assunto registrado nesta matéria.</p>
+    ${as.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Nº</th><th>Aula/Assunto</th><th>Material</th><th>Tempo</th><th>Sessões</th><th>Acertos</th><th>Erros</th><th>% acerto</th><th>Situação</th></tr></thead><tbody>${as.map(a => `<tr><td class="calc">${a.an || '—'}</td><td style="font-weight:600">${esc(a.nome)}</td><td class="calc">${[a.pag ? a.pag + ' pág.' : '', a.vid ? a.vid + ' vídeo(s)' : ''].filter(Boolean).join(' · ') || '—'}</td><td class="calc">${a.min ? fmtH(a.min / 60) : '—'}</td><td class="calc">${a.n || '—'}</td><td class="calc">${a.q ? a.a : '—'}</td><td class="calc">${a.q ? a.q - a.a : '—'}</td><td>${a.q ? pctPill(a.a / a.q * 100) : '—'}</td><td>${a.fim ? '<span class="pill g">Finalizado</span>' : a.n ? '<span class="pill y">Em andamento</span>' : '<span class="pill n">Sem estudo</span>'}</td></tr>`).join('')}</tbody></table></div>` : '<div class="empty">Nenhuma aula/assunto registrado ainda. Preencha o campo Aula/Assunto em Registrar estudo.</div>'}
+  </div>
+</div>`;
 }
+
 function pageRelatorio() {
   if (UI.relSel) { const h = relDetalhe(UI.relSel); if (h) return h; }
   const d = relDados(), tot = d.reduce((s, x) => s + x.h, 0), qT = d.reduce((s, x) => s + x.q, 0), aT = d.reduce((s, x) => s + x.a, 0);
@@ -4423,9 +5084,11 @@ function renderSidebar() {
   const it = (p, ico, l, extra, click) => `<button class="nav-item ${UI.page === p ? 'active' : ''}" onclick="${click || `nav('${p}')`}"><span class="ico">${ico}</span><span class="lbl">${l}</span>${extra || ''}</button>`;
   const sub = [['controle', 'Controle Estudo Total'], ['pre', 'Pré-edital'], ['pos', 'Pós-edital']];
   $('sidebar').innerHTML = `<div class="brand">${UI.brandEd ? `<input id="brandIn" class="cell brand-in" maxlength="60" value="${esc(S.plano.nome || '')}" placeholder="Meu Plano de Estudos" onkeydown="if(event.key==='Enter')this.blur();else if(event.key==='Escape'){UI.brandEd=false;render()}" onblur="brandSave(this.value)">` : `<h1 style="cursor:pointer" title="Clique para editar o nome do seu plano" onclick="editBrand()">${esc(S.plano.nome) || 'Meu Plano de Estudos'} ✎</h1>`}<p>Controle de Estudos - ET</p>${provaChip()}</div>
-  ${avLido() ? '' : avBtn()}${it('inicio', '🏠', 'Início')}${it('estudo', '⏱️', 'Registrar estudo', tmOn ? `<span class="nav-badge ${DR.t.run ? '' : 'warn'}" id="tmSide">⏱ ${tmFmt(tmMs())}</span>` : '')}${planGrupo()}${it('checkpoint', '🏁', 'Revisões', cpN ? `<span class="nav-badge" title="${cpN} checkpoint(s) para revisar">⚠ ${cpN}</span>` : '')}${it('desempenho', '📊', 'Desempenho')}${it('relatorio', '🗂️', 'Relatório de Matérias')}${it('raiox', '🧭', 'Raio X de Editais/Tópicos')}
+  ${avLido() ? '' : avBtn()}${it('inicio', '🏠', 'Início')}${it('estudo', '⏱️', 'Registrar estudo', tmOn ? `<span class="nav-badge ${DR.t.run ? '' : 'warn'}" id="tmSide">⏱ ${tmFmt(tmMs())}</span>` : '')}${planGrupo()}${it('checkpoint', '🏁', 'Revisões', cpN ? `<span class="nav-badge" title="${cpN} checkpoint(s) para revisar">⚠ ${cpN}</span>` : '')}${it('desempenho', '📊', 'Desempenho')}${it('relatorio', '🗂️', 'Relatório de Matérias')}
   <div class="nav-section">Planilhas</div>
   <div class="nav-row">${it('controle', '🔁', 'Controle de Estudos', '', "clickGrupo('controle')")}<button class="nav-arrow" title="${UI.ctlOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('controle')">${UI.ctlOpen ? '▴' : '▾'}</button></div>${UI.ctlOpen ? `<div class="nav-sub">${CTL_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'controle' && UI.tab.controle === k ? 'active' : ''}" onclick="goCtl('${k}')">${l}</button>`).join('')}</div>` : ''}${it('pre', '📚', 'Pré-edital')}<div class="nav-row">${it('pos', '🎯', 'Pós-edital', '', "clickGrupo('pos')")}<button class="nav-arrow" title="${UI.posOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('pos')">${UI.posOpen ? '▴' : '▾'}</button></div>${UI.posOpen ? `<div class="nav-sub">${POS_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'pos' && UI.tab.pos === k ? 'active' : ''}" onclick="goPos('${k}')">${l}</button>`).join('')}<button class="nav-item ${UI.page === 'finpos' ? 'active' : ''}" onclick="nav('finpos')">${S.fase === 'pos' ? '🏁 Finalizar Pós-edital' : '▶️ Iniciar Pós-edital'}</button></div>` : ''}
+  <div class="nav-section">Inteligência de Edital</div>
+  ${it('raiox', '🧭', 'Raio X de Editais/Tópicos')}
   <div class="side-bottom">${S.guia.fim ? '' : guiaBtn()}
   <div class="nav-row"><button class="nav-item ${['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(UI.page) ? 'active' : ''}" onclick="toggleCfg()"><span class="ico">⚙️</span><span class="lbl">Dados e aparência</span></button><button class="nav-arrow" title="${UI.cfgOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleCfg()">${UI.cfgOpen ? '▴' : '▾'}</button></div>${UI.cfgOpen ? `<div class="nav-sub">${SYNC_BLOQ ? `<button class="nav-item nav-off" onclick="toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.')" title="Em preparação"><span class="ico">☁️</span><span class="lbl">Sincronizar</span><span class="nav-badge">EM BREVE</span></button>` : it('sync', '☁️', 'Sincronizar', S.sync.on ? `<span class="nav-badge ${SY.status === 'ok' ? 'okb' : 'warn'}" title="${esc(SY.msg || 'Google Drive')}">${syRotulo()}</span>` : '')}${it('impexp', '🔄', 'Importar / Exportar', '', "nav('impexp')")}${it('backup', '💾', 'Backup e dados')}${it('chave', '🔑', 'Chave de Acesso', '', "pedirTrocaChave()")}${instrGrupo()}${it('tema', '🎨', 'Temas')}</div>` : ''}
   <div class="side-foot"><div class="lbl-sm" style="padding-left:4px">Fase atual <span class="qm" data-tip="Aqui você diz em que momento está:
@@ -4449,6 +5112,8 @@ function render() {
   if (UI.page === 'plano' && $('mtTipo')) plMetaPrev();
   if (UI.page === 'controle' && UI.tab.controle === 'selecao' && UI.selView === 'grafo') ngInit();
   else ngStop();
+  if (UI.page === 'raiox' && (UI.rxTab || 'editais') === 'tec' && UI.rxTecView === 'tree') rxtInit();
+  else rxtStop();
   if (UI.focusFk) { const el = document.querySelector(`[data-fk="${CSS.escape(UI.focusFk)}"]`); UI.focusFk = null; if (el) { el.focus({ preventScroll: true }); try { if (el.tagName === 'INPUT' && el.type === 'text') { const L = el.value.length; el.setSelectionRange(L, L); } } catch (e) {} } }
 }
 let pend = false, pDown = false, tmr = null;
@@ -5338,8 +6003,8 @@ function solidoPergunta(m) {
    (ou do Edital, na fase Pós-edital). Aqui só se define COMO distribuir essas horas na semana. */
 const PL_DIAS = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'], PL_ABR = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
 const PL_ESP = { __solido: 'Estudo Sólido', __livre: 'Livre', __folga: 'Folga (imprevistos)' };
-const PL_TABS = [['hoje', 'Hoje'], ['semana', 'Semana'], ['montar', 'Montar planejamento']];
-const PL_MTABS = [['materias', '1 · Matérias do ciclo'], ['cronograma', '2 · Modo e ordem'], ['metas', '3 · Metas'], ['reav', '4 · Reavaliação'], ['guia', 'Guia do ciclo']];
+const PL_TABS = [['hoje', '📅 Hoje'], ['semana', '📆 Semana'], ['montar', '⚙️ Configurar']];
+const PL_MTABS = [['cronograma', 'Modo e ordem'], ['materias', 'Matérias do ciclo'], ['metas', 'Metas SMART'], ['reav', 'Reavaliação']];
 const PL_MODOS = { ciclo: ['Ciclo de Matérias', 'Sem dias nem horários fixos: você define a ORDEM das matérias e vai rodando a fila. Parou? Volta de onde parou, na próxima matéria da fila. Só começa uma nova volta quando todas as matérias da atual forem estudadas.'], rigido: ['Rígido', 'Dia e ordem fixos para cada matéria. Saber exatamente o que cumprir diminui a procrastinação. Em imprevistos o cronograma bagunça: use um bloco de “Folga”.'], hibrido: ['Híbrido', 'Dias fixos para matérias em Estudo Novo; as matérias em Estudo Sólido entram em blocos flexíveis de “Estudo Sólido”.'] };
 const dowIdx = iso => (new Date(iso + 'T00:00:00').getDay() + 6) % 7;
 const semIni = iso => addDaysISO(iso || todayISO(), -dowIdx(iso || todayISO()));
@@ -5363,10 +6028,9 @@ const plMin = m => fmtHM(Math.round(m)) || '0:00';
 const plHoras = min => fmtH(min / 60);
 
 function estudarMat(m) { DR.materia = canonMateria(m); drSave(); nav('estudo'); }
-function goPlano(t) { UI.tab.plano = t; UI.planOpen = true; nav('plano'); }
+function goPlano(t) { UI.tab.plano = t || 'hoje'; nav('plano'); }
 function planGrupo() {
-  const open = UI.planOpen;
-  return `<div class="nav-row"><button class="nav-item ${UI.page === 'plano' ? 'active' : ''}" onclick="clickGrupo('plano')"><span class="ico">🗓️</span><span class="lbl">Planejamento</span></button><button class="nav-arrow" title="${open ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('plano')">${open ? '▴' : '▾'}</button></div>${open ? `<div class="nav-sub">${PL_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'plano' && UI.tab.plano === k ? 'active' : ''}" onclick="goPlano('${k}')">${l}</button>`).join('')}</div>` : ''}`;
+  return `<button class="nav-item ${UI.page === 'plano' ? 'active' : ''}" onclick="goPlano(UI.tab.plano || 'hoje')"><span class="ico">🗓️</span><span class="lbl">Planejamento</span></button>`;
 }
 
 /* ---------- informações auxiliares por matéria ---------- */
@@ -5418,10 +6082,15 @@ function plFalta() {
 
 /* ---------- página principal ---------- */
 function pagePlano() {
-  const t = UI.tab.plano || 'hoje';
+  const t = ['hoje', 'semana', 'montar'].includes(UI.tab.plano) ? UI.tab.plano : 'hoje';
   const body = { hoje: plHoje, semana: plSemana_, montar: plMontar }[t]();
-  const sub = { hoje: 'O que estudar hoje, segundo o seu ciclo. Clique numa matéria para estudar.', semana: 'Como está a sua semana: planejado, estudado e o que falta para fechar o ciclo.', montar: 'Organize o modo de alocação, a ordem do ciclo, metas e reavaliações.' }[t];
-  return `<div class="container">${head('Planejamento — ' + PL_TABS.find(x => x[0] === t)[1], sub, '', 'plano')}${body}</div>`;
+  const sub = {
+    hoje: 'O que estudar hoje, segundo o seu ciclo. Clique numa matéria para estudar.',
+    semana: 'Como está a sua semana: planejado, estudado e o que falta para fechar o ciclo.',
+    montar: 'Modo de alocação, ordem/grade, matérias, metas e reavaliações em um só lugar.'
+  }[t];
+  const tabs = `<div class="ds-toolbar"><div class="ds-tabs">${PL_TABS.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="UI.tab.plano='${k}';render()">${l}</button>`).join('')}</div></div>`;
+  return `<div class="container">${head('Planejamento', sub, '', 'plano')}${tabs}${body}</div>`;
 }
 
 
@@ -5548,7 +6217,7 @@ function plCicloTab() {
     return `<div class="cm-row ${prox ? 'prox' : ''} ${feita ? 'ok' : ''}" draggable="true" ondragstart="plCicloDragStart(event,${i})" ondragover="plCicloDragOver(event)" ondragleave="plCicloDragLeave(event)" ondrop="plCicloDrop(event,${i})" ondragend="plCicloDragEnd(event)"><span class="drag-grip" title="Arraste para reordenar">⋮⋮</span><span class="cm-n">${i + 1}</span><b class="cm-m">${esc(m)}</b>${pm ? `<span class="pill ${plFaseCls(pm.fase)}">${pm.fase}</span>` : ''}${prox ? '<span class="pill g">▶ próxima</span>' : feita ? '<span class="pill g" title="Já estudada nesta rodada do ciclo">✔ feita no ciclo</span>' : ''}<span class="cm-act"><button class="btn-sec" ${i === 0 ? 'disabled' : ''} data-m="${esc(m)}" onclick="plCicloMover(this.dataset.m,-1)" title="Subir">↑</button><button class="btn-sec" ${i === E.n - 1 ? 'disabled' : ''} data-m="${esc(m)}" onclick="plCicloMover(this.dataset.m,1)" title="Descer">↓</button><button class="btn-sec" data-m="${esc(m)}" onclick="plCicloComecar(this.dataset.m)" title="Começar a fila por esta matéria">Começar por aqui</button></span></div>`;
   }).join('');
   return `<div class="card"><h3>🎡 Roda do Ciclo <small class="ds-sub">· clique em qualquer matéria para estudar</small></h3>${cicloWheelSvg()}</div>
-  <div class="card"><h3>🔁 Ordem do ciclo <small class="ds-sub">· ${E.done.size} de ${E.n} feitas nesta rodada</small></h3><p class="hint-p"><b>Arraste e solte</b> as matérias pelo ícone <b>⋮⋮</b> (ou use ↑ ↓) para definir a ordem da fila. Afaste matérias parecidas (“primas”).</p><div class="cm-list">${linhas}</div><div style="margin-top:12px"><button class="btn-sec" onclick="plCicloReiniciar()">↺ Reiniciar ciclo</button> <button class="btn-primary" onclick="goPlano('hoje')">Ver o que estudar hoje</button></div></div>`;
+  <div class="card"><h3>🔁 Ordem do ciclo <small class="ds-sub">· ${E.done.size} de ${E.n} feitas nesta rodada</small></h3><p class="hint-p"><b>Arraste e solte</b> as matérias pelo ícone <b>⋮⋮</b> (ou use ↑ ↓) para definir a ordem da fila. Afaste matérias parecidas (“primas”).</p><div class="cm-list">${linhas}</div><div class="head-actions" style="margin-top:12px"><button class="btn-sec" onclick="plCicloReiniciar()">↺ Reiniciar ciclo</button>${S.fase === 'pos' ? `<button class="btn-sec" onclick="plAplicarOrdemDossie()" title="Reordena a fila priorizando matérias da Zona Crítica do Dossiê (você pode ajustar depois)">🎯 Ordenar pelo Dossiê</button>` : ''} <button class="btn-primary" onclick="goPlano('hoje')">Ver o que estudar hoje</button></div></div>`;
 }
 function plCicloCard() {
   const E = plCicloEst(), P = planMaterias(), F = plFalta();
@@ -5562,20 +6231,149 @@ function plCicloCard() {
     }
   }
   const restN = E.fila.length;
-  const card = (m, k) => { const pm = P.find(x => x.m === m), f = F.find(x => x.m === m), prox = plProxAula(m), mic = plMicro(m), seg = k >= restN;
-    return `<div class="pl-card click ${k === 0 ? 'prox' : ''} ${E.hojeSet.has(m) ? 'ok' : ''}" data-m="${esc(m)}" onclick="estudarMat(this.dataset.m)" title="Abrir no Registrar estudo"><div class="pl-top"><span class="cm-n">${k + 1}</span><b>${esc(m)}</b>${pm ? `<span class="pill ${plFaseCls(pm.fase)}">${pm.fase}</span>` : ''}${k === 0 ? '<span class="pill g">▶ próxima</span>' : seg ? '<span class="pill n">em seguida</span>' : ''}${E.hojeSet.has(m) ? '<span class="pill b">já estudou hoje</span>' : ''}<span class="pl-go">Estudar ›</span></div>${f ? `<div class="pl-meta">Semana: <b>${plMin(f.real)}</b> de ${fmtH(f.defMin / 60)}</div>${bar(f.real, f.defMin)}` : ''}${prox ? `<div class="pl-note">📘 ${prox}</div>` : ''}${mic ? `<div class="pl-note">${mic}</div>` : ''}${plRevsHtml(plRevs(m))}</div>`; };
+  const card = (m, k) => { const pm = P.find(x => x.m === m), f = F.find(x => x.m === m), prox = plProxAula(m), mic = plMicro(m), topPrio = plTopicoPrioHtml(m), seg = k >= restN;
+    return `<div class="pl-card click ${k === 0 ? 'prox' : ''} ${E.hojeSet.has(m) ? 'ok' : ''}" data-m="${esc(m)}" onclick="estudarMat(this.dataset.m)" title="Abrir no Registrar estudo"><div class="pl-top"><span class="cm-n">${k + 1}</span><b>${esc(m)}</b>${pm ? `<span class="pill ${plFaseCls(pm.fase)}">${pm.fase}</span>` : ''}${k === 0 ? '<span class="pill g">▶ próxima</span>' : seg ? '<span class="pill n">em seguida</span>' : ''}${E.hojeSet.has(m) ? '<span class="pill b">já estudou hoje</span>' : ''}<span class="pl-go">Estudar ›</span></div>${f ? `<div class="pl-meta">Semana: <b>${plMin(f.real)}</b> de ${fmtH(f.defMin / 60)}</div>${bar(f.real, f.defMin)}` : ''}${prox ? `<div class="pl-note">📘 ${prox}</div>` : ''}${topPrio}${mic ? `<div class="pl-note">${mic}</div>` : ''}${plRevsHtml(plRevs(m))}</div>`; };
   const feitas = E.ordem.filter(m => E.done.has(m));
   return `<div class="card"><h3>🎡 Roda do Ciclo <small class="ds-sub">· clique numa matéria para estudar</small></h3>${cicloWheelSvg()}</div>
   <div class="card"><h3>🔁 Ciclo de Matérias — a fila de hoje <small class="ds-sub">· ${E.done.size} de ${E.n} feitas nesta rodada</small></h3>
   <p class="hint-p">Comece por <b>${esc(E.prox)}</b> e siga a fila. Parou? Volta de onde parou. Estude quantas matérias couberem hoje.</p>
   <div class="pl-grid">${filaVis.map(card).join('') || '<div class="empty" style="padding:16px">Nada na fila.</div>'}</div>
   ${feitas.length ? `<div class="pl-note" style="margin-top:10px">✔ Já estudadas: ${feitas.map(esc).join(', ')}.</div>` : ''}
-  <div style="margin-top:10px"><button class="btn-sec" onclick="UI.mtab='cronograma';goPlano('montar')">Editar a ordem</button></div></div>`;
+  <div class="head-actions" style="margin-top:10px"><button class="btn-sec" onclick="UI.mtab='cronograma';goPlano('montar')">Editar a ordem</button>${S.fase === 'pos' ? `<button class="btn-sec" onclick="plAplicarOrdemDossie()" title="Reordena a fila priorizando matérias da Zona Crítica do Dossiê (você pode ajustar depois)">🎯 Ordenar pelo Dossiê</button>` : ''}</div></div>`;
 }
 
 
 /* ================= PLANEJAMENTO DO PÓS-EDITAL (só sugestões: quem monta é você) ================= */
 function plDiasProva() { const d = S.pos.edital.prova; return d ? Math.round((new Date(d + 'T00:00:00') - new Date(todayISO() + 'T00:00:00')) / 864e5) : null; }
+function plPosDossieRank() {
+  if (S.fase !== 'pos') return [];
+  const e = S.pos.edital, k = editalCalc(), emBag = e.ementas || {};
+  const hasTec = !!(S.raiox && S.raiox.tec && S.raiox.tec.totalQ > 0);
+  const hasDisc = e.discursivas === 'Sim' && e.discModo !== 'todo';
+  return e.rows.map((r, i) => ({ r, x: k.rows[i] })).filter(({ r }) => r.materia).map(({ r, x }) => {
+    const m = r.materia, arr = emBag[m] || [];
+    const s = rxEmentaMatSummary(m, arr, '__pos__');
+    let tQ = s.tecQ, tA = s.tecA, tPct = s.tecPct;
+    if (!tQ && hasTec) {
+      const tm = rxTecMateriasPara(m);
+      tQ = tm.reduce((acc, z) => acc + num(z.q), 0);
+      tA = tm.reduce((acc, z) => acc + num(z.a), 0);
+      tPct = tQ > 0 ? (tA / tQ * 100) : null;
+    }
+    const discBoost = (hasDisc && r.emDisc) ? 1.2 : 1;
+    const deficit = tPct != null
+      ? Math.max(0.05, (100 - tPct) / 100) * (s.tot ? (0.65 + 0.35 * (1 - s.cobertoPct / 100)) : 1)
+      : (s.tot ? Math.max(0.12, 1 - s.cobertoPct / 100) : 0.65);
+    const ptsRisco = x.tot * deficit;
+    const prioScore = ptsRisco * discBoost;
+    return { m, prioScore, ptsRisco, tPct, tot: x.tot };
+  }).sort((a, b) => b.prioScore - a.prioScore || b.tot - a.tot);
+}
+function plAplicarOrdemDossie() {
+  if (S.fase !== 'pos') return;
+  const P = planMaterias();
+  if (!P.length) { toast('Cadastre matérias no Edital primeiro.'); return; }
+  const rank = plPosDossieRank().map(x => x.m);
+  const valid = new Set(P.map(x => x.m));
+  const nova = [];
+  rank.forEach(m => { if (valid.has(m) && !nova.includes(m)) nova.push(m); });
+  P.forEach(x => { if (!nova.includes(x.m)) nova.push(x.m); });
+  S.plan.ordem = nova;
+  save(); render();
+  toast('🎯 Ordem do ciclo atualizada pelo Dossiê Pós-edital! Você pode arrastar e personalizar livremente.');
+}
+function plTopicoPrio(m) {
+  if (S.fase !== 'pos' || !m) return null;
+  const emBag = S.pos.edital.ementas || {};
+  const kKey = Object.keys(emBag).find(k => normA(k) === normA(m));
+  const arr = kKey ? (emBag[kKey] || []) : [];
+  if (!arr.length) return null;
+  const defWeight = { nv: 1.0, mal: 1.08, ruim: 1.05, pouco: 0.78, visto: 0.65, med: 0.58, bom: 0.48, mbom: 0.20, otimo: 0.12, dom: 0.06 };
+  let best = null, bestSc = -1;
+  arr.forEach(it => {
+    const c = rxCorrelateTopic(kKey, it);
+    if (!['nv', 'mal', 'ruim', 'pouco', 'visto', 'med', 'bom'].includes(c.cl.k)) return;
+    const starBoost = it.stars ? 1 + it.stars * 0.28 : 1;
+    const sc = (defWeight[c.cl.k] || 0.5) * starBoost;
+    if (sc > bestSc) { bestSc = sc; best = { texto: it.texto, cl: c.cl, stars: it.stars || 0 }; }
+  });
+  return best;
+}
+function plTopicoPrioHtml(m) {
+  const tp = plTopicoPrio(m);
+  if (!tp) return '';
+  return `<div class="pl-note" style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:color-mix(in srgb,var(--accent) 8%,transparent);border-radius:8px;padding:6px 8px;margin-top:6px">
+    <span style="min-width:0;overflow:hidden;text-overflow:ellipsis">🔥 <b>Tópico #1:</b> ${esc(tp.texto)} <span class="pill ${tp.cl.cls}" style="font-size:.66rem">${esc(tp.cl.lbl)}</span></span>
+    <button type="button" class="as-play" style="flex-shrink:0" data-m="${esc(m)}" data-n="${esc(tp.texto)}" onclick="event.stopPropagation();estudarAula(this.dataset.m,'',this.dataset.n)" title="Abrir Registrar estudo com matéria e tópico preenchidos">▶ Estudar</button>
+  </div>`;
+}
+function plPosEquilibrioCard(W) {
+  if (S.fase !== 'pos') return '';
+  const est = estCalc();
+  const alvoNovo = est.disp.pctNovo || 40, alvoRev = est.disp.pctRev || 60;
+  let minNovo = 0, minRevQ = 0;
+  DIA().forEach(e => {
+    if (!e.data || e.data < W.ini || e.data > W.fim) return;
+    const mn = num(e.min); if (!mn) return;
+    if (e.forma === 'PDF' || e.forma === 'Videoaula') minNovo += mn;
+    else if (['Revisão Teórica', 'Questões', 'Sólido'].includes(e.forma)) minRevQ += mn;
+  });
+  const tot = minNovo + minRevQ;
+  const realNovoPct = tot ? Math.round(minNovo / tot * 100) : 0;
+  const realRevPct = tot ? (100 - realNovoPct) : 0;
+  const diff = tot ? realNovoPct - alvoNovo : 0;
+  const stMsg = !tot
+    ? 'Ainda sem registros nesta semana para comparar com a divisão configurada.'
+    : Math.abs(diff) <= 10
+      ? `✅ Equilíbrio dentro do previsto na Estimativa de Tempo (${alvoNovo}/${alvoRev}).`
+      : diff > 10
+        ? `⚠️ Semana pesada em <b>Estudo Novo</b> (+${diff} p.p. acima da meta ${alvoNovo}%). Reforce revisões e questões.`
+        : `ℹ️ Semana concentrada em <b>Revisão/Questões</b> (${realRevPct}% vs. meta ${alvoRev}%).`;
+  return `<div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <h3 style="margin:0">⚖️ Termômetro da Semana: Estudo Novo × Revisão/Questões</h3>
+      <span style="font-size:.78rem;color:var(--text-muted)">Meta da Estimativa: <b>${alvoNovo}%</b> Novo · <b>${alvoRev}%</b> Rev/Questões <a href="#" onclick="goPos('estimativa');return false" style="color:var(--accent);margin-left:4px">ajustar</a></span>
+    </div>
+    ${tot ? `<div style="height:14px;background:var(--bg-input);border-radius:9999px;overflow:hidden;display:flex;margin-bottom:8px;border:1px solid var(--border)">
+      <div style="width:${realNovoPct}%;background:#38bdf8" title="Estudo Novo (PDF/Videoaula): ${plHoras(minNovo)} (${realNovoPct}%)"></div>
+      <div style="width:${realRevPct}%;background:#10b981" title="Revisão/Questões: ${plHoras(minRevQ)} (${realRevPct}%)"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.8rem;margin-bottom:6px">
+      <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#38bdf8;margin-right:4px"></i>Estudo Novo: <b>${plHoras(minNovo)}</b> (${realNovoPct}%)</span>
+      <span><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#10b981;margin-right:4px"></i>Revisão e Questões: <b>${plHoras(minRevQ)}</b> (${realRevPct}%)</span>
+    </div>` : ''}
+    <div class="hint-p" style="margin:0">${stMsg}</div>
+  </div>`;
+}
+function plRetaFinalBloco() {
+  if (S.fase !== 'pos') return '';
+  const d = plDiasProva();
+  if (d == null || d < 0 || d > 21) return '';
+  if (S.plan.retaFinalAuto === false) {
+    return `<div class="hint" style="margin:-6px 0 12px">Modo Reta Final desativado. <a href="#" onclick="S.plan.retaFinalAuto=true;save();render();return false" style="color:var(--accent)">Reativar bloco de Ciclo de Erros / Revisão Teórica</a></div>`;
+  }
+  const rank = plPosDossieRank().slice(0, 6);
+  const picks = [];
+  rank.forEach(item => {
+    if (picks.length >= 3) return;
+    const tp = plTopicoPrio(item.m);
+    picks.push({ m: item.m, tp, tPct: item.tPct });
+  });
+  if (!picks.length) return '';
+  return `<div class="card" style="border-left:4px solid ${d <= 14 ? '#ef4444' : '#f59e0b'}">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <h3 style="margin:0">🔥 Modo Reta Final — Ciclo de Erros & Revisão Teórica</h3>
+      <button type="button" class="btn-sec" style="padding:3px 9px;font-size:.76rem" onclick="S.plan.retaFinalAuto=false;save();render()">Desativar</button>
+    </div>
+    <p class="hint-p" style="margin-bottom:10px">Faltam <b>${d} dia(s)</b>. Foco sugerido nos pontos críticos do Dossiê antes de avançar em cadernos novos:</p>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      ${picks.map(p => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg-input);padding:8px 10px;border-radius:8px;flex-wrap:wrap">
+        <div><b>${esc(p.m)}</b>${p.tp ? ` — <span style="color:var(--text-soft)">${esc(p.tp.texto)}</span> <span class="pill ${p.tp.cl.cls}" style="font-size:.66rem">${esc(p.tp.cl.lbl)}</span>` : p.tPct != null ? ` · <small>${fmt(p.tPct, 0)}% no TEC</small>` : ''}</div>
+        <button type="button" class="as-play" data-m="${esc(p.m)}" data-n="${esc(p.tp ? p.tp.texto : '')}" onclick="${p.tp ? "estudarAula(this.dataset.m,'',this.dataset.n)" : "estudarMat(this.dataset.m)"}">▶ Revisar</button>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
 function plRetaFinal() {
   if (S.fase !== 'pos') return ''; const d = plDiasProva(); if (d == null || d < 0 || d > 31) return '';
   const fin = d <= 14;
@@ -5625,7 +6423,7 @@ function plHoje() {
   const feitos = itens.filter(o => o.plan && o.real >= o.plan * .8).length;
   const card = o => {
     const esp = plEsp(o.key), nome = plNome(o.key), pm = esp ? null : P.find(x => x.m === o.key), ok = o.plan && o.real >= o.plan * .8;
-    const revs = esp ? [] : plRevs(o.key), prox = esp ? '' : plProxAula(o.key), micro = esp ? '' : plMicro(o.key);
+    const revs = esp ? [] : plRevs(o.key), prox = esp ? '' : plProxAula(o.key), topPrio = esp ? '' : plTopicoPrioHtml(o.key), micro = esp ? '' : plMicro(o.key);
     const solChips = o.key === '__solido' ? `<div class="pl-chips">${P.filter(x => x.fase === 'Sólido').map(x => `<button class="chip" data-m="${esc(x.m)}" onclick="event.stopPropagation();estudarMat(this.dataset.m)">${esc(x.m)}</button>`).join('') || '<small>Nenhuma matéria em Estudo Sólido no Ciclo.</small>'}</div>` : '';
     const click = !esp ? `data-m="${esc(o.key)}" onclick="estudarMat(this.dataset.m)" title="Abrir no Registrar estudo"` : '';
     return `<div class="pl-card ${ok ? 'ok' : ''} ${esp ? 'esp' : 'click'}" ${click}>
@@ -5633,12 +6431,13 @@ function plHoje() {
       <div class="pl-meta">${o.plan ? `Planejado <b>${plMin(o.plan)}</b>` : ''}${o.horas.length ? ' · ' + o.horas.map(esc).join(', ') : ''}${o.real ? ` · estudado <b>${plMin(o.real)}</b>` : ''}</div>
       ${o.plan && !esp || o.key === '__solido' ? bar(o.real, o.plan) : ''}
       ${o.key === '__folga' ? '<div class="pl-note">Reserve para imprevistos. Se nada ocorreu: revisão adicional ou mais questões.</div>' : ''}${o.key === '__livre' ? '<div class="pl-note">Tempo livre: use como preferir (revisão, questões, descanso).</div>' : ''}
-      ${prox ? `<div class="pl-note">📘 ${prox}</div>` : ''}${micro ? `<div class="pl-note">${micro}</div>` : ''}${plRevsHtml(revs)}${solChips}</div>`;
+      ${prox ? `<div class="pl-note">📘 ${prox}</div>` : ''}${topPrio}${micro ? `<div class="pl-note">${micro}</div>` : ''}${plRevsHtml(revs)}${solChips}</div>`;
   };
-  const sug = falt.map(x => `<div class="pl-card click" data-m="${esc(x.m)}" onclick="estudarMat(this.dataset.m)"><div class="pl-top"><b>${esc(x.m)}</b><span class="pill ${plFaseCls(x.fase)}">${x.fase}</span><span class="pl-go">Estudar ›</span></div><div class="pl-meta">Faltam <b>${plHoras(x.falta)}</b> na semana (definido ${fmtH(x.defMin / 60)}${x.frac < 1 ? ', semana parcial' : ''})</div>${bar(x.real, x.defMin)}${plProxAula(x.m) ? `<div class="pl-note">📘 ${plProxAula(x.m)}</div>` : ''}${plMicro(x.m) ? `<div class="pl-note">${plMicro(x.m)}</div>` : ''}${plRevs(x.m).map(r => `<div class="pl-note warn">${plRevTxt(r)}</div>`).join('')}</div>`).join('');
+  const sug = falt.map(x => `<div class="pl-card click" data-m="${esc(x.m)}" onclick="estudarMat(this.dataset.m)"><div class="pl-top"><b>${esc(x.m)}</b><span class="pill ${plFaseCls(x.fase)}">${x.fase}</span><span class="pl-go">Estudar ›</span></div><div class="pl-meta">Faltam <b>${plHoras(x.falta)}</b> na semana (definido ${fmtH(x.defMin / 60)}${x.frac < 1 ? ', semana parcial' : ''})</div>${bar(x.real, x.defMin)}${plProxAula(x.m) ? `<div class="pl-note">📘 ${plProxAula(x.m)}</div>` : ''}${plTopicoPrioHtml(x.m)}${plMicro(x.m) ? `<div class="pl-note">${plMicro(x.m)}</div>` : ''}${plRevs(x.m).map(r => `<div class="pl-note warn">${plRevTxt(r)}</div>`).join('')}</div>`).join('');
   const revsAll = revisoesPend(), semHoje = revsAll.filter(r => !itens.some(o => o.key === r.m));
   return plParcialNote() + `<div class="kpi-grid" style="margin-bottom:14px">${kpi('Hoje · ' + PL_DIAS[W.hojeI] + ' ' + fmtDate(W.t).slice(0, 5), fixo ? plHoras(plan) : modo === 'ciclo' ? plCicloEst().prox : '—', fixo ? 'planejado no cronograma' : modo === 'ciclo' ? 'próxima matéria do ciclo' : 'sem blocos para hoje')}${kpi('Estudado hoje', plHoras(real), real ? 'líquidas, do Registrar estudo' : 'ainda nada registrado', real ? 'good' : '')}${fixo ? kpi('Falta hoje', plHoras(Math.max(0, plan - real)), plan && real >= plan ? 'meta do dia batida 🎉' : 'para fechar o planejado', real >= plan ? 'good' : 'warn') : kpi('Matérias com horas em falta', falt.length, 'na semana atual')}${fixo ? kpi('Blocos concluídos', `${feitos} / ${itens.filter(o => o.plan && !['__folga', '__livre'].includes(o.key)).length}`, '≥ 80% do tempo planejado') : ''}</div>
   ${plRetaFinal()}
+  ${plRetaFinalBloco()}
   <div class="micro-av"><span class="micro-ic">🧠</span><div><b>Microrrevisão</b> — separe 10% do tempo de cada sessão para revisar ativamente o assunto da última sessão da matéria. Ela se encaixa no início do bloco: não precisa de tempo extra.</div></div>
   ${fixo ? `<div class="card"><h3>📌 Seu planejamento de hoje <small class="ds-sub">· clique numa matéria para registrar o estudo</small></h3><div class="pl-grid">${itens.map(card).join('')}</div></div>`
     : modo === 'ciclo' ? plCicloCard()
@@ -5666,6 +6465,7 @@ function plSemana_() {
   return plParcialNote() + `<div class="kpi-grid" style="margin-bottom:14px">${kpi('Estudado na semana', plHoras(realTot), `de ${fmtH(defTot / 60)} definidos${rows[0] && rows[0].frac < 1 ? ' (meta proporcional)' : ' no Ciclo'}`, realTot >= defTot ? 'good' : '')}${kpi('Falta para fechar', plHoras(Math.max(0, defTot - realTot)), `${fmtDate(W.ini).slice(0, 5)} a ${fmtDate(W.fim).slice(0, 5)}`, realTot >= defTot ? 'good' : 'warn')}${kpi('Matérias concluídas', `${concl} / ${rows.length}`, concl === rows.length ? 'ciclo concluído 🎉' : 'horas definidas atingidas', concl === rows.length ? 'good' : '')}${fixo ? kpi('Planejado no cronograma', plHoras(planTot), planTot === Math.round(defTot - solMin * 0) || Math.abs(planTot - defTot) < 15 ? 'confere com o definido' : `${planTot > defTot ? '+' : '−'}${plHoras(Math.abs(planTot - defTot))} vs. definido`, Math.abs(planTot - defTot) < 15 ? 'good' : 'warn') : ''}</div>
   ${concl === rows.length && rows.length ? '<div class="micro-av" style="border-color:var(--accent)"><span class="micro-ic">🎉</span><div><b>Ciclo concluído!</b> Todas as matérias atingiram as horas definidas. Só comece um novo ciclo quando finalizar todas as do atual — e use as horas que sobrarem para revisão ou questões.</div></div>' : ''}
   <div class="card"><h3>📅 A semana ${fixo ? 'planejada × estudada' : 'estudada'} <small class="ds-sub">· ${PL_MODOS[modo][0].toLowerCase()} · hoje em destaque</small></h3><div class="pl-week">${W.dias.map(dia).join('')}</div>${fixo ? '<div class="legend-calc"><span class="pl-lg ok"></span> concluído (≥ 80% do tempo) &nbsp; <span class="pl-lg miss"></span> dia passou sem concluir &nbsp; · realoque, mas tente manter a carga <b>semanal</b> (faça compensações ao longo da semana).</div>' : ''}</div>
+  ${plPosEquilibrioCard(W)}
   <div class="card"><h3>📊 Matérias do ciclo — esta semana <small class="ds-sub">· clique numa linha para estudar</small></h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Matéria</th><th>Fase</th><th>Definido</th>${fixo ? '<th>Planejado</th>' : ''}<th>Estudado</th><th style="min-width:130px">Progresso</th><th>Falta</th><th>Dias</th></tr></thead><tbody>${rows.sort((a, b) => b.falta - a.falta).map(x => `<tr class="ds-row" data-m="${esc(x.m)}" onclick="estudarMat(this.dataset.m)"><td><b>${esc(x.m)}</b></td><td><span class="pill ${plFaseCls(x.fase)}">${x.fase}</span></td><td class="calc">${fmtH(x.defMin / 60)}</td>${fixo ? `<td class="calc">${x.pl ? plHoras(x.pl) : '—'}</td>` : ''}<td class="calc">${plHoras(x.real)}</td><td>${barMeta(x.real, x.defMin)}</td><td>${x.ok ? '<span class="pill g">✔ ok</span>' : `<span class="pill y">${plHoras(x.falta)}</span>`}</td><td class="calc">${x.sess}</td></tr>`).join('')}</tbody></table></div><div class="hint">Matérias com várias sessões ao longo da semana retêm mais (aprendizado espaçado) — a coluna “Dias” mostra em quantos dias você estudou cada uma.</div></div>
   ${(rev == null || diasRev >= 7) && realTot ? `<div class="micro-av"><span class="micro-ic">🔎</span><div><b>Hora da reavaliação ${diasRev >= 28 ? 'mensal' : 'semanal'}.</b> O que fluiu bem? O que poderia ser ajustado? Pequenas melhorias de 1% por semana viram quase 70% ao fim de um ano. <button class="btn-primary" style="margin-left:8px" onclick="UI.mtab='reav';goPlano('montar')">Fazer agora</button></div></div>` : ''}
   ${plMetasCard()}`;
@@ -5687,16 +6487,23 @@ function plMetaEst(m) {
 }
 const plFmtMeta = (tipo, v) => tipo === 'pct' ? fmt(v, 1) + '%' : tipo === 'horas_sem' ? fmtH(v) : fmt(v, 0);
 function plMetasCard() {
-  const ms = S.plan.metas; if (!ms.length) return `<div class="card"><h3>🎯 Metas</h3><div class="empty" style="padding:16px">Você ainda não tem metas. Defina metas SMART em <a href="#" onclick="UI.mtab='metas';goPlano('montar');return false" style="color:var(--accent)">Montar planejamento › Metas</a>.</div></div>`;
+  const ms = S.plan.metas; if (!ms.length) return `<div class="card"><h3>🎯 Metas</h3><div class="empty" style="padding:16px">Você ainda não tem metas. Defina metas SMART em <a href="#" onclick="UI.mtab='metas';goPlano('montar');return false" style="color:var(--accent)">Configurar › Metas SMART</a>.</div></div>`;
   return `<div class="card"><h3>🎯 Metas</h3>${ms.map(m => { const e = plMetaEst(m), u = PL_METAS[m.tipo]; return `<div class="pl-meta-row"><div><b>${esc(m.nome)}</b><div class="hint">${u[0]} · agora <b>${plFmtMeta(m.tipo, e.at)}</b> de ${plFmtMeta(m.tipo, m.alvo)} · prazo ${fmtDate(m.prazo)}</div></div><div style="min-width:150px">${barMeta(e.p, 100)}</div><div>${e.st === 'ok' ? '<span class="pill g">✔ atingida</span>' : e.st === 'exp' ? '<span class="pill r">prazo vencido</span>' : `<span class="pill y">${e.dias} dia(s)</span>`}</div></div>`; }).join('')}</div>`;
 }
 
-/* ================= MONTAR PLANEJAMENTO ================= */
+/* ================= CONFIGURAR PLANEJAMENTO ================= */
 function plMontar() {
-  const mt = UI.mtab || 'materias';
-  const tabsM = S.fase === 'pos' ? [['pospl', '⭐ Pós-edital']].concat(PL_MTABS) : PL_MTABS; if (mt === 'pospl' && S.fase !== 'pos') UI.mtab = 'materias';
-  const nav2 = `<div class="view-tabs">${tabsM.map(([k, l]) => `<button class="tab-btn ${mt === k ? 'active' : ''}" onclick="UI.mtab='${k}';render()">${l}</button>`).join('')}</div>`;
-  return nav2 + { pospl: plPosTab, materias: plMatTab, cronograma: plCronoTab, metas: plMetasTab, reav: plReavTab, guia: plGuiaTab }[mt]();
+  const rawMt = UI.mtab || 'cronograma';
+  const mt = (rawMt === 'guia' || (rawMt === 'pospl' && S.fase !== 'pos')) ? 'cronograma' : rawMt;
+  const secs = [
+    ...(S.fase === 'pos' ? [['pospl', '⭐ Diagnóstico e prazo do Pós-edital', plPosTab]] : []),
+    ['cronograma', '⚙️ Modo de alocação e ordem / cronograma', plCronoTab],
+    ['materias', '📚 Matérias e grupos do ciclo', plMatTab],
+    ['metas', '🎯 Metas SMART', plMetasTab],
+    ['reav', '🔎 Reavaliação semanal / mensal', plReavTab]
+  ];
+  return secs.map(([k, lbl, fn]) => `<details class="how" ${mt === k ? 'open' : ''} ontoggle="if(this.open)UI.mtab='${k}'" style="margin-bottom:12px"><summary>${lbl}</summary><div class="how-b" style="padding-top:10px">${fn()}</div></details>`).join('')
+    + `<div class="head-actions" style="margin-top:8px"><button type="button" class="btn-sec" onclick="openHelpKey('plano')">📖 Abrir Guia completo do Ciclo (Como funciona)</button></div>`;
 }
 function plVazio() { return `<div class="card"><div class="empty" style="padding:24px">Nenhuma matéria no Ciclo de Estudos ainda.<br>O Planejamento só trabalha com as matérias do Ciclo${S.fase === 'pos' ? ' (na fase Pós-edital, do Edital)' : ''}.<br><br><button class="btn-primary" onclick="${S.fase === 'pos' ? "UI.tab.pos='edital';nav('pos')" : "goCtl('ciclo')"}">${S.fase === 'pos' ? 'Ir ao Edital' : 'Ir ao Ciclo de Estudos'}</button></div></div>`; }
 
@@ -5983,8 +6790,8 @@ const GUIA = [
     ir: ['Ir definir as horas', () => { UI.ctlOpen = true; UI.tab.controle = 'ciclo'; nav('controle'); }] },
   { k: 'plano', ico: '🗓️', t: 'Conheça o Planejamento e a Roda do Ciclo', manual: true,
     porque: 'Aqui você enxerga o que estudar hoje e na semana, e define como alocar as matérias.',
-    html: () => `<ul><li><b>Hoje</b> e <b>Semana</b>: dashboards do dia e da semana com a <b>Roda do Ciclo</b> interativa (as matérias estudadas ganham ✔ verde e clicar em qualquer matéria abre o Registrar estudo já com ela).</li><li><b>Montar planejamento › Alocação:</b> o modo recomendado é o <b>Ciclo de Matérias</b>. Você define só a <b>ordem</b> das matérias (arrastando com <b>⋮⋮</b> ou usando as setas) e vai rodando a fila, sem dia nem horário fixo. Quem prefere dias fixos pode usar o modo Rígido ou Híbrido e arrastar blocos entre os dias da semana.</li><li><b>Metas:</b> crie metas SMART (horas por semana, % de acerto…). O sistema compara com o seu histórico e avisa se está fácil ou difícil demais.</li></ul><p class="gd-tip">Nenhum planejamento é montado sozinho: quem decide é você. Clique em <b>❓ Como funciona</b> no topo para ver os detalhes de cada aba.</p>`,
-    ir: ['Abrir Montar planejamento', () => { UI.tab.plano = 'montar'; UI.mtab = 'cronograma'; goPlano('montar'); }] },
+    html: () => `<ul><li><b>Hoje</b> e <b>Semana</b>: dashboards do dia e da semana com a <b>Roda do Ciclo</b> interativa (as matérias estudadas ganham ✔ verde e clicar em qualquer matéria abre o Registrar estudo já com ela).</li><li><b>Configurar › Modo e ordem:</b> o modo recomendado é o <b>Ciclo de Matérias</b>. Você define só a <b>ordem</b> das matérias (arrastando com <b>⋮⋮</b> ou usando as setas) e vai rodando a fila, sem dia nem horário fixo. Quem prefere dias fixos pode usar o modo Rígido ou Híbrido e arrastar blocos entre os dias da semana.</li><li><b>Metas:</b> crie metas SMART (horas por semana, % de acerto…). O sistema compara com o seu histórico e avisa se está fácil ou difícil demais.</li></ul><p class="gd-tip">Nenhum planejamento é montado sozinho: quem decide é você. Clique em <b>❓ Como funciona</b> no topo para ver os detalhes de cada aba.</p>`,
+    ir: ['Abrir Configurar', () => { UI.tab.plano = 'montar'; UI.mtab = 'cronograma'; goPlano('montar'); }] },
   { k: 'estudo', ico: '⏱️', t: 'Registre o seu primeiro estudo', auto: () => S.diario.length > 0,
     porque: 'Este é o coração do sistema. Cada registro alimenta Diário, Ciclo, Desempenho, Revisões, Raio X e Relatório.',
     html: () => `<ol><li>No topo de <b>Registrar estudo</b>, você vê a <b>próxima matéria da vez</b> e as próximas da fila (clique em qualquer uma se quiser pular).</li><li>Informe a <b>matéria</b>, o <b>Nº da aula</b> e o <b>Aula/Assunto</b> (obrigatórios em PDF e Videoaula; o sistema sugere o nome/número da aula automaticamente quando ela já existe na sua lista).</li><li>Escolha o <b>tipo de estudo</b> nos botões: <b>PDF</b> e <b>Videoaula</b> (aula de uma matéria), ou <b>Avulso</b>, <b>Questões</b>, <b>Revisão Teórica</b> e <b>Sólido</b>. Nestes quatro, o Nº da aula e o assunto são opcionais e o estudo <b>não entra</b> no Checkpoint nem na Revisão Geral. “Sólido” só aparece para matérias já em Estudo Sólido.</li><li>Use o <b>Cronômetro</b> ao lado (Livre ou <b>Pomodoro circular</b>) ou informe o tempo manualmente (com atalhos <b>+15m / +30m / +1h</b>), lance os <b>acertos e erros</b> (e o <b>motivo dos erros</b>, se quiser alimentar o Diagnóstico) e salve.</li><li>Terminou a aula inteira? Ative a chave <b>Concluí esta aula inteira</b>. Ela marca <b>a aula</b> (não a matéria toda) e entra na contagem do Checkpoint.</li></ol><p class="gd-tip">🧠 Antes de cada sessão, separe 10% do tempo para revisar ativamente o assunto da última sessão da matéria (microrrevisão).</p>`,
@@ -7881,7 +8688,7 @@ function rxRenderPosMatEmenta(mat) {
   const showAdd = !em.length || !!UI.posMatEmAddOpen;
   const fBtn = (k, lbl, n) => `<button type="button" class="as-pill ${stF === k ? 'on' : ''}" onclick="UI.posMatEmF='${k}';render()">${lbl}${n != null ? ` <b>${n}</b>` : ''}</button>`;
   const filterBar = em.length ? `
-    <div style="margin-bottom:10px">${rxStackedBar(ms, 8)}</div>
+    <div style="margin-bottom:12px;background:var(--bg-input);padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--border) 65%,transparent)">${rxStackedBar(ms, 10)}</div>
     <div class="rx-search-row">
       <input class="cell" placeholder="🔎 Filtrar tópico em ${esc(mat)}…" value="${esc(UI.posMatEmQ || '')}" oninput="UI.posMatEmQ=this.value;UI.focusFk='posMatEmQ';render()" data-fk="posMatEmQ">
       <div class="as-pills">
@@ -7894,8 +8701,8 @@ function rxRenderPosMatEmenta(mat) {
         ${ms.visto ? fBtn('visto', '👁️ Visto', ms.visto) : ''}
       </div>
     </div>` : '';
-  return `<div class="card">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+  return `<div class="card" style="padding:18px 22px;border-radius:16px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <h3 style="margin:0">📑 Ementa Verticalizada — ${esc(mat)}</h3>
         ${ms.tot ? `<span class="pill b">${fmt(ms.cobertoPct, 0)}% visto (${ms.vistos}/${ms.tot})</span>` : '<span class="pill n">Sem ementa</span>'}
@@ -8198,7 +9005,7 @@ function rxRenderTopicList(edId, mat, items, crossEds, opts) {
     const c = rxCorrelateTopic(mat, it);
     if (qNorm && !rxNorm(it.texto).includes(qNorm)) return '';
     if (!rxMatchFilter(c, stF)) return '';
-    const starsHtml = `<span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades; clique de novo para zerar">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" title="Incidência na banca: ${n}★ (+${n * 22}% em Prioridades; clique de novo para zerar)" data-ed="${esc(edId)}" data-m="${esc(mat)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${c.stars === n ? 0 : n})">★</button>`).join('')}</span>`;
+    const starsHtml = `<span class="rx-stars-wrap" title="Importância/incidência na banca (1★ a 5★): aumenta o peso do tópico em Prioridades. Clique na mesma estrela para zerar."><span class="rx-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" title="${n}★ (+${n * 22}% de peso em Prioridades)" data-ed="${esc(edId)}" data-m="${esc(mat)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${c.stars === n ? 0 : n})">★</button>`).join('')}</span></span>`;
     const isVisto = c.cl.visto;
     const man = it.stManual || rxGetOv(mat, it.texto).st || '';
     const chips = [];
@@ -8241,7 +9048,7 @@ function rxRenderTopicList(edId, mat, items, crossEds, opts) {
       <div style="min-width:0">
         <div style="font-weight:600;line-height:1.35">${esc(it.texto)}</div>
         ${crossHtml}
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${chips.join('')}<button type="button" class="btn-mini" style="margin-top:4px;font-size:.7rem" ${dAttr} onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${idx})">🔗 Vincular</button></div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${chips.join('')}<button type="button" class="btn-mini" style="margin-top:4px;font-size:.7rem" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${idx})">🔗 Vincular aula/tópico</button></div>
       </div>
       <div style="text-align:center"><span class="pill ${c.cl.cls}">${esc(badgeTxt)}</span></div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -8360,7 +9167,7 @@ function rxClearManualLinks() {
 }
 
 /* ---------- Página Principal: 🧭 Raio X de Editais ---------- */
-UI.rxTab = 'editais'; UI.rxTecQ = ''; UI.rxTecMat = ''; UI.rxTecSt = 'all'; UI.rxMatOpen = {}; UI.rxEdSel = ''; UI.rxEdMat = ''; UI.rxEdPasteOpen = false; UI.rxUniFilt = 'all'; UI.rxUniEds = []; UI.rxCmpEds = []; UI.rxCmpMat = ''; UI.rxCmpFilt = 'all'; UI.rxPrioEd = '__all__'; UI.rxPrioMat = ''; UI.rxPrioOnlyWeak = true; UI.rxPrioOnlyDisc = false;
+UI.rxTab = 'editais'; UI.rxTecQ = ''; UI.rxTecMat = ''; UI.rxTecSt = 'all'; UI.rxTecView = 'list'; UI.rxTreeSort = 'az'; UI.rxTreeExp = {}; UI.rxTreeFull = false; UI.rxMatOpen = {}; UI.rxEdSel = ''; UI.rxEdMat = ''; UI.rxEdPasteOpen = false; UI.rxUniFilt = 'all'; UI.rxUniEds = []; UI.rxCmpEds = []; UI.rxCmpMat = ''; UI.rxCmpFilt = 'all'; UI.rxPrioEd = '__all__'; UI.rxPrioMat = ''; UI.rxPrioOnlyWeak = true; UI.rxPrioOnlyDisc = false;
 
 function pageRaiox() {
   if (UI.rxTab === 'comp') { UI.rxTab = 'editais'; UI.rxEdSel = '__all__'; UI.rxUniView = 'tbl'; }
@@ -8376,6 +9183,14 @@ function pageRaiox() {
   ${body}</div>`;
 }
 
+function rxStorageWarnHtml() {
+  try {
+    const raw = localStorage.getItem(KEY) || '';
+    const mb = (raw.length * 2) / (1024 * 1024);
+    if (mb < 3) return '';
+    return `<div class="micro-av" style="border-color:${mb >= 4.2 ? '#ef4444' : '#f59e0b'};margin-top:10px"><span class="micro-ic">💾</span><div><b>Armazenamento local em ${fmt(mb, 1)} MB.</b> Planilhas grandes do TEC aumentam o tamanho salvo no navegador (limite típico ~5–10 MB). Mantenha um backup recente salvo. <button type="button" class="btn-sec" style="margin-left:6px;padding:3px 9px;font-size:.76rem" onclick="nav('backup')">Abrir Backup</button></div></div>`;
+  } catch (_) { return ''; }
+}
 /* ---------- Aba: Árvore TEC (opcional) — otimizada em passagem única ---------- */
 function rxTabTec() {
   const tec = S.raiox.tec || { materias: [] }, allMats = tec.materias || [];
@@ -8444,6 +9259,7 @@ function rxTabTec() {
       </div>
     </div>
     ${UI.rxMapOpen && allMats.length ? rxRenderMapPanel() : ''}
+    ${rxStorageWarnHtml()}
   </div>`;
 
   if (!allMats.length) {
@@ -8495,15 +9311,78 @@ function rxTabTec() {
     </div>`;
   }).join('');
 
+  const tView = UI.rxTecView || 'list';
+  RXT_DATA = { filteredMats, totQVis, totAVis, scope, fQ, fSt, fMat };
+
+  const viewSw = `<div class="mode-sw" style="margin:0">
+    <button type="button" class="${tView === 'list' ? 'on' : ''}" onclick="UI.rxTecView='list';UI.rxTreeFull=false;render()">📋 Lista</button>
+    <button type="button" class="${tView === 'tree' ? 'on' : ''}" onclick="UI.rxTecView='tree';render()">🌳 Árvore Interativa</button>
+  </div>`;
+
   const scopeBar = hasFoco
     ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)">
-        <div class="mode-sw" style="margin:0">
-          <button type="button" class="${scope === 'foco' ? 'on' : ''}" onclick="UI.rxTecScope='foco';UI.rxTecMat='';UI.rxMatOpen={};render()">🎯 Ciclo & Seleção (${matsFoco.length})</button>
-          <button type="button" class="${scope === 'all' ? 'on' : ''}" onclick="UI.rxTecScope='all';UI.rxTecMat='';UI.rxMatOpen={};render()">🌐 Todas do TEC ≥10Q (${mats10.length})</button>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <div class="mode-sw" style="margin:0">
+            <button type="button" class="${scope === 'foco' ? 'on' : ''}" onclick="UI.rxTecScope='foco';UI.rxTecMat='';UI.rxMatOpen={};UI.rxTreeExp={};render()">🎯 Ciclo & Seleção (${matsFoco.length})</button>
+            <button type="button" class="${scope === 'all' ? 'on' : ''}" onclick="UI.rxTecScope='all';UI.rxTecMat='';UI.rxMatOpen={};UI.rxTreeExp={};render()">🌐 Todas do TEC ≥10Q (${mats10.length})</button>
+          </div>
+          ${viewSw}
         </div>
         <span style="font-size:.76rem;color:var(--text-muted)">Matérias e tópicos com <b>&lt;10 questões</b> são ocultados automaticamente.${scope === 'foco' ? ' Faltou alguma matéria? Ajuste em <b>🔗 Mapear matérias</b>.' : ''}</span>
       </div>`
-    : `<div class="hint" style="margin-bottom:10px">💡 Matérias e tópicos com <b>&lt;10 questões</b> são ocultados automaticamente. Cadastre matérias no <b>Ciclo de Estudos</b> ou na <b>Seleção de Matérias</b> para filtrar só as matérias do seu foco.</div>`;
+    : `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)">
+        ${viewSw}
+        <span style="font-size:.76rem;color:var(--text-muted)">💡 Matérias e tópicos com <b>&lt;10 questões</b> são ocultados automaticamente.</span>
+      </div>`;
+
+  const emptyMsg = scope === 'foco' && !matsFoco.length
+    ? 'Nenhuma matéria do seu Ciclo/Seleção teve correlação automática com ≥10 questões no TEC. Clique em <b>🔗 Mapear matérias</b> acima para ligar manualmente.'
+    : 'Nenhum tópico com ≥10 questões encontrado neste filtro.';
+
+  const treeStrip = `<div class="rxt-tree-strip">
+    <div class="rxt-tree-grp">
+      <button type="button" class="btn-sec" style="padding:5px 11px;font-size:.76rem" onclick="rxtExpandLevel()" title="Expandir mais um nível da árvore">📂 +Nível</button>
+      <button type="button" class="btn-sec" style="padding:5px 11px;font-size:.76rem" onclick="rxtCollapseAll()" title="Recolher todos os ramos">📁 Recolher</button>
+      <select class="cell" style="width:auto;padding:5px 9px;font-size:.76rem" title="Ordenar matérias e tópicos" onchange="UI.rxTreeSort=this.value;rxtInit()">
+        <option value="az"${(UI.rxTreeSort || 'az') === 'az' ? ' selected' : ''}>⇅ Ordem TEC / A–Z</option>
+        <option value="pct"${UI.rxTreeSort === 'pct' ? ' selected' : ''}>🔴 Pior % primeiro</option>
+        <option value="q"${UI.rxTreeSort === 'q' ? ' selected' : ''}>📊 Mais questões</option>
+      </select>
+    </div>
+    <div class="rxt-tree-grp">
+      <button type="button" class="btn-sec" style="padding:5px 11px;font-size:.76rem" onclick="rxtExportPng()" title="Baixar imagem PNG da árvore">📸 Exportar PNG</button>
+    </div>
+  </div>`;
+
+  const bodyHtml = tView === 'tree'
+    ? (filteredMats.length
+        ? `${treeStrip}<div class="rxt-wrap ${UI.rxTreeFull ? 'full' : ''}" id="rxtWrap">
+            <canvas id="rxtCanvas" class="rxt-canvas"></canvas>
+            <div class="rxt-tl">
+              <button type="button" class="rxt-exp-btn" onclick="rxtToggleFull()">${UI.rxTreeFull ? '↙ Reduzir tela' : '⛶ Expandir tela'}</button>
+            </div>
+            <div class="rxt-leg">
+              <span><i style="background:#ef4444"></i>&lt;70% Vou mal</span>
+              <span><i style="background:#f59e0b"></i>70–79% Médio</span>
+              <span><i style="background:#10b981"></i>80–87% Muito bom</span>
+              <span><i style="background:#38bdf8"></i>88%+ Dominado</span>
+            </div>
+            <div class="rxt-zoom">
+              <button type="button" class="ng-cbtn" onclick="rxtZoom(1.22)" title="Aproximar">＋</button>
+              <button type="button" class="ng-cbtn" onclick="rxtZoom(0.82)" title="Afastar">－</button>
+              <button type="button" class="ng-cbtn" onclick="rxtReadableView(false)" title="Tamanho confortável de leitura (100%)">100%</button>
+              <button type="button" class="ng-cbtn" onclick="rxtFit(false)" title="Enquadrar toda a árvore">Ver tudo</button>
+            </div>
+            <div id="rxtInfo" class="rxt-info"></div>
+            <div class="rxt-tip">Clique num nó para expandir/recolher e ver detalhes · Arraste para mover · Roda = zoom</div>
+          </div>`
+        : `<div class="empty" style="padding:20px">${emptyMsg}</div>`)
+    : `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.75rem;color:var(--text-muted);margin-bottom:8px;padding:0 2px">
+        <span>Dica: clique no nome da matéria para expandir os tópicos e ajuste a classificação manual se precisar.</span>
+        <span style="display:inline-flex;align-items:center;gap:4px"><b style="color:#f59e0b">★</b> Estrelas = incidência na banca (sobe em Prioridades)<span class="qm" data-tip="${RX_STARS_TIP}">?</span></span>
+      </div>
+      <div class="rx-tree">${treeHtml || `<div class="empty" style="padding:20px">${emptyMsg}</div>`}</div>
+      ${filteredMats.length > 60 && !UI.rxShowAll ? `<button type="button" class="btn-sec" style="margin-top:10px" onclick="UI.rxShowAll=true;render()">Mostrar todas as ${filteredMats.length} matérias</button>` : ''}`;
 
   return `${uploadBox}${orbs}
   <div class="card">
@@ -8511,18 +9390,615 @@ function rxTabTec() {
     <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px">
       <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1">
         <input class="cell" data-fk="rxTecQ" style="max-width:260px" placeholder="🔎 Buscar assunto ou lei…" value="${esc(UI.rxTecQ)}" oninput="rxTecSearch(this.value)">
-        <select class="cell" style="max-width:290px" onchange="UI.rxTecMat=this.value;UI.rxMatOpen={};render()"><option value="">${scope === 'foco' ? 'Matérias do Ciclo & Seleção' : 'Todas do TEC ≥10Q'} (${mats.length})</option>${mats.slice().sort((a, b) => b.q - a.q).map(m => `<option value="${esc(m.nome)}"${fMat === m.nome ? ' selected' : ''}>${esc(m.nome)} (${m.q}Q)</option>`).join('')}</select>
+        <select class="cell" style="max-width:290px" onchange="UI.rxTecMat=this.value;UI.rxMatOpen={};UI.rxTreeExp={};render()"><option value="">${scope === 'foco' ? 'Matérias do Ciclo & Seleção' : 'Todas do TEC ≥10Q'} (${mats.length})</option>${mats.slice().sort((a, b) => b.q - a.q).map(m => `<option value="${esc(m.nome)}"${fMat === m.nome ? ' selected' : ''}>${esc(m.nome)} (${m.q}Q)</option>`).join('')}</select>
       </div>
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div class="as-pills">${fBtn('all', 'Todos')}${fBtn('mal', '🔴 Vou mal')}${fBtn('med', '🟡 Médio')}${fBtn('mbom', '🟢 Muito bom')}${fBtn('dom', '🔵 Dominado')}</div>${filteredMats.length > 1 ? `<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.74rem" onclick="rxToggleAllMats(${anyOpen ? 0 : 1})">${anyOpen ? '▸ Recolher todas' : '▾ Expandir todas'}</button>` : ''}</div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><div class="as-pills">${fBtn('all', 'Todos')}${fBtn('mal', '🔴 Vou mal')}${fBtn('med', '🟡 Médio')}${fBtn('mbom', '🟢 Muito bom')}${fBtn('dom', '🔵 Dominado')}</div>${tView === 'list' && filteredMats.length > 1 ? `<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.74rem" onclick="rxToggleAllMats(${anyOpen ? 0 : 1})">${anyOpen ? '▸ Recolher todas' : '▾ Expandir todas'}</button>` : ''}</div>
     </div>
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.75rem;color:var(--text-muted);margin-bottom:8px;padding:0 2px">
-      <span>Dica: clique no nome da matéria para expandir os tópicos e ajuste a classificação manual se precisar.</span>
-      <span style="display:inline-flex;align-items:center;gap:4px"><b style="color:#f59e0b">★</b> Estrelas = incidência na banca (sobe em Prioridades)<span class="qm" data-tip="${RX_STARS_TIP}">?</span></span>
-    </div>
-    <div class="rx-tree">${treeHtml || `<div class="empty" style="padding:20px">${scope === 'foco' && !matsFoco.length ? 'Nenhuma matéria do seu Ciclo/Seleção teve correlação automática com ≥10 questões no TEC. Clique em <b>🔗 Mapear matérias</b> acima para ligar manualmente.' : 'Nenhum tópico com ≥10 questões encontrado neste filtro.'}</div>`}</div>
-    ${filteredMats.length > 60 && !UI.rxShowAll ? `<button type="button" class="btn-sec" style="margin-top:10px" onclick="UI.rxShowAll=true;render()">Mostrar todas as ${filteredMats.length} matérias</button>` : ''}
+    ${bodyHtml}
   </div>`;
 }
+
+/* ---------- Árvore Hierárquica Interativa do TEC (Canvas 2D) ---------- */
+let RXT_DATA = null;
+let RXT = null;
+
+function rxtTierColor(k) {
+  if (k === 'mal' || k === 'ruim') return '#ef4444';
+  if (k === 'med' || k === 'bom') return '#f59e0b';
+  if (k === 'mbom' || k === 'otimo') return '#10b981';
+  if (k === 'dom') return '#38bdf8';
+  return '#64748b';
+}
+
+function rxtStop() {
+  if (RXT && RXT.raf) cancelAnimationFrame(RXT.raf);
+  if (RXT) RXT.raf = 0;
+}
+
+function rxtBuildHierarchy() {
+  if (!RXT_DATA || !RXT_DATA.filteredMats.length) return null;
+  const { filteredMats, scope, fQ, fSt, fMat } = RXT_DATA;
+  const sortBy = UI.rxTreeSort || 'az';
+  const autoExpSub = !!fQ || fSt !== 'all' || !!fMat || filteredMats.length === 1;
+
+  const makeMatNode = ({ m, topics }) => {
+    const mCl = rxClass(m.q, m.a, '', false);
+    const mPct = m.q ? m.a / m.q * 100 : null;
+    const matNd = {
+      id: 'mat:' + m.nome, type: 'mat', mat: m.nome, code: '', label: m.nome,
+      q: num(m.q), a: num(m.a), pct: mPct, cl: mCl, col: rxtTierColor(mCl.k),
+      stars: 0, stManual: '', path: [m.nome], children: [], parent: null
+    };
+    const byCode = new Map();
+    const list = [];
+    for (let j = 0; j < topics.length; j++) {
+      const { t, ov, cl } = topics[j];
+      const pct = t.q ? t.a / t.q * 100 : null;
+      const code = String(t.h || '').trim();
+      const nd = {
+        id: 't:' + m.nome + '|' + (code || j) + '|' + t.n,
+        type: 'topic', mat: m.nome, code, label: t.n,
+        q: num(t.q), a: num(t.a), pct, cl, col: rxtTierColor(cl.k),
+        stars: ov.stars || 0, stManual: ov.st || 'auto', path: [m.nome], children: [], parent: null
+      };
+      if (code && !byCode.has(code)) byCode.set(code, nd);
+      list.push(nd);
+    }
+    for (let j = 0; j < list.length; j++) {
+      const nd = list[j];
+      let pNode = matNd;
+      if (nd.code && nd.code.includes('.')) {
+        const parts = nd.code.split('.');
+        for (let k = parts.length - 1; k >= 1; k--) {
+          const tryCode = parts.slice(0, k).join('.');
+          if (byCode.has(tryCode)) { pNode = byCode.get(tryCode); break; }
+        }
+      }
+      nd.parent = pNode;
+      pNode.children.push(nd);
+    }
+    const buildPath = (n, acc) => {
+      n.path = acc;
+      if (sortBy === 'pct') n.children.sort((a, b) => (a.pct ?? 999) - (b.pct ?? 999) || b.q - a.q);
+      else if (sortBy === 'q') n.children.sort((a, b) => b.q - a.q || (a.pct ?? 999) - (b.pct ?? 999));
+      for (let i = 0; i < n.children.length; i++) buildPath(n.children[i], acc.concat(n.children[i].label));
+    };
+    buildPath(matNd, [m.nome]);
+    return matNd;
+  };
+
+  let root;
+  if (filteredMats.length === 1) {
+    root = makeMatNode(filteredMats[0]);
+    if (UI.rxTreeExp[root.id] === undefined) UI.rxTreeExp[root.id] = true;
+  } else {
+    const sumQ = filteredMats.reduce((s, x) => s + num(x.m.q), 0);
+    const sumA = filteredMats.reduce((s, x) => s + num(x.m.a), 0);
+    const rCl = rxClass(sumQ, sumA, '', false);
+    const rPct = sumQ ? sumA / sumQ * 100 : null;
+    root = {
+      id: '__root__', type: 'root', mat: '', code: '',
+      label: scope === 'foco' ? 'Ciclo & Seleção' : 'TEC Concursos',
+      q: sumQ, a: sumA, pct: rPct, cl: rCl, col: rxtTierColor(rCl.k),
+      stars: 0, stManual: '', path: ['TEC'], children: [], parent: null
+    };
+    const matNodes = filteredMats.map(makeMatNode);
+    if (sortBy === 'pct') matNodes.sort((a, b) => (a.pct ?? 999) - (b.pct ?? 999) || b.q - a.q);
+    else if (sortBy === 'q') matNodes.sort((a, b) => b.q - a.q);
+    else matNodes.sort((a, b) => a.label.localeCompare(b.label, 'pt-BR'));
+    matNodes.forEach(mn => { mn.parent = root; root.children.push(mn); });
+    if (UI.rxTreeExp[root.id] === undefined) UI.rxTreeExp[root.id] = true;
+  }
+
+  /* Auto-expand quando há busca ou filtro ativo */
+  if (autoExpSub) {
+    const expAuto = (n, depth) => {
+      if (n.children.length && (depth < 2 || !!fQ)) {
+        if (UI.rxTreeExp[n.id] === undefined) UI.rxTreeExp[n.id] = true;
+      }
+      for (let i = 0; i < n.children.length; i++) expAuto(n.children[i], depth + 1);
+    };
+    expAuto(root, 0);
+  }
+  return root;
+}
+
+function rxtIsOpen(n) {
+  if (!n.children.length) return false;
+  if (UI.rxTreeExp[n.id] !== undefined) return !!UI.rxTreeExp[n.id];
+  return n.id === '__root__';
+}
+
+function rxtLayout(root) {
+  const CARD_W = 290, ROOT_W = 230, CARD_H = 56, COL_GAP = 86, ROW_GAP = 14;
+  const visible = [], links = [];
+  let cursorY = 0;
+
+  function place(n, depth) {
+    n.depth = depth;
+    n.w = depth === 0 ? ROOT_W : CARD_W;
+    n.h = CARD_H;
+    n.x = depth === 0 ? 0 : (ROOT_W + COL_GAP + (depth - 1) * (CARD_W + COL_GAP));
+    const open = rxtIsOpen(n);
+    n.open = open;
+    visible.push(n);
+    if (!open || !n.children.length) {
+      n.y = cursorY;
+      cursorY += CARD_H + ROW_GAP;
+    } else {
+      const startY = cursorY;
+      for (let i = 0; i < n.children.length; i++) {
+        const ch = n.children[i];
+        place(ch, depth + 1);
+        links.push({ a: n, b: ch });
+      }
+      const first = n.children[0], last = n.children[n.children.length - 1];
+      n.y = (first.y + last.y) / 2;
+      if (cursorY > startY) cursorY += 8;
+    }
+  }
+  place(root, 0);
+
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (let i = 0; i < visible.length; i++) {
+    const n = visible[i];
+    if (n.x < minX) minX = n.x;
+    if (n.x + n.w + 28 > maxX) maxX = n.x + n.w + 28;
+    if (n.y < minY) minY = n.y;
+    if (n.y + n.h > maxY) maxY = n.y + n.h;
+  }
+  return { visible, links, bounds: { minX, maxX, minY, maxY, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) } };
+}
+
+function rxtFit(instant) {
+  if (!RXT) return;
+  const { cv, dpr, bounds } = RXT;
+  const cw = cv.width / dpr, ch = cv.height / dpr;
+  const padL = 36, padR = 36, padT = 62, padB = 46;
+  const aw = Math.max(120, cw - padL - padR), ah = Math.max(120, ch - padT - padB);
+  const z = Math.max(0.28, Math.min(1.15, Math.min(aw / bounds.w, ah / bounds.h)));
+  const tx = padL + (aw - bounds.w * z) / 2 - bounds.minX * z;
+  const ty = padT + (ah - bounds.h * z) / 2 - bounds.minY * z;
+  RXT.tz = z; RXT.tox = tx; RXT.toy = ty;
+  if (instant) { RXT.z = z; RXT.ox = tx; RXT.oy = ty; }
+  rxtRequestDraw();
+}
+
+function rxtReadableView(instant) {
+  if (!RXT) return;
+  const { cv, dpr, bounds } = RXT;
+  const cw = cv.width / dpr, ch = cv.height / dpr;
+  const padL = 36, padR = 36, padT = 66, padB = 46;
+  const aw = Math.max(120, cw - padL - padR), ah = Math.max(120, ch - padT - padB);
+  const fitZ = Math.min(aw / bounds.w, ah / bounds.h);
+  /* Nunca encolhe abaixo de 0.92 para manter leitura confortável */
+  const z = fitZ >= 0.92 ? Math.min(1.08, fitZ) : 0.96;
+  const tx = bounds.w * z <= aw ? (padL + (aw - bounds.w * z) / 2 - bounds.minX * z) : (padL - bounds.minX * z);
+  const ty = bounds.h * z <= ah ? (padT + (ah - bounds.h * z) / 2 - bounds.minY * z) : (padT - bounds.minY * z);
+  RXT.tz = z; RXT.tox = tx; RXT.toy = ty;
+  if (instant) { RXT.z = z; RXT.ox = tx; RXT.oy = ty; }
+  rxtRequestDraw();
+}
+
+function rxtFocusNode(n) {
+  if (!RXT || !n) return;
+  const cw = RXT.cv.width / RXT.dpr, ch = RXT.cv.height / RXT.dpr;
+  const z = Math.max(0.95, Math.min(1.08, RXT.tz));
+  RXT.tz = z;
+  RXT.tox = Math.min(48, cw * 0.14) - n.x * z;
+  RXT.toy = ch * 0.44 - (n.y + n.h / 2) * z;
+  rxtRequestDraw();
+}
+
+function rxtZoom(f, cx, cy) {
+  if (!RXT) return;
+  const cw = RXT.cv.width / RXT.dpr, ch = RXT.cv.height / RXT.dpr;
+  const px = cx != null ? cx : cw / 2, py = cy != null ? cy : ch / 2;
+  const nz = Math.max(0.24, Math.min(2.2, RXT.tz * f));
+  const ratio = nz / RXT.tz;
+  RXT.tox = px - (px - RXT.tox) * ratio;
+  RXT.toy = py - (py - RXT.toy) * ratio;
+  RXT.tz = nz;
+  rxtRequestDraw();
+}
+
+function rxtExpandLevel() {
+  if (!RXT || !RXT.root) return;
+  let maxOpen = -1;
+  const scan = (n, d) => {
+    if (n.children.length && rxtIsOpen(n)) {
+      if (d > maxOpen) maxOpen = d;
+      n.children.forEach(c => scan(c, d + 1));
+    }
+  };
+  scan(RXT.root, 0);
+  const targetDepth = maxOpen + 1;
+  let changed = 0;
+  const openAt = (n, d) => {
+    if (n.children.length && d <= targetDepth && !rxtIsOpen(n)) { UI.rxTreeExp[n.id] = true; changed++; }
+    if (d < targetDepth) n.children.forEach(c => openAt(c, d + 1));
+  };
+  openAt(RXT.root, 0);
+  if (!changed) { toast('Todos os níveis visíveis já estão expandidos.'); return; }
+  rxtRebuildLayout(false);
+  rxtReadableView(false);
+}
+
+function rxtCollapseAll() {
+  if (!RXT || !RXT.root) return;
+  UI.rxTreeExp = {};
+  UI.rxTreeExp[RXT.root.id] = true;
+  RXT.sel = null;
+  rxtShowInfo(null);
+  rxtRebuildLayout(false);
+  rxtReadableView(false);
+}
+
+function rxtToggleFull() {
+  UI.rxTreeFull = !UI.rxTreeFull;
+  const w = $('rxtWrap');
+  if (w) {
+    w.classList.toggle('full', UI.rxTreeFull);
+    render();
+  }
+}
+
+function rxtExportPng() {
+  const cv = $('rxtCanvas'); if (!cv) return;
+  const tmp = document.createElement('canvas');
+  tmp.width = cv.width; tmp.height = cv.height;
+  const ctx = tmp.getContext('2d');
+  const bg = (getComputedStyle(document.documentElement).getPropertyValue('--bg-main') || '#0b1120').trim();
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, tmp.width, tmp.height);
+  ctx.drawImage(cv, 0, 0);
+  const a = document.createElement('a');
+  a.download = 'arvore-hierarquica-tec.png';
+  a.href = tmp.toDataURL('image/png');
+  a.click();
+  toast('📸 Imagem da árvore exportada!');
+}
+
+function rxtShowInfo(n) {
+  const box = $('rxtInfo'), wrap = $('rxtWrap'); if (!box) return;
+  if (!n) { box.classList.remove('on'); box.innerHTML = ''; if (wrap) wrap.classList.remove('has-sel'); return; }
+  if (wrap) wrap.classList.add('has-sel');
+  const pctTxt = n.pct != null ? fmt(n.pct, 1) + '%' : '—';
+  const crumbs = n.path && n.path.length > 1 ? `<div style="font-size:.71rem;color:var(--text-muted);margin-bottom:4px">${n.path.slice(0, -1).map(esc).join(' › ')}</div>` : '';
+  const toggleBtn = n.children.length
+    ? `<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="rxtToggleNodeById('${esc(n.id).replace(/'/g, "\\'")}')">${rxtIsOpen(n) ? '📁 Recolher ramo' : '📂 Expandir ramo (' + n.children.length + ')'}</button>`
+    : '';
+  const topicCtrls = n.type === 'topic'
+    ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)">
+        <span class="rx-stars" title="Incidência na banca (1★ a 5★)">${[1, 2, 3, 4, 5].map(st => `<button type="button" class="rx-star ${n.stars >= st ? 'on' : ''}" data-m="${esc(n.mat)}" data-n="${esc(n.label)}" onclick="rxTecStar(this.dataset.m,this.dataset.n,${n.stars === st ? 0 : st})">★</button>`).join('')}</span>
+        <select class="rx-st-sel" data-m="${esc(n.mat)}" data-n="${esc(n.label)}" onchange="rxTecSt(this.dataset.m,this.dataset.n,this.value)">${RX_ST.map(([v, l]) => `<option value="${v}"${(n.stManual || 'auto') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
+        <button type="button" class="as-play" style="margin-left:auto" data-m="${esc(n.mat)}" data-n="${esc(n.label)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)">▶ Estudar</button>
+      </div>`
+    : (n.type === 'mat'
+        ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px">${toggleBtn}<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" data-m="${esc(n.mat)}" onclick="UI.rxTecMat=this.dataset.m;UI.rxTreeExp={};render()">🔎 Focar só nesta matéria</button></div>`
+        : `<div style="display:flex;gap:6px;margin-top:8px">${toggleBtn}</div>`);
+
+  box.innerHTML = `${crumbs}
+    <h4><span>${n.code ? `<span class="rx-code" style="margin-right:5px">${esc(n.code)}</span>` : ''}${esc(n.label)}</span><button type="button" class="btn-x" onclick="rxtClearSel()">✕</button></h4>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px">
+      <span class="pill ${n.cl.cls}">${pctTxt} · ${esc(n.cl.lbl)}</span>
+      <span style="font-size:.77rem;color:var(--text-muted)"><b>${fmt(n.a, 0)}</b>/${fmt(n.q, 0)} acertos${n.children.length ? ` · <b>${n.children.length}</b> sub-item(ns)` : ''}</span>
+    </div>
+    ${n.pct != null ? `<div style="height:6px;border-radius:999px;background:var(--bg-input);overflow:hidden;margin-top:7px"><div style="height:100%;width:${Math.min(100, n.pct).toFixed(1)}%;background:${n.col}"></div></div>` : ''}
+    ${n.type === 'topic' && toggleBtn ? `<div style="margin-top:7px">${toggleBtn}</div>` : ''}
+    ${topicCtrls}`;
+  box.classList.add('on');
+}
+
+function rxtClearSel() { if (RXT) { RXT.sel = null; rxtShowInfo(null); rxtRequestDraw(); } }
+
+function rxtToggleNodeById(id) {
+  if (!RXT) return;
+  const n = RXT.visible.find(x => x.id === id);
+  if (!n || !n.children.length) return;
+  const oldX = n.x, oldY = n.y;
+  const opening = !rxtIsOpen(n);
+  /* Ao abrir uma matéria com várias matérias na raiz, recolhe as irmãs para manter o mapa limpo */
+  if (opening && n.type === 'mat' && RXT.root && RXT.root.id === '__root__') {
+    RXT.root.children.forEach(sib => { if (sib.id !== n.id) UI.rxTreeExp[sib.id] = false; });
+  }
+  UI.rxTreeExp[n.id] = opening;
+  rxtRebuildLayout(false);
+  const n2 = RXT.visible.find(x => x.id === id);
+  if (n2) {
+    RXT.sel = n2;
+    rxtShowInfo(n2);
+    if (opening) rxtFocusNode(n2);
+    else {
+      RXT.tox += (oldX - n2.x) * RXT.tz;
+      RXT.toy += (oldY - n2.y) * RXT.tz;
+    }
+  }
+  rxtRequestDraw();
+}
+
+function rxtRebuildLayout(keepSelId) {
+  if (!RXT || !RXT.root) return;
+  const lay = rxtLayout(RXT.root);
+  RXT.visible = lay.visible;
+  RXT.links = lay.links;
+  RXT.bounds = lay.bounds;
+  if (keepSelId) {
+    RXT.sel = RXT.visible.find(x => x.id === keepSelId) || null;
+    rxtShowInfo(RXT.sel);
+  }
+}
+
+function rxtRequestDraw() {
+  if (!RXT || RXT.raf) return;
+  RXT.raf = requestAnimationFrame(rxtTick);
+}
+
+function rxtRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function rxtClipText(ctx, text, maxW) {
+  if (ctx.measureText(text).width <= maxW) return text;
+  let lo = 0, hi = text.length;
+  while (lo < hi) {
+    const mid = (lo + hi + 1) >> 1;
+    if (ctx.measureText(text.slice(0, mid) + '…').width <= maxW) lo = mid;
+    else hi = mid - 1;
+  }
+  return text.slice(0, Math.max(1, lo)) + '…';
+}
+
+function rxtTick() {
+  if (!RXT) return;
+  RXT.raf = 0;
+  const st = RXT, cv = st.cv;
+  if (!document.body.contains(cv)) return;
+
+  /* Smooth easing para pan/zoom */
+  const dz = st.tz - st.z, dx = st.tox - st.ox, dy = st.toy - st.oy;
+  let animating = false;
+  if (Math.abs(dz) > 0.001 || Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) {
+    st.z += dz * 0.24;
+    st.ox += dx * 0.24;
+    st.oy += dy * 0.24;
+    animating = true;
+  } else {
+    st.z = st.tz; st.ox = st.tox; st.oy = st.toy;
+  }
+
+  const ctx = st.ctx, dpr = st.dpr, w = cv.width / dpr, h = cv.height / dpr;
+  const cs = getComputedStyle(document.documentElement);
+  const bgCard = (cs.getPropertyValue('--bg-card') || '#1e293b').trim();
+  const bgIn = (cs.getPropertyValue('--bg-input') || '#0f172a').trim();
+  const txtMain = (cs.getPropertyValue('--text-main') || '#f8fafc').trim();
+  const txtMuted = (cs.getPropertyValue('--text-muted') || '#94a3b8').trim();
+  const borderCol = (cs.getPropertyValue('--border') || '#334155').trim();
+  const isLight = document.documentElement.getAttribute('data-mode') === 'light';
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, h);
+
+  /* Grade de pontos sutil */
+  const step = Math.max(18, 28 * st.z);
+  const offX = ((st.ox % step) + step) % step, offY = ((st.oy % step) + step) % step;
+  ctx.fillStyle = isLight ? 'rgba(15,23,42,0.08)' : 'rgba(148,163,184,0.11)';
+  for (let gx = offX; gx < w; gx += step) {
+    for (let gy = offY; gy < h; gy += step) ctx.fillRect(gx, gy, 1.4, 1.4);
+  }
+
+  ctx.save();
+  ctx.translate(st.ox, st.oy);
+  ctx.scale(st.z, st.z);
+
+  /* Conjunto destacado (caminho até a raiz + filhos diretos do nó ativo) */
+  const focus = st.hover || st.sel;
+  const hiSet = new Set();
+  if (focus) {
+    let p = focus;
+    while (p) { hiSet.add(p.id); p = p.parent; }
+    for (let i = 0; i < focus.children.length; i++) hiSet.add(focus.children[i].id);
+  }
+
+  /* Arestas curvas (Bezier) */
+  for (let i = 0; i < st.links.length; i++) {
+    const l = st.links[i], a = l.a, b = l.b;
+    const x1 = a.x + a.w + (a.children.length ? 12 : 0), y1 = a.y + a.h / 2;
+    const x2 = b.x, y2 = b.y + b.h / 2;
+    const mx = (x1 + x2) / 2;
+    const isHi = focus ? (hiSet.has(a.id) && hiSet.has(b.id)) : false;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.bezierCurveTo(mx, y1, mx, y2, x2, y2);
+    ctx.strokeStyle = b.col;
+    ctx.globalAlpha = focus ? (isHi ? 0.95 : 0.24) : 0.50;
+    ctx.lineWidth = isHi ? 2.8 : 1.7;
+    ctx.stroke();
+  }
+
+  /* Nós (cards hierárquicos coloridos) */
+  for (let i = 0; i < st.visible.length; i++) {
+    const n = st.visible[i];
+    const isFocus = focus === n, isSel = st.sel === n;
+    const isHi = !focus || hiSet.has(n.id);
+    ctx.globalAlpha = isHi ? 1 : 0.52;
+
+    /* Glow suave ao passar mouse/selecionar */
+    if (isFocus || isSel) {
+      ctx.save();
+      rxtRoundRect(ctx, n.x - 3, n.y - 3, n.w + 6, n.h + 6, 12);
+      ctx.fillStyle = n.col;
+      ctx.globalAlpha = 0.22;
+      ctx.fill();
+      ctx.restore();
+      ctx.globalAlpha = 1;
+    }
+
+    /* Corpo do card */
+    rxtRoundRect(ctx, n.x, n.y, n.w, n.h, 10);
+    ctx.fillStyle = bgCard;
+    ctx.fill();
+    ctx.lineWidth = (isFocus || isSel) ? 2.2 : 1.3;
+    ctx.strokeStyle = (isFocus || isSel) ? n.col : (isLight ? borderCol : n.col + '88');
+    ctx.stroke();
+
+    /* Faixa lateral colorida */
+    ctx.save();
+    rxtRoundRect(ctx, n.x, n.y, n.w, n.h, 10);
+    ctx.clip();
+    ctx.fillStyle = n.col;
+    ctx.fillRect(n.x, n.y, 5, n.h);
+    ctx.restore();
+
+    /* Badge de % na direita */
+    const pctStr = n.pct != null ? Math.round(n.pct) + '%' : '—';
+    const badgeW = 46, badgeH = 22, bx = n.x + n.w - badgeW - 9, by = n.y + 8;
+    rxtRoundRect(ctx, bx, by, badgeW, badgeH, 10);
+    ctx.fillStyle = n.col + '28';
+    ctx.fill();
+    ctx.fillStyle = isLight ? '#0f172a' : n.col;
+    ctx.font = '800 12px Inter,system-ui,sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(pctStr, bx + badgeW / 2, by + badgeH / 2 + 0.5);
+
+    /* Título + código */
+    const titleX = n.x + 14, maxTitleW = n.w - badgeW - 30;
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'middle';
+    ctx.font = (n.type !== 'topic' ? '700 ' : '600 ') + '13px Inter,system-ui,sans-serif';
+    ctx.fillStyle = txtMain;
+    const prefix = n.code ? n.code + ' ' : '';
+    ctx.fillText(rxtClipText(ctx, prefix + n.label, maxTitleW), titleX, n.y + 20);
+
+    /* Sub-linha: mini barra de % + Q + estrelas */
+    const barX = titleX, barY = n.y + 39, barW = 72, barH = 5.5;
+    rxtRoundRect(ctx, barX, barY, barW, barH, 3);
+    ctx.fillStyle = bgIn;
+    ctx.fill();
+    if (n.pct != null && n.pct > 0) {
+      rxtRoundRect(ctx, barX, barY, Math.max(5, barW * Math.min(100, n.pct) / 100), barH, 3);
+      ctx.fillStyle = n.col;
+      ctx.fill();
+    }
+    ctx.font = '600 11px Inter,system-ui,sans-serif';
+    ctx.fillStyle = txtMuted;
+    const qTxt = fmt(n.q, 0) + 'Q' + (n.stars ? '  ' + '★'.repeat(n.stars) : '');
+    ctx.fillText(qTxt, barX + barW + 8, barY + 3);
+
+    /* Botão circular de expandir/recolher na borda direita */
+    if (n.children.length) {
+      const ex = n.x + n.w + 11, ey = n.y + n.h / 2, er = 10.5;
+      ctx.beginPath();
+      ctx.arc(ex, ey, er, 0, Math.PI * 2);
+      ctx.fillStyle = n.open ? bgIn : n.col;
+      ctx.fill();
+      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = n.col;
+      ctx.stroke();
+      ctx.fillStyle = n.open ? n.col : '#0b1120';
+      ctx.font = '800 9.5px Inter,system-ui,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(n.open ? '−' : '+' + (n.children.length > 99 ? '99' : n.children.length), ex, ey + 0.5);
+    }
+  }
+
+  ctx.restore();
+  if (animating) rxtRequestDraw();
+}
+
+function rxtInit() {
+  rxtStop();
+  const cv = $('rxtCanvas'); if (!cv) return;
+  const root = rxtBuildHierarchy();
+  if (!root) return;
+  const ctx = cv.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const resize = () => {
+    const r = cv.getBoundingClientRect();
+    cv.width = Math.max(300, Math.round(r.width * dpr));
+    cv.height = Math.max(300, Math.round(r.height * dpr));
+  };
+  resize();
+
+  const prevSelId = RXT && RXT.sel ? RXT.sel.id : null;
+  const st = RXT = { cv, ctx, dpr, root, visible: [], links: [], bounds: null, ox: 0, oy: 0, z: 1, tox: 0, toy: 0, tz: 1, hover: null, sel: null, pan: null, raf: 0 };
+  rxtRebuildLayout(prevSelId);
+  rxtReadableView(true);
+
+  const toWorld = (ex, ey) => {
+    const r = cv.getBoundingClientRect();
+    return [(ex - r.left - st.ox) / st.z, (ey - r.top - st.oy) / st.z];
+  };
+  const hit = (wx, wy) => {
+    for (let i = st.visible.length - 1; i >= 0; i--) {
+      const n = st.visible[i];
+      if (n.children.length) {
+        const dx = wx - (n.x + n.w + 11), dy = wy - (n.y + n.h / 2);
+        if (dx * dx + dy * dy <= 14 * 14) return { n, part: 'exp' };
+      }
+      if (wx >= n.x && wx <= n.x + n.w && wy >= n.y && wy <= n.y + n.h) return { n, part: 'card' };
+    }
+    return null;
+  };
+
+  let moved = false;
+  cv.onpointerdown = e => {
+    moved = false;
+    st.pan = { sx: e.clientX, sy: e.clientY, ox: st.tox, oy: st.toy };
+    cv.classList.add('drag');
+    cv.setPointerCapture(e.pointerId);
+  };
+  cv.onpointermove = e => {
+    if (st.pan) {
+      const dx = e.clientX - st.pan.sx, dy = e.clientY - st.pan.sy;
+      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) moved = true;
+      st.tox = st.pan.ox + dx; st.toy = st.pan.oy + dy;
+      st.ox = st.tox; st.oy = st.toy;
+      rxtRequestDraw();
+    } else {
+      const [wx, wy] = toWorld(e.clientX, e.clientY);
+      const h = hit(wx, wy);
+      const hn = h ? h.n : null;
+      if (st.hover !== hn) { st.hover = hn; rxtRequestDraw(); }
+      cv.classList.toggle('ptr', !!hn);
+    }
+  };
+  cv.onpointerup = e => {
+    st.pan = null; cv.classList.remove('drag');
+    if (!moved) {
+      const [wx, wy] = toWorld(e.clientX, e.clientY);
+      const h = hit(wx, wy);
+      if (!h) {
+        st.sel = null; rxtShowInfo(null); rxtRequestDraw();
+      } else {
+        st.sel = h.n;
+        if (h.n.children.length && (h.part === 'exp' || h.part === 'card')) {
+          rxtToggleNodeById(h.n.id);
+        } else {
+          rxtShowInfo(h.n);
+          rxtRequestDraw();
+        }
+      }
+    }
+  };
+  cv.onwheel = e => {
+    e.preventDefault();
+    const r = cv.getBoundingClientRect();
+    rxtZoom(e.deltaY < 0 ? 1.13 : 0.88, e.clientX - r.left, e.clientY - r.top);
+  };
+}
+
 function rxTecToggleSt(k) { UI.rxTecSt = (UI.rxTecSt === k) ? 'all' : k; UI.rxMatOpen = {}; rxRenderKeepScroll(); }
 function rxToggleMat(nome, wasOpen) { UI.rxMatOpen[nome] = !wasOpen; rxRenderKeepScroll(); }
 function rxToggleAllMats(open) {
@@ -8633,7 +10109,7 @@ function rxRenderAllTopicsForEd(edId, ed, mats, crossEds, uiPfx) {
   const lim = UI[kLim] || 80;
   const page = flat.slice(0, lim);
   const rowsHtml = page.map(({ m, idx, it, c }) => {
-    const starsHtml = `<span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades; clique de novo para zerar">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${c.stars === n ? 0 : n})">★</button>`).join('')}</span>`;
+    const starsHtml = `<span class="rx-stars-wrap" title="Importância/incidência na banca (1★ a 5★): aumenta o peso do tópico em Prioridades. Clique na mesma estrela para zerar."><span class="rx-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" title="${n}★ (+${n * 22}% de peso em Prioridades)" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${c.stars === n ? 0 : n})">★</button>`).join('')}</span></span>`;
     const isVisto = c.cl.visto;
     const man = it.stManual || rxGetOv(m, it.texto).st || '';
     const chips = [];
@@ -9085,98 +10561,6 @@ function rxEdPrevConfirm() {
   toast(`✅ ${added} tópico(s) salvos!`);
 }
 
-/* ---------- Aba: Tabela Comparativa (sem dropdowns!) ---------- */
-function rxTabComp() {
-  const eds = rxAllEditais().filter(e => rxEdTopicCount(e) > 0);
-  if (eds.length < 2) {
-    return `<div class="card"><div class="empty"><p>Para comparar diferenças entre editais, cole a ementa de pelo menos <b>2 editais</b> (na aba <b>Editais & Ementas</b> ou no <b>Pós-edital</b>).</p><button type="button" class="btn-primary" onclick="UI.rxTab='editais';render()">Ir para Editais & Ementas</button></div></div>`;
-  }
-  const validIds = new Set(eds.map(x => x.id));
-  UI.rxCmpEds = (UI.rxCmpEds || []).filter(id => validIds.has(id));
-  if (UI.rxCmpEds.length < 2) UI.rxCmpEds = eds.slice(0, Math.min(4, eds.length)).map(x => x.id);
-  const selEds = eds.filter(e => UI.rxCmpEds.includes(e.id));
-
-  const matMap = new Map();
-  selEds.forEach(e => Object.keys(e.materias || {}).forEach(m => {
-    if (!(e.materias[m] || []).length) return;
-    const nm = rxNorm(m);
-    if (!matMap.has(nm)) matMap.set(nm, { label: m, cnt: 0 });
-    matMap.get(nm).cnt++;
-  }));
-  const mats = [...matMap.values()].sort((a, b) => b.cnt - a.cnt || a.label.localeCompare(b.label, 'pt-BR'));
-  /* '' = Todas as matérias! Clicar na matéria selecionada limpa o filtro. */
-  if (UI.rxCmpMat && !mats.some(x => x.label === UI.rxCmpMat)) UI.rxCmpMat = '';
-  const m = UI.rxCmpMat || '';
-
-  let clusters = [];
-  if (m) {
-    clusters = rxClusterTopicsForMat(selEds, m);
-  } else {
-    for (let mi = 0; mi < mats.length; mi++) {
-      const list = rxClusterTopicsForMat(selEds, mats[mi].label);
-      for (let ci = 0; ci < list.length; ci++) clusters.push(list[ci]);
-    }
-  }
-
-  const f = UI.rxCmpFilt || 'all';
-  const qNorm = rxNorm(UI.rxCmpQ || '');
-  const rows = clusters.filter(cl => {
-    const cnt = Object.keys(cl.present).length;
-    if (f === 'comuns' && cnt !== selEds.length) return false;
-    if (f === 'diff' && cnt >= selEds.length) return false;
-    if (f === 'gaps' && !['nv', 'mal', 'ruim', 'pouco'].includes(cl.tec.cl.k)) return false;
-    if (qNorm && !rxNorm(cl.label).includes(qNorm) && !rxNorm(cl.mat).includes(qNorm)) return false;
-    return true;
-  }).sort((a, b) => Object.keys(b.present).length - Object.keys(a.present).length || a.mat.localeCompare(b.mat, 'pt-BR') || a.label.localeCompare(b.label, 'pt-BR'));
-
-  const cntComuns = clusters.filter(c => Object.keys(c.present).length === selEds.length).length;
-  const cntDiff = clusters.length - cntComuns;
-  const cntGaps = clusters.filter(c => ['nv', 'mal', 'ruim', 'pouco'].includes(c.tec.cl.k)).length;
-
-  const lim = UI.rxCmpLim || 100;
-  const page = rows.slice(0, lim);
-  const moreHtml = rows.length > lim
-    ? `<div style="display:flex;justify-content:center;gap:8px;margin-top:12px">
-        <button type="button" class="btn-sec" onclick="UI.rxCmpLim=${lim + 100};rxRenderKeepScroll()">Mostrar mais (+100 de ${rows.length - lim} restantes)</button>
-        <button type="button" class="btn-sec" onclick="UI.rxCmpLim=${rows.length};rxRenderKeepScroll()">Ver todos (${rows.length})</button>
-      </div>`
-    : '';
-
-  return `<div class="card">
-    <div class="rx-info-strip">⚖️ <b>Tabela lado a lado:</b> marque os editais abaixo para comparar em colunas (✔ cai / — não cai). Clique numa matéria para filtrar ou clique novamente (ou em <b>🌐 Todas as matérias</b>) para ver tudo.</div>
-    <div class="rx-ed-bar">${eds.map(e => {
-      const on = UI.rxCmpEds.includes(e.id);
-      return `<button type="button" class="rx-ed-btn ${on ? 'on' : ''}" onclick="rxCmpTog('${esc(e.id)}')">${on ? '✔ ' : ''}${esc(e.nome)} <small>${rxEdTopicCount(e)}</small></button>`;
-    }).join('')}</div>
-    <div class="chips">
-      <button type="button" class="chip ${!m ? 'on' : ''}" onclick="UI.rxCmpMat='';UI.rxCmpLim=100;render()">🌐 Todas as matérias <small>(${mats.length})</small></button>
-      ${mats.map(x => `<button type="button" class="chip ${x.label === m ? 'on' : ''}" data-m="${esc(x.label)}" onclick="UI.rxCmpMat=(UI.rxCmpMat===this.dataset.m?'':this.dataset.m);UI.rxCmpLim=100;render()" title="${x.label === m ? 'Clique de novo para mostrar todas as matérias' : 'Filtrar por ' + esc(x.label)}">${esc(x.label)} <small>(${x.cnt}/${selEds.length})</small></button>`).join('')}
-    </div>
-    <div class="rx-search-row">
-      <input class="cell" placeholder="🔎 Filtrar tópico ou matéria…" value="${esc(UI.rxCmpQ || '')}" oninput="UI.rxCmpQ=this.value;UI.rxCmpLim=100;UI.focusFk='rxCmpQ';render()" data-fk="rxCmpQ">
-      <div class="as-pills">
-        <button type="button" class="as-pill ${f === 'all' ? 'on' : ''}" onclick="UI.rxCmpFilt='all';UI.rxCmpLim=100;render()">Todos <b>${clusters.length}</b></button>
-        <button type="button" class="as-pill ${f === 'comuns' ? 'on' : ''}" onclick="UI.rxCmpFilt='comuns';UI.rxCmpLim=100;render()">🔗 Em todos <b>${cntComuns}</b></button>
-        <button type="button" class="as-pill ${f === 'diff' ? 'on' : ''}" onclick="UI.rxCmpFilt='diff';UI.rxCmpLim=100;render()">⚡ Diferenças <b>${cntDiff}</b></button>
-        <button type="button" class="as-pill ${f === 'gaps' ? 'on' : ''}" onclick="UI.rxCmpFilt='gaps';UI.rxCmpLim=100;render()">🔴 Não vistos / Ruins <b>${cntGaps}</b></button>
-      </div>
-    </div>
-    ${page.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr>${!m ? '<th>Matéria</th>' : ''}<th>Tópico</th>${selEds.map(e => `<th style="text-align:center">${esc(rxEdShortName(e.nome))}</th>`).join('')}<th style="text-align:center">Fonte</th><th style="text-align:center">Status</th><th></th></tr></thead><tbody>
-      ${page.map(r => {
-        const c = r.tec;
-        const srcTxt = c.q >= 10 ? `🌳 ${c.q}Q · ${fmt(c.pct, 0)}%` : c.dia ? `📖 Diário` : '—';
-        return `<tr>
-          ${!m ? `<td style="white-space:nowrap;font-size:.78rem;color:var(--accent);font-weight:700">${esc(r.mat)}</td>` : ''}
-          <td style="font-weight:600;max-width:340px">${esc(r.label)}</td>
-          ${selEds.map(e => r.present[e.id] ? `<td class="rx-cmp-ok" title="${esc(r.present[e.id])}">✔</td>` : `<td class="rx-cmp-no">—</td>`).join('')}
-          <td class="calc">${srcTxt}</td>
-          <td style="text-align:center"><span class="pill ${c.cl.cls}">${esc(c.cl.lbl)}</span></td>
-          <td><button type="button" class="as-play" data-m="${esc(r.mat)}" data-n="${esc(r.label)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)">▶</button></td>
-        </tr>`;
-      }).join('')}
-    </tbody></table></div>${moreHtml}` : '<div class="empty" style="padding:20px">Nenhum tópico neste filtro.</div>'}
-  </div>`;
-}
 function rxCmpTog(id) {
   const i = UI.rxCmpEds.indexOf(id);
   if (i >= 0) { if (UI.rxCmpEds.length > 2) UI.rxCmpEds.splice(i, 1); else toast('Mantenha pelo menos 2 editais selecionados.'); }
@@ -9318,10 +10702,10 @@ function rxTabPrio() {
         ` : ''}
         ${x.man && x.c.q >= 10 ? `<button type="button" class="rx-qb" ${dAttr} onclick="${onAuto}" title="Voltar ao % automático do TEC">↺</button>` : ''}
       </div>`;
-      const starsHtml = `<span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades; clique de novo para zerar">${[1, 2, 3, 4, 5].map(n => isAll
-        ? `<button type="button" class="rx-star ${x.c.stars >= n ? 'on' : ''}" title="Incidência na banca: ${n}★ (+${n * 22}% em Prioridades; clique de novo para zerar)" data-refs="${esc(x.refsJson)}" onclick="rxClusterAction(this.dataset.refs,'star',${x.c.stars === n ? 0 : n})">★</button>`
-        : `<button type="button" class="rx-star ${x.c.stars >= n ? 'on' : ''}" title="Incidência na banca: ${n}★ (+${n * 22}% em Prioridades; clique de novo para zerar)" data-ed="${esc(x.edId)}" data-m="${esc(x.m)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${x.idx},${x.c.stars === n ? 0 : n})">★</button>`
-      ).join('')}</span>`;
+      const starsHtml = `<span class="rx-stars-wrap" title="Importância/incidência na banca (1★ a 5★): aumenta o peso do tópico em Prioridades. Clique na mesma estrela para zerar."><span class="rx-stars">${[1, 2, 3, 4, 5].map(n => isAll
+        ? `<button type="button" class="rx-star ${x.c.stars >= n ? 'on' : ''}" title="${n}★ (+${n * 22}% de peso em Prioridades)" data-refs="${esc(x.refsJson)}" onclick="rxClusterAction(this.dataset.refs,'star',${x.c.stars === n ? 0 : n})">★</button>`
+        : `<button type="button" class="rx-star ${x.c.stars >= n ? 'on' : ''}" title="${n}★ (+${n * 22}% de peso em Prioridades)" data-ed="${esc(x.edId)}" data-m="${esc(x.m)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${x.idx},${x.c.stars === n ? 0 : n})">★</button>`
+      ).join('')}</span></span>`;
       const statusPill = `<button type="button" class="pill ${x.c.cl.cls}" style="border:none;cursor:pointer" ${dAttr} onclick="${onVisto}" title="${isVisto ? 'Clique para marcar como Não visto' : 'Clique para marcar como Visto e escolher Ruim / Bom / Domínio'}">${esc(x.c.cl.lbl)}${x.c.cl.isTec && x.c.q >= 10 ? ' · ' + fmt(x.c.pct, 0) + '%' : ''}</button>`;
       return `<div class="rx-prio-row">
       <div class="rx-prio-rank ${rank < 5 ? 'top' : ''}">#${rank + 1}</div>
