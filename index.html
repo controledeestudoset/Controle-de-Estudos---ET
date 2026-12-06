@@ -1944,7 +1944,7 @@ function openHelpKey(key) {
         <li><b>Modo Reta Final (≤ 21 dias):</b> sugere blocos de Ciclo de Erros e Revisão Teórica focados nos pontos críticos (pode ser desativado).</li>
       </ul>
       <h4>🎯 Diretrizes recomendadas</h4>
-      <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana, sem colocar matérias parecidas (“primos”) coladas no mesmo dia, e faça reavaliações semanais.</p>`],
+      <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana e sem colocar matérias parecidas (“primos”) coladas no mesmo dia.</p>`],
     importar: ['📥 Como importar sua planilha (.xlsx)', `
       <ol>
         <li><b>Pegue o arquivo da planilha:</b> no Google Sheets vá em <i>Arquivo → Fazer download → Microsoft Excel (.xlsx)</i>. No Excel, salve e use o arquivo <code>.xlsx</code>.</li>
@@ -6087,7 +6087,7 @@ function pagePlano() {
   const sub = {
     hoje: 'O que estudar hoje, segundo o seu ciclo. Clique numa matéria para estudar.',
     semana: 'Como está a sua semana: planejado, estudado e o que falta para fechar o ciclo.',
-    montar: 'Modo de alocação, ordem/grade, matérias, metas e reavaliações em um só lugar.'
+    montar: 'Escolha o modo de alocação, ajuste a ordem/grade e, se quiser, crie metas.'
   }[t];
   const tabs = `<div class="ds-toolbar"><div class="ds-tabs">${PL_TABS.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="UI.tab.plano='${k}';render()">${l}</button>`).join('')}</div></div>`;
   return `<div class="container">${head('Planejamento', sub, '', 'plano')}${tabs}${body}</div>`;
@@ -6379,38 +6379,50 @@ function plRetaFinal() {
   const fin = d <= 14;
   return `<div class="micro-av" style="border-color:${fin ? '#ef4444' : '#f59e0b'}"><span class="micro-ic">${fin ? '🚨' : '⏳'}</span><div><b>${fin ? 'Últimas duas semanas' : 'Último mês'} para a prova (${d} dia${d === 1 ? '' : 's'}).</b> Sugestão: pause os cadernos de questões novos e foque nos ciclos de <b>erros e favoritas</b>; comece (ou intensifique) as <b>revisões teóricas</b> guiadas pela incidência dos tópicos${fin ? ' e reserve as decorebas mais importantes para a última semana' : ''}. Você decide como encaixar isso no seu planejamento.</div></div>`;
 }
+function plPosDiffResumo() {
+  const ed = S.pos.edital.rows.filter(r => r.materia).map(r => r.materia);
+  const ci = S.controle.ciclo.rows.filter(r => r.materia).map(r => r.materia);
+  const inN = (a, m) => a.some(x => normA(x) === normA(m));
+  return {
+    ed,
+    fora: ci.filter(m => !inN(ed, m)),
+    nov: ed.filter(m => !inN(ci, m)),
+    cont: ed.filter(m => inN(ci, m))
+  };
+}
+function plPosBanner() {
+  if (S.fase !== 'pos') return '';
+  const E = S.pos.edital, est = estCalc(), dias = plDiasProva();
+  const hSem = est.disp.realEff || num(E.horas) || 0;
+  const rfOn = S.plan.retaFinalAuto !== false;
+  const resumoPrazo = E.prova && dias != null
+    ? (dias > 0 ? `Prova em <b>${fmtDate(E.prova)}</b> (${dias} dia${dias === 1 ? '' : 's'})` : `Prova em <b>${fmtDate(E.prova)}</b>`)
+    : 'Data da prova não definida';
+  return `<div class="card" style="padding:14px 16px;margin-bottom:12px;border-left:4px solid var(--accent)">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+      <div>
+        <div style="font-weight:700;font-size:.95rem">⭐ Pós-edital ativo${E.nome ? ` · ${esc(E.nome)}` : ''}</div>
+        <div style="font-size:.82rem;color:var(--text-muted);margin-top:3px">${resumoPrazo} · Carga: <b>${hSem ? fmtH(hSem) + '/sem' : '—'}</b> · Divisão: <b>${est.disp.pctNovo}/${est.disp.pctRev}</b> (Novo / Rev. e Questões)</div>
+      </div>
+      <div class="head-actions" style="margin:0;flex-wrap:wrap">
+        ${S.plan.modo === 'ciclo' ? `<button type="button" class="btn-primary" onclick="plAplicarOrdemDossie()" title="Reordena a fila priorizando matérias da Zona Crítica do Dossiê">🎯 Ordenar fila pelo Dossiê</button>` : ''}
+        <button type="button" class="btn-sec" onclick="S.plan.retaFinalAuto=${rfOn ? 'false' : 'true'};save();render()" title="Mostra ou oculta o bloco automático de Ciclo de Erros nos últimos 21 dias">🔥 Reta Final: <b>${rfOn ? 'Ligado' : 'Desligado'}</b></button>
+        <button type="button" class="btn-sec" onclick="goPos('visao')">📊 Dossiê</button>
+        <button type="button" class="btn-sec" onclick="goPos('estimativa')">⏱️ Estimativa</button>
+      </div>
+    </div>
+  </div>`;
+}
 function plPosTab() {
-  const E = S.pos.edital, D = S.pos.est.disp, dias = plDiasProva(), t = todayISO();
-  const sem = dias != null && dias > 0 ? dias / 7 : null, semC = sem ? Math.ceil(sem) : null, fin = sem ? Math.min(2, sem) : 0;
-  const re = num(D.realista), ot = num(D.otimista);
-  const tot = (c) => sem && c ? sem * c : null, F = v => v == null ? '—' : fmtH(v);
-  const ds = S.diario.filter(e => e.data && num(e.min) > 0).map(e => e.data).sort(), wk = ds.length ? Math.max(1, (new Date(t) - new Date(ds[0])) / 864e5 / 7) : 0, med = wk ? S.diario.reduce((s, e) => s + num(e.min), 0) / 60 / wk : null;
-  const tempo = `<div class="card"><h3>📅 1 · Tempo até a prova</h3><p class="hint-p">Informe a data da prova. Os números abaixo são <b>só cálculos</b>: quem decide a carga e a divisão é você. As cargas realista/otimista são as da aba <b>Estimativa de Tempo</b>.</p>
-  <div class="grid2" style="gap:12px"><div><label class="lbl-sm">Data da prova</label>${IN('pos.edital.prova', { type: 'date' })}</div><div><label class="lbl-sm">Carga semanal (da Estimativa de Tempo)</label><div class="hint-p" style="margin:6px 0 0">Realista: <b>${re ? fmtH(re) : '—'}</b> · Otimista: <b>${ot ? fmtH(ot) : '—'}</b> <a href="#" onclick="goPos('estimativa');return false">editar</a>${med != null ? `<br><small>Sua média semanal no histórico geral: <b>${fmtH(med)}</b> (referência para a carga realista).</small>` : ''}</div></div></div>
-  ${dias == null ? '<div class="empty" style="padding:14px">Informe a data da prova para ver o tempo disponível.</div>' : dias <= 0 ? '<div class="empty" style="padding:14px">A data da prova já passou ou é hoje.</div>' : `<div class="kpi-grid" style="margin-top:12px">${kpi('Até a prova', dias + ' dias', fmt(sem, 1) + ' semanas')}${kpi('Realista · total', F(tot(re)), 'semanas × carga realista')}${kpi('Realista · antes das 2 últimas semanas', F(tot(re) == null ? null : Math.max(0, sem - fin) * re), 'tempo de estudo e questões')}${kpi('Realista · 2 últimas semanas', F(tot(re) == null ? null : fin * re), 'revisão teórica')}</div>
-  <div class="kpi-grid" style="margin-top:10px">${kpi('Otimista · total', F(tot(ot)), 'semanas × carga otimista')}${kpi('Otimista · antes das 2 últimas', F(tot(ot) == null ? null : Math.max(0, sem - fin) * ot), '')}${kpi('Otimista · 2 últimas semanas', F(tot(ot) == null ? null : fin * ot), '')}</div>
-  <div class="head-actions" style="margin-top:10px"><button class="btn-sec" onclick="S.pos.est.disp.semanas=${semC};save();render();toast('Semanas atualizadas na Estimativa de Tempo.')">Usar ${semC} semanas na Estimativa de Tempo</button></div>`}${plRetaFinal()}</div>`;
-  /* ciclo antigo × edital */
-  const ed = E.rows.filter(r => r.materia).map(r => r.materia), ci = S.controle.ciclo.rows.filter(r => r.materia).map(r => r.materia), inN = (a, m) => a.some(x => normA(x) === normA(m));
-  const fora = ci.filter(m => !inN(ed, m)), nov = ed.filter(m => !inN(ci, m)), cont = ed.filter(m => inN(ci, m));
-  const prog = m => { const d = S.pre.disc.find(x => normA(x.nome) === normA(m)); if (!d) return ''; const r = discResumo(d); return r.total ? `${r.ok}/${r.total} aulas com Teoria ok` : ''; };
+  const { ed, fora, nov, cont } = plPosDiffResumo();
+  if (!ed.length) return '<div class="empty" style="padding:14px">Preencha as matérias do Edital para comparar com o Pré-edital.</div>';
+  const prog = m => { const d = S.pre.disc.find(x => normA(x.nome) === normA(m)); if (!d) return ''; const r = discResumo(d); return r.total ? `${r.ok}/${r.total} Teoria ok` : ''; };
   const li = (a, f) => a.length ? a.map(m => `<span class="chip" style="cursor:default">${esc(m)}${f && f(m) ? ' · ' + f(m) : ''}</span>`).join(' ') : '<small>Nenhuma.</small>';
-  const comp = `<div class="card"><h3>🔀 2 · Ciclo antigo × Edital</h3><p class="hint-p">Comparação entre as matérias do seu <b>Ciclo de Estudos</b> e as do <b>Edital</b> (Pós-edital › 1. Edital). Você decide o que fazer com cada grupo.</p>
-  ${!ed.length ? '<div class="empty" style="padding:14px">Preencha as matérias do Edital para comparar.</div>' : `<div class="pl-note"><b>🟡 Estão no Ciclo e não constam no edital (${fora.length})</b> — o material sugere deixá-las de lado temporariamente:<div class="pl-chips" style="margin-top:6px">${li(fora)}</div></div>
-  <div class="pl-note"><b>🔵 Novas: constam no edital e não estavam no Ciclo (${nov.length})</b> — precisarão ser incluídas. ${nov.length > Math.max(2, ed.length / 3) ? '<b>Atenção:</b> muitas matérias novas podem indicar que este edital não é o ideal agora.' : ''}<div class="pl-chips" style="margin-top:6px">${li(nov)}</div></div>
-  <div class="pl-note"><b>🟢 Continuam (${cont.length})</b> — avalie o que só precisa de revisão e o que é tópico novo:<div class="pl-chips" style="margin-top:6px">${li(cont, prog)}</div></div>`}</div>`;
-  /* prontidão */
-  let q = 0, a = 0; const pm = {}; S.diario.forEach(e => { if (e.taskId) return; const n = num(e.q); if (!n) return; q += n; a += num(e.a); const o = pm[e.materia] || (pm[e.materia] = { q: 0, a: 0 }); o.q += n; o.a += num(e.a); });
-  const pg = q ? a / q * 100 : null, baixas = ed.concat(cont.length ? [] : []).filter((m, i, arr) => arr.indexOf(m) === i).filter(m => pm[m] && pm[m].q >= 20 && pm[m].a / pm[m].q * 100 < 70);
-  let tA = 0, fA = 0; S.pre.disc.forEach(d => { const r = discResumo(d); tA += r.total; fA += r.fin; });
-  const ck = (ok, txt) => `<div class="pl-note ${ok === false ? 'warn' : ''}">${ok === null ? '➖' : ok ? '✔' : '⚠️'} ${txt}</div>`;
-  const pront = `<div class="card"><h3>✅ 3 · Checklist de prontidão <small class="ds-sub">· só um termômetro, a decisão é sua</small></h3><p class="hint-p">O material recomenda entrar em pós-edital com a <b>base da sua área sólida</b> e acerto de pelo menos <b>70%</b> nela, para não gastar tempo com particularidades do edital sem ter chance real. Os dados abaixo vêm de todo o seu histórico (Pré-edital).</p>
-  ${ck(pg == null ? null : pg >= 70, pg == null ? 'Sem questões registradas para medir o acerto geral.' : `Acerto geral: <b>${fmt(pg, 1)}%</b> (${a} de ${q} questões)${pg >= 70 ? '.' : ', abaixo de 70%.'}`)}
-  ${ck(baixas.length ? false : (ed.some(m => pm[m] && pm[m].q >= 20) ? true : null), baixas.length ? `Matérias do edital com acerto &lt; 70% (mín. 20 questões): <b>${baixas.map(m => esc(m) + ' ' + fmt(pm[m].a / pm[m].q * 100, 0) + '%').join(', ')}</b>.` : ed.some(m => pm[m] && pm[m].q >= 20) ? 'Nenhuma matéria do edital com acerto abaixo de 70% (entre as que têm 20+ questões).' : 'Ainda não há questões suficientes (20+) nas matérias do edital.')}
-  ${ck(tA ? fA / tA >= .7 : null, tA ? `Aulas/assuntos finalizados no Pré-edital: <b>${fA} de ${tA}</b> (${fmt(fA / tA * 100, 0)}%). Referência do material: ter estudado ao menos ~70% do edital.` : 'Sem aulas cadastradas no Pré-edital para medir o que já foi estudado.')}</div>`;
-  const regras = `<div class="card"><h3>🧭 4 · Reta final <small class="ds-sub">· avisos automáticos</small></h3><p class="hint-p">Com a data da prova preenchida, aparece um aviso em <b>Hoje</b> e no <b>Início</b> quando faltar <b>1 mês</b> e quando faltarem <b>2 semanas</b>: pausar cadernos novos, focar em erros/favoritas e iniciar as revisões teóricas. O prazo exato (2 semanas ou 1 mês) depende da sua velocidade — você é quem decide.</p>${dias != null && dias > 31 ? `<div class="pl-note">Faltam ${dias} dias. O primeiro aviso aparece em ${fmtDate(addDaysISO(E.prova, -31))}.</div>` : ''}</div>`;
-  const aviso = `<div class="micro-av"><span class="micro-ic">🧠</span><div><b>Quem monta o planejamento é você.</b> Esta aba só reúne dados e sugestões. As matérias, a ordem e a distribuição do tempo continuam sendo decisão sua, em <b>Matérias do ciclo</b>, <b>Modo e ordem</b> e <b>Metas</b>.</div></div>`;
-  return aviso + tempo + comp + pront + regras;
+  return `<div style="display:flex;flex-direction:column;gap:8px">
+    <div class="pl-note"><b>🟢 Continuam do Pré-edital (${cont.length})</b><div class="pl-chips" style="margin-top:6px">${li(cont, prog)}</div></div>
+    <div class="pl-note"><b>🔵 Novas no Edital (${nov.length})</b><div class="pl-chips" style="margin-top:6px">${li(nov)}</div></div>
+    <div class="pl-note"><b>🟡 Pausadas do Pré-edital (${fora.length})</b><div class="pl-chips" style="margin-top:6px">${li(fora)}</div></div>
+  </div>`;
 }
 
 /* ================= HOJE ================= */
@@ -6461,13 +6473,11 @@ function plSemana_() {
     const livres = !fixo ? P.filter(x => plAgg(iso, iso, x.m).min > 0).map(x => `<div class="pl-chip ok"><b>${esc(x.m)}</b><span>✔ ${plMin(plAgg(iso, iso, x.m).min)}</span></div>`).join('') : '';
     return `<div class="pl-day ${today ? 'today' : ''}"><div class="pl-dh"><b>${PL_ABR[i]}</b> <small>${fmtDate(iso).slice(0, 5)}</small></div>${ch || livres || '<small class="pl-vazio">—</small>'}<div class="pl-dt">${tot ? '✔ ' + plHoras(tot) : ''}</div></div>`;
   };
-  const rev = S.plan.revs.slice().sort((a, b) => (b.data || '').localeCompare(a.data || ''))[0], diasRev = rev ? Math.round((new Date(W.t) - new Date(rev.data)) / 864e5) : null;
   return plParcialNote() + `<div class="kpi-grid" style="margin-bottom:14px">${kpi('Estudado na semana', plHoras(realTot), `de ${fmtH(defTot / 60)} definidos${rows[0] && rows[0].frac < 1 ? ' (meta proporcional)' : ' no Ciclo'}`, realTot >= defTot ? 'good' : '')}${kpi('Falta para fechar', plHoras(Math.max(0, defTot - realTot)), `${fmtDate(W.ini).slice(0, 5)} a ${fmtDate(W.fim).slice(0, 5)}`, realTot >= defTot ? 'good' : 'warn')}${kpi('Matérias concluídas', `${concl} / ${rows.length}`, concl === rows.length ? 'ciclo concluído 🎉' : 'horas definidas atingidas', concl === rows.length ? 'good' : '')}${fixo ? kpi('Planejado no cronograma', plHoras(planTot), planTot === Math.round(defTot - solMin * 0) || Math.abs(planTot - defTot) < 15 ? 'confere com o definido' : `${planTot > defTot ? '+' : '−'}${plHoras(Math.abs(planTot - defTot))} vs. definido`, Math.abs(planTot - defTot) < 15 ? 'good' : 'warn') : ''}</div>
   ${concl === rows.length && rows.length ? '<div class="micro-av" style="border-color:var(--accent)"><span class="micro-ic">🎉</span><div><b>Ciclo concluído!</b> Todas as matérias atingiram as horas definidas. Só comece um novo ciclo quando finalizar todas as do atual — e use as horas que sobrarem para revisão ou questões.</div></div>' : ''}
   <div class="card"><h3>📅 A semana ${fixo ? 'planejada × estudada' : 'estudada'} <small class="ds-sub">· ${PL_MODOS[modo][0].toLowerCase()} · hoje em destaque</small></h3><div class="pl-week">${W.dias.map(dia).join('')}</div>${fixo ? '<div class="legend-calc"><span class="pl-lg ok"></span> concluído (≥ 80% do tempo) &nbsp; <span class="pl-lg miss"></span> dia passou sem concluir &nbsp; · realoque, mas tente manter a carga <b>semanal</b> (faça compensações ao longo da semana).</div>' : ''}</div>
   ${plPosEquilibrioCard(W)}
   <div class="card"><h3>📊 Matérias do ciclo — esta semana <small class="ds-sub">· clique numa linha para estudar</small></h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Matéria</th><th>Fase</th><th>Definido</th>${fixo ? '<th>Planejado</th>' : ''}<th>Estudado</th><th style="min-width:130px">Progresso</th><th>Falta</th><th>Dias</th></tr></thead><tbody>${rows.sort((a, b) => b.falta - a.falta).map(x => `<tr class="ds-row" data-m="${esc(x.m)}" onclick="estudarMat(this.dataset.m)"><td><b>${esc(x.m)}</b></td><td><span class="pill ${plFaseCls(x.fase)}">${x.fase}</span></td><td class="calc">${fmtH(x.defMin / 60)}</td>${fixo ? `<td class="calc">${x.pl ? plHoras(x.pl) : '—'}</td>` : ''}<td class="calc">${plHoras(x.real)}</td><td>${barMeta(x.real, x.defMin)}</td><td>${x.ok ? '<span class="pill g">✔ ok</span>' : `<span class="pill y">${plHoras(x.falta)}</span>`}</td><td class="calc">${x.sess}</td></tr>`).join('')}</tbody></table></div><div class="hint">Matérias com várias sessões ao longo da semana retêm mais (aprendizado espaçado) — a coluna “Dias” mostra em quantos dias você estudou cada uma.</div></div>
-  ${(rev == null || diasRev >= 7) && realTot ? `<div class="micro-av"><span class="micro-ic">🔎</span><div><b>Hora da reavaliação ${diasRev >= 28 ? 'mensal' : 'semanal'}.</b> O que fluiu bem? O que poderia ser ajustado? Pequenas melhorias de 1% por semana viram quase 70% ao fim de um ano. <button class="btn-primary" style="margin-left:8px" onclick="UI.mtab='reav';goPlano('montar')">Fazer agora</button></div></div>` : ''}
   ${plMetasCard()}`;
 }
 
@@ -6487,22 +6497,23 @@ function plMetaEst(m) {
 }
 const plFmtMeta = (tipo, v) => tipo === 'pct' ? fmt(v, 1) + '%' : tipo === 'horas_sem' ? fmtH(v) : fmt(v, 0);
 function plMetasCard() {
-  const ms = S.plan.metas; if (!ms.length) return `<div class="card"><h3>🎯 Metas</h3><div class="empty" style="padding:16px">Você ainda não tem metas. Defina metas SMART em <a href="#" onclick="UI.mtab='metas';goPlano('montar');return false" style="color:var(--accent)">Configurar › Metas SMART</a>.</div></div>`;
+  const ms = S.plan.metas; if (!ms.length) return '';
   return `<div class="card"><h3>🎯 Metas</h3>${ms.map(m => { const e = plMetaEst(m), u = PL_METAS[m.tipo]; return `<div class="pl-meta-row"><div><b>${esc(m.nome)}</b><div class="hint">${u[0]} · agora <b>${plFmtMeta(m.tipo, e.at)}</b> de ${plFmtMeta(m.tipo, m.alvo)} · prazo ${fmtDate(m.prazo)}</div></div><div style="min-width:150px">${barMeta(e.p, 100)}</div><div>${e.st === 'ok' ? '<span class="pill g">✔ atingida</span>' : e.st === 'exp' ? '<span class="pill r">prazo vencido</span>' : `<span class="pill y">${e.dias} dia(s)</span>`}</div></div>`; }).join('')}</div>`;
 }
 
 /* ================= CONFIGURAR PLANEJAMENTO ================= */
 function plMontar() {
   const rawMt = UI.mtab || 'cronograma';
-  const mt = (rawMt === 'guia' || (rawMt === 'pospl' && S.fase !== 'pos')) ? 'cronograma' : rawMt;
+  const mt = (rawMt === 'guia' || rawMt === 'reav' || (rawMt === 'pospl' && S.fase !== 'pos')) ? 'cronograma' : rawMt;
+  const diff = S.fase === 'pos' ? plPosDiffResumo() : null;
   const secs = [
-    ...(S.fase === 'pos' ? [['pospl', '⭐ Diagnóstico e prazo do Pós-edital', plPosTab]] : []),
-    ['cronograma', '⚙️ Modo de alocação e ordem / cronograma', plCronoTab],
-    ['materias', '📚 Matérias e grupos do ciclo', plMatTab],
-    ['metas', '🎯 Metas SMART', plMetasTab],
-    ['reav', '🔎 Reavaliação semanal / mensal', plReavTab]
+    ...(S.plan.modo !== 'ciclo' ? [['materias', '📚 Grupos de matérias (“primos” — opcional)', plMatTab]] : []),
+    ['metas', `🎯 Metas SMART${S.plan.metas.length ? ' (' + S.plan.metas.length + ')' : ' (opcional)'}`, plMetasTab],
+    ...(diff && diff.ed.length ? [['pospl', `🔀 Comparar com o Pré-edital (${diff.cont.length} continuam · ${diff.nov.length} novas · ${diff.fora.length} pausadas)`, plPosTab]] : [])
   ];
-  return secs.map(([k, lbl, fn]) => `<details class="how" ${mt === k ? 'open' : ''} ontoggle="if(this.open)UI.mtab='${k}'" style="margin-bottom:12px"><summary>${lbl}</summary><div class="how-b" style="padding-top:10px">${fn()}</div></details>`).join('')
+  return plPosBanner()
+    + plCronoTab()
+    + secs.map(([k, lbl, fn]) => `<details class="how" ${mt === k ? 'open' : ''} ontoggle="if(this.open)UI.mtab='${k}';else if(UI.mtab==='${k}')UI.mtab='cronograma'" style="margin-bottom:12px"><summary>${lbl}</summary><div class="how-b" style="padding-top:10px">${fn()}</div></details>`).join('')
     + `<div class="head-actions" style="margin-top:8px"><button type="button" class="btn-sec" onclick="openHelpKey('plano')">📖 Abrir Guia completo do Ciclo (Como funciona)</button></div>`;
 }
 function plVazio() { return `<div class="card"><div class="empty" style="padding:24px">Nenhuma matéria no Ciclo de Estudos ainda.<br>O Planejamento só trabalha com as matérias do Ciclo${S.fase === 'pos' ? ' (na fase Pós-edital, do Edital)' : ''}.<br><br><button class="btn-primary" onclick="${S.fase === 'pos' ? "UI.tab.pos='edital';nav('pos')" : "goCtl('ciclo')"}">${S.fase === 'pos' ? 'Ir ao Edital' : 'Ir ao Ciclo de Estudos'}</button></div></div>`; }
