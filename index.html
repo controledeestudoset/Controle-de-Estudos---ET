@@ -6390,8 +6390,9 @@ function plRetaFinalBloco() {
 }
 function plRetaFinal() {
   if (S.fase !== 'pos') return ''; const d = plDiasProva(); if (d == null || d < 0 || d > 31) return '';
-  const fin = d <= 14;
-  return `<div class="micro-av" style="border-color:${fin ? '#ef4444' : '#f59e0b'}"><span class="micro-ic">${fin ? '🚨' : '⏳'}</span><div><b>${fin ? 'Últimas duas semanas' : 'Último mês'} para a prova (${d} dia${d === 1 ? '' : 's'}).</b> Sugestão: pause os cadernos de questões novos e foque nos ciclos de <b>erros e favoritas</b>; comece (ou intensifique) as <b>revisões teóricas</b> guiadas pela incidência dos tópicos${fin ? ' e reserve as decorebas mais importantes para a última semana' : ''}. Você decide como encaixar isso no seu planejamento.</div></div>`;
+  const fin = d <= 14, rfKey = (S.pos.edital.prova || '') + ':' + (fin ? '14' : '31');
+  if (S.plan.retaFinalOk === rfKey) return '';
+  return `<div class="micro-av" style="border-color:${fin ? '#ef4444' : '#f59e0b'};align-items:center"><span class="micro-ic">${fin ? '🚨' : '⏳'}</span><div style="flex:1"><b>${fin ? 'Últimas duas semanas' : 'Último mês'} para a prova (${d} dia${d === 1 ? '' : 's'}).</b> Sugestão: pause os cadernos de questões novos e foque nos ciclos de <b>erros e favoritas</b>; comece (ou intensifique) as <b>revisões teóricas</b> guiadas pela incidência dos tópicos${fin ? ' e reserve as decorebas mais importantes para a última semana' : ''}. Você decide como encaixar isso no seu planejamento.</div><button type="button" class="btn-sec" style="margin-left:auto;flex-shrink:0;padding:4px 10px;font-size:.76rem" onclick="S.plan.retaFinalOk='${esc(rfKey)}';save();render()">OK, entendi</button></div>`;
 }
 function plPosDiffResumo() {
   const ed = S.pos.edital.rows.filter(r => r.materia).map(r => r.materia);
