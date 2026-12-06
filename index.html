@@ -1848,6 +1848,7 @@ function closeHelp() {
 }
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
+    if (UI.rxOpenPick) { UI.rxOpenPick = ''; rxRenderKeepScroll(); }
     if (UI.rxTreeFull) { UI.rxTreeFull = false; render(); }
     closeHelp();
   }
@@ -3664,15 +3665,17 @@ function posDossiePrio(e, k, vis) {
       if (x.tot > 0) { pondNum += x.tot * (tPct / 100); pondDen += x.tot; }
     }
     const discBoost = (hasDisc && r.emDisc) ? 1.2 : 1;
-    const deficit = tPct != null
-      ? Math.max(0.05, (100 - tPct) / 100) * (s.tot ? (0.65 + 0.35 * (1 - s.cobertoPct / 100)) : 1)
-      : (s.tot ? Math.max(0.12, 1 - s.cobertoPct / 100) : 0.65);
+    const deficit = rxMatDeficit(s, tPct);
     const ptsRisco = x.tot * deficit;
     const prioScore = ptsRisco * discBoost;
     totPtsRisco += ptsRisco;
 
     let acao = ['⚪ Sem TEC', 'n', 'Importe/mapeie o TEC ou marque os tópicos'];
-    if (tPct != null) {
+    if (s.tot > 0 && s.mal === 0 && s.gaps === 0 && s.pouco === 0) {
+      acao = s.bons >= s.tot * 0.6
+        ? ['🟢 Manutenção', 'g', 'Domínio consolidado — manter por questões']
+        : ['🟢 Coberta', 'g', 'Ementa 100% vista'];
+    } else if (tPct != null) {
       if (tPct < 70 || (s.tot > 0 && s.cobertoPct < 50 && x.rel >= 0.06)) acao = ['🔴 Atacar já', 'r', 'Baixo acerto / lacuna alta com peso forte'];
       else if (tPct < 80 || (s.tot > 0 && s.falta > 0 && x.rel >= 0.06)) acao = ['🟠 Alto retorno', 'y', 'Subir para 80%+ rende muitos pontos'];
       else if (tPct >= 80 && (!s.tot || s.cobertoPct >= 75)) acao = ['🟢 Manutenção', 'g', 'Bom domínio — manter por questões'];
@@ -3689,8 +3692,8 @@ function posDossiePrio(e, k, vis) {
   const pMat = UI.posPrioMat && emBag[UI.posPrioMat] && emBag[UI.posPrioMat].length ? UI.posPrioMat : '';
   const pFilt = UI.posPrioF || 'pend';
 
-  /* 2) Ranking de Tópicos Prioritários (Correlação direta Peso × TEC × Estrelas ★) */
-  const defWeight = { nv: 1.0, mal: 1.08, ruim: 1.05, pouco: 0.78, visto: 0.65, med: 0.58, bom: 0.48, mbom: 0.20, otimo: 0.12, dom: 0.06 };
+  /* 2) Ranking de Tópicos Prioritários (Correlação direta Peso × TEC × Incidência) */
+  const defWeight = { nv: 1.0, mal: 1.08, ruim: 1.05, pouco: 0.78, med: 0.55, bom: 0.32, visto: 0.20, mbom: 0.14, otimo: 0.08, dom: 0.05 };
   const matInfo = {};
   S.pos.edital.rows.forEach((r, idx) => {
     if (!r.materia) return;
@@ -3707,7 +3710,7 @@ function posDossiePrio(e, k, vis) {
     (emBag[m] || []).forEach((it, idx) => {
       const c = rxCorrelateTopic(m, it);
       const ck = c.cl.k;
-      const isWeak = ['nv', 'mal', 'ruim', 'pouco', 'visto', 'med', 'bom'].includes(ck);
+      const isWeak = ['nv', 'mal', 'ruim', 'pouco', 'med', 'bom'].includes(ck);
       if (isWeak) cAllPend++;
       if (ck === 'mal' || ck === 'ruim') cMal++;
       else if (ck === 'nv') cNv++;
@@ -3730,7 +3733,7 @@ function posDossiePrio(e, k, vis) {
   const shown = ranked.filter(x => {
     if (UI.posPrioOnlyDisc && !x.mi.emDisc) return false;
     const ck = x.c.cl.k;
-    if (pFilt === 'pend') return ['nv', 'mal', 'ruim', 'pouco', 'visto', 'med', 'bom'].includes(ck);
+    if (pFilt === 'pend') return ['nv', 'mal', 'ruim', 'pouco', 'med', 'bom'].includes(ck);
     if (pFilt === 'mal') return ck === 'mal' || ck === 'ruim';
     if (pFilt === 'nv') return ck === 'nv';
     if (pFilt === 'pouco') return ck === 'pouco';
@@ -3818,18 +3821,18 @@ function posDossiePrio(e, k, vis) {
           ${fBtn('all', 'Todos', ranked.length)}
         </div>
         ${shown.slice(0, lim).map((x, rank) => {
-          const isVisto = x.c.cl.visto;
           const dAttr = `data-ed="__pos__" data-m="${esc(x.m)}"`;
-          const rateHtml = `<div class="rx-qrate">
-            <button type="button" class="rx-qb ${isVisto ? 'on-v' : ''}" ${dAttr} onclick="rxTopicToggleVisto(this.dataset.ed,this.dataset.m,${x.idx},${isVisto ? 1 : 0})">${isVisto ? '👁️ Visto' : '⬜ Visto?'}</button>
-            ${isVisto ? `
-              <button type="button" class="rx-qb ${x.c.cl.k === 'ruim' ? 'on-r' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${x.idx},'ruim')">Ruim</button>
-              <button type="button" class="rx-qb ${x.c.cl.k === 'bom' ? 'on-b' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${x.idx},'bom')">Bom</button>
-              <button type="button" class="rx-qb ${x.c.cl.k === 'otimo' ? 'on-o' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${x.idx},'otimo')">Domínio</button>
-            ` : ''}
-            ${x.man && x.c.q >= 10 ? `<button type="button" class="rx-qb" ${dAttr} onclick="rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'auto')" title="Voltar ao % do TEC">↺</button>` : ''}
-          </div>`;
-          const starsHtml = `<span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${x.c.stars >= n ? 'on' : ''}" ${dAttr} onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${x.idx},${x.c.stars === n ? 0 : n})">★</button>`).join('')}</span>`;
+          const rateHtml = rxRatePickerHtml(`posR:${rank}`, x.c.cl, x.man, x.c.q, {
+            dAttr,
+            onNv: `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'nv')`,
+            onVisto: `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'visto')`,
+            onRate: g => `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'${g}')`,
+            onAuto: `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'auto')`
+          });
+          const incHtml = rxIncPickerHtml(`posI:${rank}`, x.c.stars, {
+            dAttr,
+            onStar: n => `rxTopicStar(this.dataset.ed,this.dataset.m,${x.idx},${n})`
+          });
           const badgeTxt = x.c.cl.isTec && x.c.q >= 10 ? `${x.c.cl.lbl} · ${fmt(x.c.pct, 0)}%` : x.c.cl.lbl;
           const tecChip = x.c.matched
             ? `<span class="rx-match-chip" title="TEC · ${esc(x.c.tecMat)} · ${esc(x.c.tecTopic)}">🌳 <b>${esc(x.c.tecTopic.length > 44 ? x.c.tecTopic.slice(0, 43) + '…' : x.c.tecTopic)}</b>${x.c.q ? ` · ${x.c.q}Q (${fmt(x.c.pct, 0)}%)` : ''}</span>`
@@ -3847,7 +3850,7 @@ function posDossiePrio(e, k, vis) {
               ${tecChip ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${tecChip}<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular aula/tópico</button></div>` : `<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular aula/tópico</button>`}
             </div>
             <div style="text-align:center"><span class="pill ${x.c.cl.cls}">${esc(badgeTxt)}</span>${x.c.q >= 10 ? `<div style="font-size:.7rem;color:var(--text-muted);margin-top:2px">${x.c.q}Q no TEC</div>` : ''}</div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">${rateHtml}${starsHtml}</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">${rateHtml}${incHtml}</div>
             <button type="button" class="as-play" data-m="${esc(x.m)}" data-n="${esc(x.texto)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)">▶ Estudar</button>
           </div>`;
         }).join('') || '<div class="empty" style="padding:18px">Nenhum tópico neste filtro — ótimo sinal!</div>'}
@@ -6275,12 +6278,10 @@ function plPosDossieRank() {
       tPct = tQ > 0 ? (tA / tQ * 100) : null;
     }
     const discBoost = (hasDisc && r.emDisc) ? 1.2 : 1;
-    const deficit = tPct != null
-      ? Math.max(0.05, (100 - tPct) / 100) * (s.tot ? (0.65 + 0.35 * (1 - s.cobertoPct / 100)) : 1)
-      : (s.tot ? Math.max(0.12, 1 - s.cobertoPct / 100) : 0.65);
+    const deficit = rxMatDeficit(s, tPct);
     const ptsRisco = x.tot * deficit;
     const prioScore = ptsRisco * discBoost;
-    return { m, prioScore, ptsRisco, tPct, tot: x.tot };
+    return { m, prioScore, ptsRisco, tPct, tot: x.tot, hasEm: arr.length > 0 };
   }).sort((a, b) => b.prioScore - a.prioScore || b.tot - a.tot);
 }
 function plAplicarOrdemDossie() {
@@ -6296,17 +6297,18 @@ function plAplicarOrdemDossie() {
   save(); render();
   toast('🎯 Ordem do ciclo atualizada pelo Dossiê Pós-edital! Você pode arrastar e personalizar livremente.');
 }
-function plTopicoPrio(m) {
+function plTopicoPrio(m, onlyCritical = false) {
   if (S.fase !== 'pos' || !m) return null;
   const emBag = S.pos.edital.ementas || {};
   const kKey = Object.keys(emBag).find(k => normA(k) === normA(m));
   const arr = kKey ? (emBag[kKey] || []) : [];
   if (!arr.length) return null;
-  const defWeight = { nv: 1.0, mal: 1.08, ruim: 1.05, pouco: 0.78, visto: 0.65, med: 0.58, bom: 0.48, mbom: 0.20, otimo: 0.12, dom: 0.06 };
+  const defWeight = { mal: 1.12, ruim: 1.10, nv: 0.95, pouco: 0.72, med: 0.48 };
+  const allowed = onlyCritical ? ['mal', 'ruim', 'nv', 'pouco', 'med'] : ['mal', 'ruim', 'nv', 'pouco', 'med'];
   let best = null, bestSc = -1;
   arr.forEach(it => {
     const c = rxCorrelateTopic(kKey, it);
-    if (!['nv', 'mal', 'ruim', 'pouco', 'visto', 'med', 'bom'].includes(c.cl.k)) return;
+    if (!allowed.includes(c.cl.k)) return;
     const starBoost = it.stars ? 1 + it.stars * 0.28 : 1;
     const sc = (defWeight[c.cl.k] || 0.5) * starBoost;
     if (sc > bestSc) { bestSc = sc; best = { texto: it.texto, cl: c.cl, stars: it.stars || 0 }; }
@@ -6366,12 +6368,14 @@ function plRetaFinalBloco() {
   if (S.plan.retaFinalAuto === false) {
     return `<div class="hint" style="margin:-6px 0 12px">Modo Reta Final desativado. <a href="#" onclick="S.plan.retaFinalAuto=true;save();render();return false" style="color:var(--accent)">Reativar bloco de Ciclo de Erros / Revisão Teórica</a></div>`;
   }
-  const rank = plPosDossieRank().slice(0, 6);
+  const rank = plPosDossieRank();
   const picks = [];
   rank.forEach(item => {
     if (picks.length >= 3) return;
-    const tp = plTopicoPrio(item.m);
-    picks.push({ m: item.m, tp, tPct: item.tPct });
+    const tp = plTopicoPrio(item.m, true);
+    if (tp || (!item.hasEm && item.tPct != null && item.tPct < 70)) {
+      picks.push({ m: item.m, tp, tPct: item.tPct });
+    }
   });
   if (!picks.length) return '';
   return `<div class="card" style="border-left:4px solid ${d <= 14 ? '#ef4444' : '#f59e0b'}">
@@ -7377,7 +7381,7 @@ function pageTema() {
 }
 
 /* ================= RAIO X DE EDITAIS (TEC + ÁRVORE + EMENTAS + GAPS + PRIORIDADES) ================= */
-const RX_STOP = new Set(['de','da','do','dos','das','e','em','no','na','nos','nas','a','o','as','os','para','por','com','sobre','ao','aos','ou','um','uma','sua','suas','seu','seus','pelo','pela','pelos','pelas','que','entre','como','mais','menos','ser','sao','conceito','conceitos','nocoes','gerais','geral','disposicoes','basicas','basico','basicos','aplicacao','aplicacoes','principais','aspectos','introducao','definicao','definicoes','classificacao','tipos','formas','normas','teoria','fundamentos','estrutura','caracteristicas','elementos','principios']);
+const RX_STOP = new Set(['de','da','do','dos','das','e','em','no','na','nos','nas','a','o','as','os','para','por','com','sobre','ao','aos','ou','um','uma','sua','suas','seu','seus','pelo','pela','pelos','pelas','que','entre','como','mais','menos','ser','sao','apos','desde','ate','sem','sob','ante','contra','conforme','segundo','durante','demais','outros','outras','outro','outra','respectivo','respectivos','respectivas','conceito','conceitos','nocoes','nocao','gerais','geral','disposicoes','disposicao','basicas','basico','basicos','aplicacao','aplicacoes','principais','principal','aspectos','aspecto','introducao','definicao','definicoes','classificacao','classificacoes','tipos','tipo','formas','forma','normas','teoria','fundamentos','fundamento','estrutura','caracteristicas','caracteristica','elementos','elemento','principios','alteracoes','alteracao','diferenca','diferencas','distincao','comparacao','evolucao']);
 
 const RX_SYN = [
   ['data warehouse','data warehousing','dw','armazem de dados','olap','modelagem dimensional','multidimensional','kimball','inmon','data mart'],
@@ -7385,7 +7389,7 @@ const RX_SYN = [
   ['data lake','lakehouse','data lakehouse','data mesh','big data','hadoop','spark','ecossistema hadoop','processamento distribuido'],
   ['sql','dql','ddl','dml','dcl','dtl','pl sql','consultas sql','linguagem sql','sublinguagens sql','joins','agregacao'],
   ['etl','elt','pipeline','pipelines','ingestao de dados','pre processamento','limpeza de dados','transformacao de dados'],
-  ['machine learning','aprendizado de maquina','aprendizagem de maquina','mineracao de dados','data mining','crisp','crisp dm','modelagem preditiva','clusterizacao','agrupamentos','classificacao','regras de associacao','deteccao de anomalias'],
+  ['machine learning','aprendizado de maquina','aprendizagem de maquina','mineracao de dados','data mining','crisp','crisp dm','modelagem preditiva','clusterizacao','agrupamentos','regras de associacao','deteccao de anomalias'],
   ['deep learning','redes neurais','aprendizado profundo','nlp','processamento de linguagem natural','ia generativa','inteligencia artificial','llm','rag','agentes inteligentes'],
   ['banco de dados relacional','bancos de dados relacionais','modelo relacional','normalizacao','mer','entidade relacionamento','sgbd','oracle','postgresql','sql server','mysql'],
   ['governanca de dados','qualidade de dados','metadados','linhagem','catalogacao','dama'],
@@ -7399,9 +7403,9 @@ const RX_SYN = [
   ['4320','direito financeiro','restos a pagar','despesas de exercicios anteriores'],
   ['icms','lc 87','87 1996','lei kandir','substituicao tributaria','difal'],
   ['iss','issqn','lc 116','116 2003'],
-  ['simples nacional','lc 123','123 2006','cgsn 140','microempresa'],
-  ['sigilo bancario','sigilo financeiro','sigilo fiscal','lc 105','105 2001'],
-  ['convênios icms','lc 24','24 1975','lc 160','160 2017','guerra fiscal'],
+  ['simples nacional','lc 123','123 2006','cgsn 140','microempresa','empresa de pequeno porte'],
+  ['sigilo bancario','sigilo financeiro','sigilo fiscal','lc 105','105 2001','dever de informar'],
+  ['convenios icms','lc 24','24 1975','lc 160','160 2017','guerra fiscal','confaz'],
   ['combustiveis icms','lc 192','192 2022','monofasico'],
   ['reforma tributaria','ec 132','132 2023','lc 214','214 2025','lc 227','227 2026','ibs','cbs','imposto seletivo','comite gestor'],
   ['ctn','5172','codigo tributario nacional'],
@@ -7412,15 +7416,19 @@ const RX_SYN = [
   ['ppa','plano plurianual'],
   ['ldo','lei de diretrizes orcamentarias'],
   ['loa','lei orcamentaria anual'],
-  ['creditos adicionais','suplementares','especiais','extraordinarios'],
+  ['creditos adicionais','creditos suplementares','creditos especiais','creditos extraordinarios'],
   ['zero trust','confianca zero','defesa em profundidade'],
   ['iam','identidade e acesso','rbac','sso','mfa','oauth','oidc','autenticacao','autorizacao'],
   ['criptografia','certificacao digital','certificado digital','pki','icp brasil','x509','assinatura digital','tls','https'],
-  ['firewall','ngfw','ids','ips','waf','vpn','siem','soc','owasp','ataques ciberneticos','vulnerabilidades'],
+  ['firewall','ngfw','ids','ips','waf','vpn','siem','soc'],
+  ['owasp','codificacao segura','ataques ciberneticos','vulnerabilidades','pentest'],
   ['iso 27001','iso 27002','iso 27005','iso 27035','iso 22301','continuidade de negocios','gestao de incidentes','gestao de riscos'],
   ['scrum','kanban','xp','metodos ageis','metodologias ageis','safe','lean'],
   ['cobit','itil','pmbok','cmmi','mps br','governanca de ti','governanca de tic'],
   ['bpmn','bpms','dmn','modelagem de processos','as is','to be'],
+  ['rpa','power automate','automacao robotica de processos','robotic process automation'],
+  ['excel','planilhas eletronicas','planilha eletronica','tabela dinamica','tabelas dinamicas','procv','procx'],
+  ['regex','expressoes regulares','expressao regular'],
   ['docker','kubernetes','conteineres','containers','devops','devsecops','ci cd','git','microsservicos','soa','rest','api'],
   ['nuvem','cloud','computacao em nuvem','iaas','paas','saas','aws','azure','gcp','serverless','multicloud'],
   ['crase','sinal indicativo de crase'],
@@ -7437,31 +7445,71 @@ const RX_SYN = [
   ['servicos publicos','concessao','permissao','autorizacao','8987','ppp','11079','parceria publico privada'],
   ['responsabilidade civil do estado','responsabilidade extracontratual'],
   ['agentes publicos','servidores publicos','provimento','vacancia','estabilidade','pad','processo administrativo disciplinar'],
+  ['intervencao do estado na propriedade','desapropriacao','servidao administrativa','requisicao administrativa','ocupacao temporaria','tombamento'],
+  ['processo legislativo','medida provisoria','emenda constitucional'],
+  ['lindb','4657','lei de introducao as normas do direito brasileiro','vigencia das leis','repristinacao','vacatio legis'],
+  ['negocio juridico','defeitos do negocio juridico','invalidade do negocio juridico','nulidade','anulabilidade','simulacao'],
+  ['prescricao e decadencia','prescricao civil','decadencia'],
+  ['sociedade anonima','sociedades anonimas','6404'],
+  ['falencia','recuperacao judicial','recuperacao extrajudicial','11101'],
+  ['titulos de credito','cheque','duplicata','nota promissoria','letra de cambio','endosso','aval'],
+  ['politicas publicas','ciclo das politicas publicas','formulacao de politicas','agenda governamental'],
+  ['controle jurisdicional','controle judicial'],
   ['obrigacao tributaria','fato gerador','sujeito ativo','sujeito passivo','solidariedade','domicilio tributario','responsabilidade tributaria'],
   ['credito tributario','lancamento','suspensao da exigibilidade','extincao do credito','exclusao do credito','isencao','anistia','garantias e privilegios'],
   ['administracao tributaria','fiscalizacao','divida ativa','certidoes negativas'],
   ['competencia tributaria','limitacoes do poder de tributar','imunidades','imunidade tributaria','reparticao das receitas'],
-  ['balanco patrimonial','dre','demonstracao do resultado','dfc','fluxos de caixa','dva','valor adicionado','dmpl','dra'],
-  ['estoques','cmv','peps','media ponderada','inventario'],
+  ['cpc 00','estrutura conceitual basica','pronunciamento conceitual basico'],
+  ['cpc 26','apresentacao das demonstracoes contabeis'],
+  ['dre','demonstracao do resultado','demonstracao do resultado do exercicio'],
+  ['dfc','cpc 03','demonstracao dos fluxos de caixa','demonstracao de fluxo de caixa'],
+  ['dva','cpc 09','demonstracao do valor adicionado'],
+  ['dmpl','demonstracao das mutacoes do patrimonio liquido'],
+  ['dra','demonstracao do resultado abrangente','demonstracao de resultados abrangentes'],
+  ['dlpa','demonstracao de lucros ou prejuizos acumulados'],
+  ['avaliacao de estoques','valoracao de estoque','criterios de avaliacao do estoque','cmv','peps','ueps','media ponderada','cpc 16'],
   ['ativo imobilizado','depreciacao','cpc 27'],
-  ['ativo intangivel','amortizacao','cpc 04'],
-  ['impairment','reducao ao valor recuperavel','cpc 01'],
+  ['ativo intangivel','ativos intangiveis','amortizacao','cpc 04'],
+  ['impairment','reducao ao valor recuperavel','teste de recuperabilidade','cpc 01'],
   ['provisoes','passivos contingentes','ativos contingentes','cpc 25'],
-  ['equivalencia patrimonial','participacoes societarias','coligadas','controladas','goodwill','mais valia','desagio'],
-  ['instrumentos financeiros','valor justo','ajuste a valor presente','arrendamento','subvencao'],
-  ['custeio por absorcao','custeio variavel','custeio abc','departamentalizacao','custo padrao','margem de contribuicao','ponto de equilibrio','alavancagem operacional'],
-  ['auditoria fiscal','efd','sped','nfe','nf e','sinief','ciap','saldo credor','suprimento','omissao de receitas','ocultacao de receitas'],
+  ['equivalencia patrimonial','participacoes societarias','coligadas','controladas','goodwill','mais valia','desagio','cpc 18','cpc 15','combinacao de negocios','fusao incorporacao e cisao'],
+  ['instrumentos financeiros','cpc 48','pcld','perda com creditos de liquidacao duvidosa'],
+  ['valor justo','mensuracao a valor justo','cpc 46'],
+  ['ajuste a valor presente','avp','cpc 12'],
+  ['arrendamento','arrendamento mercantil','arrendamentos','leasing','cpc 06'],
+  ['subvencao','subvencao governamental','subvencoes governamentais','subvencao e assistencia governamentais','cpc 07'],
+  ['politicas contabeis','mudanca de estimativa','retificacao de erro','cpc 23'],
+  ['propriedade para investimento','propriedades para investimento','cpc 28'],
+  ['ativo biologico','ativos biologicos','cpc 29'],
+  ['mantido para venda','operacao descontinuada','operacoes descontinuadas','cpc 31'],
+  ['tributos sobre o lucro','irpj e csll','imposto diferido','cpc 32'],
+  ['taxas de cambio','conversao de demonstracoes contabeis','cpc 02'],
+  ['partes relacionadas','cpc 05'],
+  ['receita de contrato com cliente','cpc 47'],
+  ['demonstracoes consolidadas','demonstracao contabil consolidada','consolidacao das demonstracoes','cpc 36'],
+  ['custeio por absorcao','custeio por absorcao com departamentalizacao'],
+  ['custeio variavel','custeio direto'],
+  ['custeio abc','custeio baseado em atividades'],
+  ['ponto de equilibrio','relacao custo volume resultado','relacao custo volume lucro'],
+  ['alavancagem operacional','grau de alavancagem operacional'],
+  ['auditoria fiscal','saldo credor','suprimento de caixa','suprimento de numerario','suprimento das disponibilidades','omissao de receitas','ocultacao de receitas','passivo ficticio','ativos ocultos'],
+  ['efd','sped fiscal','escrituracao fiscal digital','sinief 02','sinief 2','ciap'],
+  ['ecd','sped contabil','escrituracao contabil digital','6022'],
+  ['nfe','nf e','nfce','cte','ct e','mdfe','mdf e','dfe','nota fiscal eletronica','sinief 07','sinief 7','sinief 09','sinief 9'],
+  ['controle interno administrativo','sistema de controle interno','controladoria','10180','3591','coso'],
   ['amostragem em auditoria','evidencia de auditoria','testes substantivos','testes de observancia','papeis de trabalho','risco de auditoria','fraude e erro','nbc ta'],
   ['mcasp','pcasp','nbc tsp','contabilidade publica','procedimentos contabeis orcamentarios','procedimentos contabeis patrimoniais'],
   ['juros simples','juros compostos','taxas equivalentes','taxa efetiva','taxa real','desconto racional','desconto comercial'],
-  ['amortizacao','sistema frances','price','sac','sistema de amortizacao constante','sistema misto'],
-  ['vpl','valor presente liquido','tir','taxa interna de retorno','fluxo de caixa'],
-  ['estatistica descritiva','media','mediana','moda','variancia','desvio padrao','quartis','assimetria','curtose'],
+  ['sistema frances','tabela price','sac','sistema de amortizacao constante','sistema misto'],
+  ['vpl','valor presente liquido','tir','taxa interna de retorno'],
+  ['estatistica descritiva','media aparada','mediana','variancia','desvio padrao','quartis','assimetria','curtose'],
   ['probabilidade','bayes','distribuicao binomial','poisson','normal','bernoulli','t de student','qui quadrado'],
   ['inferencia estatistica','intervalo de confianca','testes de hipoteses','regressao linear','correlacao','anova'],
+  ['series temporais','sazonalidade','estacionariedade','autocorrelacao','suavizacao exponencial','arima'],
+  ['monte carlo','metodo de monte carlo','simulacao de monte carlo'],
   ['amostragem','aleatoria simples','estratificada','sistematica','conglomerados'],
   ['microeconomia','oferta e demanda','elasticidade','teoria do consumidor','estruturas de mercado','monopolio','oligopolio','concorrencia perfeita','falhas de mercado','externalidades','bens publicos'],
-  ['macroeconomia','pib','inflacao','curva is','curva lm','is lm','politica fiscal','politica monetaria','balanco de pagamentos','cambio'],
+  ['macroeconomia','pib','inflacao','curva is','curva lm','is lm','politica fiscal','politica monetaria','balanco de pagamentos'],
   ['economia da tributacao','peso morto','ramsey','laffer','pareto','equidade','capacidade contributiva','incidencia economica','deficit publico','resultado primario','nfsp']
 ];
 
@@ -7533,19 +7581,83 @@ function rxNorm(s) {
   RX_NORM_CACHE.set(str, hit);
   return hit;
 }
-function rxTokens(s) {
-  return rxNorm(s).split(' ').filter(w => w.length >= 2 && !RX_STOP.has(w));
+const RX_NO_STEM = new Set([
+  'icms','iss','issqn','ipva','iptu','itcmd','itbi','itcd','irpj','irpf','csll','pis','cofins','cbs','ibs','ipi','iof','itr','igf','cide','cosip',
+  'aws','nosql','devops','devsecops','saas','paas','iaas','dns','https','tls','ssl','ids','ips','waf','siem','soc','iam','rbac','sso','mfa',
+  'bpms','bpmn','sinief','pmbok','mcasp','pcasp','peps','ueps','nfsp','cgsn','bndes','inss','fgts','cnae','ncm','cfop','cst','regex',
+  'linux','windows','unix','macos','postgres','mysql','redis','status','bus','virus','antivirus','gratis','lapis','oasis','bonus','onus',
+  'pais','cais','mais','seis','dois','tres','anos','dias','mes','notas'
+]);
+const RX_STEM_CACHE = new Map();
+function rxStem(w) {
+  if (!w || w.length < 4 || RX_NO_STEM.has(w) || /^\d+$/.test(w)) return w;
+  let hit = RX_STEM_CACHE.get(w);
+  if (hit !== undefined) return hit;
+  let r = w;
+  if (w === 'leis') r = 'lei';
+  else if (w === 'atos') r = 'ato';
+  else if (w === 'bens') r = 'bem';
+  else if (w === 'meses') r = 'mes';
+  else if (w === 'paises') r = 'pais';
+  else if (w === 'civis') r = 'civil';
+  else if (w === 'perfis') r = 'perfil';
+  else if (w.endsWith('icoes')) r = w.slice(0, -5) + 'icao';
+  else if (w.endsWith('coes')) r = w.slice(0, -4) + 'cao';
+  else if (w.endsWith('soes')) r = w.slice(0, -4) + 'sao';
+  else if (w.endsWith('oes')) r = w.slice(0, -3) + 'ao';
+  else if (w.endsWith('aes')) r = w.slice(0, -3) + 'ao';
+  else if (w.endsWith('abeis') && w.length >= 6) r = w.slice(0, -5) + 'abil';
+  else if (w.endsWith('eis') && w.length >= 5) r = w.slice(0, -3) + 'el';
+  else if (w.endsWith('ais') && w.length >= 5) r = w.slice(0, -3) + 'al';
+  else if (w.endsWith('ois') && w.length >= 5) r = w.slice(0, -3) + 'ol';
+  else if (w.endsWith('ns') && w.length >= 4) r = w.slice(0, -2) + 'm';
+  else if (/(?:a|o|de|ve)res$/.test(w) && w.length >= 6) r = w.slice(0, -2);
+  else if (w.endsWith('zes') && w.length >= 5) r = w.slice(0, -2);
+  else if (w.length >= 5 && w.endsWith('s') && !w.endsWith('ss') && !w.endsWith('us') && !w.endsWith('is')) r = w.slice(0, -1);
+  if (RX_STEM_CACHE.size > 25000) RX_STEM_CACHE.clear();
+  RX_STEM_CACHE.set(w, r);
+  return r;
 }
+function rxTokens(s) {
+  return rxNorm(s).split(' ').filter(w => w.length >= 2 && !RX_STOP.has(w)).map(rxStem).filter(w => w.length >= 2 && !RX_STOP.has(w));
+}
+const RX_LAW_KNOWN_SHORT = {
+  '87/1996': 'lc87', '24/1975': 'lc24', '63/1990': 'lc63', '70/1991': 'lc70',
+  '7/2005': 'sinief7', '2/2009': 'sinief2', '9/2007': 'sinief9', '19/2016': 'sinief19',
+  '2/2010': 'sinief2', '132/2023': 'ec132'
+};
 function rxLawNums(s) {
   const out = new Set();
   const str = String(s || '');
-  let m; const re = /\b(\d{1,2}\.\d{3}|\d{3,5})(?:\/\d{2,4})?\b/g;
-  while ((m = re.exec(str))) {
+  const cleanStr = str.replace(/\barts?\.?\s*\d+(?:\s*(?:a|e|ao|aos|,|-)\s*\d+(?:-[a-z])?)*\b/gi, ' ');
+  let m;
+  const re = /\b(\d{1,2}\.\d{3}|\d{4,5})(?:\/\d{2,4})?\b/g;
+  while ((m = re.exec(cleanStr))) {
     const clean = m[1].replace(/\./g, '');
-    if (clean.length >= 3 && !(clean >= 1940 && clean <= 2035)) out.add(clean);
+    if (clean.length >= 4 && !(Number(clean) >= 1940 && Number(clean) <= 2035)) out.add(clean);
   }
-  const reLc = /\b(?:lc|ec|cpc|nbc\s*t[a-z]{1,2}|iso)\s*(?:n[º°\.]*)?\s*(\d{2,5})\b/gi;
-  while ((m = reLc.exec(str))) out.add(m[1]);
+  const rePref = /\b(lc|ec|cpc|nbc\s*t[a-z]{1,2}|iso|sinief)\s*(?:n[º°\.]*)?\s*(\d{1,5})\b/gi;
+  while ((m = rePref.exec(cleanStr))) {
+    const pref = m[1].toLowerCase().replace(/[^a-z]/g, '');
+    const parsed = parseInt(m[2], 10);
+    if (isNaN(parsed)) continue;
+    const n = String(parsed);
+    if (n.length >= 4 && !(parsed >= 1940 && parsed <= 2035)) out.add(n);
+    out.add(pref + n);
+  }
+  const reSlash = /\b(\d{1,4})\/(19\d\d|20[0-3]\d|\d{2})\b/g;
+  while ((m = reSlash.exec(cleanStr))) {
+    if (m.index > 0 && (cleanStr[m.index - 1] === '/' || cleanStr[m.index - 1] === '.')) continue;
+    const parsed = parseInt(m[1], 10);
+    if (isNaN(parsed)) continue;
+    const n = String(parsed);
+    let yr = m[2];
+    if (yr.length === 2) yr = (Number(yr) >= 50 ? '19' : '20') + yr;
+    const tag = n + '/' + yr;
+    out.add(tag);
+    if (RX_LAW_KNOWN_SHORT[tag]) out.add(RX_LAW_KNOWN_SHORT[tag]);
+    if (n.length >= 4 && !(parsed >= 1940 && parsed <= 2035)) out.add(n);
+  }
   return out;
 }
 
@@ -7565,6 +7677,11 @@ function rxInvalidateSummary(mat) {
 function rxBuildSynIndex() {
   const allSyn = RX_SYN.concat((S.raiox && S.raiox.sinonimos) || []);
   const wordMap = new Map();
+  const push = (kw, entry) => {
+    let arr = wordMap.get(kw);
+    if (!arr) { arr = []; wordMap.set(kw, arr); }
+    arr.push(entry);
+  };
   for (let i = 0; i < allSyn.length; i++) {
     const grp = allSyn[i];
     if (!Array.isArray(grp)) continue;
@@ -7572,10 +7689,10 @@ function rxBuildSynIndex() {
       const term = rxNorm(grp[j]);
       if (term.length < 2) continue;
       const parts = term.split(' ');
-      const keyWord = parts[0];
-      let arr = wordMap.get(keyWord);
-      if (!arr) { arr = []; wordMap.set(keyWord, arr); }
-      arr.push({ pad: ' ' + term + ' ', single: parts.length === 1, g: i });
+      push(parts[0], { pad: ' ' + term + ' ', sPad: '', single: parts.length === 1, g: i });
+      const stems = parts.map(rxStem);
+      const sTerm = stems.join(' ');
+      if (sTerm !== term) push(stems[0], { pad: '', sPad: ' ' + sTerm + ' ', single: stems.length === 1, g: i });
     }
   }
   return wordMap;
@@ -7597,35 +7714,54 @@ function rxEnsureCache() {
     const s = String(str || '');
     let hit = prepCache.get(s);
     if (hit) return hit;
-    const norm = rxNorm(s);
-    if (!norm) {
-      hit = { norm: '', pad: '  ', toksArr: [], toksSet: new Set(), laws: new Set(), syns: new Set() };
+    const rawNorm = rxNorm(s);
+    if (!rawNorm) {
+      hit = { norm: '', stemNorm: '', pad: '  ', stemPad: '  ', toksArr: [], toksSet: new Set(), laws: new Set(), syns: new Set() };
       prepCache.set(s, hit);
       return hit;
     }
+    const norm = rawNorm.replace(/\bdistrito federal\b/g, 'df');
     const pad = ' ' + norm + ' ';
     const allWords = norm.split(' ');
+    const stemWords = new Array(allWords.length);
+    for (let i = 0; i < allWords.length; i++) stemWords[i] = rxStem(allWords[i]);
+    const stemNorm = stemWords.join(' ');
+    const stemPad = ' ' + stemNorm + ' ';
     const toksArr = [], toksSet = new Set();
     const syns = new Set();
     for (let i = 0; i < allWords.length; i++) {
-      const w = allWords[i];
-      if (w.length >= 2 && !RX_STOP.has(w) && !toksSet.has(w)) { toksSet.add(w); toksArr.push(w); }
+      const w = allWords[i], sw = stemWords[i];
+      if (w.length >= 2 && !RX_STOP.has(w) && !RX_STOP.has(sw) && !toksSet.has(sw)) { toksSet.add(sw); toksArr.push(sw); }
       const entries = synWordMap.get(w);
       if (entries) {
         for (let k = 0; k < entries.length; k++) {
           const e = entries[k];
-          if (e.single || pad.includes(e.pad)) syns.add(e.g);
+          if (e.pad && (e.single || pad.includes(e.pad))) syns.add(e.g);
+        }
+      }
+      if (sw !== w) {
+        const sEntries = synWordMap.get(sw);
+        if (sEntries) {
+          for (let k = 0; k < sEntries.length; k++) {
+            const e = sEntries[k];
+            if (e.sPad && (e.single || stemPad.includes(e.sPad))) syns.add(e.g);
+          }
+        }
+      } else if (entries) {
+        for (let k = 0; k < entries.length; k++) {
+          const e = entries[k];
+          if (e.sPad && (e.single || stemPad.includes(e.sPad))) syns.add(e.g);
         }
       }
     }
     const laws = rxLawNums(s);
-    hit = { norm, pad, toksArr, toksSet, laws, syns };
+    hit = { norm, stemNorm, pad, stemPad, toksArr, toksSet, laws, syns };
     if (prepCache.size > 20000) prepCache.clear();
     prepCache.set(s, hit);
     return hit;
   };
 
-  /* Índice O(1) de tópicos do TEC (sem pré-normalizar matérias não usadas!) */
+  /* Índice O(1) de tópicos do TEC (com herança de contexto pai->filho na árvore do TEC) */
   const tecByKey = new Map();
   const tecRawByMat = new Map();
   const tecPrepByMat = new Map();
@@ -7643,13 +7779,56 @@ function rxEnsureCache() {
     if (items) return items;
     const m = tecRawByMat.get(matNome);
     if (!m) return [];
+    const byH = new Map();
+    for (let j = 0; j < m.topics.length; j++) {
+      const t = m.topics[j];
+      if (t.h) byH.set(String(t.h).trim(), t.n);
+    }
     items = new Array(m.topics.length);
     for (let j = 0; j < m.topics.length; j++) {
       const t = m.topics[j];
-      items[j] = { m, t, key: m.nome + '::' + t.h + '::' + t.n, prep: prepText(t.n) };
+      const prep = prepText(t.n);
+      const hStr = String(t.h || '').trim();
+      const parentNames = [];
+      if (hStr.includes('.')) {
+        const parts = hStr.split('.');
+        for (let p = 1; p < parts.length; p++) {
+          const ph = parts.slice(0, p).join('.');
+          const pn = byH.get(ph);
+          if (pn) parentNames.push(pn);
+        }
+      }
+      const ctxPrep = parentNames.length ? prepText(parentNames.join(' ') + ' ' + t.n) : prep;
+      items[j] = { m, t, hNorm: hStr, key: m.nome + '::' + t.h + '::' + t.n, prep, ctxPrep };
     }
     tecPrepByMat.set(matNome, items);
     return items;
+  };
+
+  /* Índice global preguiçoso por número de lei/norma (fallback controlado p/ normas interdisciplinares) */
+  let allLawMapBuilt = null;
+  const getAllTecLawPool = (laws) => {
+    if (!allLawMapBuilt) {
+      allLawMapBuilt = new Map();
+      for (let i = 0; i < allTec.length; i++) {
+        const list = getTecPrepMat(allTec[i].nome);
+        for (let j = 0; j < list.length; j++) {
+          const obj = list[j];
+          if (!obj.t.q) continue;
+          obj.prep.laws.forEach(lw => {
+            let arr = allLawMapBuilt.get(lw);
+            if (!arr) { arr = []; allLawMapBuilt.set(lw, arr); }
+            arr.push(obj);
+          });
+        }
+      }
+    }
+    const pool = new Set();
+    laws.forEach(lw => {
+      const arr = allLawMapBuilt.get(lw);
+      if (arr) for (let i = 0; i < arr.length; i++) pool.add(arr[i]);
+    });
+    return pool;
   };
 
   /* Pré-indexa aulas do Diário / Planilhas sob demanda */
@@ -7688,9 +7867,11 @@ function rxEnsureCache() {
 
   RX_SUM_CACHE.clear();
   RX_CACHE = {
-    sig, prepText, tecByKey, getTecPrepMat, ensureDia,
+    sig, prepText, tecByKey, getTecPrepMat, getAllTecLawPool, ensureDia,
     edTecMats: new Map(),
+    edTecSecMats: new Map(),
     edTecIdx: new Map(),
+    edTecSecIdx: new Map(),
     edDiaMap: new Map(),
     autoMatch: new Map(),
     clusters: new Map()
@@ -7910,36 +8091,37 @@ function rxPickTec(input) {
 
 /* ---------- Mapeamento inteligente Matéria do Edital → Matérias do TEC / Diário ---------- */
 const RX_MAT_ALIASES = [
-  { ed: ['tecnologia da informacao','tic','ti','informatica'], tec: ['ti -','informatica','gestao de projetos','banco de dados','fluencia em dados','ciencia de dados'] },
-  { ed: ['fluencia em dados','fluencia de dados','analise de dados','ciencia de dados','pratica em analise de dados','inteligencia artificial','big data'], tec: ['ti - ciencia de dados','ti - banco de dados','ti - seguranca','ti - desenvolvimento','ti - engenharia','banco de dados','tecnologia da informacao','ciencia de dados','analise de dados'] },
-  { ed: ['banco de dados'], tec: ['ti - banco de dados','ti - ciencia de dados','fluencia em dados','tecnologia da informacao'] },
-  { ed: ['desenvolvimento de sistemas','engenharia de software','arquitetura de software'], tec: ['ti - desenvolvimento','ti - engenharia','tecnologia da informacao'] },
-  { ed: ['governanca de ti','gestao de projetos'], tec: ['ti - gestao e governanca','gestao de projetos'] },
-  { ed: ['infraestrutura','seguranca da informacao','redes de computadores','sistemas operacionais','devops'], tec: ['ti - seguranca','ti - redes','ti - sistemas operacionais','ti - organizacao','tecnologia da informacao'] },
-  { ed: ['direito financeiro','afo','administracao financeira','contabilidade publica'], tec: ['afo direito financeiro e contabilidade publica','administracao financeira','direito financeiro','contabilidade publica'] },
-  { ed: ['contabilidade geral','contabilidade avancada','analise das demonstracoes contabeis'], tec: ['contabilidade geral'] },
-  { ed: ['contabilidade de custos'], tec: ['contabilidade de custos'] },
-  { ed: ['auditoria','auditoria fiscal','auditoria privada'], tec: ['auditoria privada','auditoria governamental','auditoria'] },
-  { ed: ['auditoria governamental','controle externo','controle interno'], tec: ['auditoria governamental','afo direito financeiro'] },
-  { ed: ['direito constitucional'], tec: ['direito constitucional'] },
-  { ed: ['direito administrativo','licitacoes e contratos'], tec: ['direito administrativo'] },
-  { ed: ['direito tributario','reforma tributaria'], tec: ['direito tributario'] },
-  { ed: ['legislacao tributaria estadual'], tec: ['legislacao tributaria dos estados'] },
-  { ed: ['legislacao tributaria federal','legislacao aduaneira','comercio exterior'], tec: ['legislacao tributaria federal'] },
-  { ed: ['legislacao tributaria municipal'], tec: ['legislacao tributaria dos municipios'] },
-  { ed: ['direito civil'], tec: ['direito civil','legislacao civil'] },
-  { ed: ['direito empresarial'], tec: ['direito empresarial'] },
-  { ed: ['direito penal'], tec: ['direito penal','legislacao penal'] },
+  { ed: ['tecnologia da informacao','tic','ti','informatica'], tec: ['ti -','informatica','gestao de projetos','banco de dados','fluencia em dados','ciencia de dados'], sec: ['direito digital','estatistica'] },
+  { ed: ['fluencia em dados','fluencia de dados','analise de dados','ciencia de dados','pratica em analise de dados','inteligencia artificial','big data'], tec: ['ti - ciencia de dados','ti - banco de dados','ti - seguranca','ti - desenvolvimento','ti - engenharia','banco de dados','tecnologia da informacao','ciencia de dados','analise de dados'], sec: ['estatistica','informatica','ti - gestao e governanca','direito digital','raciocinio logico'] },
+  { ed: ['banco de dados'], tec: ['ti - banco de dados','ti - ciencia de dados','fluencia em dados','tecnologia da informacao'], sec: ['estatistica'] },
+  { ed: ['desenvolvimento de sistemas','engenharia de software','arquitetura de software','sistemas de informacao'], tec: ['ti - desenvolvimento','ti - engenharia','tecnologia da informacao'], sec: ['ti - seguranca','ti - gestao e governanca'] },
+  { ed: ['governanca de ti','gestao de ti','gestao de projetos','fiscalizacao de contratos de ti'], tec: ['ti - gestao e governanca','gestao de projetos'], sec: ['direito administrativo','afo direito financeiro'] },
+  { ed: ['infraestrutura','seguranca da informacao','redes de computadores','sistemas operacionais','computacao em nuvem','devops'], tec: ['ti - seguranca','ti - redes','ti - sistemas operacionais','ti - organizacao','tecnologia da informacao'], sec: ['direito digital','ti - engenharia'] },
+  { ed: ['direito financeiro','afo','administracao financeira','contabilidade publica'], tec: ['afo direito financeiro e contabilidade publica','administracao financeira','direito financeiro','contabilidade publica'], sec: ['economia e financas publicas','direito constitucional'] },
+  { ed: ['contabilidade geral','contabilidade avancada','contabilidade avancada e de custos','analise das demonstracoes contabeis'], tec: ['contabilidade geral'], sec: ['contabilidade de custos','auditoria privada','matematica financeira'] },
+  { ed: ['contabilidade de custos','contabilidade avancada e de custos'], tec: ['contabilidade de custos'], sec: ['contabilidade geral','afo direito financeiro'] },
+  { ed: ['auditoria','auditoria fiscal','auditoria privada','auditoria contabil'], tec: ['auditoria privada','auditoria governamental','auditoria'], sec: ['contabilidade geral','legislacao tributaria dos estados','legislacao tributaria federal','afo direito financeiro','direito administrativo doutrina','direito economico'] },
+  { ed: ['auditoria governamental','controle externo','controle interno'], tec: ['auditoria governamental','afo direito financeiro','auditoria privada'], sec: ['direito administrativo'] },
+  { ed: ['direito constitucional'], tec: ['direito constitucional'], sec: ['direito tributario','direito administrativo'] },
+  { ed: ['direito administrativo','licitacoes e contratos'], tec: ['direito administrativo'], sec: ['direito constitucional','afo direito financeiro','etica','ti - gestao e governanca','direito digital'] },
+  { ed: ['direito tributario','direito tributario avancado','direito tributario ii','reforma tributaria','processo tributario','direito processual tributario'], tec: ['direito tributario'], sec: ['legislacao tributaria federal','direito constitucional','direito economico','legislacao tributaria dos estados'] },
+  { ed: ['legislacao tributaria estadual','legislacao tributaria avancada'], tec: ['legislacao tributaria dos estados'], sec: ['legislacao tributaria federal','direito tributario','legislacao tributaria dos municipios','direito constitucional','direito economico'] },
+  { ed: ['legislacao tributaria federal','legislacao aduaneira','comercio exterior'], tec: ['legislacao tributaria federal'], sec: ['direito tributario'] },
+  { ed: ['legislacao tributaria municipal'], tec: ['legislacao tributaria dos municipios'], sec: ['legislacao tributaria federal','direito tributario'] },
+  { ed: ['direito civil'], tec: ['direito civil','legislacao civil'], sec: ['direito empresarial'] },
+  { ed: ['direito processual civil'], tec: ['direito processual civil','legislacao civil'], sec: ['direito tributario','direito administrativo'] },
+  { ed: ['direito empresarial','direito comercial'], tec: ['direito empresarial'], sec: ['direito civil','legislacao tributaria federal'] },
+  { ed: ['direito penal'], tec: ['direito penal','legislacao penal'], sec: ['direito tributario'] },
   { ed: ['direito processual penal'], tec: ['direito processual penal','legislacao penal'] },
-  { ed: ['direito digital','lgpd'], tec: ['direito digital'] },
-  { ed: ['economia','financas publicas'], tec: ['economia e financas publicas','economia','financas publicas'] },
+  { ed: ['direito digital','lgpd'], tec: ['direito digital'], sec: ['ti - seguranca'] },
+  { ed: ['economia','financas publicas'], tec: ['economia e financas publicas','economia','financas publicas'], sec: ['afo direito financeiro','direito tributario'] },
   { ed: ['lingua portuguesa','portugues'], tec: ['lingua portuguesa','portugues'] },
   { ed: ['ingles','lingua inglesa'], tec: ['lingua inglesa','ingles'] },
-  { ed: ['matematica financeira'], tec: ['matematica financeira'] },
-  { ed: ['estatistica','probabilidade'], tec: ['estatistica'] },
-  { ed: ['raciocinio logico','raciocinio critico'], tec: ['raciocinio logico','matematica'] },
-  { ed: ['administracao geral','administracao publica'], tec: ['administracao geral e publica','administracao geral','administracao publica'] },
-  { ed: ['etica'], tec: ['etica no servico publico','etica'] }
+  { ed: ['matematica financeira'], tec: ['matematica financeira'], sec: ['matematica'] },
+  { ed: ['estatistica','probabilidade'], tec: ['estatistica'], sec: ['ti - ciencia de dados','raciocinio logico'] },
+  { ed: ['raciocinio logico','raciocinio critico'], tec: ['raciocinio logico','matematica'], sec: ['estatistica'] },
+  { ed: ['administracao geral','administracao publica','gestao publica'], edExact: ['administracao'], tec: ['administracao geral e publica','administracao geral','administracao publica'], sec: ['gestao de projetos','ciencias politicas','afo direito financeiro','etica','direito administrativo'] },
+  { ed: ['etica'], tec: ['etica no servico publico','etica'], sec: ['administracao geral e publica'] }
 ];
 
 function rxHasPhrase(hayNorm, needle) {
@@ -7947,21 +8129,32 @@ function rxHasPhrase(hayNorm, needle) {
   return n.length >= 2 && (' ' + hayNorm + ' ').includes(' ' + n + ' ');
 }
 
-function rxMatsRelacionadas(edMat, poolNames) {
+function rxMatsRelacionadas(edMat, poolNames, tier) {
   const nm = rxNorm(edMat); if (!nm) return [];
+  const wantSec = tier === 'sec';
   const picked = new Set();
-  poolNames.forEach(nome => {
-    const tn = rxNorm(nome);
-    const tn0 = rxNorm(nome.split('(')[0]);
-    if (tn === nm || tn0 === nm) { picked.add(nome); return; }
-    if ((nm === 'matematica' && tn.includes('financeira')) || (nm.includes('financeira') && tn === 'matematica')) return;
-    if (rxHasPhrase(tn, nm) || (tn0.length >= 6 && rxHasPhrase(nm, tn0))) picked.add(nome);
-  });
+  if (!wantSec) {
+    poolNames.forEach(nome => {
+      const tn = rxNorm(nome);
+      const tn0 = rxNorm(nome.split('(')[0]);
+      if (tn === nm || tn0 === nm) { picked.add(nome); return; }
+      if ((nm === 'matematica' && tn.includes('financeira')) || (nm.includes('financeira') && tn === 'matematica')) return;
+      if (rxHasPhrase(tn, nm) || (tn0.length >= 6 && rxHasPhrase(nm, tn0))) picked.add(nome);
+    });
+    if (/\bcontabilidade\b/.test(nm) && /\bcustos\b/.test(nm)) {
+      poolNames.forEach(nome => {
+        const tn = rxNorm(nome);
+        if (tn === 'contabilidade geral' || tn === 'contabilidade de custos') picked.add(nome);
+      });
+    }
+  }
   RX_MAT_ALIASES.forEach(rule => {
-    if (rule.ed.some(k => rxHasPhrase(nm, k))) {
+    const hitRule = rule.ed.some(k => rxHasPhrase(nm, k)) || (rule.edExact && rule.edExact.includes(nm));
+    if (hitRule) {
+      const targetList = wantSec ? (rule.sec || []) : (rule.tec || []);
       poolNames.forEach(nome => {
         const tnSem = semAcento(nome), tnNorm = rxNorm(nome);
-        for (const tk of rule.tec) {
+        for (const tk of targetList) {
           if (tk === 'ti -') { if (tnSem.startsWith('ti -')) { picked.add(nome); break; } }
           else if (tk === 'matematica') { if (tnNorm === 'matematica') { picked.add(nome); break; } }
           else if (rxHasPhrase(tnNorm, tk)) { picked.add(nome); break; }
@@ -7982,10 +8175,24 @@ function rxTecMateriasPara(edMat) {
   const custom = (S.raiox.tecMap || {})[rxNorm(edMat)];
   if (Array.isArray(custom) && custom.length) hit = all.filter(m => custom.includes(m.nome));
   else {
-    const names = new Set(rxMatsRelacionadas(edMat, all.map(x => x.nome)));
+    const names = new Set(rxMatsRelacionadas(edMat, all.map(x => x.nome), 'primary'));
     hit = all.filter(m => names.has(m.nome));
   }
   C.edTecMats.set(edMat, hit);
+  return hit;
+}
+
+function rxTecSecMateriasPara(edMat) {
+  if (!edMat) return [];
+  const C = rxEnsureCache();
+  let hit = C.edTecSecMats.get(edMat);
+  if (hit) return hit;
+  const all = (S.raiox.tec && S.raiox.tec.materias) || [];
+  if (!all.length) { C.edTecSecMats.set(edMat, []); return []; }
+  const primNames = new Set(rxTecMateriasPara(edMat).map(m => m.nome));
+  const secNames = new Set(rxMatsRelacionadas(edMat, all.map(x => x.nome), 'sec'));
+  hit = all.filter(m => secNames.has(m.nome) && !primNames.has(m.nome));
+  C.edTecSecMats.set(edMat, hit);
   return hit;
 }
 
@@ -8011,12 +8218,23 @@ function rxDiarioAulasPara(edMat) {
   return arr;
 }
 
+const RX_GENERIC_1W = new Set(['ativ','passiv','invest','internet','sociedad','impost','estoqu','tribut','control','process','sistem','administr','organiz','orcament','receit','despes','contabil','direit']);
 function rxScorePrepped(tp, cp) {
   const cNorm = cp.norm;
   if (!cNorm) return 0;
   const tNorm = tp.norm;
   if (tNorm === cNorm) return 1.0;
-  if (cNorm.length >= 5 && (tNorm.includes(cNorm) || cNorm.includes(tNorm))) return 0.88;
+  if (tp.stemNorm && cp.stemNorm && tp.stemNorm === cp.stemNorm) return 0.96;
+  const cToks = cp.toksArr;
+  const isGen1W = cToks.length === 1 && tp.toksSet.size >= 2 && RX_GENERIC_1W.has(cToks[0]);
+  if (cNorm.length >= 5 && (tp.pad.includes(cp.pad) || cp.pad.includes(tp.pad))) {
+    if (isGen1W) return 0.70;
+    return 0.86 + Math.min(0.06, (cToks.length / Math.max(1, tp.toksSet.size)) * 0.06);
+  }
+  if (cp.stemNorm && cp.stemNorm.length >= 5 && tp.stemPad && cp.stemPad && (tp.stemPad.includes(cp.stemPad) || cp.stemPad.includes(tp.stemPad))) {
+    if (isGen1W) return 0.68;
+    return 0.84 + Math.min(0.05, (cToks.length / Math.max(1, tp.toksSet.size)) * 0.05);
+  }
   let sc = 0;
   if (tp.laws.size && cp.laws.size) {
     for (const lw of tp.laws) if (cp.laws.has(lw)) { sc = 0.85; break; }
@@ -8029,40 +8247,61 @@ function rxScorePrepped(tp, cp) {
       if (synSc > sc) sc = synSc;
     }
   }
-  const cToks = cp.toksArr;
   if (tp.toksSet.size && cToks.length) {
     let inter = 0;
     for (let i = 0; i < cToks.length; i++) if (tp.toksSet.has(cToks[i])) inter++;
     if (inter > 0) {
       const covA = inter / tp.toksSet.size, covB = inter / cToks.length;
       const jac = inter / (tp.toksSet.size + cToks.length - inter);
-      const tokSc = Math.max(jac, Math.min(covA, covB) * 0.82, (inter >= 2 ? Math.max(covA, covB) * 0.72 : 0));
+      let tokSc = Math.max(jac, Math.min(covA, covB) * 0.82, (inter >= 2 ? Math.max(covA, covB) * 0.72 : 0));
+      if (cToks.length >= 3 && covB === 1.0) tokSc = Math.max(tokSc, 0.78);
+      else if (cToks.length === 2 && covB === 1.0) tokSc = Math.max(tokSc, 0.70);
+      else if (cToks.length === 1 && cToks[0].length >= 5 && tp.toksSet.size >= 3) tokSc = Math.max(tokSc, 0.56);
       if (tokSc > sc) sc = tokSc;
     }
   }
   return sc;
 }
 
-function rxGetTecIndexForEdMat(edMat) {
-  const C = rxEnsureCache();
-  let idx = C.edTecIdx.get(edMat);
-  if (idx) return idx;
-  const candMats = rxTecMateriasPara(edMat);
+function rxBuildTecIdxFromMats(C, candMats) {
   const all = [], tokMap = new Map(), lawMap = new Map(), synMap = new Map();
   const push = (map, k, item) => { let a = map.get(k); if (!a) { a = []; map.set(k, a); } a.push(item); };
+  const addTokensFrom = (p, obj, seenT, seenL, seenS) => {
+    for (let k = 0; k < p.toksArr.length; k++) {
+      const w = p.toksArr[k];
+      if (!seenT.has(w)) { seenT.add(w); push(tokMap, w, obj); }
+    }
+    p.laws.forEach(lw => { if (!seenL.has(lw)) { seenL.add(lw); push(lawMap, lw, obj); } });
+    p.syns.forEach(g => { if (!seenS.has(g)) { seenS.add(g); push(synMap, g, obj); } });
+  };
   for (let i = 0; i < candMats.length; i++) {
     const list = C.getTecPrepMat(candMats[i].nome);
     for (let j = 0; j < list.length; j++) {
       const obj = list[j];
       all.push(obj);
-      const p = obj.prep;
-      for (let k = 0; k < p.toksArr.length; k++) push(tokMap, p.toksArr[k], obj);
-      p.laws.forEach(lw => push(lawMap, lw, obj));
-      p.syns.forEach(g => push(synMap, g, obj));
+      const seenT = new Set(), seenL = new Set(), seenS = new Set();
+      addTokensFrom(obj.prep, obj, seenT, seenL, seenS);
+      if (obj.ctxPrep && obj.ctxPrep !== obj.prep) addTokensFrom(obj.ctxPrep, obj, seenT, seenL, seenS);
     }
   }
-  idx = { all, tokMap, lawMap, synMap };
+  return { all, tokMap, lawMap, synMap };
+}
+
+function rxGetTecIndexForEdMat(edMat) {
+  const C = rxEnsureCache();
+  let idx = C.edTecIdx.get(edMat);
+  if (idx) return idx;
+  idx = rxBuildTecIdxFromMats(C, rxTecMateriasPara(edMat));
   C.edTecIdx.set(edMat, idx);
+  return idx;
+}
+
+function rxGetTecSecIndexForEdMat(edMat) {
+  const C = rxEnsureCache();
+  let idx = C.edTecSecIdx.get(edMat);
+  if (idx) return idx;
+  idx = rxBuildTecIdxFromMats(C, rxTecSecMateriasPara(edMat));
+  C.edTecSecIdx.set(edMat, idx);
   return idx;
 }
 
@@ -8100,6 +8339,66 @@ function rxMatchDiarioAuto(edMat, tp) {
   return best;
 }
 
+function rxQueryTecIdx(idx, tp, minSc, collectStrong) {
+  if (!idx || !idx.all.length || !tp.norm) return { best: null, bestAdj: 0, strong: [] };
+  let pool;
+  if (tp.toksSet.size || tp.laws.size || tp.syns.size) {
+    pool = new Set();
+    tp.toksSet.forEach(w => { const a = idx.tokMap.get(w); if (a) for (let i = 0; i < a.length; i++) pool.add(a[i]); });
+    tp.laws.forEach(lw => { const a = idx.lawMap.get(lw); if (a) for (let i = 0; i < a.length; i++) pool.add(a[i]); });
+    tp.syns.forEach(g => { const a = idx.synMap.get(g); if (a) for (let i = 0; i < a.length; i++) pool.add(a[i]); });
+  } else {
+    pool = idx.all;
+  }
+  let best = null, bestAdj = 0;
+  const strong = collectStrong ? [] : null;
+  pool.forEach(obj => {
+    const dirSc = rxScorePrepped(tp, obj.prep);
+    const ctxSc = (obj.ctxPrep && obj.ctxPrep !== obj.prep) ? rxScorePrepped(tp, obj.ctxPrep) * 0.94 : 0;
+    const sc = dirSc >= ctxSc ? dirSc : ctxSc;
+    if (sc < minSc) return;
+    const adj = sc + (obj.t.q >= 10 ? 0.03 : obj.t.q > 0 ? 0.01 : 0);
+    if (adj > bestAdj) { bestAdj = adj; best = { m: obj.m, t: obj.t, hNorm: obj.hNorm, sc, dirSc, adj }; }
+    if (strong && dirSc >= 0.76 && obj.t.q > 0) strong.push({ m: obj.m, t: obj.t, hNorm: obj.hNorm, sc: dirSc, adj: dirSc + (obj.t.q >= 10 ? 0.03 : 0.01) });
+  });
+  return { best, bestAdj, strong: strong || [] };
+}
+
+function rxAggregateSiblings(best, strong) {
+  if (!best || strong.length < 2) return best;
+  const sameMat = strong.filter(c => c.m.nome === best.m.nome).sort((a, b) => b.adj - a.adj).slice(0, 10);
+  if (sameMat.length < 2) return best;
+  const isAnc = (aH, bH) => !!(aH && bH && aH !== bH && bH.startsWith(aH + '.'));
+  const kept = [];
+  for (let i = 0; i < sameMat.length; i++) {
+    const c = sameMat[i];
+    const children = sameMat.filter(x => isAnc(c.hNorm, x.hNorm));
+    if (children.length >= 2) continue; /* prefere somar os filhos específicos citados */
+    const parents = sameMat.filter(x => isAnc(x.hNorm, c.hNorm));
+    const hasKeptParent = parents.some(p => {
+      const pKids = sameMat.filter(x => isAnc(p.hNorm, x.hNorm));
+      return pKids.length < 2 && p.adj >= c.adj;
+    });
+    if (hasKeptParent) continue;
+    kept.push(c);
+  }
+  /* Garante ausência de ancestral/descendente simultâneo */
+  const clean = [];
+  for (let i = 0; i < kept.length; i++) {
+    const c = kept[i];
+    if (clean.some(k => isAnc(k.hNorm, c.hNorm) || isAnc(c.hNorm, k.hNorm))) continue;
+    clean.push(c);
+  }
+  if (clean.length < 2 || clean.length > 8) return best;
+  const sumQ = clean.reduce((s, x) => s + num(x.t.q), 0);
+  const sumA = clean.reduce((s, x) => s + num(x.t.a), 0);
+  return {
+    m: best.m,
+    t: { h: clean[0].t.h, n: clean[0].t.n + ' (+' + (clean.length - 1) + ')', q: sumQ, a: sumA },
+    sc: clean[0].sc
+  };
+}
+
 function rxGetAutoMatch(edMat, txt) {
   const C = rxEnsureCache();
   const key = edMat + '\u0000' + txt;
@@ -8108,26 +8407,42 @@ function rxGetAutoMatch(edMat, txt) {
 
   const tp = C.prepText(txt);
   const diaAuto = rxMatchDiarioAuto(edMat, tp);
+  const wantAgg = tp.toksSet.size >= 5;
 
-  /* Busca rápida via índice invertido nas matérias TEC mapeadas */
+  /* 1) Busca no pool primário do TEC */
   const idx = rxGetTecIndexForEdMat(edMat);
-  let bestTec = null, bestScore = 0;
-  if (idx.all.length && tp.norm) {
-    let pool;
-    if (tp.toksSet.size || tp.laws.size || tp.syns.size) {
-      pool = new Set();
-      tp.toksSet.forEach(w => { const a = idx.tokMap.get(w); if (a) for (let i = 0; i < a.length; i++) pool.add(a[i]); });
-      tp.laws.forEach(lw => { const a = idx.lawMap.get(lw); if (a) for (let i = 0; i < a.length; i++) pool.add(a[i]); });
-      tp.syns.forEach(g => { const a = idx.synMap.get(g); if (a) for (let i = 0; i < a.length; i++) pool.add(a[i]); });
-    } else {
-      pool = idx.all;
+  const prim = rxQueryTecIdx(idx, tp, 0.44, wantAgg);
+  let bestHit = prim.best;
+  let bestStrong = prim.strong;
+
+  const isExplicitLocalLaw = /\b(?:lei|decreto|codigo)\s+(?:estadual|municipal|paulista|paranaense|fluminense|sergipano)\b|\bricms\b/i.test(txt);
+
+  /* 2) Se não achou forte no primário, consulta matérias secundárias correlatas (ex.: DT -> Leg. Fed, Análise de Dados -> Estatística/Excel) */
+  if (!isExplicitLocalLaw && (!bestHit || bestHit.sc < 0.65 || bestHit.t.q === 0)) {
+    const secIdx = rxGetTecSecIndexForEdMat(edMat);
+    const sec = rxQueryTecIdx(secIdx, tp, 0.62, wantAgg);
+    if (sec.best && (!bestHit || (bestHit.t.q === 0 && sec.best.t.q >= 10 && sec.best.sc >= bestHit.sc) || (sec.best.sc >= 0.78 && sec.best.sc > bestHit.sc + 0.14))) {
+      bestHit = sec.best;
+      bestStrong = sec.strong;
     }
-    pool.forEach(obj => {
-      const sc = rxScorePrepped(tp, obj.prep);
-      const adj = sc + (obj.t.q >= 10 ? 0.03 : obj.t.q > 0 ? 0.01 : 0);
-      if (sc >= 0.44 && adj > bestScore) { bestScore = adj; bestTec = { m: obj.m, t: obj.t, sc }; }
-    });
   }
+
+  /* 3) Fallback global exclusivo por número exato de lei/norma (para leis interdisciplinares com q > 0) */
+  if (!bestHit && !isExplicitLocalLaw && tp.laws.size) {
+    const gPool = C.getAllTecLawPool(tp.laws);
+    let gBest = null, gBestAdj = 0;
+    gPool.forEach(obj => {
+      const sc = rxScorePrepped(tp, obj.prep);
+      if (sc >= 0.85) {
+        const adj = sc + (obj.t.q >= 10 ? 0.03 : 0.01);
+        if (adj > gBestAdj) { gBestAdj = adj; gBest = { m: obj.m, t: obj.t, hNorm: obj.hNorm, sc, dirSc: sc, adj }; }
+      }
+    });
+    if (gBest) { bestHit = gBest; bestStrong = []; }
+  }
+
+  const finalBest = (bestHit && wantAgg) ? rxAggregateSiblings(bestHit, bestStrong) : bestHit;
+  const bestTec = finalBest ? { m: finalBest.m, t: finalBest.t, sc: finalBest.sc } : null;
   res = { tp, bestTec, diaAuto };
   C.autoMatch.set(key, res);
   return res;
@@ -8479,7 +8794,7 @@ function rxParseEmenta(raw) {
     return [...new Set(out)];
   }
 
-  /* Texto bruto colado de PDF: quebra em numerações, ponto e vírgula e frases */
+  /* Texto bruto colado de PDF: quebra em numerações, ponto e vírgula e frases preservando contexto pai->filho */
   const PH = '\u0001';
   s = rxCleanMd(s);
   s = s.replace(/\b(n[º°]?|art|arts|inc|par|al|cf|lc|ec|etc|ex|v|dr|sr|s\.a|p\.ex)\./gi, '$1' + PH);
@@ -8487,11 +8802,45 @@ function rxParseEmenta(raw) {
   s = s.replace(/([.;:])\s*(?=(?:\d+(?:\.\d+)*\s+|(?:[IVX]+)\s+[A-ZÁÉÍÓÚÂÊÔÃÕ]))/g, '\n');
   s = s.replace(/[;\n]+/g, '\n');
   const out = [];
+  const parentByNum = new Map();
+  const genericChildRe = /^(?:conceit|defin|classific|especi|disposic|invalid|extinc|estrutur|funcion|atribuic|requisit|efeit|competenc|naturez|pressupost|caracterist|elementos|objeto|fontes|sujeit|prazo|formas|meios|modalidad|regras|aplicabil|interpret|integrac|vigencia|eficacia|aspectos|evolucao|historico)/i;
   s.split('\n').forEach(line => {
     line.split(/\.\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕ0-9])/).forEach(part => {
-      let t = part.replace(new RegExp(PH, 'g'), '.').trim();
-      t = t.replace(/^[\-\•\*–—]+\s*/, '').replace(/^\d+(?:\.\d+)*\.?\s*[-–—]?\s*/, '').replace(/\.$/, '').trim();
-      if (t.length >= 3 && !RX_WRAPPER_RE.test(t)) out.push(t);
+      let cleanPart = part.replace(new RegExp(PH, 'g'), '.').trim().replace(/^[\-\•\*–—]+\s*/, '');
+      const mNum = /^(\d+(?:\.\d+)*)\.?\s*[-–—]?\s*(.+)$/.exec(cleanPart);
+      let numKey = '', t = cleanPart;
+      if (mNum) {
+        numKey = mNum[1];
+        t = mNum[2];
+        if (numKey === '1' && parentByNum.has('1')) parentByNum.clear();
+      }
+      t = t.replace(/\.$/, '').trim();
+      if (t.length < 3 || RX_WRAPPER_RE.test(t)) return;
+      if (numKey) {
+        const shortSelf = t.split(/[;:(]/)[0].trim();
+        if (shortSelf.length >= 3 && !genericChildRe.test(semAcento(shortSelf))) {
+          parentByNum.set(numKey, shortSelf.slice(0, 65));
+        } else if (!parentByNum.has(numKey)) {
+          parentByNum.set(numKey, shortSelf.slice(0, 65));
+        }
+        if (numKey.includes('.')) {
+          const segs = numKey.split('.');
+          let pTitle = '';
+          for (let k = segs.length - 1; k >= 1; k--) {
+            const cand = parentByNum.get(segs.slice(0, k).join('.'));
+            if (cand && !genericChildRe.test(semAcento(cand))) { pTitle = cand; break; }
+            if (!pTitle && cand) pTitle = cand;
+          }
+          if (pTitle && rxNorm(pTitle) !== rxNorm(t)) {
+            const cToks = rxTokens(t), pToks = new Set(rxTokens(pTitle));
+            const share = cToks.some(w => pToks.has(w));
+            if (!share && (cToks.length <= 3 || genericChildRe.test(semAcento(t)))) {
+              t = pTitle + ': ' + t;
+            }
+          }
+        }
+      }
+      out.push(t);
     });
   });
   return [...new Set(out)];
@@ -8636,6 +8985,16 @@ function rxEmentaMatSummary(mat, items, cachePrefix) {
   if (RX_SUM_CACHE.size > 400) RX_SUM_CACHE.clear();
   RX_SUM_CACHE.set(cKey, hit);
   return hit;
+}
+function rxMatDeficit(s, tPct) {
+  if (s && s.tot > 0) {
+    const topicDef = (s.mal * 1.0 + s.gaps * 0.85 + s.pouco * 0.65 + s.med * 0.25 + s.visto * 0.16 + s.bons * 0.02) / s.tot;
+    if (tPct != null && (s.mal > 0 || s.gaps > 0 || s.pouco > 0)) {
+      return 0.65 * topicDef + 0.35 * Math.max(0.05, (100 - tPct) / 100);
+    }
+    return topicDef;
+  }
+  return tPct != null ? Math.max(0.05, (100 - tPct) / 100) : 0.65;
 }
 function rxPosEmentaStats() {
   const em = S.pos.edital.ementas || {};
@@ -8845,8 +9204,49 @@ function rxGetEditalList(edId, mat, create) {
   return ed.materias[mat] || [];
 }
 
-const RX_NIVEIS_TIP = "Classificação manual (Visto · Ruim · Bom · Domínio):&#10;• 👁️ Visto / ⬜ Visto? — marca se você já estudou o tópico (clique de novo para voltar a Não visto).&#10;• 🔴 Ruim — viu a teoria, mas ainda erra bastante ou sente insegurança (&lt; 70%). Prioridade alta de revisão.&#10;• 🟡 Bom — entende a base e acerta a maioria, mas ainda precisa consolidar (70% a 84%).&#10;• 🟢 Domínio — assunto sólido e acertos consistentes (85%+). Só manter em revisão espaçada.&#10;• ↺ — desfaz a marcação manual e volta ao % automático do TEC (quando houver ≥ 10Q).";
-const RX_STARS_TIP = "★ Estrelas — Incidência / importância na banca (1★ a 5★, opcional):&#10;• Marque quantas estrelas um tópico merece conforme a frequência com que cai na banca (ex.: 5★ = cai sempre; 1★ = raro).&#10;• Na aba Prioridades, cada estrela dá +22% de peso e empurra o tópico para o topo do ranking.&#10;• Clique na mesma estrela de novo para zerar. Sincroniza entre Árvore TEC, Editais e Prioridades.";
+const RX_NIVEIS_TIP = "Classificação manual (Não visto · Visto · Ruim · Bom · Domínio):&#10;• Clique no botão de nível para abrir as opções; após escolher, ele fecha sozinho para não poluir a tela.&#10;• 👁️ Visto — já estudou a teoria, sem diagnóstico em questões ainda (sai das pendências críticas).&#10;• 🔴 Ruim — viu a teoria, mas ainda erra bastante (&lt; 70%). Prioridade alta de revisão.&#10;• 🟡 Bom — entende a base e acerta a maioria, mas ainda precisa consolidar (70% a 84%).&#10;• 🟢 Domínio — assunto sólido e acertos consistentes (85%+). Só manter em revisão espaçada.&#10;• ↺ TEC — desfaz a marcação manual e volta ao % automático do TEC (quando houver ≥ 10Q).";
+const RX_STARS_TIP = "🔥 Incidência na banca (Baixa · Normal · Alta):&#10;• Indica o quanto a banca costuma cobrar este tópico nas provas.&#10;• 🔥 Alta (+110% de peso) empurra o tópico para o topo de Prioridades; ➖ Normal (+66%); ⬇️ Baixa (+22%).&#10;• Clique no botão para alterar ou limpar. Sincroniza entre Dossiê, Editais e Prioridades.";
+
+function rxTogglePick(id) { UI.rxOpenPick = UI.rxOpenPick === id ? '' : id; rxRenderKeepScroll(); }
+function rxRatePickerHtml(pickId, cl, man, q, acts) {
+  const k = cl.k;
+  if (UI.rxOpenPick === pickId) {
+    return `<div class="rx-qrate">
+      <button type="button" class="rx-qb ${k === 'nv' ? 'on-v' : ''}" ${acts.dAttr} onclick="${acts.onNv}" title="Marcar como Não visto">⬜ Não visto</button>
+      <button type="button" class="rx-qb ${k === 'visto' ? 'on-v' : ''}" ${acts.dAttr} onclick="${acts.onVisto}" title="Já estudei a teoria (sem diagnóstico de questões ainda)">👁️ Visto</button>
+      <button type="button" class="rx-qb ${k === 'ruim' || k === 'mal' ? 'on-r' : ''}" ${acts.dAttr} onclick="${acts.onRate('ruim')}" title="Ruim (&lt; 70%) — prioridade alta">🔴 Ruim</button>
+      <button type="button" class="rx-qb ${k === 'bom' || k === 'med' ? 'on-b' : ''}" ${acts.dAttr} onclick="${acts.onRate('bom')}" title="Bom (70–84%) — consolidando">🟡 Bom</button>
+      <button type="button" class="rx-qb ${k === 'otimo' || k === 'mbom' || k === 'dom' ? 'on-o' : ''}" ${acts.dAttr} onclick="${acts.onRate('otimo')}" title="Domínio (85%+) — sai das prioridades">🟢 Domínio</button>
+      ${man && q >= 10 ? `<button type="button" class="rx-qb" ${acts.dAttr} onclick="${acts.onAuto}" title="Voltar ao % automático do TEC">↺ TEC</button>` : ''}
+      <button type="button" class="rx-qb" onclick="rxTogglePick('${esc(pickId)}')" title="Fechar">✕</button>
+    </div>`;
+  }
+  let lbl = '⬜ Não visto', cls = '';
+  if (k === 'visto') { lbl = '👁️ Visto'; cls = 'on-v'; }
+  else if (k === 'ruim' || k === 'mal') { lbl = '🔴 Ruim'; cls = 'on-r'; }
+  else if (k === 'bom' || k === 'med') { lbl = '🟡 Bom'; cls = 'on-b'; }
+  else if (k === 'otimo' || k === 'mbom' || k === 'dom') { lbl = '🟢 Domínio'; cls = 'on-o'; }
+  else if (k === 'pouco') { lbl = '📉 <10Q'; cls = ''; }
+  return `<div class="rx-qrate"><button type="button" class="rx-qb ${cls}" onclick="rxTogglePick('${esc(pickId)}')" title="Clique para alterar: Não visto · Visto · Ruim · Bom · Domínio">${lbl} ▾</button></div>`;
+}
+function rxIncPickerHtml(pickId, stars, acts) {
+  const s = Number(stars) || 0;
+  const lv = s >= 4 ? 5 : s === 3 ? 3 : s >= 1 ? 1 : 0;
+  if (UI.rxOpenPick === pickId) {
+    return `<div class="rx-qrate">
+      <button type="button" class="rx-qb ${lv === 1 ? 'on-v' : ''}" ${acts.dAttr} onclick="${acts.onStar(1)}" title="Baixa incidência na banca (+22% em Prioridades)">⬇️ Baixa</button>
+      <button type="button" class="rx-qb ${lv === 3 ? 'on-b' : ''}" ${acts.dAttr} onclick="${acts.onStar(3)}" title="Incidência normal na banca (+66% em Prioridades)">➖ Normal</button>
+      <button type="button" class="rx-qb ${lv === 5 ? 'on-r' : ''}" ${acts.dAttr} onclick="${acts.onStar(5)}" title="Alta incidência na banca (+110% em Prioridades)">🔥 Alta</button>
+      ${lv > 0 ? `<button type="button" class="rx-qb" ${acts.dAttr} onclick="${acts.onStar(0)}" title="Remover marcação de incidência">Limpar</button>` : ''}
+      <button type="button" class="rx-qb" onclick="rxTogglePick('${esc(pickId)}')" title="Fechar">✕</button>
+    </div>`;
+  }
+  let lbl = '📊 Incidência', cls = '';
+  if (lv === 5) { lbl = '🔥 Alta'; cls = 'on-r'; }
+  else if (lv === 3) { lbl = '➖ Normal'; cls = 'on-b'; }
+  else if (lv === 1) { lbl = '⬇️ Baixa'; cls = 'on-v'; }
+  return `<div class="rx-qrate"><button type="button" class="rx-qb ${cls}" onclick="rxTogglePick('${esc(pickId)}')" title="Incidência na banca (Baixa · Normal · Alta): sobe tópicos cobrados pela banca em Prioridades">${lbl} ▾</button></div>`;
+}
 
 function rxEdShortName(nome) {
   const s = String(nome || '').replace(/^🎯\s*|^🛠️\s*/, '').trim();
@@ -9006,8 +9406,7 @@ function rxClusterAction(refsJson, action, arg) {
   if (action === 'visto') {
     patch = { st: arg ? 'nv' : 'visto' };
   } else if (action === 'rate') {
-    const cur = it0.stManual || rxGetOv(first.mat, it0.texto).st || '';
-    patch = { st: cur === arg ? 'visto' : arg };
+    patch = { st: arg };
   } else if (action === 'auto') {
     patch = { st: '' };
   } else if (action === 'star') {
@@ -9017,6 +9416,7 @@ function rxClusterAction(refsJson, action, arg) {
     const r = refs[i];
     rxSyncTopicPatch(r.edId, r.mat, r.idx, patch);
   }
+  UI.rxOpenPick = '';
   save(); rxRenderKeepScroll();
 }
 
@@ -9043,8 +9443,6 @@ function rxRenderTopicList(edId, mat, items, crossEds, opts) {
     const c = rxCorrelateTopic(mat, it);
     if (qNorm && !rxNorm(it.texto).includes(qNorm)) return '';
     if (!rxMatchFilter(c, stF)) return '';
-    const starsHtml = `<span class="rx-stars-wrap" title="Importância/incidência na banca (1★ a 5★): aumenta o peso do tópico em Prioridades. Clique na mesma estrela para zerar."><span class="rx-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" title="${n}★ (+${n * 22}% de peso em Prioridades)" data-ed="${esc(edId)}" data-m="${esc(mat)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${c.stars === n ? 0 : n})">★</button>`).join('')}</span></span>`;
-    const isVisto = c.cl.visto;
     const man = it.stManual || rxGetOv(mat, it.texto).st || '';
     const chips = [];
     if (c.matched) {
@@ -9071,15 +9469,17 @@ function rxRenderTopicList(edId, mat, items, crossEds, opts) {
     }
 
     const dAttr = `data-ed="${esc(edId)}" data-m="${esc(mat)}"`;
-    const rateHtml = `<div class="rx-qrate">
-      <button type="button" class="rx-qb ${isVisto ? 'on-v' : ''}" ${dAttr} onclick="rxTopicToggleVisto(this.dataset.ed,this.dataset.m,${idx},${isVisto ? 1 : 0})" title="${isVisto ? 'Clique para marcar como Não visto' : 'Marcar tópico como Visto'}">${isVisto ? '👁️ Visto' : '⬜ Visto?'}</button>
-      ${isVisto ? `
-        <button type="button" class="rx-qb ${c.cl.k === 'ruim' ? 'on-r' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${idx},'ruim')" title="Ruim: estudou, mas ainda erra bastante (&lt; 70%) — prioridade alta">Ruim</button>
-        <button type="button" class="rx-qb ${c.cl.k === 'bom' ? 'on-b' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${idx},'bom')" title="Bom: entende a base, mas ainda precisa consolidar (70–84%)">Bom</button>
-        <button type="button" class="rx-qb ${c.cl.k === 'otimo' ? 'on-o' : ''}" ${dAttr} onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${idx},'otimo')" title="Domínio: assunto sólido e acertos consistentes (85%+)">Domínio</button>
-      ` : ''}
-      ${man && c.q >= 10 ? `<button type="button" class="rx-qb" ${dAttr} onclick="rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'auto')" title="Voltar ao % automático do TEC">↺</button>` : ''}
-    </div>`;
+    const rateHtml = rxRatePickerHtml(`edR:${edId}:${mat}:${idx}`, c.cl, man, c.q, {
+      dAttr,
+      onNv: `rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'nv')`,
+      onVisto: `rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'visto')`,
+      onRate: g => `rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'${g}')`,
+      onAuto: `rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'auto')`
+    });
+    const incHtml = rxIncPickerHtml(`edI:${edId}:${mat}:${idx}`, c.stars, {
+      dAttr,
+      onStar: n => `rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${n})`
+    });
 
     const badgeTxt = c.cl.isTec && c.q >= 10 ? `${c.cl.lbl} · ${fmt(c.pct, 0)}%` : c.cl.lbl;
     return `<div class="rx-topic-row">
@@ -9091,7 +9491,7 @@ function rxRenderTopicList(edId, mat, items, crossEds, opts) {
       <div style="text-align:center"><span class="pill ${c.cl.cls}">${esc(badgeTxt)}</span></div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
         ${rateHtml}
-        ${starsHtml}
+        ${incHtml}
       </div>
       <div style="display:flex;align-items:center;gap:4px">
         <button type="button" class="as-play" data-m="${esc(mat)}" data-n="${esc(it.texto)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)" title="Estudar este tópico agora">▶</button>
@@ -9106,6 +9506,7 @@ function rxRenderKeepScroll() { const sy = window.scrollY; render(); window.scro
 function rxTopicToggleVisto(edId, mat, idx, wasVisto) {
   const nv = wasVisto ? 'nv' : 'visto';
   rxSyncTopicPatch(edId, mat, idx, { st: nv });
+  UI.rxOpenPick = '';
   save(); rxRenderKeepScroll();
 }
 function rxTopicRate(edId, mat, idx, grade) {
@@ -9113,15 +9514,18 @@ function rxTopicRate(edId, mat, idx, grade) {
   const cur = list[idx].stManual || rxGetOv(mat, list[idx].texto).st || '';
   const nv = cur === grade ? 'visto' : grade;
   rxSyncTopicPatch(edId, mat, idx, { st: nv });
+  UI.rxOpenPick = '';
   save(); rxRenderKeepScroll();
 }
 function rxTopicSt(edId, mat, idx, val) {
   const nv = val === 'auto' ? '' : val;
   rxSyncTopicPatch(edId, mat, idx, { st: nv });
+  UI.rxOpenPick = '';
   save(); rxRenderKeepScroll();
 }
 function rxTopicStar(edId, mat, idx, n) {
   rxSyncTopicPatch(edId, mat, idx, { stars: n });
+  UI.rxOpenPick = '';
   save(); rxRenderKeepScroll();
 }
 function rxTopicDel(edId, mat, idx) {
@@ -9331,7 +9735,10 @@ function rxTabTec() {
         <div style="white-space:nowrap;text-align:right;font-size:.78rem;color:var(--text-muted)"><b>${t.q}</b>Q ${pct != null ? `<span class="rx-bar-mini" style="margin-left:5px"><div style="width:${pct.toFixed(0)}%;background:${barCol}"></div></span> <b style="color:var(--text-main)">${fmt(pct, 0)}%</b>` : ''}</div>
         <div><span class="pill ${cl.cls}">${esc(cl.lbl)}</span></div>
         <div style="display:flex;align-items:center;gap:5px">
-          <span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades; clique de novo para zerar">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${stars >= n ? 'on' : ''}" title="Incidência na banca: ${n}★ (+${n * 22}% em Prioridades; clique de novo para zerar)" data-m="${esc(m.nome)}" data-n="${esc(t.n)}" onclick="rxTecStar(this.dataset.m,this.dataset.n,${stars === n ? 0 : n})">★</button>`).join('')}</span>
+          ${rxIncPickerHtml(`tecI:${m.nome}:${t.h}:${t.n}`, stars, {
+            dAttr: `data-m="${esc(m.nome)}" data-n="${esc(t.n)}"`,
+            onStar: n => `rxTecStar(this.dataset.m,this.dataset.n,${n})`
+          })}
           <select class="rx-st-sel" data-m="${esc(m.nome)}" data-n="${esc(t.n)}" onchange="rxTecSt(this.dataset.m,this.dataset.n,this.value)">${RX_ST.map(([v, l]) => `<option value="${v}"${curSel === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
         </div>
         <button type="button" class="as-play" data-m="${esc(m.nome)}" data-n="${esc(t.n)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)" title="Registrar estudo neste tópico">▶</button>
@@ -9417,7 +9824,7 @@ function rxTabTec() {
         : `<div class="empty" style="padding:20px">${emptyMsg}</div>`)
     : `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.75rem;color:var(--text-muted);margin-bottom:8px;padding:0 2px">
         <span>Dica: clique no nome da matéria para expandir os tópicos e ajuste a classificação manual se precisar.</span>
-        <span style="display:inline-flex;align-items:center;gap:4px"><b style="color:#f59e0b">★</b> Estrelas = incidência na banca (sobe em Prioridades)<span class="qm" data-tip="${RX_STARS_TIP}">?</span></span>
+        <span style="display:inline-flex;align-items:center;gap:4px">🔥 Incidência na banca (sobe em Prioridades)<span class="qm" data-tip="${RX_STARS_TIP}">?</span></span>
       </div>
       <div class="rx-tree">${treeHtml || `<div class="empty" style="padding:20px">${emptyMsg}</div>`}</div>
       ${filteredMats.length > 60 && !UI.rxShowAll ? `<button type="button" class="btn-sec" style="margin-top:10px" onclick="UI.rxShowAll=true;render()">Mostrar todas as ${filteredMats.length} matérias</button>` : ''}`;
@@ -9705,9 +10112,15 @@ function rxtShowInfo(n) {
   const toggleBtn = n.children.length
     ? `<button type="button" class="btn-sec" style="padding:4px 9px;font-size:.75rem" onclick="rxtToggleNodeById('${esc(n.id).replace(/'/g, "\\'")}')">${rxtIsOpen(n) ? '📁 Recolher ramo' : '📂 Expandir ramo (' + n.children.length + ')'}</button>`
     : '';
+  const lvInc = (n.stars || 0) >= 4 ? 5 : (n.stars || 0) === 3 ? 3 : (n.stars || 0) >= 1 ? 1 : 0;
   const topicCtrls = n.type === 'topic'
     ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid color-mix(in srgb,var(--border) 60%,transparent)">
-        <span class="rx-stars" title="Incidência na banca (1★ a 5★)">${[1, 2, 3, 4, 5].map(st => `<button type="button" class="rx-star ${n.stars >= st ? 'on' : ''}" data-m="${esc(n.mat)}" data-n="${esc(n.label)}" onclick="rxTecStar(this.dataset.m,this.dataset.n,${n.stars === st ? 0 : st})">★</button>`).join('')}</span>
+        <select class="rx-st-sel" data-m="${esc(n.mat)}" data-n="${esc(n.label)}" onchange="rxTecStar(this.dataset.m,this.dataset.n,Number(this.value))" title="Incidência na banca (sobe em Prioridades)">
+          <option value="0"${lvInc === 0 ? ' selected' : ''}>📊 Incidência: Padrão</option>
+          <option value="1"${lvInc === 1 ? ' selected' : ''}>⬇️ Baixa incidência</option>
+          <option value="3"${lvInc === 3 ? ' selected' : ''}>➖ Incidência normal</option>
+          <option value="5"${lvInc === 5 ? ' selected' : ''}>🔥 Alta incidência</option>
+        </select>
         <select class="rx-st-sel" data-m="${esc(n.mat)}" data-n="${esc(n.label)}" onchange="rxTecSt(this.dataset.m,this.dataset.n,this.value)">${RX_ST.map(([v, l]) => `<option value="${v}"${(n.stManual || 'auto') === v ? ' selected' : ''}>${l}</option>`).join('')}</select>
         <button type="button" class="as-play" style="margin-left:auto" data-m="${esc(n.mat)}" data-n="${esc(n.label)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)">▶ Estudar</button>
       </div>`
@@ -10046,7 +10459,7 @@ function rxToggleAllMats(open) {
 }
 function rxTecSearch(v) { UI.rxTecQ = v; UI.rxMatOpen = {}; render(); const el = document.querySelector('[data-fk="rxTecQ"]'); if (el) { el.focus(); el.setSelectionRange(v.length, v.length); } }
 function rxTecSt(m, n, v) { rxSetOv(m, n, { st: v === 'auto' ? '' : v }); rxInvalidateSummary(); save(); rxRenderKeepScroll(); }
-function rxTecStar(m, n, s) { rxSetOv(m, n, { stars: s }); rxInvalidateSummary(); save(); rxRenderKeepScroll(); }
+function rxTecStar(m, n, s) { rxSetOv(m, n, { stars: s }); UI.rxOpenPick = ''; rxInvalidateSummary(); save(); rxRenderKeepScroll(); }
 
 function rxRenderMapPanel() {
   const allTec = (S.raiox.tec && S.raiox.tec.materias) || [];
@@ -10147,29 +10560,30 @@ function rxRenderAllTopicsForEd(edId, ed, mats, crossEds, uiPfx) {
   const lim = UI[kLim] || 80;
   const page = flat.slice(0, lim);
   const rowsHtml = page.map(({ m, idx, it, c }) => {
-    const starsHtml = `<span class="rx-stars-wrap" title="Importância/incidência na banca (1★ a 5★): aumenta o peso do tópico em Prioridades. Clique na mesma estrela para zerar."><span class="rx-stars">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" title="${n}★ (+${n * 22}% de peso em Prioridades)" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${c.stars === n ? 0 : n})">★</button>`).join('')}</span></span>`;
-    const isVisto = c.cl.visto;
+    const dAttr = `data-ed="${esc(edId)}" data-m="${esc(m)}"`;
     const man = it.stManual || rxGetOv(m, it.texto).st || '';
     const chips = [];
     if (c.matched) chips.push(`<span class="rx-match-chip" title="TEC · ${esc(c.tecMat)} · ${esc(c.tecTopic)}">🌳 <b>${esc(c.tecTopic.length > 42 ? c.tecTopic.slice(0, 41) + '…' : c.tecTopic)}</b>${c.q ? ` · ${c.q}Q (${fmt(c.pct, 0)}%)` : ''}</span>`);
     if (c.dia) { const a = c.dia.aula, aLbl = (a.aula ? 'Aula ' + a.aula + ' — ' : '') + a.nome; chips.push(`<span class="rx-match-chip">📖 Visto · <b>${esc(aLbl.length > 42 ? aLbl.slice(0, 41) + '…' : aLbl)}</b></span>`); }
     const badgeTxt = c.cl.isTec && c.q >= 10 ? `${c.cl.lbl} · ${fmt(c.pct, 0)}%` : c.cl.lbl;
-    const rateHtml = `<div class="rx-qrate">
-      <button type="button" class="rx-qb ${isVisto ? 'on-v' : ''}" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicToggleVisto(this.dataset.ed,this.dataset.m,${idx},${isVisto ? 1 : 0})">${isVisto ? '👁️ Visto' : '⬜ Visto?'}</button>
-      ${isVisto ? `
-        <button type="button" class="rx-qb ${c.cl.k === 'ruim' ? 'on-r' : ''}" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${idx},'ruim')">Ruim</button>
-        <button type="button" class="rx-qb ${c.cl.k === 'bom' ? 'on-b' : ''}" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${idx},'bom')">Bom</button>
-        <button type="button" class="rx-qb ${c.cl.k === 'otimo' ? 'on-o' : ''}" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicRate(this.dataset.ed,this.dataset.m,${idx},'otimo')">Domínio</button>
-      ` : ''}
-      ${man && c.q >= 10 ? `<button type="button" class="rx-qb" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'')" title="Voltar ao % do TEC">↺</button>` : ''}
-    </div>`;
+    const rateHtml = rxRatePickerHtml(`allR:${edId}:${m}:${idx}`, c.cl, man, c.q, {
+      dAttr,
+      onNv: `rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'nv')`,
+      onVisto: `rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'visto')`,
+      onRate: g => `rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'${g}')`,
+      onAuto: `rxTopicSt(this.dataset.ed,this.dataset.m,${idx},'auto')`
+    });
+    const incHtml = rxIncPickerHtml(`allI:${edId}:${m}:${idx}`, c.stars, {
+      dAttr,
+      onStar: n => `rxTopicStar(this.dataset.ed,this.dataset.m,${idx},${n})`
+    });
     return `<div class="rx-topic-row">
       <div style="min-width:0">
         <div style="font-weight:600;line-height:1.35"><span class="rx-mat-tag">${esc(m)}</span>${esc(it.texto)}</div>
         ${chips.length ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${chips.join('')}</div>` : ''}
       </div>
       <div style="text-align:center"><span class="pill ${c.cl.cls}">${esc(badgeTxt)}</span></div>
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${rateHtml}${starsHtml}</div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${rateHtml}${incHtml}</div>
       <div style="display:flex;align-items:center;gap:4px">
         <button type="button" class="as-play" data-m="${esc(m)}" data-n="${esc(it.texto)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)" title="Estudar este tópico agora">▶</button>
         <button type="button" class="btn-x" data-ed="${esc(edId)}" data-m="${esc(m)}" onclick="rxTopicDel(this.dataset.ed,this.dataset.m,${idx})" title="Remover tópico">✕</button>
@@ -10327,9 +10741,8 @@ function rxTabEditais() {
       }).join('')}
     </tbody></table></div>` : '';
 
-    const uniRowsHtml = uniView === 'tbl' ? uniTableHtml : page.map(cl => {
+    const uniRowsHtml = uniView === 'tbl' ? uniTableHtml : page.map((cl, ri) => {
       const c = cl.tec;
-      const isVisto = c.cl.visto;
       const refsJson = JSON.stringify(cl.refs.map(r => ({ edId: r.edId, mat: r.mat, idx: r.idx })));
       const dRefs = `data-refs="${esc(refsJson)}"`;
       const man = cl.repItem.stManual || rxGetOv(cl.mat, cl.repItem.texto).st || '';
@@ -10347,16 +10760,17 @@ function rxTabEditais() {
         srcChips.push(`<span class="rx-match-chip">📖 Visto · <b>${esc(aLbl.length > 42 ? aLbl.slice(0, 41) + '…' : aLbl)}</b></span>`);
       }
 
-      const rateHtml = `<div class="rx-qrate">
-        <button type="button" class="rx-qb ${isVisto ? 'on-v' : ''}" ${dRefs} onclick="rxClusterAction(this.dataset.refs,'visto',${isVisto ? 1 : 0})" title="${isVisto ? 'Clique para marcar como Não visto' : 'Marcar tópico como Visto em todos os editais'}">${isVisto ? '👁️ Visto' : '⬜ Visto?'}</button>
-        ${isVisto ? `
-          <button type="button" class="rx-qb ${c.cl.k === 'ruim' ? 'on-r' : ''}" ${dRefs} onclick="rxClusterAction(this.dataset.refs,'rate','ruim')" title="Ruim (&lt; 70%)">Ruim</button>
-          <button type="button" class="rx-qb ${c.cl.k === 'bom' ? 'on-b' : ''}" ${dRefs} onclick="rxClusterAction(this.dataset.refs,'rate','bom')" title="Bom (70–84%)">Bom</button>
-          <button type="button" class="rx-qb ${c.cl.k === 'otimo' ? 'on-o' : ''}" ${dRefs} onclick="rxClusterAction(this.dataset.refs,'rate','otimo')" title="Domínio (85%+)">Domínio</button>
-        ` : ''}
-        ${man && c.q >= 10 ? `<button type="button" class="rx-qb" ${dRefs} onclick="rxClusterAction(this.dataset.refs,'auto','')" title="Voltar ao % automático do TEC">↺</button>` : ''}
-      </div>`;
-      const starsHtml = `<span class="rx-stars" title="Incidência na banca (1★ a 5★): sobe o tópico em Prioridades; clique de novo para zerar">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="rx-star ${c.stars >= n ? 'on' : ''}" title="Incidência na banca: ${n}★ (+${n * 22}% em Prioridades; clique de novo para zerar)" ${dRefs} onclick="rxClusterAction(this.dataset.refs,'star',${c.stars === n ? 0 : n})">★</button>`).join('')}</span>`;
+      const rateHtml = rxRatePickerHtml(`uniR:${ri}`, c.cl, man, c.q, {
+        dAttr: dRefs,
+        onNv: `rxClusterAction(this.dataset.refs,'visto',1)`,
+        onVisto: `rxClusterAction(this.dataset.refs,'visto',0)`,
+        onRate: g => `rxClusterAction(this.dataset.refs,'rate','${g}')`,
+        onAuto: `rxClusterAction(this.dataset.refs,'auto','')`
+      });
+      const incHtml = rxIncPickerHtml(`uniI:${ri}`, c.stars, {
+        dAttr: dRefs,
+        onStar: n => `rxClusterAction(this.dataset.refs,'star',${n})`
+      });
 
       return `<div class="rx-topic-row">
         <div style="min-width:0">
@@ -10365,7 +10779,7 @@ function rxTabEditais() {
           ${srcChips.length ? `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${srcChips.join('')}</div>` : ''}
         </div>
         <div style="text-align:center"><span class="pill ${c.cl.cls}">${esc(badgeTxt)}</span></div>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${rateHtml}${starsHtml}</div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${rateHtml}${incHtml}</div>
         <div style="display:flex;align-items:center;gap:4px">
           <button type="button" class="as-play" data-m="${esc(cl.mat)}" data-n="${esc(cl.label)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)" title="Estudar este tópico agora">▶</button>
         </div>
@@ -10415,7 +10829,7 @@ function rxTabEditais() {
           <button type="button" class="as-pill ${uSt === 'med' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='med'?'all':'med');UI.rxUniLim=80;render()" title="Filtrar somente Bom / Médio">🟡 Bom/Méd. <b>${cntBom}</b></button>
           <button type="button" class="as-pill ${uSt === 'dom' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='dom'?'all':'dom');UI.rxUniLim=80;render()" title="Filtrar somente Domínio">🟢 Domínio <b>${cntDom}</b></button>
           ${cntVisto ? `<button type="button" class="as-pill ${uSt === 'visto' ? 'on' : ''}" onclick="UI.rxUniSt=(UI.rxUniSt==='visto'?'all':'visto');UI.rxUniLim=80;render()">👁️ Visto <b>${cntVisto}</b></button>` : ''}
-          <span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span><span style="font-size:.76rem;color:var(--text-muted);margin-left:4px;display:inline-flex;align-items:center"><b style="color:#f59e0b;margin-right:3px">★</b><span class="qm" data-tip="${RX_STARS_TIP}">?</span></span>
+          <span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span><span style="font-size:.76rem;color:var(--text-muted);margin-left:4px;display:inline-flex;align-items:center">🔥 Incidência<span class="qm" data-tip="${RX_STARS_TIP}">?</span></span>
         </div>
       </div>
       ${uniRowsHtml || '<div class="empty" style="padding:20px">Nenhum tópico encontrado neste filtro.</div>'}
@@ -10463,7 +10877,7 @@ function rxTabEditais() {
             ${activeMs.visto ? `<button type="button" class="as-pill ${UI.rxEdSt === 'visto' ? 'on' : ''}" onclick="UI.rxEdSt='visto';render()">👁️ Visto <b>${activeMs.visto}</b></button>` : ''}
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
-            <span style="font-size:.75rem;color:var(--text-muted);display:inline-flex;align-items:center">Ruim · Bom · Domínio<span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span><span style="margin-left:6px;display:inline-flex;align-items:center"><b style="color:#f59e0b;margin-right:3px">★</b><span class="qm" data-tip="${RX_STARS_TIP}">?</span></span></span>
+            <span style="font-size:.75rem;color:var(--text-muted);display:inline-flex;align-items:center">Nível<span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span><span style="margin-left:6px;display:inline-flex;align-items:center">🔥 Incidência<span class="qm" data-tip="${RX_STARS_TIP}">?</span></span></span>
             <button type="button" class="btn-sec" style="font-size:.76rem" data-m="${esc(UI.rxEdMat)}" onclick="rxRenameMat('${esc(cur.id)}',this.dataset.m)">✏️ Renomear</button>
             <button type="button" class="btn-sec" style="font-size:.76rem" data-m="${esc(UI.rxEdMat)}" onclick="rxClearMat('${esc(cur.id)}',this.dataset.m)">🗑️ Excluir</button>
           </div>
@@ -10618,7 +11032,7 @@ function rxTabPrio() {
     UI.rxPrioEd = canAll ? '__all__' : eds[0].id;
   }
 
-  const defWeight = { nv: 1.0, mal: 0.95, ruim: 0.95, pouco: 0.72, visto: 0.65, med: 0.55, bom: 0.45, mbom: 0.22, otimo: 0.14, dom: 0.08 };
+  const defWeight = { nv: 1.0, mal: 1.08, ruim: 1.05, pouco: 0.78, med: 0.55, bom: 0.32, visto: 0.20, mbom: 0.14, otimo: 0.08, dom: 0.05 };
   const isAll = UI.rxPrioEd === '__all__';
   const cur = isAll ? null : eds.find(x => x.id === UI.rxPrioEd);
   const isPos = !isAll && cur.id === '__pos__';
@@ -10687,7 +11101,7 @@ function rxTabPrio() {
 
   const fMat = mats.includes(UI.rxPrioMat) ? UI.rxPrioMat : '';
   const shown = ranked.filter(x => {
-    if (UI.rxPrioOnlyWeak && !['nv', 'mal', 'ruim', 'pouco', 'visto', 'med', 'bom'].includes(x.c.cl.k)) return false;
+    if (UI.rxPrioOnlyWeak && !['nv', 'mal', 'ruim', 'pouco', 'med', 'bom'].includes(x.c.cl.k)) return false;
     if (UI.rxPrioOnlyDisc && !x.mi.emDisc) return false;
     return true;
   });
@@ -10700,7 +11114,7 @@ function rxTabPrio() {
   return `<div class="card">
     ${prioEdBar}
     <div class="rx-info-strip">
-      🎯 <b>Como funciona:</b> seu progresso (TEC, Diário e Visto/Ruim/Bom/Domínio) é <b>único</b>. Já sabe um tópico que aparece como <i>Não visto</i> (sem registro no TEC)? Clique direto em <b>⬜ Visto?</b> e escolha <b>Ruim · Bom · Domínio</b>. Use as <b style="color:#f59e0b">★ estrelas</b> (opcional) para marcar tópicos de alta incidência na banca e jogá-los para o topo.
+      🎯 <b>Como funciona:</b> seu progresso (TEC, Diário e Visto/Ruim/Bom/Domínio) é <b>único</b>. Clique no botão de nível (ex.: <b>⬜ Não visto ▾</b>) para marcar <b>👁️ Visto</b> ou <b>Ruim · Bom · Domínio</b>, e use <b>📊 Incidência ▾</b> (Baixa · Normal · Alta) para destacar os tópicos que a banca mais cobra.
     </div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
       <div class="chips" style="margin:0;flex:1">
@@ -10710,41 +11124,29 @@ function rxTabPrio() {
     </div>
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px">
       <span class="hint" style="margin:0;display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px">
-        ${isAll ? 'Ordenado por <b>Editais em comum × Estrelas (★) × Seu déficit</b>' : `Ordenado por <b>Peso da matéria ${isPos ? '(Obj + Discursiva) ' : ''}× Estrelas (★) × Seu déficit</b>`}
+        ${isAll ? 'Ordenado por <b>Editais em comum × Incidência na banca × Seu déficit</b>' : `Ordenado por <b>Peso da matéria ${isPos ? '(Obj + Discursiva) ' : ''}× Incidência na banca × Seu déficit</b>`}
         <span class="qm" data-tip="${RX_STARS_TIP}">?</span>
-        <span style="margin-left:8px">· Visto / Ruim / Bom / Domínio<span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span></span>
+        <span style="margin-left:8px">· Nível manual<span class="qm" data-tip="${RX_NIVEIS_TIP}">?</span></span>
       </span>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
-        <label class="chk" style="margin:0;font-size:.8rem"><input type="checkbox" ${UI.rxPrioOnlyWeak ? 'checked' : ''} onchange="UI.rxPrioOnlyWeak=this.checked;render()"> Ocultar Domínio / Muito bom / Dominado</label>
+        <label class="chk" style="margin:0;font-size:.8rem"><input type="checkbox" ${UI.rxPrioOnlyWeak ? 'checked' : ''} onchange="UI.rxPrioOnlyWeak=this.checked;render()"> Ocultar Visto / Domínio / Muito bom</label>
         ${isPos && kPos.discIdx.length ? `<label class="chk" style="margin:0;font-size:.8rem"><input type="checkbox" ${UI.rxPrioOnlyDisc ? 'checked' : ''} onchange="UI.rxPrioOnlyDisc=this.checked;render()"> ✍️ Só Discursiva</label>` : ''}
       </div>
     </div>
     ${shown.slice(0, 60).map((x, rank) => {
-      const isVisto = x.c.cl.visto;
       const dAttr = isAll ? `data-refs="${esc(x.refsJson)}"` : `data-ed="${esc(x.edId)}" data-m="${esc(x.m)}"`;
-      const onVisto = isAll
-        ? `rxClusterAction(this.dataset.refs,'visto',${isVisto ? 1 : 0})`
-        : `rxTopicToggleVisto(this.dataset.ed,this.dataset.m,${x.idx},${isVisto ? 1 : 0})`;
-      const onRate = g => isAll
-        ? `rxClusterAction(this.dataset.refs,'rate','${g}')`
-        : `rxTopicRate(this.dataset.ed,this.dataset.m,${x.idx},'${g}')`;
-      const onAuto = isAll
-        ? `rxClusterAction(this.dataset.refs,'auto','')`
-        : `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'auto')`;
-      const rateHtml = `<div class="rx-qrate">
-        <button type="button" class="rx-qb ${isVisto ? 'on-v' : ''}" ${dAttr} onclick="${onVisto}" title="${isVisto ? 'Clique para marcar como Não visto' : 'Marcar tópico como Visto e liberar Ruim / Bom / Domínio'}">${isVisto ? '👁️ Visto' : '⬜ Visto?'}</button>
-        ${isVisto ? `
-          <button type="button" class="rx-qb ${x.c.cl.k === 'ruim' ? 'on-r' : ''}" ${dAttr} onclick="${onRate('ruim')}" title="Ruim (&lt; 70%) — prioridade alta">Ruim</button>
-          <button type="button" class="rx-qb ${x.c.cl.k === 'bom' ? 'on-b' : ''}" ${dAttr} onclick="${onRate('bom')}" title="Bom (70–84%) — consolidando">Bom</button>
-          <button type="button" class="rx-qb ${x.c.cl.k === 'otimo' ? 'on-o' : ''}" ${dAttr} onclick="${onRate('otimo')}" title="Domínio (85%+) — sai das prioridades">Domínio</button>
-        ` : ''}
-        ${x.man && x.c.q >= 10 ? `<button type="button" class="rx-qb" ${dAttr} onclick="${onAuto}" title="Voltar ao % automático do TEC">↺</button>` : ''}
-      </div>`;
-      const starsHtml = `<span class="rx-stars-wrap" title="Importância/incidência na banca (1★ a 5★): aumenta o peso do tópico em Prioridades. Clique na mesma estrela para zerar."><span class="rx-stars">${[1, 2, 3, 4, 5].map(n => isAll
-        ? `<button type="button" class="rx-star ${x.c.stars >= n ? 'on' : ''}" title="${n}★ (+${n * 22}% de peso em Prioridades)" data-refs="${esc(x.refsJson)}" onclick="rxClusterAction(this.dataset.refs,'star',${x.c.stars === n ? 0 : n})">★</button>`
-        : `<button type="button" class="rx-star ${x.c.stars >= n ? 'on' : ''}" title="${n}★ (+${n * 22}% de peso em Prioridades)" data-ed="${esc(x.edId)}" data-m="${esc(x.m)}" onclick="rxTopicStar(this.dataset.ed,this.dataset.m,${x.idx},${x.c.stars === n ? 0 : n})">★</button>`
-      ).join('')}</span></span>`;
-      const statusPill = `<button type="button" class="pill ${x.c.cl.cls}" style="border:none;cursor:pointer" ${dAttr} onclick="${onVisto}" title="${isVisto ? 'Clique para marcar como Não visto' : 'Clique para marcar como Visto e escolher Ruim / Bom / Domínio'}">${esc(x.c.cl.lbl)}${x.c.cl.isTec && x.c.q >= 10 ? ' · ' + fmt(x.c.pct, 0) + '%' : ''}</button>`;
+      const rateHtml = rxRatePickerHtml(`prioR:${rank}`, x.c.cl, x.man, x.c.q, {
+        dAttr,
+        onNv: isAll ? `rxClusterAction(this.dataset.refs,'visto',1)` : `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'nv')`,
+        onVisto: isAll ? `rxClusterAction(this.dataset.refs,'visto',0)` : `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'visto')`,
+        onRate: g => isAll ? `rxClusterAction(this.dataset.refs,'rate','${g}')` : `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'${g}')`,
+        onAuto: isAll ? `rxClusterAction(this.dataset.refs,'auto','')` : `rxTopicSt(this.dataset.ed,this.dataset.m,${x.idx},'auto')`
+      });
+      const incHtml = rxIncPickerHtml(`prioI:${rank}`, x.c.stars, {
+        dAttr,
+        onStar: n => isAll ? `rxClusterAction(this.dataset.refs,'star',${n})` : `rxTopicStar(this.dataset.ed,this.dataset.m,${x.idx},${n})`
+      });
+      const statusPill = `<span class="pill ${x.c.cl.cls}">${esc(x.c.cl.lbl)}${x.c.cl.isTec && x.c.q >= 10 ? ' · ' + fmt(x.c.pct, 0) + '%' : ''}</span>`;
       return `<div class="rx-prio-row">
       <div class="rx-prio-rank ${rank < 5 ? 'top' : ''}">#${rank + 1}</div>
       <div style="min-width:0">
@@ -10758,7 +11160,7 @@ function rxTabPrio() {
         <div style="font-weight:600;margin-top:2px">${esc(x.texto)}</div>
       </div>
       <div style="text-align:center">${statusPill}${x.c.q >= 10 ? `<div style="font-size:.7rem;color:var(--text-muted);margin-top:2px">${x.c.q}Q no TEC</div>` : x.c.dia ? `<div style="font-size:.7rem;color:var(--text-muted);margin-top:2px">via Diário</div>` : ''}</div>
-      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">${rateHtml}${starsHtml}</div>
+      <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">${rateHtml}${incHtml}</div>
       <button type="button" class="as-play" data-m="${esc(x.m)}" data-n="${esc(x.texto)}" onclick="estudarAula(this.dataset.m,'',this.dataset.n)">▶ Estudar</button>
     </div>`;
     }).join('') || '<div class="empty" style="padding:20px">Nenhum tópico pendente neste filtro — excelente trabalho!</div>'}
