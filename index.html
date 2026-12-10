@@ -70,6 +70,8 @@ main{flex:1;min-width:0;padding:24px 22px 60px}
 .btn-x:hover{color:var(--danger);background:rgba(239,68,68,.12)}
 .btn-mini{background:rgba(168,85,247,.15);color:#c084fc;border:1px solid #a855f7;border-radius:6px;padding:2px 8px;font-size:.74rem;cursor:pointer}
 .btn-mini:hover{background:#a855f7;color:#fff}
+.rx-link-icon{background:transparent;border:1px solid transparent;border-radius:6px;padding:1px 5px;font-size:.76rem;line-height:1.2;color:var(--text-muted);opacity:.6;cursor:pointer;transition:opacity .15s,background .15s,border-color .15s;margin-top:4px}
+.rx-link-icon:hover{opacity:1;background:rgba(255,255,255,.06);border-color:var(--border);color:var(--text-main)}
 
 /* ===== Abas ===== */
 .view-tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
@@ -3847,7 +3849,7 @@ function posDossiePrio(e, k, vis) {
                 ${x.mi.pts ? `<span>${fmt(x.mi.pts, 1)} pts (${fmt(x.mi.rel * 100, 1)}%)</span>` : ''}
               </div>
               <div style="font-weight:600;margin-top:2px">${esc(x.texto)}</div>
-              ${tecChip ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${tecChip}<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular aula/tópico</button></div>` : `<button type="button" class="btn-mini" style="margin-top:4px;font-size:.69rem" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗 Vincular aula/tópico</button>`}
+              ${tecChip ? `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">${tecChip}<button type="button" class="rx-link-icon" aria-label="Vincular aula ou tópico do TEC" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗</button></div>` : `<button type="button" class="rx-link-icon" aria-label="Vincular aula ou tópico do TEC" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${x.idx})">🔗</button>`}
             </div>
             <div style="text-align:center"><span class="pill ${x.c.cl.cls}">${esc(badgeTxt)}</span>${x.c.q >= 10 ? `<div style="font-size:.7rem;color:var(--text-muted);margin-top:2px">${x.c.q}Q no TEC</div>` : ''}</div>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end">${rateHtml}${incHtml}</div>
@@ -7407,7 +7409,15 @@ const RX_SYN = [
   ['sigilo bancario','sigilo financeiro','sigilo fiscal','lc 105','105 2001','dever de informar'],
   ['convenios icms','lc 24','24 1975','lc 160','160 2017','guerra fiscal','confaz'],
   ['combustiveis icms','lc 192','192 2022','monofasico'],
-  ['reforma tributaria','ec 132','132 2023','lc 214','214 2025','lc 227','227 2026','ibs','cbs','imposto seletivo','comite gestor'],
+  ['reforma tributaria','ec 132','132 2023'],
+  ['cgibs','comite gestor','comite gestor do ibs','lc 227','227 2026'],
+  ['imposto seletivo','imposto seletivo is'],
+  ['cashback','devolucao personalizada','cesta basica','cesta basica nacional'],
+  ['split payment','recolhimento na liquidacao financeira','modalidades de extincao dos debitos'],
+  ['uso ou consumo pessoal','uso e consumo pessoal'],
+  ['regimes diferenciados','reducao de aliquotas','aliquota zero'],
+  ['regimes especificos','servicos financeiros','concursos de prognosticos','sociedades cooperativas','bares e restaurantes','hotelaria','agencias de turismo'],
+  ['avaliacao quinquenal','disposicoes transitorias'],
   ['ctn','5172','codigo tributario nacional'],
   ['crimes contra a ordem tributaria','8137','crimes tributarios'],
   ['abuso de autoridade','13869'],
@@ -8104,7 +8114,8 @@ const RX_MAT_ALIASES = [
   { ed: ['auditoria governamental','controle externo','controle interno'], tec: ['auditoria governamental','afo direito financeiro','auditoria privada'], sec: ['direito administrativo'] },
   { ed: ['direito constitucional'], tec: ['direito constitucional'], sec: ['direito tributario','direito administrativo'] },
   { ed: ['direito administrativo','licitacoes e contratos'], tec: ['direito administrativo'], sec: ['direito constitucional','afo direito financeiro','etica','ti - gestao e governanca','direito digital'] },
-  { ed: ['direito tributario','direito tributario avancado','direito tributario ii','reforma tributaria','processo tributario','direito processual tributario'], tec: ['direito tributario'], sec: ['legislacao tributaria federal','direito constitucional','direito economico','legislacao tributaria dos estados'] },
+  { ed: ['direito tributario','direito tributario avancado','direito tributario ii','processo tributario','direito processual tributario'], tec: ['direito tributario'], sec: ['legislacao tributaria federal','direito constitucional','direito economico','legislacao tributaria dos estados'] },
+  { ed: ['reforma tributaria'], tec: ['legislacao tributaria federal','direito tributario','direito constitucional'], sec: ['legislacao tributaria dos estados'] },
   { ed: ['legislacao tributaria estadual','legislacao tributaria avancada'], tec: ['legislacao tributaria dos estados'], sec: ['legislacao tributaria federal','direito tributario','legislacao tributaria dos municipios','direito constitucional','direito economico'] },
   { ed: ['legislacao tributaria federal','legislacao aduaneira','comercio exterior'], tec: ['legislacao tributaria federal'], sec: ['direito tributario'] },
   { ed: ['legislacao tributaria municipal'], tec: ['legislacao tributaria dos municipios'], sec: ['legislacao tributaria federal','direito tributario'] },
@@ -8263,7 +8274,9 @@ function rxScorePrepped(tp, cp) {
   return sc;
 }
 
-function rxBuildTecIdxFromMats(C, candMats) {
+const RX_REFORMA_TOPIC_RE = /\b(214|227|132|reforma tributaria|ibs|cbs|cgibs|imposto seletivo|comite gestor|cashback|cesta basica|split payment)\b/;
+
+function rxBuildTecIdxFromMats(C, candMats, topicFilter) {
   const all = [], tokMap = new Map(), lawMap = new Map(), synMap = new Map();
   const push = (map, k, item) => { let a = map.get(k); if (!a) { a = []; map.set(k, a); } a.push(item); };
   const addTokensFrom = (p, obj, seenT, seenL, seenS) => {
@@ -8278,6 +8291,7 @@ function rxBuildTecIdxFromMats(C, candMats) {
     const list = C.getTecPrepMat(candMats[i].nome);
     for (let j = 0; j < list.length; j++) {
       const obj = list[j];
+      if (topicFilter && !topicFilter(obj)) continue;
       all.push(obj);
       const seenT = new Set(), seenL = new Set(), seenS = new Set();
       addTokensFrom(obj.prep, obj, seenT, seenL, seenS);
@@ -8291,7 +8305,13 @@ function rxGetTecIndexForEdMat(edMat) {
   const C = rxEnsureCache();
   let idx = C.edTecIdx.get(edMat);
   if (idx) return idx;
-  idx = rxBuildTecIdxFromMats(C, rxTecMateriasPara(edMat));
+  const candMats = rxTecMateriasPara(edMat);
+  if (rxNorm(edMat).includes('reforma tributaria')) {
+    idx = rxBuildTecIdxFromMats(C, candMats, obj => RX_REFORMA_TOPIC_RE.test(obj.prep.norm) || (obj.ctxPrep && RX_REFORMA_TOPIC_RE.test(obj.ctxPrep.norm)));
+    if (!idx.all.length) idx = rxBuildTecIdxFromMats(C, candMats, null);
+  } else {
+    idx = rxBuildTecIdxFromMats(C, candMats, null);
+  }
   C.edTecIdx.set(edMat, idx);
   return idx;
 }
@@ -9486,7 +9506,7 @@ function rxRenderTopicList(edId, mat, items, crossEds, opts) {
       <div style="min-width:0">
         <div style="font-weight:600;line-height:1.35">${esc(it.texto)}</div>
         ${crossHtml}
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${chips.join('')}<button type="button" class="btn-mini" style="margin-top:4px;font-size:.7rem" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${idx})">🔗 Vincular aula/tópico</button></div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${chips.join('')}<button type="button" class="rx-link-icon" aria-label="Vincular aula ou tópico do TEC" ${dAttr} title="Associar este tópico do edital a uma aula do Diário ou assunto do TEC" onclick="rxOpenLinkModal(this.dataset.ed,this.dataset.m,${idx})">🔗</button></div>
       </div>
       <div style="text-align:center"><span class="pill ${c.cl.cls}">${esc(badgeTxt)}</span></div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
@@ -9548,6 +9568,7 @@ function rxOpenLinkModal(edId, mat, idx) {
   RX_LINK_CTX.diaOpts = diaAll;
   const html = `
     <div style="font-size:.82rem;color:var(--text-muted);margin-bottom:8px">Tópico do edital: <b style="color:var(--text-main)">${esc(it.texto)}</b></div>
+    <div style="font-size:.78rem;color:var(--text-muted);margin-bottom:10px">Use esta opção se quiser associar manualmente este tópico a uma aula do Diário ou a um assunto específico da sua planilha do TEC.</div>
     <div class="mode-sw" style="margin-bottom:10px">
       <button type="button" id="rxTabBtnDia" class="${RX_LINK_CTX.tab === 'dia' ? 'on' : ''}" onclick="rxLinkTab('dia')">📖 Aula do Diário (${diaAll.length})</button>
       <button type="button" id="rxTabBtnTec" class="${RX_LINK_CTX.tab === 'tec' ? 'on' : ''}" onclick="rxLinkTab('tec')">🌳 Tópico do TEC (${tecOpts.length})</button>
