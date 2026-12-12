@@ -1020,8 +1020,9 @@ html[data-mode=light] .card,html[data-mode=light] .page-head,html[data-mode=ligh
 .btn-primary,.btn-sec,.btn-danger,.btn-x,.tab-btn,.filter-btn,.btn-week,.forma-pill,.pm-preset,.chip,.q-btn,.fase-toggle button,.nav-arrow,.hamb{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .1s ease,box-shadow .16s ease}
 .btn-primary:active:not(:disabled),.btn-sec:active:not(:disabled),.btn-danger:active:not(:disabled),.tab-btn:active,.filter-btn:active,.btn-week:active,.forma-pill:active,.pm-preset:active,.chip:active,.q-btn:active{transform:scale(.975)}
 .btn-primary:hover:not(:disabled){box-shadow:0 4px 14px color-mix(in srgb,var(--primary) 28%,transparent)}
-.kpi-card,.ini-hab-card,.ini-week-box,.dr-sub{background:color-mix(in srgb,var(--text-main) 4.5%,var(--bg-card));border:1px solid color-mix(in srgb,var(--text-main) 6%,transparent);box-shadow:none}
-html[data-mode=light] .kpi-card,html[data-mode=light] .ini-hab-card,html[data-mode=light] .ini-week-box,html[data-mode=light] .dr-sub{background:color-mix(in srgb,var(--text-main) 3%,var(--bg-card));border-color:color-mix(in srgb,var(--text-main) 9%,transparent)}
+.kpi-card,.ini-hab-card,.ini-week-box{background:color-mix(in srgb,var(--text-main) 4.5%,var(--bg-card));border:1px solid color-mix(in srgb,var(--text-main) 6%,transparent);box-shadow:none}
+html[data-mode=light] .kpi-card,html[data-mode=light] .ini-hab-card,html[data-mode=light] .ini-week-box{background:color-mix(in srgb,var(--text-main) 3%,var(--bg-card));border-color:color-mix(in srgb,var(--text-main) 9%,transparent)}
+.dr-sub,.dr-foot{border-top-color:color-mix(in srgb,var(--text-main) 8%,transparent)}
 .btn-sec,.filter-btn,.pm-preset,.q-btn,.chip{background:color-mix(in srgb,var(--text-main) 5.5%,transparent);border:1px solid color-mix(in srgb,var(--text-main) 8%,transparent);font-weight:500}
 .btn-sec:hover,.filter-btn:hover,.pm-preset:hover,.q-btn:hover,.chip:hover{background:color-mix(in srgb,var(--text-main) 11%,transparent);border-color:color-mix(in srgb,var(--text-main) 14%,transparent);color:var(--text-main)}
 .filter-btn.active,.pm-preset.on,.chip.on{background:color-mix(in srgb,var(--text-main) 15%,transparent);border-color:color-mix(in srgb,var(--text-main) 20%,transparent);color:var(--text-main);font-weight:600}
@@ -1087,6 +1088,14 @@ main.page-enter>.container{animation:etPageIn .22s cubic-bezier(.22,1,.36,1)}
 .foco-foot{display:flex;flex-direction:column;align-items:center;gap:10px}
 .foco-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .foco-keys{font-size:.73rem;color:var(--text-muted);opacity:.78;text-align:center}
+.dr-mat-wrap{position:relative;display:flex;align-items:center}
+.dr-clr-btn{position:absolute;right:8px;width:24px;height:24px;border:none;border-radius:6px;background:transparent;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.82rem;line-height:1;transition:background-color .14s ease,color .14s ease}
+.dr-clr-btn:hover{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
+.dr-man-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.dr-man-box{display:flex;align-items:center;gap:6px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--r-sm);padding:2px 10px;transition:border-color .15s ease,box-shadow .15s ease}
+.dr-man-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 18%,transparent)}
+.dr-man-box input{border:none;background:transparent;color:var(--text-main);width:100%;min-width:0;padding:7px 0;font-size:.94rem;font-weight:600;text-align:right;outline:none;font-variant-numeric:tabular-nums}
+.dr-man-box span{font-size:.78rem;color:var(--text-muted);font-weight:600;flex:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
@@ -1290,12 +1299,12 @@ function pedirTrocaChave() {
 
 /* ================= ESTADO ================= */
 const KEY = 'estudo_total_v3';
-const FORMAS = ['PDF', 'Videoaula', 'Revisão Teórica', 'Questões', 'Avulso', 'Sólido'];
+const FORMAS = ['PDF', 'Videoaula', 'Revisão Teórica', 'Sólido', 'Avulso', 'Anki'];
 /* tipos em que Nº da aula e assunto são opcionais e NÃO entram na Revisão Checkpoint nem na Geral (só estatísticas) */
-const semAula = f => ['Avulso', 'Questões', 'Revisão Teórica', 'Sólido'].includes(f);
-/* Estudo Sólido: só para matérias que estão com fase "Sólido" no Ciclo de Estudos (fase Pré-edital) */
-function ehSolida(m) { if (S.fase === 'pos' || !m) return false; const r = S.controle.ciclo.rows.find(x => normA(x.materia) === normA(m)); return !!r && r.fase === 'Sólido'; }
-const formasPara = (m, atual) => FORMAS.filter(f => f !== 'Sólido' || atual === 'Sólido' || ehSolida(m));
+const semAula = f => ['Avulso', 'Anki', 'Questões', 'Revisão Teórica', 'Sólido'].includes(f);
+/* Estudo Sólido: verifica se a matéria está marcada como "Sólido" no Ciclo de Estudos */
+function ehSolida(m) { if (!m) return false; const r = S.controle.ciclo.rows.find(x => normA(x.materia) === normA(m)); return !!r && r.fase === 'Sólido'; }
+const formasPara = (m, atual) => atual === 'Questões' ? [...FORMAS, 'Questões'] : FORMAS;
 const SIT_AULA = ['Estudar', 'Revisar Checkpoint', 'Revisão Geral', 'Teoria ok'];
 /* o valor guardado continua 'Revisão Geral' (compatível com backups e sincronização); na tela a situação aparece como “Aguardando Revisão Geral” */
 const sitLbl = x => x === 'Revisão Geral' ? 'Aguardando Revisão Geral' : x;
@@ -1435,7 +1444,7 @@ function numAulaAssunto(m, nome) {
   for (const st of [S.fase === 'pos' ? S.pos : S.pre, S.fase === 'pos' ? S.pre : S.pos]) { const d = st.disc.find(x => normA(x.nome) === normA(m)); const a = d && d.aulas.find(x => x.t === 'a' && normA(x.nome) === k && isNum(x.n)); if (a) return +a.n; }
   const e = S.diario.filter(x => x.materia === m && normA(x.assunto) === k && parseAulaNum(x.aula) != null).pop(); return e ? parseAulaNum(e.aula) : '';
 }
-function nomeDaAula(m, n) { return assuntosMat(m).find(x => +numAulaAssunto(m, x) === +n) || ''; }
+function nomeDaAula(m, n) { if (n == null || n === '') return ''; return assuntosMat(m).find(x => { const an = numAulaAssunto(m, x); return an !== '' && +an === +n; }) || ''; }
 function nAssuntosFim() { return new Set(S.diario.filter(e => e.fim && normA(e.assunto)).map(e => normA(e.materia) + '|' + normA(e.assunto))).size; }
 function ensureMateria(m) { m = (m || '').trim(); if (m && !S.materias.some(x => x.toLowerCase() === m.toLowerCase())) S.materias.push(m); }
 const semAcento = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/\s+/g, ' ').trim();
@@ -1588,12 +1597,12 @@ function evolucao() {
   const pag = pgs.reduce((s, e) => s + num(e.pf) - num(e.pi), 0), pagPdf = pg.reduce((s, e) => s + num(e.pf) - num(e.pi), 0), pagMin = pg.reduce((s, e) => s + num(e.min), 0);
   const vmin = vd.reduce((s, e) => s + vmn(e), 0), vdMin = vd.reduce((s, e) => s + num(e.min), 0);
   const nVid = D.reduce((s, e) => s + (isNum(e.vi) && isNum(e.vf) && num(e.vf) >= num(e.vi) ? num(e.vf) - num(e.vi) + 1 : 0), 0);
-  const hPdf = minForma('PDF') / 60, hVid = minForma('Videoaula') / 60, hRev = minForma('Revisão Teórica') / 60, hQ = (minForma('Questões') + minForma('Sólido')) / 60, hAv = minForma('Avulso') / 60;
-  const tot = hPdf + hVid + hRev + hQ + hAv;
+  const hPdf = minForma('PDF') / 60, hVid = minForma('Videoaula') / 60, hRev = minForma('Revisão Teórica') / 60, hQ = (minForma('Questões') + minForma('Sólido')) / 60, hAv = minForma('Avulso') / 60, hAnki = minForma('Anki') / 60;
+  const tot = hPdf + hVid + hRev + hQ + hAv + hAnki;
   const mats = {};
   D.forEach(e => { const m = e.materia || '(sem matéria)'; const o = mats[m] || (mats[m] = { novo: 0, rev: 0, q: 0, av: 0 }); const h = num(e.min) / 60;
-    if (e.forma === 'PDF' || e.forma === 'Videoaula') o.novo += h; else if (e.forma === 'Revisão Teórica') o.rev += h; else if (e.forma === 'Questões' || e.forma === 'Sólido') o.q += h; else if (e.forma === 'Avulso') o.av += h; });
-  return { serie, pag, vmin, nVid, hPdf, hVid, hRev, hQ, hAv, tot, pctNovo: tot ? (hPdf + hVid) / tot : 0, pctRev: tot ? hRev / tot : 0, pctQ: tot ? hQ / tot : 0,
+    if (e.forma === 'PDF' || e.forma === 'Videoaula') o.novo += h; else if (e.forma === 'Revisão Teórica' || e.forma === 'Anki') o.rev += h; else if (e.forma === 'Questões' || e.forma === 'Sólido') o.q += h; else if (e.forma === 'Avulso') o.av += h; });
+  return { serie, pag, vmin, nVid, hPdf, hVid, hRev, hQ, hAv, hAnki, tot, pctNovo: tot ? (hPdf + hVid) / tot : 0, pctRev: tot ? (hRev + hAnki) / tot : 0, pctQ: tot ? hQ / tot : 0,
     pagH: pagMin ? pagPdf / (pagMin / 60) : 0, minH: vdMin ? vmin / (vdMin / 60) : 0, mats };
 }
 function questoesMat() {
@@ -1988,9 +1997,11 @@ function openHelpKey(key) {
     desempenho: ['📊 Como funciona o Desempenho', `
       <h4>Abas do painel</h4>
       <ul>
-        <li><b>Visão Geral:</b> resume seu ritmo recente (últimos 7 dias em horas e questões), sua constância nas últimas 14 semanas e seus destaques (sequência, melhor dia e médias).</li>
+        <li><b>Visão Geral:</b> resume seu ritmo recente (últimos 7 dias em horas e questões), sua constância nas últimas <b>20 semanas</b> e seus destaques (sequência, melhor dia e médias).</li>
         <li><b>Matérias e Assuntos:</b> mostra onde você está indo bem e onde precisa melhorar, ordenado do <b>pior % de acerto para o melhor</b>. Clique em qualquer linha da tabela para abrir o relatório detalhado da matéria.</li>
         <li><b>Evolução e Ritmo:</b> acompanha sua curva nas últimas 12 semanas ou 12 meses, horas acumuladas e a divisão entre Estudo Novo, Revisão e Questões.</li>
+        <li><b>Constância (Box Plot):</b> analisa a distribuição das suas horas semanais (mínimo, quartis, mediana e máximo), metas semanais e histórico recente.</li>
+        <li><b>Diagnóstico ET:</b> mostra o termômetro “Estou pronto para fazer provas?”, sua velocidade média em PDF/vídeo e pontos de atenção por matéria.</li>
       </ul>
       <h4>Filtros e fases</h4>
       <p>Use os botões no topo para trocar o período (<b>Hoje, 7 dias, 30 dias, Total</b>) e filtrar por uma ou mais matérias específicas.</p>
@@ -2001,12 +2012,16 @@ function openHelpKey(key) {
       <h4>💾 O que acontece ao salvar</h4>
       <p>Cada lançamento vai para o <b>Diário</b> e atualiza automaticamente suas horas no <b>Ciclo</b>, no <b>Edital</b>, na <b>Evolução</b>, no <b>Desempenho</b> e no <b>Relatório de Matérias</b>.</p>
       <ul>
-        <li><b>PDF e Videoaula:</b> exigem <b>Nº da aula</b> e <b>Aula/Assunto</b>. Quando você marca <b>Finalizado</b> (ao terminar a aula por completo), a aula vai para <i>“Revisar Checkpoint”</i> na planilha da matéria. A cada <b>4 aulas finalizadas</b>, libera um Checkpoint.</li>
-        <li><b>Avulso, Questões, Revisão Teórica e Sólido:</b> o Nº da aula e o assunto são opcionais e <b>não entram</b> nas revisões Checkpoint/Geral (mas contam normalmente nas horas, ciclo e estatísticas).</li>
-        <li><b>Estudo Sólido:</b> só aparece para matérias que já estão na fase <b>Sólido</b> no Ciclo de Estudos (após Teoria ok).</li>
+        <li><b>PDF e Videoaula:</b> exigem <b>Nº da aula</b> e <b>Aula/Assunto</b>. Ao digitar o <b>Nº da aula</b>, o assunto já vinculado em <i>Aulas/Assuntos por matéria</i> é preenchido automaticamente. Quando você marca <b>Finalizado</b> (ao terminar a aula por completo), a aula vai para <i>“Revisar Checkpoint”</i> na planilha da matéria. A cada <b>4 aulas finalizadas</b>, libera um Checkpoint.</li>
+        <li><b>Revisão Teórica, Sólido, Avulso e Anki:</b> o Nº da aula e o assunto são opcionais e <b>não entram</b> nas revisões Checkpoint/Geral (mas contam normalmente nas horas, ciclo e estatísticas).</li>
+        <li><b>Estudo Sólido:</b> fica sempre disponível e é selecionado automaticamente ao escolher uma matéria marcada como <b>Sólido</b> no Ciclo de Estudos.</li>
       </ul>
-      <h4>⏱️ Cronômetro e Pomodoro</h4>
-      <p>O cronômetro continua contando mesmo se você trocar de tela ou recarregar a página. No modo <b>Pomodoro</b>, um alarme toca ao terminar o tempo e pausa o cronômetro automaticamente.</p>`],
+      <h4>⏱️ Cronômetro, Pomodoro, Tempo Manual e Modo Foco</h4>
+      <p>O cronômetro continua contando mesmo se você trocar de tela ou recarregar a página, exibindo o tempo ao vivo na aba do navegador e mantendo a tela ativa (<i>Wake Lock</i>) enquanto estiver rodando. Para lançar manualmente, basta preencher os campos <b>Horas (h)</b> e <b>Minutos (min)</b> ou usar os atalhos (+15m, +30m, +1h). No modo <b>Pomodoro</b>, um alarme toca ao terminar o tempo e pausa o cronômetro automaticamente.</p>
+      <ul>
+        <li><b>⛶ Modo Foco:</b> abre uma visualização imersiva e sem distrações usando as cores do tema ativo. Atalhos: <code>F</code> abre o Modo Foco (ou alterna tela cheia quando já aberto), <code>Espaço</code> inicia/pausa dentro do Modo Foco e <code>Esc</code> fecha.</li>
+        <li><b>📌 Flutuar:</b> em navegadores compatíveis (Chrome/Edge), destaca uma mini-janela flutuante sobre outros sites, PDFs ou aplicativos durante o estudo.</li>
+      </ul>`],
     ciclo: ['🔁 Como funciona o Ciclo de Estudos', `
       <h4>Cálculo do tempo sugerido</h4>
       <p>As colunas verdes são calculadas automaticamente. O <b>Tempo sugerido</b> (mínimo de 1h) usa a proporção de dificuldade, extensão e fase de cada matéria multiplicada pelas suas horas semanais. Matérias em <b>Sólido</b> pesam 0,2 (20%) no cálculo.</p>
@@ -2016,9 +2031,10 @@ function openHelpKey(key) {
     selecao: ['📋 Como funciona a Seleção de Matérias', `
       <p>Compare até <b>5 editais</b> lado a lado para descobrir quais matérias mais se repetem e priorizar o que deve entrar primeiro no seu Ciclo de Estudos.</p>
       <ul>
-        <li>Você pode renomear cada coluna (ex: nome do concurso) e usar a opção <b>📋 Copiar</b> para reaproveitar a lista de outro edital.</li>
+        <li>Use <b>📚 Editais de Referência</b> (com filtro por área e busca) para preencher um slot vazio com editais-modelo, podendo renomear cada coluna, editar matérias ou usar <b>📋 Copiar</b>.</li>
         <li>As <b>cores de incidência</b> na direita destacam automaticamente as matérias mais frequentes (vermelho = maior incidência). Clique no nome de qualquer matéria para escolher outra cor manualmente.</li>
-        <li>Use o botão <b>Exportar maiores incidências para o Ciclo</b> para levar automaticamente as matérias que aparecem em 2 ou mais editais.</li>
+        <li>Alterne para <b>🕸️ Mapa de Conexões (Neural Graph)</b> no topo para visualizar em rede como os editais se cruzam (núcleo comum ao centro em verde; exclusivas nas bordas em roxo) e enviar matérias direto para o Ciclo.</li>
+        <li>Use o botão <b>⬆️ Exportar maiores incidências</b> para levar automaticamente ao Ciclo as matérias que aparecem em 2 ou mais editais.</li>
       </ul>
       <p>💡 Você também pode cadastrar as aulas/assuntos de cada matéria em <a href="#" onclick="closeHelp();setTab('controle','assuntos');return false" style="color:var(--accent)"><b>Aulas/Assuntos por matéria</b></a>.</p>`],
     assuntos: ['📚 Como funciona Aulas/Assuntos por matéria', `
@@ -2071,7 +2087,8 @@ function openHelpKey(key) {
         <li><b>Ordenar pelo Dossiê:</b> reordena a fila priorizando matérias da Zona Crítica (maior peso/risco e discursiva), mantendo você livre para personalizar.</li>
         <li><b>Tópico #1 prioritário:</b> se houver ementa cadastrada, cada card de Hoje mostra o tópico mais crítico para estudar com um clique.</li>
         <li><b>Termômetro Novo × Revisão:</b> na aba <i>Semana</i>, compara suas horas reais com a divisão definida na Estimativa de Tempo.</li>
-        <li><b>Modo Reta Final (≤ 21 dias):</b> sugere blocos de Ciclo de Erros e Revisão Teórica focados nos pontos críticos (pode ser desativado).</li>
+        <li><b>Modo Reta Final (≤ 21 dias):</b> sugere blocos de Ciclo de Erros e Revisão Teórica apenas para tópicos ainda <b>Não vistos</b> ou <b>Ruim/Vou mal</b> — ao marcar um tópico manualmente como <b>👁️ Visto</b>, <b>🟡 Bom</b> ou <b>🟢 Domínio</b> no Dossiê/Raio X, ele sai da fila.</li>
+        <li><b>Avisos minimizáveis:</b> os cards de <i>Semana parcial</i>, <i>Último mês para a prova</i> e o lembrete diário de <i>Microrrevisão</i> (10% iniciais na hora de estudar cada matéria) podem ser recolhidos clicando em <b>OK</b>.</li>
       </ul>
       <h4>🎯 Diretrizes recomendadas</h4>
       <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana e sem colocar matérias parecidas (“primos”) coladas no mesmo dia.</p>`],
@@ -2106,21 +2123,29 @@ function openHelpKey(key) {
       <p>Por segurança do Google, o acesso dura <b>1 hora</b>. Quando vence, no seu próximo clique o app renova sozinho (uma janelinha abre e fecha rápido). Se aparecer <b>“Precisa reconectar”</b>, o navegador bloqueou o pop-up: clique no ícone de pop-up na barra de endereço, escolha <b>Permitir sempre pop-ups</b> e clique em Reconectar.</p>
       <img src="${SY_IMG_POPUP}" alt="Exemplo de pop-up bloqueado no Chrome" style="max-width:100%;height:auto;border:1px solid var(--border);border-radius:10px;display:block;margin-top:8px">`],
     raiox: ['🧭 Como funciona o Raio X de Editais', `
+      <h4>📑 Abas do Raio X</h4>
+      <ul>
+        <li><b>Editais &amp; Ementas:</b> compare suas ementas verticalizadas lado a lado ou em tabela consolidada.</li>
+        <li><b>Árvore TEC (opcional):</b> navegue pelos assuntos importados do TEC com seus percentuais de acerto.</li>
+        <li><b>Prioridades:</b> ranking automático calculado por <b>Peso da matéria × Incidência × Déficit</b> (Diário/TEC).</li>
+        <li><b>🕸️ Mapa de Conexões (Neural Graph):</b> exibe em rede como os editais cadastrados em <i>Seleção de Matérias</i> se cruzam (núcleo comum em verde no centro e exclusivas em roxo nas bordas).</li>
+      </ul>
       <h4>👁️ Sem planilha do TEC (ou tópicos sem registro no TEC)</h4>
       <p>Como você registra estudos por <b>aula</b> (e não tópico por tópico), sem TEC o sistema não inventa porcentagem: ele deduz automaticamente se o tópico foi <b>Visto</b> cruzando a ementa com as aulas do Diário e com o <b>Sumário da Aula</b> (opcional, em <i>Controle › Aulas/Assuntos › 📑 Sumário</i>).</p>
       <ul>
-        <li>Tanto em <b>Editais &amp; Ementas</b> quanto direto na aba <b>Prioridades</b>, clique em <b>⬜ Visto?</b> para marcar como <b>👁️ Visto</b> e depois escolha <b>🔴 Ruim</b>, <b>🟡 Bom</b> ou <b>🟢 Domínio</b>.</li>
-        <li>Se você já domina um assunto que não tem registro no TEC, basta marcar <b>👁️ Visto → Domínio</b> para tirá-lo do topo das prioridades.</li>
+        <li>Tanto em <b>Editais &amp; Ementas</b> quanto em <b>Prioridades</b> e no <b>Dossiê</b>, clique no botão compacto de status (<b>⬜ Não visto ▾</b>) para escolher <b>👁️ Visto</b>, <b>🔴 Ruim</b>, <b>🟡 Bom</b> ou <b>🟢 Domínio</b>.</li>
+        <li>Ao marcar <b>👁️ Visto</b>, <b>🟡 Bom</b> ou <b>🟢 Domínio</b>, o tópico sai das filas de prioridade do Modo Reta Final; para voltar à avaliação automática do TEC (quando houver &ge;10Q), escolha <b>↺ TEC</b>.</li>
+        <li>Use o ícone discreto <b>🔗</b> abaixo do tópico quando quiser abrir o painel para vincular manualmente um assunto da ementa ao TEC ou ao Diário.</li>
       </ul>
-      <h4>★ Para que servem as Estrelinhas (1★ a 5★)?</h4>
-      <p>As estrelas são opcionais e representam a <b>incidência / importância daquele tópico na banca</b> (ex.: 5★ = despenca toda prova; 1★ = raro). Cada estrela aumenta o peso do tópico no ranking da aba <b>Prioridades</b> (+22% por estrela), empurrando os assuntos mais cobrados para o topo. Clique na mesma estrela novamente para zerar — e o valor sincroniza entre Árvore TEC, Editais e Prioridades.</p>
+      <h4>📊 Para que serve o botão Incidência?</h4>
+      <p>O botão <b>📊 Incidência</b> (que substituiu as antigas estrelas) marca o quanto a banca costuma cobrar aquele tópico e multiplica seu peso em <b>Prioridades</b>: <b>⬇️ Baixa (+22%)</b>, <b>➖ Normal (+66%)</b> ou <b>🔥 Alta (+110%)</b>. Clique novamente para alterar ou limpar — o valor sincroniza entre Árvore TEC, Editais, Prioridades e Dossiê.</p>
       <h4>📊 Com planilha do TEC Concursos (porcentagens reais)</h4>
-      <p>Ao subir sua planilha exportada em <i>TEC › Estatísticas › Desempenho › Exportar para Planilha</i>, entram as porcentagens reais por tópico:</p>
+      <p>Ao subir sua planilha exportada em <i>TEC › Estatísticas › Desempenho › Exportar para Planilha</i>, entram as porcentagens reais por tópico (incluindo questões inéditas ou sem banca associada, como Reforma Tributária):</p>
       <ul>
         <li><b>Menos de 10 questões:</b> <i>Não computado (&lt;10Q)</i>.</li>
         <li><b>Abaixo de 70%:</b> 🔴 <b>Vou mal</b> · <b>70–79,9%:</b> 🟡 <b>Médio</b> · <b>80–87,9%:</b> 🟢 <b>Muito bom</b> · <b>88–100%:</b> 🔵 <b>Dominado</b>.</li>
       </ul>
-      <p>Suas marcações manuais e estrelas são sempre preservadas quando você atualiza a planilha do TEC.</p>`],
+      <p>Suas marcações manuais, vínculos (🔗) e níveis de incidência são sempre preservados quando você atualiza a planilha do TEC.</p>`],
     finpos: ['🎯 Pós-edital: o que acontece ao iniciar e finalizar', `
       <h4>Ao iniciar o Pós-edital</h4>
       <ul>
@@ -2194,20 +2219,45 @@ function dsDias(n) { const out = [], t = todayISO(); for (let k = n - 1; k >= 0;
 function dsBars(days, kind) {
   const W = 560, H = 190, L = 30, B = 30, T = 14, bw = (W - L - 6) / days.length, val = x => kind === 'h' ? x.h : x.q, max = Math.max(...days.map(val), kind === 'h' ? 1 : 5);
   if (!days.some(x => val(x) > 0)) return '<div class="empty" style="padding:22px">Sem dados nos últimos 7 dias.</div>';
-  const Y = v => T + (H - T - B) * (1 - v / max), grid = [0, .5, 1].map(f => `<line x1="${L}" x2="${W - 4}" y1="${Y(max * f)}" y2="${Y(max * f)}" stroke="var(--border)" stroke-width=".6"/><text x="${L - 5}" y="${Y(max * f) + 3}" text-anchor="end">${fmt(max * f, kind === 'h' ? 1 : 0)}</text>`).join('');
-  const bars = days.map((x, i) => { const cx = L + i * bw + 6, w = bw - 12, isT = i === days.length - 1;
-    let b; if (kind === 'h') { const h = (H - T - B) * x.h / max; b = x.h ? `<rect x="${cx}" y="${H - B - h}" width="${w}" height="${h}" rx="3" fill="var(--info)"><title>${fmtH(x.h)}</title></rect><text x="${cx + w / 2}" y="${H - B - h - 4}" text-anchor="middle" style="font-weight:700">${fmtHM(x.h * 60)}</text>` : '';
-    } else { const ha = (H - T - B) * x.a / max, he = (H - T - B) * (x.q - x.a) / max; b = x.q ? `<rect x="${cx}" y="${H - B - ha}" width="${w}" height="${ha}" fill="var(--ok)" rx="2"><title>${x.a} acertos</title></rect><rect x="${cx}" y="${H - B - ha - he}" width="${w}" height="${he}" fill="#ef4444" rx="2"><title>${x.q - x.a} erros</title></rect><text x="${cx + w / 2}" y="${H - B - ha - he - 4}" text-anchor="middle" style="font-weight:700">${x.q}</text>${ha >= 13 ? `<text x="${cx + w / 2}" y="${H - B - ha / 2 + 4}" text-anchor="middle" style="font-weight:700;fill:#fff;font-size:11px">${x.a}</text>` : ''}${he >= 13 ? `<text x="${cx + w / 2}" y="${H - B - ha - he / 2 + 4}" text-anchor="middle" style="font-weight:700;fill:#fff;font-size:11px">${x.q - x.a}</text>` : ''}` : ''; }
-    return b + `<text x="${cx + w / 2}" y="${H - 11}" text-anchor="middle" style="${isT ? 'font-weight:800;fill:var(--text-main)' : ''}">${x.l}</text><text x="${cx + w / 2}" y="${H - 1}" text-anchor="middle" style="font-size:8px">${x.d.slice(8)}/${x.d.slice(5, 7)}</text>`; }).join('');
+  const Y = v => T + (H - T - B) * (1 - v / max), grid = [0, .5, 1].map(f => `<line x1="${L}" x2="${W - 4}" y1="${Y(max * f)}" y2="${Y(max * f)}" stroke="color-mix(in srgb,var(--text-main) 9%,transparent)" stroke-width=".8"/><text x="${L - 5}" y="${Y(max * f) + 3}" text-anchor="end">${fmt(max * f, kind === 'h' ? 1 : 0)}</text>`).join('');
+  const bars = days.map((x, i) => { const w = Math.min(34, bw - 18), cx = L + i * bw + (bw - w) / 2, isT = i === days.length - 1;
+    let b; if (kind === 'h') { const h = (H - T - B) * x.h / max, fill = isT ? 'var(--primary)' : 'color-mix(in srgb,var(--primary) 60%,var(--bg-card))'; b = x.h ? `<rect x="${cx}" y="${H - B - h}" width="${w}" height="${h}" rx="6" fill="${fill}"><title>${fmtH(x.h)}</title></rect><text x="${cx + w / 2}" y="${H - B - h - 5}" text-anchor="middle" style="font-weight:600">${fmtHM(x.h * 60)}</text>` : '';
+    } else { const ha = (H - T - B) * x.a / max, he = (H - T - B) * (x.q - x.a) / max; b = x.q ? `<rect x="${cx}" y="${H - B - ha}" width="${w}" height="${ha}" fill="var(--ok)" rx="3"><title>${x.a} acertos</title></rect><rect x="${cx}" y="${H - B - ha - he}" width="${w}" height="${he}" fill="#ef4444" rx="3"><title>${x.q - x.a} erros</title></rect><text x="${cx + w / 2}" y="${H - B - ha - he - 5}" text-anchor="middle" style="font-weight:600">${x.q}</text>${ha >= 13 ? `<text x="${cx + w / 2}" y="${H - B - ha / 2 + 4}" text-anchor="middle" style="font-weight:700;fill:#fff;font-size:11px">${x.a}</text>` : ''}${he >= 13 ? `<text x="${cx + w / 2}" y="${H - B - ha - he / 2 + 4}" text-anchor="middle" style="font-weight:700;fill:#fff;font-size:11px">${x.q - x.a}</text>` : ''}` : ''; }
+    return b + `<text x="${cx + w / 2}" y="${H - 11}" text-anchor="middle" style="${isT ? 'font-weight:700;fill:var(--text-main)' : ''}">${x.l}</text><text x="${cx + w / 2}" y="${H - 1}" text-anchor="middle" style="font-size:8px">${x.d.slice(8)}/${x.d.slice(5, 7)}</text>`; }).join('');
   return `<svg class="chart" viewBox="0 0 ${W} ${H}">${grid}${bars}</svg>`;
 }
-function dsHeat() {
-  const t = todayISO(), N = 14, dow = new Date(t + 'T00:00:00').getDay(), ini = addDaysISO(t, -(N * 7 - 1) - (6 - dow)), cols = [];
-  const by = {}; DIA().forEach(e => { if (e.data && dsOk(e)) by[e.data] = (by[e.data] || 0) + num(e.min); });
-  const mx = Math.max(60, ...Object.values(by));
-  for (let c = 0; c < N; c++) { let col = ''; for (let r = 0; r < 7; r++) { const d = addDaysISO(ini, c * 7 + r); if (d > t) { col += '<i class="hm-c off"></i>'; continue; } const m = by[d] || 0, lv = m ? Math.min(4, Math.ceil(m / mx * 4)) : 0; col += `<i class="hm-c l${lv}" title="${fmtDate(d)} — ${m ? fmtH(m / 60) : 'sem estudo'}"></i>`; } cols.push(`<div class="hm-col">${col}</div>`); }
-  return `<div class="hm"><div class="hm-lbl">${DS_DIA.map((x, i) => `<span>${i % 2 ? '' : x}</span>`).join('')}</div>${cols.join('')}</div><div class="hm-leg">menos <i class="hm-c l0"></i><i class="hm-c l1"></i><i class="hm-c l2"></i><i class="hm-c l3"></i><i class="hm-c l4"></i> mais</div>`;
+function buildHeatmapHtml(okFn) {
+  const WEEKS = 20, hj = todayISO(), endSun = addDaysISO(hj, 6 - dowIdx(hj)), iniMon = addDaysISO(endSun, -(WEEKS * 7 - 1));
+  const byDay = {};
+  DIA().forEach(e => {
+    if (!e.data || e.data < iniMon || e.data > endSun) return;
+    if (okFn && !okFn(e)) return;
+    if (!byDay[e.data]) byDay[e.data] = { min: 0, q: 0 };
+    byDay[e.data].min += num(e.min);
+    byDay[e.data].q += num(e.q);
+  });
+  const mNomes = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const dNames = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+  const mCells = [], cells = [];
+  let totMin = 0, ativos = 0, lastM = -1;
+  for (let w = 0; w < WEEKS; w++) {
+    const mon = addDaysISO(iniMon, w * 7);
+    const m = parseInt(mon.slice(5, 7), 10) - 1;
+    mCells.push(`<span>${m !== lastM ? mNomes[m] : ''}</span>`);
+    lastM = m;
+    for (let r = 0; r < 7; r++) {
+      const iso = addDaysISO(mon, r);
+      const st = byDay[iso];
+      const min = st ? st.min : 0, q = st ? st.q : 0;
+      if (min > 0) { totMin += min; ativos++; }
+      const lvl = min <= 0 ? 0 : min < 45 ? 1 : min < 120 ? 2 : min < 240 ? 3 : 4;
+      const tip = `${fmtDate(iso)} (${dNames[r]}) · ${min > 0 ? fmtH(min / 60) : '0 min'}${q > 0 ? ' · ' + q + 'Q' : ''}`;
+      cells.push(`<div class="hm-cell hm-${lvl}${iso === hj ? ' hm-today' : ''}" title="${tip}"></div>`);
+    }
+  }
+  return `<div class="hm-wrap"><div class="hm-inner"><div class="hm-days">${dNames.map(d => `<span>${d}</span>`).join('')}</div><div><div class="hm-months" style="grid-template-columns:repeat(${WEEKS},12px)">${mCells.join('')}</div><div class="hm-grid">${cells.join('')}</div></div></div></div><div class="hm-foot"><span><b>${ativos}</b> dia(s) ativo(s) · <b>${fmtH(totMin / 60)}</b> no período</span><span class="hm-leg"><span>Menos</span><i class="hm-cell hm-0"></i><i class="hm-cell hm-1"></i><i class="hm-cell hm-2"></i><i class="hm-cell hm-3"></i><i class="hm-cell hm-4"></i><span>Mais</span></span></div>`;
 }
+function dsHeat() { return buildHeatmapHtml(dsOk); }
 function dsInsights() {
   const by = {}, wd = [0, 0, 0, 0, 0, 0, 0], wn = [0, 0, 0, 0, 0, 0, 0]; DIA().forEach(e => { if (e.data && num(e.min) && dsOk(e)) by[e.data] = (by[e.data] || 0) + num(e.min); });
   const ds = Object.keys(by); if (!ds.length) return '<p class="hint">Registre estudos para ver seus melhores dias.</p>';
@@ -2673,7 +2723,7 @@ function pageDesempenho() {
 
   const tabGeral = `
     <div class="grid2"><div class="card"><h3>Horas por dia — últimos 7 dias</h3><div class="rel-chart">${dsBars(dsDias(7), 'h')}</div></div><div class="card"><h3>Questões por dia — últimos 7 dias <span class="legend" style="display:inline-flex;margin:0 0 0 8px"><span><i style="background:var(--ok)"></i>acertos</span><span><i style="background:#ef4444"></i>erros</span></span></h3><div class="rel-chart">${dsBars(dsDias(7), 'q')}</div></div></div>
-    <div class="grid2"><div class="card"><h3>Constância — últimas 14 semanas</h3>${dsHeat()}</div><div class="card"><h3>Destaques</h3>${dsInsights()}</div></div>`;
+    <div class="grid2"><div class="card"><h3>Constância — últimas 20 semanas</h3>${dsHeat()}</div><div class="card"><h3>Destaques</h3>${dsInsights()}</div></div>`;
 
   const tabMaterias = `
     <div class="card"><h3>Indicadores por matéria <small class="ds-sub">· ${perL} · pior % de acerto primeiro · clique para abrir o relatório</small></h3>
@@ -2684,7 +2734,7 @@ function pageDesempenho() {
 
   const tabEvolucao = `
     <div class="card"><div class="ds-evh"><h3 style="margin:0">Evolução no tempo</h3><div class="ds-evc"><div class="mode-sw">${[['h', 'Horas'], ['q', 'Questões'], ['p', '% acerto'], ['g', 'Páginas']].map(([k, l]) => `<button class="${(UI.dsEm || 'h') === k ? 'on' : ''}" onclick="UI.dsEm='${k}';render()">${l}</button>`).join('')}</div><div class="mode-sw">${[['sem', 'Semana'], ['mes', 'Mês']].map(([k, l]) => `<button class="${(UI.dsEg || 'mes') === k ? 'on' : ''}" onclick="UI.dsEg='${k}';render()">${l}</button>`).join('')}</div></div></div><div class="rel-chart">${barChart(dsEvoItems(), (UI.dsEm || 'h') === 'h' ? 'h' : (UI.dsEm === 'p' ? '%' : ''))}</div><div class="hint">Últimos 12 ${(UI.dsEg || 'mes') === 'sem' ? 'períodos de 7 dias' : 'meses'}. Acompanha o filtro de matérias.</div></div>
-    <div class="grid2"><div class="card"><h3>Horas acumuladas</h3>${lineChart(serie)}</div><div class="card"><h3>Distribuição do tempo</h3>${donut([{ l: 'Estudo novo', v: ev.hPdf + ev.hVid }, { l: 'Revisão', v: ev.hRev }, { l: 'Questões', v: ev.hQ }, { l: 'Avulso', v: ev.hAv }])}</div></div>
+    <div class="grid2"><div class="card"><h3>Horas acumuladas</h3>${lineChart(serie)}</div><div class="card"><h3>Distribuição do tempo</h3>${donut([{ l: 'Estudo novo', v: ev.hPdf + ev.hVid }, { l: 'Revisão', v: ev.hRev }, { l: 'Questões', v: ev.hQ }, { l: 'Avulso', v: ev.hAv }, ...(ev.hAnki > 0 ? [{ l: 'Anki', v: ev.hAnki }] : [])])}</div></div>
     <div class="card"><h3>Métricas de ritmo e consistência</h3><div class="ds-tiles" style="margin-bottom:0">${tiles}</div></div>`;
 
   const bodyTab = dtab === 'materias' ? tabMaterias : dtab === 'evolucao' ? tabEvolucao : dtab === 'boxplot' ? dsBoxPlot() : dtab === 'diag' ? dsDiagnostico() : tabGeral;
@@ -3093,11 +3143,33 @@ function ctlSelecao() {
   const u = uniqEditais(), inCiclo = new Set(S.controle.ciclo.rows.map(r => r.materia));
   const v = UI.selView || 'lista';
   const topBar = `<div class="ng-top"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div class="mode-sw" style="margin:0"><button class="${v === 'lista' ? 'on' : ''}" onclick="UI.selView='lista';render()">📋 Lista de Editais</button><button class="${v === 'grafo' ? 'on' : ''}" onclick="UI.selView='grafo';render()">🕸️ Mapa de Conexões (Neural Graph)</button></div>${v === 'lista' ? `<button type="button" class="${UI.refOpen ? 'btn-primary' : 'btn-sec'}" onclick="UI.refOpen=!UI.refOpen;render()">📚 Editais de Referência</button>` : ''}</div></div>`;
-  if (v === 'grafo') {
-    const hasEd = S.controle.editais.some(e => e.materias.some(m => String(m || '').trim()));
-    if (!hasEd) return `${topBar}<div class="card"><div class="empty" style="padding:30px">Preencha pelo menos um edital na <b>Lista de Editais</b> para gerar o mapa de conexões.</div></div>`;
-    const c = ngBuildData().counts, F = UI.ngForce;
-    return `${topBar}
+  if (v === 'grafo') return topBar + ngPanelHtml(false);
+  const refBox = UI.refOpen ? `<div class="card" style="margin-bottom:16px">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px">
+      <div><h3 style="margin:0">📚 Editais de Referência</h3><div class="mu" style="font-size:.8rem;margin-top:3px">Clique em um edital para preencher automaticamente o próximo slot vazio (depois você pode renomear, adicionar ou remover matérias).</div></div>
+      <button type="button" class="btn-sec" style="padding:5px 10px;font-size:.78rem;flex:none" onclick="UI.refOpen=false;render()">✕ Fechar</button>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap">${['Todos', 'Fiscal', 'Controle', 'Tribunais', 'Policial', 'Bancos & Adm'].map(a => `<button type="button" class="chip ${(UI.refArea || 'Todos') === a ? 'on' : ''}" onclick="UI.refArea='${a}';render()">${esc(a)}</button>`).join('')}</div>
+      <input class="cell" style="max-width:250px;min-width:180px" placeholder="🔎 Buscar edital ou matéria…" value="${esc(UI.refQ || '')}" oninput="refFilter(this.value)">
+    </div>
+    <div id="refGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:260px;overflow-y:auto">${refCardsHtml()}</div>
+    <div class="hint" style="margin-top:10px">ℹ️ <b>Aviso:</b> as listas acima são apenas <b>editais de referência</b> (baseados em certames anteriores). Confira sempre o edital oficial do seu concurso e ajuste as matérias por conta própria quando necessário.</div>
+  </div>` : '';
+  return `${topBar}${refBox}<div class="grid2" style="grid-template-columns:2fr 1fr;align-items:start"><div class="edital-grid">${S.controle.editais.map((e, i) => { const qtd = e.materias.filter(m => String(m || '').trim()).length; return `<div class="edital-col"><datalist id="dlEd${i}">${S.controle.editais.map((o, k) => k !== i && o.materias.some(Boolean) ? `<option value="📋 Copiar ${esc(o.nome || 'Edital ' + (k + 1))}">` : '').join('')}${uniqSorted(S.materias).map(m => `<option value="${esc(m)}">`).join('')}</datalist><div class="nm">${IN(`controle.editais.${i}.nome`)}<span class="cnt" style="flex-shrink:0;white-space:nowrap" title="${qtd} ${qtd === 1 ? 'matéria' : 'matérias'} neste edital">${qtd}</span>${qtd > 0 ? `<button type="button" class="btn-x" title="Limpar este edital" onclick="limparEdital(${i})">🗑️</button>` : ''}</div>
+    ${e.materias.map((m, j) => `<div class="it">${IN(`controle.editais.${i}.materias.${j}`, { list: 'dlEd' + i, h: 'edmat' })}<button class="btn-x" onclick="delEdMat(${i},${j})">✕</button></div>`).join('')}<button class="btn-sec" style="width:100%;margin-top:4px" onclick="addEdMat(${i})">➕ Matéria</button></div>`; }).join('')}</div>
+  <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><h3 style="margin:0">Matérias e ocorrências</h3><span class="cnt" style="white-space:nowrap" title="Total de matérias diferentes somando todos os editais">${u.length} ${u.length === 1 ? 'matéria' : 'matérias'}</span></div>${avisoPendentes()}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button class="btn-primary" onclick="exportarCiclo()">⬆️ Exportar maiores incidências</button>${Object.keys(S.controle.cores || {}).length ? '<button class="btn-sec" onclick="limparCores()" title="Remove as cores escolhidas manualmente">↺ Cores auto</button>' : ''}</div>
+  ${u.length ? u.map(([m, n]) => `<div class="uniq-row"><span class="cnt">${n}</span><span class="n"><span class="mat-nome mc-${corMat(m, n)}" data-m="${esc(m)}" onclick="toggleCor(this.dataset.m)">${esc(m)}</span>${UI.corOpen === m ? `<span class="cor-dots">${COR_OPC.map(([k, l]) => `<button class="cor-dot cd-${k} ${corMat(m, n) === k ? 'sel' : ''}" title="${l}" data-m="${esc(m)}" onclick="setCor(this.dataset.m,'${k}')"></button>`).join('')}${(S.controle.cores || {})[m] ? `<button class="cor-auto" title="Voltar à cor automática (pela incidência)" data-m="${esc(m)}" onclick="setCor(this.dataset.m,'auto')">↺</button>` : ''}</span>` : ''}</span>${inCiclo.has(m) ? `<button class="pill g" style="border:none;cursor:pointer" title="Clique para retirar do Ciclo" data-m="${esc(m)}" onclick="remCiclo(this.dataset.m)">✔ no ciclo ✕</button>` : `<button class="btn-mini" data-m="${esc(m)}" onclick="sendCiclo(this.dataset.m)">+ Ciclo</button>`}</div>`).join('') : '<div class="empty" style="padding:18px">Preencha as matérias dos editais.</div>'}</div></div>`;
+}
+function ngPanelHtml(fromRaiox) {
+  const hasEd = S.controle.editais.some(e => e.materias.some(m => String(m || '').trim()));
+  if (!hasEd) {
+    return `<div class="card"><div class="empty" style="padding:30px">${fromRaiox
+      ? `Preencha pelo menos um edital em <b>Controle de Estudos › Seleção de Matérias</b> para gerar o mapa de conexões.<div style="margin-top:12px"><button type="button" class="btn-primary" onclick="setTab('controle','selecao');UI.selView='lista';render()">📋 Ir para Seleção de Matérias</button></div>`
+      : `Preencha pelo menos um edital na <b>Lista de Editais</b> para gerar o mapa de conexões.`}</div></div>`;
+  }
+  const c = ngBuildData().counts, F = UI.ngForce;
+  return `
     <div class="bp-rule">💡 <b>Para que serve este mapa?</b> Ele mostra de forma visual como os seus editais se cruzam. As matérias em <b style="color:#10b981">verde</b> (puxadas para o centro) caem em vários editais — são o seu <b>núcleo duro</b>, ideais para priorizar primeiro. As em <b style="color:#a78bfa">roxo</b> (nas bordas) caem em apenas 1 edital e podem ficar para depois.</div>
     <div class="ng-layout">
       <div class="ng-wrap"><canvas id="ngCanvas" class="ng-canvas"></canvas>
@@ -3133,23 +3205,6 @@ function ctlSelecao() {
         <div class="ng-side-tip">Arraste os nós, use a roda do mouse para zoom e passe o mouse em um edital ou matéria para destacar suas conexões. Clique numa matéria para enviá-la ao Ciclo.</div>
       </div>
     </div>`;
-  }
-  const refBox = UI.refOpen ? `<div class="card" style="margin-bottom:16px">
-    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px">
-      <div><h3 style="margin:0">📚 Editais de Referência</h3><div class="mu" style="font-size:.8rem;margin-top:3px">Clique em um edital para preencher automaticamente o próximo slot vazio (depois você pode renomear, adicionar ou remover matérias).</div></div>
-      <button type="button" class="btn-sec" style="padding:5px 10px;font-size:.78rem;flex:none" onclick="UI.refOpen=false;render()">✕ Fechar</button>
-    </div>
-    <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px">
-      <div style="display:flex;gap:6px;flex-wrap:wrap">${['Todos', 'Fiscal', 'Controle', 'Tribunais', 'Policial', 'Bancos & Adm'].map(a => `<button type="button" class="chip ${(UI.refArea || 'Todos') === a ? 'on' : ''}" onclick="UI.refArea='${a}';render()">${esc(a)}</button>`).join('')}</div>
-      <input class="cell" style="max-width:250px;min-width:180px" placeholder="🔎 Buscar edital ou matéria…" value="${esc(UI.refQ || '')}" oninput="refFilter(this.value)">
-    </div>
-    <div id="refGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;max-height:260px;overflow-y:auto">${refCardsHtml()}</div>
-    <div class="hint" style="margin-top:10px">ℹ️ <b>Aviso:</b> as listas acima são apenas <b>editais de referência</b> (baseados em certames anteriores). Confira sempre o edital oficial do seu concurso e ajuste as matérias por conta própria quando necessário.</div>
-  </div>` : '';
-  return `${topBar}${refBox}<div class="grid2" style="grid-template-columns:2fr 1fr;align-items:start"><div class="edital-grid">${S.controle.editais.map((e, i) => { const qtd = e.materias.filter(m => String(m || '').trim()).length; return `<div class="edital-col"><datalist id="dlEd${i}">${S.controle.editais.map((o, k) => k !== i && o.materias.some(Boolean) ? `<option value="📋 Copiar ${esc(o.nome || 'Edital ' + (k + 1))}">` : '').join('')}${uniqSorted(S.materias).map(m => `<option value="${esc(m)}">`).join('')}</datalist><div class="nm">${IN(`controle.editais.${i}.nome`)}<span class="cnt" style="flex-shrink:0;white-space:nowrap" title="${qtd} ${qtd === 1 ? 'matéria' : 'matérias'} neste edital">${qtd}</span>${qtd > 0 ? `<button type="button" class="btn-x" title="Limpar este edital" onclick="limparEdital(${i})">🗑️</button>` : ''}</div>
-    ${e.materias.map((m, j) => `<div class="it">${IN(`controle.editais.${i}.materias.${j}`, { list: 'dlEd' + i, h: 'edmat' })}<button class="btn-x" onclick="delEdMat(${i},${j})">✕</button></div>`).join('')}<button class="btn-sec" style="width:100%;margin-top:4px" onclick="addEdMat(${i})">➕ Matéria</button></div>`; }).join('')}</div>
-  <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px"><h3 style="margin:0">Matérias e ocorrências</h3><span class="cnt" style="white-space:nowrap" title="Total de matérias diferentes somando todos os editais">${u.length} ${u.length === 1 ? 'matéria' : 'matérias'}</span></div>${avisoPendentes()}<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><button class="btn-primary" onclick="exportarCiclo()">⬆️ Exportar maiores incidências</button>${Object.keys(S.controle.cores || {}).length ? '<button class="btn-sec" onclick="limparCores()" title="Remove as cores escolhidas manualmente">↺ Cores auto</button>' : ''}</div>
-  ${u.length ? u.map(([m, n]) => `<div class="uniq-row"><span class="cnt">${n}</span><span class="n"><span class="mat-nome mc-${corMat(m, n)}" data-m="${esc(m)}" onclick="toggleCor(this.dataset.m)">${esc(m)}</span>${UI.corOpen === m ? `<span class="cor-dots">${COR_OPC.map(([k, l]) => `<button class="cor-dot cd-${k} ${corMat(m, n) === k ? 'sel' : ''}" title="${l}" data-m="${esc(m)}" onclick="setCor(this.dataset.m,'${k}')"></button>`).join('')}${(S.controle.cores || {})[m] ? `<button class="cor-auto" title="Voltar à cor automática (pela incidência)" data-m="${esc(m)}" onclick="setCor(this.dataset.m,'auto')">↺</button>` : ''}</span>` : ''}</span>${inCiclo.has(m) ? `<button class="pill g" style="border:none;cursor:pointer" title="Clique para retirar do Ciclo" data-m="${esc(m)}" onclick="remCiclo(this.dataset.m)">✔ no ciclo ✕</button>` : `<button class="btn-mini" data-m="${esc(m)}" onclick="sendCiclo(this.dataset.m)">+ Ciclo</button>`}</div>`).join('') : '<div class="empty" style="padding:18px">Preencha as matérias dos editais.</div>'}</div></div>`;
 }
 function setValP(path, val) { setP(path, val); save(); softRender(); }
 function toggleFaseCiclo(i) {
@@ -5047,6 +5102,8 @@ function estudarAula(m, an, nome) {
   DR.materia = canonMateria(m);
   DR.aula = an !== '' && an != null ? String(an) : '';
   DR.assunto = nome || '';
+  if (!DR.aula && !DR.assunto && ehSolida(DR.materia)) { DR.forma = 'Sólido'; DR.fim = false; }
+  else if (DR.forma === 'Sólido') DR.forma = 'PDF';
   drSave();
   nav('estudo');
 }
@@ -5242,7 +5299,9 @@ function render() {
   $('main').innerHTML = `<div class="topbar"><button class="hamb" onclick="document.body.classList.toggle('menu-open')">☰</button><b>${esc(S.plano.nome) || 'Meu Plano de Estudos'}</b></div>` + avBanner() + guiaBanner() + PAGES[UI.page]();
   if (UI.page === 'estudo') drHintUpdate();
   if (UI.page === 'plano' && $('mtTipo')) plMetaPrev();
-  if (UI.page === 'controle' && UI.tab.controle === 'selecao' && UI.selView === 'grafo') ngInit();
+  const ngActive = (UI.page === 'controle' && UI.tab.controle === 'selecao' && UI.selView === 'grafo')
+    || (UI.page === 'raiox' && UI.rxTab === 'grafo');
+  if (ngActive) ngInit();
   else ngStop();
   if (UI.page === 'raiox' && (UI.rxTab || 'editais') === 'tec' && UI.rxTecView === 'tree') rxtInit();
   else rxtStop();
@@ -5549,6 +5608,7 @@ function tmTick() {
     document.title = TITLE_DEF;
   }
   const m = $('drMinUse'); if (m) m.textContent = fmtHM(drMinutos(), false);
+  const ms = $('drMinSrc'); if (ms) ms.textContent = isNum(DR.minManual) && num(DR.minManual) > 0 ? '(tempo manual)' : '(do cronômetro)';
   focoUpdate();
   pipUpdate();
 }
@@ -5738,8 +5798,50 @@ const drMinutos = () => isNum(DR.minManual) ? num(DR.minManual) : Math.round(tmM
 
 /* ----- campos do formulário ----- */
 function drSet(k, v) {
+  const mPrev = k === 'materia' ? canonMateria(DR.materia) : '';
   DR[k] = v;
+  if (k === 'assunto') DR._autoAss = '';
+  if (k === 'materia') {
+    const cb = $('drMatClr'); if (cb) cb.style.display = String(v || '').trim() ? '' : 'none';
+    const mNew = canonMateria(v);
+    if (mNew && ehSolida(mNew) && DR.forma !== 'Sólido') { DR.forma = 'Sólido'; DR.fim = false; drSave(); render(); return; }
+    if (mPrev && ehSolida(mPrev) && (!mNew || !ehSolida(mNew)) && DR.forma === 'Sólido') { DR.forma = 'PDF'; drSave(); render(); return; }
+  }
+  if (k === 'aula' && !semAula(DR.forma)) {
+    const m = canonMateria(DR.materia), nn = parseAulaNum(v);
+    if (m && nn != null) {
+      const nm = nomeDaAula(m, nn);
+      if (nm && (!String(DR.assunto || '').trim() || DR.assunto === DR._autoAss)) {
+        DR.assunto = nm; DR._autoAss = nm;
+        const ai = $('drAssIn'); if (ai) ai.value = nm;
+      }
+    } else if (nn == null && DR._autoAss && DR.assunto === DR._autoAss) {
+      DR.assunto = ''; DR._autoAss = '';
+      const ai = $('drAssIn'); if (ai) ai.value = '';
+    }
+  }
   drSave(); if (['materia', 'aula', 'assunto'].includes(k)) drHintUpdate(); drLive(); tmTick();
+}
+function drClearMat() {
+  DR.materia = ''; DR.aula = ''; DR.assunto = ''; DR._autoAss = ''; DR.fim = false;
+  if (DR.forma === 'Sólido') DR.forma = 'PDF';
+  drSave(); render();
+  setTimeout(() => { const el = $('drMatIn'); if (el) el.focus(); }, 0);
+}
+function drSetManualHM(normalize) {
+  const hi = $('drManH'), mi = $('drManM'); if (!hi || !mi) return;
+  const hRaw = String(hi.value || '').trim(), mRaw = String(mi.value || '').trim();
+  if (hRaw === '' && mRaw === '') {
+    DR.minManual = '';
+  } else {
+    const h = Math.max(0, Math.floor(num(hRaw))), m = Math.max(0, Math.floor(num(mRaw)));
+    const tot = h * 60 + m;
+    DR.minManual = tot > 0 ? tot : '';
+    if (normalize && tot > 0) { hi.value = Math.floor(tot / 60); mi.value = tot % 60; }
+    else if (normalize && tot <= 0) { hi.value = ''; mi.value = ''; }
+  }
+  const cb = $('drManClr'); if (cb) cb.style.display = isNum(DR.minManual) && num(DR.minManual) > 0 ? '' : 'none';
+  drSave(); drLive(); tmTick();
 }
 function setForma(v) { DR.forma = v; if (semAula(v)) DR.fim = false; drSave(); render(); }
 function drSetTempo(k, el) { const m = parseHM(el.value); DR[k] = isNaN(m) ? '' : m; el.value = fmtHM(DR[k]); drSave(); drLive(); tmTick(); }
@@ -5751,7 +5853,7 @@ function drLive() {
 }
 function drEc(v) { DR.ec = DR.ec === v ? '' : v; drSave(); render(); }
 function parseAulaNum(a) { const m = String(a || '').match(/\d+/); return m ? parseInt(m[0]) : null; }
-const FORMA_ICO = { 'PDF': '📄', 'Videoaula': '🎬', 'Revisão Teórica': '🔁', 'Questões': '❓', 'Avulso': '🗂️', 'Sólido': '📘' };
+const FORMA_ICO = { 'PDF': '📄', 'Videoaula': '🎬', 'Revisão Teórica': '🔁', 'Questões': '❓', 'Avulso': '🗂️', 'Anki': '🃏', 'Sólido': '📘' };
 function drFormaPillsHtml(mat, atual) {
   return formasPara(mat, atual).map(x => `<button type="button" class="forma-pill ${x === atual ? 'on' : ''}" onclick="setForma('${x}')"><span>${FORMA_ICO[x] || '📖'}</span><span>${x}</span></button>`).join('');
 }
@@ -5771,7 +5873,7 @@ function drFimToggle() {
   confirmar(`Você terminou por completo a aula/assunto <b>${esc(DR.assunto.trim())}</b> (aula ${esc(String(parseAulaNum(DR.aula)))})?<br><br>Ela ficará com a situação <b>“Revisar Checkpoint”</b> e passará a contar para a sua <b>Revisão Checkpoint</b> (a cada ${CPN} aulas finalizadas).`, () => { drSet('fim', true); render(); }, 'Sim, terminei a aula', 'Finalizar aula/assunto?');
 }
 function drHintUpdate() {
-  const pills = $('drFormaPills'); if (pills) { const m0 = canonMateria(DR.materia); if (DR.forma === 'Sólido' && !ehSolida(m0)) { DR.forma = 'PDF'; drSave(); render(); toast('Tipo “Sólido” só vale para matérias com status Sólido. Voltou para PDF.'); return; } const op = formasPara(m0, DR.forma); if (pills.children.length !== op.length) pills.innerHTML = drFormaPillsHtml(m0, DR.forma); }
+  const pills = $('drFormaPills'); if (pills) { const m0 = canonMateria(DR.materia), op = formasPara(m0, DR.forma); if (pills.children.length !== op.length) pills.innerHTML = drFormaPillsHtml(m0, DR.forma); }
   const el = $('drHint'); if (!el) return; if (DR.forma === 'Sólido') { el.innerHTML = ''; return; } const m = canonMateria(DR.materia), sa = semAula(DR.forma); let h = '';
   const mr = $('drMicro'); if (mr) { const u = m ? S.diario.filter(e => e.materia === m && e.assunto && !e.taskId).sort((a, b) => (a.data || '').localeCompare(b.data || '')).pop() : null; mr.innerHTML = u ? `Última sessão de <b>${esc(m)}</b>: <b>${esc(u.assunto)}</b> (${fmtDate(u.data).slice(0, 5)}).` : ''; }
   const dl = $('dlAss'); if (dl) dl.innerHTML = m ? assuntosMat(m).map(x => `<option value="${esc(x)}">`).join('') : '';
@@ -5809,10 +5911,9 @@ function drFim(el) {
 }
 function saveEstudo() {
   const d = DR, materia = canonMateria(d.materia);
-  /* Questões e Avulso podem ser lançados sem matéria (questões variadas / estudo geral): entram nos totais gerais, só não vão para uma matéria específica */
-  if (!materia && d.forma !== 'Questões' && d.forma !== 'Avulso') { toast('Escolha a matéria. (Só os tipos “Questões” e “Avulso” podem ser registrados sem matéria.)'); return; }
+  /* Avulso e Anki (e legados Questões) podem ser lançados sem matéria: entram nos totais gerais */
+  if (!materia && !['Avulso', 'Anki', 'Questões'].includes(d.forma)) { toast('Escolha a matéria. (Só os tipos “Avulso” e “Anki” podem ser registrados sem matéria.)'); return; }
   const sol = d.forma === 'Sólido', sa = semAula(d.forma);
-  if (sol && !ehSolida(materia)) { d.forma = 'PDF'; drSave(); render(); toast('O tipo “Sólido” só pode ser usado em matérias com status Sólido (Ciclo de Estudos). Tipo voltou para PDF.'); return; }
   if (!sa && parseAulaNum(d.aula) == null) { toast('Preencha o Nº da aula (obrigatório) — ele liga o estudo à Revisão Checkpoint.'); return; }
   if (!sa && !d.assunto.trim()) { toast('Preencha o Aula/Assunto (obrigatório) — ele liga o estudo à Revisão Checkpoint.'); return; }
   const min = drMinutos(), q = num(d.ac) + num(d.er);
@@ -5831,12 +5932,12 @@ function saveEstudo() {
   if (cr) { fx.push('Ciclo (+' + fmt(min / 60, 1) + 'h)'); if (cr.status === 'Pendente') cr.status = 'Iniciada'; }
   const er = (S.fase === 'pos' && materia) ? S.pos.edital.rows.find(r => r.materia === materia) : null;
   if (er) { fx.push('Edital pós (+' + fmt(min / 60, 1) + 'h)'); if (er.status === 'Pendente') er.status = 'Iniciada'; }
-  if (!sa) fx.push(...aplicarNasPlanilhas(e, d, q)); else if (!sol && q > 0 && (parseAulaNum(e.aula) != null || e.assunto)) { const as = aulaDoRegistro(e, false); as.forEach(a => { a[d.pctCampo] = Math.round(num(d.ac) / q * 1000) / 10; }); fx.push(as.length ? `% de acerto da aula ${as[0].n} (${as[0][d.pctCampo]}%)` : 'fora das revisões Checkpoint/Geral'); } else fx.push(sol ? 'Estudo Sólido' : d.forma === 'Avulso' ? 'Estudo avulso (fora das revisões)' : 'fora das revisões Checkpoint/Geral');
+  if (!sa) fx.push(...aplicarNasPlanilhas(e, d, q)); else if (!sol && q > 0 && (parseAulaNum(e.aula) != null || e.assunto)) { const as = aulaDoRegistro(e, false); as.forEach(a => { a[d.pctCampo] = Math.round(num(d.ac) / q * 1000) / 10; }); fx.push(as.length ? `% de acerto da aula ${as[0].n} (${as[0][d.pctCampo]}%)` : 'fora das revisões Checkpoint/Geral'); } else fx.push(sol ? 'Estudo Sólido' : d.forma === 'Anki' ? 'Anki (fora das revisões)' : d.forma === 'Avulso' ? 'Estudo avulso (fora das revisões)' : 'fora das revisões Checkpoint/Geral');
   if (e.fim) fx.push('aula/assunto finalizado ✔');
   reconcileFim(); syncStatus();
   const keep = { chkRev: d.chkRev, chkAula: d.chkAula, pctCampo: d.pctCampo, pomo: Object.assign(dr0().pomo, { on: d.pomo.on, min: d.pomo.min }) };
   DR = Object.assign(dr0(), keep); drSave(); focoWakeSync(); save(); render(); tmTick(); focoWakeSync();
-  toast(`✅ Lançamento salvo: ${fmtHM(min, false)} de ${materia || 'questões sem matéria'}. Atualizado: ${fx.join(' · ')}.`);
+  toast(`✅ Lançamento salvo: ${fmtHM(min, false)} de ${materia || (d.forma === 'Anki' ? 'Anki sem matéria' : 'estudo sem matéria')}. Atualizado: ${fx.join(' · ')}.`);
 }
 function aplicarNasPlanilhas(e, d, q) {
   const fx = [], n0 = parseAulaNum(e.aula), nome = x => x === 'pre' ? 'Pré-edital' : 'Pós-edital';
@@ -5864,27 +5965,29 @@ function aplicarNasPlanilhas(e, d, q) {
 }
 
 /* ----- página ----- */
-const SA_INFO = { 'Avulso': ['🗂️', 'Estudo avulso', 'para estudar algo que não é de uma aula específica (leitura geral, lei seca, atualização…)'], 'Questões': ['❓', 'Questões', 'para resolver questões sem vincular a uma aula'], 'Revisão Teórica': ['🔁', 'Revisão teórica', 'para revisar conteúdo sem vincular a uma aula'] };
+const SA_INFO = { 'Avulso': ['🗂️', 'Estudo avulso', 'para estudar algo que não é de uma aula específica (leitura geral, lei seca, atualização…)'], 'Anki': ['🃏', 'Anki (Flashcards)', 'para registrar sessões de revisão ativa no Anki / flashcards'], 'Questões': ['❓', 'Questões', 'para resolver questões sem vincular a uma aula'], 'Revisão Teórica': ['🔁', 'Revisão teórica', 'para revisar conteúdo sem vincular a uma aula'] };
 const saBox = f => { const x = SA_INFO[f]; return x ? `<div class="match-hint ok" style="display:block">${x[0]} <b>${x[1]}</b> — ${x[2]}.<br>• <b>Nº da aula</b> e <b>Aula/Assunto</b> são <b>opcionais</b>.<br>• Este registro <b>não entra</b> na Revisão Checkpoint nem na Revisão Geral e <b>não finaliza</b> aula/assunto.<br>• Ele conta normalmente nas <b>horas, Ciclo, Edital, Evolução, Desempenho e Relatórios</b>.<br>• As <b>questões</b> feitas alimentam o <b>% de acerto</b> da aula (se você informar o Nº ou o assunto de uma aula que já existe na planilha).</div>` : ''; };
 function pageEstudo() {
-  const d = DR, sa = semAula(DR.forma) && !(DR.forma === 'Sólido'), sol = d.forma === 'Sólido' && ehSolida(canonMateria(d.materia)); if (d.forma === 'Sólido' && !sol) d.forma = 'PDF';
+  const d = DR; if (d.forma === 'Questões') d.forma = 'Sólido';
+  const sa = semAula(DR.forma) && !(DR.forma === 'Sólido'), sol = d.forma === 'Sólido';
   const today = todayISO(), hoje = S.diario.filter(e => e.data === today), minHoje = hoje.reduce((s, e) => s + num(e.min), 0);
   const ult = S.diario.map((e, i) => [e, i]).slice(-8).reverse(), on = d.t.run, q = num(d.ac) + num(d.er);
-  const inp = (k, o = {}) => `<input class="cell" type="${o.type || 'text'}" ${o.type === 'number' ? 'min="0" step="any"' : ''}${o.list ? ` list="${o.list === true ? 'dlMyMat' : o.list}"` : ''} value="${esc(d[k])}" placeholder="${esc(o.ph || '')}" oninput="drSet('${k}',this.value)">`;
+  const inp = (k, o = {}) => `<input ${o.id ? `id="${o.id}" ` : ''}class="cell" ${o.style ? `style="${o.style}" ` : ''}type="${o.type || 'text'}" ${o.type === 'number' ? 'min="0" step="any"' : ''}${o.list ? ` list="${o.list === true ? 'dlMyMat' : o.list}"` : ''} value="${esc(d[k])}" placeholder="${esc(o.ph || '')}" oninput="drSet('${k}',this.value)">`;
   const tin = (k, ph) => `<input class="cell tin" type="text" inputmode="numeric" maxlength="8" placeholder="${esc(ph || '00:00')}" value="${fmtHM(d[k])}" onchange="drSetTempo('${k}',this)">`;
+  const hasMan = isNum(d.minManual) && num(d.minManual) > 0, manH = hasMan ? Math.floor(num(d.minManual) / 60) : '', manM = hasMan ? Math.round(num(d.minManual) % 60) : '';
   const f = (l, h) => `<div class="form-group"><label>${l}</label>${h}</div>`;
   return `<div class="container">${head('Registrar estudo', 'Cronometre e lance sua sessão: atualiza automaticamente Diário, Ciclo, Desempenho e Revisões.', '', 'estudo')}
   <div class="micro-compact"><div>🧠 <b>Microrrevisão (10%):</b> revise o assunto anterior antes de avançar. <span id="drMicro" style="color:var(--text-muted)"></span></div></div>
   ${plHojeChips()}
   <div class="dr-grid">
     <div class="card"><h3>📖 Registrar sessão</h3>
-      ${f('Matéria', inp('materia', { list: true, ph: minhasMaterias().length ? 'Escolha uma matéria do seu edital' : 'Inclua matérias no Edital/Ciclo/planilhas' }) + ((d.forma === 'Questões' || d.forma === 'Avulso') ? '<div class="legend-calc" style="margin-top:4px">Opcional neste tipo: deixe em branco para questões variadas (entram nos totais gerais, não em uma matéria).</div>' : ''))}
+      ${f('Matéria', `<div class="dr-mat-wrap">${inp('materia', { id: 'drMatIn', style: 'padding-right:34px', list: true, ph: minhasMaterias().length ? 'Escolha uma matéria do seu edital' : 'Inclua matérias no Edital/Ciclo/planilhas' })}<button type="button" id="drMatClr" class="dr-clr-btn" title="Limpar matéria" style="${d.materia ? '' : 'display:none'}" onclick="drClearMat()">✕</button></div>` + ((d.forma === 'Avulso' || d.forma === 'Anki' || d.forma === 'Questões') ? '<div class="legend-calc" style="margin-top:4px">Opcional neste tipo: deixe em branco para estudo geral sem matéria específica.</div>' : ''))}
       ${sol ? f('Data', `<input class="cell" type="date" value="${esc(d.data || today)}" oninput="drSet('data',this.value)">`) : ''}
       ${sol ? '' : `
       <div class="form-row">${f(`Nº da aula ${sa ? '<span class="opt">(opcional)</span>' : '<span class="req">*</span><span class="qm" data-tip="Obrigatório: é o número que liga este estudo à Revisão Checkpoint (um bloco a cada 4 aulas finalizadas). Sem ele a aula não entra na revisão.">?</span>'}`, inp('aula', { type: 'number', ph: 'Ex: 3' }))}${f('Data', `<input class="cell" type="date" value="${esc(d.data || today)}" oninput="drSet('data',this.value)">`)}</div>
-      <div class="form-group"><label>Aula/Assunto ${sa ? '<span class="opt">(opcional)</span>' : '<span class="req">*</span><span class="qm" data-tip="Obrigatório: identifica a aula/assunto estudado e permite finalizá-la e integrá-la à Revisão Checkpoint.">?</span>'}</label>${inp('assunto', { list: 'dlAss', ph: 'Ex: Atos administrativos' })}<datalist id="dlAss"></datalist>${sa ? '' : `<div class="sw-box ${d.fim ? 'on' : ''}" role="switch" aria-checked="${!!d.fim}" tabindex="0" onclick="drFimToggle()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();drFimToggle()}"><div class="sw-txt"><span>${d.fim ? '✅ Aula finalizada' : 'Concluí esta aula inteira'}</span><small>Ao marcar, entra na contagem da Revisão Checkpoint</small></div><div class="sw-track"><div class="sw-thumb"></div></div></div>`}</div>
+      <div class="form-group"><label>Aula/Assunto ${sa ? '<span class="opt">(opcional)</span>' : '<span class="req">*</span><span class="qm" data-tip="Obrigatório: identifica a aula/assunto estudado e permite finalizá-la e integrá-la à Revisão Checkpoint.">?</span>'}</label>${inp('assunto', { id: 'drAssIn', list: 'dlAss', ph: 'Ex: Atos administrativos' })}<datalist id="dlAss"></datalist>${sa ? '' : `<div class="sw-box ${d.fim ? 'on' : ''}" role="switch" aria-checked="${!!d.fim}" tabindex="0" onclick="drFimToggle()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();drFimToggle()}"><div class="sw-txt"><span>${d.fim ? '✅ Aula finalizada' : 'Concluí esta aula inteira'}</span><small>Ao marcar, entra na contagem da Revisão Checkpoint</small></div><div class="sw-track"><div class="sw-thumb"></div></div></div>`}</div>
       `}
-      <div class="form-group"><label>Tipo de estudo</label><div class="forma-pills" id="drFormaPills">${drFormaPillsHtml(d.materia, d.forma)}</div></div>${sol ? '<div class="match-hint ok">📘 <b>Estudo Sólido</b>: informe só questões, tempo e observação.</div>' : (ehSolida(d.materia) ? '' : '<div class="legend-calc" style="margin-top:4px">O tipo <b>Sólido</b> só aparece para matérias com status Sólido (Teoria ok → “Passar para Sólido”).</div>')}${sa ? saBox(d.forma) : ''}
+      <div class="form-group"><label>Tipo de estudo</label><div class="forma-pills" id="drFormaPills">${drFormaPillsHtml(d.materia, d.forma)}</div></div>${sol ? '<div class="match-hint ok">📘 <b>Estudo Sólido</b>: informe só questões, tempo e observação.</div>' : ''}${sa ? saBox(d.forma) : ''}
       <div id="drHint"></div>
       ${d.forma === 'PDF' ? `<div class="dr-sub"><div class="dr-sub-h"><span>📄 Leitura (PDF)</span><span id="drPg" style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--accent)"></span></div><div class="form-row">${f('Página inicial', inp('pi', { type: 'number' }))}${f('Página final', inp('pf', { type: 'number' }))}</div></div>` : ''}
       ${d.forma === 'Videoaula' ? `<div class="dr-sub"><div class="dr-sub-h"><span>🎬 Videoaula</span><span id="drVd" style="font-weight:600;text-transform:none;letter-spacing:0;color:var(--accent)"></span></div><div class="form-row">${f('Nº inicial', inp('vi', { type: 'number' }))}${f('Nº final', inp('vf', { type: 'number' }))}</div>${f('Tempo de vídeo assistido (hh:mm, opcional)', tin('vmin', 'Para calcular seu ritmo'))}</div>` : ''}
@@ -5908,8 +6011,8 @@ function pageEstudo() {
       : `<div class="timer-disp ${on ? 'run' : ''}" id="tmDisp">${tmFmt(tmMs())}</div>
       <div class="head-actions" style="justify-content:center;margin:10px 0">${on ? '<button class="btn-primary btn-big" style="background:var(--warning)" onclick="tmPause()">⏸ Pausar</button>' : `<button class="btn-primary btn-big" onclick="tmStart()">▶ ${tmMs() > 0 ? 'Continuar' : 'Iniciar'}</button>`}<button class="btn-sec" onclick="tmReset()">↺ Zerar</button></div>`}
       <div class="head-actions" style="justify-content:center;gap:8px;margin-top:4px"><button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir Modo Foco sem distrações (atalho: F)" onclick="focoOpen()">⛶ Modo Foco</button>${'documentPictureInPicture' in window ? '<button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir mini-janela flutuante sempre no topo (por cima de PDFs e sites)" onclick="pipToggle()">📌 Flutuar</button>' : ''}</div>
-      <div class="form-group" style="text-align:left;margin-top:12px"><label>Ou informe o tempo manualmente (hh:mm) — substitui o cronômetro</label>${tin('minManual', 'Vazio = usa o cronômetro')}<div class="q-quick"><button type="button" class="q-btn" onclick="drAddTempoManual(15)">+15m</button><button type="button" class="q-btn" onclick="drAddTempoManual(30)">+30m</button><button type="button" class="q-btn" onclick="drAddTempoManual(60)">+1h</button>${isNum(d.minManual) && num(d.minManual) > 0 ? '<button type="button" class="q-btn neg" onclick="drAddTempoManual(0)">✕ Usar cronômetro</button>' : ''}</div></div>
-      <div class="legend-calc" style="margin:0">Tempo que será lançado: <b><span id="drMinUse">${fmtHM(drMinutos(), false)}</span></b> (hh:mm). Você pode salvar com o cronômetro rodando ou pausado.</div>
+      <div class="form-group" style="text-align:left;margin-top:12px"><label>Tempo manual <small class="mu">(opcional — substitui o cronômetro)</small></label><div class="dr-man-row"><label class="dr-man-box" title="Horas"><input id="drManH" type="number" min="0" max="24" step="1" inputmode="numeric" placeholder="0" value="${manH}" oninput="drSetManualHM(false)" onchange="drSetManualHM(true)"><span>h</span></label><label class="dr-man-box" title="Minutos"><input id="drManM" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="00" value="${manM}" oninput="drSetManualHM(false)" onchange="drSetManualHM(true)"><span>min</span></label></div><div class="q-quick"><button type="button" class="q-btn" onclick="drAddTempoManual(15)">+15m</button><button type="button" class="q-btn" onclick="drAddTempoManual(30)">+30m</button><button type="button" class="q-btn" onclick="drAddTempoManual(60)">+1h</button><button type="button" id="drManClr" class="q-btn neg" style="${hasMan ? '' : 'display:none'}" onclick="drAddTempoManual(0)">✕ Usar cronômetro</button></div></div>
+      <div class="legend-calc" style="margin:0">Tempo que será lançado: <b><span id="drMinUse">${fmtHM(drMinutos(), false)}</span></b> <span id="drMinSrc" class="mu">${hasMan ? '(tempo manual)' : '(do cronômetro)'}</span>. Você pode salvar com o cronômetro rodando ou pausado.</div>
     </div>
   </div>
   <div class="card"><h3>Hoje: ${fmtH(minHoje / 60)} em ${hoje.length} lançamento(s)</h3>${ult.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Data</th><th>Matéria</th><th>Aula / assunto</th><th>Tipo</th><th>Tempo</th><th>Questões</th><th></th></tr></thead><tbody>${ult.map(([e, i]) => `<tr><td>${fmtDate(e.data)}</td><td>${esc(e.materia)}</td><td>${esc([e.aula, e.assunto].filter(Boolean).join(' — '))}</td><td>${esc(e.forma)}</td><td class="calc">${fmtHM(e.min, false)}</td><td class="calc">${num(e.q) ? `${e.a}/${e.q}` : '—'}</td><td><button class="btn-x" onclick="delDiario(${i})">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty" style="padding:18px">Nenhum lançamento ainda. Selecione a matéria, inicie o cronômetro e estude!</div>'}</div></div>`;
@@ -5995,34 +6098,7 @@ function iniWkBars(w, maxH, hoje) {
   }).join('')}</div>`;
 }
 function iniHeatmap() {
-  const WEEKS = 20, hj = todayISO(), endSun = addDaysISO(hj, 6 - dowIdx(hj)), iniMon = addDaysISO(endSun, -(WEEKS * 7 - 1));
-  const byDay = {};
-  DIA().forEach(e => {
-    if (!e.data || e.data < iniMon || e.data > endSun) return;
-    if (!byDay[e.data]) byDay[e.data] = { min: 0, q: 0 };
-    byDay[e.data].min += num(e.min);
-    byDay[e.data].q += num(e.q);
-  });
-  const mNomes = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-  const dNames = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
-  const mCells = [], cells = [];
-  let totMin = 0, ativos = 0, lastM = -1;
-  for (let w = 0; w < WEEKS; w++) {
-    const mon = addDaysISO(iniMon, w * 7);
-    const m = parseInt(mon.slice(5, 7), 10) - 1;
-    mCells.push(`<span>${m !== lastM ? mNomes[m] : ''}</span>`);
-    lastM = m;
-    for (let r = 0; r < 7; r++) {
-      const iso = addDaysISO(mon, r);
-      const st = byDay[iso];
-      const min = st ? st.min : 0, q = st ? st.q : 0;
-      if (min > 0) { totMin += min; ativos++; }
-      const lvl = min <= 0 ? 0 : min < 45 ? 1 : min < 120 ? 2 : min < 240 ? 3 : 4;
-      const tip = `${fmtDate(iso)} (${dNames[r]}) · ${min > 0 ? fmtH(min / 60) : '0 min'}${q > 0 ? ' · ' + q + 'Q' : ''}`;
-      cells.push(`<div class="hm-cell hm-${lvl}${iso === hj ? ' hm-today' : ''}" title="${tip}"></div>`);
-    }
-  }
-  return `<div class="card"><h3>📅 Calendário de constância <small class="ds-sub">· últimas ${WEEKS} semanas</small></h3><div class="hm-wrap"><div class="hm-inner"><div class="hm-days">${dNames.map(d => `<span>${d}</span>`).join('')}</div><div><div class="hm-months" style="grid-template-columns:repeat(${WEEKS},12px)">${mCells.join('')}</div><div class="hm-grid">${cells.join('')}</div></div></div></div><div class="hm-foot"><span><b>${ativos}</b> dia(s) ativo(s) · <b>${fmtH(totMin / 60)}</b> no período</span><span class="hm-leg"><span>Menos</span><i class="hm-cell hm-0"></i><i class="hm-cell hm-1"></i><i class="hm-cell hm-2"></i><i class="hm-cell hm-3"></i><i class="hm-cell hm-4"></i><span>Mais</span></span></div></div>`;
+  return `<div class="card"><h3>📅 Calendário de constância <small class="ds-sub">· últimas 20 semanas</small></h3>${buildHeatmapHtml()}</div>`;
 }
 function pageInicio() {
   const w = semanaCalc(), ev = evolucao(), fr = fraseDoDia(), pm = progressoMat(), sm = semanaMats(w);
@@ -6358,7 +6434,14 @@ const plSemana = () => { const t = todayISO(), ini = semIni(t); return { t, ini,
 const plMin = m => fmtHM(Math.round(m)) || '0:00';
 const plHoras = min => fmtH(min / 60);
 
-function estudarMat(m) { DR.materia = canonMateria(m); drSave(); nav('estudo'); }
+function estudarMat(m) {
+  const cm = canonMateria(m);
+  DR.materia = cm;
+  if (ehSolida(cm)) { DR.forma = 'Sólido'; DR.fim = false; }
+  else if (DR.forma === 'Sólido') DR.forma = 'PDF';
+  drSave();
+  nav('estudo');
+}
 function goPlano(t) { UI.tab.plano = t || 'hoje'; nav('plano'); }
 function planGrupo() {
   return `<button class="nav-item ${UI.page === 'plano' ? 'active' : ''}" onclick="goPlano(UI.tab.plano || 'hoje')"><span class="ico">🗓️</span><span class="lbl">Planejamento</span></button>`;
@@ -9962,16 +10045,18 @@ function rxClearManualLinks() {
 /* ---------- Página Principal: 🧭 Raio X de Editais ---------- */
 UI.rxTab = 'editais'; UI.rxTecQ = ''; UI.rxTecMat = ''; UI.rxTecSt = 'all'; UI.rxTecView = 'list'; UI.rxTreeSort = 'az'; UI.rxTreeExp = {}; UI.rxTreeFull = false; UI.rxMatOpen = {}; UI.rxEdSel = ''; UI.rxEdMat = ''; UI.rxEdPasteOpen = false; UI.rxUniFilt = 'all'; UI.rxUniEds = []; UI.rxCmpEds = []; UI.rxCmpMat = ''; UI.rxCmpFilt = 'all'; UI.rxPrioEd = '__all__'; UI.rxPrioMat = ''; UI.rxPrioOnlyWeak = true; UI.rxPrioOnlyDisc = false;
 
+function rxTabGrafo() { return ngPanelHtml(true); }
 function pageRaiox() {
   if (UI.rxTab === 'comp') { UI.rxTab = 'editais'; UI.rxEdSel = '__all__'; UI.rxUniView = 'tbl'; }
   const t = UI.rxTab || 'editais';
   const rtabs = [
     ['editais', '📑 Editais & Ementas'],
     ['tec', '🌳 Árvore TEC (opcional)'],
-    ['prio', '🎯 Prioridades']
+    ['prio', '🎯 Prioridades'],
+    ['grafo', '🕸️ Mapa de Conexões']
   ];
-  const body = ({ tec: rxTabTec, editais: rxTabEditais, prio: rxTabPrio }[t] || rxTabEditais)();
-  return `<div class="container">${head('🧭 Raio X de Editais/Tópicos', 'Compare editais juntos (em cards ou tabela), acompanhe o que já foi Visto (Diário/Sumários) e, se importar o TEC, veja suas % reais por tópico.', '', 'raiox')}
+  const body = ({ tec: rxTabTec, editais: rxTabEditais, prio: rxTabPrio, grafo: rxTabGrafo }[t] || rxTabEditais)();
+  return `<div class="container">${head('🧭 Raio X de Editais/Tópicos', 'Compare editais juntos (em cards ou tabela), veja suas conexões no Mapa (Neural Graph), acompanhe o que já foi Visto (Diário/Sumários) e, se importar o TEC, veja suas % reais por tópico.', '', 'raiox')}
   <div class="ds-toolbar"><div class="ds-tabs">${rtabs.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="UI.rxTab='${k}';render()">${l}</button>`).join('')}</div></div>
   ${body}</div>`;
 }
