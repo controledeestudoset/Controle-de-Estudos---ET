@@ -1091,11 +1091,14 @@ main.page-enter>.container{animation:etPageIn .22s cubic-bezier(.22,1,.36,1)}
 .dr-mat-wrap{position:relative;display:flex;align-items:center}
 .dr-clr-btn{position:absolute;right:8px;width:24px;height:24px;border:none;border-radius:6px;background:transparent;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.82rem;line-height:1;transition:background-color .14s ease,color .14s ease}
 .dr-clr-btn:hover{background:color-mix(in srgb,var(--danger) 16%,transparent);color:var(--danger)}
-.dr-man-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.dr-man-box{display:flex;align-items:center;gap:6px;background:var(--bg-input);border:1px solid var(--border);border-radius:var(--r-sm);padding:2px 10px;transition:border-color .15s ease,box-shadow .15s ease}
-.dr-man-box:focus-within{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 18%,transparent)}
-.dr-man-box input{border:none;background:transparent;color:var(--text-main);width:100%;min-width:0;padding:7px 0;font-size:.94rem;font-weight:600;text-align:right;outline:none;font-variant-numeric:tabular-nums}
-.dr-man-box span{font-size:.78rem;color:var(--text-muted);font-weight:600;flex:none}
+.dr-man-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:14px;text-align:center}
+.dr-man-lbl{font-size:.74rem;color:var(--text-muted);font-weight:500;letter-spacing:.01em}
+.dr-man-pill{display:inline-flex;align-items:center;gap:2px;height:36px;padding:0 12px;border-radius:var(--r-sm);background:var(--bg-input);border:1px solid var(--border);transition:border-color .15s ease,box-shadow .15s ease}
+.dr-man-pill:focus-within{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 16%,transparent)}
+.dr-man-pill input{width:34px;border:none;background:transparent;color:var(--text-main);font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:.94rem;font-weight:700;text-align:center;padding:0;outline:none;appearance:textfield;-moz-appearance:textfield}
+.dr-man-pill input::-webkit-inner-spin-button,.dr-man-pill input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.dr-man-u{font-size:.72rem;color:var(--text-muted);font-weight:600;user-select:none}
+.dr-man-sep{color:var(--text-muted);opacity:.5;margin:0 4px;font-weight:700;user-select:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
@@ -1929,7 +1932,7 @@ function posFinalizarAsk() {
 }
 function posIniciarAsk() {
   const r = posResumo();
-  confirmar(`<b>Ativar o Pós-edital hoje (${fmtDate(todayISO())})?</b><br><br>Ao ativar:<br>• a fase passa para <b>Pós-edital</b> (o indicador no rodapé do menu muda);<br>• o <b>Desempenho</b> e as métricas passam a mostrar <b>somente o que você estudar a partir de hoje</b>;<br>• o Planejamento, o Controle e a Revisão Checkpoint passam a usar as matérias e aulas deste <b>Pós-edital</b> (hoje: ${r.mats} matéria(s) no Edital);<br>• o que você registrou antes <b>não é apagado</b>: volta a aparecer quando você finalizar o Pós-edital.`, () => { S.fase = 'pos'; S.pos.preparando = false; S.posIni = todayISO(); S.posIniTs = Date.now(); save(); nav('pos'); toast('🎯 Pós-edital ativado! Bons estudos!'); }, 'Sim, ativar Pós-edital', 'Ativar Pós-edital');
+  confirmar(`<b>Ativar o Pós-edital hoje (${fmtDate(todayISO())})?</b><br><br>Ao ativar:<br>• a fase passa para <b>Pós-edital</b> (o indicador no rodapé do menu muda);<br>• o <b>Desempenho</b> e as métricas passam a mostrar <b>somente o que você estudar a partir de hoje</b>;<br>• o Planejamento, o Controle e a Revisão Checkpoint passam a usar as matérias e aulas deste <b>Pós-edital</b> (hoje: ${r.mats} matéria(s) no Edital);<br>• o que você registrou antes <b>não é apagado</b>: volta a aparecer quando você finalizar o Pós-edital.`, () => { S.fase = 'pos'; S.pos.preparando = false; S.posIni = todayISO(); S.posIniTs = Date.now(); UI.tab.pos = posDefaultTab(); save(); nav('pos'); toast('🎯 Pós-edital ativado! Bons estudos!'); }, 'Sim, ativar Pós-edital', 'Ativar Pós-edital');
 }
 function pageFinPos() {
   const r = posResumo(), hist = S.posFim || [], pos = S.fase === 'pos';
@@ -1965,7 +1968,7 @@ function pageFinPos() {
 }
 function posSetIni(v) { S.posIni = v; S.posIniTs = 0; save(); render(); toast('Início do Pós-edital ajustado: vale a partir do começo do dia ' + fmtDate(v) + '.'); }
 /* ================= PÁGINAS ================= */
-const UI = { page: 'inicio', tab: { plano: 'hoje', controle: 'ciclo', pos: 'edital', pre: 'visao' }, week: 1, filter: 'all', revFilter: 'today', disc: { pre: 0, pos: 0 }, impKind: 'controle', diaFilter: '', diaOpen: {}, corOpen: null, impOpen: false, cfgOpen: false, ctlOpen: false, diaLimit: 150, mlFilter: '', focusFk: null,
+const UI = { page: 'inicio', tab: { plano: 'hoje', controle: 'ciclo', pos: '', pre: 'visao' }, week: 1, filter: 'all', revFilter: 'today', disc: { pre: 0, pos: 0 }, impKind: 'controle', diaFilter: '', diaOpen: {}, corOpen: null, impOpen: false, cfgOpen: false, ctlOpen: false, diaLimit: 150, mlFilter: '', focusFk: null,
   df: { materia: '', aula: '', forma: 'PDF', pi: '', pf: '', data: '', min: '', q: '', a: '', chkRev: true, chkAula: true, pctCampo: 'p1' } };
 const head = (t, sub, act, helpKey) => `<div class="page-head"><div><h2>${t}</h2>${sub ? `<p>${sub}</p>` : ''}</div><div class="head-actions">${act || ''}${helpKey ? `<button type="button" class="btn-help" onclick="openHelpKey('${helpKey}')">❓ Como funciona</button>` : ''}</div></div>`;
 
@@ -2128,7 +2131,7 @@ function openHelpKey(key) {
         <li><b>Editais &amp; Ementas:</b> compare suas ementas verticalizadas lado a lado ou em tabela consolidada.</li>
         <li><b>Árvore TEC (opcional):</b> navegue pelos assuntos importados do TEC com seus percentuais de acerto.</li>
         <li><b>Prioridades:</b> ranking automático calculado por <b>Peso da matéria × Incidência × Déficit</b> (Diário/TEC).</li>
-        <li><b>🕸️ Mapa de Conexões (Neural Graph):</b> exibe em rede como os editais cadastrados em <i>Seleção de Matérias</i> se cruzam (núcleo comum em verde no centro e exclusivas em roxo nas bordas).</li>
+        <li><b>🕸️ Mapa de Conexões (Neural Graph):</b> exibe em rede a correlação dos editais comparados aqui no próprio Raio X (núcleo comum ao centro em verde e exclusivas em roxo nas bordas), mostrando quantidade de tópicos e cobertura ao clicar em cada nó.</li>
       </ul>
       <h4>👁️ Sem planilha do TEC (ou tópicos sem registro no TEC)</h4>
       <p>Como você registra estudos por <b>aula</b> (e não tópico por tópico), sem TEC o sistema não inventa porcentagem: ele deduz automaticamente se o tópico foi <b>Visto</b> cruzando a ementa com as aulas do Diário e com o <b>Sumário da Aula</b> (opcional, em <i>Controle › Aulas/Assuntos › 📑 Sumário</i>).</p>
@@ -2849,19 +2852,84 @@ function ngExportPng() {
   a.click();
   toast('📸 Imagem do mapa exportada!');
 }
-function ngBuildData() {
+function rxNgEditaisSel() {
+  const all = rxAllEditais().filter(e => rxEdTopicCount(e) > 0);
+  if (!all.length) return { all, sel: [] };
+  const valid = new Set(all.map(e => e.id));
+  const ids = (UI.rxUniEds || []).filter(id => valid.has(id));
+  const useIds = ids.length ? ids : all.map(e => e.id);
+  return { all, sel: all.filter(e => useIds.includes(e.id)) };
+}
+function rxNgToggleEd(id) {
+  const { all, sel } = rxNgEditaisSel();
+  const cur = new Set(sel.map(e => e.id));
+  if (cur.has(id)) {
+    if (cur.size <= 1) { toast('Mantenha pelo menos 1 edital selecionado no mapa.'); return; }
+    cur.delete(id);
+  } else cur.add(id);
+  UI.rxUniEds = all.filter(e => cur.has(e.id)).map(e => e.id);
+  render();
+}
+function rxNgOpenMat(m) {
+  const { all } = rxNgEditaisSel();
+  UI.rxTab = 'editais';
+  UI.rxEdSel = all.length >= 2 ? '__all__' : (all[0]?.id || '');
+  UI.rxEdMat = m || '';
+  render();
+}
+function rxNgMatStats(nd) {
+  let tot = 0, vis = 0;
+  (nd.edTops || []).forEach(x => {
+    const ed = rxAllEditais().find(e => e.id === x.edId);
+    const arr = (ed && ed.materias && ed.materias[x.rawMat]) || [];
+    arr.forEach(it => {
+      tot++;
+      if (rxCorrelateTopic(x.rawMat, it).cl.k !== 'nv') vis++;
+    });
+  });
+  return { tot, vis };
+}
+function ngBuildData(mode) {
+  const mMode = mode || ((UI.page === 'raiox' && UI.rxTab === 'grafo') ? 'raiox' : 'selecao');
+  const isRx = mMode === 'raiox';
   const inCiclo = new Set(S.controle.ciclo.rows.map(r => r.materia));
   const edCols = ['#f59e0b', '#38bdf8', '#a855f7', '#ec4899', '#14b8a6'];
-  const editais = S.controle.editais.map((e, i) => ({
-    id: 'ed_' + i, idx: i, nome: (e.nome || '').trim() || ('Edital ' + (i + 1)),
-    mats: [...new Set(e.materias.map(m => String(m || '').trim()).filter(Boolean))],
-    col: edCols[i % edCols.length]
-  })).filter(e => e.mats.length > 0);
+  let editais = [];
   const matMap = {};
-  editais.forEach(e => e.mats.forEach(m => {
-    const o = matMap[m] || (matMap[m] = { id: 'm_' + m, nome: m, editais: [], inCiclo: inCiclo.has(m) });
-    o.editais.push(e);
-  }));
+  if (isRx) {
+    const { sel } = rxNgEditaisSel();
+    editais = sel.map((e, i) => {
+      const mats = Object.keys(e.materias || {}).filter(m => (e.materias[m] || []).length > 0);
+      return {
+        id: 'rxed_' + i, edId: e.id, idx: i,
+        nome: rxEdShortName(e.nome) || e.nome, fullNome: e.nome,
+        mats, topics: rxEdTopicCount(e), col: edCols[i % edCols.length]
+      };
+    }).filter(e => e.mats.length > 0);
+    editais.forEach((e, ei) => {
+      const orig = sel.find(x => x.id === e.edId);
+      e.mats.forEach(rawM => {
+        const cm = canonMateria(rawM), k = rxNorm(cm) || rxNorm(rawM);
+        const o = matMap[k] || (matMap[k] = { id: 'm_' + k, nome: cm || rawM, editais: [], edTops: [], totalTop: 0, inCiclo: inCiclo.has(cm) });
+        const nTop = ((orig && orig.materias && orig.materias[rawM]) || []).length;
+        o.totalTop += nTop;
+        if (!o.editais.some(x => x.id === e.id)) {
+          o.editais.push(e);
+          o.edTops.push({ edId: e.edId, nome: e.nome, rawMat: rawM, n: nTop });
+        }
+      });
+    });
+  } else {
+    editais = S.controle.editais.map((e, i) => ({
+      id: 'ed_' + i, idx: i, nome: (e.nome || '').trim() || ('Edital ' + (i + 1)),
+      mats: [...new Set(e.materias.map(m => String(m || '').trim()).filter(Boolean))],
+      col: edCols[i % edCols.length]
+    })).filter(e => e.mats.length > 0);
+    editais.forEach(e => e.mats.forEach(m => {
+      const o = matMap[m] || (matMap[m] = { id: 'm_' + m, nome: m, editais: [], inCiclo: inCiclo.has(m) });
+      o.editais.push(e);
+    }));
+  }
   const allMats = Object.values(matMap);
   const nEd = editais.length || 1;
   const coreCut = Math.min(3, Math.max(2, nEd));
@@ -2874,7 +2942,7 @@ function ngBuildData() {
   editais.forEach((e, i) => {
     const ang = (i / nEd) * Math.PI * 2 - Math.PI / 2;
     const rad = nEd === 1 ? 0 : 195;
-    const nd = { id: e.id, type: 'edital', label: e.nome, cnt: e.mats.length, r: 22, col: e.col, x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, vx: 0, vy: 0, editais: [e.nome], mats: e.mats };
+    const nd = { id: e.id, edId: e.edId || '', isRaiox: isRx, topics: e.topics || 0, type: 'edital', label: e.nome, cnt: e.mats.length, r: 22, col: e.col, x: Math.cos(ang) * rad, y: Math.sin(ang) * rad, vx: 0, vy: 0, editais: [e.nome], mats: e.mats };
     nodes.push(nd); byId[nd.id] = nd;
   });
   mats.forEach((m, i) => {
@@ -2886,7 +2954,7 @@ function ngBuildData() {
     const x = cx + Math.cos(ang) * spread, y = cy + Math.sin(ang) * spread;
     const cat = catOf(m);
     const col = cat === 'core' ? '#10b981' : cat === 'shared' ? '#38bdf8' : '#a78bfa';
-    const nd = { id: m.id, type: 'mat', cat, label: m.nome, cnt: m.editais.length, inCiclo: m.inCiclo, r: 7 + m.editais.length * 2.2, col, x, y, vx: 0, vy: 0, editais: m.editais.map(e => e.nome) };
+    const nd = { id: m.id, isRaiox: isRx, edTops: m.edTops || null, totalTop: m.totalTop || 0, type: 'mat', cat, label: m.nome, cnt: m.editais.length, inCiclo: m.inCiclo, r: 7 + m.editais.length * 2.2, col, x, y, vx: 0, vy: 0, editais: m.editais.map(e => e.nome) };
     nodes.push(nd); byId[nd.id] = nd;
     m.editais.forEach(e => { if (byId[e.id]) links.push({ a: byId[e.id], b: nd, col: e.col }); });
   });
@@ -2895,6 +2963,21 @@ function ngBuildData() {
 function ngShowInfo(nd) {
   const box = $('ngInfo'); if (!box) return;
   if (!nd) { box.classList.remove('on'); box.innerHTML = ''; return; }
+  if (nd.isRaiox) {
+    if (nd.type === 'edital') {
+      box.innerHTML = `<h4><span>🏛️ ${esc(nd.label)}</span><button class="btn-x" onclick="ngClearSel()">✕</button></h4>
+        <div style="color:var(--text-muted);margin-bottom:8px"><b>${nd.cnt}</b> matéria(s) · <b>${nd.topics}</b> tópicos na ementa.</div>
+        <button type="button" class="btn-primary" style="padding:5px 10px;font-size:.76rem" onclick="UI.rxTab='editais';UI.rxEdSel='${esc(nd.edId)}';UI.rxEdMat='';render()">📑 Abrir edital no Raio X</button>`;
+    } else {
+      const cov = rxNgMatStats(nd);
+      box.innerHTML = `<h4><span>📘 ${esc(nd.label)}</span><button class="btn-x" onclick="ngClearSel()">✕</button></h4>
+        <div style="color:var(--text-muted)">Em <b>${nd.cnt}</b> ${nd.cnt === 1 ? 'edital comparado' : 'editais comparados'} · <b>${cov.vis}/${cov.tot}</b> tópicos vistos:</div>
+        <div class="ng-info-tags">${(nd.edTops || []).map(x => `<span class="pill b">${esc(x.nome)} (${x.n})</span>`).join('')}</div>
+        <div style="margin-top:6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="btn-primary" style="padding:5px 10px;font-size:.76rem" data-m="${esc(nd.label)}" onclick="rxNgOpenMat(this.dataset.m)">🔎 Ver tópicos no Raio X</button></div>`;
+    }
+    box.classList.add('on');
+    return;
+  }
   if (nd.type === 'edital') {
     box.innerHTML = `<h4><span>🏛️ ${esc(nd.label)}</span><button class="btn-x" onclick="ngClearSel()">✕</button></h4>
       <div style="color:var(--text-muted);margin-bottom:6px"><b>${nd.cnt}</b> matéria(s) neste edital. Todas estão destacadas no mapa.</div>`;
@@ -3162,15 +3245,23 @@ function ctlSelecao() {
   ${u.length ? u.map(([m, n]) => `<div class="uniq-row"><span class="cnt">${n}</span><span class="n"><span class="mat-nome mc-${corMat(m, n)}" data-m="${esc(m)}" onclick="toggleCor(this.dataset.m)">${esc(m)}</span>${UI.corOpen === m ? `<span class="cor-dots">${COR_OPC.map(([k, l]) => `<button class="cor-dot cd-${k} ${corMat(m, n) === k ? 'sel' : ''}" title="${l}" data-m="${esc(m)}" onclick="setCor(this.dataset.m,'${k}')"></button>`).join('')}${(S.controle.cores || {})[m] ? `<button class="cor-auto" title="Voltar à cor automática (pela incidência)" data-m="${esc(m)}" onclick="setCor(this.dataset.m,'auto')">↺</button>` : ''}</span>` : ''}</span>${inCiclo.has(m) ? `<button class="pill g" style="border:none;cursor:pointer" title="Clique para retirar do Ciclo" data-m="${esc(m)}" onclick="remCiclo(this.dataset.m)">✔ no ciclo ✕</button>` : `<button class="btn-mini" data-m="${esc(m)}" onclick="sendCiclo(this.dataset.m)">+ Ciclo</button>`}</div>`).join('') : '<div class="empty" style="padding:18px">Preencha as matérias dos editais.</div>'}</div></div>`;
 }
 function ngPanelHtml(fromRaiox) {
-  const hasEd = S.controle.editais.some(e => e.materias.some(m => String(m || '').trim()));
-  if (!hasEd) {
-    return `<div class="card"><div class="empty" style="padding:30px">${fromRaiox
-      ? `Preencha pelo menos um edital em <b>Controle de Estudos › Seleção de Matérias</b> para gerar o mapa de conexões.<div style="margin-top:12px"><button type="button" class="btn-primary" onclick="setTab('controle','selecao');UI.selView='lista';render()">📋 Ir para Seleção de Matérias</button></div>`
-      : `Preencha pelo menos um edital na <b>Lista de Editais</b> para gerar o mapa de conexões.`}</div></div>`;
+  let rxBar = '';
+  if (fromRaiox) {
+    const { all, sel } = rxNgEditaisSel();
+    if (!all.length) {
+      return `<div class="card"><div class="empty" style="padding:30px">Adicione pelo menos um edital com ementa em <b>📑 Editais &amp; Ementas</b> para gerar o mapa de correlações do Raio X.<div style="margin-top:12px"><button type="button" class="btn-primary" onclick="UI.rxTab='editais';render()">📑 Ir para Editais &amp; Ementas</button></div></div></div>`;
+    }
+    if (all.length >= 2) {
+      const selSet = new Set(sel.map(e => e.id));
+      rxBar = `<div class="ds-filt" style="margin-bottom:10px"><span>Comparando no mapa:</span>${all.map(e => `<button type="button" class="chip ${selSet.has(e.id) ? 'on' : ''}" onclick="rxNgToggleEd('${esc(e.id)}')">${e.isPos ? '' : '📋 '}${esc(rxEdShortName(e.nome) || e.nome)}</button>`).join('')}</div>`;
+    }
+  } else {
+    const hasEd = S.controle.editais.some(e => e.materias.some(m => String(m || '').trim()));
+    if (!hasEd) return `<div class="card"><div class="empty" style="padding:30px">Preencha pelo menos um edital na <b>Lista de Editais</b> para gerar o mapa de conexões.</div></div>`;
   }
-  const c = ngBuildData().counts, F = UI.ngForce;
-  return `
-    <div class="bp-rule">💡 <b>Para que serve este mapa?</b> Ele mostra de forma visual como os seus editais se cruzam. As matérias em <b style="color:#10b981">verde</b> (puxadas para o centro) caem em vários editais — são o seu <b>núcleo duro</b>, ideais para priorizar primeiro. As em <b style="color:#a78bfa">roxo</b> (nas bordas) caem em apenas 1 edital e podem ficar para depois.</div>
+  const c = ngBuildData(fromRaiox ? 'raiox' : 'selecao').counts, F = UI.ngForce;
+  return `${rxBar}
+    <div class="bp-rule">💡 <b>Para que serve este mapa?</b> ${fromRaiox ? 'Ele correlaciona as matérias e ementas dos <b>editais comparados no Raio X</b>. O núcleo em <b style="color:#10b981">verde</b> cai em mais editais; as em <b style="color:#a78bfa">roxo</b> são exclusivas. Clique num nó para ver tópicos e cobertura.' : 'Ele mostra de forma visual como os seus editais se cruzam. As matérias em <b style="color:#10b981">verde</b> (puxadas para o centro) caem em vários editais — são o seu <b>núcleo duro</b>, ideais para priorizar primeiro. As em <b style="color:#a78bfa">roxo</b> (nas bordas) caem em apenas 1 edital e podem ficar para depois.'}</div>
     <div class="ng-layout">
       <div class="ng-wrap"><canvas id="ngCanvas" class="ng-canvas"></canvas>
         <div class="ng-ctrls"><button type="button" class="ng-cbtn" onclick="ngZoom(1.2)" title="Aproximar">＋</button><button type="button" class="ng-cbtn" onclick="ngZoom(0.82)" title="Afastar">－</button></div>
@@ -3202,7 +3293,7 @@ function ngPanelHtml(fromRaiox) {
           <button type="button" class="btn-sec" onclick="ngCenter()">🎯 Centralizar</button>
           <button type="button" class="btn-sec" onclick="ngExportPng()">📸 Exportar PNG</button>
         </div>
-        <div class="ng-side-tip">Arraste os nós, use a roda do mouse para zoom e passe o mouse em um edital ou matéria para destacar suas conexões. Clique numa matéria para enviá-la ao Ciclo.</div>
+        <div class="ng-side-tip">${fromRaiox ? 'Arraste os nós, use a roda do mouse para zoom e passe o mouse para destacar conexões. Clique numa matéria para ver tópicos e cobertura do Raio X.' : 'Arraste os nós, use a roda do mouse para zoom e passe o mouse em um edital ou matéria para destacar suas conexões. Clique numa matéria para enviá-la ao Ciclo.'}</div>
       </div>
     </div>`;
 }
@@ -3371,6 +3462,9 @@ function posRenameModal() {
   }, 'Salvar nome', '✏️ Nomear Pós-edital');
   setTimeout(() => { const i = $('posNmIn'); if (i) { i.focus(); i.select(); } }, 40);
 }
+function posDefaultTab() {
+  return (S.fase === 'pos' && S.pos && S.pos.edital && Array.isArray(S.pos.edital.rows) && S.pos.edital.rows.some(r => String(r.materia || '').trim())) ? 'visao' : 'edital';
+}
 function pagePos() {
   const ativo = S.fase === 'pos';
   const prep = !ativo && !!S.pos.preparando;
@@ -3388,7 +3482,8 @@ function pagePos() {
     ${hist.length ? `<div class="card"><h3>🗂️ Pós-editais já finalizados</h3>${hist.map(h => `<div class="pl-note">${h.nome ? `<b>${esc(h.nome)}</b> · ` : ''}${fmtDate(h.data)} — ${h.mats} matéria(s) e ${h.aulas} aula(s) transferidas para o Pré-edital.</div>`).join('')}</div>` : ''}
     </div>`;
   }
-  const t = UI.tab.pos;
+  const t = UI.tab.pos || posDefaultTab();
+  UI.tab.pos = t;
   const body = { edital: posEdital, estimativa: posEstimativa, visao: posDossie }[t]();
   const ptabs = [['edital', '📋 1. Edital'], ['estimativa', '⏱️ 2. Estimativa de Tempo'], ['visao', '🎯 3. Dossiê & Visão Geral']];
   const actBtn = ativo
@@ -5328,7 +5423,7 @@ function toggleCfg() { UI.cfgOpen = !UI.cfgOpen; renderSidebar(); }
 function clickImp() { if (UI.page === 'impexp' && UI.impOpen) { UI.impOpen = false; renderSidebar(); } else nav('importar'); }
 function toggleGrupo(p) { UI[GRP[p]] = !UI[GRP[p]]; renderSidebar(); }
 /* clique no nome do menu: se já está nele e aberto, recolhe; senão abre a página e expande */
-function clickGrupo(p) { if (UI.page === p && UI[GRP[p]]) { UI[GRP[p]] = false; renderSidebar(); document.body.classList.remove('menu-open'); return; } if (p === 'controle') goCtl(UI.tab.controle || 'diario'); else if (p === 'plano') goPlano(UI.tab.plano || 'hoje'); else if (p === 'pos') goPos(UI.tab.pos || 'edital'); else nav(p); }
+function clickGrupo(p) { if (UI.page === p && UI[GRP[p]]) { UI[GRP[p]] = false; renderSidebar(); document.body.classList.remove('menu-open'); return; } if (p === 'controle') goCtl(UI.tab.controle || 'diario'); else if (p === 'plano') goPlano(UI.tab.plano || 'hoje'); else if (p === 'pos') goPos(posDefaultTab()); else nav(p); }
 function setTab(k, t) { UI.tab[k] = t; if (k === 'pos') UI.edSel = -1; render(); animPage(); }
 /* Instruções e avisos: o AVISO (depois de lido) e o COMECE AQUI (depois de finalizado) ficam guardados aqui */
 function instrGrupo() {
@@ -6011,8 +6106,8 @@ function pageEstudo() {
       : `<div class="timer-disp ${on ? 'run' : ''}" id="tmDisp">${tmFmt(tmMs())}</div>
       <div class="head-actions" style="justify-content:center;margin:10px 0">${on ? '<button class="btn-primary btn-big" style="background:var(--warning)" onclick="tmPause()">⏸ Pausar</button>' : `<button class="btn-primary btn-big" onclick="tmStart()">▶ ${tmMs() > 0 ? 'Continuar' : 'Iniciar'}</button>`}<button class="btn-sec" onclick="tmReset()">↺ Zerar</button></div>`}
       <div class="head-actions" style="justify-content:center;gap:8px;margin-top:4px"><button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir Modo Foco sem distrações (atalho: F)" onclick="focoOpen()">⛶ Modo Foco</button>${'documentPictureInPicture' in window ? '<button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir mini-janela flutuante sempre no topo (por cima de PDFs e sites)" onclick="pipToggle()">📌 Flutuar</button>' : ''}</div>
-      <div class="form-group" style="text-align:left;margin-top:12px"><label>Tempo manual <small class="mu">(opcional — substitui o cronômetro)</small></label><div class="dr-man-row"><label class="dr-man-box" title="Horas"><input id="drManH" type="number" min="0" max="24" step="1" inputmode="numeric" placeholder="0" value="${manH}" oninput="drSetManualHM(false)" onchange="drSetManualHM(true)"><span>h</span></label><label class="dr-man-box" title="Minutos"><input id="drManM" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="00" value="${manM}" oninput="drSetManualHM(false)" onchange="drSetManualHM(true)"><span>min</span></label></div><div class="q-quick"><button type="button" class="q-btn" onclick="drAddTempoManual(15)">+15m</button><button type="button" class="q-btn" onclick="drAddTempoManual(30)">+30m</button><button type="button" class="q-btn" onclick="drAddTempoManual(60)">+1h</button><button type="button" id="drManClr" class="q-btn neg" style="${hasMan ? '' : 'display:none'}" onclick="drAddTempoManual(0)">✕ Usar cronômetro</button></div></div>
-      <div class="legend-calc" style="margin:0">Tempo que será lançado: <b><span id="drMinUse">${fmtHM(drMinutos(), false)}</span></b> <span id="drMinSrc" class="mu">${hasMan ? '(tempo manual)' : '(do cronômetro)'}</span>. Você pode salvar com o cronômetro rodando ou pausado.</div>
+      <div class="dr-man-wrap"><div class="dr-man-lbl">Tempo manual <span style="opacity:.7">(substitui o cronômetro)</span></div><div class="dr-man-pill"><input id="drManH" type="number" min="0" max="24" step="1" inputmode="numeric" placeholder="00" value="${manH}" title="Horas" oninput="drSetManualHM(false)" onchange="drSetManualHM(true)"><span class="dr-man-u">h</span><span class="dr-man-sep">:</span><input id="drManM" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="00" value="${manM}" title="Minutos" oninput="drSetManualHM(false)" onchange="drSetManualHM(true)"><span class="dr-man-u">min</span></div><div class="q-quick" style="justify-content:center;margin-top:0"><button type="button" class="q-btn" onclick="drAddTempoManual(15)">+15m</button><button type="button" class="q-btn" onclick="drAddTempoManual(30)">+30m</button><button type="button" class="q-btn" onclick="drAddTempoManual(60)">+1h</button><button type="button" id="drManClr" class="q-btn neg" style="${hasMan ? '' : 'display:none'}" onclick="drAddTempoManual(0)">✕ Usar cronômetro</button></div></div>
+      <div class="legend-calc" style="margin:6px 0 0">Tempo que será lançado: <b><span id="drMinUse">${fmtHM(drMinutos(), false)}</span></b> <span id="drMinSrc" class="mu">${hasMan ? '(tempo manual)' : '(do cronômetro)'}</span>.</div>
     </div>
   </div>
   <div class="card"><h3>Hoje: ${fmtH(minHoje / 60)} em ${hoje.length} lançamento(s)</h3>${ult.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Data</th><th>Matéria</th><th>Aula / assunto</th><th>Tipo</th><th>Tempo</th><th>Questões</th><th></th></tr></thead><tbody>${ult.map(([e, i]) => `<tr><td>${fmtDate(e.data)}</td><td>${esc(e.materia)}</td><td>${esc([e.aula, e.assunto].filter(Boolean).join(' — '))}</td><td>${esc(e.forma)}</td><td class="calc">${fmtHM(e.min, false)}</td><td class="calc">${num(e.q) ? `${e.a}/${e.q}` : '—'}</td><td><button class="btn-x" onclick="delDiario(${i})">✕</button></td></tr>`).join('')}</tbody></table></div>` : '<div class="empty" style="padding:18px">Nenhum lançamento ainda. Selecione a matéria, inicie o cronômetro e estude!</div>'}</div></div>`;
