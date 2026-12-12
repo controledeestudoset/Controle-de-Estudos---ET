@@ -1099,6 +1099,25 @@ main.page-enter>.container{animation:etPageIn .22s cubic-bezier(.22,1,.36,1)}
 .dr-man-pill input::-webkit-inner-spin-button,.dr-man-pill input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .dr-man-u{font-size:.72rem;color:var(--text-muted);font-weight:600;user-select:none}
 .dr-man-sep{color:var(--text-muted);opacity:.5;margin:0 4px;font-weight:700;user-select:none}
+select.cell,select.rx-st-sel{cursor:pointer}
+@supports (appearance:base-select){
+  select.cell,select.rx-st-sel{appearance:base-select;align-items:center;gap:6px}
+  select.cell::picker-icon,select.rx-st-sel::picker-icon{color:var(--text-muted);font-size:.72em;transition:transform .16s ease}
+  select.cell:open::picker-icon,select.rx-st-sel:open::picker-icon{transform:rotate(180deg)}
+  select.cell::picker(select),select.rx-st-sel::picker(select){appearance:base-select;background:var(--bg-card);color:var(--text-main);border:1px solid var(--border);border-radius:10px;padding:4px;margin-top:4px;box-shadow:0 12px 32px rgba(0,0,0,.45);max-height:260px;overflow-y:auto}
+  select.cell option,select.rx-st-sel option{padding:7px 10px;border-radius:7px;font-size:.84rem;color:var(--text-soft);cursor:pointer;display:flex;align-items:center;gap:8px;transition:background-color .12s ease,color .12s ease}
+  select.cell option:hover,select.rx-st-sel option:hover{background:color-mix(in srgb,var(--text-main) 7%,transparent);color:var(--text-main)}
+  select.cell option:checked,select.rx-st-sel option:checked{background:color-mix(in srgb,var(--primary) 15%,transparent);color:var(--primary);font-weight:600}
+  select.cell option::checkmark,select.rx-st-sel option::checkmark{color:var(--primary);font-size:.78em}
+}
+.dr-combo-wrap{position:relative}
+.dr-combo-pop{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:60;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:4px;max-height:228px;overflow-y:auto;box-shadow:0 12px 32px rgba(0,0,0,.45);display:none}
+.dr-combo-pop.open{display:block}
+.dr-combo-it{width:100%;border:none;background:transparent;color:var(--text-soft);text-align:left;padding:7px 10px;border-radius:7px;font-size:.84rem;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;transition:background-color .12s ease,color .12s ease}
+.dr-combo-it:hover,.dr-combo-it.hi{background:color-mix(in srgb,var(--text-main) 7%,transparent);color:var(--text-main)}
+.dr-combo-it.on{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary);font-weight:600}
+.dr-combo-tag{font-size:.68rem;font-weight:600;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info);flex:none}
+.dr-combo-empty{padding:9px 10px;font-size:.8rem;color:var(--text-muted);text-align:center}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
@@ -5708,7 +5727,7 @@ function tmTick() {
   pipUpdate();
 }
 setInterval(tmTick, 1000);
-function tmStart() { if (DR.t.run) return; DR.t.run = true; DR.t.start = Date.now(); drSave(); focoWakeSync(); render(); tmTick(); }
+function tmStart() { if (DR.t.run) return; DR.t.run = true; DR.t.start = Date.now(); pipAutoOpen(); drSave(); focoWakeSync(); render(); tmTick(); }
 function tmPause() { if (!DR.t.run) return; DR.t.acc += Date.now() - DR.t.start; DR.t.run = false; drSave(); focoWakeSync(); render(); tmTick(); }
 /* ----- Pomodoro: contagem regressiva que liga/pausa o cronômetro junto ----- */
 const pmTot = () => num(DR.pomo.min) * 60000;
@@ -5733,7 +5752,7 @@ function pomoStart() {
   if (!(num(p.min) > 0)) { toast('Defina a duração do pomodoro (minutos).'); return; }
   if (p.done || pmLeft() <= 0) { p.acc = 0; p.done = false; }
   p.run = true; p.start = Date.now(); if (!DR.t.run) { DR.t.run = true; DR.t.start = p.start; }
-  drSave(); focoWakeSync(); render(); tmTick();
+  pipAutoOpen(); drSave(); focoWakeSync(); render(); tmTick();
 }
 function pomoPause() { const p = DR.pomo; if (!p.run) return; const n = Date.now(); p.acc += n - p.start; p.run = false; if (DR.t.run) { DR.t.acc += n - DR.t.start; DR.t.run = false; } drSave(); focoWakeSync(); render(); tmTick(); }
 function pomoFim() {
@@ -5830,14 +5849,33 @@ function focoUpdate() {
   }
 }
 
+const PIP_AUTO_KEY = 'et_pip_auto_v1';
+function pipAutoOn() { try { return localStorage.getItem(PIP_AUTO_KEY) !== '0'; } catch (e) { return true; } }
+function pipAutoToggle() {
+  const next = !pipAutoOn();
+  try { localStorage.setItem(PIP_AUTO_KEY, next ? '1' : '0'); } catch (e) { }
+  render();
+  toast(next ? '📌 Flutuar automático ativado ao iniciar o cronômetro.' : '📌 Flutuar automático desativado.');
+}
+function pipAutoOpen() {
+  if (!pipAutoOn() || !('documentPictureInPicture' in window)) return;
+  if (PIP_WIN && !PIP_WIN.closed) return;
+  if ($('focoOverlay')?.classList.contains('open')) return;
+  pipOpenImpl().catch(() => {});
+}
 function pipToggle() {
   if (PIP_WIN && !PIP_WIN.closed) { PIP_WIN.close(); PIP_WIN = null; return; }
   if (!('documentPictureInPicture' in window)) { toast('Seu navegador não suporta mini-janela flutuante. Use Chrome ou Edge.'); return; }
   pipOpenImpl().catch(() => toast('Não foi possível abrir a mini-janela flutuante.'));
 }
 function pipOpenImpl() {
-  return window.documentPictureInPicture.requestWindow({ width: 300, height: 126 }).then(win => {
+  return window.documentPictureInPicture.requestWindow({ width: 280, height: 102 }).then(win => {
     PIP_WIN = win;
+    try {
+      const x = Math.max(0, (window.screen.availLeft || 0) + (window.screen.availWidth || screen.width) - 296);
+      const y = (window.screen.availTop || 0) + 12;
+      if (typeof win.moveTo === 'function') win.moveTo(x, y);
+    } catch (e) { }
     const cs = getComputedStyle(document.documentElement);
     const bg = cs.getPropertyValue('--bg-main').trim() || '#0b1120';
     const card = cs.getPropertyValue('--bg-card').trim() || '#1e293b';
@@ -5848,7 +5886,7 @@ function pipOpenImpl() {
     const acc = cs.getPropertyValue('--accent').trim() || '#38bdf8';
     const doc = win.document;
     doc.title = 'Cronômetro — ET';
-    doc.head.innerHTML = `<style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,sans-serif}body{background:${bg};color:${fg};height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;overflow:hidden;user-select:none}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:${mut}}.mat{font-weight:600;color:${fg};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}.mid{display:flex;align-items:center;justify-content:space-between;gap:10px}.tm{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em;line-height:1}.tm.run{color:${pri}}.btns{display:flex;align-items:center;gap:6px}button{border:1px solid rgba(148,163,184,.28);background:${card};color:${fg};border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}button.pri{background:${pri};color:${onP};border-color:transparent}.bar{height:3px;width:100%;border-radius:99px;background:rgba(148,163,184,.2);overflow:hidden}.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,${pri},${acc});transition:width .35s ease}</style>`;
+    doc.head.innerHTML = `<style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,sans-serif}body{background:${bg};color:${fg};height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:8px 12px;overflow:hidden;user-select:none}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:${mut}}.mat{font-weight:600;color:${fg};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:205px}.mid{display:flex;align-items:center;justify-content:space-between;gap:10px}.tm{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em;line-height:1}.tm.run{color:${pri}}.btns{display:flex;align-items:center;gap:6px}button{border:1px solid rgba(148,163,184,.28);background:${card};color:${fg};border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}button.pri{background:${pri};color:${onP};border-color:transparent}.bar{height:3px;width:100%;border-radius:99px;background:rgba(148,163,184,.2);overflow:hidden}.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,${pri},${acc});transition:width .35s ease}</style>`;
     doc.body.innerHTML = `<div class="top"><span class="mat" id="pm"></span><span id="ps"></span></div><div class="mid"><div class="tm" id="pt">00:00:00</div><div class="btns"><button type="button" class="pri" id="pb">▶</button><button type="button" id="pf" title="Voltar para o Modo Foco">⛶</button></div></div><div class="bar"><i id="pbar"></i></div>`;
     doc.getElementById('pb').addEventListener('click', () => focoToggleRun());
     doc.getElementById('pf').addEventListener('click', () => { try { window.focus(); } catch (e) { } focoOpen(); });
@@ -5922,6 +5960,65 @@ function drClearMat() {
   if (DR.forma === 'Sólido') DR.forma = 'PDF';
   drSave(); render();
   setTimeout(() => { const el = $('drMatIn'); if (el) el.focus(); }, 0);
+}
+const DR_CB_HI = { mat: -1, ass: -1 };
+function drComboItems(kind, q) {
+  const nq = semAcento(q || '');
+  const list = kind === 'mat' ? minhasMaterias() : assuntosMat(canonMateria(DR.materia));
+  return nq ? list.filter(x => semAcento(x).includes(nq)) : list;
+}
+function drComboRender(kind, open) {
+  const pop = $(kind === 'mat' ? 'drMatPop' : 'drAssPop');
+  const inp = $(kind === 'mat' ? 'drMatIn' : 'drAssIn');
+  if (!pop || !inp) return;
+  if (!open) { pop.classList.remove('open'); DR_CB_HI[kind] = -1; return; }
+  const q = String(inp.value || '').trim();
+  const items = drComboItems(kind, q);
+  if (!items.length) {
+    if (!q) { pop.classList.remove('open'); DR_CB_HI[kind] = -1; return; }
+    pop.innerHTML = `<div class="dr-combo-empty">Nenhum resultado para “${esc(q)}”</div>`;
+    pop.classList.add('open');
+    DR_CB_HI[kind] = -1;
+    return;
+  }
+  const cur = normA(kind === 'mat' ? canonMateria(DR.materia) : DR.assunto);
+  DR_CB_HI[kind] = q ? 0 : -1;
+  pop.innerHTML = items.map((x, idx) => {
+    const on = cur && normA(x) === cur, hi = idx === DR_CB_HI[kind];
+    const tag = kind === 'mat' && ehSolida(x) ? '<span class="dr-combo-tag">Sólido</span>' : '';
+    return `<button type="button" class="dr-combo-it${on ? ' on' : ''}${hi ? ' hi' : ''}" data-v="${esc(x)}" onmousedown="event.preventDefault();drComboPick('${kind}',this.dataset.v)"><span>${esc(x)}</span>${tag}</button>`;
+  }).join('');
+  pop.classList.add('open');
+}
+function drComboClose(kind) {
+  if (!kind || kind === 'mat') { const p = $('drMatPop'); if (p) p.classList.remove('open'); DR_CB_HI.mat = -1; }
+  if (!kind || kind === 'ass') { const p = $('drAssPop'); if (p) p.classList.remove('open'); DR_CB_HI.ass = -1; }
+}
+function drComboPick(kind, val) {
+  drComboClose(kind);
+  const inp = $(kind === 'mat' ? 'drMatIn' : 'drAssIn');
+  if (inp) inp.value = val;
+  drSet(kind === 'mat' ? 'materia' : 'assunto', val);
+}
+function drComboKey(kind, e) {
+  const pop = $(kind === 'mat' ? 'drMatPop' : 'drAssPop');
+  if (!pop || !pop.classList.contains('open')) {
+    if (e.key === 'ArrowDown') { e.preventDefault(); drComboRender(kind, true); }
+    return;
+  }
+  const btns = [...pop.querySelectorAll('.dr-combo-it')];
+  if (e.key === 'Escape') { e.preventDefault(); drComboClose(kind); return; }
+  if (!btns.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+    e.preventDefault();
+    const d = e.key === 'ArrowDown' ? 1 : -1;
+    DR_CB_HI[kind] = DR_CB_HI[kind] < 0 ? (d > 0 ? 0 : btns.length - 1) : (DR_CB_HI[kind] + d + btns.length) % btns.length;
+    btns.forEach((b, i) => b.classList.toggle('hi', i === DR_CB_HI[kind]));
+    btns[DR_CB_HI[kind]].scrollIntoView({ block: 'nearest' });
+  } else if (e.key === 'Enter' && DR_CB_HI[kind] >= 0 && btns[DR_CB_HI[kind]]) {
+    e.preventDefault();
+    drComboPick(kind, btns[DR_CB_HI[kind]].dataset.v);
+  }
 }
 function drSetManualHM(normalize) {
   const hi = $('drManH'), mi = $('drManM'); if (!hi || !mi) return;
@@ -6067,7 +6164,7 @@ function pageEstudo() {
   const sa = semAula(DR.forma) && !(DR.forma === 'Sólido'), sol = d.forma === 'Sólido';
   const today = todayISO(), hoje = S.diario.filter(e => e.data === today), minHoje = hoje.reduce((s, e) => s + num(e.min), 0);
   const ult = S.diario.map((e, i) => [e, i]).slice(-8).reverse(), on = d.t.run, q = num(d.ac) + num(d.er);
-  const inp = (k, o = {}) => `<input ${o.id ? `id="${o.id}" ` : ''}class="cell" ${o.style ? `style="${o.style}" ` : ''}type="${o.type || 'text'}" ${o.type === 'number' ? 'min="0" step="any"' : ''}${o.list ? ` list="${o.list === true ? 'dlMyMat' : o.list}"` : ''} value="${esc(d[k])}" placeholder="${esc(o.ph || '')}" oninput="drSet('${k}',this.value)">`;
+  const inp = (k, o = {}) => `<input ${o.id ? `id="${o.id}" ` : ''}class="cell" ${o.style ? `style="${o.style}" ` : ''}type="${o.type || 'text'}" ${o.type === 'number' ? 'min="0" step="any"' : ''}${o.list ? ` list="${o.list === true ? 'dlMyMat' : o.list}"` : ''}${o.combo ? ` autocomplete="off" onfocus="drComboRender('${o.combo}',true)" onblur="setTimeout(()=>drComboClose('${o.combo}'),120)" onkeydown="drComboKey('${o.combo}',event)"` : ''} value="${esc(d[k])}" placeholder="${esc(o.ph || '')}" oninput="drSet('${k}',this.value)${o.combo ? `;drComboRender('${o.combo}',true)` : ''}">`;
   const tin = (k, ph) => `<input class="cell tin" type="text" inputmode="numeric" maxlength="8" placeholder="${esc(ph || '00:00')}" value="${fmtHM(d[k])}" onchange="drSetTempo('${k}',this)">`;
   const hasMan = isNum(d.minManual) && num(d.minManual) > 0, manH = hasMan ? Math.floor(num(d.minManual) / 60) : '', manM = hasMan ? Math.round(num(d.minManual) % 60) : '';
   const f = (l, h) => `<div class="form-group"><label>${l}</label>${h}</div>`;
@@ -6076,11 +6173,11 @@ function pageEstudo() {
   ${plHojeChips()}
   <div class="dr-grid">
     <div class="card"><h3>📖 Registrar sessão</h3>
-      ${f('Matéria', `<div class="dr-mat-wrap">${inp('materia', { id: 'drMatIn', style: 'padding-right:34px', list: true, ph: minhasMaterias().length ? 'Escolha uma matéria do seu edital' : 'Inclua matérias no Edital/Ciclo/planilhas' })}<button type="button" id="drMatClr" class="dr-clr-btn" title="Limpar matéria" style="${d.materia ? '' : 'display:none'}" onclick="drClearMat()">✕</button></div>` + ((d.forma === 'Avulso' || d.forma === 'Anki' || d.forma === 'Questões') ? '<div class="legend-calc" style="margin-top:4px">Opcional neste tipo: deixe em branco para estudo geral sem matéria específica.</div>' : ''))}
+      ${f('Matéria', `<div class="dr-mat-wrap">${inp('materia', { id: 'drMatIn', style: 'padding-right:34px', combo: 'mat', ph: minhasMaterias().length ? 'Escolha uma matéria do seu edital' : 'Inclua matérias no Edital/Ciclo/planilhas' })}<button type="button" id="drMatClr" class="dr-clr-btn" title="Limpar matéria" style="${d.materia ? '' : 'display:none'}" onclick="drClearMat()">✕</button><div id="drMatPop" class="dr-combo-pop"></div></div>` + ((d.forma === 'Avulso' || d.forma === 'Anki' || d.forma === 'Questões') ? '<div class="legend-calc" style="margin-top:4px">Opcional neste tipo: deixe em branco para estudo geral sem matéria específica.</div>' : ''))}
       ${sol ? f('Data', `<input class="cell" type="date" value="${esc(d.data || today)}" oninput="drSet('data',this.value)">`) : ''}
       ${sol ? '' : `
       <div class="form-row">${f(`Nº da aula ${sa ? '<span class="opt">(opcional)</span>' : '<span class="req">*</span><span class="qm" data-tip="Obrigatório: é o número que liga este estudo à Revisão Checkpoint (um bloco a cada 4 aulas finalizadas). Sem ele a aula não entra na revisão.">?</span>'}`, inp('aula', { type: 'number', ph: 'Ex: 3' }))}${f('Data', `<input class="cell" type="date" value="${esc(d.data || today)}" oninput="drSet('data',this.value)">`)}</div>
-      <div class="form-group"><label>Aula/Assunto ${sa ? '<span class="opt">(opcional)</span>' : '<span class="req">*</span><span class="qm" data-tip="Obrigatório: identifica a aula/assunto estudado e permite finalizá-la e integrá-la à Revisão Checkpoint.">?</span>'}</label>${inp('assunto', { id: 'drAssIn', list: 'dlAss', ph: 'Ex: Atos administrativos' })}<datalist id="dlAss"></datalist>${sa ? '' : `<div class="sw-box ${d.fim ? 'on' : ''}" role="switch" aria-checked="${!!d.fim}" tabindex="0" onclick="drFimToggle()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();drFimToggle()}"><div class="sw-txt"><span>${d.fim ? '✅ Aula finalizada' : 'Concluí esta aula inteira'}</span><small>Ao marcar, entra na contagem da Revisão Checkpoint</small></div><div class="sw-track"><div class="sw-thumb"></div></div></div>`}</div>
+      <div class="form-group"><label>Aula/Assunto ${sa ? '<span class="opt">(opcional)</span>' : '<span class="req">*</span><span class="qm" data-tip="Obrigatório: identifica a aula/assunto estudado e permite finalizá-la e integrá-la à Revisão Checkpoint.">?</span>'}</label><div class="dr-combo-wrap">${inp('assunto', { id: 'drAssIn', combo: 'ass', ph: 'Ex: Atos administrativos' })}<div id="drAssPop" class="dr-combo-pop"></div></div>${sa ? '' : `<div class="sw-box ${d.fim ? 'on' : ''}" role="switch" aria-checked="${!!d.fim}" tabindex="0" onclick="drFimToggle()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();drFimToggle()}"><div class="sw-txt"><span>${d.fim ? '✅ Aula finalizada' : 'Concluí esta aula inteira'}</span><small>Ao marcar, entra na contagem da Revisão Checkpoint</small></div><div class="sw-track"><div class="sw-thumb"></div></div></div>`}</div>
       `}
       <div class="form-group"><label>Tipo de estudo</label><div class="forma-pills" id="drFormaPills">${drFormaPillsHtml(d.materia, d.forma)}</div></div>${sol ? '<div class="match-hint ok">📘 <b>Estudo Sólido</b>: informe só questões, tempo e observação.</div>' : ''}${sa ? saBox(d.forma) : ''}
       <div id="drHint"></div>
@@ -6105,7 +6202,7 @@ function pageEstudo() {
       <div class="head-actions" style="justify-content:center;margin:10px 0">${d.pomo.run ? '<button class="btn-primary btn-big" style="background:var(--warning)" onclick="pomoPause()">⏸ Pausar</button>' : `<button class="btn-primary btn-big" onclick="pomoStart()">▶ ${d.pomo.done ? 'Novo pomodoro' : d.pomo.acc ? 'Continuar' : 'Iniciar'}</button>`}<button class="btn-sec" onclick="pomoReset()">↺ Zerar</button><button class="btn-sec" title="Testar o som do alarme" onclick="alarme()">🔔</button></div>`
       : `<div class="timer-disp ${on ? 'run' : ''}" id="tmDisp">${tmFmt(tmMs())}</div>
       <div class="head-actions" style="justify-content:center;margin:10px 0">${on ? '<button class="btn-primary btn-big" style="background:var(--warning)" onclick="tmPause()">⏸ Pausar</button>' : `<button class="btn-primary btn-big" onclick="tmStart()">▶ ${tmMs() > 0 ? 'Continuar' : 'Iniciar'}</button>`}<button class="btn-sec" onclick="tmReset()">↺ Zerar</button></div>`}
-      <div class="head-actions" style="justify-content:center;gap:8px;margin-top:4px"><button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir Modo Foco sem distrações (atalho: F)" onclick="focoOpen()">⛶ Modo Foco</button>${'documentPictureInPicture' in window ? '<button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir mini-janela flutuante sempre no topo (por cima de PDFs e sites)" onclick="pipToggle()">📌 Flutuar</button>' : ''}</div>
+      <div class="head-actions" style="justify-content:center;gap:8px;margin-top:4px"><button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir Modo Foco sem distrações (atalho: F)" onclick="focoOpen()">⛶ Modo Foco</button>${'documentPictureInPicture' in window ? `<button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir mini-janela flutuante sempre no topo (por cima de PDFs e sites)" onclick="pipToggle()">📌 Flutuar</button><button type="button" class="btn-sec" style="font-size:.76rem;padding:5px 10px;${pipAutoOn() ? 'border-color:color-mix(in srgb,var(--primary) 55%,transparent);color:var(--primary)' : ''}" title="Abrir mini-janela flutuante automaticamente ao iniciar o cronômetro ou Pomodoro" onclick="pipAutoToggle()">${pipAutoOn() ? '⚡ Auto: ON' : '⚡ Auto: OFF'}</button>` : ''}</div>
       <div class="dr-man-wrap"><div class="dr-man-lbl">Tempo manual <span style="opacity:.7">(substitui o cronômetro)</span></div><div class="dr-man-pill"><input id="drManH" type="number" min="0" max="24" step="1" inputmode="numeric" placeholder="00" value="${manH}" title="Horas" oninput="drSetManualHM(false)" onchange="drSetManualHM(true)"><span class="dr-man-u">h</span><span class="dr-man-sep">:</span><input id="drManM" type="number" min="0" max="1440" step="1" inputmode="numeric" placeholder="00" value="${manM}" title="Minutos" oninput="drSetManualHM(false)" onchange="drSetManualHM(true)"><span class="dr-man-u">min</span></div><div class="q-quick" style="justify-content:center;margin-top:0"><button type="button" class="q-btn" onclick="drAddTempoManual(15)">+15m</button><button type="button" class="q-btn" onclick="drAddTempoManual(30)">+30m</button><button type="button" class="q-btn" onclick="drAddTempoManual(60)">+1h</button><button type="button" id="drManClr" class="q-btn neg" style="${hasMan ? '' : 'display:none'}" onclick="drAddTempoManual(0)">✕ Usar cronômetro</button></div></div>
       <div class="legend-calc" style="margin:6px 0 0">Tempo que será lançado: <b><span id="drMinUse">${fmtHM(drMinutos(), false)}</span></b> <span id="drMinSrc" class="mu">${hasMan ? '(tempo manual)' : '(do cronômetro)'}</span>.</div>
     </div>
