@@ -984,6 +984,50 @@ html[data-mode=light] .rx-cross-only{color:#b45309}
 .rx-ai-pre{margin-top:8px;background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:9px 11px;font-size:.74rem;line-height:1.45;white-space:pre-wrap;color:var(--text-soft);max-height:210px;overflow-y:auto;font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace}
 
 @media(max-width:920px){div:has(>.orb-grid.orb3){grid-template-columns:1fr!important}}
+
+/* ===== Polimento Visual, Fluidez & Modo Foco ===== */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent}
+.timer-disp,.kpi-value,.nav-badge,.pill,.calc,.cnt,.ini-week-big,.pm-sub,#tmSide,.foco-time{font-variant-numeric:tabular-nums}
+.card,.page-head,.kpi-card,.weeks-container,.progress-section,.meta-card,.ciclo-total{border-color:color-mix(in srgb,var(--text-main) 11%,transparent);box-shadow:0 2px 10px rgba(0,0,0,.14);transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease}
+html[data-mode=light] .card,html[data-mode=light] .page-head,html[data-mode=light] .kpi-card,html[data-mode=light] .weeks-container,html[data-mode=light] .progress-section,html[data-mode=light] .meta-card,html[data-mode=light] .ciclo-total{border-color:color-mix(in srgb,var(--text-main) 12%,transparent);box-shadow:0 1px 6px rgba(15,23,42,.06)}
+#sidebar{border-right-color:color-mix(in srgb,var(--text-main) 9%,transparent)}
+.brand,.side-foot{border-color:color-mix(in srgb,var(--text-main) 9%,transparent)}
+.btn-primary,.btn-sec,.btn-danger,.btn-x,.tab-btn,.filter-btn,.btn-week,.forma-pill,.pm-preset,.chip,.q-btn,.fase-toggle button,.nav-arrow,.hamb{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .1s ease,box-shadow .16s ease}
+.btn-primary:active:not(:disabled),.btn-sec:active:not(:disabled),.btn-danger:active:not(:disabled),.tab-btn:active,.filter-btn:active,.btn-week:active,.forma-pill:active,.pm-preset:active,.chip:active,.q-btn:active{transform:scale(.975)}
+.btn-primary:hover:not(:disabled){box-shadow:0 4px 14px color-mix(in srgb,var(--primary) 28%,transparent)}
+.nav-item{transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.nav-item.active{background:color-mix(in srgb,var(--accent) 13%,var(--bg-card));border-color:color-mix(in srgb,var(--accent) 48%,transparent)}
+.tab-btn.active{background:color-mix(in srgb,var(--accent) 16%,var(--bg-card));border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.modal-overlay{background:rgba(0,0,0,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.modal-content{border-color:color-mix(in srgb,var(--text-main) 14%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+@keyframes etModalIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+.modal-overlay.active .modal-content{animation:etModalIn .18s cubic-bezier(.22,1,.36,1)}
+
+#focoOverlay{position:fixed;inset:0;z-index:1100;display:none;flex-direction:column;justify-content:space-between;padding:max(22px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--primary) 12%,var(--bg-main)) 0%,var(--bg-main) 72%);color:var(--text-main);user-select:none}
+#focoOverlay.open{display:flex}
+#focoOverlay.idle{cursor:none}
+.foco-ui{transition:opacity .45s ease}
+#focoOverlay.idle .foco-ui{opacity:0;pointer-events:none}
+.foco-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foco-mat-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:color-mix(in srgb,var(--text-main) 7%,transparent);border:1px solid color-mix(in srgb,var(--text-main) 12%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:.86rem;font-weight:600;max-width:70vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.foco-mat-pill small{color:var(--text-muted);font-weight:500}
+.foco-top-btns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.foco-btn{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;background:color-mix(in srgb,var(--text-main) 7%,transparent);border:1px solid color-mix(in srgb,var(--text-main) 12%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--text-soft);font-size:.82rem;font-weight:600;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .1s ease}
+.foco-btn:hover{background:color-mix(in srgb,var(--text-main) 14%,transparent);color:var(--text-main);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.foco-btn:active{transform:scale(.97)}
+.foco-btn.primary{background:var(--primary);color:var(--on-primary);border-color:transparent;padding:10px 22px;font-size:.94rem}
+.foco-btn.primary:hover{background:var(--primary-dark);color:var(--on-hover,#fff);box-shadow:0 6px 20px color-mix(in srgb,var(--primary) 34%,transparent)}
+.foco-btn.warn{background:var(--warning);color:var(--on-primary);border-color:transparent;padding:10px 22px;font-size:.94rem}
+.foco-center{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;margin:auto 0}
+.foco-time{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:clamp(3.8rem,14vw,9rem);font-weight:700;letter-spacing:.03em;line-height:1;color:var(--text-main);transition:color .2s ease}
+.foco-time.run{color:var(--primary)}
+.foco-sub{font-size:.94rem;color:var(--text-muted);font-weight:500;letter-spacing:.02em;min-height:1.4em}
+.foco-bar{width:min(380px,78vw);height:5px;border-radius:999px;background:color-mix(in srgb,var(--text-main) 12%,transparent);overflow:hidden;margin-top:8px}
+.foco-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--primary),var(--accent));transition:width .35s ease}
+.foco-foot{display:flex;flex-direction:column;align-items:center;gap:10px}
+.foco-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.foco-keys{font-size:.73rem;color:var(--text-muted);opacity:.78;text-align:center}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
 <div id="lockScreen" class="lock-overlay" style="display:flex;">
@@ -1040,6 +1084,29 @@ html[data-mode=light] .rx-cross-only{color:#b45309}
   <div class="form-group"><label>Observação (opcional)</label><input class="cell" id="cpObs"></div>
   <button class="btn-primary" style="width:100%;justify-content:center" onclick="cpSalvar()">✔️ Marcar revisão como feita</button>
 </div></div>
+<div id="focoOverlay" role="dialog" aria-modal="true" aria-label="Modo Foco">
+  <div class="foco-top foco-ui">
+    <div class="foco-mat-pill"><span>🎯</span><span id="focoMat">Estudo livre</span><small id="focoAss"></small></div>
+    <div class="foco-top-btns">
+      <button type="button" class="foco-btn" id="focoPipBtn" style="display:none" title="Mini-janela flutuante sempre no topo" onclick="pipToggle()">📌 Flutuar</button>
+      <button type="button" class="foco-btn" title="Alternar tela cheia (F)" onclick="focoFullscreen()">⛶ Tela cheia</button>
+      <button type="button" class="foco-btn" title="Voltar ao Controle de Estudos (Esc)" onclick="focoClose()">✕ Sair</button>
+    </div>
+  </div>
+  <div class="foco-center">
+    <div class="foco-time" id="focoTime">00:00:00</div>
+    <div class="foco-sub" id="focoSub">Pronto</div>
+    <div class="foco-bar" id="focoBarWrap" style="display:none"><div class="foco-bar-fill" id="focoBarFill"></div></div>
+  </div>
+  <div class="foco-foot foco-ui">
+    <div class="foco-actions">
+      <button type="button" class="foco-btn primary" id="focoPlayBtn" onclick="focoToggleRun()">▶ Iniciar</button>
+      <button type="button" class="foco-btn" onclick="focoReset()">↺ Zerar</button>
+      <button type="button" class="foco-btn" onclick="focoSalvar()">💾 Salvar sessão</button>
+    </div>
+    <div class="foco-keys">Atalhos: Espaço (iniciar/pausar) · F (tela cheia) · Esc (sair)</div>
+  </div>
+</div>
 <script>
 'use strict';
 /* ================= CONTROLE DE ACESSO (CHAVES INDIVIDUAIS) ================= */
@@ -5393,7 +5460,7 @@ document.addEventListener('dragover', e => { const d = e.target.closest && e.tar
 document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('.drop'); if (d) d.classList.remove('over'); });
 document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('.drop'); if (d) { e.preventDefault(); d.classList.remove('over'); if (e.dataTransfer.files[0]) impFile(d.dataset.kind, e.dataTransfer.files[0]); } });
 
-window.addEventListener('DOMContentLoaded', () => { initAcesso(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); carregarTema(); load(); drLoad(); if (!avLido() && !S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'aviso'; else if (!S.guia.visto) { S.guia.visto = 1; if (!S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'guia'; save(); } if (sitMigrar() | reconcileFim() | plNorm()) save(); render(); tmTick(); if (S.sync.on) setTimeout(() => syncNow(false), 800); const rgA = rgPend().filter(x => x.ag); if (UI.posIniAviso) setTimeout(() => toast(`Pós-edital já ativo: o Desempenho agora mostra só os dados desde ${fmtDate(S.posIni)}. Ajuste a data em Finalizar Pós-edital, se precisar.`), 300); if (rgA.length) setTimeout(() => toast(`🏆 Chegou o dia da Revisão Geral: ${rgA.map(x => x.m).join(', ')}. Faça e registre em Revisão Checkpoint.`), 600); });
+window.addEventListener('DOMContentLoaded', () => { initAcesso(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); carregarTema(); load(); drLoad(); if (!avLido() && !S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'aviso'; else if (!S.guia.visto) { S.guia.visto = 1; if (!S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'guia'; save(); } if (sitMigrar() | reconcileFim() | plNorm()) save(); render(); tmTick(); focoWakeSync(); if (S.sync.on) setTimeout(() => syncNow(false), 800); const rgA = rgPend().filter(x => x.ag); if (UI.posIniAviso) setTimeout(() => toast(`Pós-edital já ativo: o Desempenho agora mostra só os dados desde ${fmtDate(S.posIni)}. Ajuste a data em Finalizar Pós-edital, se precisar.`), 300); if (rgA.length) setTimeout(() => toast(`🏆 Chegou o dia da Revisão Geral: ${rgA.map(x => x.m).join(', ')}. Faça e registre em Revisão Checkpoint.`), 600); });
 /* ================= REGISTRAR ESTUDO (cronômetro + lançamento integrado) ================= */
 const DKEY = 'estudo_rascunho_v1';
 const dr0 = () => ({ materia: '', aula: '', assunto: '', forma: 'PDF', fim: false, formaManual: false, pi: '', pf: '', vi: '', vf: '', vmin: '', ac: '', er: '', ec: '', obs: '', data: '', minManual: '', sit: 'auto', pctCampo: 'p1', chkRev: true, chkAula: true, t: { run: false, start: 0, acc: 0 }, pomo: { on: false, min: 50, run: false, start: 0, acc: 0, done: false } });
@@ -5404,6 +5471,7 @@ function drSave() { try { localStorage.setItem(DKEY, JSON.stringify(DR)); } catc
 /* ----- cronômetro (continua rodando ao trocar de menu ou recarregar a página) ----- */
 const tmMs = () => DR.t.acc + (DR.t.run ? Date.now() - DR.t.start : 0);
 const tmFmt = ms => { const s = Math.floor(ms / 1000); return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); };
+const TITLE_DEF = 'Controle de Estudos - ET';
 function tmTick() {
   const f = tmFmt(tmMs()), d = $('tmDisp'), s = $('tmSide');
   if (d) d.textContent = f; if (s) s.textContent = '⏱ ' + f;
@@ -5412,12 +5480,20 @@ function tmTick() {
   const pct = Math.min(100, pmEl() / (pmTot() || 1) * 100);
   const pb = $('pmBar'); if (pb) pb.style.width = pct + '%';
   const pr = $('pmRing'); if (pr) pr.style.strokeDashoffset = (502.65 * (1 - pct / 100)).toFixed(1);
-  if (DR.t.run) document.title = (DR.pomo.on && DR.pomo.run ? '🍅 ' + pmFmt(pmLeft()) : '⏱ ' + f) + ' — Estudando';
+  if (DR.t.run || DR.pomo.run) {
+    const tClock = (DR.pomo.on && DR.pomo.run ? '🍅 ' + pmFmt(pmLeft()) : '⏱ ' + f);
+    const tMat = DR.materia ? ' · ' + DR.materia : '';
+    document.title = tClock + tMat + ' — Controle de Estudos';
+  } else if (document.title !== TITLE_DEF) {
+    document.title = TITLE_DEF;
+  }
   const m = $('drMinUse'); if (m) m.textContent = fmtHM(drMinutos(), false);
+  focoUpdate();
+  pipUpdate();
 }
 setInterval(tmTick, 1000);
-function tmStart() { if (DR.t.run) return; DR.t.run = true; DR.t.start = Date.now(); drSave(); render(); }
-function tmPause() { if (!DR.t.run) return; DR.t.acc += Date.now() - DR.t.start; DR.t.run = false; drSave(); render(); }
+function tmStart() { if (DR.t.run) return; DR.t.run = true; DR.t.start = Date.now(); drSave(); focoWakeSync(); render(); tmTick(); }
+function tmPause() { if (!DR.t.run) return; DR.t.acc += Date.now() - DR.t.start; DR.t.run = false; drSave(); focoWakeSync(); render(); tmTick(); }
 /* ----- Pomodoro: contagem regressiva que liga/pausa o cronômetro junto ----- */
 const pmTot = () => num(DR.pomo.min) * 60000;
 const pmEl = () => DR.pomo.acc + (DR.pomo.run ? Date.now() - DR.pomo.start : 0);
@@ -5433,24 +5509,170 @@ function alarme() {
     setTimeout(() => c.close(), 5000);
   } catch (e) { }
 }
-function pomoMode(on) { if (DR.pomo.run) return; DR.pomo.on = on; drSave(); render(); }
+function pomoMode(on) { if (DR.pomo.run) return; DR.pomo.on = on; drSave(); render(); tmTick(); }
 function pomoMin(v) { if (DR.pomo.run || DR.pomo.acc > 0) return; DR.pomo.min = v === '' ? '' : Math.max(0, num(v)); drSave(); tmTick(); }
-function pomoPreset(m) { if (DR.pomo.run || DR.pomo.acc > 0) { toast('Zere o pomodoro para mudar a duração.'); return; } DR.pomo.min = m; drSave(); render(); }
+function pomoPreset(m) { if (DR.pomo.run || DR.pomo.acc > 0) { toast('Zere o pomodoro para mudar a duração.'); return; } DR.pomo.min = m; drSave(); render(); tmTick(); }
 function pomoStart() {
   const p = DR.pomo; if (p.run) return;
   if (!(num(p.min) > 0)) { toast('Defina a duração do pomodoro (minutos).'); return; }
   if (p.done || pmLeft() <= 0) { p.acc = 0; p.done = false; }
   p.run = true; p.start = Date.now(); if (!DR.t.run) { DR.t.run = true; DR.t.start = p.start; }
-  drSave(); render();
+  drSave(); focoWakeSync(); render(); tmTick();
 }
-function pomoPause() { const p = DR.pomo; if (!p.run) return; const n = Date.now(); p.acc += n - p.start; p.run = false; if (DR.t.run) { DR.t.acc += n - DR.t.start; DR.t.run = false; } drSave(); render(); }
+function pomoPause() { const p = DR.pomo; if (!p.run) return; const n = Date.now(); p.acc += n - p.start; p.run = false; if (DR.t.run) { DR.t.acc += n - DR.t.start; DR.t.run = false; } drSave(); focoWakeSync(); render(); tmTick(); }
 function pomoFim() {
   const p = DR.pomo, fim = p.start + (pmTot() - p.acc), atraso = Date.now() - fim;
   p.acc = pmTot(); p.run = false; p.done = true; if (DR.t.run) { DR.t.acc += Math.max(0, fim - DR.t.start); DR.t.run = false; }
-  drSave(); if (atraso < 60000) alarme(); toast('🍅 Pomodoro concluído! O cronômetro foi pausado. Hora de uma pausa ou de salvar o lançamento.'); render();
+  drSave(); focoWakeSync(); if (atraso < 60000) alarme(); toast('🍅 Pomodoro concluído! O cronômetro foi pausado. Hora de uma pausa ou de salvar o lançamento.'); render(); tmTick();
 }
-function pomoReset() { const p = DR.pomo; if (DR.t.run) { DR.t.acc += Date.now() - DR.t.start; DR.t.run = false; } p.run = false; p.acc = 0; p.done = false; drSave(); render(); }
-function tmReset() { const go = () => { DR.t = { run: false, start: 0, acc: 0 }; DR.pomo.run = false; DR.pomo.acc = 0; DR.pomo.done = false; drSave(); render(); }; if (tmMs() > 60000) confirmar('Zerar o cronômetro?', go, 'Zerar'); else go(); }
+function pomoReset() { const p = DR.pomo; if (DR.t.run) { DR.t.acc += Date.now() - DR.t.start; DR.t.run = false; } p.run = false; p.acc = 0; p.done = false; drSave(); focoWakeSync(); render(); tmTick(); }
+function tmReset() { const go = () => { DR.t = { run: false, start: 0, acc: 0 }; DR.pomo.run = false; DR.pomo.acc = 0; DR.pomo.done = false; drSave(); focoWakeSync(); render(); tmTick(); }; if (tmMs() > 60000) confirmar('Zerar o cronômetro?', go, 'Zerar'); else go(); }
+
+/* ----- Modo Foco, Mini-janela Flutuante (Document PiP), Wake Lock e Atalhos ----- */
+let FOCO_IDLE_T = 0;
+let WAKE_LOCK = null;
+let PIP_WIN = null;
+
+function focoWakeSync() {
+  const active = !!(DR.t.run || DR.pomo.run);
+  if (active && 'wakeLock' in navigator && document.visibilityState === 'visible') {
+    if (!WAKE_LOCK) {
+      navigator.wakeLock.request('screen').then(s => {
+        WAKE_LOCK = s;
+        s.addEventListener('release', () => { if (WAKE_LOCK === s) WAKE_LOCK = null; });
+      }).catch(() => {});
+    }
+  } else if (!active && WAKE_LOCK) {
+    try { WAKE_LOCK.release(); } catch (e) { }
+    WAKE_LOCK = null;
+  }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') focoWakeSync(); });
+
+function focoResetIdle() {
+  const ov = $('focoOverlay'); if (!ov || !ov.classList.contains('open')) return;
+  ov.classList.remove('idle');
+  clearTimeout(FOCO_IDLE_T);
+  if (DR.t.run || DR.pomo.run) FOCO_IDLE_T = setTimeout(() => { if (ov.classList.contains('open') && (DR.t.run || DR.pomo.run)) ov.classList.add('idle'); }, 3500);
+}
+function focoOpen() {
+  const ov = $('focoOverlay'); if (!ov) return;
+  const pipBtn = $('focoPipBtn'); if (pipBtn) pipBtn.style.display = 'documentPictureInPicture' in window ? '' : 'none';
+  ov.classList.add('open');
+  ov.onpointermove = focoResetIdle;
+  ov.onpointerdown = focoResetIdle;
+  focoUpdate();
+  focoResetIdle();
+  focoWakeSync();
+}
+function focoClose() {
+  const ov = $('focoOverlay'); if (!ov) return;
+  clearTimeout(FOCO_IDLE_T);
+  ov.classList.remove('open', 'idle');
+  if (document.fullscreenElement === ov && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+}
+function focoFullscreen() {
+  const ov = $('focoOverlay'); if (!ov) return;
+  if (document.fullscreenElement === ov) { if (document.exitFullscreen) document.exitFullscreen().catch(() => {}); }
+  else if (ov.requestFullscreen) ov.requestFullscreen().catch(() => toast('Não foi possível abrir em tela cheia neste navegador.'));
+}
+function focoToggleRun() {
+  if (DR.pomo.on) { if (DR.pomo.run) pomoPause(); else pomoStart(); }
+  else { if (DR.t.run) tmPause(); else tmStart(); }
+  focoResetIdle();
+}
+function focoReset() {
+  if (DR.pomo.on && !DR.t.acc) pomoReset();
+  else tmReset();
+}
+function focoSalvar() {
+  focoClose();
+  nav('estudo');
+  toast('Cronômetro trazido para a sessão — preencha questões/páginas se desejar e salve.');
+}
+function focoUpdate() {
+  const ov = $('focoOverlay'); if (!ov || !ov.classList.contains('open')) return;
+  const isPomo = !!DR.pomo.on, run = isPomo ? !!DR.pomo.run : !!DR.t.run;
+  const matEl = $('focoMat'), assEl = $('focoAss'), tEl = $('focoTime'), sEl = $('focoSub'), bWrap = $('focoBarWrap'), bFill = $('focoBarFill'), pBtn = $('focoPlayBtn');
+  if (matEl) matEl.textContent = canonMateria(DR.materia) || 'Estudo livre';
+  if (assEl) assEl.textContent = DR.assunto ? '· ' + DR.assunto : '';
+  if (tEl) {
+    tEl.textContent = isPomo ? pmFmt(pmLeft()) : tmFmt(tmMs());
+    tEl.classList.toggle('run', run);
+  }
+  if (sEl) {
+    if (isPomo) sEl.textContent = (DR.pomo.done ? '✅ Pomodoro concluído' : run ? '🍅 Em foco (Pomodoro)' : DR.pomo.acc ? '⏸ Pomodoro pausado' : '🍅 Pomodoro pronto') + ' · Total: ' + tmFmt(tmMs());
+    else sEl.textContent = run ? '⏱️ Estudo em andamento' : tmMs() > 0 ? '⏸ Cronômetro pausado' : 'Pronto para iniciar';
+  }
+  if (bWrap && bFill) {
+    bWrap.style.display = isPomo ? 'block' : 'none';
+    if (isPomo) bFill.style.width = Math.min(100, pmEl() / (pmTot() || 1) * 100).toFixed(1) + '%';
+  }
+  if (pBtn) {
+    pBtn.textContent = run ? '⏸ Pausar' : ((isPomo ? DR.pomo.acc : tmMs() > 0) ? '▶ Continuar' : '▶ Iniciar');
+    pBtn.className = 'foco-btn ' + (run ? 'warn' : 'primary');
+  }
+}
+
+function pipToggle() {
+  if (PIP_WIN && !PIP_WIN.closed) { PIP_WIN.close(); PIP_WIN = null; return; }
+  if (!('documentPictureInPicture' in window)) { toast('Seu navegador não suporta mini-janela flutuante. Use Chrome ou Edge.'); return; }
+  pipOpenImpl().catch(() => toast('Não foi possível abrir a mini-janela flutuante.'));
+}
+function pipOpenImpl() {
+  return window.documentPictureInPicture.requestWindow({ width: 300, height: 126 }).then(win => {
+    PIP_WIN = win;
+    const cs = getComputedStyle(document.documentElement);
+    const bg = cs.getPropertyValue('--bg-main').trim() || '#0b1120';
+    const card = cs.getPropertyValue('--bg-card').trim() || '#1e293b';
+    const fg = cs.getPropertyValue('--text-main').trim() || '#f8fafc';
+    const mut = cs.getPropertyValue('--text-muted').trim() || '#94a3b8';
+    const pri = cs.getPropertyValue('--primary').trim() || '#10b981';
+    const onP = cs.getPropertyValue('--on-primary').trim() || '#0b1120';
+    const acc = cs.getPropertyValue('--accent').trim() || '#38bdf8';
+    const doc = win.document;
+    doc.title = 'Cronômetro — ET';
+    doc.head.innerHTML = `<style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,sans-serif}body{background:${bg};color:${fg};height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;overflow:hidden;user-select:none}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:${mut}}.mat{font-weight:600;color:${fg};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}.mid{display:flex;align-items:center;justify-content:space-between;gap:10px}.tm{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:28px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em;line-height:1}.tm.run{color:${pri}}.btns{display:flex;align-items:center;gap:6px}button{border:1px solid rgba(148,163,184,.28);background:${card};color:${fg};border-radius:8px;padding:5px 10px;font-size:12px;font-weight:600;cursor:pointer}button.pri{background:${pri};color:${onP};border-color:transparent}.bar{height:3px;width:100%;border-radius:99px;background:rgba(148,163,184,.2);overflow:hidden}.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,${pri},${acc});transition:width .35s ease}</style>`;
+    doc.body.innerHTML = `<div class="top"><span class="mat" id="pm"></span><span id="ps"></span></div><div class="mid"><div class="tm" id="pt">00:00:00</div><div class="btns"><button type="button" class="pri" id="pb">▶</button><button type="button" id="pf" title="Voltar para o Modo Foco">⛶</button></div></div><div class="bar"><i id="pbar"></i></div>`;
+    doc.getElementById('pb').addEventListener('click', () => focoToggleRun());
+    doc.getElementById('pf').addEventListener('click', () => { try { window.focus(); } catch (e) { } focoOpen(); });
+    win.addEventListener('pagehide', () => { if (PIP_WIN === win) PIP_WIN = null; });
+    pipUpdate();
+  });
+}
+function pipUpdate() {
+  if (!PIP_WIN || PIP_WIN.closed) { PIP_WIN = null; return; }
+  const doc = PIP_WIN.document;
+  const pt = doc.getElementById('pt'), pm = doc.getElementById('pm'), ps = doc.getElementById('ps'), pb = doc.getElementById('pb'), pbar = doc.getElementById('pbar');
+  if (!pt) return;
+  const isPomo = !!DR.pomo.on, run = isPomo ? !!DR.pomo.run : !!DR.t.run;
+  pt.textContent = isPomo ? pmFmt(pmLeft()) : tmFmt(tmMs());
+  pt.className = 'tm' + (run ? ' run' : '');
+  if (pm) pm.textContent = canonMateria(DR.materia) || 'Estudo livre';
+  if (ps) ps.textContent = isPomo ? '🍅' : (run ? '●' : '⏸');
+  if (pb) {
+    pb.textContent = run ? '⏸' : '▶';
+    pb.className = run ? '' : 'pri';
+  }
+  if (pbar) pbar.style.width = isPomo ? Math.min(100, pmEl() / (pmTot() || 1) * 100).toFixed(1) + '%' : (run ? '100%' : '0%');
+}
+
+document.addEventListener('keydown', e => {
+  const tg = e.target, tag = tg && tg.tagName;
+  const inEdit = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (tg && tg.isContentEditable);
+  const ov = $('focoOverlay'), inFoco = !!(ov && ov.classList.contains('open'));
+  if (e.key === 'Escape') {
+    if (inFoco) { focoClose(); e.preventDefault(); return; }
+    document.querySelectorAll('.modal-overlay.active').forEach(m => { if (typeof closeModal === 'function' && m.id) closeModal(m.id); else m.classList.remove('active'); });
+    return;
+  }
+  if (inEdit) return;
+  if (inFoco && (e.code === 'Space' || e.key === ' ')) { e.preventDefault(); focoToggleRun(); return; }
+  if (e.key === 'f' || e.key === 'F') {
+    if (inFoco) { e.preventDefault(); focoFullscreen(); }
+    else if (UI && UI.page === 'estudo') { e.preventDefault(); focoOpen(); }
+  }
+});
 const drMinutos = () => isNum(DR.minManual) ? num(DR.minManual) : Math.round(tmMs() / 6000) / 10;
 
 /* ----- campos do formulário ----- */
@@ -5552,7 +5774,7 @@ function saveEstudo() {
   if (e.fim) fx.push('aula/assunto finalizado ✔');
   reconcileFim(); syncStatus();
   const keep = { chkRev: d.chkRev, chkAula: d.chkAula, pctCampo: d.pctCampo, pomo: Object.assign(dr0().pomo, { on: d.pomo.on, min: d.pomo.min }) };
-  DR = Object.assign(dr0(), keep); drSave(); save(); render();
+  DR = Object.assign(dr0(), keep); drSave(); focoWakeSync(); save(); render(); tmTick(); focoWakeSync();
   toast(`✅ Lançamento salvo: ${fmtHM(min, false)} de ${materia || 'questões sem matéria'}. Atualizado: ${fx.join(' · ')}.`);
 }
 function aplicarNasPlanilhas(e, d, q) {
@@ -5624,6 +5846,7 @@ function pageEstudo() {
       <div class="head-actions" style="justify-content:center;margin:10px 0">${d.pomo.run ? '<button class="btn-primary btn-big" style="background:var(--warning)" onclick="pomoPause()">⏸ Pausar</button>' : `<button class="btn-primary btn-big" onclick="pomoStart()">▶ ${d.pomo.done ? 'Novo pomodoro' : d.pomo.acc ? 'Continuar' : 'Iniciar'}</button>`}<button class="btn-sec" onclick="pomoReset()">↺ Zerar</button><button class="btn-sec" title="Testar o som do alarme" onclick="alarme()">🔔</button></div>`
       : `<div class="timer-disp ${on ? 'run' : ''}" id="tmDisp">${tmFmt(tmMs())}</div>
       <div class="head-actions" style="justify-content:center;margin:10px 0">${on ? '<button class="btn-primary btn-big" style="background:var(--warning)" onclick="tmPause()">⏸ Pausar</button>' : `<button class="btn-primary btn-big" onclick="tmStart()">▶ ${tmMs() > 0 ? 'Continuar' : 'Iniciar'}</button>`}<button class="btn-sec" onclick="tmReset()">↺ Zerar</button></div>`}
+      <div class="head-actions" style="justify-content:center;gap:8px;margin-top:4px"><button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir Modo Foco sem distrações (atalho: F)" onclick="focoOpen()">⛶ Modo Foco</button>${'documentPictureInPicture' in window ? '<button type="button" class="btn-sec" style="font-size:.78rem;padding:5px 11px" title="Abrir mini-janela flutuante sempre no topo (por cima de PDFs e sites)" onclick="pipToggle()">📌 Flutuar</button>' : ''}</div>
       <div class="form-group" style="text-align:left;margin-top:12px"><label>Ou informe o tempo manualmente (hh:mm) — substitui o cronômetro</label>${tin('minManual', 'Vazio = usa o cronômetro')}<div class="q-quick"><button type="button" class="q-btn" onclick="drAddTempoManual(15)">+15m</button><button type="button" class="q-btn" onclick="drAddTempoManual(30)">+30m</button><button type="button" class="q-btn" onclick="drAddTempoManual(60)">+1h</button>${isNum(d.minManual) && num(d.minManual) > 0 ? '<button type="button" class="q-btn neg" onclick="drAddTempoManual(0)">✕ Usar cronômetro</button>' : ''}</div></div>
       <div class="legend-calc" style="margin:0">Tempo que será lançado: <b><span id="drMinUse">${fmtHM(drMinutos(), false)}</span></b> (hh:mm). Você pode salvar com o cronômetro rodando ou pausado.</div>
     </div>
