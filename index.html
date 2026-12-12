@@ -1012,20 +1012,56 @@ html[data-mode=light] .card,html[data-mode=light] .page-head,html[data-mode=ligh
 #sidebar{background:var(--bg-side);border-right:1px solid color-mix(in srgb,var(--text-main) 7%,transparent);scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--text-main) 14%,transparent) transparent}
 #sidebar::-webkit-scrollbar{width:5px}#sidebar::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--text-main) 14%,transparent);border-radius:999px}
 .brand,.side-foot{border-color:color-mix(in srgb,var(--text-main) 9%,transparent)}
-.nav-item{border-radius:10px;padding:9px 11px;color:var(--text-muted);transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+.nav-item{border-radius:10px;padding:9px 11px;color:var(--text-muted);font-weight:500;transition:background-color .16s ease,border-color .16s ease,color .16s ease}
 .nav-item:hover{background:color-mix(in srgb,var(--text-main) 6%,transparent);color:var(--text-main)}
-.nav-item.active{background:color-mix(in srgb,var(--primary) 13%,var(--bg-card));border-color:color-mix(in srgb,var(--primary) 32%,transparent);color:var(--text-main);box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text-main) 5%,transparent)}
+.nav-item.active{background:color-mix(in srgb,var(--text-main) 10%,transparent);border-color:color-mix(in srgb,var(--text-main) 11%,transparent);color:var(--text-main);font-weight:600;box-shadow:inset 0 1px 0 color-mix(in srgb,var(--text-main) 5%,transparent)}
 .fase-toggle{border-radius:10px;padding:3px;gap:3px;border-color:color-mix(in srgb,var(--text-main) 10%,transparent)}
 .fase-toggle button{border-radius:7px;transition:background-color .18s ease,color .18s ease}
 .btn-primary,.btn-sec,.btn-danger,.btn-x,.tab-btn,.filter-btn,.btn-week,.forma-pill,.pm-preset,.chip,.q-btn,.fase-toggle button,.nav-arrow,.hamb{transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .1s ease,box-shadow .16s ease}
 .btn-primary:active:not(:disabled),.btn-sec:active:not(:disabled),.btn-danger:active:not(:disabled),.tab-btn:active,.filter-btn:active,.btn-week:active,.forma-pill:active,.pm-preset:active,.chip:active,.q-btn:active{transform:scale(.975)}
 .btn-primary:hover:not(:disabled){box-shadow:0 4px 14px color-mix(in srgb,var(--primary) 28%,transparent)}
+.kpi-card,.ini-hab-card,.ini-week-box,.dr-sub{background:color-mix(in srgb,var(--text-main) 4.5%,var(--bg-card));border:1px solid color-mix(in srgb,var(--text-main) 6%,transparent);box-shadow:none}
+html[data-mode=light] .kpi-card,html[data-mode=light] .ini-hab-card,html[data-mode=light] .ini-week-box,html[data-mode=light] .dr-sub{background:color-mix(in srgb,var(--text-main) 3%,var(--bg-card));border-color:color-mix(in srgb,var(--text-main) 9%,transparent)}
+.btn-sec,.filter-btn,.pm-preset,.q-btn,.chip{background:color-mix(in srgb,var(--text-main) 5.5%,transparent);border:1px solid color-mix(in srgb,var(--text-main) 8%,transparent);font-weight:500}
+.btn-sec:hover,.filter-btn:hover,.pm-preset:hover,.q-btn:hover,.chip:hover{background:color-mix(in srgb,var(--text-main) 11%,transparent);border-color:color-mix(in srgb,var(--text-main) 14%,transparent);color:var(--text-main)}
+.filter-btn.active,.pm-preset.on,.chip.on{background:color-mix(in srgb,var(--text-main) 15%,transparent);border-color:color-mix(in srgb,var(--text-main) 20%,transparent);color:var(--text-main);font-weight:600}
+.kpi-title,.nav-section,.ini-hab-t{font-size:.69rem;letter-spacing:.08em;font-weight:600}
+.progress-bar-bg{height:6px;background:color-mix(in srgb,var(--text-main) 8%,transparent)}
 .modal-overlay{background:rgba(0,0,0,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .modal-content{border-color:color-mix(in srgb,var(--text-main) 14%,transparent);box-shadow:0 20px 50px rgba(0,0,0,.45)}
 @keyframes etModalIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
 .modal-overlay.active .modal-content{animation:etModalIn .18s cubic-bezier(.22,1,.36,1)}
 @keyframes etPageIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 main.page-enter>.container{animation:etPageIn .22s cubic-bezier(.22,1,.36,1)}
+
+.tm-wk-chart{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:118px;padding:12px 6px 6px;margin-bottom:12px;border-bottom:1px solid color-mix(in srgb,var(--text-main) 8%,transparent)}
+.tm-wk-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0}
+.tm-wk-val{font-size:.66rem;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-height:13px}
+.tm-wk-track{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
+.tm-wk-bar{width:22px;max-width:74%;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--text-main) 22%,transparent);min-height:3px;transition:height .25s ease,background-color .18s ease}
+.tm-wk-col.today .tm-wk-bar{background:var(--primary)}
+.tm-wk-col.today .tm-wk-val{color:var(--primary);font-weight:600}
+.tm-wk-lbl{font-size:.68rem;color:var(--text-muted);text-transform:lowercase}
+.tm-wk-col.today .tm-wk-lbl{color:var(--text-main);font-weight:600}
+
+.hm-wrap{overflow-x:auto;padding-bottom:4px}
+.hm-inner{display:inline-flex;gap:8px;align-items:flex-start}
+.hm-days{display:grid;grid-template-rows:repeat(7,12px);gap:3px;padding-top:18px;font-size:.63rem;color:var(--text-muted);line-height:12px;text-align:right}
+.hm-days span:nth-child(even){visibility:hidden}
+.hm-months{display:grid;gap:3px;height:15px;font-size:.66rem;color:var(--text-muted);margin-bottom:3px;align-items:end}
+.hm-months span{white-space:nowrap}
+.hm-grid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,12px);gap:3px}
+.hm-cell{width:12px;height:12px;border-radius:3px;transition:transform .12s ease}
+.hm-cell:hover{transform:scale(1.24);z-index:2;position:relative}
+.hm-0{background:color-mix(in srgb,var(--text-main) 7%,transparent)}
+.hm-1{background:color-mix(in srgb,var(--primary) 28%,transparent)}
+.hm-2{background:color-mix(in srgb,var(--primary) 52%,transparent)}
+.hm-3{background:color-mix(in srgb,var(--primary) 76%,transparent)}
+.hm-4{background:var(--primary)}
+.hm-today{outline:1.5px solid var(--primary);outline-offset:1px}
+.hm-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:.76rem;color:var(--text-muted)}
+.hm-leg{display:inline-flex;align-items:center;gap:4px}
+.hm-leg .hm-cell:hover{transform:none}
 
 #focoOverlay{position:fixed;inset:0;z-index:1100;display:none;flex-direction:column;justify-content:space-between;padding:max(22px,env(safe-area-inset-top)) max(26px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(26px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 38%,color-mix(in srgb,var(--primary) 12%,var(--bg-main)) 0%,var(--bg-main) 72%);color:var(--text-main);user-select:none}
 #focoOverlay.open{display:flex}
@@ -5948,6 +5984,46 @@ function armAviso() {
   const p = armUso() / ARM_LIM * 100; if (p < 80) return '';
   return `<div class="card" style="border:2px solid var(--danger)"><h3 style="color:var(--danger)">⚠️ Espaço do navegador quase cheio (${fmt(Math.min(p, 100), 0)}%)</h3><p class="hint-p">Este aparelho guarda seus dados no navegador, que tem um limite de espaço. Quando encher, o programa <b>para de salvar</b> o que você registrar. Faça um <b>backup agora</b> e guarde o arquivo fora do aparelho. Se a sincronização com o Google estiver ligada, seus dados também estão no seu Drive.</p><div class="head-actions"><button class="btn-primary" onclick="nav('backup')">Ir para Backup e dados</button></div></div>`;
 }
+function iniWkBars(w, maxH, hoje) {
+  const dc = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  return `<div class="tm-wk-chart">${w.dias.map(x => {
+    const pct = maxH > 0 && x.h > 0 ? Math.max(8, Math.round(x.h / maxH * 100)) : 0;
+    const isToday = x.d === hoje;
+    const lbl = isToday ? 'hoje' : dc[isoDow(x.d)];
+    const val = x.h ? fmtH(x.h) : '';
+    return `<div class="tm-wk-col${isToday ? ' today' : ''}" title="${DIAS[isoDow(x.d)]} · ${fmtDate(x.d)}${val ? ' · ' + val : ' · sem estudo'}"><div class="tm-wk-val">${val}</div><div class="tm-wk-track"><div class="tm-wk-bar" style="height:${pct}%"></div></div><div class="tm-wk-lbl">${lbl}</div></div>`;
+  }).join('')}</div>`;
+}
+function iniHeatmap() {
+  const WEEKS = 20, hj = todayISO(), endSun = addDaysISO(hj, 6 - dowIdx(hj)), iniMon = addDaysISO(endSun, -(WEEKS * 7 - 1));
+  const byDay = {};
+  DIA().forEach(e => {
+    if (!e.data || e.data < iniMon || e.data > endSun) return;
+    if (!byDay[e.data]) byDay[e.data] = { min: 0, q: 0 };
+    byDay[e.data].min += num(e.min);
+    byDay[e.data].q += num(e.q);
+  });
+  const mNomes = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+  const dNames = ['seg', 'ter', 'qua', 'qui', 'sex', 'sáb', 'dom'];
+  const mCells = [], cells = [];
+  let totMin = 0, ativos = 0, lastM = -1;
+  for (let w = 0; w < WEEKS; w++) {
+    const mon = addDaysISO(iniMon, w * 7);
+    const m = parseInt(mon.slice(5, 7), 10) - 1;
+    mCells.push(`<span>${m !== lastM ? mNomes[m] : ''}</span>`);
+    lastM = m;
+    for (let r = 0; r < 7; r++) {
+      const iso = addDaysISO(mon, r);
+      const st = byDay[iso];
+      const min = st ? st.min : 0, q = st ? st.q : 0;
+      if (min > 0) { totMin += min; ativos++; }
+      const lvl = min <= 0 ? 0 : min < 45 ? 1 : min < 120 ? 2 : min < 240 ? 3 : 4;
+      const tip = `${fmtDate(iso)} (${dNames[r]}) · ${min > 0 ? fmtH(min / 60) : '0 min'}${q > 0 ? ' · ' + q + 'Q' : ''}`;
+      cells.push(`<div class="hm-cell hm-${lvl}${iso === hj ? ' hm-today' : ''}" title="${tip}"></div>`);
+    }
+  }
+  return `<div class="card"><h3>📅 Calendário de constância <small class="ds-sub">· últimas ${WEEKS} semanas</small></h3><div class="hm-wrap"><div class="hm-inner"><div class="hm-days">${dNames.map(d => `<span>${d}</span>`).join('')}</div><div><div class="hm-months" style="grid-template-columns:repeat(${WEEKS},12px)">${mCells.join('')}</div><div class="hm-grid">${cells.join('')}</div></div></div></div><div class="hm-foot"><span><b>${ativos}</b> dia(s) ativo(s) · <b>${fmtH(totMin / 60)}</b> no período</span><span class="hm-leg"><span>Menos</span><i class="hm-cell hm-0"></i><i class="hm-cell hm-1"></i><i class="hm-cell hm-2"></i><i class="hm-cell hm-3"></i><i class="hm-cell hm-4"></i><span>Mais</span></span></div></div>`;
+}
 function pageInicio() {
   const w = semanaCalc(), ev = evolucao(), fr = fraseDoDia(), pm = progressoMat(), sm = semanaMats(w);
   const tOk = pm.reduce((s, x) => s + x.r.fin, 0), tAu = pm.reduce((s, x) => s + x.r.total, 0), pTot = tAu ? tOk / tAu * 100 : 0;
@@ -5988,8 +6064,10 @@ function pageInicio() {
     <div class="hint" style="margin-top:8px">Meta = tempo definido no ${rotMeta}${sm.fr < 1 ? ' (proporcional: semana parcial)' : ''}. <a href="#" onclick="nav('relatorio');return false" style="color:var(--accent)">Ver Relatório completo ›</a></div>` : `<div class="empty">Nenhuma hora na semana e nenhuma matéria no ${rotMeta} ainda.</div>`}</div>
   <div class="card"><h3>⏱️ Controle semanal dia a dia</h3>
     <div class="head-actions" style="margin-bottom:10px;align-items:center"><button class="btn-sec" onclick="setWk(-1)">◀</button><span style="font-size:.84rem;color:var(--text-muted)">${fmtDate(w.st)} a ${fmtDate(w.fim)}${UI.wk === 0 ? ' (atual)' : ''}</span><button class="btn-sec" onclick="setWk(1)">▶</button>${UI.wk ? '<button class="btn-mini" onclick="setWk(0)">Hoje</button>' : ''}</div>
+    ${iniWkBars(w, maxH, hoje)}
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Dia</th><th>Data</th><th>Horas</th><th style="min-width:90px"></th></tr></thead><tbody>${w.dias.map(x => `<tr${x.d === hoje ? ' style="outline:1px solid var(--accent)"' : ''}><td>${DIAS[isoDow(x.d)]}</td><td class="calc">${fmtDate(x.d).slice(0, 5)}</td><td class="calc">${x.h ? fmtH(x.h) : '—'}</td><td>${bar(x.h, maxH)}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td colspan="2">Total da semana${hMeta ? ` <span class="kpi-sub" style="font-weight:500">(meta ${fmtH(hMeta)})</span>` : ''}</td><td class="calc" colspan="2"${hMeta ? ` style="color:var(--pc-${w.tot >= hMeta ? 'g' : 'r'});font-weight:800"` : ''}>${fmtH(w.tot)}</td></tr><tr><td colspan="2">Média diária</td><td class="calc" colspan="2">${fmtH(w.media)}</td></tr></tfoot></table></div></div></div>
+  ${iniHeatmap()}
   <div class="grid2"><div class="card"><h3>📈 ${S.fase === 'pos' ? 'Progresso no edital' : 'Progresso nas matérias'} <small class="ds-sub">· ${S.fase === 'pos' ? 'Pós-edital' : 'Pré-edital'}</small></h3>
     ${S.fase === 'pos' && typeof rxPosEmentaStats === 'function' ? (() => { const es = rxPosEmentaStats(); return es.tot ? `<div class="pl-note" style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>🧭 <b>Ementa do Pós-edital:</b> ${es.vistos}/${es.tot} tópico(s) vistos (${fmt(es.cobertoPct, 0)}%) · ${es.gaps} não visto(s)</span><a href="#" onclick="UI.rxTab='prio';UI.rxPrioEd='__pos__';nav('raiox');return false" style="color:var(--accent);font-weight:700">Ver Prioridades ›</a></div>` : ''; })() : ''}
     ${pm.length ? `<div style="display:flex;gap:16px;align-items:center;margin-bottom:12px">${ring(pTot)}<div><div class="kpi-value" style="font-size:1.5rem">${tOk} / ${tAu}</div><div class="kpi-sub">aulas finalizadas no total</div></div></div>
@@ -7589,8 +7667,11 @@ const THEMES = {
   neve: { nome: 'Neve', desc: 'Branco-neve com marrom madeira clara.', dark: 0, v: { 'bg-main': '#f8f7f5', 'bg-card': '#ffffff', 'bg-card-hover': '#f1eeea', 'bg-input': '#fffefd', 'bg-side': '#fdfcfb', 'bg-head': '#f1ede8', primary: '#9c7248', 'primary-dark': '#7f5b37', accent: '#a9794a', warning: '#d97706', danger: '#dc2626', 'text-main': '#2e2822', 'text-soft': '#5a4e43', 'text-muted': '#6b5e51', border: '#e3dcd3', 'on-primary': '#ffffff' } },
   areia: { nome: 'Areia', desc: 'Bege quente com salmão suave.', dark: 0, v: { 'bg-main': '#f3ebdd', 'bg-card': '#fbf6ec', 'bg-card-hover': '#f0e5d3', 'bg-input': '#fffaf0', 'bg-side': '#ece1cf', 'bg-head': '#eadfca', primary: '#e39b86', 'primary-dark': '#d4836c', accent: '#b5654f', warning: '#d97706', danger: '#dc2626', 'text-main': '#3b2f25', 'text-soft': '#5e4f42', 'text-muted': '#6b5b49', border: '#dccdb4', 'on-primary': '#3a1f17' } },
   ametista: { nome: 'Ametista', desc: 'Violeta escuro com detalhes lilás.', dark: 1, v: { 'bg-main': '#110f1c', 'bg-card': '#1c1930', 'bg-card-hover': '#262243', 'bg-input': '#0f0d20', 'bg-side': '#0d0b18', 'bg-head': '#171430', primary: '#a78bfa', 'primary-dark': '#8b5cf6', accent: '#c4b5fd', 'text-main': '#f3f0ff', 'text-soft': '#cfc8ea', 'text-muted': '#9c94bd', border: '#332e55', 'on-primary': '#130d2b' } },
-  grafite: { nome: 'Grafite', desc: 'Carvão neutro profundo com destaque âmbar.', dark: 1, v: { 'bg-main': '#0d0e11', 'bg-card': '#16171c', 'bg-card-hover': '#1e2028', 'bg-input': '#111216', 'bg-side': '#0a0b0e', 'bg-head': '#14151a', primary: '#f59e0b', 'primary-dark': '#d97706', accent: '#5b8cff', 'text-main': '#ececef', 'text-soft': '#c9cbd3', 'text-muted': '#8f929e', border: '#262830', 'on-primary': '#141006' } },
+  grafite: { nome: 'Grafite', desc: 'Carvão neutro monocromático com destaque âmbar estilo Tempo.', dark: 1, v: { 'bg-main': '#0c0c0e', 'bg-card': '#16171a', 'bg-card-hover': '#1f2126', 'bg-input': '#111215', 'bg-side': '#0e0f12', 'bg-head': '#141518', primary: '#f5a623', 'primary-dark': '#dc8f14', accent: '#f5a623', warning: '#f5a623', danger: '#ff8a80', 'text-main': '#ececef', 'text-soft': '#c9cbd3', 'text-muted': '#8e9098', border: '#24262c', 'on-primary': '#151006' } },
   tempo: { nome: 'Tempo Studio', desc: 'Grafite profundo com azul-cobalto estilo Tempo.', dark: 1, v: { 'bg-main': '#0d0e11', 'bg-card': '#16171b', 'bg-card-hover': '#1e2027', 'bg-input': '#111216', 'bg-side': '#0a0b0e', 'bg-head': '#131419', primary: '#5b8cff', 'primary-dark': '#4474eb', accent: '#7aa2ff', warning: '#f59e0b', danger: '#ff8a80', 'text-main': '#ececef', 'text-soft': '#c8cad2', 'text-muted': '#9b9da6', border: '#262830', 'on-primary': '#ffffff' } },
+  nixie: { nome: 'Nixie Brasa', desc: 'Ébano quente com laranja-brasa estilo Nixie.', dark: 1, v: { 'bg-main': '#0d0a08', 'bg-card': '#181310', 'bg-card-hover': '#231c17', 'bg-input': '#120e0b', 'bg-side': '#0a0806', 'bg-head': '#15100d', primary: '#ff7a3d', 'primary-dark': '#e26124', accent: '#ff9b6a', warning: '#f5a623', danger: '#ff7b72', 'text-main': '#f3ece6', 'text-soft': '#cfc4ba', 'text-muted': '#96897d', border: '#2c231c', 'on-primary': '#1a0c05' } },
+  crepusculo: { nome: 'Crepúsculo', desc: 'Índigo noturno com pêssego-aurora.', dark: 1, v: { 'bg-main': '#0b0f1e', 'bg-card': '#141a31', 'bg-card-hover': '#1c2442', 'bg-input': '#0e1326', 'bg-side': '#080c18', 'bg-head': '#11162b', primary: '#f6b48a', 'primary-dark': '#e59a6b', accent: '#7ba4e8', warning: '#f5b041', danger: '#ff8a80', 'text-main': '#eef1f8', 'text-soft': '#c7cfe2', 'text-muted': '#8a95b0', border: '#242e4d', 'on-primary': '#1b110a' } },
+  esmeralda: { nome: 'Esmeralda', desc: 'Grafite escuro com verde-esmeralda suave.', dark: 1, v: { 'bg-main': '#0c0f0e', 'bg-card': '#151a18', 'bg-card-hover': '#1e2623', 'bg-input': '#101412', 'bg-side': '#090c0b', 'bg-head': '#121715', primary: '#34d399', 'primary-dark': '#10b981', accent: '#6ee7b7', warning: '#f5a623', danger: '#ff8a80', 'text-main': '#ecefed', 'text-soft': '#c6d1cc', 'text-muted': '#8a9992', border: '#232e29', 'on-primary': '#061a12' } },
 };
 /* ---- tema personalizado: o usuário escolhe 5 cores, o resto é derivado ---- */
 const CUSTOM_KEY = 'estudo_tema_custom_v1';
