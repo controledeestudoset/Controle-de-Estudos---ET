@@ -12220,6 +12220,33 @@ function iaApplyCorrelate() {
 }
 
 /* --- 3) MENTOR IA (DOSSIÊ / PLANEJAMENTO) --- */
+const IA_MENTOR_CACHE_KEY = 'et_ia_mentor_cache_v1';
+function iaMentorLoad() {
+  try {
+    const raw = localStorage.getItem(IA_MENTOR_CACHE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) { return null; }
+}
+function iaMentorSave(data) {
+  try {
+    localStorage.setItem(IA_MENTOR_CACHE_KEY, JSON.stringify({ ts: Date.now(), fase: S.fase, data }));
+  } catch (e) { }
+}
+function iaMentorRenderHtml(d, ts) {
+  const prios = Array.isArray(d && d.prioridades) ? d.prioridades : [];
+  const alertas = Array.isArray(d && d.alertas) ? d.alertas : [];
+  const sem = Array.isArray(d && d.semana) ? d.semana : [];
+  let stamp = '';
+  if (ts) {
+    try { stamp = new Date(ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { }
+  }
+  return `
+    ${stamp ? `<div style="font-size:.74rem;color:var(--text-muted);margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>💾 Última análise salva em <b>${esc(stamp)}</b></span><span>Clique em <b>🔄 Nova análise</b> para atualizar</span></div>` : ''}
+    ${d && d.resumo ? `<div class="ia-sec"><h4>🎯 Leitura rápida do momento</h4><p style="margin:0;font-size:.84rem;color:var(--text-soft)">${esc(d.resumo)}</p></div>` : ''}
+    ${prios.length ? `<div class="ia-sec"><h4>🔥 Sugestões de prioridade (ajuste como preferir)</h4>${prios.map(p => `<div class="ia-item"><div style="flex:1"><b>${esc(p.materia || '')}</b> — ${esc(p.acao || '')}${p.porque ? `<div style="font-size:.74rem;color:var(--text-muted);margin-top:2px">${esc(p.porque)}</div>` : ''}</div></div>`).join('')}</div>` : ''}
+    ${alertas.length ? `<div class="ia-sec"><h4>🚩 Pontos de atenção</h4><ul style="margin:0;padding-left:18px;font-size:.82rem;color:var(--text-soft)">${alertas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+    ${sem.length ? `<div class="ia-sec"><h4>📅 Ideias opcionais para os próximos 7 dias</h4><ul style="margin:0;padding-left:18px;font-size:.82rem;color:var(--text-soft)">${sem.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}`;
+}
 function iaBuildSnapshot() {
   const fase = S.fase === 'pos' ? 'Pós-edital' : 'Pré-edital';
   const snap = { fase, dataHoje: todayISO(), horasSemanaisAlvo: S.fase === 'pos' ? num(S.pos.edital.horas) : num(S.controle.horas) };
@@ -12236,30 +12263,26 @@ function iaBuildSnapshot() {
 }
 function iaOpenMentor() {
   if (!iaHasConfig()) { iaOpen('✨ Mentor IA de Estudos', iaNeedConfigHtml('mentor')); return; }
+  const cached = iaMentorLoad();
+  const hasCache = !!(cached && cached.data && cached.fase === S.fase);
   iaOpen('✨ Mentor IA — Sugestões Estratégicas', `
     ${IA_DISCLAIMER}
-    <div id="iaMenOut"><div class="ia-load"><div class="ia-spin"></div><span>Analisando seu momento atual…</span></div></div>
+    <div id="iaMenOut">${hasCache ? iaMentorRenderHtml(cached.data, cached.ts) : '<div class="ia-load"><div class="ia-spin"></div><span>Analisando seu momento atual…</span></div>'}</div>
     <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px">
       <div style="display:flex;gap:8px">
         <button type="button" class="btn-sec" onclick="iaRunMentor()">🔄 Nova análise</button>
         <button type="button" class="btn-primary" onclick="iaClose()">Fechar</button>
       </div>
     </div>`);
-  iaRunMentor();
+  if (!hasCache) iaRunMentor();
 }
 const iaRunMentorAsync = async () => {
   const out = $('iaMenOut'); if (!out) return;
   out.innerHTML = '<div class="ia-load"><div class="ia-spin"></div><span>Gerando sugestões personalizadas (você decide o que seguir)…</span></div>';
   try {
     const d = await iaCallAsync('mentor', { snapshot: iaBuildSnapshot() });
-    const prios = Array.isArray(d && d.prioridades) ? d.prioridades : [];
-    const alertas = Array.isArray(d && d.alertas) ? d.alertas : [];
-    const sem = Array.isArray(d && d.semana) ? d.semana : [];
-    out.innerHTML = `
-      ${d && d.resumo ? `<div class="ia-sec"><h4>🎯 Leitura rápida do momento</h4><p style="margin:0;font-size:.84rem;color:var(--text-soft)">${esc(d.resumo)}</p></div>` : ''}
-      ${prios.length ? `<div class="ia-sec"><h4>🔥 Sugestões de prioridade (ajuste como preferir)</h4>${prios.map(p => `<div class="ia-item"><div style="flex:1"><b>${esc(p.materia || '')}</b> — ${esc(p.acao || '')}${p.porque ? `<div style="font-size:.74rem;color:var(--text-muted);margin-top:2px">${esc(p.porque)}</div>` : ''}</div></div>`).join('')}</div>` : ''}
-      ${alertas.length ? `<div class="ia-sec"><h4>🚩 Pontos de atenção</h4><ul style="margin:0;padding-left:18px;font-size:.82rem;color:var(--text-soft)">${alertas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
-      ${sem.length ? `<div class="ia-sec"><h4>📅 Ideias opcionais para os próximos 7 dias</h4><ul style="margin:0;padding-left:18px;font-size:.82rem;color:var(--text-soft)">${sem.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}`;
+    iaMentorSave(d);
+    out.innerHTML = iaMentorRenderHtml(d, Date.now());
   } catch (err) {
     out.innerHTML = `<div class="ia-warn" style="border-color:var(--danger)"><span>❌</span><div>${esc(err.message)}</div></div>`;
   }
