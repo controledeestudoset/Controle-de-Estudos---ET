@@ -5409,7 +5409,7 @@ function renderSidebar() {
   <div class="nav-section">Inteligência de Edital</div>
   ${it('raiox', '🧭', 'Raio X de Editais/Tópicos')}
   <div class="side-bottom">${S.guia.fim ? '' : guiaBtn()}
-  <div class="nav-row"><button class="nav-item ${['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(UI.page) ? 'active' : ''}" onclick="toggleCfg()"><span class="ico">⚙️</span><span class="lbl">Dados e aparência</span></button><button class="nav-arrow" title="${UI.cfgOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleCfg()">${UI.cfgOpen ? '▴' : '▾'}</button></div>${UI.cfgOpen ? `<div class="nav-sub">${SYNC_BLOQ ? `<button class="nav-item nav-off" onclick="toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.')" title="Em preparação"><span class="ico">☁️</span><span class="lbl">Sincronizar</span><span class="nav-badge">EM BREVE</span></button>` : it('sync', '☁️', 'Sincronizar', S.sync.on ? `<span class="nav-badge ${SY.status === 'ok' ? 'okb' : 'warn'}" title="${esc(SY.msg || 'Google Drive')}">${syRotulo()}</span>` : '')}${it('impexp', '🔄', 'Importar / Exportar', '', "nav('impexp')")}${it('backup', '💾', 'Backup e dados')}<button class="nav-item" onclick="pedirTrocaChave()"><span class="ico">🔑</span><span class="lbl">Chave de Acesso</span></button>${iaIsAdmin() ? `<button class="nav-item" onclick="iaOpenConfig()"><span class="ico">✨</span><span class="lbl">Assistente IA</span></button>` : ''}${instrGrupo()}${it('tema', '🎨', 'Temas')}</div>` : ''}
+  <div class="nav-row"><button class="nav-item ${['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(UI.page) ? 'active' : ''}" onclick="toggleCfg()"><span class="ico">⚙️</span><span class="lbl">Dados e aparência</span></button><button class="nav-arrow" title="${UI.cfgOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleCfg()">${UI.cfgOpen ? '▴' : '▾'}</button></div>${UI.cfgOpen ? `<div class="nav-sub">${SYNC_BLOQ ? `<button class="nav-item nav-off" onclick="toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.')" title="Em preparação"><span class="ico">☁️</span><span class="lbl">Sincronizar</span><span class="nav-badge">EM BREVE</span></button>` : it('sync', '☁️', 'Sincronizar', S.sync.on ? `<span class="nav-badge ${SY.status === 'ok' ? 'okb' : 'warn'}" title="${esc(SY.msg || 'Google Drive')}">${syRotulo()}</span>` : '')}${it('impexp', '🔄', 'Importar / Exportar', '', "nav('impexp')")}${it('backup', '💾', 'Backup e dados')}<button class="nav-item" onclick="pedirTrocaChave()"><span class="ico">🔑</span><span class="lbl">Chave de Acesso</span></button>${instrGrupo()}${it('tema', '🎨', 'Temas')}</div>` : ''}
   <div class="side-foot"><div class="lbl-sm" style="padding-left:4px">Fase atual <span class="qm" data-tip="Aqui você diz em que momento está:
 
 • Pré-edital = o edital ainda NÃO saiu. O Desempenho mostra os registros do Pré-edital.
@@ -12002,8 +12002,7 @@ function iaOpenImportEdital(target) {
         <textarea id="iaEdTxt" class="cell" rows="5" placeholder="Cole aqui a tabela de matérias/questões/pesos e o conteúdo programático do edital…"></textarea></div>
     </div>
     <div id="iaImpOut"></div>
-    <div style="display:flex;gap:8px;justify-content:${iaIsAdmin() ? 'space-between' : 'flex-end'};align-items:center;flex-wrap:wrap">
-      ${iaIsAdmin() ? `<button type="button" class="btn-sec" style="font-size:.76rem" onclick="iaOpenConfig('${esc(target || 'raiox')}')">⚙️ Configurar IA</button>` : ''}
+    <div style="display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap">
       <div style="display:flex;gap:8px">
         <button type="button" class="btn-sec" onclick="iaClose()">Cancelar</button>
         <button type="button" class="btn-primary" id="iaRunEdBtn" onclick="iaRunParseEdital()">✨ Analisar com IA</button>
@@ -12134,8 +12133,7 @@ function iaOpenCorrelate(edIdPref) {
       </div>
     </div>
     <div id="iaCorrOut"></div>
-    <div style="display:flex;gap:8px;justify-content:${iaIsAdmin() ? 'space-between' : 'flex-end'};flex-wrap:wrap">
-      ${iaIsAdmin() ? `<button type="button" class="btn-sec" style="font-size:.76rem" onclick="iaOpenConfig('corr')">⚙️ Configurar IA</button>` : ''}
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
       <div style="display:flex;gap:8px">
         <button type="button" class="btn-sec" onclick="iaClose()">Fechar</button>
         <button type="button" class="btn-primary" id="iaCorrBtn" onclick="iaRunCorrelate()">✨ Sugerir vínculos com IA</button>
@@ -12241,8 +12239,7 @@ function iaOpenMentor() {
   iaOpen('✨ Mentor IA — Sugestões Estratégicas', `
     ${IA_DISCLAIMER}
     <div id="iaMenOut"><div class="ia-load"><div class="ia-spin"></div><span>Analisando seu momento atual…</span></div></div>
-    <div style="display:flex;gap:8px;justify-content:${iaIsAdmin() ? 'space-between' : 'flex-end'};flex-wrap:wrap;margin-top:8px">
-      ${iaIsAdmin() ? `<button type="button" class="btn-sec" style="font-size:.76rem" onclick="iaOpenConfig('mentor')">⚙️ Configurar IA</button>` : ''}
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px">
       <div style="display:flex;gap:8px">
         <button type="button" class="btn-sec" onclick="iaRunMentor()">🔄 Nova análise</button>
         <button type="button" class="btn-primary" onclick="iaClose()">Fechar</button>
