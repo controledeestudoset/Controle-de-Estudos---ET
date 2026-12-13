@@ -1118,6 +1118,16 @@ select.cell,select.rx-st-sel{cursor:pointer}
 .dr-combo-it.on{background:color-mix(in srgb,var(--primary) 14%,transparent);color:var(--primary);font-weight:600}
 .dr-combo-tag{font-size:.68rem;font-weight:600;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--info) 14%,transparent);color:var(--info);flex:none}
 .dr-combo-empty{padding:9px 10px;font-size:.8rem;color:var(--text-muted);text-align:center}
+.ia-warn{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--warning) 11%,transparent);border:1px solid color-mix(in srgb,var(--warning) 36%,transparent);color:var(--text-soft);font-size:.8rem;line-height:1.45;margin-bottom:12px}
+.ia-warn b{color:var(--warning)}
+.ia-sec{background:var(--bg-input);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.ia-sec h4{margin:0 0 8px;font-size:.86rem;color:var(--text-main)}
+.ia-item{display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);margin-bottom:6px;font-size:.82rem}
+.ia-drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:14px;border:1.5px dashed var(--border);border-radius:10px;background:var(--bg-input);cursor:pointer;text-align:center;font-size:.82rem;color:var(--text-muted);transition:border-color .15s ease,color .15s ease}
+.ia-drop:hover{border-color:var(--primary);color:var(--text-main)}
+.ia-load{display:flex;align-items:center;gap:10px;padding:16px;justify-content:center;color:var(--text-muted);font-size:.86rem}
+.ia-spin{width:18px;height:18px;border:2px solid var(--border);border-top-color:var(--primary);border-radius:50%;animation:iaSpin .75s linear infinite}
+@keyframes iaSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
@@ -1174,6 +1184,10 @@ select.cell,select.rx-st-sel{cursor:pointer}
   <div class="form-group"><label>Tempo gasto, em minutos (opcional — entra no Diário como Revisão Teórica)</label><input type="number" class="cell" id="cpMin" min="0"></div>
   <div class="form-group"><label>Observação (opcional)</label><input class="cell" id="cpObs"></div>
   <button class="btn-primary" style="width:100%;justify-content:center" onclick="cpSalvar()">✔️ Marcar revisão como feita</button>
+</div></div>
+<div class="modal-overlay" id="iaModal"><div class="modal-content" style="max-width:680px">
+  <div class="modal-header"><h2 id="iaTitulo">✨ Assistente IA</h2><button class="btn-close" onclick="iaClose()">&times;</button></div>
+  <div id="iaBody"></div>
 </div></div>
 <div id="focoOverlay" role="dialog" aria-modal="true" aria-label="Modo Foco">
   <div class="foco-top foco-ui">
@@ -3804,6 +3818,7 @@ function posEdital() {
         <div style="font-size:.84rem"><span class="pill g" style="margin-right:6px">✔ Carregado</span><b>${e.rows.length} matéria(s)</b>${emStats.tot ? ` · ${emStats.tot} tópico(s) na ementa` : ''}</div>
         <div style="display:flex;gap:6px;flex-wrap:wrap">
           <button type="button" class="btn-sec" style="padding:5px 10px;font-size:.76rem" onclick="UI.posImpOpen=true;render()">🔄 Trocar / importar edital</button>
+          <button type="button" class="btn-sec" style="padding:5px 10px;font-size:.76rem" onclick="iaOpenImportEdital('pos')">✨ Importar com IA</button>
           ${UI.posUndoImp ? `<button type="button" class="btn-sec" style="padding:5px 10px;font-size:.76rem" onclick="posDesfazerImport()">↩️ Desfazer</button>` : ''}
           <button type="button" class="btn-danger" style="padding:5px 10px;font-size:.76rem" onclick="posLimparMaterias()">🗑️ Limpar tudo</button>
         </div>
@@ -3811,7 +3826,8 @@ function posEdital() {
     : `<div class="card" style="padding:14px 18px">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
           <h3 style="margin:0">📥 Carregar matérias de um edital pronto</h3>
-          <div style="display:flex;gap:6px;align-items:center">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <button type="button" class="btn-sec" style="padding:4px 10px;font-size:.76rem" onclick="iaOpenImportEdital('pos')">✨ Importar PDF/texto com IA</button>
             ${UI.posUndoImp ? `<button type="button" class="btn-sec" style="padding:4px 10px;font-size:.76rem" onclick="posDesfazerImport()">↩️ Desfazer</button>` : ''}
             ${e.rows.length ? `<button type="button" class="btn-sec" style="padding:4px 10px;font-size:.76rem" onclick="UI.posImpOpen=false;render()">▲ Recolher</button>` : ''}
           </div>
@@ -4654,7 +4670,7 @@ function posDossie() {
   </div>
   <div class="card">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px">
-      <h3 style="margin:0">📊 Dossiê Estratégico da Prova</h3>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">📊 Dossiê Estratégico da Prova</h3><button type="button" class="btn-sec" style="padding:4px 10px;font-size:.75rem" onclick="iaOpenMentor()">✨ Mentor IA</button>${(S.raiox && S.raiox.tec && S.raiox.tec.materias && S.raiox.tec.materias.length) ? `<button type="button" class="btn-sec" style="padding:4px 10px;font-size:.75rem" onclick="iaOpenCorrelate('__pos__')">✨ Correlacionar com IA</button>` : ''}</div>
       <div class="ds-tabs" style="margin:0">
         <button class="${dossieTab === 'peso' ? 'on' : ''}" onclick="UI.posDossieTab='peso';render()">🎨 Onde estão os pontos</button>
         <button class="${dossieTab === 'prio' ? 'on' : ''}" onclick="UI.posDossieTab='prio';render()">🎯 Prioridades & TEC</button>
@@ -5393,7 +5409,7 @@ function renderSidebar() {
   <div class="nav-section">Inteligência de Edital</div>
   ${it('raiox', '🧭', 'Raio X de Editais/Tópicos')}
   <div class="side-bottom">${S.guia.fim ? '' : guiaBtn()}
-  <div class="nav-row"><button class="nav-item ${['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(UI.page) ? 'active' : ''}" onclick="toggleCfg()"><span class="ico">⚙️</span><span class="lbl">Dados e aparência</span></button><button class="nav-arrow" title="${UI.cfgOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleCfg()">${UI.cfgOpen ? '▴' : '▾'}</button></div>${UI.cfgOpen ? `<div class="nav-sub">${SYNC_BLOQ ? `<button class="nav-item nav-off" onclick="toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.')" title="Em preparação"><span class="ico">☁️</span><span class="lbl">Sincronizar</span><span class="nav-badge">EM BREVE</span></button>` : it('sync', '☁️', 'Sincronizar', S.sync.on ? `<span class="nav-badge ${SY.status === 'ok' ? 'okb' : 'warn'}" title="${esc(SY.msg || 'Google Drive')}">${syRotulo()}</span>` : '')}${it('impexp', '🔄', 'Importar / Exportar', '', "nav('impexp')")}${it('backup', '💾', 'Backup e dados')}${it('chave', '🔑', 'Chave de Acesso', '', "pedirTrocaChave()")}${instrGrupo()}${it('tema', '🎨', 'Temas')}</div>` : ''}
+  <div class="nav-row"><button class="nav-item ${['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(UI.page) ? 'active' : ''}" onclick="toggleCfg()"><span class="ico">⚙️</span><span class="lbl">Dados e aparência</span></button><button class="nav-arrow" title="${UI.cfgOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleCfg()">${UI.cfgOpen ? '▴' : '▾'}</button></div>${UI.cfgOpen ? `<div class="nav-sub">${SYNC_BLOQ ? `<button class="nav-item nav-off" onclick="toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.')" title="Em preparação"><span class="ico">☁️</span><span class="lbl">Sincronizar</span><span class="nav-badge">EM BREVE</span></button>` : it('sync', '☁️', 'Sincronizar', S.sync.on ? `<span class="nav-badge ${SY.status === 'ok' ? 'okb' : 'warn'}" title="${esc(SY.msg || 'Google Drive')}">${syRotulo()}</span>` : '')}${it('impexp', '🔄', 'Importar / Exportar', '', "nav('impexp')")}${it('backup', '💾', 'Backup e dados')}${it('chave', '🔑', 'Chave de Acesso', '', "pedirTrocaChave()")}<button class="nav-item" onclick="iaOpenConfig()"><span class="ico">✨</span><span class="lbl">Assistente IA</span></button>${instrGrupo()}${it('tema', '🎨', 'Temas')}</div>` : ''}
   <div class="side-foot"><div class="lbl-sm" style="padding-left:4px">Fase atual <span class="qm" data-tip="Aqui você diz em que momento está:
 
 • Pré-edital = o edital ainda NÃO saiu. O Desempenho mostra os registros do Pré-edital.
@@ -6706,7 +6722,7 @@ function pagePlano() {
     montar: 'Escolha o modo de alocação, ajuste a ordem/grade e, se quiser, crie metas.'
   }[t];
   const tabs = `<div class="ds-toolbar"><div class="ds-tabs">${PL_TABS.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="UI.tab.plano='${k}';render()">${l}</button>`).join('')}</div></div>`;
-  return `<div class="container">${head('Planejamento', sub, '', 'plano')}${tabs}${body}</div>`;
+  return `<div class="container">${head('Planejamento', sub, t === 'hoje' ? '<button type="button" class="btn-sec" onclick="iaOpenMentor()">✨ Sugestões IA</button>' : '', 'plano')}${tabs}${body}</div>`;
 }
 
 
@@ -11265,7 +11281,7 @@ function rxTabEditais() {
     return `<div class="card"><div class="empty">
       <p><b>Nenhum edital cadastrado no Raio X ainda.</b></p>
       <p style="font-size:.84rem">Crie um edital abaixo (ex.: <i>SEFAZ SP 2026</i>, <i>SEFAZ CE 2026</i>) para colar a ementa verticalizada, cruzar com o que você já viu no Diário (e no TEC, se importar) e ver tudo o que cai em comum ou só em um concurso.</p>
-      <button type="button" class="btn-primary btn-big" onclick="rxNewEdital()">➕ Criar primeiro Edital no Raio X</button>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button type="button" class="btn-primary btn-big" onclick="rxNewEdital()">➕ Criar primeiro Edital no Raio X</button><button type="button" class="btn-sec btn-big" onclick="iaOpenImportEdital('raiox')">✨ Importar Edital com IA</button></div>
     </div></div>`;
   }
   const edsWithTopics = eds.filter(e => rxEdTopicCount(e) > 0);
@@ -11283,6 +11299,8 @@ function rxTabEditais() {
       return `<button type="button" class="rx-ed-btn ${UI.rxEdSel === x.id ? 'on' : ''}" onclick="UI.rxEdSel='${esc(x.id)}';UI.rxEdMat='';UI.rxEdLim=80;UI.rxEmPrev=null;render()">${x.isPos ? '' : '📋 '}${esc(x.nome)} <small>${cnt}</small></button>`;
     }).join('')}
     <button type="button" class="btn-primary" style="padding:7px 12px;font-size:.8rem" onclick="rxNewEdital()">➕ Novo Edital</button>
+    <button type="button" class="btn-sec" style="padding:7px 12px;font-size:.8rem" onclick="iaOpenImportEdital('raiox')">✨ Importar com IA</button>
+    ${(S.raiox && S.raiox.tec && S.raiox.tec.materias && S.raiox.tec.materias.length) ? `<button type="button" class="btn-sec" style="padding:7px 12px;font-size:.8rem" onclick="iaOpenCorrelate()">✨ Correlacionar com IA</button>` : ''}
   </div>`;
 
   /* ---------- MODO 1: 🔀 TODOS OS EDITAIS JUNTOS (UNIFICADO) ---------- */
@@ -11821,5 +11839,433 @@ function rxRelMatCard(m) {
     ${tecQ ? `<div class="hint" style="margin:8px 0 0">🌳 <b>TEC Concursos (${tecMats.map(x => esc(x.nome)).join(', ')}):</b> ${fmt(tecQ, 0)} questões resolvidas · <b>${fmt(tecA / tecQ * 100, 1)}%</b> de acerto.</div>` : ''}
   </div>`;
 }
+
+/* ================= ASSISTENTE IA (CLOUDFLARE WORKER + GEMINI) ================= */
+/* Depois de criar o Cloudflare Worker (veja DEPLOY_IA_CLOUDFLARE.md), cole a URL dele abaixo para liberar para todos os usuários no GitHub Pages: */
+const IA_WORKER_URL_DEF = 'https://controledeestudosia.rj-gabrielprates.workers.dev';
+const IA_URL_KEY = 'et_ia_url_v1';
+const IA_KEY_KEY = 'et_ia_key_v1';
+const IA_DISCLAIMER = `<div class="ia-warn"><span>⚠️</span><div><b>Sugestão gerada por IA:</b> pode conter erros, omissões ou imprecisões. Você é quem personaliza seu estudo — <b>confira sempre os dados antes de aplicar</b>.</div></div>`;
+let IA_CTX = { imp: null, corr: null };
+
+function iaGetConfig() {
+  let url = IA_WORKER_URL_DEF, apiKey = '';
+  try {
+    const u = (localStorage.getItem(IA_URL_KEY) || '').trim();
+    if (u) url = u;
+    apiKey = (localStorage.getItem(IA_KEY_KEY) || '').trim();
+  } catch (e) { }
+  return { url: url.replace(/\/+$/, ''), apiKey };
+}
+function iaHasConfig() { const c = iaGetConfig(); return !!(c.url || c.apiKey); }
+function iaOpen(title, html) {
+  $('iaTitulo').innerHTML = title;
+  $('iaBody').innerHTML = html;
+  $('iaModal').classList.add('active');
+}
+function iaClose() { closeModal('iaModal'); }
+function iaNeedConfigHtml(backFn) {
+  return `${IA_DISCLAIMER}<div class="ia-sec"><h4>🔌 Assistente IA ainda não conectado</h4>
+    <p style="font-size:.82rem;color:var(--text-muted);margin:0 0 10px">Configure a URL do seu <b>Cloudflare Worker</b> (grátis, libera para todos sem expor sua chave) ou, se preferir testar só neste navegador, informe sua chave do Google AI Studio.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn-primary" onclick="iaOpenConfig('${esc(backFn || '')}')">⚙️ Configurar IA agora</button>
+      <button type="button" class="btn-sec" onclick="iaClose()">Fechar</button>
+    </div></div>`;
+}
+function iaOpenConfig(backFn) {
+  const c = iaGetConfig();
+  iaOpen('✨ Configurar Assistente IA', `
+    ${IA_DISCLAIMER}
+    <div class="ia-sec">
+      <h4>☁️ Opção recomendada: Cloudflare Worker (para todos os usuários)</h4>
+      <div class="form-group" style="margin-bottom:8px"><label>URL do Worker (ex: https://et-ia.seunome.workers.dev)</label>
+        <input id="iaCfgUrl" class="cell" placeholder="https://..." value="${esc(c.url)}"></div>
+      <div style="font-size:.76rem;color:var(--text-muted)">Sua chave <code>GEMINI_API_KEY</code> fica protegida em segredo na Cloudflare — nunca no GitHub. Veja o passo a passo em <code>DEPLOY_IA_CLOUDFLARE.md</code>.</div>
+    </div>
+    <details class="adv" style="margin:0 0 12px"><summary>🔑 Alternativa local: usar chave Gemini só neste navegador</summary>
+      <div class="form-group" style="margin:8px 0 4px"><label>Chave API do Google AI Studio (salva apenas no seu navegador)</label>
+        <input id="iaCfgKey" type="password" class="cell" placeholder="AIza..." value="${esc(c.apiKey)}"></div>
+    </details>
+    <div id="iaCfgMsg" style="font-size:.8rem;margin-bottom:10px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button type="button" class="btn-sec" onclick="iaTestConn()">🧪 Testar conexão</button>
+      <button type="button" class="btn-primary" onclick="iaSaveConfig('${esc(backFn || '')}')">💾 Salvar</button>
+    </div>`);
+}
+function iaSaveConfig(backFn) {
+  const u = ($('iaCfgUrl') ? $('iaCfgUrl').value : '').trim().replace(/\/+$/, '');
+  const k = ($('iaCfgKey') ? $('iaCfgKey').value : '').trim();
+  if (u && !/^https?:\/\//i.test(u)) { toast('Informe uma URL válida começando com https://'); return; }
+  try {
+    if (u) localStorage.setItem(IA_URL_KEY, u); else localStorage.removeItem(IA_URL_KEY);
+    if (k) localStorage.setItem(IA_KEY_KEY, k); else localStorage.removeItem(IA_KEY_KEY);
+  } catch (e) { }
+  toast('✅ Configuração de IA salva!');
+  if (backFn === 'pos') iaOpenImportEdital('pos');
+  else if (backFn === 'raiox') iaOpenImportEdital('raiox');
+  else if (backFn === 'corr') iaOpenCorrelate();
+  else if (backFn === 'mentor') iaOpenMentor();
+  else iaClose();
+}
+function iaStripFences(t) {
+  let s = String(t || '').trim();
+  if (s.startsWith('```')) s = s.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+  return s;
+}
+function iaDirectBuild(action, payload) {
+  if (action === 'parse_edital') {
+    const sys = 'Você é especialista em editais brasileiros. Responda SOMENTE JSON válido: { "nome": "string", "banca": "string", "tipoObj": "Múltipla Escolha" | "Certo / Errado", "carga": number|null, "discursiva": boolean, "discPontos": number|null, "materias": [ { "nome": "string", "prova": "P1"|"P2"|"P3"|"", "questoes": number|null, "peso": number|null, "discursiva": boolean, "topicos": ["string"] } ] }. Não invente conteúdo ausente.';
+    const parts = payload && payload.pdfBase64
+      ? [{ inlineData: { mimeType: 'application/pdf', data: String(payload.pdfBase64) } }, { text: 'Extraia matérias, pesos, questões e tópicos programáticos deste edital PDF.' }]
+      : [{ text: 'Extraia matérias, pesos, questões e tópicos deste edital:\n\n' + String((payload && payload.text) || '').slice(0, 180000) }];
+    return { sys, parts, temp: 0.1 };
+  }
+  if (action === 'correlate_tec') {
+    const sys = 'Especialista em mapear tópicos de edital (FGV/FCC/Cebraspe/etc.) para assuntos do TEC Concursos. Responda SOMENTE JSON: { "matches": [ { "idx": number, "linkKey": "string", "conf": "alta"|"media", "motivo": "string curta" } ] }. Seja conservador e só associe quando o núcleo coincidir.';
+    return { sys, parts: [{ text: JSON.stringify(payload || {}) }], temp: 0.1 };
+  }
+  const sys = 'Tutor estratégico de concursos. Suas dicas são apenas sugestões; o aluno personaliza livremente. Responda SOMENTE JSON: { "resumo": "string", "prioridades": [ { "materia": "string", "acao": "string", "porque": "string" } ], "alertas": ["string"], "semana": ["string"] }.';
+  return { sys, parts: [{ text: JSON.stringify((payload && payload.snapshot) || {}) }], temp: 0.35 };
+}
+const iaCallAsync = async (action, payload) => {
+  const cfg = iaGetConfig();
+  if (cfg.url) {
+    let etKey = '';
+    try { etKey = (localStorage.getItem(CHAVE_STORAGE_KEY) || '').trim(); } catch (e) { }
+    const r = await fetch(cfg.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-ET-Key': etKey },
+      body: JSON.stringify({ action, payload })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.error) throw new Error(j.error || `Erro HTTP ${r.status}`);
+    return action === 'ping' ? j : j.data;
+  }
+  if (!cfg.apiKey) throw new Error('IA não configurada.');
+  if (action === 'ping') {
+    const u = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+    const r = await fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'Responda apenas OK' }] }] }) });
+    if (!r.ok) throw new Error(`Chave rejeitada (${r.status})`);
+    return { ok: true, model: 'gemini-2.5-flash (direto)' };
+  }
+  const { sys, parts, temp } = iaDirectBuild(action, payload);
+  let lastErr = null;
+  for (const model of ['gemini-2.5-flash', 'gemini-2.5-flash-lite']) {
+    const u = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
+    const r = await fetch(u, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts }], generationConfig: { temperature: temp, responseMimeType: 'application/json' } })
+    });
+    if (r.ok) {
+      const d = await r.json();
+      const txt = d?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      return JSON.parse(iaStripFences(txt));
+    }
+    lastErr = new Error(`Erro Gemini (${r.status})`);
+    if (![429, 500, 503].includes(r.status)) break;
+  }
+  throw lastErr || new Error('Falha ao consultar IA.');
+};
+function iaTestConn() {
+  const m = $('iaCfgMsg');
+  const u = ($('iaCfgUrl') ? $('iaCfgUrl').value : '').trim().replace(/\/+$/, '');
+  const k = ($('iaCfgKey') ? $('iaCfgKey').value : '').trim();
+  try {
+    if (u) localStorage.setItem(IA_URL_KEY, u); else localStorage.removeItem(IA_URL_KEY);
+    if (k) localStorage.setItem(IA_KEY_KEY, k); else localStorage.removeItem(IA_KEY_KEY);
+  } catch (e) { }
+  if (!u && !k) { if (m) m.innerHTML = '<span style="color:var(--warning)">Informe a URL do Worker ou uma chave API.</span>'; return; }
+  if (m) m.innerHTML = '<span style="color:var(--text-muted)">Testando conexão…</span>';
+  iaCallAsync('ping', {}).then(res => {
+    if (m) m.innerHTML = `<span style="color:var(--ok)">✅ Conectado! (${esc(res.model || 'Gemini pronto')})</span>`;
+  }).catch(err => {
+    if (m) m.innerHTML = `<span style="color:var(--danger)">❌ ${esc(err.message)}</span>`;
+  });
+}
+
+/* --- 1) IMPORTAR EDITAL COM IA (PDF OU TEXTO) --- */
+function iaOpenImportEdital(target) {
+  IA_CTX.imp = { target: target || 'raiox', pdfBase64: '', pdfName: '', data: null };
+  if (!iaHasConfig()) { iaOpen('✨ Importar Edital com IA', iaNeedConfigHtml(target || 'raiox')); return; }
+  iaOpen(target === 'pos' ? '✨ Importar Edital para o Pós-edital' : '✨ Importar Edital para o Raio X', `
+    ${IA_DISCLAIMER}
+    <div class="ia-sec">
+      <h4>📄 1. Envie o PDF do edital OU cole o texto abaixo</h4>
+      <label class="ia-drop" style="margin-bottom:10px">
+        <input type="file" id="iaPdfIn" accept=".pdf,application/pdf" hidden onchange="iaPdfChange(this)">
+        <b style="color:var(--text-main)" id="iaPdfLbl">📎 Clique para selecionar o PDF do edital (opcional, até 12 MB)</b>
+        <span>Você também pode colar apenas as páginas de quadro de provas + conteúdo programático abaixo.</span>
+      </label>
+      <div class="form-group" style="margin-bottom:6px"><label>Texto do edital (se não enviar PDF, ou instruções extras)</label>
+        <textarea id="iaEdTxt" class="cell" rows="5" placeholder="Cole aqui a tabela de matérias/questões/pesos e o conteúdo programático do edital…"></textarea></div>
+    </div>
+    <div id="iaImpOut"></div>
+    <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap">
+      <button type="button" class="btn-sec" style="font-size:.76rem" onclick="iaOpenConfig('${esc(target || 'raiox')}')">⚙️ Configurar IA</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn-sec" onclick="iaClose()">Cancelar</button>
+        <button type="button" class="btn-primary" id="iaRunEdBtn" onclick="iaRunParseEdital()">✨ Analisar com IA</button>
+      </div>
+    </div>`);
+}
+function iaPdfChange(inp) {
+  const f = inp && inp.files && inp.files[0];
+  if (!f || !IA_CTX.imp) return;
+  if (f.size > 12 * 1024 * 1024) { toast('Arquivo muito grande (> 12 MB). Prefira colar o texto do conteúdo programático.'); inp.value = ''; return; }
+  const lbl = $('iaPdfLbl'); if (lbl) lbl.textContent = `⏳ Lendo ${f.name}…`;
+  const r = new FileReader();
+  r.onload = () => {
+    const s = String(r.result || ''), idx = s.indexOf(',');
+    IA_CTX.imp.pdfBase64 = idx >= 0 ? s.slice(idx + 1) : s;
+    IA_CTX.imp.pdfName = f.name;
+    if (lbl) lbl.textContent = `✅ PDF pronto: ${f.name} (${Math.round(f.size / 1024)} KB)`;
+  };
+  r.readAsDataURL(f);
+}
+const iaRunParseEditalAsync = async () => {
+  const ctx = IA_CTX.imp; if (!ctx) return;
+  const txt = ($('iaEdTxt') ? $('iaEdTxt').value : '').trim();
+  if (!ctx.pdfBase64 && txt.length < 25) { toast('Envie o PDF ou cole o texto do edital primeiro.'); return; }
+  const out = $('iaImpOut'), btn = $('iaRunEdBtn');
+  if (btn) btn.disabled = true;
+  if (out) out.innerHTML = '<div class="ia-load"><div class="ia-spin"></div><span>Analisando edital com Gemini… pode levar alguns segundos.</span></div>';
+  try {
+    const d = await iaCallAsync('parse_edital', ctx.pdfBase64 ? { pdfBase64: ctx.pdfBase64, hint: txt } : { text: txt });
+    const mats = Array.isArray(d && d.materias) ? d.materias : [];
+    if (!mats.length) throw new Error('A IA não identificou matérias no trecho enviado. Tente colar o trecho do conteúdo programático.');
+    ctx.data = d;
+    const isPos = ctx.target === 'pos';
+    out.innerHTML = `<div class="ia-sec">
+      <h4>👀 Pré-visualização — confira e ajuste antes de aplicar</h4>
+      <div class="form-row" style="margin-bottom:8px">
+        <div class="form-group" style="margin:0"><label>Nome do concurso / edital</label><input id="iaResNome" class="cell" value="${esc(d.nome || '')}"></div>
+        <div class="form-group" style="margin:0"><label>Banca</label><input id="iaResBanca" class="cell" value="${esc(d.banca || '')}"></div>
+      </div>
+      ${isPos && S.pos.edital.rows.length ? `<label class="chk" style="margin:0 0 8px;font-size:.78rem"><input type="checkbox" id="iaResRep"> Substituir as ${S.pos.edital.rows.length} matéria(s) atuais do Pós-edital</label>` : ''}
+      <div style="max-height:220px;overflow-y:auto">
+        ${mats.map((m, i) => {
+          const tops = Array.isArray(m.topicos) ? m.topicos : [];
+          return `<label class="ia-item"><input type="checkbox" id="iaMatChk_${i}" checked style="margin-top:3px"><div style="flex:1;min-width:0">
+            <div><b>${esc(m.nome)}</b> ${m.prova ? `<span class="pill b">${esc(m.prova)}</span>` : ''} ${m.questoes != null ? `<small class="mu">${m.questoes}Q</small>` : ''} ${m.peso != null ? `<small class="mu">×${m.peso}</small>` : ''} ${m.discursiva ? '<span class="pill y">Disc</span>' : ''}</div>
+            <div style="font-size:.74rem;color:var(--text-muted);margin-top:2px">${tops.length} tópico(s)${tops.length ? ': ' + esc(tops.slice(0, 3).join(' · ')) + (tops.length > 3 ? '…' : '') : ''}</div>
+          </div></label>`;
+        }).join('')}
+      </div>
+      <div style="margin-top:10px;display:flex;justify-content:flex-end">
+        <button type="button" class="btn-primary" onclick="iaApplyEditalImport()">✅ Aplicar ${isPos ? 'no Pós-edital' : 'no Raio X'}</button>
+      </div>
+    </div>`;
+  } catch (err) {
+    if (out) out.innerHTML = `<div class="ia-warn" style="border-color:var(--danger)"><span>❌</span><div>${esc(err.message)}</div></div>`;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+};
+function iaRunParseEdital() { iaRunParseEditalAsync(); }
+function iaApplyEditalImport() {
+  const ctx = IA_CTX.imp; if (!ctx || !ctx.data) return;
+  const d = ctx.data, mats = (d.materias || []).filter((m, i) => { const c = $(`iaMatChk_${i}`); return !c || c.checked; });
+  if (!mats.length) { toast('Marque pelo menos uma matéria para importar.'); return; }
+  const nm = ($('iaResNome') ? $('iaResNome').value : d.nome || '').trim() || 'Edital IA';
+  const bn = ($('iaResBanca') ? $('iaResBanca').value : d.banca || '').trim();
+  if (ctx.target === 'pos') {
+    const e = S.pos.edital;
+    const rep = $('iaResRep') ? $('iaResRep').checked : !e.rows.length;
+    if (rep) e.rows = [];
+    if (!e.nome || rep) e.nome = nm;
+    if (!e.horas && d.carga > 0) e.horas = d.carga;
+    if (d.tipoObj === 'Certo / Errado' || d.tipoObj === 'Múltipla Escolha') e.tipoObj = d.tipoObj;
+    if (d.discursiva != null) e.discursivas = d.discursiva ? 'Sim' : 'Não';
+    if (d.discPontos > 0) e.discPontos = d.discPontos;
+    if (!e.ementas) e.ementas = {};
+    mats.forEach(m => {
+      const matNm = canonMateria(String(m.nome || '').trim()); if (!matNm) return;
+      ensureMateria(matNm);
+      let row = e.rows.find(r => rxNorm(r.materia) === rxNorm(matNm));
+      if (!row) {
+        row = { materia: matNm, prova: m.prova || '', qtd: m.questoes || '', peso: m.peso || 1, emDisc: !!m.discursiva, discPts: '', dif: 3, ext: '', def: '', status: 'Pendente' };
+        e.rows.push(row);
+      } else {
+        if (m.prova && !row.prova) row.prova = m.prova;
+        if (m.questoes && !row.qtd) row.qtd = m.questoes;
+        if (m.peso && (!row.peso || row.peso === 1)) row.peso = m.peso;
+        if (m.discursiva) row.emDisc = true;
+      }
+      const tops = (m.topicos || []).map(t => String(t || '').trim()).filter(Boolean);
+      if (tops.length) e.ementas[matNm] = tops.map(texto => ({ texto }));
+    });
+    rxInvalidateCache(); save(); iaClose(); UI.tab.pos = 'edital'; UI.edSel = -1; nav('pos');
+    toast(`✨ ${mats.length} matéria(s) aplicadas no Pós-edital. Confira pesos e ementas!`);
+  } else {
+    const id = uid(), materias = {};
+    mats.forEach(m => {
+      const matNm = canonMateria(String(m.nome || '').trim()); if (!matNm) return;
+      ensureMateria(matNm);
+      const tops = (m.topicos || []).map(t => String(t || '').trim()).filter(Boolean);
+      materias[matNm] = tops.map(texto => ({ texto }));
+    });
+    if (!S.raiox.editais) S.raiox.editais = [];
+    S.raiox.editais.push({ id, nome: nm, banca: bn, materias });
+    rxInvalidateCache(); save(); iaClose(); UI.rxTab = 'editais'; UI.rxEdSel = id; UI.rxEdMat = ''; nav('raiox');
+    toast(`✨ Edital “${nm}” criado no Raio X! Confira os tópicos importados.`);
+  }
+}
+
+/* --- 2) CORRELACIONAR RAIO X × TEC COM IA --- */
+function iaOpenCorrelate(edIdPref) {
+  if (!iaHasConfig()) { iaOpen('✨ Correlacionar Raio X × TEC', iaNeedConfigHtml('corr')); return; }
+  const eds = rxAllEditais().filter(e => rxEdTopicCount(e) > 0);
+  const allTec = (S.raiox && S.raiox.tec && S.raiox.tec.materias) || [];
+  if (!eds.length) { toast('Cadastre um edital com ementa no Raio X primeiro.'); return; }
+  if (!allTec.length) { toast('Suba sua planilha do TEC Concursos antes de correlacionar.'); return; }
+  const useEd = (edIdPref && eds.some(e => e.id === edIdPref)) ? edIdPref : (eds.some(e => e.id === UI.rxEdSel) ? UI.rxEdSel : eds[0].id);
+  IA_CTX.corr = { edId: useEd, mat: '', matches: [] };
+  iaOpen('✨ Correlacionar tópicos sem vínculo (Raio X × TEC)', `
+    ${IA_DISCLAIMER}
+    <div class="ia-sec">
+      <p style="font-size:.8rem;color:var(--text-muted);margin:0 0 10px">Analisa tópicos da sua ementa que ainda estão <b>sem correspondência automática no TEC</b> e sugere possíveis equivalentes para você revisar e aprovar.</p>
+      <div class="form-row">
+        <div class="form-group" style="margin:0"><label>Edital</label>
+          <select id="iaCorrEd" class="cell" onchange="iaCorrRefreshMats()">${eds.map(e => `<option value="${esc(e.id)}"${e.id === useEd ? ' selected' : ''}>${esc(e.nome)}</option>`).join('')}</select></div>
+        <div class="form-group" style="margin:0"><label>Matéria</label>
+          <select id="iaCorrMat" class="cell"></select></div>
+      </div>
+    </div>
+    <div id="iaCorrOut"></div>
+    <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+      <button type="button" class="btn-sec" style="font-size:.76rem" onclick="iaOpenConfig('corr')">⚙️ Configurar IA</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn-sec" onclick="iaClose()">Fechar</button>
+        <button type="button" class="btn-primary" id="iaCorrBtn" onclick="iaRunCorrelate()">✨ Sugerir vínculos com IA</button>
+      </div>
+    </div>`);
+  iaCorrRefreshMats();
+}
+function iaCorrRefreshMats() {
+  const edId = $('iaCorrEd') ? $('iaCorrEd').value : '';
+  const ed = rxAllEditais().find(e => e.id === edId);
+  const mats = ed ? Object.keys(ed.materias || {}).filter(m => (ed.materias[m] || []).length > 0).sort((a, b) => a.localeCompare(b, 'pt-BR')) : [];
+  const sel = $('iaCorrMat'); if (!sel) return;
+  sel.innerHTML = mats.map(m => {
+    const pend = (ed.materias[m] || []).filter(it => !it.linkKey && rxCorrelateTopic(m, it).q === 0).length;
+    return `<option value="${esc(m)}">${esc(m)} (${pend} sem TEC)</option>`;
+  }).join('');
+}
+const iaRunCorrelateAsync = async () => {
+  const edId = $('iaCorrEd') ? $('iaCorrEd').value : '', mat = $('iaCorrMat') ? $('iaCorrMat').value : '';
+  if (!edId || !mat) return;
+  const list = rxGetEditalList(edId, mat, false);
+  const pend = list.map((it, idx) => ({ idx, it })).filter(x => !x.it.linkKey && rxCorrelateTopic(mat, x.it).q === 0).slice(0, 40);
+  if (!pend.length) { toast('Todos os tópicos desta matéria já possuem vínculo no TEC!'); return; }
+  const allTec = (S.raiox && S.raiox.tec && S.raiox.tec.materias) || [];
+  const mapped = rxTecMateriasPara(mat), tecPool = mapped.length ? mapped : allTec;
+  const tecOpts = [], byKey = new Map();
+  tecPool.forEach(m => m.topics.forEach(t => {
+    if (tecOpts.length >= 250) return;
+    const linkKey = m.nome + '::' + t.h + '::' + t.n;
+    const o = { linkKey, m: m.nome, h: t.h, n: t.n, q: t.q, a: t.a };
+    tecOpts.push(o);
+    byKey.set(linkKey, o);
+  }));
+  const out = $('iaCorrOut'), btn = $('iaCorrBtn');
+  if (btn) btn.disabled = true;
+  if (out) out.innerHTML = '<div class="ia-load"><div class="ia-spin"></div><span>Comparando semântica dos tópicos com o TEC…</span></div>';
+  try {
+    const d = await iaCallAsync('correlate_tec', {
+      materia: mat,
+      topics: pend.map(x => ({ idx: x.idx, texto: x.it.texto })),
+      tecOpts: tecOpts.map(o => ({ linkKey: o.linkKey, assunto: o.n, hierarquia: o.h }))
+    });
+    const raw = Array.isArray(d && d.matches) ? d.matches : [];
+    const valid = raw.filter(m => list[m.idx] && byKey.has(m.linkKey));
+    IA_CTX.corr = { edId, mat, matches: valid };
+    if (!valid.length) {
+      out.innerHTML = '<div class="ia-sec"><div class="empty" style="padding:14px">Nenhuma correspondência clara encontrada pela IA para estes tópicos. Você pode continuar vinculando manualmente pelo ícone 🔗.</div></div>';
+      return;
+    }
+    out.innerHTML = `<div class="ia-sec">
+      <h4>👀 Confira as sugestões (${valid.length}) — marque só o que concordar</h4>
+      <div style="max-height:240px;overflow-y:auto">
+        ${valid.map((m, i) => {
+          const opt = byKey.get(m.linkKey), pct = opt.q ? Math.round(opt.a / opt.q * 100) : 0;
+          return `<label class="ia-item"><input type="checkbox" id="iaMatchChk_${i}" ${m.conf === 'alta' ? 'checked' : ''} style="margin-top:3px"><div style="flex:1;min-width:0">
+            <div><b>Edital:</b> ${esc(list[m.idx].texto)}</div>
+            <div style="color:var(--accent);margin-top:2px"><b>→ TEC:</b> ${esc(opt.n)} <small class="mu">(${opt.q}Q · ${pct}%)</small></div>
+            ${m.motivo ? `<div style="font-size:.73rem;color:var(--text-muted);margin-top:2px">${esc(m.motivo)} · confiança ${esc(m.conf || 'média')}</div>` : ''}
+          </div></label>`;
+        }).join('')}
+      </div>
+      <div style="margin-top:10px;display:flex;justify-content:flex-end">
+        <button type="button" class="btn-primary" onclick="iaApplyCorrelate()">🔗 Aplicar vínculos marcados</button>
+      </div>
+    </div>`;
+  } catch (err) {
+    if (out) out.innerHTML = `<div class="ia-warn" style="border-color:var(--danger)"><span>❌</span><div>${esc(err.message)}</div></div>`;
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+};
+function iaRunCorrelate() { iaRunCorrelateAsync(); }
+function iaApplyCorrelate() {
+  const c = IA_CTX.corr; if (!c || !c.matches || !c.matches.length) return;
+  const list = rxGetEditalList(c.edId, c.mat, false);
+  let n = 0;
+  c.matches.forEach((m, i) => {
+    const chk = $(`iaMatchChk_${i}`);
+    if (chk && chk.checked && list[m.idx]) { list[m.idx].linkKey = m.linkKey; n++; }
+  });
+  if (!n) { toast('Nenhum vínculo marcado para aplicar.'); return; }
+  rxInvalidateCache(); save(); iaClose(); render();
+  toast(`🔗 ${n} vínculo(s) aplicados em ${c.mat}. Confira o resultado no Raio X!`);
+}
+
+/* --- 3) MENTOR IA (DOSSIÊ / PLANEJAMENTO) --- */
+function iaBuildSnapshot() {
+  const fase = S.fase === 'pos' ? 'Pós-edital' : 'Pré-edital';
+  const snap = { fase, dataHoje: todayISO(), horasSemanaisAlvo: S.fase === 'pos' ? num(S.pos.edital.horas) : num(S.controle.horas) };
+  if (S.fase === 'pos' && S.pos.edital.rows.length) {
+    const e = S.pos.edital, k = editalCalc(), est = estCalc();
+    snap.concurso = e.nome || '';
+    snap.diasAteProva = est.disp.autoS ? est.disp.autoS.dias : null;
+    snap.coberturaEmentaPct = Math.round(rxPosEmentaStats().cobertoPct || 0);
+    snap.topMateriasRisco = e.rows.map((r, i) => ({ m: r.materia, pts: Math.round(k.rows[i].tot * 10) / 10, realH: Math.round(k.rows[i].real * 10) / 10, disc: !!r.emDisc, status: r.status })).filter(x => x.m).sort((a, b) => b.pts - a.pts).slice(0, 8);
+  } else {
+    snap.materiasCiclo = (S.controle.ciclo.rows || []).filter(r => r.materia).map(r => ({ m: r.materia, fase: r.fase, defH: r.definido, realH: Math.round(horasMat(r.materia) * 10) / 10 })).slice(0, 10);
+  }
+  return snap;
+}
+function iaOpenMentor() {
+  if (!iaHasConfig()) { iaOpen('✨ Mentor IA de Estudos', iaNeedConfigHtml('mentor')); return; }
+  iaOpen('✨ Mentor IA — Sugestões Estratégicas', `
+    ${IA_DISCLAIMER}
+    <div id="iaMenOut"><div class="ia-load"><div class="ia-spin"></div><span>Analisando seu momento atual…</span></div></div>
+    <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:8px">
+      <button type="button" class="btn-sec" style="font-size:.76rem" onclick="iaOpenConfig('mentor')">⚙️ Configurar IA</button>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn-sec" onclick="iaRunMentor()">🔄 Nova análise</button>
+        <button type="button" class="btn-primary" onclick="iaClose()">Fechar</button>
+      </div>
+    </div>`);
+  iaRunMentor();
+}
+const iaRunMentorAsync = async () => {
+  const out = $('iaMenOut'); if (!out) return;
+  out.innerHTML = '<div class="ia-load"><div class="ia-spin"></div><span>Gerando sugestões personalizadas (você decide o que seguir)…</span></div>';
+  try {
+    const d = await iaCallAsync('mentor', { snapshot: iaBuildSnapshot() });
+    const prios = Array.isArray(d && d.prioridades) ? d.prioridades : [];
+    const alertas = Array.isArray(d && d.alertas) ? d.alertas : [];
+    const sem = Array.isArray(d && d.semana) ? d.semana : [];
+    out.innerHTML = `
+      ${d && d.resumo ? `<div class="ia-sec"><h4>🎯 Leitura rápida do momento</h4><p style="margin:0;font-size:.84rem;color:var(--text-soft)">${esc(d.resumo)}</p></div>` : ''}
+      ${prios.length ? `<div class="ia-sec"><h4>🔥 Sugestões de prioridade (ajuste como preferir)</h4>${prios.map(p => `<div class="ia-item"><div style="flex:1"><b>${esc(p.materia || '')}</b> — ${esc(p.acao || '')}${p.porque ? `<div style="font-size:.74rem;color:var(--text-muted);margin-top:2px">${esc(p.porque)}</div>` : ''}</div></div>`).join('')}</div>` : ''}
+      ${alertas.length ? `<div class="ia-sec"><h4>🚩 Pontos de atenção</h4><ul style="margin:0;padding-left:18px;font-size:.82rem;color:var(--text-soft)">${alertas.map(a => `<li>${esc(a)}</li>`).join('')}</ul></div>` : ''}
+      ${sem.length ? `<div class="ia-sec"><h4>📅 Ideias opcionais para os próximos 7 dias</h4><ul style="margin:0;padding-left:18px;font-size:.82rem;color:var(--text-soft)">${sem.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>` : ''}`;
+  } catch (err) {
+    out.innerHTML = `<div class="ia-warn" style="border-color:var(--danger)"><span>❌</span><div>${esc(err.message)}</div></div>`;
+  }
+};
+function iaRunMentor() { iaRunMentorAsync(); }
 
 </script></body></html>
