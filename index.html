@@ -1481,7 +1481,8 @@ function newState() {
       sinonimos: [],
       tecMap: {},
       aulaSumarios: {}
-    }
+    },
+    simulados: {}
   };
 }
 let S = newState();
@@ -1497,7 +1498,7 @@ function load() {
 const SYNC_SKIP = ['upd', 'updK', 'sync', 'v'];
 let KJ = {};
 /* blocos de 2º nível: duas pessoas mexendo em partes diferentes de "controle", "plan"... não se atropelam */
-const SPLIT = ['controle', 'plan', 'pos', 'pre', 'guia', 'plano', 'raiox'];
+const SPLIT = ['controle', 'plan', 'pos', 'pre', 'guia', 'plano', 'raiox', 'simulados'];
 function kjEach(st, fn) { for (const k in st) { if (SYNC_SKIP.includes(k)) continue; const v = st[k]; if (SPLIT.includes(k) && v && typeof v === 'object' && !Array.isArray(v)) { for (const c in v) fn(k + '.' + c, v[c]); } else fn(k, v); } }
 function kjInit() { KJ = {}; try { kjEach(S, (p, v) => { KJ[p] = JSON.stringify(v); }); } catch (e) { } }
 const hashStr = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
@@ -1532,6 +1533,7 @@ function normalize(o) {
   if (!Array.isArray(o.raiox.sinonimos)) o.raiox.sinonimos = [];
   if (!o.raiox.tecMap || typeof o.raiox.tecMap !== 'object') o.raiox.tecMap = {};
   if (!o.raiox.aulaSumarios || typeof o.raiox.aulaSumarios !== 'object') o.raiox.aulaSumarios = {};
+  if (!o.simulados || typeof o.simulados !== 'object' || Array.isArray(o.simulados)) o.simulados = {};
   return o;
 }
 
@@ -2227,7 +2229,7 @@ function openHelpKey(key) {
         <li><b>Tópico #1 prioritário:</b> se houver ementa cadastrada, cada card de Hoje mostra o tópico mais crítico para estudar com um clique.</li>
         <li><b>Termômetro Novo × Revisão:</b> na aba <i>Semana</i>, compara suas horas reais com a divisão definida na Estimativa de Tempo.</li>
         <li><b>Modo Reta Final (≤ 21 dias):</b> sugere blocos de Ciclo de Erros e Revisão Teórica apenas para tópicos ainda <b>Não vistos</b> ou <b>Ruim/Vou mal</b> — ao marcar um tópico manualmente como <b>👁️ Visto</b>, <b>🟡 Bom</b> ou <b>🟢 Domínio</b> no Dossiê/Raio X, ele sai da fila.</li>
-        <li><b>Avisos minimizáveis:</b> os cards de <i>Semana parcial</i>, <i>Último mês para a prova</i> e o lembrete diário de <i>Microrrevisão</i> (10% iniciais na hora de estudar cada matéria) podem ser recolhidos clicando em <b>OK</b>.</li>
+        <li><b>Avisos minimizáveis:</b> os cards de <i>Semana parcial</i> e <i>Último mês para a prova</i> podem ser recolhidos clicando em <b>OK</b> (o lembrete de <i>Microrrevisão</i> aparece direto no menu <b>Registrar estudo</b>).</li>
       </ul>
       <h4>🎯 Diretrizes recomendadas</h4>
       <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana e sem colocar matérias parecidas (“primos”) coladas no mesmo dia.</p>`],
@@ -5823,7 +5825,7 @@ document.addEventListener('dragover', e => { const d = e.target.closest && e.tar
 document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('.drop'); if (d) d.classList.remove('over'); });
 document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('.drop'); if (d) { e.preventDefault(); d.classList.remove('over'); if (e.dataTransfer.files[0]) impFile(d.dataset.kind, e.dataTransfer.files[0]); } });
 
-window.addEventListener('DOMContentLoaded', () => { initAcesso(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); carregarTema(); load(); drLoad(); if (!avLido() && !S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'aviso'; else if (!S.guia.visto) { S.guia.visto = 1; if (!S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'guia'; save(); } if (sitMigrar() | reconcileFim() | plNorm()) save(); render(); tmTick(); focoWakeSync(); if (S.sync.on) setTimeout(() => syncNow(false), 800); const rgA = rgPend().filter(x => x.ag); if (UI.posIniAviso) setTimeout(() => toast(`Pós-edital já ativo: o Desempenho agora mostra só os dados desde ${fmtDate(S.posIni)}. Ajuste a data em Finalizar Pós-edital, se precisar.`), 300); if (rgA.length) setTimeout(() => toast(`🏆 Chegou o dia da Revisão Geral: ${rgA.map(x => x.m).join(', ')}. Faça e registre em Revisão Checkpoint.`), 600); });
+window.addEventListener('DOMContentLoaded', () => { initAcesso(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); carregarTema(); load(); drLoad(); if (!avLido() && !S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'aviso'; else if (!S.guia.visto) { S.guia.visto = 1; if (!S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'guia'; save(); } if (sitMigrar() | reconcileFim() | plNorm() | (typeof simMigrateLocalToState === 'function' ? simMigrateLocalToState() : 0)) save(); render(); tmTick(); focoWakeSync(); if (S.sync.on) setTimeout(() => syncNow(false), 800); const rgA = rgPend().filter(x => x.ag); if (UI.posIniAviso) setTimeout(() => toast(`Pós-edital já ativo: o Desempenho agora mostra só os dados desde ${fmtDate(S.posIni)}. Ajuste a data em Finalizar Pós-edital, se precisar.`), 300); if (rgA.length) setTimeout(() => toast(`🏆 Chegou o dia da Revisão Geral: ${rgA.map(x => x.m).join(', ')}. Faça e registre em Revisão Checkpoint.`), 600); });
 /* ================= REGISTRAR ESTUDO (cronômetro + lançamento integrado) ================= */
 const DKEY = 'estudo_rascunho_v1';
 const dr0 = () => ({ materia: '', aula: '', assunto: '', forma: 'PDF', fim: false, formaManual: false, pi: '', pf: '', vi: '', vf: '', vmin: '', ac: '', er: '', ec: '', obs: '', data: '', minManual: '', sit: 'auto', pctCampo: 'p1', chkRev: true, chkAula: true, t: { run: false, start: 0, acc: 0 }, pomo: { on: false, min: 50, run: false, start: 0, acc: 0, done: false } });
@@ -7207,7 +7209,6 @@ function plHoje() {
   return plParcialNote() + `<div class="kpi-grid" style="margin-bottom:14px">${kpi('Hoje · ' + PL_DIAS[W.hojeI] + ' ' + fmtDate(W.t).slice(0, 5), fixo ? plHoras(plan) : modo === 'ciclo' ? plCicloEst().prox : '—', fixo ? 'planejado no cronograma' : modo === 'ciclo' ? 'próxima matéria do ciclo' : 'sem blocos para hoje')}${kpi('Estudado hoje', plHoras(real), real ? 'líquidas, do Registrar estudo' : 'ainda nada registrado', real ? 'good' : '')}${fixo ? kpi('Falta hoje', plHoras(Math.max(0, plan - real)), plan && real >= plan ? 'meta do dia batida 🎉' : 'para fechar o planejado', real >= plan ? 'good' : 'warn') : kpi('Matérias com horas em falta', falt.length, 'na semana atual')}${fixo ? kpi('Blocos concluídos', `${feitos} / ${itens.filter(o => o.plan && !['__folga', '__livre'].includes(o.key)).length}`, '≥ 80% do tempo planejado') : ''}</div>
   ${plRetaFinal()}
   ${plRetaFinalBloco()}
-  ${plMicroBanner()}
   ${fixo ? `<div class="card"><h3>📌 Seu planejamento de hoje <small class="ds-sub">· clique numa matéria para registrar o estudo</small></h3><div class="pl-grid">${itens.map(card).join('')}</div></div>`
     : modo === 'ciclo' ? plCicloCard()
     : `<div class="card"><h3>😴 Sem blocos fixos hoje</h3><p class="hint-p">Hoje não há blocos no cronograma (dia livre?). Se quiser estudar mesmo assim, estas matérias têm horas em falta na semana:</p>${sug ? `<div class="pl-grid">${sug}</div>` : '<div class="empty" style="padding:16px">Todas as matérias do ciclo atingiram as horas definidas desta semana. 🎉</div>'}</div>`}
@@ -7796,7 +7797,7 @@ function syMerge(L, R) {
   out.upd = Math.max(L.upd || 0, R.upd || 0);
   return out;
 }
-const syVazio = s => !(s.diario && s.diario.length) && !(s.controle && s.controle.ciclo && s.controle.ciclo.rows.length) && !(s.pre.disc.length) && !(s.pos.disc.length) && !(s.pos.edital.rows.length) && !(s.raiox && ((s.raiox.editais && s.raiox.editais.length) || (s.raiox.tec && s.raiox.tec.materias && s.raiox.tec.materias.length)));
+const syVazio = s => !(s.diario && s.diario.length) && !(s.controle && s.controle.ciclo && s.controle.ciclo.rows.length) && !(s.pre.disc.length) && !(s.pos.disc.length) && !(s.pos.edital.rows.length) && !(s.raiox && ((s.raiox.editais && s.raiox.editais.length) || (s.raiox.tec && s.raiox.tec.materias && s.raiox.tec.materias.length))) && !(s.simulados && Object.keys(s.simulados).length);
 
 /* ---------- troca do estado local por outro (sem marcar como "alterado") ---------- */
 function syAplicar(novo, snapshot) {
@@ -12528,17 +12529,70 @@ const SIM_UI = {
 };
 
 function simGet(id) { return SIM_CATALOG.find(x => x.id === (id || SIM_UI.activeId)) || null; }
+function simEnsureState() {
+  if (!S.simulados || typeof S.simulados !== 'object' || Array.isArray(S.simulados)) S.simulados = {};
+  return S.simulados;
+}
+function simHasData(R, fav) {
+  const hasR = Array.isArray(R) && (R.length > 1 || R.some(r => r && r.ans && Object.keys(r.ans).length > 0));
+  const hasF = !!(fav && typeof fav === 'object' && Object.keys(fav).length > 0);
+  return hasR || hasF;
+}
+function simMigrateLocalToState() {
+  const bag = simEnsureState();
+  let changed = false;
+  SIM_CATALOG.forEach(sim => {
+    const cur = bag[sim.key];
+    if (cur && simHasData(cur.R, cur.fav)) return;
+    let R = null, fav = null;
+    try { R = JSON.parse(localStorage.getItem(sim.key + '-rounds') || 'null'); } catch (e) { R = null; }
+    try { fav = JSON.parse(localStorage.getItem(sim.key + '-fav') || 'null'); } catch (e) { fav = null; }
+    if (!Array.isArray(R) || !R.length) R = [{ ids: null, ans: {} }];
+    if (!fav || typeof fav !== 'object' || Array.isArray(fav)) fav = {};
+    if (simHasData(R, fav)) {
+      bag[sim.key] = { R, fav };
+      changed = true;
+    }
+  });
+  return changed ? 1 : 0;
+}
 function simLoadRounds(sim) {
+  const bag = simEnsureState();
+  const cur = bag[sim.key];
+  if (cur && Array.isArray(cur.R) && cur.R.length) {
+    try { return JSON.parse(JSON.stringify(cur.R)); } catch (e) { return cur.R; }
+  }
   let R = [];
   try { R = JSON.parse(localStorage.getItem(sim.key + '-rounds') || '[]'); } catch (e) { R = []; }
   if (!Array.isArray(R) || !R.length) R = [{ ids: null, ans: {} }];
   return R;
 }
-function simSaveRounds(sim, R) { try { localStorage.setItem(sim.key + '-rounds', JSON.stringify(R)); } catch (e) { } }
+function simSaveRounds(sim, R) {
+  const bag = simEnsureState();
+  const cur = bag[sim.key] || {};
+  const cleanR = Array.isArray(R) && R.length ? JSON.parse(JSON.stringify(R)) : [{ ids: null, ans: {} }];
+  const cleanFav = (cur.fav && typeof cur.fav === 'object') ? cur.fav : simLoadFav(sim);
+  bag[sim.key] = { R: cleanR, fav: cleanFav };
+  try { localStorage.setItem(sim.key + '-rounds', JSON.stringify(cleanR)); } catch (e) { }
+  save();
+}
 function simLoadFav(sim) {
+  const bag = simEnsureState();
+  const cur = bag[sim.key];
+  if (cur && cur.fav && typeof cur.fav === 'object' && !Array.isArray(cur.fav)) {
+    try { return JSON.parse(JSON.stringify(cur.fav)); } catch (e) { return cur.fav; }
+  }
   try { const o = JSON.parse(localStorage.getItem(sim.key + '-fav') || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
 }
-function simSaveFav(sim, fav) { try { localStorage.setItem(sim.key + '-fav', JSON.stringify(fav)); } catch (e) { } }
+function simSaveFav(sim, fav) {
+  const bag = simEnsureState();
+  const cur = bag[sim.key] || {};
+  const cleanFav = (fav && typeof fav === 'object' && !Array.isArray(fav)) ? JSON.parse(JSON.stringify(fav)) : {};
+  const cleanR = (Array.isArray(cur.R) && cur.R.length) ? cur.R : simLoadRounds(sim);
+  bag[sim.key] = { R: cleanR, fav: cleanFav };
+  try { localStorage.setItem(sim.key + '-fav', JSON.stringify(cleanFav)); } catch (e) { }
+  save();
+}
 function simCheckLoadAll() {
   try { const o = JSON.parse(localStorage.getItem(SIM_CHECK_CACHE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
 }
