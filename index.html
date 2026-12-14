@@ -2213,13 +2213,15 @@ function openHelpKey(key) {
       <h4>🎯 Diretrizes recomendadas</h4>
       <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana e sem colocar matérias parecidas (“primos”) coladas no mesmo dia.</p>`],
     simulados: ['📝 Como funcionam os Simulados', `
+      <h4>📥 Importar dados de simulados anteriores</h4>
+      <p>Se você já respondia algum desses simulados nos arquivos HTML avulsos: abra o arquivo antigo, vá em <b>Backup / Restaurar progresso → Gerar código → Copiar</b>, e depois clique em <b>📥 Importar progresso</b> no topo desta tela de Simulados. O sistema reconhece automaticamente qual é o simulado pelo código e restaura todas as suas rodadas e favoritas.</p>
       <h4>🎯 Rodadas em Funil</h4>
       <p>Na <b>Rodada 1</b> você resolve todas as questões. Ao concluir, crie a <b>Rodada 2</b> filtrando apenas as questões que <b>errou</b>, as <b>favoritas (★)</b> ou ambas. As rodadas anteriores ficam salvas para consulta com o histórico de acertos em cada card (<code>R1 ✓</code>, <code>R2 ✗</code>).</p>
-      <h4>🔎 Verificação de atualização com IA</h4>
-      <p>Nos simulados de <b>Jurisprudência</b> (Administrativo, Constitucional, Tributário) e <b>LTE/AL</b>, clique em <b>🔎 Verificar atualização</b> para a IA pesquisar na web (STF, STJ, Dizer o Direito, Migalhas, Jusbrasil e ConJur) se houve superação, cancelamento de súmula, modulação ou alteração legislativa recente.</p>
-      <p>⚠️ <i>A verificação por IA fica salva em cache no seu navegador, mas pode conter erros ou omissões — sempre confira o julgado ou a lei na fonte oficial antes da prova.</i></p>
+      <h4>🔎 Verificação única de atualizações (IA)</h4>
+      <p>Nos simulados de <b>Jurisprudência</b> (Administrativo, Constitucional, Tributário) e <b>LTE/AL</b>, use o botão único no topo do simulado (<b>🔎 Verificar atualizações do simulado</b>) para a IA analisar todo o simulado de uma só vez na web (STF, STJ, Dizer o Direito, Migalhas, Jusbrasil e ConJur) e listar apenas os itens que tiveram superação, alteração legislativa ou nuance recente.</p>
+      <p>⚠️ <i>O relatório da IA fica salvo em cache no seu navegador, mas pode conter erros ou omissões — sempre confira o julgado ou a lei na fonte oficial antes da prova.</i></p>
       <h4>⚡ TI · Resumo de Bolso &amp; 💾 Backup</h4>
-      <p>O simulado de <b>TI (SEFAZ AL)</b> inclui a aba <b>Resumo de Bolso</b> com 20 blocos temáticos e as Apostas do Professor; clique em <i>Treinar este bloco</i> para ir direto às questões daquele assunto. O backup JSON usa o mesmo formato dos HTMLs avulsos.</p>`],
+      <p>O simulado de <b>TI (SEFAZ AL)</b> inclui a aba <b>Resumo de Bolso</b> com 20 blocos temáticos e as Apostas do Professor; clique em <i>Treinar este bloco</i> para ir direto às questões daquele assunto.</p>`],
     importar: ['📥 Como importar sua planilha (.xlsx)', `
       <ol>
         <li><b>Pegue o arquivo da planilha:</b> no Google Sheets vá em <i>Arquivo → Fazer download → Microsoft Excel (.xlsx)</i>. No Excel, salve e use o arquivo <code>.xlsx</code>.</li>
@@ -12017,6 +12019,10 @@ function iaDirectBuild(action, payload) {
     const sys = 'Especialista em mapear tópicos de edital (FGV/FCC/Cebraspe/etc.) para assuntos do TEC Concursos. Responda SOMENTE JSON: { "matches": [ { "idx": number, "linkKey": "string", "conf": "alta"|"media", "motivo": "string curta" } ] }. Seja conservador e só associe quando o núcleo coincidir.';
     return { sys, parts: [{ text: JSON.stringify(payload || {}) }], temp: 0.1 };
   }
+  if (action === 'check_simulado') {
+    const sys = 'Pesquisador jurídico brasileiro (STF, STJ, Dizer o Direito, Migalhas, Jusbrasil, ConJur, leis). Use busca na web para checar todos os itens do simulado e listar apenas os que sofreram superação ou alteração recente. Responda SOMENTE JSON: { "resumoGeral": "string", "dataRef": "MM/AAAA", "alertas": [ { "id": number, "status": "superada"|"atencao", "fonte": "string", "resumo": "string", "detalhes": "string" } ] }.';
+    return { sys, parts: [{ text: JSON.stringify(payload || {}) }], temp: 0.15, useSearch: true };
+  }
   if (action === 'check_juris') {
     const sys = 'Pesquisador jurídico brasileiro (STF, STJ, Dizer o Direito, Migalhas, Jusbrasil, ConJur, leis). Use busca na web para checar se a súmula/tese/lei citada continua vigente. Responda SOMENTE JSON: { "status": "vigente"|"atencao"|"superada", "resumo": "string", "detalhes": "string", "dataRef": "string" }.';
     return { sys, parts: [{ text: JSON.stringify(payload || {}) }], temp: 0.15, useSearch: true };
@@ -12067,10 +12073,19 @@ const iaCallAsync = async (action, payload) => {
       if (useSearch) {
         const chunks = cand?.groundingMetadata?.groundingChunks || [];
         const seen = new Set(), sources = [];
-        chunks.forEach(c => { const uri = c?.web?.uri; if (uri && !seen.has(uri) && sources.length < 6) { seen.add(uri); sources.push({ title: c?.web?.title || uri, uri }); } });
+        chunks.forEach(c => { const uri = c?.web?.uri; if (uri && !seen.has(uri) && sources.length < 8) { seen.add(uri); sources.push({ title: c?.web?.title || uri, uri }); } });
         let parsed = null;
         try { parsed = JSON.parse(iaStripFences(txt)); } catch (e) { const m = iaStripFences(txt).match(/\{[\s\S]*\}/); if (m) try { parsed = JSON.parse(m[0]); } catch (e2) { } }
-        return parsed ? { status: ['vigente', 'atencao', 'superada'].includes(parsed.status) ? parsed.status : 'atencao', resumo: parsed.resumo || '', detalhes: parsed.detalhes || '', dataRef: parsed.dataRef || '', sources } : { status: 'atencao', resumo: 'Verificação concluída.', detalhes: txt.slice(0, 1200), dataRef: '', sources };
+        if (parsed && Array.isArray(parsed.alertas)) {
+          return {
+            resumoGeral: String(parsed.resumoGeral || '').trim(),
+            dataRef: String(parsed.dataRef || '').trim(),
+            alertas: parsed.alertas.filter(a => a && Number(a.id) > 0).map(a => ({ id: Number(a.id), status: a.status === 'superada' ? 'superada' : 'atencao', fonte: String(a.fonte || '').trim(), resumo: String(a.resumo || '').trim(), detalhes: String(a.detalhes || '').trim() })),
+            detalhesLivre: '',
+            sources
+          };
+        }
+        return parsed ? { status: ['vigente', 'atencao', 'superada'].includes(parsed.status) ? parsed.status : 'atencao', resumo: parsed.resumo || '', detalhes: parsed.detalhes || '', dataRef: parsed.dataRef || '', resumoGeral: parsed.resumo || '', alertas: [], detalhesLivre: '', sources } : { status: 'atencao', resumo: 'Verificação concluída.', detalhes: txt.slice(0, 1200), resumoGeral: 'Verificação concluída (texto livre).', alertas: [], detalhesLivre: txt.slice(0, 1500), dataRef: '', sources };
       }
       return JSON.parse(iaStripFences(txt));
     }
@@ -12463,7 +12478,7 @@ const SIM_CATALOG = [
 ];
 SIM_CATALOG.forEach(sim => sim.data.forEach((d, i) => { d.id = i + 1; }));
 
-const SIM_JURIS_CACHE_KEY = 'et_ia_juris_cache_v1';
+const SIM_CHECK_CACHE_KEY = 'et_ia_sim_check_v1';
 const SIM_UI = {
   activeId: null,
   vr: 0,
@@ -12481,9 +12496,9 @@ const SIM_UI = {
   bkMsg: '',
   roundMsg: '',
   newCrit: 'wf',
-  loadingJuris: {},
-  openJuris: {},
-  errJuris: {}
+  loadingSimCheck: {},
+  openSimCheck: {},
+  errSimCheck: {}
 };
 
 function simGet(id) { return SIM_CATALOG.find(x => x.id === (id || SIM_UI.activeId)) || null; }
@@ -12498,19 +12513,27 @@ function simLoadFav(sim) {
   try { const o = JSON.parse(localStorage.getItem(sim.key + '-fav') || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
 }
 function simSaveFav(sim, fav) { try { localStorage.setItem(sim.key + '-fav', JSON.stringify(fav)); } catch (e) { } }
-function simJurisLoadAll() {
-  try { const o = JSON.parse(localStorage.getItem(SIM_JURIS_CACHE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
+function simCheckLoadAll() {
+  try { const o = JSON.parse(localStorage.getItem(SIM_CHECK_CACHE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
 }
-function simJurisGet(simKey, itemId) {
-  const all = simJurisLoadAll();
-  return all[simKey + ':' + itemId] || null;
+function simCheckGet(simKey) {
+  const all = simCheckLoadAll();
+  return all[simKey] || null;
 }
-function simJurisSet(simKey, itemId, val) {
+function simCheckSet(simKey, val) {
   try {
-    const all = simJurisLoadAll();
-    all[simKey + ':' + itemId] = val;
-    localStorage.setItem(SIM_JURIS_CACHE_KEY, JSON.stringify(all));
+    const all = simCheckLoadAll();
+    all[simKey] = val;
+    localStorage.setItem(SIM_CHECK_CACHE_KEY, JSON.stringify(all));
   } catch (e) { }
+}
+function simAlertMap(sim) {
+  const rep = sim && sim.checkJuris ? simCheckGet(sim.key) : null;
+  const map = new Map();
+  if (rep && Array.isArray(rep.alertas)) {
+    rep.alertas.forEach(a => { if (a && Number(a.id) > 0) map.set(Number(a.id), a); });
+  }
+  return map;
 }
 
 function simMd(s) {
@@ -12739,58 +12762,122 @@ function simBkImport() {
   simRenderKeepScroll();
 }
 
-function simToggleJurisBox(simId, itemId) {
-  const k = simId + ':' + itemId;
-  SIM_UI.openJuris[k] = !SIM_UI.openJuris[k];
+function simToggleCheckBox(simId) {
+  SIM_UI.openSimCheck[simId] = !SIM_UI.openSimCheck[simId];
   simRenderKeepScroll();
 }
-const simCheckJurisAsync = async (simId, itemId, force) => {
-  const sim = simGet(simId); if (!sim) return;
-  const d = sim.data.find(x => x.id === itemId); if (!d) return;
-  const k = simId + ':' + itemId;
-  const cached = simJurisGet(sim.key, itemId);
+function simJumpItem(itemId) {
+  const sim = simGet(); if (!sim) return;
+  const R = simLoadRounds(sim);
+  SIM_UI.seg = 'all';
+  SIM_UI.sel = '';
+  SIM_UI.wrong = false;
+  SIM_UI.todo = false;
+  SIM_UI.fav = false;
+  SIM_UI.search = '';
+  const curR = R[Math.min(SIM_UI.vr, R.length - 1)] || R[0];
+  if (curR.ids && !curR.ids.includes(itemId)) SIM_UI.vr = 0;
+  render();
+  const el = document.getElementById('sim-q-' + itemId);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+const simCheckAllAsync = async (simId, force) => {
+  const sim = simGet(simId); if (!sim || !sim.checkJuris) return;
+  const cached = simCheckGet(sim.key);
   if (cached && !force) {
-    SIM_UI.openJuris[k] = !SIM_UI.openJuris[k];
+    SIM_UI.openSimCheck[simId] = !SIM_UI.openSimCheck[simId];
     simRenderKeepScroll();
     return;
   }
   if (!iaHasConfig()) {
-    SIM_UI.errJuris[k] = 'IA não configurada.';
-    SIM_UI.openJuris[k] = true;
+    SIM_UI.errSimCheck[simId] = 'IA não configurada.';
+    SIM_UI.openSimCheck[simId] = true;
     simRenderKeepScroll();
     return;
   }
-  SIM_UI.loadingJuris[k] = true;
-  SIM_UI.openJuris[k] = true;
-  delete SIM_UI.errJuris[k];
+  SIM_UI.loadingSimCheck[simId] = true;
+  SIM_UI.openSimCheck[simId] = true;
+  delete SIM_UI.errSimCheck[simId];
   simRenderKeepScroll();
   try {
-    const res = await iaCallAsync('check_juris', {
+    const itens = sim.data.map(d => ({
+      id: d.id,
+      f: d.src || d.art || '',
+      t: d.tema || '',
+      q: String(d.texto || '').slice(0, 180),
+      g: d.gab || ''
+    }));
+    const res = await iaCallAsync('check_simulado', {
       simulado: sim.title,
-      materia: sim.mode === 'lte' ? 'Legislação Tributária Estadual de Alagoas' : sim.title,
-      fonte: d.src || d.art || '',
-      area: d.area || d.lei || '',
-      tema: d.tema || '',
-      texto: d.texto || '',
-      gab: d.gab || '',
-      com: d.com || ''
+      materia: sim.mode === 'lte' ? 'Legislação Tributária Estadual de Alagoas (Lei 5.900/1996 e Lei 6.771/2006)' : sim.title,
+      itens
     });
-    simJurisSet(sim.key, itemId, {
-      status: ['vigente', 'atencao', 'superada'].includes(res && res.status) ? res.status : 'atencao',
-      resumo: String((res && res.resumo) || '').trim(),
-      detalhes: String((res && res.detalhes) || '').trim(),
+    const alertas = Array.isArray(res && res.alertas) ? res.alertas.filter(a => a && Number(a.id) > 0) : [];
+    simCheckSet(sim.key, {
+      resumoGeral: String((res && (res.resumoGeral || res.resumo)) || '').trim(),
+      alertas,
+      detalhesLivre: String((res && res.detalhesLivre) || '').trim(),
       dataRef: String((res && res.dataRef) || '').trim(),
       sources: Array.isArray(res && res.sources) ? res.sources : [],
       ts: Date.now()
     });
   } catch (err) {
-    SIM_UI.errJuris[k] = (err && err.message) ? err.message : 'Erro ao consultar IA.';
+    SIM_UI.errSimCheck[simId] = (err && err.message) ? err.message : 'Erro ao consultar IA.';
   } finally {
-    delete SIM_UI.loadingJuris[k];
+    delete SIM_UI.loadingSimCheck[simId];
     simRenderKeepScroll();
   }
 };
-function simCheckJuris(simId, itemId, force) { simCheckJurisAsync(simId, itemId, !!force); }
+function simCheckAll(simId, force) { simCheckAllAsync(simId, !!force); }
+
+function simOpenHubImport() {
+  iaOpen('📥 Importar progresso de simulado anterior', `
+    <div class="ia-sec">
+      <h4>Como trazer seus dados dos HTMLs antigos em segundos</h4>
+      <ol style="margin:0;padding-left:18px;font-size:.82rem;color:var(--text-soft);line-height:1.55">
+        <li>Abra o simulado HTML antigo no navegador e role até <b>Backup / Restaurar progresso</b>.</li>
+        <li>Clique em <b>Gerar código</b> e depois em <b>Copiar</b>.</li>
+        <li>Cole o código JSON abaixo e clique em <b>📥 Importar</b> — o sistema identifica automaticamente qual é o simulado e restaura todas as suas rodadas e favoritas.</li>
+      </ol>
+    </div>
+    <div class="form-group" style="margin-bottom:8px">
+      <label>Código de backup JSON do simulado</label>
+      <textarea id="simHubImpTxt" class="cell" rows="5" placeholder='{"v":1,"key":"...","R":[...],"fav":{...}}'></textarea>
+    </div>
+    <div id="simHubImpMsg" style="font-size:.82rem;margin-bottom:10px;min-height:18px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
+      <button type="button" class="btn-sec" onclick="iaClose()">Fechar</button>
+      <button type="button" class="btn-primary" onclick="simRunHubImport()">📥 Importar</button>
+    </div>`);
+}
+function simRunHubImport() {
+  const tx = document.getElementById('simHubImpTxt');
+  const msg = document.getElementById('simHubImpMsg');
+  if (!tx) return;
+  const raw = tx.value.trim();
+  if (!raw) { if (msg) msg.innerHTML = '<span style="color:var(--warning)">Cole o código JSON gerado no HTML anterior.</span>'; return; }
+  let o;
+  try { o = JSON.parse(raw); } catch (e) {
+    if (msg) msg.innerHTML = '<span style="color:var(--danger)">❌ Não consegui ler o JSON. Cole o texto completo sem alterações.</span>';
+    return;
+  }
+  if (!o || o.v !== 1 || !o.key || !Array.isArray(o.R) || !o.R.length || o.R.some(r => !r || typeof r.ans !== 'object')) {
+    if (msg) msg.innerHTML = '<span style="color:var(--danger)">❌ Esse código não parece um backup válido de simulado.</span>';
+    return;
+  }
+  const sim = SIM_CATALOG.find(s => s.key === o.key);
+  if (!sim) {
+    if (msg) msg.innerHTML = `<span style="color:var(--danger)">❌ Simulado não reconhecido (${esc(o.key)}).</span>`;
+    return;
+  }
+  const nf = (o.fav && typeof o.fav === 'object') ? o.fav : {};
+  simSaveRounds(sim, o.R);
+  simSaveFav(sim, nf);
+  tx.value = '';
+  render();
+  if (msg) msg.innerHTML = `<span style="color:var(--ok)">✅ Importado em <b>${esc(sim.title)}</b>: ${o.R.length} rodada(s) e ${Object.keys(nf).length} favorita(s). Pode colar outro código abaixo ou clicar em Fechar.</span>`;
+  toast(`✅ Progresso de "${sim.title}" importado!`);
+}
 
 function simFilterItems(sim, R, fav) {
   const r = R[Math.min(SIM_UI.vr, R.length - 1)] || R[0];
@@ -12825,41 +12912,74 @@ function simStatusBadge(st) {
   return { cls: 'warn', txt: '⚠️ Atenção / Nuance' };
 }
 
-function simRenderJurisPanel(sim, d) {
-  const k = sim.id + ':' + d.id;
-  if (!SIM_UI.openJuris[k] && !SIM_UI.loadingJuris[k]) return '';
-  if (SIM_UI.loadingJuris[k]) {
-    return `<div class="sim-ia-box"><div class="ia-load" style="padding:6px"><div class="ia-spin"></div><span>Pesquisando jurisprudência e atualizações recentes (STF, STJ, Migalhas, Jusbrasil, Dizer o Direito)…</span></div></div>`;
+function simRenderCheckReport(sim) {
+  if (!sim || !sim.checkJuris) return '';
+  const sid = sim.id;
+  if (!SIM_UI.openSimCheck[sid] && !SIM_UI.loadingSimCheck[sid]) return '';
+  if (SIM_UI.loadingSimCheck[sid]) {
+    return `<div class="sim-ia-box" style="margin-bottom:14px"><div class="ia-load" style="padding:8px"><div class="ia-spin"></div><span>Analisando todos os ${sim.data.length} itens de <b>${esc(sim.title)}</b> na web (STF, STJ, Migalhas, Jusbrasil, Dizer o Direito)…</span></div></div>`;
   }
-  if (SIM_UI.errJuris[k]) {
-    return `<div class="sim-ia-box" style="border-color:var(--danger)"><div style="color:var(--danger);font-weight:700">❌ ${esc(SIM_UI.errJuris[k])}</div><div style="margin-top:6px"><button type="button" class="btn-sec btn-sm" onclick="simCheckJuris('${sim.id}',${d.id},true)">🔄 Tentar novamente</button></div></div>`;
+  if (SIM_UI.errSimCheck[sid]) {
+    return `<div class="sim-ia-box" style="margin-bottom:14px;border-color:var(--danger)"><div style="color:var(--danger);font-weight:700">❌ ${esc(SIM_UI.errSimCheck[sid])}</div><div style="margin-top:8px;display:flex;gap:8px"><button type="button" class="btn-sec btn-sm" onclick="simCheckAll('${sid}',true)">🔄 Tentar novamente</button><button type="button" class="btn-sec btn-sm" onclick="simToggleCheckBox('${sid}')">Ocultar</button></div></div>`;
   }
-  const c = simJurisGet(sim.key, d.id);
-  if (!c) return '';
-  const b = simStatusBadge(c.status);
+  const rep = simCheckGet(sim.key);
+  if (!rep) return '';
+  const alertas = Array.isArray(rep.alertas) ? rep.alertas : [];
   let stamp = '';
-  if (c.ts) { try { stamp = new Date(c.ts).toLocaleDateString('pt-BR'); } catch (e) { } }
-  const srcs = (c.sources || []).filter(s => s && /^https?:\/\//i.test(String(s.uri || '')));
-  return `<div class="sim-ia-box">
-    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+  if (rep.ts) { try { stamp = new Date(rep.ts).toLocaleDateString('pt-BR'); } catch (e) { } }
+  const srcs = (rep.sources || []).filter(s => s && /^https?:\/\//i.test(String(s.uri || '')));
+  const badgeCls = alertas.some(a => a.status === 'superada') ? 'bad' : alertas.length ? 'warn' : 'ok';
+  const badgeTxt = alertas.length ? `⚠️ ${alertas.length} alerta(s) encontrado(s)` : '✅ Nenhum item superado identificado';
+  return `<div class="sim-ia-box" style="margin-bottom:14px">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="sim-chip ${b.cls}">${b.txt}</span>
-        ${c.dataRef ? `<span class="sim-chip">Ref: ${esc(c.dataRef)}</span>` : ''}
+        <span class="sim-chip ${badgeCls}">${badgeTxt}</span>
+        ${rep.dataRef ? `<span class="sim-chip">Ref: ${esc(rep.dataRef)}</span>` : ''}
         ${stamp ? `<small class="mu">Verificado em ${esc(stamp)}</small>` : ''}
       </div>
       <div style="display:flex;gap:6px">
-        <button type="button" class="btn-sec btn-sm" onclick="simCheckJuris('${sim.id}',${d.id},true)">🔄 Revalidar</button>
-        <button type="button" class="btn-sec btn-sm" onclick="simToggleJurisBox('${sim.id}',${d.id})">Ocultar</button>
+        <button type="button" class="btn-sec btn-sm" onclick="simCheckAll('${sid}',true)">🔄 Revalidar simulado</button>
+        <button type="button" class="btn-sec btn-sm" onclick="simToggleCheckBox('${sid}')">Ocultar</button>
       </div>
     </div>
-    ${c.resumo ? `<p style="margin:0 0 6px;color:var(--text-main)"><b>Síntese:</b> ${esc(c.resumo)}</p>` : ''}
-    ${c.detalhes ? `<p style="margin:0 0 6px;color:var(--text-soft)">${esc(c.detalhes)}</p>` : ''}
+    ${rep.resumoGeral ? `<p style="margin:0 0 8px;color:var(--text-main)"><b>Diagnóstico geral:</b> ${esc(rep.resumoGeral)}</p>` : ''}
+    ${rep.detalhesLivre ? `<p style="margin:0 0 8px;color:var(--text-soft)">${esc(rep.detalhesLivre)}</p>` : ''}
+    ${alertas.length ? `<div style="display:flex;flex-direction:column;gap:8px;margin:8px 0">
+      ${alertas.map(a => {
+        const b = simStatusBadge(a.status);
+        return `<div class="ia-item" style="margin:0;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap">
+          <div style="flex:1;min-width:220px">
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px">
+              <span class="sim-chip ${b.cls}">${b.txt}</span>
+              <b>Item ${a.id}</b>
+              ${a.fonte ? `<span class="sim-chip">${esc(a.fonte)}</span>` : ''}
+            </div>
+            ${a.resumo ? `<div style="color:var(--text-main);font-weight:600;margin-bottom:2px">${esc(a.resumo)}</div>` : ''}
+            ${a.detalhes ? `<div style="color:var(--text-soft);font-size:.8rem">${esc(a.detalhes)}</div>` : ''}
+          </div>
+          <button type="button" class="btn-sec btn-sm" onclick="simJumpItem(${a.id})">Ir para Item ${a.id} →</button>
+        </div>`;
+      }).join('')}
+    </div>` : ''}
     ${srcs.length ? `<div class="sim-ia-srcs">${srcs.map(s => `<a class="sim-ia-src" href="${esc(s.uri)}" target="_blank" rel="noopener noreferrer">🔗 ${esc(s.title || s.uri)}</a>`).join('')}</div>` : ''}
-    <div style="font-size:.73rem;color:var(--text-muted);margin-top:8px">⚠️ Verificação por IA sujeita a erro ou desatualização de índice — confirme na fonte oficial antes da prova.</div>
+    <div style="font-size:.73rem;color:var(--text-muted);margin-top:8px">⚠️ Varredura automatizada por IA sujeita a erro ou omissão — confira sempre na fonte oficial antes da prova.</div>
   </div>`;
 }
 
-function simRenderQuestionCard(sim, d, R, vr, fav) {
+function simRenderItemAlert(alert) {
+  if (!alert) return '';
+  const b = simStatusBadge(alert.status);
+  return `<div class="sim-ia-box" style="border-color:color-mix(in srgb,${alert.status === 'superada' ? 'var(--danger)' : 'var(--warning)'} 45%,var(--border))">
+    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px">
+      <span class="sim-chip ${b.cls}">${b.txt}</span>
+      ${alert.fonte ? `<span class="sim-chip">${esc(alert.fonte)}</span>` : ''}
+    </div>
+    ${alert.resumo ? `<p style="margin:0 0 4px;color:var(--text-main)"><b>${esc(alert.resumo)}</b></p>` : ''}
+    ${alert.detalhes ? `<p style="margin:0;color:var(--text-soft)">${esc(alert.detalhes)}</p>` : ''}
+  </div>`;
+}
+
+function simRenderQuestionCard(sim, d, R, vr, fav, alertMap) {
   const r = R[vr] || R[0], st = r.ans || {};
   const a = st[d.id], done = !!a, right = a === d.gab, ro = vr !== R.length - 1;
   const hist = R.map((rk, idx) => idx === vr || !(rk.ans && rk.ans[d.id]) ? '' : `<span class="sim-chip ${rk.ans[d.id] === d.gab ? 'ok' : 'bad'}">R${idx + 1} ${rk.ans[d.id] === d.gab ? '✓' : '✗'}</span>`).join('');
@@ -12871,17 +12991,15 @@ function simRenderQuestionCard(sim, d, R, vr, fav) {
   } else {
     chips = `<span class="sim-chip">${esc(d.area)}</span>${d.al ? '<span class="sim-chip hi">Alagoas 2026</span>' : ''}${d.cp ? '<span class="sim-chip warn">Checkpoint</span>' : ''}${done && d.src ? `<span class="sim-chip">${esc(d.src)}</span>` : ''}`;
   }
-  const jCache = sim.checkJuris ? simJurisGet(sim.key, d.id) : null;
-  const jBtnCls = jCache ? (' st-' + jCache.status) : '';
-  const jBtnLbl = jCache ? (jCache.status === 'vigente' ? '✅ Vigente' : jCache.status === 'superada' ? '🚨 Superada' : '⚠️ Atenção') : '🔎 Verificar atualização';
+  const itemAlert = alertMap ? alertMap.get(d.id) : null;
 
   return `<article class="sim-q ${done ? (right ? 'ok' : 'bad') : ''}" id="sim-q-${d.id}">
     <div class="sim-meta">
       <span class="sim-num">Item ${d.id}</span>
       ${chips}
+      ${itemAlert ? `<span class="sim-chip ${itemAlert.status === 'superada' ? 'bad' : 'warn'}">${itemAlert.status === 'superada' ? '🚨 Alerta IA' : '⚠️ Atenção IA'}</span>` : ''}
       ${hist}
       <div class="sim-meta-actions">
-        ${sim.checkJuris ? `<button type="button" class="sim-ia-btn${jBtnCls}" onclick="simCheckJuris('${sim.id}',${d.id},false)" title="Pesquisar via IA se há atualização ou superação recente">${jBtnLbl}</button>` : ''}
         <button type="button" class="sim-fav-btn ${fav[d.id] ? 'active' : ''}" onclick="simToggleFav(${d.id})">${fav[d.id] ? '★ Favorita' : '☆ Favoritar'}</button>
       </div>
     </div>
@@ -12893,7 +13011,7 @@ function simRenderQuestionCard(sim, d, R, vr, fav) {
       ${done && !ro ? `<button type="button" class="btn-sec btn-sm" style="margin-left:auto" onclick="simClearAns(${d.id})">Refazer item</button>` : ''}
     </div>
     ${done ? `<div class="sim-res"><div class="sim-verd ${right ? 'ok' : 'bad'}">${right ? 'Você acertou.' : 'Você errou.'} Gabarito: ${d.gab === 'C' ? 'CERTO' : 'ERRADO'}</div><div class="sim-com">${simMd(d.com)}</div></div>` : ''}
-    ${sim.checkJuris ? simRenderJurisPanel(sim, d) : ''}
+    ${simRenderItemAlert(itemAlert)}
   </article>`;
 }
 
@@ -12901,6 +13019,7 @@ function simRenderQuestionsHtml(sim) {
   const R = simLoadRounds(sim), fav = simLoadFav(sim);
   const vr = Math.min(SIM_UI.vr, R.length - 1);
   const shown = simFilterItems(sim, R, fav);
+  const alertMap = simAlertMap(sim);
   if (!shown.length) {
     const emptyMsg = (SIM_UI.fav && !Object.keys(fav).length)
       ? 'Nenhuma questão favoritada ainda. Clique em ☆ Favoritar nos itens que quiser revisar depois.'
@@ -12917,7 +13036,7 @@ function simRenderQuestionsHtml(sim) {
       html += `<h2 class="sim-grp">${esc(gLabel)}</h2>`;
       if (sim.hdrDefault && sim.mode !== 'ti') html += `<p class="sim-hdr">${esc(sim.hdrDefault)}</p>`;
     }
-    html += simRenderQuestionCard(sim, d, R, vr, fav);
+    html += simRenderQuestionCard(sim, d, R, vr, fav, alertMap);
   });
   return html;
 }
@@ -12966,6 +13085,9 @@ function pageSimulados() {
           <h2>📝 Simulados <span class="qm" onclick="openHelpKey('simulados')" title="Ajuda sobre Simulados">?</span></h2>
           <p class="sub">Questões comentadas padrão Cebraspe (Certo/Errado) com rodadas em funil, favoritos e verificação de atualização jurisprudencial por IA.</p>
         </div>
+        <div class="page-actions">
+          <button type="button" class="btn-sec" onclick="simOpenHubImport()">📥 Importar progresso</button>
+        </div>
       </div>
       <div class="sim-grid">
         ${SIM_CATALOG.map(s => {
@@ -12973,6 +13095,12 @@ function pageSimulados() {
           const ks = simRoundStats(s, lastR);
           const pctProg = ks.tot ? Math.round(100 * ks.n / ks.tot) : 0;
           const favCnt = s.data.filter(d => fav[d.id]).length;
+          const rep = s.checkJuris ? simCheckGet(s.key) : null;
+          let footerTxt = s.checkJuris ? '🔎 Verificação IA disponível' : '⚡ Com Resumo de Bolso';
+          if (rep) {
+            const alN = Array.isArray(rep.alertas) ? rep.alertas.length : 0;
+            footerTxt = alN ? `⚠️ ${alN} alerta(s) IA` : '✅ Verificado pela IA';
+          }
           return `<div class="sim-hub-card" onclick="simOpen('${s.id}')">
             <div class="sim-hub-top">
               <h3 class="sim-hub-title">${esc(s.title)}</h3>
@@ -12987,7 +13115,7 @@ function pageSimulados() {
               <span>★ <b>${favCnt}</b></span>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px">
-              <small class="mu">${s.checkJuris ? '🔎 Atualização IA disponível' : '⚡ Com Resumo de Bolso'}</small>
+              <small class="mu">${footerTxt}</small>
               <span class="btn-primary btn-sm">Abrir simulado →</span>
             </div>
           </div>`;
@@ -13000,6 +13128,10 @@ function pageSimulados() {
   const ks = simRoundStats(sim, curR);
   const favCnt = sim.data.filter(d => fav[d.id]).length;
   const ro = vr !== R.length - 1;
+  const rep = sim.checkJuris ? simCheckGet(sim.key) : null;
+  const repAlertN = rep && Array.isArray(rep.alertas) ? rep.alertas.length : 0;
+  const checkBtnCls = rep ? (rep.alertas && rep.alertas.some(a => a.status === 'superada') ? 'st-superada' : repAlertN ? 'st-atencao' : 'st-vigente') : '';
+  const checkBtnLbl = SIM_UI.loadingSimCheck[sim.id] ? '⏳ Verificando…' : rep ? (repAlertN ? `⚠️ ${repAlertN} alerta(s) de atualização` : '✅ Atualizado (ver relatório)') : '🔎 Verificar atualizações do simulado';
 
   let segs = [];
   if (sim.mode === 'lte') {
@@ -13033,10 +13165,13 @@ function pageSimulados() {
         <h2 style="margin:0;font-size:1.35rem">${esc(sim.title)} <span class="qm" onclick="openHelpKey('simulados')" title="Ajuda sobre Simulados">?</span></h2>
         <p class="sub" style="margin:4px 0 0">${esc(sim.sub)}</p>
       </div>
-      ${sim.mode === 'ti' ? `<div class="mode-sw">
-        <button type="button" class="${SIM_UI.view === 'sim' ? 'on' : ''}" onclick="simSetView('sim')">📝 Simulado (${sim.data.length})</button>
-        <button type="button" class="${SIM_UI.view === 'sum' ? 'on' : ''}" onclick="simSetView('sum')">⚡ Resumo de Bolso (${(sim.summary || []).length})</button>
-      </div>` : ''}
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        ${sim.checkJuris ? `<button type="button" class="sim-ia-btn ${checkBtnCls}" style="padding:8px 14px;font-size:.82rem" onclick="simCheckAll('${sim.id}',false)" ${SIM_UI.loadingSimCheck[sim.id] ? 'disabled' : ''}>${checkBtnLbl}</button>` : ''}
+        ${sim.mode === 'ti' ? `<div class="mode-sw">
+          <button type="button" class="${SIM_UI.view === 'sim' ? 'on' : ''}" onclick="simSetView('sim')">📝 Simulado (${sim.data.length})</button>
+          <button type="button" class="${SIM_UI.view === 'sum' ? 'on' : ''}" onclick="simSetView('sum')">⚡ Resumo de Bolso (${(sim.summary || []).length})</button>
+        </div>` : ''}
+      </div>
     </div>
 
     <div class="kpi-grid" style="margin-bottom:14px">
@@ -13045,6 +13180,8 @@ function pageSimulados() {
       <div class="kpi"><div class="kl">Aproveitamento</div><div class="kv">${ks.pct}%</div><div class="ks">${ro ? 'Rodada anterior (leitura)' : 'Rodada ativa'}</div></div>
       <div class="kpi"><div class="kl">Favoritas</div><div class="kv" style="color:var(--warning)">★ ${favCnt}</div><div class="ks">em todo o simulado</div></div>
     </div>
+
+    ${simRenderCheckReport(sim)}
 
     ${sim.mode === 'ti' && SIM_UI.view === 'sum' ? simRenderSummary(sim) : `
       <div class="sim-rounds">
