@@ -1212,6 +1212,24 @@ select.cell,select.rx-st-sel{cursor:pointer}
 .sim-sum-tbl th,.sim-sum-tbl td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:left;color:var(--text-soft)}
 .sim-sum-tbl th{color:var(--text-main);font-weight:700;background:color-mix(in srgb,var(--bg-input) 60%,transparent)}
 .sim-sum-trap{background:color-mix(in srgb,var(--warning) 10%,var(--bg-input));border:1px solid color-mix(in srgb,var(--warning) 35%,transparent);border-radius:9px;padding:9px 12px;font-size:.82rem;color:var(--text-soft);margin:8px 0 10px}
+.sim-bi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;margin-bottom:14px}
+.sim-bi-card{background:color-mix(in srgb,var(--text-main) 4.5%,var(--bg-card));border:1px solid color-mix(in srgb,var(--text-main) 8%,transparent);border-radius:16px;padding:16px 18px}
+html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-mix(in srgb,var(--text-main) 10%,transparent);box-shadow:0 2px 10px rgba(15,23,42,.05)}
+.sim-bi-card h3{margin:0 0 4px;font-size:.96rem;color:var(--text-main);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sim-bi-sub{font-size:.77rem;color:var(--text-muted);margin:0 0 12px}
+.sim-bi-quads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sim-bi-q{padding:10px 12px;border-radius:11px;border:1px solid var(--border);background:var(--bg-input)}
+.sim-bi-q .ql{font-size:.72rem;font-weight:700;color:var(--text-soft);display:flex;align-items:center;gap:5px}
+.sim-bi-q .qv{font-size:1.25rem;font-weight:800;margin:3px 0 1px;font-variant-numeric:tabular-nums;color:var(--text-main)}
+.sim-bi-q .qs{font-size:.72rem;color:var(--text-muted)}
+.sim-bi-q.ok{border-color:color-mix(in srgb,var(--ok) 40%,var(--border))}
+.sim-bi-q.warn{border-color:color-mix(in srgb,var(--warning) 40%,var(--border))}
+.sim-bi-q.bad{border-color:color-mix(in srgb,var(--danger) 40%,var(--border))}
+.sim-bi-q.hi{border-color:color-mix(in srgb,var(--accent) 40%,var(--border))}
+.sim-bi-bar{display:flex;flex-direction:column;gap:4px;margin-bottom:9px}
+.sim-bi-bar-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem}
+.sim-bi-track{height:7px;background:var(--bg-input);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
+.sim-bi-fill{height:100%;border-radius:99px;transition:width .25s ease}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
@@ -2213,14 +2231,14 @@ function openHelpKey(key) {
       <h4>🎯 Diretrizes recomendadas</h4>
       <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana e sem colocar matérias parecidas (“primos”) coladas no mesmo dia.</p>`],
     simulados: ['📝 Como funcionam os Simulados', `
-      <h4>📥 Importar dados de simulados anteriores</h4>
-      <p>Se você já respondia algum desses simulados nos arquivos HTML avulsos: abra o arquivo antigo, vá em <b>Backup / Restaurar progresso → Gerar código → Copiar</b>, e depois clique em <b>📥 Importar progresso</b> no topo desta tela de Simulados. O sistema reconhece automaticamente qual é o simulado pelo código e restaura todas as suas rodadas e favoritas.</p>
       <h4>🎯 Rodadas em Funil</h4>
       <p>Na <b>Rodada 1</b> você resolve todas as questões. Ao concluir, crie a <b>Rodada 2</b> filtrando apenas as questões que <b>errou</b>, as <b>favoritas (★)</b> ou ambas. As rodadas anteriores ficam salvas para consulta com o histórico de acertos em cada card (<code>R1 ✓</code>, <code>R2 ✗</code>).</p>
+      <h4>📊 Analytics &amp; IA (Data Science)</h4>
+      <p>Dentro de cada simulado, acesse a aba <b>📊 Analytics &amp; IA</b> para visualizar automaticamente sua <b>Nota Líquida Cebraspe</b>, a matriz de <b>4 quadrantes</b> (Desempenho × Favoritas), detecção de <b>viés Certo vs Errado</b>, evolução e matriz de transição entre rodadas (recuperadas, reincidentes e regressões), ranking de áreas frágeis e um diagnóstico estratégico gerado por IA.</p>
       <h4>🔎 Verificação única de atualizações (IA)</h4>
       <p>Nos simulados de <b>Jurisprudência</b> (Administrativo, Constitucional, Tributário) e <b>LTE/AL</b>, use o botão único no topo do simulado (<b>🔎 Verificar atualizações do simulado</b>) para a IA analisar todo o simulado de uma só vez na web (STF, STJ, Dizer o Direito, Migalhas, Jusbrasil e ConJur) e listar apenas os itens que tiveram superação, alteração legislativa ou nuance recente.</p>
-      <p>⚠️ <i>O relatório da IA fica salvo em cache no seu navegador, mas pode conter erros ou omissões — sempre confira o julgado ou a lei na fonte oficial antes da prova.</i></p>
-      <h4>⚡ TI · Resumo de Bolso &amp; 💾 Backup</h4>
+      <p>⚠️ <i>As análises por IA ficam salvas em cache no seu navegador, mas podem conter erros ou omissões — sempre confira o julgado ou a lei na fonte oficial antes da prova.</i></p>
+      <h4>⚡ TI · Resumo de Bolso</h4>
       <p>O simulado de <b>TI (SEFAZ AL)</b> inclui a aba <b>Resumo de Bolso</b> com 20 blocos temáticos e as Apostas do Professor; clique em <i>Treinar este bloco</i> para ir direto às questões daquele assunto.</p>`],
     importar: ['📥 Como importar sua planilha (.xlsx)', `
       <ol>
@@ -5497,11 +5515,11 @@ function renderSidebar() {
   const it = (p, ico, l, extra, click) => `<button class="nav-item ${UI.page === p ? 'active' : ''}" onclick="${click || `nav('${p}')`}"><span class="ico">${ico}</span><span class="lbl">${l}</span>${extra || ''}</button>`;
   const sub = [['controle', 'Controle Estudo Total'], ['pre', 'Pré-edital'], ['pos', 'Pós-edital']];
   $('sidebar').innerHTML = `<div class="brand">${UI.brandEd ? `<input id="brandIn" class="cell brand-in" maxlength="60" value="${esc(S.plano.nome || '')}" placeholder="Meu Plano de Estudos" onkeydown="if(event.key==='Enter')this.blur();else if(event.key==='Escape'){UI.brandEd=false;render()}" onblur="brandSave(this.value)">` : `<h1 style="cursor:pointer" title="Clique para editar o nome do seu plano" onclick="editBrand()">${esc(S.plano.nome) || 'Meu Plano de Estudos'} ✎</h1>`}<p>Controle de Estudos - ET</p>${provaChip()}</div>
-  ${avLido() ? '' : avBtn()}${it('inicio', '🏠', 'Início')}${it('estudo', '⏱️', 'Registrar estudo', tmOn ? `<span class="nav-badge ${DR.t.run ? '' : 'warn'}" id="tmSide">⏱ ${tmFmt(tmMs())}</span>` : '')}${planGrupo()}${it('checkpoint', '🏁', 'Revisões', cpN ? `<span class="nav-badge" title="${cpN} checkpoint(s) para revisar">⚠ ${cpN}</span>` : '')}${it('desempenho', '📊', 'Desempenho')}${it('relatorio', '🗂️', 'Relatório de Matérias')}${it('simulados', '📝', 'Simulados')}
+  ${avLido() ? '' : avBtn()}${it('inicio', '🏠', 'Início')}${it('estudo', '⏱️', 'Registrar estudo', tmOn ? `<span class="nav-badge ${DR.t.run ? '' : 'warn'}" id="tmSide">⏱ ${tmFmt(tmMs())}</span>` : '')}${planGrupo()}${it('checkpoint', '🏁', 'Revisões', cpN ? `<span class="nav-badge" title="${cpN} checkpoint(s) para revisar">⚠ ${cpN}</span>` : '')}${it('desempenho', '📊', 'Desempenho')}${it('relatorio', '🗂️', 'Relatório de Matérias')}
   <div class="nav-section">Planilhas</div>
   <div class="nav-row">${it('controle', '🔁', 'Controle de Estudos', '', "clickGrupo('controle')")}<button class="nav-arrow" title="${UI.ctlOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('controle')">${UI.ctlOpen ? '▴' : '▾'}</button></div>${UI.ctlOpen ? `<div class="nav-sub">${CTL_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'controle' && UI.tab.controle === k ? 'active' : ''}" onclick="goCtl('${k}')">${l}</button>`).join('')}</div>` : ''}${it('pre', '📚', 'Pré-edital')}<div class="nav-row">${it('pos', '🎯', 'Pós-edital', '', "clickGrupo('pos')")}<button class="nav-arrow" title="${UI.posOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('pos')">${UI.posOpen ? '▴' : '▾'}</button></div>${UI.posOpen ? `<div class="nav-sub">${POS_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'pos' && UI.tab.pos === k ? 'active' : ''}" onclick="goPos('${k}')">${l}</button>`).join('')}<button class="nav-item ${UI.page === 'finpos' ? 'active' : ''}" onclick="nav('finpos')">${S.fase === 'pos' ? '🏁 Finalizar Pós-edital' : '▶️ Iniciar Pós-edital'}</button></div>` : ''}
-  <div class="nav-section">Inteligência de Edital</div>
-  ${it('raiox', '🧭', 'Raio X de Editais/Tópicos')}
+  <div class="nav-section">Ferramentas e Simulados</div>
+  ${it('raiox', '🧭', 'Raio X de Editais/Tópicos')}${it('simulados', '📝', 'Simulados')}
   <div class="side-bottom">${S.guia.fim ? '' : guiaBtn()}
   <div class="nav-row"><button class="nav-item ${['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(UI.page) ? 'active' : ''}" onclick="toggleCfg()"><span class="ico">⚙️</span><span class="lbl">Dados e aparência</span></button><button class="nav-arrow" title="${UI.cfgOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleCfg()">${UI.cfgOpen ? '▴' : '▾'}</button></div>${UI.cfgOpen ? `<div class="nav-sub">${SYNC_BLOQ ? `<button class="nav-item nav-off" onclick="toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.')" title="Em preparação"><span class="ico">☁️</span><span class="lbl">Sincronizar</span><span class="nav-badge">EM BREVE</span></button>` : it('sync', '☁️', 'Sincronizar', S.sync.on ? `<span class="nav-badge ${SY.status === 'ok' ? 'okb' : 'warn'}" title="${esc(SY.msg || 'Google Drive')}">${syRotulo()}</span>` : '')}${it('impexp', '🔄', 'Importar / Exportar', '', "nav('impexp')")}${it('backup', '💾', 'Backup e dados')}<button class="nav-item" onclick="pedirTrocaChave()"><span class="ico">🔑</span><span class="lbl">Chave de Acesso</span></button>${instrGrupo()}${it('tema', '🎨', 'Temas')}</div>` : ''}
   <div class="side-foot"><div class="lbl-sm" style="padding-left:4px">Fase atual <span class="qm" data-tip="Aqui você diz em que momento está:
@@ -12027,6 +12045,10 @@ function iaDirectBuild(action, payload) {
     const sys = 'Pesquisador jurídico brasileiro (STF, STJ, Dizer o Direito, Migalhas, Jusbrasil, ConJur, leis). Use busca na web para checar se a súmula/tese/lei citada continua vigente. Responda SOMENTE JSON: { "status": "vigente"|"atencao"|"superada", "resumo": "string", "detalhes": "string", "dataRef": "string" }.';
     return { sys, parts: [{ text: JSON.stringify(payload || {}) }], temp: 0.15, useSearch: true };
   }
+  if (action === 'simulado_bi') {
+    const sys = 'Cientista de dados educacional especialista em provas Cebraspe (Certo/Errado, 1 errada anula 1 certa). Suas análises são sugestões orientativas. Responda SOMENTE JSON: { "diagnostico": "string", "padraoErros": "string", "pontosCriticos": [ { "foco": "string", "metrica": "string", "acao": "string" } ], "planoProximaRodada": ["string"] }.';
+    return { sys, parts: [{ text: JSON.stringify((payload && payload.bi) || {}) }], temp: 0.25 };
+  }
   const sys = 'Tutor estratégico de concursos. Suas dicas são apenas sugestões; o aluno personaliza livremente. Responda SOMENTE JSON: { "resumo": "string", "prioridades": [ { "materia": "string", "acao": "string", "porque": "string" } ], "alertas": ["string"], "semana": ["string"] }.';
   return { sys, parts: [{ text: JSON.stringify((payload && payload.snapshot) || {}) }], temp: 0.35 };
 }
@@ -12479,6 +12501,7 @@ const SIM_CATALOG = [
 SIM_CATALOG.forEach(sim => sim.data.forEach((d, i) => { d.id = i + 1; }));
 
 const SIM_CHECK_CACHE_KEY = 'et_ia_sim_check_v1';
+const SIM_BI_CACHE_KEY = 'et_ia_sim_bi_v1';
 const SIM_UI = {
   activeId: null,
   vr: 0,
@@ -12498,7 +12521,9 @@ const SIM_UI = {
   newCrit: 'wf',
   loadingSimCheck: {},
   openSimCheck: {},
-  errSimCheck: {}
+  errSimCheck: {},
+  loadingBi: {},
+  errBi: {}
 };
 
 function simGet(id) { return SIM_CATALOG.find(x => x.id === (id || SIM_UI.activeId)) || null; }
@@ -12525,6 +12550,20 @@ function simCheckSet(simKey, val) {
     const all = simCheckLoadAll();
     all[simKey] = val;
     localStorage.setItem(SIM_CHECK_CACHE_KEY, JSON.stringify(all));
+  } catch (e) { }
+}
+function simBiLoadAll() {
+  try { const o = JSON.parse(localStorage.getItem(SIM_BI_CACHE_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; } catch (e) { return {}; }
+}
+function simBiGet(simKey) {
+  const all = simBiLoadAll();
+  return all[simKey] || null;
+}
+function simBiSet(simKey, val) {
+  try {
+    const all = simBiLoadAll();
+    all[simKey] = val;
+    localStorage.setItem(SIM_BI_CACHE_KEY, JSON.stringify(all));
   } catch (e) { }
 }
 function simAlertMap(sim) {
@@ -12769,6 +12808,7 @@ function simToggleCheckBox(simId) {
 function simJumpItem(itemId) {
   const sim = simGet(); if (!sim) return;
   const R = simLoadRounds(sim);
+  SIM_UI.view = 'sim';
   SIM_UI.seg = 'all';
   SIM_UI.sel = '';
   SIM_UI.wrong = false;
@@ -12830,53 +12870,350 @@ const simCheckAllAsync = async (simId, force) => {
 };
 function simCheckAll(simId, force) { simCheckAllAsync(simId, !!force); }
 
-function simOpenHubImport() {
-  iaOpen('📥 Importar progresso de simulado anterior', `
-    <div class="ia-sec">
-      <h4>Como trazer seus dados dos HTMLs antigos em segundos</h4>
-      <ol style="margin:0;padding-left:18px;font-size:.82rem;color:var(--text-soft);line-height:1.55">
-        <li>Abra o simulado HTML antigo no navegador e role até <b>Backup / Restaurar progresso</b>.</li>
-        <li>Clique em <b>Gerar código</b> e depois em <b>Copiar</b>.</li>
-        <li>Cole o código JSON abaixo e clique em <b>📥 Importar</b> — o sistema identifica automaticamente qual é o simulado e restaura todas as suas rodadas e favoritas.</li>
-      </ol>
-    </div>
-    <div class="form-group" style="margin-bottom:8px">
-      <label>Código de backup JSON do simulado</label>
-      <textarea id="simHubImpTxt" class="cell" rows="5" placeholder='{"v":1,"key":"...","R":[...],"fav":{...}}'></textarea>
-    </div>
-    <div id="simHubImpMsg" style="font-size:.82rem;margin-bottom:10px;min-height:18px"></div>
-    <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap">
-      <button type="button" class="btn-sec" onclick="iaClose()">Fechar</button>
-      <button type="button" class="btn-primary" onclick="simRunHubImport()">📥 Importar</button>
-    </div>`);
+function simComputeBi(sim) {
+  const R = simLoadRounds(sim), fav = simLoadFav(sim);
+  const vr = Math.min(SIM_UI.vr, R.length - 1);
+  const rounds = R.map((r, idx) => {
+    const s = simRoundStats(sim, r);
+    const liq = s.ok - s.bad;
+    return { idx, label: 'R' + (idx + 1), tot: s.tot, n: s.n, ok: s.ok, bad: s.bad, pct: s.pct, liq, liqPct: s.n ? Math.round(100 * liq / s.n) : 0 };
+  });
+
+  // Consolidação por item considerando última resposta disponível até a rodada mais recente
+  const latestAns = {};
+  R.forEach(r => {
+    if (!r || !r.ans) return;
+    Object.keys(r.ans).forEach(id => { if (r.ans[id]) latestAns[id] = r.ans[id]; });
+  });
+
+  const curR = R[vr] || R[0];
+  const refAns = (R.length > 1 && vr === R.length - 1) ? latestAns : (curR.ans || {});
+
+  const quads = { dominadas: [], acertoDuvida: [], erroIsolado: [], zonaCritica: [], pendentes: [] };
+  const bias = { gabC: 0, hitC: 0, gabE: 0, hitE: 0, markC: 0, markE: 0 };
+  const grpMap = new Map();
+  const secMap = new Map();
+  const optField = sim.mode === 'lte' ? 'tag' : 'area';
+  const secLabelFn = d => sim.mode === 'lte'
+    ? (d.lei === 'ICMS' ? 'ICMS (Lei 5.900)' : 'PAT (Lei 6.771)')
+    : sim.mode === 'juris'
+      ? ({ 1: '3+ cobr.', 2: '2 cobr.', 3: '1 cobr.', 4: 'Recentes' }[d.tier] || 'Outros')
+      : ({ 1: 'BD & SQL', 2: 'Big Data & DM', 3: 'IA, ML & Redes', 4: 'Desenv. Sistemas', 5: 'Infra, ITIL & Seg.' }[d.macro] || 'Outros');
+
+  sim.data.forEach(d => {
+    const a = refAns[d.id];
+    const fv = !!fav[d.id];
+    if (d.gab === 'C') { bias.gabC++; if (a === 'C') bias.hitC++; }
+    else { bias.gabE++; if (a === 'E') bias.hitE++; }
+    if (a === 'C') bias.markC++;
+    else if (a === 'E') bias.markE++;
+
+    if (!a) quads.pendentes.push(d);
+    else if (a === d.gab && !fv) quads.dominadas.push(d);
+    else if (a === d.gab && fv) quads.acertoDuvida.push(d);
+    else if (a !== d.gab && !fv) quads.erroIsolado.push(d);
+    else quads.zonaCritica.push(d);
+
+    const gKey = d[optField] || 'Geral';
+    if (!grpMap.has(gKey)) grpMap.set(gKey, { name: gKey, tot: 0, n: 0, ok: 0, bad: 0, fav: 0 });
+    const g = grpMap.get(gKey);
+    g.tot++; if (fv) g.fav++;
+    if (a) { g.n++; if (a === d.gab) g.ok++; else g.bad++; }
+
+    const sKey = secLabelFn(d);
+    if (!secMap.has(sKey)) secMap.set(sKey, { name: sKey, tot: 0, n: 0, ok: 0, bad: 0, fav: 0 });
+    const s = secMap.get(sKey);
+    s.tot++; if (fv) s.fav++;
+    if (a) { s.n++; if (a === d.gab) s.ok++; else s.bad++; }
+  });
+
+  const normGrp = arr => arr.map(x => ({
+    ...x,
+    pct: x.n ? Math.round(100 * x.ok / x.n) : null,
+    liq: x.ok - x.bad
+  }));
+
+  const groups = normGrp([...grpMap.values()]).sort((a, b) => {
+    if (a.n === 0 && b.n === 0) return b.tot - a.tot;
+    if (a.n === 0) return 1;
+    if (b.n === 0) return -1;
+    if (a.pct !== b.pct) return a.pct - b.pct;
+    return b.bad - a.bad;
+  });
+
+  const secondary = normGrp([...secMap.values()]);
+
+  // Transição entre rodadas (R1 vs última resposta em R2..Rn, ou par anterior -> última rodada)
+  const trans = { hasMulti: R.length > 1, recuperadas: [], reincidentes: [], regressao: [], consolidadas: [], recRate: null };
+  if (R.length > 1) {
+    const rIni = R[0].ans || {};
+    const rFim = R[R.length - 1].ans || {};
+    sim.data.forEach(d => {
+      const a1 = rIni[d.id], a2 = rFim[d.id];
+      if (!a1 || !a2) return;
+      const ok1 = a1 === d.gab, ok2 = a2 === d.gab;
+      if (!ok1 && ok2) trans.recuperadas.push(d);
+      else if (!ok1 && !ok2) trans.reincidentes.push(d);
+      else if (ok1 && !ok2) trans.regressao.push(d);
+      else trans.consolidadas.push(d);
+    });
+    const baseErr = trans.recuperadas.length + trans.reincidentes.length;
+    trans.recRate = baseErr ? Math.round(100 * trans.recuperadas.length / baseErr) : null;
+  }
+
+  const biasMarkC = (bias.markC + bias.markE) ? Math.round(100 * bias.markC / (bias.markC + bias.markE)) : 0;
+  const biasGabC = sim.data.length ? Math.round(100 * bias.gabC / sim.data.length) : 50;
+  const accGabC = (bias.markC + bias.markE) ? (() => {
+    const ansC = sim.data.filter(d => d.gab === 'C' && refAns[d.id]).length;
+    return ansC ? Math.round(100 * bias.hitC / ansC) : null;
+  })() : null;
+  const accGabE = (bias.markC + bias.markE) ? (() => {
+    const ansE = sim.data.filter(d => d.gab === 'E' && refAns[d.id]).length;
+    return ansE ? Math.round(100 * bias.hitE / ansE) : null;
+  })() : null;
+
+  const favTotal = sim.data.filter(d => fav[d.id]).length;
+  const totalAns = Object.keys(refAns).length;
+  const sig = `${R.length}:${totalAns}:${favTotal}:${rounds.map(x => x.ok).join(',')}`;
+
+  // Itens mais prioritários (reincidentes > zona crítica > erro isolado > regressão)
+  const reincSet = new Set(trans.reincidentes.map(d => d.id));
+  const critList = [
+    ...trans.reincidentes.map(d => ({ d, tag: 'Reincidente (✗→✗)', cls: 'bad' })),
+    ...quads.zonaCritica.filter(d => !reincSet.has(d.id)).map(d => ({ d, tag: 'Erro + ★ Favorita', cls: 'bad' })),
+    ...trans.regressao.filter(d => !reincSet.has(d.id)).map(d => ({ d, tag: 'Regressão (✓→✗)', cls: 'warn' })),
+    ...quads.erroIsolado.filter(d => !reincSet.has(d.id)).map(d => ({ d, tag: 'Erro isolado', cls: 'warn' }))
+  ];
+
+  return { rounds, vr, curRound: rounds[vr] || rounds[0], totalAns, favTotal, quads, bias: { ...bias, biasMarkC, biasGabC, accGabC, accGabE }, groups, secondary, trans, critList, sig };
 }
-function simRunHubImport() {
-  const tx = document.getElementById('simHubImpTxt');
-  const msg = document.getElementById('simHubImpMsg');
-  if (!tx) return;
-  const raw = tx.value.trim();
-  if (!raw) { if (msg) msg.innerHTML = '<span style="color:var(--warning)">Cole o código JSON gerado no HTML anterior.</span>'; return; }
-  let o;
-  try { o = JSON.parse(raw); } catch (e) {
-    if (msg) msg.innerHTML = '<span style="color:var(--danger)">❌ Não consegui ler o JSON. Cole o texto completo sem alterações.</span>';
+
+const simRunBiAiAsync = async (simId, force) => {
+  const sim = simGet(simId); if (!sim) return;
+  if (!iaHasConfig()) {
+    SIM_UI.errBi[simId] = 'IA não configurada.';
+    simRenderKeepScroll();
     return;
   }
-  if (!o || o.v !== 1 || !o.key || !Array.isArray(o.R) || !o.R.length || o.R.some(r => !r || typeof r.ans !== 'object')) {
-    if (msg) msg.innerHTML = '<span style="color:var(--danger)">❌ Esse código não parece um backup válido de simulado.</span>';
+  const bi = simComputeBi(sim);
+  if (bi.totalAns < 3) {
+    SIM_UI.errBi[simId] = 'Responda pelo menos 3 questões para gerar o diagnóstico de Data Science com IA.';
+    simRenderKeepScroll();
     return;
   }
-  const sim = SIM_CATALOG.find(s => s.key === o.key);
-  if (!sim) {
-    if (msg) msg.innerHTML = `<span style="color:var(--danger)">❌ Simulado não reconhecido (${esc(o.key)}).</span>`;
-    return;
+  const cached = simBiGet(sim.key);
+  if (cached && cached.sig === bi.sig && !force) return;
+
+  SIM_UI.loadingBi[simId] = true;
+  delete SIM_UI.errBi[simId];
+  simRenderKeepScroll();
+  try {
+    const snap = {
+      simulado: sim.title,
+      totalQuestoes: sim.data.length,
+      rodadas: bi.rounds.map(r => ({ rodada: r.label, resp: `${r.n}/${r.tot}`, acertos: r.ok, erros: r.bad, pct: r.pct, notaLiquidaCebraspe: r.liq })),
+      quadrantes: {
+        dominadas: bi.quads.dominadas.length,
+        acertoComDuvidaFav: bi.quads.acertoDuvida.length,
+        erroIsolado: bi.quads.erroIsolado.length,
+        zonaCriticaErroFav: bi.quads.zonaCritica.length,
+        pendentes: bi.quads.pendentes.length
+      },
+      viesCertoErrado: {
+        pctMarcouCerto: bi.bias.biasMarkC,
+        pctGabaritoRealCerto: bi.bias.biasGabC,
+        acertoQuandoGabCertoPct: bi.bias.accGabC,
+        acertoQuandoGabErradoPct: bi.bias.accGabE
+      },
+      transicoesEntreRodadas: bi.trans.hasMulti ? {
+        recuperadas: bi.trans.recuperadas.length,
+        reincidentes: bi.trans.reincidentes.length,
+        regressao: bi.trans.regressao.length,
+        consolidadas: bi.trans.consolidadas.length,
+        taxaRecuperacaoPct: bi.trans.recRate
+      } : null,
+      pioresAreas: bi.groups.filter(g => g.n > 0).slice(0, 8).map(g => ({ area: g.name, acertos: g.ok, resp: g.n, pct: g.pct, favs: g.fav })),
+      concentracaoFavoritas: [...bi.groups].sort((a, b) => b.fav - a.fav).slice(0, 5).map(g => ({ area: g.name, favs: g.fav, tot: g.tot })),
+      topErros: bi.critList.slice(0, 10).map(x => ({ id: x.d.id, motivo: x.tag, tema: x.d.tema || x.d.area, fonte: x.d.src || x.d.art || x.d.tag || '' }))
+    };
+    const data = await iaCallAsync('simulado_bi', { bi: snap });
+    simBiSet(sim.key, { data, ts: Date.now(), sig: bi.sig });
+  } catch (err) {
+    SIM_UI.errBi[simId] = (err && err.message) ? err.message : 'Erro ao gerar análise BI com IA.';
+  } finally {
+    delete SIM_UI.loadingBi[simId];
+    simRenderKeepScroll();
   }
-  const nf = (o.fav && typeof o.fav === 'object') ? o.fav : {};
-  simSaveRounds(sim, o.R);
-  simSaveFav(sim, nf);
-  tx.value = '';
-  render();
-  if (msg) msg.innerHTML = `<span style="color:var(--ok)">✅ Importado em <b>${esc(sim.title)}</b>: ${o.R.length} rodada(s) e ${Object.keys(nf).length} favorita(s). Pode colar outro código abaixo ou clicar em Fechar.</span>`;
-  toast(`✅ Progresso de "${sim.title}" importado!`);
+};
+function simRunBiAi(simId, force) { simRunBiAiAsync(simId, !!force); }
+
+function simRenderBiSvg(rounds) {
+  const W = 540, H = 145, padX = 40, padY = 20;
+  const innerW = W - padX * 2, innerH = H - padY * 2;
+  const stepX = rounds.length > 1 ? innerW / (rounds.length - 1) : 0;
+  const pts = rounds.map((r, i) => {
+    const x = rounds.length === 1 ? W / 2 : padX + i * stepX;
+    const y = padY + innerH * (1 - (r.pct / 100));
+    return { x: Math.round(x), y: Math.round(y), r };
+  });
+  const poly = pts.map(p => `${p.x},${p.y}`).join(' ');
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;max-height:155px;display:block">
+    ${[0, 25, 50, 75, 100].map(v => {
+      const y = Math.round(padY + innerH * (1 - v / 100));
+      return `<line x1="${padX}" y1="${y}" x2="${W - padX}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" stroke-width="1"/>
+        <text x="${padX - 6}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="10">${v}%</text>`;
+    }).join('')}
+    ${pts.length > 1 ? `<polyline fill="none" stroke="var(--primary)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : ''}
+    ${pts.map(p => `
+      <circle cx="${p.x}" cy="${p.y}" r="5.5" fill="var(--bg-card)" stroke="var(--primary)" stroke-width="2.5"/>
+      <text x="${p.x}" y="${p.y - 10}" text-anchor="middle" fill="var(--text-main)" font-size="11" font-weight="700">${p.r.pct}%</text>
+      <text x="${p.x}" y="${H - 3}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">${p.r.label} (${p.r.n}/${p.r.tot})</text>
+    `).join('')}
+  </svg>`;
+}
+
+function simRenderBi(sim) {
+  const bi = simComputeBi(sim);
+  const cr = bi.curRound;
+  const qTot = Math.max(1, bi.totalAns);
+  const diffBias = bi.bias.biasMarkC - bi.bias.biasGabC;
+  let biasText = 'Equilibrado: sua proporção de marcações Certo/Errado está próxima do gabarito real.';
+  if (bi.totalAns >= 10) {
+    if (diffBias >= 10) biasText = `Viés para "CERTO": você marcou Certo em ${bi.bias.biasMarkC}% das questões (gabarito real: ${bi.bias.biasGabC}%). Cuidado com afirmações quase completas que viram pegadinha.`;
+    else if (diffBias <= -10) biasText = `Viés para "ERRADO": você marcou Certo em apenas ${bi.bias.biasMarkC}% (gabarito real: ${bi.bias.biasGabC}%). Desconfiança excessiva pode estar derrubando itens corretos.`;
+  }
+
+  const aiCache = simBiGet(sim.key);
+  const isAiLoading = !!SIM_UI.loadingBi[sim.id];
+  const aiErr = SIM_UI.errBi[sim.id];
+  const aiOutdated = aiCache && aiCache.sig !== bi.sig;
+  let aiStamp = '';
+  if (aiCache && aiCache.ts) { try { aiStamp = new Date(aiCache.ts).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch (e) { } }
+
+  return `
+    <div class="sim-bi-card" style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px">
+        <div>
+          <h3>🤖 Diagnóstico Data Science (IA)</h3>
+          <p class="sim-bi-sub" style="margin:0">Avalia automaticamente seus padrões de erro, calibração com ★ favoritas, viés Certo/Errado e transições entre rodadas.</p>
+        </div>
+        <button type="button" class="btn-primary btn-sm" onclick="simRunBiAi('${sim.id}',true)" ${isAiLoading ? 'disabled' : ''}>
+          ${isAiLoading ? '⏳ Analisando dados…' : aiCache ? '🔄 Atualizar análise IA' : '✨ Gerar análise IA'}
+        </button>
+      </div>
+      ${IA_DISCLAIMER}
+      ${isAiLoading ? '<div class="ia-load"><div class="ia-spin"></div><span>Processando métricas do simulado com Gemini…</span></div>' : ''}
+      ${!isAiLoading && aiErr ? `<div class="ia-warn" style="border-color:var(--danger);margin-bottom:0"><span>❌</span><div>${esc(aiErr)}</div></div>` : ''}
+      ${!isAiLoading && !aiErr && aiCache && aiCache.data ? `
+        ${aiStamp ? `<div style="font-size:.75rem;color:var(--text-muted);margin-bottom:8px;display:flex;gap:10px;flex-wrap:wrap"><span>💾 Análise gerada em <b>${esc(aiStamp)}</b></span>${aiOutdated ? '<span style="color:var(--warning)">⚠️ Você respondeu/favoritou itens depois desta análise — clique em Atualizar para recalcular.</span>' : ''}</div>` : ''}
+        ${aiCache.data.diagnostico ? `<p style="margin:0 0 8px;font-size:.87rem;color:var(--text-main);line-height:1.5"><b>Leitura geral:</b> ${esc(aiCache.data.diagnostico)}</p>` : ''}
+        ${aiCache.data.padraoErros ? `<p style="margin:0 0 10px;font-size:.84rem;color:var(--text-soft);line-height:1.5"><b>Padrão cognitivo &amp; favoritos:</b> ${esc(aiCache.data.padraoErros)}</p>` : ''}
+        ${Array.isArray(aiCache.data.pontosCriticos) && aiCache.data.pontosCriticos.length ? `
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:10px">
+            ${aiCache.data.pontosCriticos.map(p => `<div class="sim-bi-q warn">
+              <div class="ql"><span>🎯 ${esc(p.foco || '')}</span>${p.metrica ? `<span class="sim-chip">${esc(p.metrica)}</span>` : ''}</div>
+              <div style="font-size:.8rem;color:var(--text-soft);margin-top:4px;line-height:1.4">${esc(p.acao || '')}</div>
+            </div>`).join('')}
+          </div>` : ''}
+        ${Array.isArray(aiCache.data.planoProximaRodada) && aiCache.data.planoProximaRodada.length ? `
+          <div style="font-size:.82rem;color:var(--text-soft)"><b style="color:var(--text-main)">Plano para maximizar a nota líquida:</b>
+            <ul style="margin:4px 0 0;padding-left:18px">${aiCache.data.planoProximaRodada.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+          </div>` : ''}
+      ` : (!isAiLoading && !aiErr ? `<p style="margin:0;font-size:.82rem;color:var(--text-muted)">Clique em <b>✨ Gerar análise IA</b> para receber um parecer personalizado em cima dos gráficos abaixo.</p>` : '')}
+    </div>
+
+    <div class="sim-bi-grid">
+      <div class="sim-bi-card">
+        <h3>🧭 Matriz de 4 Quadrantes (Desempenho × ★)</h3>
+        <p class="sim-bi-sub">Cruza acertos/erros com suas ${bi.favTotal} marcações de favorita (${bi.totalAns}/${sim.data.length} avaliadas).</p>
+        <div class="sim-bi-quads">
+          <div class="sim-bi-q ok"><div class="ql">🟢 Dominadas</div><div class="qv">${bi.quads.dominadas.length}</div><div class="qs">${Math.round(100 * bi.quads.dominadas.length / qTot)}% das resp. · acerto sem dúvida</div></div>
+          <div class="sim-bi-q warn"><div class="ql">🟡 Acerto com dúvida ★</div><div class="qv">${bi.quads.acertoDuvida.length}</div><div class="qs">${Math.round(100 * bi.quads.acertoDuvida.length / qTot)}% · consolidar p/ não esquecer</div></div>
+          <div class="sim-bi-q hi"><div class="ql">🟠 Erro isolado</div><div class="qv">${bi.quads.erroIsolado.length}</div><div class="qs">${Math.round(100 * bi.quads.erroIsolado.length / qTot)}% · caiu em pegadinha</div></div>
+          <div class="sim-bi-q bad"><div class="ql">🔴 Zona Crítica (Erro + ★)</div><div class="qv">${bi.quads.zonaCritica.length}</div><div class="qs">${Math.round(100 * bi.quads.zonaCritica.length / qTot)}% · prioridade máxima</div></div>
+        </div>
+      </div>
+
+      <div class="sim-bi-card">
+        <h3>⚖️ Nota Líquida Cebraspe &amp; Viés Cognitivo</h3>
+        <p class="sim-bi-sub">Regra 1 errada anula 1 certa (${cr.label}: ${cr.ok} certas − ${cr.bad} erradas).</p>
+        <div class="sim-bi-quads" style="margin-bottom:10px">
+          <div class="sim-bi-q ${cr.liq >= 0 ? 'ok' : 'bad'}"><div class="ql">📊 Pontuação Líquida (${cr.label})</div><div class="qv">${cr.liq > 0 ? '+' + cr.liq : cr.liq} pts</div><div class="qs">${cr.liqPct}% líquido sobre ${cr.n} resp.</div></div>
+          <div class="sim-bi-q hi"><div class="ql">🎯 Assimetria C × E</div><div class="qv">${bi.bias.accGabC != null ? bi.bias.accGabC + '%' : '—'} / ${bi.bias.accGabE != null ? bi.bias.accGabE + '%' : '—'}</div><div class="qs">Acerto quando gab. é CERTO / ERRADO</div></div>
+        </div>
+        <div style="font-size:.8rem;color:var(--text-soft);padding:9px 11px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border);line-height:1.45">${esc(biasText)}</div>
+      </div>
+    </div>
+
+    <div class="sim-bi-grid">
+      <div class="sim-bi-card">
+        <h3>📈 Evolução e Interconexão entre Rodadas</h3>
+        <p class="sim-bi-sub">${bi.trans.hasMulti ? `Comparativo direto entre R1 e R${bi.rounds.length} nos itens refeitos.` : 'Curva de aproveitamento por rodada (crie R2 no funil para destravar a matriz de transição).'}</p>
+        ${simRenderBiSvg(bi.rounds)}
+        ${bi.trans.hasMulti ? `
+          <div class="sim-bi-quads" style="margin-top:10px">
+            <div class="sim-bi-q ok"><div class="ql">📈 Recuperadas (✗→✓)</div><div class="qv">${bi.trans.recuperadas.length}</div><div class="qs">${bi.trans.recRate != null ? `Retenção de erros: ${bi.trans.recRate}%` : 'Sem erros em R1'}</div></div>
+            <div class="sim-bi-q bad"><div class="ql">⚠️ Reincidentes (✗→✗)</div><div class="qv">${bi.trans.reincidentes.length}</div><div class="qs">Errou nas duas rodadas</div></div>
+            <div class="sim-bi-q warn"><div class="ql">📉 Regressão (✓→✗)</div><div class="qv">${bi.trans.regressao.length}</div><div class="qs">Acertou em R1 e errou agora</div></div>
+            <div class="sim-bi-q hi"><div class="ql">💎 Consolidadas (✓→✓)</div><div class="qv">${bi.trans.consolidadas.length}</div><div class="qs">Manteve acerto</div></div>
+          </div>` : ''}
+      </div>
+
+      <div class="sim-bi-card">
+        <h3>🧩 Visão Macro &amp; Calibração</h3>
+        <p class="sim-bi-sub">Corte por ${sim.mode === 'lte' ? 'diploma legal' : sim.mode === 'juris' ? 'faixa de incidência em provas' : 'macroárea de TI'}.</p>
+        ${bi.secondary.map(s => {
+          const col = s.pct == null ? 'var(--border)' : s.pct >= 75 ? 'var(--ok)' : s.pct >= 60 ? 'var(--warning)' : 'var(--danger)';
+          return `<div class="sim-bi-bar">
+            <div class="sim-bi-bar-top">
+              <span><b>${esc(s.name)}</b> <small class="mu">(${s.n}/${s.tot} · ★${s.fav})</small></span>
+              <span style="font-weight:700;color:${s.pct == null ? 'var(--text-muted)' : col}">${s.pct == null ? '—' : `${s.pct}% (${s.ok}/${s.n})`}</span>
+            </div>
+            <div class="sim-bi-track"><div class="sim-bi-fill" style="width:${s.pct || 0}%;background:${col}"></div></div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    <div class="sim-bi-grid">
+      <div class="sim-bi-card">
+        <h3>📉 Ranking de Fragilidade (${sim.mode === 'lte' ? 'Por Pegadinha / Tipo' : 'Por Área / Bloco'})</h3>
+        <p class="sim-bi-sub">Ordenado do menor % de acerto para o maior — clique em Treinar para filtrar só aquele ponto.</p>
+        <div style="max-height:320px;overflow-y:auto;padding-right:4px">
+          ${bi.groups.map(g => {
+            const col = g.pct == null ? 'var(--border)' : g.pct >= 75 ? 'var(--ok)' : g.pct >= 60 ? 'var(--warning)' : 'var(--danger)';
+            return `<div class="sim-bi-bar">
+              <div class="sim-bi-bar-top">
+                <span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${esc(g.name)}"><b>${esc(g.name)}</b> <small class="mu">${g.n}/${g.tot}${g.fav ? ` · ★${g.fav}` : ''}</small></span>
+                <div style="display:flex;align-items:center;gap:8px;flex-none">
+                  <span style="font-weight:700;color:${g.pct == null ? 'var(--text-muted)' : col}">${g.pct == null ? 'Pendente' : `${g.pct}%`}</span>
+                  <button type="button" class="btn-sec btn-sm" style="padding:2px 8px;font-size:.72rem" onclick="simTrainArea('${esc(g.name)}')">Treinar →</button>
+                </div>
+              </div>
+              <div class="sim-bi-track"><div class="sim-bi-fill" style="width:${g.pct || 0}%;background:${col}"></div></div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="sim-bi-card">
+        <h3>🔥 Fila Cirúrgica de Revisão (${bi.critList.length})</h3>
+        <p class="sim-bi-sub">Itens reincidentes, zona crítica (Erro + ★), regressões e erros isolados.</p>
+        ${bi.critList.length ? `<div style="max-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:7px">
+          ${bi.critList.slice(0, 25).map(x => `<div class="ia-item" style="margin:0;align-items:center;justify-content:space-between;gap:8px">
+            <div style="min-width:0;flex:1">
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                <b>Item ${x.d.id}</b>
+                <span class="sim-chip ${x.cls}">${esc(x.tag)}</span>
+                ${x.d.src || x.d.art ? `<span class="sim-chip">${esc(x.d.src || x.d.art)}</span>` : ''}
+              </div>
+              <div style="font-size:.77rem;color:var(--text-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(x.d.tema || x.d.area || '')}</div>
+            </div>
+            <button type="button" class="btn-sec btn-sm" onclick="simJumpItem(${x.d.id})">Ir →</button>
+          </div>`).join('')}
+        </div>` : '<div class="empty" style="padding:20px">Nenhum erro registrado até aqui. Excelente consistência!</div>'}
+      </div>
+    </div>`;
 }
 
 function simFilterItems(sim, R, fav) {
@@ -13083,10 +13420,7 @@ function pageSimulados() {
       <div class="page-head">
         <div>
           <h2>📝 Simulados <span class="qm" onclick="openHelpKey('simulados')" title="Ajuda sobre Simulados">?</span></h2>
-          <p class="sub">Questões comentadas padrão Cebraspe (Certo/Errado) com rodadas em funil, favoritos e verificação de atualização jurisprudencial por IA.</p>
-        </div>
-        <div class="page-actions">
-          <button type="button" class="btn-sec" onclick="simOpenHubImport()">📥 Importar progresso</button>
+          <p class="sub">Questões comentadas padrão Cebraspe (Certo/Errado) com rodadas em funil, favoritos, BI Analytics e verificação jurisprudencial por IA.</p>
         </div>
       </div>
       <div class="sim-grid">
@@ -13096,10 +13430,10 @@ function pageSimulados() {
           const pctProg = ks.tot ? Math.round(100 * ks.n / ks.tot) : 0;
           const favCnt = s.data.filter(d => fav[d.id]).length;
           const rep = s.checkJuris ? simCheckGet(s.key) : null;
-          let footerTxt = s.checkJuris ? '🔎 Verificação IA disponível' : '⚡ Com Resumo de Bolso';
+          let footerTxt = s.checkJuris ? '🔎 Verificação IA · 📊 BI Analytics' : '⚡ Resumo de Bolso · 📊 BI Analytics';
           if (rep) {
             const alN = Array.isArray(rep.alertas) ? rep.alertas.length : 0;
-            footerTxt = alN ? `⚠️ ${alN} alerta(s) IA` : '✅ Verificado pela IA';
+            footerTxt = alN ? `⚠️ ${alN} alerta(s) IA · 📊 BI` : '✅ Verificado IA · 📊 BI';
           }
           return `<div class="sim-hub-card" onclick="simOpen('${s.id}')">
             <div class="sim-hub-top">
@@ -13132,6 +13466,7 @@ function pageSimulados() {
   const repAlertN = rep && Array.isArray(rep.alertas) ? rep.alertas.length : 0;
   const checkBtnCls = rep ? (rep.alertas && rep.alertas.some(a => a.status === 'superada') ? 'st-superada' : repAlertN ? 'st-atencao' : 'st-vigente') : '';
   const checkBtnLbl = SIM_UI.loadingSimCheck[sim.id] ? '⏳ Verificando…' : rep ? (repAlertN ? `⚠️ ${repAlertN} alerta(s) de atualização` : '✅ Atualizado (ver relatório)') : '🔎 Verificar atualizações do simulado';
+  const pctCls = ks.n === 0 ? '' : ks.pct >= 75 ? 'good' : ks.pct >= 60 ? 'warn' : 'bad';
 
   let segs = [];
   if (sim.mode === 'lte') {
@@ -13167,23 +13502,24 @@ function pageSimulados() {
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         ${sim.checkJuris ? `<button type="button" class="sim-ia-btn ${checkBtnCls}" style="padding:8px 14px;font-size:.82rem" onclick="simCheckAll('${sim.id}',false)" ${SIM_UI.loadingSimCheck[sim.id] ? 'disabled' : ''}>${checkBtnLbl}</button>` : ''}
-        ${sim.mode === 'ti' ? `<div class="mode-sw">
-          <button type="button" class="${SIM_UI.view === 'sim' ? 'on' : ''}" onclick="simSetView('sim')">📝 Simulado (${sim.data.length})</button>
-          <button type="button" class="${SIM_UI.view === 'sum' ? 'on' : ''}" onclick="simSetView('sum')">⚡ Resumo de Bolso (${(sim.summary || []).length})</button>
-        </div>` : ''}
+        <div class="mode-sw">
+          <button type="button" class="${SIM_UI.view === 'sim' ? 'on' : ''}" onclick="simSetView('sim')">📝 Questões (${sim.data.length})</button>
+          <button type="button" class="${SIM_UI.view === 'bi' ? 'on' : ''}" onclick="simSetView('bi')">📊 Analytics &amp; IA</button>
+          ${sim.mode === 'ti' ? `<button type="button" class="${SIM_UI.view === 'sum' ? 'on' : ''}" onclick="simSetView('sum')">⚡ Resumo (${(sim.summary || []).length})</button>` : ''}
+        </div>
       </div>
     </div>
 
-    <div class="kpi-grid" style="margin-bottom:14px">
-      <div class="kpi"><div class="kl">Respondidas (R${vr + 1})</div><div class="kv">${ks.n} / ${ks.tot}</div><div class="ks">${ks.tot ? Math.round(100 * ks.n / ks.tot) : 0}% da rodada</div></div>
-      <div class="kpi"><div class="kl">Acertos</div><div class="kv" style="color:var(--ok)">${ks.ok}</div><div class="ks">Erros: ${ks.bad}</div></div>
-      <div class="kpi"><div class="kl">Aproveitamento</div><div class="kv">${ks.pct}%</div><div class="ks">${ro ? 'Rodada anterior (leitura)' : 'Rodada ativa'}</div></div>
-      <div class="kpi"><div class="kl">Favoritas</div><div class="kv" style="color:var(--warning)">★ ${favCnt}</div><div class="ks">em todo o simulado</div></div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-title">Respondidas (R${vr + 1})</div><div class="kpi-value">${ks.n} / ${ks.tot}</div><div class="kpi-sub">${ks.tot ? Math.round(100 * ks.n / ks.tot) : 0}% da rodada</div></div>
+      <div class="kpi-card good"><div class="kpi-title">Acertos</div><div class="kpi-value">${ks.ok}</div><div class="kpi-sub">Erros: ${ks.bad}</div></div>
+      <div class="kpi-card ${pctCls}"><div class="kpi-title">Aproveitamento</div><div class="kpi-value">${ks.pct}%</div><div class="kpi-sub">${ro ? 'Rodada anterior (leitura)' : 'Rodada ativa'}</div></div>
+      <div class="kpi-card warn"><div class="kpi-title">Favoritas</div><div class="kpi-value">★ ${favCnt}</div><div class="kpi-sub">em todo o simulado</div></div>
     </div>
 
     ${simRenderCheckReport(sim)}
 
-    ${sim.mode === 'ti' && SIM_UI.view === 'sum' ? simRenderSummary(sim) : `
+    ${SIM_UI.view === 'bi' ? simRenderBi(sim) : sim.mode === 'ti' && SIM_UI.view === 'sum' ? simRenderSummary(sim) : `
       <div class="sim-rounds">
         <div class="sim-rh">
           <div><b>🎯 Rodadas (Funil de Revisão)</b> <small class="mu">Refaça só o que errou ou favoritou preservando o histórico.</small></div>
