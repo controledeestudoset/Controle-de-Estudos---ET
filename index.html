@@ -1039,8 +1039,9 @@ main.page-enter>.container{animation:etPageIn .22s cubic-bezier(.22,1,.36,1)}
 .tm-wk-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:5px;min-width:0}
 .tm-wk-val{font-size:.66rem;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-height:13px}
 .tm-wk-track{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center}
-.tm-wk-bar{width:22px;max-width:74%;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--text-main) 22%,transparent);min-height:3px;transition:height .25s ease,background-color .18s ease}
-.tm-wk-col.today .tm-wk-bar{background:var(--primary)}
+.tm-wk-bar{width:22px;max-width:74%;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--text-main) 14%,transparent);min-height:3px;transition:height .25s ease,background-color .18s ease}
+.tm-wk-col.has .tm-wk-bar{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--ok) 75%,var(--accent)))}
+.tm-wk-col.today .tm-wk-bar{background:linear-gradient(180deg,var(--primary),color-mix(in srgb,var(--primary) 72%,var(--warning)))}
 .tm-wk-col.today .tm-wk-val{color:var(--primary);font-weight:600}
 .tm-wk-lbl{font-size:.68rem;color:var(--text-muted);text-transform:lowercase}
 .tm-wk-col.today .tm-wk-lbl{color:var(--text-main);font-weight:600}
@@ -6414,7 +6415,7 @@ function iniWkBars(w, maxH, hoje) {
     const isToday = x.d === hoje;
     const lbl = isToday ? 'hoje' : dc[isoDow(x.d)];
     const val = x.h ? fmtH(x.h) : '';
-    return `<div class="tm-wk-col${isToday ? ' today' : ''}" title="${DIAS[isoDow(x.d)]} · ${fmtDate(x.d)}${val ? ' · ' + val : ' · sem estudo'}"><div class="tm-wk-val">${val}</div><div class="tm-wk-track"><div class="tm-wk-bar" style="height:${pct}%"></div></div><div class="tm-wk-lbl">${lbl}</div></div>`;
+    return `<div class="tm-wk-col${x.h > 0 ? ' has' : ''}${isToday ? ' today' : ''}" title="${DIAS[isoDow(x.d)]} · ${fmtDate(x.d)}${val ? ' · ' + val : ' · sem estudo'}"><div class="tm-wk-val">${val}</div><div class="tm-wk-track"><div class="tm-wk-bar" style="height:${pct}%"></div></div><div class="tm-wk-lbl">${lbl}</div></div>`;
   }).join('')}</div>`;
 }
 function iniHeatmap() {
@@ -6454,15 +6455,15 @@ function pageInicio() {
   ${iniHabitos()}
   ${guiaCard()}
   <div class="ini-hero">${heroNext}${heroWeek}</div>
-  ${modoCiclo ? `<div class="card"><h3>🎡 Roda do Ciclo <small class="ds-sub">· clique em qualquer matéria para estudar agora</small></h3>${cicloWheelSvg()}</div>` : plInicioCard()}
-  <div class="grid2"><div class="card"><h3>🕒 Horas líquidas por matéria <small class="ds-sub">· ${fmtDate(w.st).slice(0, 5)} a ${fmtDate(w.fim).slice(0, 5)}</small></h3>
-    ${sm.rows.length ? `<div class="tbl-wrap" style="max-height:315px;overflow-y:auto"><table class="tbl"><thead><tr><th>Matéria</th><th>Horas</th><th>Meta</th><th style="min-width:90px">Progresso</th></tr></thead><tbody>${sm.rows.map(x => `<tr class="ds-row" data-m="${esc(x.m)}" onclick="estudarMat(this.dataset.m)" title="Clique para estudar"><td><b>${esc(x.m)}</b></td><td class="calc">${x.h ? fmtH(x.h) : '—'}</td><td class="calc">${x.meta ? fmtH(x.meta) : '—'}</td><td>${x.meta ? `<div style="display:flex;align-items:center;gap:6px">${barMeta(x.h, x.meta)}<span style="font-size:.74rem;font-weight:700;min-width:34px">${fmt(x.h / x.meta * 100, 0)}%</span></div>` : ''}</td></tr>`).join('')}</tbody></table></div>
+  <div class="grid2"><div class="card" style="display:flex;flex-direction:column"><h3>🕒 Horas líquidas por matéria <small class="ds-sub">· ${fmtDate(w.st).slice(0, 5)} a ${fmtDate(w.fim).slice(0, 5)}</small></h3>
+    ${sm.rows.length ? `<div class="tbl-wrap" style="max-height:475px;flex:1;overflow-y:auto"><table class="tbl"><thead><tr><th>Matéria</th><th>Horas</th><th>Meta</th><th style="min-width:90px">Progresso</th></tr></thead><tbody>${sm.rows.map(x => `<tr class="ds-row" data-m="${esc(x.m)}" onclick="estudarMat(this.dataset.m)" title="Clique para estudar"><td><b>${esc(x.m)}</b></td><td class="calc">${x.h ? fmtH(x.h) : '—'}</td><td class="calc">${x.meta ? fmtH(x.meta) : '—'}</td><td>${x.meta ? `<div style="display:flex;align-items:center;gap:6px">${barMeta(x.h, x.meta)}<span style="font-size:.74rem;font-weight:700;min-width:34px">${fmt(x.h / x.meta * 100, 0)}%</span></div>` : ''}</td></tr>`).join('')}</tbody></table></div>
     <div class="hint" style="margin-top:8px">Meta = tempo definido no ${rotMeta}${sm.fr < 1 ? ' (proporcional: semana parcial)' : ''}. <a href="#" onclick="nav('relatorio');return false" style="color:var(--accent)">Ver Relatório completo ›</a></div>` : `<div class="empty">Nenhuma hora na semana e nenhuma matéria no ${rotMeta} ainda.</div>`}</div>
   <div class="card"><h3>⏱️ Controle semanal dia a dia</h3>
     <div class="head-actions" style="margin-bottom:10px;align-items:center"><button class="btn-sec" onclick="setWk(-1)">◀</button><span style="font-size:.84rem;color:var(--text-muted)">${fmtDate(w.st)} a ${fmtDate(w.fim)}${UI.wk === 0 ? ' (atual)' : ''}</span><button class="btn-sec" onclick="setWk(1)">▶</button>${UI.wk ? '<button class="btn-mini" onclick="setWk(0)">Hoje</button>' : ''}</div>
     ${iniWkBars(w, maxH, hoje)}
     <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Dia</th><th>Data</th><th>Horas</th><th style="min-width:90px"></th></tr></thead><tbody>${w.dias.map(x => `<tr${x.d === hoje ? ' style="outline:1px solid var(--accent)"' : ''}><td>${DIAS[isoDow(x.d)]}</td><td class="calc">${fmtDate(x.d).slice(0, 5)}</td><td class="calc">${x.h ? fmtH(x.h) : '—'}</td><td>${bar(x.h, maxH)}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td colspan="2">Total da semana${hMeta ? ` <span class="kpi-sub" style="font-weight:500">(meta ${fmtH(hMeta)})</span>` : ''}</td><td class="calc" colspan="2"${hMeta ? ` style="color:var(--pc-${w.tot >= hMeta ? 'g' : 'r'});font-weight:800"` : ''}>${fmtH(w.tot)}</td></tr><tr><td colspan="2">Média diária</td><td class="calc" colspan="2">${fmtH(w.media)}</td></tr></tfoot></table></div></div></div>
+  ${modoCiclo ? `<div class="card"><h3>🎡 Roda do Ciclo <small class="ds-sub">· clique em qualquer matéria para estudar agora</small></h3>${cicloWheelSvg()}</div>` : plInicioCard()}
   ${iniHeatmap()}
   <div class="grid2"><div class="card"><h3>📈 ${S.fase === 'pos' ? 'Progresso no edital' : 'Progresso nas matérias'} <small class="ds-sub">· ${S.fase === 'pos' ? 'Pós-edital' : 'Pré-edital'}</small></h3>
     ${S.fase === 'pos' && typeof rxPosEmentaStats === 'function' ? (() => { const es = rxPosEmentaStats(); return es.tot ? `<div class="pl-note" style="margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>🧭 <b>Ementa do Pós-edital:</b> ${es.vistos}/${es.tot} tópico(s) vistos (${fmt(es.cobertoPct, 0)}%) · ${es.gaps} não visto(s)</span><a href="#" onclick="UI.rxTab='prio';UI.rxPrioEd='__pos__';nav('raiox');return false" style="color:var(--accent);font-weight:700">Ver Prioridades ›</a></div>` : ''; })() : ''}
@@ -6982,12 +6983,12 @@ function plCicloCard() {
   const card = (m, k) => { const pm = P.find(x => x.m === m), f = F.find(x => x.m === m), prox = plProxAula(m), mic = plMicro(m), topPrio = plTopicoPrioHtml(m), seg = k >= restN;
     return `<div class="pl-card click ${k === 0 ? 'prox' : ''} ${E.hojeSet.has(m) ? 'ok' : ''}" data-m="${esc(m)}" onclick="estudarMat(this.dataset.m)" title="Abrir no Registrar estudo"><div class="pl-top"><span class="cm-n">${k + 1}</span><b>${esc(m)}</b>${pm ? `<span class="pill ${plFaseCls(pm.fase)}">${pm.fase}</span>` : ''}${k === 0 ? '<span class="pill g">▶ próxima</span>' : seg ? '<span class="pill n">em seguida</span>' : ''}${E.hojeSet.has(m) ? '<span class="pill b">já estudou hoje</span>' : ''}<span class="pl-go">Estudar ›</span></div>${f ? `<div class="pl-meta">Semana: <b>${plMin(f.real)}</b> de ${fmtH(f.defMin / 60)}</div>${bar(f.real, f.defMin)}` : ''}${prox ? `<div class="pl-note">📘 ${prox}</div>` : ''}${topPrio}${mic ? `<div class="pl-note">${mic}</div>` : ''}${plRevsHtml(plRevs(m))}</div>`; };
   const feitas = E.ordem.filter(m => E.done.has(m));
-  return `<div class="card"><h3>🎡 Roda do Ciclo <small class="ds-sub">· clique numa matéria para estudar</small></h3>${cicloWheelSvg()}</div>
-  <div class="card"><h3>🔁 Ciclo de Matérias — a fila de hoje <small class="ds-sub">· ${E.done.size} de ${E.n} feitas nesta rodada</small></h3>
+  return `<div class="card"><h3>🔁 Ciclo de Matérias — a fila de hoje <small class="ds-sub">· ${E.done.size} de ${E.n} feitas nesta rodada</small></h3>
   <p class="hint-p">Comece por <b>${esc(E.prox)}</b> e siga a fila. Parou? Volta de onde parou. Estude quantas matérias couberem hoje.</p>
   <div class="pl-grid">${filaVis.map(card).join('') || '<div class="empty" style="padding:16px">Nada na fila.</div>'}</div>
   ${feitas.length ? `<div class="pl-note" style="margin-top:10px">✔ Já estudadas: ${feitas.map(esc).join(', ')}.</div>` : ''}
-  <div class="head-actions" style="margin-top:10px"><button class="btn-sec" onclick="UI.mtab='cronograma';goPlano('montar')">Editar a ordem</button>${S.fase === 'pos' ? `<button class="btn-sec" onclick="plAplicarOrdemDossie()" title="Reordena a fila priorizando matérias da Zona Crítica do Dossiê (você pode ajustar depois)">🎯 Ordenar pelo Dossiê</button>` : ''}</div></div>`;
+  <div class="head-actions" style="margin-top:10px"><button class="btn-sec" onclick="UI.mtab='cronograma';goPlano('montar')">Editar a ordem</button>${S.fase === 'pos' ? `<button class="btn-sec" onclick="plAplicarOrdemDossie()" title="Reordena a fila priorizando matérias da Zona Crítica do Dossiê (você pode ajustar depois)">🎯 Ordenar pelo Dossiê</button>` : ''}</div></div>
+  <div class="card"><h3>🎡 Roda do Ciclo <small class="ds-sub">· clique numa matéria para estudar</small></h3>${cicloWheelSvg()}</div>`;
 }
 
 
