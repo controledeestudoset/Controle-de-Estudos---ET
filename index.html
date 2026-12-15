@@ -1609,16 +1609,19 @@ function TA(path, o = {}) { return `<textarea class="cell" data-p="${path}" data
 function horasMat(m, since) { let s = 0; for (const e of DIA()) if (e.materia === m && (!since || e.data >= since)) s += num(e.min); return s / 60; }
 function cicloCalc() {
   const c = S.controle.ciclo, H = num(S.controle.horas);
-  const pont = c.rows.map(r => r.materia ? (1 + num(r.dif) * .1 + num(r.ext) * .1) * (r.fase === 'Sólido' ? .2 : 1) : 0);
+  const paus = new Set(((S.plan && S.plan.pausadas) || []).map(normA));
+  const isPaus = r => !!(r.materia && paus.has(normA(r.materia)));
+  const pont = c.rows.map(r => (r.materia && !isPaus(r)) ? (1 + num(r.dif) * .1 + num(r.ext) * .1) * (r.fase === 'Sólido' ? .2 : 1) : 0);
   const sum = pont.reduce((a, b) => a + b, 0);
   const rows = c.rows.map((r, i) => {
-    const sug = r.materia ? Math.max(1, sum ? pont[i] / sum * H : 0) : 0;
-    const def = isNum(r.definido) ? num(r.definido) : sug;
+    const p = isPaus(r);
+    const sug = (r.materia && !p) ? Math.max(1, sum ? pont[i] / sum * H : 0) : 0;
+    const def = p ? 0 : (isNum(r.definido) ? num(r.definido) : sug);
     const real = r.materia ? horasMat(r.materia, c.inicio) : 0;
-    return { pont: pont[i], sug, def, real };
+    return { pont: pont[i], sug, def, real, paus: p };
   });
   const mats = new Set(c.rows.map(r => r.materia).filter(Boolean));
-  return { rows, qtdMat: mats.size, qtdNovoSug: Math.min(6, Math.floor(H / 4)), qtdNovo: c.rows.filter(r => r.materia && r.fase === 'Novo').length,
+  return { rows, qtdMat: mats.size, qtdNovoSug: Math.min(6, Math.floor(H / 4)), qtdNovo: c.rows.filter(r => r.materia && !isPaus(r) && r.fase === 'Novo').length,
     tot: { sug: rows.reduce((a, r) => a + r.sug, 0), def: rows.reduce((a, r) => a + r.def, 0), real: rows.reduce((a, r) => a + r.real, 0) } };
 }
 function editalCalc() {
@@ -1659,14 +1662,17 @@ function editalCalc() {
   const sumTot = totalProva;
   const relObj = objPts.map(t => sumObj ? t / sumObj : 0);
   const rel = tot.map(t => totalProva ? t / totalProva : (sumObj ? t / sumObj : 0));
-  const pont = e.rows.map((r, i) => r.materia ? rel[i] * (1 + .1 * num(r.dif) + .1 * num(r.ext)) : 0);
+  const paus = new Set(((S.plan && S.plan.pausadas) || []).map(normA));
+  const isPaus = r => !!(r.materia && paus.has(normA(r.materia)));
+  const pont = e.rows.map((r, i) => (r.materia && !isPaus(r)) ? rel[i] * (1 + .1 * num(r.dif) + .1 * num(r.ext)) : 0);
   const sumP = pont.reduce((a, b) => a + b, 0);
   const rows = e.rows.map((r, i) => {
-    const sug = r.materia ? (sumP ? pont[i] / sumP * H : 0) : 0;
-    const def = isNum(r.definido) ? num(r.definido) : sug;
+    const p = isPaus(r);
+    const sug = (r.materia && !p) ? (sumP ? pont[i] / sumP * H : 0) : 0;
+    const def = p ? 0 : (isNum(r.definido) ? num(r.definido) : sug);
     const real = r.materia ? horasMat(r.materia, e.inicio) : 0;
     const pesoEff = isNum(r.peso) ? num(r.peso) : (num(r.qtd) > 0 ? 1 : 0);
-    return { obj: objPts[i], disc: discPts[i], tot: tot[i], pesoEff, relObj: relObj[i], rel: rel[i], pont: pont[i], sug, def, real };
+    return { obj: objPts[i], disc: discPts[i], tot: tot[i], pesoEff, relObj: relObj[i], rel: rel[i], pont: pont[i], sug, def, real, paus: p };
   });
 
   const byProva = {};
