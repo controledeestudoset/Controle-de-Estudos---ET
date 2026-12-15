@@ -1231,6 +1231,7 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
 .sim-bi-bar-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8rem}
 .sim-bi-track{height:7px;background:var(--bg-input);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
 .sim-bi-fill{height:100%;border-radius:99px;transition:width .25s ease}
+.pl-pausa-tag{display:inline-flex;align-items:center;gap:3px;font-size:.66rem;font-weight:600;color:var(--text-muted);background:color-mix(in srgb,var(--text-main) 6%,transparent);border:1px solid var(--border);border-radius:6px;padding:1px 6px;margin-top:3px;letter-spacing:.01em;user-select:none}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
@@ -1456,7 +1457,7 @@ function newState() {
     fase: 'pre', materias: MAT_DEFAULT.slice(),
     plano: { nome: '', inicio: '' }, frases: [], porque: '', leiSeca: [],
     revs: [], diario: [], assuntos: {}, assuntoMeta: {}, cpRev: [], rgRev: [], sitV: 0, posFim: [], posIni: '', posIniTs: 0, guia: { ok: {}, iniciado: false, fim: false, visto: 0 }, aviso: { lido: false, ts: 0 },
-    plan: { modo: 'ciclo', cicloDesde: '', ordem: [], ciclo_ok: 1, dias: [[], [], [], [], [], [], []], grupos: {}, metas: [], revs: [], disp: { dias: [true, true, true, true, true, true, false], blk: 60 } },
+    plan: { modo: 'ciclo', cicloDesde: '', ordem: [], pausadas: [], ciclo_ok: 1, dias: [[], [], [], [], [], [], []], grupos: {}, metas: [], revs: [], disp: { dias: [true, true, true, true, true, true, false], blk: 60 } },
     controle: { cores: {},
       horas: '', editais: [1, 2, 3, 4, 5].map(i => ({ nome: 'Edital ' + i, materias: [] })),
       ciclo: { inicio: '', numero: 1, rows: [], removidas: [] }
@@ -2900,7 +2901,7 @@ function pageDesempenho() {
   const rMode = UI.dsRadarMode || 'horas';
   const perMult = per === 'hoje' ? (1 / 7) : per === 'sem' ? 1 : per === 'mes' ? 4.3 : per === '90' ? 12.8 : Math.max(1, (span || 7) / 7);
   const planMap = {};
-  planMaterias().forEach(pm => { planMap[normA(pm.m)] = num(pm.def); });
+  planMaterias(true).forEach(pm => { planMap[normA(pm.m)] = num(pm.def); });
   const radarMats = (S.fase === 'pos' ? S.pos.edital.rows : S.controle.ciclo.rows).filter(r => r.materia).slice(0, 8);
   const fallbackMats = radarMats.length >= 3 ? radarMats : rows.slice(0, 8).map(x => ({ materia: x.m }));
   const radarItems = fallbackMats.map(rm => {
@@ -3484,7 +3485,7 @@ function ctlCiclo() {
       }
     }
     const bateu = r.materia && x.def > 0 && realSem >= x.def;
-    return `<tr><td style="min-width:190px">${IN(`controle.ciclo.rows.${i}.materia`, { list: true, h: 'mat' })}</td><td><button type="button" class="fase-pill ${sol ? 'solido' : 'novo'}" title="Clique para alternar entre Novo e Sólido" onclick="toggleFaseCiclo(${i})">${sol ? '📘 Sólido' : '🌱 Novo'}</button></td>
+    return `<tr><td style="min-width:190px">${IN(`controle.ciclo.rows.${i}.materia`, { list: true, h: 'mat' })}${plPausaTag(r.materia)}</td><td><button type="button" class="fase-pill ${sol ? 'solido' : 'novo'}" title="Clique para alternar entre Novo e Sólido" onclick="toggleFaseCiclo(${i})">${sol ? '📘 Sólido' : '🌱 Novo'}</button></td>
     <td>${difPicker(`controle.ciclo.rows.${i}.dif`, r.dif)}</td><td>${NIN(`controle.ciclo.rows.${i}.ext`)}</td><td class="calc">${r.materia ? fmt(x.sug, 2) + 'h' : ''}</td>
     <td>${NIN(`controle.ciclo.rows.${i}.definido`, { ph: r.materia ? fmt(x.sug, 2) : '' })}</td><td class="calc" ${r.materia ? `title="Total acumulado no ciclo: ${fmt(x.real, 1)}h"${bateu ? ' style="color:var(--ok)"' : ''}` : ''}>${r.materia ? fmt(realSem, 1) + 'h' : ''}</td>
     <td style="min-width:105px">${progHtml}</td><td style="min-width:118px">${SEL(`controle.ciclo.rows.${i}.status`, STATUS, { blank: false })}</td><td><button class="btn-x" onclick="delCicloRow(${i})">✕</button></td></tr>`;
@@ -3987,7 +3988,7 @@ function posEdital() {
     const x = k.rows[i], p = `pos.edital.rows.${i}`;
     const pctNum = x.tot && k.totalProva ? (x.rel * 100) : 0;
     return `<tr>
-      <td style="min-width:200px">${IN(p + '.materia', { list: true, h: 'mat', ph: 'Nome da matéria…' })}</td>
+      <td style="min-width:200px">${IN(p + '.materia', { list: true, h: 'mat', ph: 'Nome da matéria…' })}${plPausaTag(r.materia)}</td>
       <td style="white-space:nowrap"><div class="pos-pgrp">${['P1', 'P2', 'P3'].map(pr => `<button type="button" class="pos-pbtn ${r.prova === pr ? 'on' : ''}" onclick="posSetProva(${i},'${pr}')" title="Marcar ${pr}">${pr}</button>`).join('')}</div></td>
       <td style="width:88px">${NIN(p + '.qtd', { ph: '0' })}</td>
       <td style="width:80px">${NIN(p + '.peso', { ph: '1' })}</td>
@@ -4001,7 +4002,7 @@ function posEdital() {
     const x = k.rows[i], p = `pos.edital.rows.${i}`;
     const hasEm = r.materia && ((e.ementas || {})[r.materia] || []).length > 0;
     return `<tr>
-      <td style="min-width:190px;font-weight:600">${r.prova ? `<span class="pill n" style="font-size:.66rem;padding:0 5px;margin-right:5px">${esc(r.prova)}</span>` : ''}${esc(r.materia || '(sem nome)')}</td>
+      <td style="min-width:190px;font-weight:600">${r.prova ? `<span class="pill n" style="font-size:.66rem;padding:0 5px;margin-right:5px">${esc(r.prova)}</span>` : ''}${esc(r.materia || '(sem nome)')}${plEstaPausada(r.materia) ? ' ' + plPausaTag(r.materia) : ''}</td>
       <td class="calc" style="color:${x.tot ? relCor(x.rel) : 'var(--text-muted)'}">${x.tot && k.totalProva ? fmt(x.rel * 100, 1) + '%' : '—'}</td>
       <td>${difPicker(p + '.dif', r.dif)}</td>
       <td style="width:86px">${NIN(p + '.ext', { ph: 'aulas' })}</td>
@@ -5051,7 +5052,7 @@ UI.relQ = ''; UI.relSort = 'h'; UI.relSel = '';
 function relDados() {
   const q = questoesMat(), ds = discStore(), ev = evolucao(), ini7 = addDaysISO(todayISO(), -dowIdx(todayISO()));
   const mats = new Set([...DIA().map(e => e.materia), ...(S.fase === 'pos' ? S.pos.edital.rows : S.controle.ciclo.rows).map(r => r.materia), ...ds.map(d => d.nome)].filter(Boolean));
-  const meta = {}, cps = checkpointsPend(); planMaterias().forEach(x => { meta[x.m] = x.def; });
+  const meta = {}, cps = checkpointsPend(); planMaterias(true).forEach(x => { meta[x.m] = x.def; });
   return [...mats].map(m => {
     const es = DIA().filter(e => e.materia === m), d = ds.find(x => x.nome === m), r = d ? discResumo(d) : null, qq = q[m] || { q: 0, a: 0 }, o = ev.mats[m] || { novo: 0, rev: 0, q: 0, av: 0 };
     const fim = new Set(es.filter(e => e.fim && e.assunto).map(e => normA(e.assunto))).size;
@@ -5702,7 +5703,7 @@ function cicloSugerido(area) {
 function remCiclo(m) {
   const c = S.controle.ciclo;
   const sol = c.rows.some(r => normA(r.materia) === normA(m) && r.fase === 'Sólido');
-  const go = () => { c.rows = c.rows.filter(r => r.materia !== m); c.removidas = c.removidas || []; if (!c.removidas.includes(m)) c.removidas.push(m); save(); render(); toast(`"${m}" retirada do Ciclo.`); };
+  const go = () => { c.rows = c.rows.filter(r => r.materia !== m); c.removidas = c.removidas || []; if (!c.removidas.includes(m)) c.removidas.push(m); save(); render(); toast(`"${m}" retirada do Ciclo (horas, Diário e Desempenho preservados).`); };
   if (!sol) { go(); return; }
   confirmar(`📘 <b>${esc(m)}</b> está em <b>Estudo Sólido</b>.<br><br>No método Estudo Total, matéria sólida <b>não sai do ciclo</b>: ela continua com menos tempo (o sistema já reduz o peso dela automaticamente) para você não esquecer o conteúdo.<br><br>Deseja retirar mesmo assim?`, go, 'Retirar mesmo assim', 'Matéria sólida');
 }
@@ -6397,7 +6398,7 @@ function progressoMat() {
 /* horas líquidas da semana exibida, por matéria, com a meta = "Definido (h)" do Ciclo (ou Edital, no Pós) */
 function semanaMats(w) {
   const mp = {}; DIA().filter(e => e.data >= w.st && e.data <= w.fim && e.materia).forEach(e => { mp[e.materia] = (mp[e.materia] || 0) + num(e.min) / 60; });
-  const meta = {}; planMaterias().forEach(x => { meta[x.m] = x.def; });
+  const meta = {}; planMaterias(true).forEach(x => { meta[x.m] = x.def; });
   const nomes = [...new Set([...Object.keys(mp), ...Object.keys(meta)])];
   const rows = nomes.map(m => ({ m, h: mp[m] || 0, meta: meta[m] || 0 })).sort((a, b) => b.h - a.h || a.m.localeCompare(b.m));
   const fr = plFrac(w.st, w.fim); rows.forEach(x => x.meta *= fr);
@@ -6741,12 +6742,15 @@ const semIni = iso => addDaysISO(iso || todayISO(), -dowIdx(iso || todayISO()));
 const plEsp = k => String(k || '').startsWith('__');
 const plNome = k => PL_ESP[k] || k || '—';
 
-function planMaterias() {
+function planMaterias(incPausadas = false) {
   const fn = S.fase === 'pos'
     ? () => { const k = editalCalc(); return S.pos.edital.rows.map((r, i) => r.materia ? { m: r.materia, fase: 'Final', dif: r.dif, ext: r.ext, def: k.rows[i].def, st: r.status } : null); }
     : () => { const k = cicloCalc(); return S.controle.ciclo.rows.map((r, i) => r.materia ? { m: r.materia, fase: r.fase || 'Novo', dif: r.dif, ext: r.ext, def: k.rows[i].def, st: r.status } : null); };
-  const seen = new Set(); return fn().filter(x => x && !seen.has(x.m.toLowerCase()) && seen.add(x.m.toLowerCase()));
+  const paus = (!incPausadas && S.plan && Array.isArray(S.plan.pausadas)) ? new Set(S.plan.pausadas.map(normA)) : null;
+  const seen = new Set(); return fn().filter(x => x && !seen.has(x.m.toLowerCase()) && seen.add(x.m.toLowerCase()) && (!paus || !paus.has(normA(x.m))));
 }
+const plEstaPausada = m => !!(m && S.plan && Array.isArray(S.plan.pausadas) && S.plan.pausadas.some(x => normA(x) === normA(m)));
+const plPausaTag = m => plEstaPausada(m) ? '<span class="pl-pausa-tag" title="Pausada no Planejamento — altere em Planejamento › Montar">⏸ fora do plan.</span>' : '';
 const plGrupo = m => num((S.plan.grupos || {})[m]);
 function plGrupoSet(m, v) { (S.plan.grupos || (S.plan.grupos = {}))[m] = v === '' ? 0 : num(v); save(); render(); }
 function plGrupoSugerir() { planMaterias().forEach(x => { const d = num(x.dif); S.plan.grupos[x.m] = d >= 4 ? 2 : d && d <= 2 ? 3 : 1; }); save(); render(); toast('Grupos sugeridos pela dificuldade (4–5 → grupo 2; 1–2 → grupo 3; demais → grupo 1). Ajuste como preferir.'); }
@@ -6850,6 +6854,7 @@ function plNorm() {
   if (S.fase === 'pos' && !S.posIni && S.diario.length) { const i = S.pos.edital.inicio; S.posIni = /^\d{4}-\d{2}-\d{2}$/.test(i || '') && i <= todayISO() ? i : todayISO(); ch = true; UI.posIniAviso = 1; }
   if (S.fase === 'pos' && S.posIni && !S.posIniTs && S.posIni === todayISO() && S.diario.some(e => e.data === S.posIni)) { S.posIniTs = Date.now(); ch = true; UI.posIniAviso = 2; }
   if (!Array.isArray(pl.ordem)) { pl.ordem = []; ch = true; }
+  if (!Array.isArray(pl.pausadas)) { pl.pausadas = []; ch = true; }
   syncStatus();
   return ch;
 }
@@ -6870,6 +6875,18 @@ function plCicloEst() {
   return { ordem, volta, done, last, fila, prox: fila[0] || ordem[0], voltasFeitas, hojeSet, n };
 }
 function plCicloMover(m, d) { const o = plOrdem(), i = o.indexOf(m), j = i + d; if (i < 0 || j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; save(); render(); }
+function plCicloPausar(m) {
+  if (!Array.isArray(S.plan.pausadas)) S.plan.pausadas = [];
+  if (!S.plan.pausadas.some(x => normA(x) === normA(m))) S.plan.pausadas.push(m);
+  save(); render();
+  toast(`⏸ "${m}" pausada no Planejamento. Ela continua no Ciclo/Edital e todos os dados (horas, Diário e Desempenho) permanecem intactos.`);
+}
+function plCicloRetomar(m) {
+  if (!Array.isArray(S.plan.pausadas)) S.plan.pausadas = [];
+  S.plan.pausadas = S.plan.pausadas.filter(x => normA(x) !== normA(m));
+  save(); render();
+  toast(`▶ "${m}" retomada no Planejamento.`);
+}
 function plCicloComecar(m) {
   confirmar(`Começar uma nova volta por <b>${esc(m)}</b>? A ordem se mantém (só gira a lista); os registros anteriores deixam de contar para a volta atual.`, () => {
     const o = plOrdem(), i = o.indexOf(m); S.plan.ordem = o.slice(i).concat(o.slice(0, i)); S.plan.cicloIni = todayISO(); save(); render(); toast('Nova volta iniciada.');
@@ -6963,12 +6980,15 @@ function plSecBox(key, title, bodyHtml, defOpen = true) {
 }
 function plCicloTab() {
   const E = plCicloEst(), P = planMaterias();
+  const pausSet = new Set((S.plan.pausadas || []).map(normA));
+  const pausadas = planMaterias(true).filter(x => pausSet.has(normA(x.m)));
   const linhas = E.ordem.map((m, i) => {
     const pm = P.find(x => x.m === m), feita = E.done.has(m), prox = m === E.prox;
-    return `<div class="cm-row ${prox ? 'prox' : ''} ${feita ? 'ok' : ''}" draggable="true" ondragstart="plCicloDragStart(event,${i})" ondragover="plCicloDragOver(event)" ondragleave="plCicloDragLeave(event)" ondrop="plCicloDrop(event,${i})" ondragend="plCicloDragEnd(event)"><span class="drag-grip" title="Arraste para reordenar">⋮⋮</span><span class="cm-n">${i + 1}</span><b class="cm-m">${esc(m)}</b>${pm ? `<span class="pill ${plFaseCls(pm.fase)}">${pm.fase}</span>` : ''}${prox ? '<span class="pill g">▶ próxima</span>' : feita ? '<span class="pill g" title="Já estudada nesta rodada do ciclo">✔ feita no ciclo</span>' : ''}<span class="cm-act"><button class="btn-sec" ${i === 0 ? 'disabled' : ''} data-m="${esc(m)}" onclick="plCicloMover(this.dataset.m,-1)" title="Subir">↑</button><button class="btn-sec" ${i === E.n - 1 ? 'disabled' : ''} data-m="${esc(m)}" onclick="plCicloMover(this.dataset.m,1)" title="Descer">↓</button><button class="btn-sec" data-m="${esc(m)}" onclick="plCicloComecar(this.dataset.m)" title="Começar a fila por esta matéria">Começar por aqui</button></span></div>`;
+    return `<div class="cm-row ${prox ? 'prox' : ''} ${feita ? 'ok' : ''}" draggable="true" ondragstart="plCicloDragStart(event,${i})" ondragover="plCicloDragOver(event)" ondragleave="plCicloDragLeave(event)" ondrop="plCicloDrop(event,${i})" ondragend="plCicloDragEnd(event)"><span class="drag-grip" title="Arraste para reordenar">⋮⋮</span><span class="cm-n">${i + 1}</span><b class="cm-m">${esc(m)}</b>${pm ? `<span class="pill ${plFaseCls(pm.fase)}">${pm.fase}</span>` : ''}${prox ? '<span class="pill g">▶ próxima</span>' : feita ? '<span class="pill g" title="Já estudada nesta rodada do ciclo">✔ feita no ciclo</span>' : ''}<span class="cm-act"><button class="btn-sec" ${i === 0 ? 'disabled' : ''} data-m="${esc(m)}" onclick="plCicloMover(this.dataset.m,-1)" title="Subir">↑</button><button class="btn-sec" ${i === E.n - 1 ? 'disabled' : ''} data-m="${esc(m)}" onclick="plCicloMover(this.dataset.m,1)" title="Descer">↓</button><button class="btn-sec" data-m="${esc(m)}" onclick="plCicloComecar(this.dataset.m)" title="Começar a fila por esta matéria">Começar por aqui</button><button class="btn-sec" data-m="${esc(m)}" onclick="plCicloPausar(this.dataset.m)" title="Pausar/remover só do Planejamento sem tirar do Ciclo nem perder horas">⏸ Pausar</button></span></div>`;
   }).join('');
+  const pausHtml = pausadas.length ? `<div class="pl-note" style="margin-top:12px"><b>⏸ Pausadas no Planejamento (${pausadas.length})</b> <small class="mu">· continuam no Ciclo/Edital e seus dados (horas, Diário e Desempenho) seguem intactos.</small><div style="display:flex;flex-direction:column;gap:6px;margin-top:8px">${pausadas.map(x => `<div class="cm-row" style="opacity:.85"><b class="cm-m">${esc(x.m)}</b><span class="pill ${plFaseCls(x.fase)}">${x.fase}</span><span class="cm-act"><button class="btn-sec" data-m="${esc(x.m)}" onclick="plCicloRetomar(this.dataset.m)" title="Voltar matéria para o Planejamento">▶ Retomar</button></span></div>`).join('')}</div></div>` : '';
   return plSecBox('roda', '🎡 Roda do Ciclo <small class="ds-sub">· clique em qualquer matéria para estudar</small>', cicloWheelSvg(), true)
-    + plSecBox('ordem', `🔁 Ordem do ciclo <small class="ds-sub">· ${E.done.size} de ${E.n} feitas nesta rodada</small>`, `<p class="hint-p"><b>Arraste e solte</b> as matérias pelo ícone <b>⋮⋮</b> (ou use ↑ ↓) para definir a ordem da fila. Afaste matérias parecidas (“primas”).</p><div class="cm-list">${linhas}</div><div class="head-actions" style="margin-top:12px"><button class="btn-sec" onclick="plCicloReiniciar()">↺ Reiniciar ciclo</button>${S.fase === 'pos' ? `<button class="btn-sec" onclick="plAplicarOrdemDossie()" title="Reordena a fila priorizando matérias da Zona Crítica do Dossiê (você pode ajustar depois)">🎯 Ordenar pelo Dossiê</button>` : ''} <button class="btn-primary" onclick="goPlano('hoje')">Ver o que estudar hoje</button></div>`, true);
+    + plSecBox('ordem', `🔁 Ordem do ciclo <small class="ds-sub">· ${E.done.size} de ${E.n} feitas nesta rodada</small>`, `<p class="hint-p"><b>Arraste e solte</b> as matérias pelo ícone <b>⋮⋮</b> (ou use ↑ ↓) para definir a ordem da fila. Afaste matérias parecidas (“primas”). Use <b>⏸ Pausar</b> para ocultar uma matéria só do Planejamento sem apagá-la do Ciclo ou perder seus registros.</p><div class="cm-list">${linhas || '<div class="empty" style="padding:12px">Todas as matérias estão pausadas no Planejamento.</div>'}</div>${pausHtml}<div class="head-actions" style="margin-top:12px"><button class="btn-sec" onclick="plCicloReiniciar()">↺ Reiniciar ciclo</button>${S.fase === 'pos' ? `<button class="btn-sec" onclick="plAplicarOrdemDossie()" title="Reordena a fila priorizando matérias da Zona Crítica do Dossiê (você pode ajustar depois)">🎯 Ordenar pelo Dossiê</button>` : ''} <button class="btn-primary" onclick="goPlano('hoje')">Ver o que estudar hoje</button></div>`, true);
 }
 function plCicloCard() {
   const E = plCicloEst(), P = planMaterias(), F = plFalta();
@@ -7187,7 +7207,11 @@ function plMicroBanner() {
 /* ================= HOJE ================= */
 function plHoje() {
   const W = plSemana(), P = planMaterias();
-  if (!P.length) return `<div class="card"><div class="empty" style="padding:24px">Seu <b>Ciclo de Estudos</b> ainda não tem matérias${S.fase === 'pos' ? ' (fase Pós-edital: cadastre-as no Edital)' : ''}.<br>O Planejamento trabalha só com as matérias que você inserir lá.<br><br><button class="btn-primary" onclick="${S.fase === 'pos' ? "UI.tab.pos='edital';nav('pos')" : "goCtl('ciclo')"}">${S.fase === 'pos' ? 'Ir ao Edital' : 'Ir ao Ciclo de Estudos'}</button></div></div>`;
+  if (!P.length) {
+    const todasP = planMaterias(true);
+    if (todasP.length) return `<div class="card"><div class="empty" style="padding:24px">Todas as <b>${todasP.length}</b> matérias estão <b>pausadas no Planejamento</b>.<br>Seus dados e o Ciclo continuam preservados — clique abaixo para retomar quando quiser.<br><br><button class="btn-primary" onclick="goPlano('montar')">Retomar matérias em Montar</button></div></div>`;
+    return `<div class="card"><div class="empty" style="padding:24px">Seu <b>Ciclo de Estudos</b> ainda não tem matérias${S.fase === 'pos' ? ' (fase Pós-edital: cadastre-as no Edital)' : ''}.<br>O Planejamento trabalha só com as matérias que você inserir lá.<br><br><button class="btn-primary" onclick="${S.fase === 'pos' ? "UI.tab.pos='edital';nav('pos')" : "goCtl('ciclo')"}">${S.fase === 'pos' ? 'Ir ao Edital' : 'Ir ao Ciclo de Estudos'}</button></div></div>`;
+  }
   const modo = S.plan.modo, blocks = S.plan.dias[W.hojeI] || [], fixo = modo !== 'ciclo' && blocks.some(b => b.m);
   const real = plAgg(W.t, W.t).min, itens = fixo ? plItensDia(W.hojeI, W.t) : [], plan = itens.filter(o => o.key !== '__folga' && o.key !== '__livre').reduce((s, o) => s + o.plan, 0);
   const falt = plFalta().filter(x => x.falta > 0).sort((a, b) => b.falta - a.falta);
