@@ -45,7 +45,7 @@ button{font-family:inherit}
 .side-note{font-size:.7rem;color:var(--text-muted);margin-top:6px;line-height:1.35}
 
 main{flex:1;min-width:0;padding:24px 22px 60px}
-.container{max-width:1180px;margin:0 auto}
+.container{max-width:1460px;margin:0 auto}
 .topbar{display:none;align-items:center;gap:10px;margin-bottom:14px}
 .hamb{background:var(--bg-card);border:1px solid var(--border);color:var(--text-main);border-radius:8px;padding:8px 12px;font-size:1rem;cursor:pointer}
 .backdrop{display:none}
@@ -500,8 +500,8 @@ html[data-mode=light] .tbl .calc,html[data-mode=light] .cnt{font-weight:700}
 
 /* ===== Redesign Clean (Etapa 1) ===== */
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-main{padding:28px 30px 72px}
-.container{max-width:1140px}
+main{padding:26px 24px 72px}
+.container{max-width:1460px}
 @media(max-width:900px){main{padding:16px 14px 64px}}
 
 /* Sidebar mais leve e clean */
@@ -3491,10 +3491,10 @@ function ctlCiclo() {
       }
     }
     const bateu = r.materia && x.def > 0 && realSem >= x.def;
-    return `<tr><td style="min-width:190px">${IN(`controle.ciclo.rows.${i}.materia`, { list: true, h: 'mat' })}${plPausaTag(r.materia)}</td><td><button type="button" class="fase-pill ${sol ? 'solido' : 'novo'}" title="Clique para alternar entre Novo e Sólido" onclick="toggleFaseCiclo(${i})">${sol ? '📘 Sólido' : '🌱 Novo'}</button></td>
-    <td>${difPicker(`controle.ciclo.rows.${i}.dif`, r.dif)}</td><td>${NIN(`controle.ciclo.rows.${i}.ext`)}</td><td class="calc">${r.materia ? fmt(x.sug, 2) + 'h' : ''}</td>
-    <td>${NIN(`controle.ciclo.rows.${i}.definido`, { ph: r.materia ? fmt(x.sug, 2) : '' })}</td><td class="calc" ${r.materia ? `title="Total acumulado no ciclo: ${fmt(x.real, 1)}h"${bateu ? ' style="color:var(--ok)"' : ''}` : ''}>${r.materia ? fmt(realSem, 1) + 'h' : ''}</td>
-    <td style="min-width:105px">${progHtml}</td><td style="min-width:118px">${SEL(`controle.ciclo.rows.${i}.status`, STATUS, { blank: false })}</td><td><button class="btn-x" onclick="delCicloRow(${i})">✕</button></td></tr>`;
+    return `<tr><td style="min-width:255px">${IN(`controle.ciclo.rows.${i}.materia`, { list: true, h: 'mat' })}${plPausaTag(r.materia)}</td><td><button type="button" class="fase-pill ${sol ? 'solido' : 'novo'}" title="Clique para alternar entre Novo e Sólido" onclick="toggleFaseCiclo(${i})">${sol ? '📘 Sólido' : '🌱 Novo'}</button></td>
+    <td>${difPicker(`controle.ciclo.rows.${i}.dif`, r.dif)}</td><td style="width:78px">${NIN(`controle.ciclo.rows.${i}.ext`)}</td><td class="calc">${r.materia ? fmt(x.sug, 2) + 'h' : ''}</td>
+    <td style="width:78px">${NIN(`controle.ciclo.rows.${i}.definido`, { ph: r.materia ? fmt(x.sug, 2) : '' })}</td><td class="calc" ${r.materia ? `title="Total acumulado no ciclo: ${fmt(x.real, 1)}h"${bateu ? ' style="color:var(--ok)"' : ''}` : ''}>${r.materia ? fmt(realSem, 1) + 'h' : ''}</td>
+    <td style="min-width:95px">${progHtml}</td><td style="min-width:112px">${SEL(`controle.ciclo.rows.${i}.status`, STATUS, { blank: false })}</td><td><button class="btn-x" onclick="delCicloRow(${i})">✕</button></td></tr>`;
   }).join('');
   const semHoras = !(num(S.controle.horas) > 0);
   const nv = c.rows.filter(r => r.materia && r.fase !== 'Sólido').length, so = c.rows.filter(r => r.materia && r.fase === 'Sólido').length;
