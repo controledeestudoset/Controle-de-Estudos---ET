@@ -12107,12 +12107,12 @@ const iaCallAsync = async (action, payload) => {
   }
   const { sys, parts, temp, useSearch } = iaDirectBuild(action, payload);
   let lastErr = null;
-  for (const model of ['gemini-3.5-flash-lite', 'gemini-2.5-flash-lite']) {
+  for (const model of ['gemini-3.5-flash-lite', 'gemini-3-flash-preview']) {
     const u = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(cfg.apiKey)}`;
     const reqBody = {
       systemInstruction: { parts: [{ text: sys }] },
       contents: [{ role: 'user', parts }],
-      generationConfig: useSearch ? { temperature: temp } : { temperature: temp, responseMimeType: 'application/json' }
+      generationConfig: useSearch ? { temperature: temp, maxOutputTokens: 65536 } : { temperature: temp, maxOutputTokens: 65536, responseMimeType: 'application/json' }
     };
     if (useSearch) reqBody.tools = [{ google_search: {} }];
     const r = await fetch(u, {
