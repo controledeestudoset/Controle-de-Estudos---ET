@@ -1242,7 +1242,7 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
     <h2 class="lock-title">Acesso Restrito</h2>
     <p class="lock-desc">Este sistema é de uso exclusivo para membros autorizados. Digite sua Chave de Acesso Individual para entrar.</p>
     <div class="lock-input-wrap">
-      <input type="text" id="inpChaveAcesso" class="lock-input" placeholder="Ex: ET-SEUNOME-742" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')verificarChaveAcesso()">
+      <input type="text" id="inpChaveAcesso" class="lock-input" placeholder="Digite sua chave de acesso" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter')verificarChaveAcesso()">
       <button type="button" class="lock-btn" onclick="verificarChaveAcesso()">Desbloquear ➔</button>
     </div>
     <div id="lockMsg" class="lock-msg"></div>
@@ -1352,7 +1352,8 @@ const CHAVES_AUTORIZADAS = [
   'ET-CONVIDADO-001',
   'ET-ISIS-152',
   'ET-HEITOR-001',
-  'ET-AMANDA-248'
+  'ET-AMANDA-248',
+  'ET-JOAO-639'
 ];
 
 /* Limpa hífen, espaços e pontuação para comparar a chave sem erro */
