@@ -1232,6 +1232,31 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
 .sim-bi-track{height:7px;background:var(--bg-input);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
 .sim-bi-fill{height:100%;border-radius:99px;transition:width .25s ease}
 .pl-pausa-tag{display:inline-flex;align-items:center;gap:3px;font-size:.66rem;font-weight:600;color:var(--text-muted);background:color-mix(in srgb,var(--text-main) 6%,transparent);border:1px solid var(--border);border-radius:6px;padding:1px 6px;margin-top:3px;letter-spacing:.01em;user-select:none}
+/* === GUIA ET (ASSISTENTE FLUTUANTE DE SUPORTE) === */
+.guia-fab{position:fixed;right:20px;bottom:20px;z-index:850;width:48px;height:48px;border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 55%,var(--border));background:var(--primary);color:var(--on-primary);font-size:1.25rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s ease,filter .16s ease}
+.guia-fab:hover{transform:translateY(-2px) scale(1.04);filter:brightness(1.06)}
+.guia-panel{position:fixed;right:20px;bottom:78px;z-index:860;width:min(365px,calc(100vw - 28px));max-height:min(540px,calc(100vh - 110px));display:none;flex-direction:column;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 46px rgba(0,0,0,.48);overflow:hidden}
+.guia-panel.open{display:flex;animation:etModalIn .18s cubic-bezier(.22,1,.36,1)}
+.guia-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:color-mix(in srgb,var(--text-main) 4%,var(--bg-card));border-bottom:1px solid var(--border)}
+.guia-title{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.9rem;color:var(--text-main)}
+.guia-sub{font-size:.7rem;color:var(--text-muted);font-weight:500;display:block}
+.guia-msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:180px}
+.guia-msg{max-width:88%;padding:8px 11px;border-radius:12px;font-size:.82rem;line-height:1.45;word-wrap:break-word}
+.guia-msg.user{align-self:flex-end;background:var(--primary);color:var(--on-primary);border-bottom-right-radius:4px}
+.guia-msg.bot{align-self:flex-start;background:var(--bg-input);color:var(--text-soft);border:1px solid var(--border);border-bottom-left-radius:4px}
+.guia-msg.bot b{color:var(--text-main)}
+.guia-msg.bot p{margin:0 0 6px}
+.guia-msg.bot p:last-child{margin-bottom:0}
+.guia-act{margin-top:7px;display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:8px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--border));background:color-mix(in srgb,var(--accent) 12%,var(--bg-card));color:var(--accent);font-size:.75rem;font-weight:700;cursor:pointer}
+.guia-act:hover{border-color:var(--accent)}
+.guia-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.guia-chip{padding:5px 9px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-soft);font-size:.74rem;cursor:pointer;text-align:left;transition:border-color .14s ease,color .14s ease}
+.guia-chip:hover{border-color:var(--primary);color:var(--text-main)}
+.guia-foot{display:flex;gap:6px;padding:10px;border-top:1px solid var(--border);background:color-mix(in srgb,var(--text-main) 2.5%,var(--bg-card))}
+.guia-in{flex:1;min-width:0;padding:8px 10px;border-radius:9px;border:1px solid var(--border);background:var(--bg-input);color:var(--text-main);font-size:.82rem;outline:none}
+.guia-in:focus{border-color:var(--primary)}
+.guia-note{padding:6px 12px;font-size:.69rem;color:var(--text-muted);background:color-mix(in srgb,var(--warning) 8%,transparent);border-bottom:1px solid var(--border);text-align:center}
+@media(max-width:640px){.guia-fab{right:14px;bottom:14px;width:44px;height:44px}.guia-panel{right:14px;bottom:68px}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style></head><body>
 <!-- Tela de Bloqueio por Chave de Acesso Individual -->
@@ -1293,6 +1318,22 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
   <div class="modal-header"><h2 id="iaTitulo">✨ Assistente IA</h2><button class="btn-close" onclick="iaClose()">&times;</button></div>
   <div id="iaBody"></div>
 </div></div>
+<button type="button" id="guiaFab" class="guia-fab" title="Guia ET — dúvidas sobre a plataforma" aria-label="Abrir assistente Guia ET" onclick="guiaBotToggle()">💬</button>
+<div id="guiaPanel" class="guia-panel" role="dialog" aria-label="Guia ET — Assistente da plataforma">
+  <div class="guia-head">
+    <div class="guia-title"><span>✨</span><div>Guia ET<span class="guia-sub">Ajuda e diagnóstico da plataforma</span></div></div>
+    <div style="display:flex;gap:4px">
+      <button type="button" class="btn-sec btn-sm" style="padding:3px 7px;font-size:.72rem" title="Limpar conversa" onclick="guiaBotClear()">Limpar</button>
+      <button type="button" class="btn-sec btn-sm" style="padding:3px 8px;font-size:.82rem" title="Fechar" onclick="guiaBotClose()">×</button>
+    </div>
+  </div>
+  <div class="guia-note">Respostas geradas por IA — podem conter imprecisões.</div>
+  <div id="guiaMsgs" class="guia-msgs"></div>
+  <div class="guia-foot">
+    <input id="guiaIn" type="text" class="guia-in" maxlength="500" placeholder="Ex: onde está meu último registro?" onkeydown="guiaBotKey(event)">
+    <button type="button" class="btn-primary btn-sm" id="guiaSendBtn" onclick="guiaBotSend()">Enviar</button>
+  </div>
+</div>
 <div id="focoOverlay" role="dialog" aria-modal="true" aria-label="Modo Foco">
   <div class="foco-top foco-ui">
     <div class="foco-mat-pill"><span>🎯</span><span id="focoMat">Estudo livre</span><small id="focoAss"></small></div>
@@ -1375,8 +1416,10 @@ function initAcesso() {
   if (!el) return;
   if (checkAcessoLiberado()) {
     el.style.display = 'none';
+    if (typeof guiaBotSyncVis === 'function') guiaBotSyncVis(true);
   } else {
     el.style.display = 'flex';
+    if (typeof guiaBotSyncVis === 'function') guiaBotSyncVis(false);
     setTimeout(() => {
       const inp = document.getElementById('inpChaveAcesso');
       if (inp) inp.focus();
@@ -1417,6 +1460,7 @@ function verificarChaveAcesso() {
       el.style.transition = 'opacity .25s ease-out';
       setTimeout(() => {
         el.style.display = 'none';
+        if (typeof guiaBotSyncVis === 'function') guiaBotSyncVis(true);
         if (typeof toast === 'function') {
           toast(nomeAmigo ? `Bem-vindo(a), ${nomeAmigo}! Acesso liberado.` : 'Acesso liberado com sucesso!');
         }
@@ -2264,9 +2308,9 @@ function openHelpKey(key) {
       <ol>
         <li>Escolha a planilha e clique em <b>Exportar (.xlsx)</b>.</li>
         <li><b>No Excel:</b> abra o arquivo baixado diretamente. <b>No Google Sheets:</b> acesse sheets.google.com › <i>Arquivo → Importar → Upload</i>.</li>
-        <li>Se já usa sua cópia da planilha original, copie e cole (Ctrl+V) nas mesmas colunas — a ordem das abas e colunas é idêntica.</li>
+        <li>Se já usa sua própria planilha no Excel/Sheets, copie e cole (Ctrl+V) nas mesmas colunas — a ordem das abas e colunas é preservada.</li>
       </ol>
-      <p><b>O que é exportado:</b> os dados preenchíveis das planilhas originais (as colunas com fórmulas são recalculadas pela sua planilha).</p>
+      <p><b>O que é exportado:</b> os dados preenchíveis das planilhas (as colunas com fórmulas são recalculadas pela sua planilha).</p>
       <p>💡 Dados exclusivos deste app (assuntos, questões por registro, Estudo Sólido, metas, planejamento) ficam salvos no <b>Backup completo (.json)</b> em <i>Backup e dados</i>.</p>`],
     sync: ['☁️ Como funciona a Sincronização', `
       <h4>Passo a passo</h4>
@@ -8057,18 +8101,17 @@ function pageAviso() {
   return `<div class="container">${head('⚠️ AVISO! Leia tudo antes de usar', 'São 2 minutos de leitura que evitam dor de cabeça e perda de dados.')}
   <div class="av-hero"><b>LEIA TUDO que está escrito nesta ferramenta.</b> Cada página tem caixas de explicação, textos de ajuda e botões <b>?</b>. Só lendo com calma você entende como tudo funciona e cria familiaridade com o uso. Quem pula a leitura costuma usar errado e perder dados.</div>
 
-  <div class="card av-card"><h3>1. De onde vem esta ferramenta</h3>
-  <p>Este plano foi montado com base nas orientações e nas planilhas do <b>Curso Estudo Total da Nazli</b>. <b>Mas não é uma ferramenta dela.</b> É uma <b>adaptação pessoal</b>, feita por um aluno, de forma independente.</p>
-  <ul><li>A Nazli e a equipe do curso <b>não têm responsabilidade alguma</b> sobre esta ferramenta.</li>
-  <li>Elas <b>não prestam suporte</b>, não dão explicações, não orientam como usar e <b>não podem ser cobradas</b> se algo der errado (erro de cálculo, dado perdido, falha, etc.).</li>
-  <li><b>Não procure o curso para tirar dúvidas ou reclamar sobre esta ferramenta.</b></li></ul></div>
+  <div class="card av-card"><h3>1. Sobre esta plataforma</h3>
+  <p>O <b>Controle de Estudos - ET</b> é uma plataforma <b>independente</b> de organização e acompanhamento de estudos para concursos públicos, reunindo ciclo, planejamento, revisões, desempenho, raio X de editais e simulados em um só lugar.</p>
+  <ul><li>A plataforma <b>não possui vínculo oficial</b> com cursos preparatórios, professores ou equipes externas.</li>
+  <li>Nenhum curso ou terceiro <b>tem responsabilidade</b>, presta suporte ou pode ser cobrado sobre esta ferramenta (erros de cálculo, perda de dados, falhas etc.).</li>
+  <li>Qualquer dúvida sobre o uso do site deve ser consultada nos botões <b>?</b> ou no assistente <b>Guia ET</b> dentro da própria plataforma.</li></ul></div>
 
   <div class="card av-card"><h3>2. O que esta ferramenta NÃO é</h3>
-  <ul><li><b>NÃO é um curso.</b> Não ensina nada, não explica a metodologia e não traz as orientações do curso.</li>
-  <li><b>NÃO inova em planejamento.</b> Ela só organiza, de outro jeito, o que o curso já ensina.</li>
-  <li><b>NÃO foi feita para ser usada sozinha.</b> É um <b>acessório</b> ao curso da Nazli.</li>
-  <li><b>NÃO SUBSTITUI, em hipótese alguma, o curso dela.</b> Sem ter feito o curso, você não saberá o que cada campo significa nem por que estudar daquele jeito.</li></ul>
-  <p class="hint-p">O que ela é: <b>apenas outra forma de controlar os seus estudos, no lugar das planilhas do Google Sheets / Excel.</b> Sempre que houver dúvida de método, vale o que o curso ensina, não o que esta ferramenta mostra.</p></div>
+  <ul><li><b>NÃO é um curso.</b> Não substitui aulas, materiais didáticos ou acompanhamento especializado.</li>
+  <li><b>NÃO decide por você.</b> Ela organiza seus registros, métricas e sugestões — a estratégia final de estudo é sempre sua.</li>
+  <li><b>Pode conter imprecisões.</b> Sempre confira dados importantes (horas, metas, datas e, no caso de recursos com IA, editais e jurisprudências em fontes oficiais).</li></ul>
+  <p class="hint-p">Use-a como seu painel central de controle, adaptando o planejamento livremente à sua rotina.</p></div>
 
   <div class="card av-card av-danger"><h3>3. Seus dados ficam no seu navegador. Faça BACKUP!</h3>
   <p>Tudo o que você registra é salvo <b>localmente, no navegador deste aparelho</b>. Isso significa que, <b>sem a sincronização com o Google ligada</b> (veja o item 4):</p>
@@ -8078,22 +8121,22 @@ function pageAviso() {
   <li>Se o computador <b>quebrar, for roubado ou "pegar fogo", já era.</b> Sem sincronização e sem backup, não existe cópia em lugar nenhum.</li></ul>
   <p><b>Por isso, faça backup com frequência</b> (sugestão: ao fim de toda semana de estudo):</p>
   <ol><li>Vá em <b>Backup e dados</b> (menu lateral) e use o <b>Backup (.json)</b>.</li><li><b>Guarde o arquivo fora do aparelho</b>: Google Drive, OneDrive, e-mail ou pendrive.</li><li>Para recuperar, use <b>Restaurar backup</b> na mesma página.</li></ol>
-  <p class="hint-p">O arquivo do <b>Backup (.json)</b> é o único que guarda <b>tudo</b>. As planilhas exportadas levam só os dados que cabem nas planilhas originais.</p></div>
+  <p class="hint-p">O arquivo do <b>Backup (.json)</b> é o único que guarda <b>tudo</b> (incluindo simulados, configurações, planejamento e metas). As planilhas exportadas levam apenas os dados tabulares.</p></div>
 
   <div class="card av-card"><h3>4. Sincronização e salvamento na nuvem (opcional)</h3>
   <p>Você pode ligar a sincronização em <b>Sincronizar</b> (menu lateral) com <b>Entrar com Google</b>. Ela salva uma cópia dos seus dados num arquivo escondido, <b>na sua própria conta do Google Drive</b>, e mantém o mesmo plano no computador, no tablet e no celular. O autor do programa <b>não recebe nem vê</b> os seus dados.</p>
   <p><b>É opcional:</b> fica a critério de cada pessoa usar ou não. Ela também <b>não dispensa o backup</b>: se você apagar um dado, ou usar <b>Zerar tudo</b>, ele some também na nuvem e nos outros aparelhos. O <b>Backup (.json)</b> continua sendo a sua proteção contra erros.</p></div>
 
   <div class="card av-card"><h3>5. Outros cuidados</h3>
-  <ul><li><b>Sem garantias.</b> A ferramenta é oferecida <b>"como está"</b>. Pode ter erros. Confira os números importantes (horas, metas, ciclo) com o que o curso ensina e com as suas planilhas.</li>
-  <li><b>Sugestões são só sugestões.</b> Os avisos, metas e comparações do programa não são ordens. A decisão sobre como estudar é <b>sua</b>.</li>
+  <ul><li><b>Sem garantias.</b> A ferramenta é oferecida <b>"como está"</b>. Pode ter erros. Confira os números importantes (horas, metas, ciclo) com atenção.</li>
+  <li><b>Sugestões são só sugestões.</b> Os avisos, metas e análises (inclusive por IA) do programa não são ordens. A decisão sobre como estudar é <b>sua</b>.</li>
   <li><b>Privacidade.</b> O autor do programa não recebe os seus dados. Eles ficam no seu aparelho (e, se você ligar a sincronização, na sua própria conta Google).</li>
   <li><b>Não compartilhe o seu backup</b> com desconhecidos: ele contém todo o seu histórico de estudo.</li>
   <li><b>Comece pelo "Comece Aqui".</b> Ele leva você pelos passos na ordem certa.</li></ul></div>
 
   <div class="card ${ok ? '' : 'av-confirm'}"><h3>${ok ? '✅ Você confirmou a leitura' : '✍️ Confirme que leu e entendeu'}</h3>
   ${ok ? `<p class="hint-p">Confirmado em ${new Date(S.aviso.ts).toLocaleString('pt-BR')}. Você pode reler este aviso sempre que quiser.</p><div class="head-actions"><button class="btn-sec" onclick="avReler()">Marcar como não lido</button><button class="btn-sec" onclick="guiaAbrir()">🚀 Ir para o Comece Aqui</button></div>`
-  : `${ck('a', 'Entendi que esta ferramenta <b>não é da Nazli</b> e que ela e o curso <b>não respondem</b> por ela nem dão suporte.')}${ck('b', 'Entendi que ela <b>não é um curso</b> e <b>não substitui</b> o Curso Estudo Total: é só uma outra forma de controle no lugar das planilhas.')}${ck('c', 'Entendi que os dados ficam <b>neste navegador</b> (e na minha conta Google, se eu ligar a sincronização) e que preciso fazer <b>backup com frequência</b>.')}
+  : `${ck('a', 'Entendi que esta é uma ferramenta <b>independente</b>, sem vínculo oficial com cursos ou terceiros, que <b>não respondem</b> por ela nem dão suporte.')}${ck('b', 'Entendi que ela é oferecida <b>"como está"</b>, não é um curso e que as decisões e conferências do meu estudo são de minha responsabilidade.')}${ck('c', 'Entendi que os dados ficam <b>neste navegador</b> (e na minha conta Google, se eu ligar a sincronização) e que preciso fazer <b>backup com frequência</b>.')}
   <div class="head-actions"><button class="btn-primary" ${tudo ? '' : 'disabled'} onclick="avConfirma()">Li tudo e entendi</button>${tudo ? '' : '<span class="hint-p">Marque as três caixas para continuar.</span>'}</div>`}</div></div>`;
 }
 /* ================= TEMAS ================= */
@@ -12082,6 +12125,10 @@ function iaDirectBuild(action, payload) {
     const sys = 'Cientista de dados educacional especialista em provas Cebraspe (Certo/Errado, 1 errada anula 1 certa). Suas análises são sugestões orientativas. Responda SOMENTE JSON: { "diagnostico": "string", "padraoErros": "string", "pontosCriticos": [ { "foco": "string", "metrica": "string", "acao": "string" } ], "planoProximaRodada": ["string"] }.';
     return { sys, parts: [{ text: JSON.stringify((payload && payload.bi) || {}) }], temp: 0.25 };
   }
+  if (action === 'help_chat') {
+    const sys = 'Você é o Guia ET, assistente de suporte da plataforma independente Controle de Estudos - ET. Responda em português brasileiro claro e direto usando o contexto enviado. Responda SOMENTE JSON: { "resposta": "string", "acao": { "rotulo": "string", "page": "string", "tab": "string" } | null, "sugestoes": ["string"] }.';
+    return { sys, parts: [{ text: JSON.stringify(payload || {}) }], temp: 0.25 };
+  }
   const sys = 'Tutor estratégico de concursos. Suas dicas são apenas sugestões; o aluno personaliza livremente. Responda SOMENTE JSON: { "resumo": "string", "prioridades": [ { "materia": "string", "acao": "string", "porque": "string" } ], "alertas": ["string"], "semana": ["string"] }.';
   return { sys, parts: [{ text: JSON.stringify((payload && payload.snapshot) || {}) }], temp: 0.35 };
 }
@@ -13663,5 +13710,169 @@ function pageSimulados() {
 
       <div id="simQArea">${simRenderQuestionsHtml(sim)}</div>
     `}`;
+}
+
+/* ================= GUIA ET (ASSISTENTE DE IA DA PLATAFORMA) ================= */
+const GUIA_CHAT_KEY = 'et_guia_chat_v1';
+const GUIA_CHAT_QUICK = [
+  'Onde está meu último registro?',
+  'Por que o Checkpoint não apareceu?',
+  'Como pausar uma matéria sem perder dados?',
+  'Como sincronizar em outro aparelho?'
+];
+const GUIA_VALID_PAGES = ['inicio', 'estudo', 'plano', 'checkpoint', 'desempenho', 'relatorio', 'raiox', 'simulados', 'controle', 'pre', 'pos', 'sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'];
+let GUIA_BOT = { open: false, busy: false, msgs: [] };
+
+function guiaBotLoad() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(GUIA_CHAT_KEY) || '[]');
+    GUIA_BOT.msgs = Array.isArray(arr) ? arr.slice(-20) : [];
+  } catch (e) { GUIA_BOT.msgs = []; }
+}
+function guiaBotSave() {
+  try { localStorage.setItem(GUIA_CHAT_KEY, JSON.stringify((GUIA_BOT.msgs || []).slice(-20))); } catch (e) { }
+}
+function guiaBotSyncVis(show) {
+  const fab = document.getElementById('guiaFab');
+  const pan = document.getElementById('guiaPanel');
+  if (fab) fab.style.display = show ? 'flex' : 'none';
+  if (!show && pan) { pan.classList.remove('open'); GUIA_BOT.open = false; }
+}
+function guiaBotMd(s) {
+  return esc(String(s || ''))
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\*(.+?)\*/g, '<i>$1</i>')
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .split('\n').map(l => l.trim() ? `<p>${l}</p>` : '').join('');
+}
+function guiaBotBuildCtx() {
+  const diario = Array.isArray(S.diario) ? S.diario : [];
+  const ultimos = diario.slice(-8).reverse().map(e => ({
+    data: e.data || '',
+    materia: e.materia || '',
+    forma: e.forma || '',
+    aula: e.aula !== undefined && e.aula !== null ? String(e.aula) : '',
+    assunto: e.assunto || '',
+    finalizada: !!e.fim,
+    min: num(e.min),
+    q: num(e.q),
+    a: num(e.a)
+  }));
+  const revs = typeof revisoesPend === 'function' ? revisoesPend() : [];
+  const dStore = typeof discStore === 'function' ? discStore() : [];
+  const resumoDisc = dStore.slice(0, 12).map(d => {
+    const r = typeof discResumo === 'function' ? discResumo(d) : { fin: 0, total: 0 };
+    return { m: d.nome, aulasFin: r.fin || 0, totalAulas: r.total || 0, matFin: !!d.fim };
+  });
+  return {
+    paginaAtual: UI.page || 'inicio',
+    subAba: (UI.page === 'controle' ? UI.tab.controle : UI.page === 'plano' ? UI.tab.plano : UI.page === 'pos' ? UI.tab.pos : ''),
+    faseAtual: S.fase === 'pos' ? 'Pós-edital' : 'Pré-edital',
+    totalRegistrosDiario: diario.length,
+    ultimosRegistros: ultimos,
+    materiasPausadasNoPlanejamento: Array.isArray(S.plan && S.plan.pausadas) ? S.plan.pausadas : [],
+    checkpointsPendentesQtd: revs.length,
+    checkpointsPendentes: revs.slice(0, 8).map(c => ({ m: c.m, tipo: c.st === 'rg' ? 'Revisão Geral' : 'Checkpoint ' + (c.k + 1), aulas: c.st === 'rg' ? 'matéria inteira' : (c.de + ' a ' + c.ate) })),
+    resumoAulasMaterias: resumoDisc,
+    syncGoogleLigada: !!(S.sync && S.sync.on),
+    syncUltimaVez: S.sync && S.sync.last ? new Date(S.sync.last).toLocaleString('pt-BR') : '',
+    simuladosComDados: S.simulados ? Object.keys(S.simulados) : []
+  };
+}
+function guiaBotRender() {
+  const box = document.getElementById('guiaMsgs');
+  if (!box) return;
+  if (!GUIA_BOT.msgs.length && !GUIA_BOT.busy) {
+    box.innerHTML = `<div class="guia-msg bot"><p>Olá! Eu sou o <b>Guia ET</b>.</p><p>Posso explicar onde encontrar qualquer recurso, localizar seus registros salvos ou checar por que algo não apareceu (ex.: Revisão Checkpoint).</p><div class="guia-chips">${GUIA_CHAT_QUICK.map(q => `<button type="button" class="guia-chip" onclick="guiaBotAsk('${esc(q)}')">${esc(q)}</button>`).join('')}</div></div>`;
+    return;
+  }
+  const msgsHtml = GUIA_BOT.msgs.map(m => {
+    if (m.role === 'user') return `<div class="guia-msg user">${esc(m.text)}</div>`;
+    const act = m.acao && m.acao.page && GUIA_VALID_PAGES.includes(m.acao.page)
+      ? `<div><button type="button" class="guia-act" onclick="guiaBotGo('${esc(m.acao.page)}','${esc(m.acao.tab || '')}')">🔗 ${esc(m.acao.rotulo || 'Abrir tela')}</button></div>` : '';
+    const sugs = Array.isArray(m.sugestoes) && m.sugestoes.length
+      ? `<div class="guia-chips">${m.sugestoes.slice(0, 2).map(s => `<button type="button" class="guia-chip" onclick="guiaBotAsk('${esc(s)}')">${esc(s)}</button>`).join('')}</div>` : '';
+    return `<div class="guia-msg bot">${guiaBotMd(m.text)}${act}${sugs}</div>`;
+  }).join('');
+  const loadHtml = GUIA_BOT.busy ? `<div class="guia-msg bot"><div class="ia-load" style="padding:4px 2px"><div class="ia-spin"></div><span>Analisando sua dúvida…</span></div></div>` : '';
+  box.innerHTML = msgsHtml + loadHtml;
+  box.scrollTop = box.scrollHeight;
+}
+function guiaBotToggle() {
+  const pan = document.getElementById('guiaPanel');
+  if (!pan) return;
+  if (!GUIA_BOT.msgs.length) guiaBotLoad();
+  GUIA_BOT.open = !GUIA_BOT.open;
+  pan.classList.toggle('open', GUIA_BOT.open);
+  if (GUIA_BOT.open) {
+    guiaBotRender();
+    setTimeout(() => { const inp = document.getElementById('guiaIn'); if (inp) inp.focus(); }, 60);
+  }
+}
+function guiaBotClose() {
+  const pan = document.getElementById('guiaPanel');
+  if (pan) pan.classList.remove('open');
+  GUIA_BOT.open = false;
+}
+function guiaBotClear() {
+  GUIA_BOT.msgs = [];
+  guiaBotSave();
+  guiaBotRender();
+}
+function guiaBotGo(page, tab) {
+  if (!GUIA_VALID_PAGES.includes(page)) return;
+  if (tab && (page === 'controle' || page === 'plano' || page === 'pos')) {
+    UI.tab[page] = tab;
+    if (page === 'controle') UI.ctlOpen = true;
+    if (page === 'pos') UI.posOpen = true;
+  }
+  nav(page);
+  if (window.innerWidth <= 640) guiaBotClose();
+}
+function guiaBotKey(e) {
+  if (e && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); guiaBotSend(); }
+}
+function guiaBotAsk(q) {
+  const inp = document.getElementById('guiaIn');
+  if (inp) inp.value = String(q || '');
+  guiaBotSend();
+}
+const guiaBotSendAsync = async (text) => {
+  const q = String(text || '').trim();
+  if (!q || GUIA_BOT.busy) return;
+  const inp = document.getElementById('guiaIn'), btn = document.getElementById('guiaSendBtn');
+  if (inp) inp.value = '';
+  GUIA_BOT.msgs.push({ role: 'user', text: q });
+  GUIA_BOT.busy = true;
+  if (btn) btn.disabled = true;
+  guiaBotSave();
+  guiaBotRender();
+  try {
+    if (!iaHasConfig()) throw new Error('Assistente IA ainda não configurado.');
+    const hist = GUIA_BOT.msgs.slice(-7, -1).map(m => ({ role: m.role, text: String(m.text || '').slice(0, 300) }));
+    const res = await iaCallAsync('help_chat', {
+      pergunta: q,
+      historico: hist,
+      contexto: guiaBotBuildCtx()
+    });
+    const respTxt = String((res && res.resposta) || 'Não consegui formular uma resposta agora. Tente reformular sua dúvida.');
+    const acao = (res && res.acao && res.acao.page) ? res.acao : null;
+    const sugestoes = Array.isArray(res && res.sugestoes) ? res.sugestoes.slice(0, 2) : [];
+    GUIA_BOT.msgs.push({ role: 'bot', text: respTxt, acao, sugestoes });
+  } catch (err) {
+    GUIA_BOT.msgs.push({ role: 'bot', text: '❌ ' + ((err && err.message) ? err.message : 'Erro ao consultar o Guia ET.'), acao: null, sugestoes: [] });
+  } finally {
+    GUIA_BOT.busy = false;
+    if (btn) btn.disabled = false;
+    guiaBotSave();
+    guiaBotRender();
+  }
+};
+function guiaBotSend() {
+  const inp = document.getElementById('guiaIn');
+  guiaBotSendAsync(inp ? inp.value : '');
+}
+if (typeof checkAcessoLiberado === 'function' && checkAcessoLiberado()) {
+  try { guiaBotLoad(); guiaBotSyncVis(true); } catch (e) { }
 }
 </script></body></html>
