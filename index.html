@@ -5127,11 +5127,16 @@ function relCards() {
 }
 function relUpd() { const b = $('relGrid'); if (b) b.innerHTML = relCards(); }
 function relOpen(m) { UI.relSel = m; UI.relSol = false; nav('relatorio'); }
+function ehAssuntoRev(v) {
+  if (!v) return false;
+  if (typeof v === 'object') return Boolean(v.cpId) || /^(checkpoint\s*\d+|revis[aã]o\s+geral)$/i.test(String(v.assunto || '').trim());
+  return /^(checkpoint\s*\d+|revis[aã]o\s+geral)$/i.test(String(v).trim());
+}
 function relAssuntos(m) {
   const map = {}, add = (nome, k) => map[k] || (map[k] = { nome, n: 0, min: 0, q: 0, a: 0, fim: false });
-  (S.assuntos[m] || []).forEach(nm => { if (normA(nm)) add(nm, normA(nm)); });
-  assuntosPlanilha(m).forEach(nm => add(nm, normA(nm)));
-  DIA().filter(e => e.materia === m).forEach(e => { const k = normA(e.assunto) || '~'; const o = add(e.assunto ? e.assunto.trim() : '(sem assunto)', k); o.n++; o.min += num(e.min); o.q += num(e.q); o.a += num(e.a); if (e.fim) o.fim = true; });
+  (S.assuntos[m] || []).forEach(nm => { if (normA(nm) && !ehAssuntoRev(nm)) add(nm, normA(nm)); });
+  assuntosPlanilha(m).forEach(nm => { if (!ehAssuntoRev(nm)) add(nm, normA(nm)); });
+  DIA().filter(e => e.materia === m && !ehAssuntoRev(e)).forEach(e => { const k = normA(e.assunto) || '~'; const o = add(e.assunto ? e.assunto.trim() : '(sem assunto)', k); o.n++; o.min += num(e.min); o.q += num(e.q); o.a += num(e.a); if (e.fim) o.fim = true; });
   return Object.values(map).map(a => { Object.assign(a, metaAssunto(m, a.nome)); a.an = numAulaAssunto(m, a.nome); return a; }).sort((a, b) => (a.an !== '' && a.an != null ? +a.an : 1e9) - (b.an !== '' && b.an != null ? +b.an : 1e9) || b.min - a.min || a.nome.localeCompare(b.nome, 'pt-BR'));
 }
 const progAs = m => { const as = relAssuntos(m).filter(a => a.nome !== '(sem assunto)'); return { n: as.length, est: as.filter(a => a.n > 0).length, fim: as.filter(a => a.fim).length }; };
@@ -6637,7 +6642,7 @@ function cpSalvar() {
     S.cpRev.push({ id, m, k, f: S.fase, data, pct, ac, er, min, obs, pcSet: por.length > 0, aulas: por });
     L.forEach(l => { if (l.pct !== '') cpCtx.aulas[l.i].pc = l.pct; }); b.aulas.forEach(a => { if (a.sit === 'Revisar Checkpoint') a.sit = 'Revisão Geral'; });
   }
-  if (min > 0 || q > 0) { S.diario.push({ materia: m, aula: '', assunto: rot, forma: 'Revisão Teórica', pi: '', pf: '', vi: '', vf: '', vmin: '', data, min, q: q || '', a: q ? ac : '', obs, fim: false, cpId: id, ts: Date.now() }); syncStatus(); }
+  if (min > 0 || q > 0) { S.diario.push({ materia: m, aula: '', assunto: rot, forma: 'Revisão Teórica', pi: '', pf: '', vi: '', vf: '', vmin: '', data, min, q: q || '', a: q ? ac : '', obs, fim: true, cpId: id, ts: Date.now() }); syncStatus(); }
   save(); closeModal('cpModal'); render();
   if (geral) solidoPergunta(m);
   toast(geral ? `🎉 Revisão geral feita! ${m} está com “Teoria ok”.` : `✅ Revisão registrada: ${m} — ${rot}. As aulas do bloco foram para “Revisão Geral”.`);
