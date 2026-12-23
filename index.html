@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Controle de Estudos - ET</title>
+﻿<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Controle de Estudos</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -1232,7 +1232,7 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
 .sim-bi-track{height:7px;background:var(--bg-input);border-radius:99px;overflow:hidden;border:1px solid var(--border)}
 .sim-bi-fill{height:100%;border-radius:99px;transition:width .25s ease}
 .pl-pausa-tag{display:inline-flex;align-items:center;gap:3px;font-size:.66rem;font-weight:600;color:var(--text-muted);background:color-mix(in srgb,var(--text-main) 6%,transparent);border:1px solid var(--border);border-radius:6px;padding:1px 6px;margin-top:3px;letter-spacing:.01em;user-select:none}
-/* === GUIA ET (ASSISTENTE FLUTUANTE DE SUPORTE) === */
+/* === GUIA (ASSISTENTE FLUTUANTE DE SUPORTE) === */
 .guia-fab{position:fixed;right:20px;bottom:20px;z-index:850;width:48px;height:48px;border-radius:50%;border:1px solid color-mix(in srgb,var(--primary) 55%,var(--border));background:var(--primary);color:var(--on-primary);font-size:1.25rem;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .16s ease,filter .16s ease}
 .guia-fab:hover{transform:translateY(-2px) scale(1.04);filter:brightness(1.06)}
 .guia-panel{position:fixed;right:20px;bottom:78px;z-index:860;width:min(365px,calc(100vw - 28px));max-height:min(540px,calc(100vh - 110px));display:none;flex-direction:column;background:var(--bg-card);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 46px rgba(0,0,0,.48);overflow:hidden}
@@ -1263,7 +1263,7 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
 <div id="lockScreen" class="lock-overlay" style="display:flex;">
   <div class="lock-box">
     <div class="lock-icon">🔒</div>
-    <div class="badge-concurso" style="margin-bottom:12px;">Controle de Estudos - ET</div>
+    <div class="badge-concurso" style="margin-bottom:12px;">Controle de Estudos</div>
     <h2 class="lock-title">Acesso Restrito</h2>
     <p class="lock-desc">Este sistema é de uso exclusivo para membros autorizados. Digite sua Chave de Acesso Individual para entrar.</p>
     <div class="lock-input-wrap">
@@ -1318,10 +1318,10 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
   <div class="modal-header"><h2 id="iaTitulo">✨ Assistente IA</h2><button class="btn-close" onclick="iaClose()">&times;</button></div>
   <div id="iaBody"></div>
 </div></div>
-<button type="button" id="guiaFab" class="guia-fab" title="Guia ET — dúvidas sobre a plataforma" aria-label="Abrir assistente Guia ET" onclick="guiaBotToggle()">💬</button>
-<div id="guiaPanel" class="guia-panel" role="dialog" aria-label="Guia ET — Assistente da plataforma">
+<button type="button" id="guiaFab" class="guia-fab" title="Guia — dúvidas sobre a plataforma" aria-label="Abrir assistente Guia" onclick="guiaBotToggle()">💬</button>
+<div id="guiaPanel" class="guia-panel" role="dialog" aria-label="Guia — Assistente da plataforma">
   <div class="guia-head">
-    <div class="guia-title"><span>✨</span><div>Guia ET<span class="guia-sub">Ajuda e diagnóstico da plataforma</span></div></div>
+    <div class="guia-title"><span>✨</span><div>Guia<span class="guia-sub">Ajuda e diagnóstico da plataforma</span></div></div>
     <div style="display:flex;gap:4px">
       <button type="button" class="btn-sec btn-sm" style="padding:3px 7px;font-size:.72rem" title="Limpar conversa" onclick="guiaBotClear()">Limpar</button>
       <button type="button" class="btn-sec btn-sm" style="padding:3px 8px;font-size:.82rem" title="Fechar" onclick="guiaBotClose()">×</button>
@@ -1950,10 +1950,10 @@ function parseDiscSheets(g) {
   return out;
 }
 
-/* ---------- 1) Controle Estudo Total ---------- */
+/* ---------- 1) Controle de Estudos ---------- */
 function parseControle(g) {
   const sel = findSheet(g, /sele[cç][aã]o/i), cic = findSheet(g, /ciclo/i), dia = findSheet(g, /di[aá]rio/i), lst = findSheet(g, /lista de mat/i);
-  if (!sel && !cic && !dia) throw new Error('Não encontrei as abas "Seleção de matérias", "Ciclo de Estudos" ou "Diário". Esse arquivo é o "Controle Estudo Total"?');
+  if (!sel && !cic && !dia) throw new Error('Não encontrei as abas "Seleção de matérias", "Ciclo de Estudos" ou "Diário". Esse arquivo é a planilha de "Controle de Estudos"?');
   const out = { editais: [], horas: '', ciclo: [], diario: [], lista: [] };
   if (sel) for (let c = 0; c < 5; c++) { const nome = gs(sel, 0, c) || 'Edital ' + (c + 1), mats = []; for (let r = 1; r < 45; r++) { const v = gs(sel, r, c); if (v) mats.push(v); } out.editais.push({ nome, materias: mats }); }
   if (cic) {
@@ -2000,7 +2000,7 @@ function applyControle(d, mode) {
 /* ---------- 2) Pré-edital ---------- */
 function parsePre(g) {
   const discs = parseDiscSheets(g);
-  if (!discs.length) throw new Error('Não encontrei nenhuma matéria preenchida (abas com colunas "Aula / Nome / Situação / % 1ª resolução"). Esse arquivo é o "Planilha de Estudo Total – Pré-edital"? Lembre de duplicar e preencher a aba "matéria".');
+  if (!discs.length) throw new Error('Não encontrei nenhuma matéria preenchida (abas com colunas "Aula / Nome / Situação / % 1ª resolução"). Esse arquivo é a planilha de "Pré-edital"? Lembre de duplicar e preencher a aba "matéria".');
   return { disc: discs };
 }
 function logDisc(discs) { return [`<b>${discs.length}</b> matéria(s): ${discs.map(d => esc(d.nome)).join(', ')}`, `<b>${discs.reduce((s, d) => s + d.aulas.filter(a => a.t === 'a').length, 0)}</b> aulas no total`]; }
@@ -2013,7 +2013,7 @@ function applyPre(d, mode) { mergeDisc(S.pre, d.disc, mode === 'replace'); }
 /* ---------- 3) Pós-edital ---------- */
 function parsePos(g) {
   const ed = findSheet(g, /^1\. ?edital|^edital/i), es = findSheet(g, /estimativa/i), discs = parseDiscSheets(g);
-  if (!ed && !es && !discs.length) throw new Error('Não encontrei as abas "1. Edital", "2. Estimativa de Tempo" nem matérias. Esse arquivo é o "Planilha de Estudo Total – Pós-edital"?');
+  if (!ed && !es && !discs.length) throw new Error('Não encontrei as abas "1. Edital", "2. Estimativa de Tempo" nem matérias. Esse arquivo é a planilha de "Pós-edital"?');
   const out = { edital: null, est: null, disc: discs };
   if (ed) {
     const e = { minimos: gs(ed, 1, 3), minimoQtd: gs(ed, 2, 3), discursivas: gs(ed, 3, 3), discMaterias: gs(ed, 4, 3), estrutura: '', horas: gn(ed, 2, 8), rows: [] };
@@ -2055,7 +2055,7 @@ function applyPos(d, mode) {
 /* ---------- Backup JSON ---------- */
 function exportJSON() {
   const b = new Blob([JSON.stringify(Object.assign({}, S, { sync: undefined }), null, 1)], { type: 'application/json' }), a = document.createElement('a');
-  a.href = URL.createObjectURL(b); a.download = 'controle-de-estudos-et-backup-' + todayISO() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  a.href = URL.createObjectURL(b); a.download = 'controle-de-estudos-backup-' + todayISO() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
 }
 
 /* ---------- Finalizar Pós-edital ---------- */
@@ -2194,7 +2194,7 @@ function openHelpKey(key) {
         <li><b>Matérias e Assuntos:</b> mostra onde você está indo bem e onde precisa melhorar, ordenado do <b>pior % de acerto para o melhor</b>. Clique em qualquer linha da tabela para abrir o relatório detalhado da matéria.</li>
         <li><b>Evolução e Ritmo:</b> acompanha sua curva nas últimas 12 semanas ou 12 meses, horas acumuladas e a divisão entre Estudo Novo, Revisão e Questões.</li>
         <li><b>Constância (Box Plot):</b> analisa a distribuição das suas horas semanais (mínimo, quartis, mediana e máximo), metas semanais e histórico recente.</li>
-        <li><b>Diagnóstico ET:</b> mostra o termômetro “Estou pronto para fazer provas?”, sua velocidade média em PDF/vídeo e pontos de atenção por matéria.</li>
+        <li><b>Diagnóstico:</b> mostra o termômetro “Estou pronto para fazer provas?”, sua velocidade média em PDF/vídeo e pontos de atenção por matéria.</li>
       </ul>
       <h4>Filtros e fases</h4>
       <p>Use os botões no topo para trocar o período (<b>Hoje, 7 dias, 30 dias, Total</b>) e filtrar por uma ou mais matérias específicas.</p>
@@ -2298,7 +2298,7 @@ function openHelpKey(key) {
     importar: ['📥 Como importar sua planilha (.xlsx)', `
       <ol>
         <li><b>Pegue o arquivo da planilha:</b> no Google Sheets vá em <i>Arquivo → Fazer download → Microsoft Excel (.xlsx)</i>. No Excel, salve e use o arquivo <code>.xlsx</code>.</li>
-        <li><b>Envie na caixa certa:</b> Controle Estudo Total (Seleção, Ciclo, Diário e Lista), Pré-edital (abas de matérias) ou Pós-edital (1. Edital, 2. Estimativa e matérias).</li>
+        <li><b>Envie na caixa certa:</b> Controle de Estudos (Seleção, Ciclo, Diário e Lista), Pré-edital (abas de matérias) ou Pós-edital (1. Edital, 2. Estimativa e matérias).</li>
         <li><b>Confira o resumo</b> exibido antes de confirmar.</li>
         <li><b>Escolha o modo:</b> <b>Mesclar</b> soma ao que já existe sem apagar nada (ignorando duplicados do Diário); <b>Substituir</b> troca os dados daquele módulo pelos do arquivo.</li>
       </ol>
@@ -2471,7 +2471,7 @@ function dsInsights() {
   return li('🔥 Corrente (1 folga/sem)', st + (st === 1 ? ' dia' : ' dias')) + li('📅 Dias com estudo', ds.length) + li('⏱️ Média por dia de estudo', fmtH(tot / ds.length / 60)) + li('🏆 Dia mais produtivo', fmtDate(best).slice(0, 5) + ' · ' + fmtH(by[best] / 60)) + li('📈 Dia da semana mais forte', nm[bw]) + li('🗓️ Média semanal (7 dias)', fmtH(sem / 60) + (ant ? ` <small>(anterior ${fmtH(ant / 60)})</small>` : ''));
 }
 function dsDiagnostico() {
-  const t0 = todayISO(), d60 = addDaysISO(t0, -59), ref = s => `<div class="hint" style="margin-top:8px">📘 <b>Referência do método Estudo Total:</b> ${s}</div>`;
+  const t0 = todayISO(), d60 = addDaysISO(t0, -59), ref = s => `<div class="hint" style="margin-top:8px">📘 <b>Referência recomendada:</b> ${s}</div>`;
   const allD = DIA().filter(e => dsOk(e)), d60Es = allD.filter(e => e.data && e.data >= d60 && e.data <= t0);
   const d60All = DIA().filter(e => e.data && e.data >= d60 && e.data <= t0);
   const pre = S.fase !== 'pos';
@@ -2922,7 +2922,7 @@ function pageDesempenho() {
   const chips = [...mats].sort((x, y) => x.localeCompare(y, 'pt-BR'));
   const filt = chips.length > 1 ? `<div class="ds-filt"><span>Filtrar matérias:</span>${chips.map(m => `<button class="chip ${UI.dsMat && UI.dsMat.includes(m) ? 'on' : ''}" data-m="${esc(m)}" onclick="dsTog(this.dataset.m)">${esc(m)}</button>`).join('')}${UI.dsMat && UI.dsMat.length ? '<button class="chip clr" onclick="UI.dsMat=[];render()">✕ limpar</button>' : '<small>(todas)</small>'}</div>` : '';
   const dtab = UI.dsTab || 'geral';
-  const DS_TABS = [['geral', '📊 Visão Geral'], ['materias', '📚 Matérias e Assuntos'], ['evolucao', '📈 Evolução e Ritmo'], ['boxplot', '📦 Constância (Box Plot)'], ['diag', '🩺 Diagnóstico ET']];
+  const DS_TABS = [['geral', '📊 Visão Geral'], ['materias', '📚 Matérias e Assuntos'], ['evolucao', '📈 Evolução e Ritmo'], ['boxplot', '📦 Constância (Box Plot)'], ['diag', '🩺 Diagnóstico']];
 
   const tabGeral = `
     <div class="grid2"><div class="card"><h3>Horas por dia — últimos 7 dias</h3><div class="rel-chart">${dsBars(dsDias(7), 'h')}</div></div><div class="card"><h3>Questões por dia — últimos 7 dias <span class="legend" style="display:inline-flex;margin:0 0 0 8px"><span><i style="background:var(--ok)"></i>acertos</span><span><i style="background:#ef4444"></i>erros</span></span></h3><div class="rel-chart">${dsBars(dsDias(7), 'q')}</div></div></div>
@@ -3016,7 +3016,7 @@ function pageDesempenho() {
   </div>`;
 }
 
-/* ---------- CONTROLE ESTUDO TOTAL ---------- */
+/* ---------- CONTROLE DE ESTUDOS ---------- */
 const CTL_TABS = [['ciclo', 'Ciclo de Estudos'], ['selecao', 'Seleção de Matérias'], ['assuntos', 'Aulas/Assuntos por matéria'], ['evolucao', 'Evolução e rendimento'], ['diario', 'Diário'], ['lista', 'Lista de matérias']];
 function pageControle() {
   const t = UI.tab.controle;
@@ -4992,9 +4992,9 @@ function posEstimativa() {
 
   const ratioCtrl = `<div style="margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--border) 55%,transparent)">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
-      <div style="font-size:.8rem;color:var(--text-soft)"><b>⚖️ Divisão Estudo Novo / Revisões & Questões:</b> <span class="qm" data-tip="40/60 = método ET conservador (base quase pronta)&#10;50/50 = equilibrado&#10;60/40 = foco em avançar teoria (bom se seus PDFs já têm questões)&#10;70/30 = acelerado para vencer teoria rápido">?</span></div>
+      <div style="font-size:.8rem;color:var(--text-soft)"><b>⚖️ Divisão Estudo Novo / Revisões & Questões:</b> <span class="qm" data-tip="40/60 = conservador (base quase pronta)&#10;50/50 = equilibrado&#10;60/40 = foco em avançar teoria (bom se seus PDFs já têm questões)&#10;70/30 = acelerado para vencer teoria rápido">?</span></div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-        ${[[40, '40/60 (ET)'], [50, '50/50'], [60, '60/40'], [70, '70/30']].map(([p, lbl]) => `<button type="button" class="as-pill ${pctNovo === p ? 'on' : ''}" onclick="estSetPctNovo(${p})">${lbl}</button>`).join('')}
+        ${[[40, '40/60 (Padrão)'], [50, '50/50'], [60, '60/40'], [70, '70/30']].map(([p, lbl]) => `<button type="button" class="as-pill ${pctNovo === p ? 'on' : ''}" onclick="estSetPctNovo(${p})">${lbl}</button>`).join('')}
         <span style="display:inline-flex;align-items:center;gap:4px;font-size:.76rem;color:var(--text-muted);margin-left:2px">Custom:
           <input class="cell num" style="width:54px;padding:3px 6px;font-size:.78rem" type="number" min="10" max="90" step="5" value="${pctNovo}" onchange="estSetPctNovo(this.value)" title="% para Estudo Novo (10 a 90)">% / ${pctRev}%
         </span>
@@ -5081,9 +5081,9 @@ function posEstimativa() {
 
 /* ---------- IMPORTAR ---------- */
 const IMP_DEF = {
-  controle: { t: '1) Controle Estudo Total', ico: '🔁', itens: ['Seleção de matérias (5 editais)', 'Ciclo de Estudos', 'Diário de estudos', 'Lista de matérias'] },
-  pre: { t: '2) Planilha de Estudo Total — Pré-edital', ico: '📚', itens: ['Cada aba de matéria preenchida', 'Situação das aulas e % de acertos'] },
-  pos: { t: '3) Planilha de Estudo Total — Pós-edital', ico: '🎯', itens: ['1. Edital (pesos e tempos)', '2. Estimativa de Tempo', 'Abas de matéria preenchidas'] },
+  controle: { t: '1) Controle de Estudos', ico: '🔁', itens: ['Seleção de matérias (5 editais)', 'Ciclo de Estudos', 'Diário de estudos', 'Lista de matérias'] },
+  pre: { t: '2) Planilha — Pré-edital', ico: '📚', itens: ['Cada aba de matéria preenchida', 'Situação das aulas e % de acertos'] },
+  pos: { t: '3) Planilha — Pós-edital', ico: '🎯', itens: ['1. Edital (pesos e tempos)', '2. Estimativa de Tempo', 'Abas de matéria preenchidas'] },
   tec: { t: '4) Estatísticas do TEC Concursos', ico: '🧭', itens: ['Árvore completa de matérias e tópicos', 'Questões resolvidas, acertos e erros (alimento do Raio X de Editais)'] }
 };
 function pageImportar() {
@@ -5568,13 +5568,13 @@ function syncStatus() {
 /* ================= APP: navegação, render e ações ================= */
 const $ = id => document.getElementById(id);
 const PAGES = { plano: pagePlano, inicio: pageInicio, estudo: pageEstudo, checkpoint: pageCheckpoint, desempenho: pageDesempenho, relatorio: pageRelatorio, simulados: pageSimulados, raiox: pageRaiox, controle: pageControle, pre: pagePre, pos: pagePos, importar: pageImpExp, exportar: pageImpExp, impexp: pageImpExp, tema: pageTema, finpos: pageFinPos, guia: pageGuia, aviso: pageAviso, backup: pageBackup, sync: pageSync };
-const baseTitle = () => (S.plano.nome || 'Meu plano') + ' — Controle de Estudos - ET';
+const baseTitle = () => (S.plano.nome || 'Meu plano') + ' — Controle de Estudos';
 
 function renderSidebar() {
   const tmOn = DR.t.run || DR.t.acc > 0, cpN = revisoesPend().length;
   const it = (p, ico, l, extra, click) => `<button class="nav-item ${UI.page === p ? 'active' : ''}" onclick="${click || `nav('${p}')`}"><span class="ico">${ico}</span><span class="lbl">${l}</span>${extra || ''}</button>`;
-  const sub = [['controle', 'Controle Estudo Total'], ['pre', 'Pré-edital'], ['pos', 'Pós-edital']];
-  $('sidebar').innerHTML = `<div class="brand">${UI.brandEd ? `<input id="brandIn" class="cell brand-in" maxlength="60" value="${esc(S.plano.nome || '')}" placeholder="Meu Plano de Estudos" onkeydown="if(event.key==='Enter')this.blur();else if(event.key==='Escape'){UI.brandEd=false;render()}" onblur="brandSave(this.value)">` : `<h1 style="cursor:pointer" title="Clique para editar o nome do seu plano" onclick="editBrand()">${esc(S.plano.nome) || 'Meu Plano de Estudos'} ✎</h1>`}<p>Controle de Estudos - ET</p>${provaChip()}</div>
+  const sub = [['controle', 'Controle de Estudos'], ['pre', 'Pré-edital'], ['pos', 'Pós-edital']];
+  $('sidebar').innerHTML = `<div class="brand">${UI.brandEd ? `<input id="brandIn" class="cell brand-in" maxlength="60" value="${esc(S.plano.nome || '')}" placeholder="Meu Plano de Estudos" onkeydown="if(event.key==='Enter')this.blur();else if(event.key==='Escape'){UI.brandEd=false;render()}" onblur="brandSave(this.value)">` : `<h1 style="cursor:pointer" title="Clique para editar o nome do seu plano" onclick="editBrand()">${esc(S.plano.nome) || 'Meu Plano de Estudos'} ✎</h1>`}<p>Controle de Estudos</p>${provaChip()}</div>
   ${avLido() ? '' : avBtn()}${it('inicio', '🏠', 'Início')}${it('estudo', '⏱️', 'Registrar estudo', tmOn ? `<span class="nav-badge ${DR.t.run ? '' : 'warn'}" id="tmSide">⏱ ${tmFmt(tmMs())}</span>` : '')}${planGrupo()}${it('checkpoint', '🏁', 'Revisões', cpN ? `<span class="nav-badge" title="${cpN} checkpoint(s) para revisar">⚠ ${cpN}</span>` : '')}${it('desempenho', '📊', 'Desempenho')}${it('relatorio', '🗂️', 'Relatório de Matérias')}
   <div class="nav-section">Planilhas</div>
   <div class="nav-row">${it('controle', '🔁', 'Controle de Estudos', '', "clickGrupo('controle')")}<button class="nav-arrow" title="${UI.ctlOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('controle')">${UI.ctlOpen ? '▴' : '▾'}</button></div>${UI.ctlOpen ? `<div class="nav-sub">${CTL_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'controle' && UI.tab.controle === k ? 'active' : ''}" onclick="goCtl('${k}')">${l}</button>`).join('')}</div>` : ''}${it('pre', '📚', 'Pré-edital')}<div class="nav-row">${it('pos', '🎯', 'Pós-edital', '', "clickGrupo('pos')")}<button class="nav-arrow" title="${UI.posOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('pos')">${UI.posOpen ? '▴' : '▾'}</button></div>${UI.posOpen ? `<div class="nav-sub">${POS_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'pos' && UI.tab.pos === k ? 'active' : ''}" onclick="goPos('${k}')">${l}</button>`).join('')}<button class="nav-item ${UI.page === 'finpos' ? 'active' : ''}" onclick="nav('finpos')">${S.fase === 'pos' ? '🏁 Finalizar Pós-edital' : '▶️ Iniciar Pós-edital'}</button></div>` : ''}
@@ -5761,7 +5761,7 @@ function remCiclo(m) {
   const sol = c.rows.some(r => normA(r.materia) === normA(m) && r.fase === 'Sólido');
   const go = () => { c.rows = c.rows.filter(r => r.materia !== m); c.removidas = c.removidas || []; if (!c.removidas.includes(m)) c.removidas.push(m); save(); render(); toast(`"${m}" retirada do Ciclo (horas, Diário e Desempenho preservados).`); };
   if (!sol) { go(); return; }
-  confirmar(`📘 <b>${esc(m)}</b> está em <b>Estudo Sólido</b>.<br><br>No método Estudo Total, matéria sólida <b>não sai do ciclo</b>: ela continua com menos tempo (o sistema já reduz o peso dela automaticamente) para você não esquecer o conteúdo.<br><br>Deseja retirar mesmo assim?`, go, 'Retirar mesmo assim', 'Matéria sólida');
+  confirmar(`📘 <b>${esc(m)}</b> está em <b>Estudo Sólido</b>.<br><br>Neste método, matéria sólida <b>não sai do ciclo</b>: ela continua com menos tempo (o sistema já reduz o peso dela automaticamente) para você não esquecer o conteúdo.<br><br>Deseja retirar mesmo assim?`, go, 'Retirar mesmo assim', 'Matéria sólida');
 }
 /* incidência: níveis distintos de contagem (maior → menor) → vermelho, laranja, amarelo, verde, branco */
 function corMat(m, n) {
@@ -5798,7 +5798,7 @@ function delCicloRow(i) {
   const c = S.controle.ciclo, r = c.rows[i]; if (!r) return;
   const sol = r.fase === 'Sólido';
   const msg = sol
-    ? `📘 <b>${esc(r.materia || 'Esta matéria')}</b> está em <b>Estudo Sólido</b>.<br><br>No método Estudo Total, matéria sólida <b>não sai do ciclo</b>: ela continua com menos tempo (o sistema já reduz o peso dela automaticamente) para você não esquecer o conteúdo.<br><br>Deseja retirar mesmo assim?`
+    ? `📘 <b>${esc(r.materia || 'Esta matéria')}</b> está em <b>Estudo Sólido</b>.<br><br>Neste método, matéria sólida <b>não sai do ciclo</b>: ela continua com menos tempo (o sistema já reduz o peso dela automaticamente) para você não esquecer o conteúdo.<br><br>Deseja retirar mesmo assim?`
     : `Tem certeza que deseja retirar <b>${esc(r.materia || 'esta linha')}</b> do Ciclo de Estudos? As horas dela continuam no Diário; você pode trazê-la de volta depois.`;
   confirmar(msg, () => {
     const m = r.materia; if (m && !(c.removidas || (c.removidas = [])).includes(m)) c.removidas.push(m); c.rows.splice(i, 1); save(); render(); toast('Matéria retirada do Ciclo.');
@@ -5893,7 +5893,7 @@ function drSave() { try { localStorage.setItem(DKEY, JSON.stringify(DR)); } catc
 /* ----- cronômetro (continua rodando ao trocar de menu ou recarregar a página) ----- */
 const tmMs = () => DR.t.acc + (DR.t.run ? Date.now() - DR.t.start : 0);
 const tmFmt = ms => { const s = Math.floor(ms / 1000); return pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60); };
-const TITLE_DEF = 'Controle de Estudos - ET';
+const TITLE_DEF = 'Controle de Estudos';
 function tmTick() {
   const f = tmFmt(tmMs()), d = $('tmDisp'), s = $('tmSide');
   if (d) d.textContent = f; if (s) s.textContent = '⏱ ' + f;
@@ -6073,7 +6073,7 @@ function pipOpenImpl() {
     const onP = cs.getPropertyValue('--on-primary').trim() || '#0b1120';
     const acc = cs.getPropertyValue('--accent').trim() || '#38bdf8';
     const doc = win.document;
-    doc.title = 'Cronômetro — ET';
+    doc.title = 'Cronômetro — Controle de Estudos';
     doc.head.innerHTML = `<style>*{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,-apple-system,sans-serif}body{background:${bg};color:${fg};height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:8px 12px;overflow:hidden;user-select:none}.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:${mut}}.mat{font-weight:600;color:${fg};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:205px}.mid{display:flex;align-items:center;justify-content:space-between;gap:10px}.tm{font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace;font-size:25px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.03em;line-height:1}.tm.run{color:${pri}}.btns{display:flex;align-items:center;gap:6px}button{border:1px solid rgba(148,163,184,.28);background:${card};color:${fg};border-radius:8px;padding:4px 9px;font-size:12px;font-weight:600;cursor:pointer}button.pri{background:${pri};color:${onP};border-color:transparent}.bar{height:3px;width:100%;border-radius:99px;background:rgba(148,163,184,.2);overflow:hidden}.bar i{display:block;height:100%;width:0%;background:linear-gradient(90deg,${pri},${acc});transition:width .35s ease}</style>`;
     doc.body.innerHTML = `<div class="top"><span class="mat" id="pm"></span><span id="ps"></span></div><div class="mid"><div class="tm" id="pt">00:00:00</div><div class="btns"><button type="button" class="pri" id="pb">▶</button><button type="button" id="pf" title="Voltar para o Modo Foco">⛶</button></div></div><div class="bar"><i id="pbar"></i></div>`;
     doc.getElementById('pb').addEventListener('click', () => focoToggleRun());
@@ -7641,7 +7641,7 @@ const GUIA = [
     ir: ['Ir para o Ciclo de Estudos', () => { UI.ctlOpen = true; UI.tab.controle = 'ciclo'; nav('controle'); }] },
   { k: 'horas', ico: '⏰', t: 'Defina quantas horas por semana você vai estudar', auto: () => num(S.controle.horas) > 0,
     porque: 'Com o total de horas semanais, o sistema sugere quanto tempo cada matéria merece (por dificuldade, extensão e fase).',
-    html: () => `<ol><li>No <b>Ciclo de Estudos</b>, preencha o campo <b>Horas brutas semanais</b> (seja realista: use o que você de fato consegue cumprir).</li><li>A coluna <b>Sugerido (h)</b> mostra a divisão automática. Se preferir outro valor, digite em <b>Definido (h)</b>.</li></ol><p class="gd-tip">Depois de algumas semanas, a aba <b>Diagnóstico ET</b> (em Desempenho) mostra automaticamente a sua perda de horas brutas para líquidas.</p>`,
+    html: () => `<ol><li>No <b>Ciclo de Estudos</b>, preencha o campo <b>Horas brutas semanais</b> (seja realista: use o que você de fato consegue cumprir).</li><li>A coluna <b>Sugerido (h)</b> mostra a divisão automática. Se preferir outro valor, digite em <b>Definido (h)</b>.</li></ol><p class="gd-tip">Depois de algumas semanas, a aba <b>Diagnóstico</b> (em Desempenho) mostra automaticamente a sua perda de horas brutas para líquidas.</p>`,
     ir: ['Ir definir as horas', () => { UI.ctlOpen = true; UI.tab.controle = 'ciclo'; nav('controle'); }] },
   { k: 'plano', ico: '🗓️', t: 'Conheça o Planejamento e a Roda do Ciclo', manual: true,
     porque: 'Aqui você enxerga o que estudar hoje e na semana, e define como alocar as matérias.',
@@ -7659,16 +7659,16 @@ const GUIA = [
     porque: 'Revisar na hora certa é o que transforma estudo em memória de longo prazo.',
     html: () => `<ul><li><b>Revisão Checkpoint:</b> em <b>Revisões</b>, a cada <b>4 aulas finalizadas</b> chega um checkpoint. Você revisa o bloco e lança acertos/erros por aula: o % é calculado sozinho.</li><li><b>Matéria finalizada:</b> quando terminar a teoria da matéria inteira, clique em <b>“Matéria finalizada”</b> dentro da matéria em <b>Revisões</b>. O status no Ciclo passa para Finalizada, e as últimas aulas que sobraram (menos de 4) ganham o último checkpoint.</li><li><b>Revisão Geral:</b> depois de fazer todos os checkpoints, as aulas ficam “Aguardando Revisão Geral”. Aí você revisa a matéria toda (dá para <b>agendar a data</b> e receber lembrete no dia).</li><li><b>Teoria ok → Estudo Sólido:</b> ao registrar a Revisão Geral, o Ciclo marca <b>Teoria ok</b> e oferece passar a matéria para <b>Estudo Sólido</b> (revisão contínua por questões).</li></ul>`,
     ir: ['Abrir Revisões', () => nav('checkpoint')] },
-  { k: 'acompanhe', ico: '📊', t: 'Acompanhe Desempenho, Constância e Diagnóstico ET', manual: true,
+  { k: 'acompanhe', ico: '📊', t: 'Acompanhe Desempenho, Constância e Diagnóstico', manual: true,
     porque: 'Dados regulares mostram onde você está forte, onde oscila e quando está pronto para fazer provas.',
     html: () => `<ul><li><b>Início:</b> resumo do dia, da semana, <b>corrente de estudos</b> (com 1 folga semanal), <b>Roda do Ciclo</b> e revisões pendentes.</li><li><b>Desempenho:</b> indicadores em <b>Orbes</b> no topo e <b>5 abas</b>:
       <ul><li><b>Visão Geral:</b> últimos 7 dias (horas e questões), constância em 14 semanas e destaques.</li>
       <li><b>Matérias e Assuntos:</b> ranking do pior para o melhor % de acerto.</li>
       <li><b>Evolução e Ritmo:</b> evolução nas últimas 12 semanas/meses e divisão do tempo.</li>
       <li><b>📦 Constância (Box Plot):</b> revela em quais matérias você é estável e em quais oscila demais.</li>
-      <li><b>🩺 Diagnóstico ET:</b> termômetro “Estou pronto para fazer provas?”, velocidade em PDF/vídeo, perda de horas brutas → líquidas, lacunas (&lt;70%) e motivo dos erros.</li></ul></li>
+      <li><b>🩺 Diagnóstico:</b> termômetro “Estou pronto para fazer provas?”, velocidade em PDF/vídeo, perda de horas brutas → líquidas, lacunas (&lt;70%) e motivo dos erros.</li></ul></li>
       <li><b>Evolução e rendimento</b> e <b>Diário</b> (em <b>Controle de Estudos</b>): ritmo em PDF/vídeo, horas por matéria e histórico editável com filtros.</li>
-      <li><b>Relatório de Matérias:</b> clique em uma matéria para abrir o painel individual dela, inclusive filtrando só o <b>Estudo Sólido</b>.</li></ul><p class="gd-tip">Analise seus dados com regularidade (pelo menos uma vez por mês), olhando também o Box Plot e o Diagnóstico ET.</p>`,
+      <li><b>Relatório de Matérias:</b> clique em uma matéria para abrir o painel individual dela, inclusive filtrando só o <b>Estudo Sólido</b>.</li></ul><p class="gd-tip">Analise seus dados com regularidade (pelo menos uma vez por mês), olhando também o Box Plot e o Diagnóstico.</p>`,
     ir: ['Abrir Desempenho', () => nav('desempenho')] },
   { k: 'raiox', ico: '🧭', t: 'Raio X de Editais/Tópicos e TEC (opcional)', auto: () => !!((S.raiox && S.raiox.editais && S.raiox.editais.length > 0) || (S.raiox && S.raiox.tec && S.raiox.tec.totalQ > 0)), pular: true,
     porque: 'Cruza suas ementas linha por linha, mostra o que você já viu ou ainda não viu e gera uma lista pronta de prioridades.',
@@ -7723,7 +7723,7 @@ function pageGuia() {
   <div class="head-actions" style="margin-top:10px;justify-content:space-between"><button class="btn-sec" ${i === 0 ? 'disabled' : ''} onclick="guiaSel(${i - 1})">‹ Anterior</button>${i < GUIA.length - 1 ? `<button class="btn-sec" onclick="guiaSel(${i + 1})">Próximo ›</button>` : `<button class="btn-primary" onclick="guiaFim()">🏁 Finalizar o Comece Aqui</button>`}</div></div></div></div>`;
 }
 /* ================= EXPORTAR para Excel / Google Sheets (.xlsx) =================
-   Gera arquivos com as mesmas abas e posições das planilhas do Estudo Total.
+   Gera arquivos com as mesmas abas e posições das planilhas do Controle de Estudos.
    Assim dá para abrir direto no Excel / Google Sheets, copiar as colunas para a sua cópia
    da planilha original, ou importar de volta aqui. */
 const xSerial = iso => { if (!iso) return null; const [y, m, d] = iso.split('-').map(Number); return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1899, 11, 30)) / 864e5); };
@@ -7754,7 +7754,7 @@ function xControle() {
   });
   /* 5. Lista de matérias */
   const lst = [['Matéria']].concat(uniqSorted(S.materias).map(m => [m]));
-  return { file: 'Controle Estudo Total.xlsx', sheets: [
+  return { file: 'Controle de Estudos.xlsx', sheets: [
     { n: '1. Seleção de matérias', aoa: sel, w: [22, 22, 22, 22, 22] },
     { n: '2. Ciclo de Estudos', aoa: cic, w: [34, 16, 12, 10, 10, 18, 14, 20, 20] },
     { n: '3. Diário', aoa: dia, fmt: [{ c: 5, from: 1, z: 'dd/mm/yyyy' }], w: [28, 8, 18, 14, 14, 12, 16] },
@@ -7763,7 +7763,7 @@ function xControle() {
 function xPre() {
   const used = new Set(); const sheets = S.pre.disc.map(d => xDiscSheet(d, used));
   if (!sheets.length) throw new Error('Não há matérias na planilha Pré-edital para exportar.');
-  return { file: 'Planilha de Estudo Total - Pré-edital.xlsx', sheets };
+  return { file: 'Planilha - Pré-edital.xlsx', sheets };
 }
 function xPos() {
   const P = S.pos, E = P.edital, used = new Set(['1. edital', '2. estimativa de tempo']);
@@ -7783,7 +7783,7 @@ function xPos() {
   es[13][0] = 'TEMPO DISPONÍVEL'; [['Quantidade de semanas disponíveis', D.semanas], ['Carga horária realista (média semanal)', D.realista], ['Carga horária otimista (média semanal)', D.otimista]].forEach(([l, v], i) => { es[14 + i][0] = l; es[14 + i][1] = xNum(v); });
   const sheets = [{ n: '1. Edital', aoa: ed, w: [18, 8, 22, 22, 8, 8, 8, 24, 12, 4, 4, 30, 12, 12, 8, 8, 8, 12, 10, 4, 4, 14, 18, 14] }, { n: '2. Estimativa de Tempo', aoa: es, w: [40, 12, 4, 40, 12] }];
   P.disc.forEach(d => sheets.push(xDiscSheet(d, used)));
-  return { file: 'Planilha de Estudo Total - Pós-edital.xlsx', sheets };
+  return { file: 'Planilha - Pós-edital.xlsx', sheets };
 }
 function xlsxExport(kind) {
   let spec; try { spec = { controle: xControle, pre: xPre, pos: xPos }[kind](); } catch (e) { toast(e.message || 'Não foi possível exportar.'); return; }
@@ -7801,9 +7801,9 @@ const xGrids = spec => Object.fromEntries(spec.sheets.map(s => [s.n, s.aoa]));
 
 function pageExportar() {
   const c = (ico, t, k, txt) => `<div class="imp-card"><h3>${ico} ${t}</h3><p class="hint" style="margin:0 0 10px">${txt}</p><button class="btn-primary" onclick="xlsxExport('${k}')">⬇️ Exportar (.xlsx)</button></div>`;
-  return `<div class="container">${head('Exportar planilhas', 'Leve seus dados para o Excel ou Google Sheets no formato do Estudo Total.', '', 'exportar')}
+  return `<div class="container">${head('Exportar planilhas', 'Leve seus dados para o Excel ou Google Sheets no formato padrão de planilhas.', '', 'exportar')}
   ${typeof XLSX === 'undefined' ? '<div class="aviso-ciclo">⚠️ A biblioteca de Excel não carregou. Conecte-se à internet e recarregue a página.</div>' : ''}
-  <div class="imp-grid">${c('🔁', 'Controle Estudo Total', 'controle', 'Seleção de matérias (editais), Ciclo de Estudos, Diário e Lista de matérias.')}${c('📚', 'Pré-edital', 'pre', 'Uma aba por matéria: aulas, situação e % de acerto (1ª resolução, checkpoint e revisão geral).')}${c('🎯', 'Pós-edital', 'pos', '1. Edital, 2. Estimativa de Tempo e uma aba por matéria.')}</div>
+  <div class="imp-grid">${c('🔁', 'Controle de Estudos', 'controle', 'Seleção de matérias (editais), Ciclo de Estudos, Diário e Lista de matérias.')}${c('📚', 'Pré-edital', 'pre', 'Uma aba por matéria: aulas, situação e % de acerto (1ª resolução, checkpoint e revisão geral).')}${c('🎯', 'Pós-edital', 'pos', '1. Edital, 2. Estimativa de Tempo e uma aba por matéria.')}</div>
   <div class="card"><h3>💾 Backup completo</h3><p class="hint-p">O backup completo (.json), que guarda tudo, e a opção de zerar os dados ficam em <a href="#" onclick="nav('backup');return false" style="color:var(--accent)"><b>Backup e dados</b></a>.</p></div></div>`;
 }
 
@@ -7956,7 +7956,7 @@ async function syCreate(obj) {
   return (await syApi(`${DRV_UP}?uploadType=multipart&fields=id,modifiedTime`, { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + b }, body })).json();
 }
 async function syUpdate(id, obj) { return (await syApi(`${DRV_UP}/${id}?uploadType=media&fields=id,modifiedTime`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) })).json(); }
-function syValida(R) { if (!R || R.app !== 'estudo-total' || !R.estado || typeof R.estado !== 'object' || !Array.isArray(R.estado.diario)) throw { code: 'formato', msg: 'O arquivo na nuvem não é do Estudo Total ou está corrompido. Nada foi alterado.' }; }
+function syValida(R) { if (!R || R.app !== 'estudo-total' || !R.estado || typeof R.estado !== 'object' || !Array.isArray(R.estado.diario)) throw { code: 'formato', msg: 'O arquivo na nuvem não é desta plataforma ou está corrompido. Nada foi alterado.' }; }
 
 /* ---------- sincronizar ---------- */
 function syStatus(s, m) { SY.status = s; SY.msg = m || ''; try { renderSidebar(); if (UI.page === 'sync') render(); } catch (e) { } }
@@ -8107,10 +8107,10 @@ function pageAviso() {
   <div class="av-hero"><b>LEIA TUDO que está escrito nesta ferramenta.</b> Cada página tem caixas de explicação, textos de ajuda e botões <b>?</b>. Só lendo com calma você entende como tudo funciona e cria familiaridade com o uso. Quem pula a leitura costuma usar errado e perder dados.</div>
 
   <div class="card av-card"><h3>1. Sobre esta plataforma</h3>
-  <p>O <b>Controle de Estudos - ET</b> é uma plataforma <b>independente</b> de organização e acompanhamento de estudos para concursos públicos, reunindo ciclo, planejamento, revisões, desempenho, raio X de editais e simulados em um só lugar.</p>
+  <p>O <b>Controle de Estudos</b> é uma plataforma <b>independente</b> de organização e acompanhamento de estudos para concursos públicos, reunindo ciclo, planejamento, revisões, desempenho, raio X de editais e simulados em um só lugar.</p>
   <ul><li>A plataforma <b>não possui vínculo oficial</b> com cursos preparatórios, professores ou equipes externas.</li>
   <li>Nenhum curso ou terceiro <b>tem responsabilidade</b>, presta suporte ou pode ser cobrado sobre esta ferramenta (erros de cálculo, perda de dados, falhas etc.).</li>
-  <li>Qualquer dúvida sobre o uso do site deve ser consultada nos botões <b>?</b> ou no assistente <b>Guia ET</b> dentro da própria plataforma.</li></ul></div>
+  <li>Qualquer dúvida sobre o uso do site deve ser consultada nos botões <b>?</b> ou no assistente <b>Guia</b> dentro da própria plataforma.</li></ul></div>
 
   <div class="card av-card"><h3>2. O que esta ferramenta NÃO é</h3>
   <ul><li><b>NÃO é um curso.</b> Não substitui aulas, materiais didáticos ou acompanhamento especializado.</li>
@@ -12072,7 +12072,7 @@ function iaOpenConfig(backFn) {
     ${IA_DISCLAIMER}
     <div class="ia-sec">
       <h4>☁️ Opção recomendada: Cloudflare Worker (para todos os usuários)</h4>
-      <div class="form-group" style="margin-bottom:8px"><label>URL do Worker (ex: https://et-ia.seunome.workers.dev)</label>
+      <div class="form-group" style="margin-bottom:8px"><label>URL do Worker (ex: https://meu-worker.seunome.workers.dev)</label>
         <input id="iaCfgUrl" class="cell" placeholder="https://..." value="${esc(c.url)}"></div>
       <div style="font-size:.76rem;color:var(--text-muted)">Sua chave <code>GEMINI_API_KEY</code> fica protegida em segredo na Cloudflare — nunca no GitHub. Veja o passo a passo em <code>DEPLOY_IA_CLOUDFLARE.md</code>.</div>
     </div>
@@ -12131,7 +12131,7 @@ function iaDirectBuild(action, payload) {
     return { sys, parts: [{ text: JSON.stringify((payload && payload.bi) || {}) }], temp: 0.25 };
   }
   if (action === 'help_chat') {
-    const sys = 'Você é o Guia ET, assistente de suporte da plataforma independente Controle de Estudos - ET. Responda em português brasileiro claro e direto usando o contexto enviado. Responda SOMENTE JSON: { "resposta": "string", "acao": { "rotulo": "string", "page": "string", "tab": "string" } | null, "sugestoes": ["string"] }.';
+    const sys = 'Você é o Guia, assistente de suporte da plataforma independente Controle de Estudos. Responda em português brasileiro claro e direto usando o contexto enviado. Responda SOMENTE JSON: { "resposta": "string", "acao": { "rotulo": "string", "page": "string", "tab": "string" } | null, "sugestoes": ["string"] }.';
     return { sys, parts: [{ text: JSON.stringify(payload || {}) }], temp: 0.25 };
   }
   const sys = 'Tutor estratégico de concursos. Suas dicas são apenas sugestões; o aluno personaliza livremente. Responda SOMENTE JSON: { "resumo": "string", "prioridades": [ { "materia": "string", "acao": "string", "porque": "string" } ], "alertas": ["string"], "semana": ["string"] }.';
@@ -13717,7 +13717,7 @@ function pageSimulados() {
     `}`;
 }
 
-/* ================= GUIA ET (ASSISTENTE DE IA DA PLATAFORMA) ================= */
+/* ================= GUIA (ASSISTENTE DE IA DA PLATAFORMA) ================= */
 const GUIA_CHAT_KEY = 'et_guia_chat_v1';
 const GUIA_CHAT_QUICK = [
   'Onde está meu último registro?',
@@ -13788,7 +13788,7 @@ function guiaBotRender() {
   const box = document.getElementById('guiaMsgs');
   if (!box) return;
   if (!GUIA_BOT.msgs.length && !GUIA_BOT.busy) {
-    box.innerHTML = `<div class="guia-msg bot"><p>Olá! Eu sou o <b>Guia ET</b>.</p><p>Posso explicar onde encontrar qualquer recurso, localizar seus registros salvos ou checar por que algo não apareceu (ex.: Revisão Checkpoint).</p><div class="guia-chips">${GUIA_CHAT_QUICK.map(q => `<button type="button" class="guia-chip" onclick="guiaBotAsk('${esc(q)}')">${esc(q)}</button>`).join('')}</div></div>`;
+    box.innerHTML = `<div class="guia-msg bot"><p>Olá! Eu sou o <b>Guia</b>.</p><p>Posso explicar onde encontrar qualquer recurso, localizar seus registros salvos ou checar por que algo não apareceu (ex.: Revisão Checkpoint).</p><div class="guia-chips">${GUIA_CHAT_QUICK.map(q => `<button type="button" class="guia-chip" onclick="guiaBotAsk('${esc(q)}')">${esc(q)}</button>`).join('')}</div></div>`;
     return;
   }
   const msgsHtml = GUIA_BOT.msgs.map(m => {
@@ -13865,7 +13865,7 @@ const guiaBotSendAsync = async (text) => {
     const sugestoes = Array.isArray(res && res.sugestoes) ? res.sugestoes.slice(0, 2) : [];
     GUIA_BOT.msgs.push({ role: 'bot', text: respTxt, acao, sugestoes });
   } catch (err) {
-    GUIA_BOT.msgs.push({ role: 'bot', text: '❌ ' + ((err && err.message) ? err.message : 'Erro ao consultar o Guia ET.'), acao: null, sugestoes: [] });
+    GUIA_BOT.msgs.push({ role: 'bot', text: '❌ ' + ((err && err.message) ? err.message : 'Erro ao consultar o Guia.'), acao: null, sugestoes: [] });
   } finally {
     GUIA_BOT.busy = false;
     if (btn) btn.disabled = false;
