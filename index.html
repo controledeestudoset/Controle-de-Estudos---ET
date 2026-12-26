@@ -1510,7 +1510,7 @@ function newState() {
     pre: { disc: [] },
     pos: {
       preparando: false,
-      edital: { nome: '', prova: '', minimos: '', minimoQtd: '', discursivas: '', discMaterias: '', estrutura: '', horas: '', inicio: '', tipoProva: 'ME', penalidade: '1', discModo: 'especificas', discPontos: '', minP1: '', minP2: '', minP3: '', minGeral: '', minDisc: '', ementas: {}, rows: [] },
+      edital: { nome: '', prova: '', minimos: '', minimoQtd: '', discursivas: '', discMaterias: '', estrutura: '', horas: '', inicio: '', banca: '', tipoProva: 'ME', penalidade: '1', discModo: 'especificas', discPontos: '', minP1: '', minP2: '', minP3: '', minGeral: '', minDisc: '', ementas: {}, rows: [] },
       est: {
         real: { pag: '', min: '', pagH: '', minH: '', horasSem: '' },
         aprox: { aulasPdf: '', aulasVid: '', pagAula: '', minAula: '', pagH: '', minH: '', horasSem: '' },
@@ -1528,23 +1528,46 @@ function newState() {
       tecMap: {},
       aulaSumarios: {}
     },
-    simulados: {}
+    simulados: {},
+    central: {}
   };
 }
 let S = newState();
 let storageOk = true;
 function load() {
-  try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) { S = normalize(JSON.parse(raw)); kjInit(); return; }
-  } catch (e) { storageOk = false; }
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); } catch (e) { storageOk = false; }
+  if (raw) {
+    try { const o = normalize(JSON.parse(raw)); if (!Array.isArray(o.diario)) throw new Error('diario'); S = o; kjInit(); return; }
+    catch (e) { corrGuardar(raw); }
+  }
   S = newState(); kjInit();
+}
+/* ----- dados ilegíveis: o texto original é guardado à parte, para o estado vazio nunca ser gravado por cima dele ----- */
+const CORR_KEY = 'et_corrompido'; /* mais curta que KEY: ao mover, o texto sempre cabe no mesmo espaço */
+let CORR_MEM = ''; /* último recurso, se nem a cópia puder ser gravada */
+function corrChaves() { const r = []; try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^et_corrompido\d*$/.test(k)) r.push(k); } } catch (e) { } return r.sort(); }
+function corrGuardar(raw) {
+  const usadas = corrChaves(); let k = CORR_KEY; for (let n = 2; usadas.includes(k); n++) k = CORR_KEY + n;
+  try { localStorage.removeItem(KEY); localStorage.setItem(k, raw); }
+  catch (e) { CORR_MEM = raw; try { localStorage.setItem(KEY, raw); } catch (_) { } }
+}
+function corrBanner() {
+  if (!CORR_MEM && !corrChaves().length) return '';
+  return `<div class="av-bar"><span>⚠️ <b>Não foi possível ler os dados salvos neste navegador.</b> O programa abriu vazio, mas ${CORR_MEM ? 'o conteúdo original ainda está na memória: <b>baixe-o agora, antes de fechar a página</b>' : 'o conteúdo original foi guardado à parte'}. Para recuperar seus estudos, restaure um backup (.json) ou conecte a sincronização, se você a usava.</span><span class="gb-a"><button class="btn-primary" onclick="corrBaixar()">⬇️ Baixar original</button> <button class="btn-sec" onclick="nav('backup')">Restaurar backup</button> <button class="btn-sec" onclick="corrDescartar()">Descartar</button></span></div>`;
+}
+function corrBaixar() {
+  const l = corrChaves().map(k => localStorage.getItem(k)); if (CORR_MEM) l.push(CORR_MEM);
+  l.forEach((t, i) => { const a = document.createElement('a'), u = URL.createObjectURL(new Blob([t], { type: 'text/plain' })); a.href = u; a.download = 'controle-de-estudos-dados-ilegiveis-' + todayISO() + (i ? '-' + (i + 1) : '') + '.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 2000); });
+}
+function corrDescartar() {
+  confirmar('Apagar a cópia dos dados que não puderam ser lidos?<br><br>Faça isso só depois de recuperar seus estudos ou de baixar o arquivo. <b>Não dá para desfazer.</b>', () => { corrChaves().forEach(k => { try { localStorage.removeItem(k); } catch (e) { } }); CORR_MEM = ''; render(); }, 'Apagar cópia');
 }
 /* ----- controle de mudanças (base da sincronização): guarda uma "impressão" de cada bloco do estado ----- */
 const SYNC_SKIP = ['upd', 'updK', 'sync', 'v'];
 let KJ = {};
 /* blocos de 2º nível: duas pessoas mexendo em partes diferentes de "controle", "plan"... não se atropelam */
-const SPLIT = ['controle', 'plan', 'pos', 'pre', 'guia', 'plano', 'raiox', 'simulados'];
+const SPLIT = ['controle', 'plan', 'pos', 'pre', 'guia', 'plano', 'raiox', 'simulados', 'central'];
 function kjEach(st, fn) { for (const k in st) { if (SYNC_SKIP.includes(k)) continue; const v = st[k]; if (SPLIT.includes(k) && v && typeof v === 'object' && !Array.isArray(v)) { for (const c in v) fn(k + '.' + c, v[c]); } else fn(k, v); } }
 function kjInit() { KJ = {}; try { kjEach(S, (p, v) => { KJ[p] = JSON.stringify(v); }); } catch (e) { } }
 const hashStr = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
@@ -3968,6 +3991,7 @@ function posEdital() {
       <div class="form-group"><label>Início do pós-edital</label>${IN('pos.edital.inicio', { type: 'date' })}</div>
       <div class="form-group"><label>Data da prova</label>${IN('pos.edital.prova', { type: 'date' })}</div>
       <div class="form-group"><label>Tipo da Prova Objetiva</label><div class="pos-yn"><button type="button" class="${e.tipoProva !== 'CE' ? 'on' : ''}" onclick="posAttSet('pos.edital.tipoProva','ME')">Múltipla Escolha</button><button type="button" class="${e.tipoProva === 'CE' ? 'on' : ''}" onclick="posAttSet('pos.edital.tipoProva','CE')">Certo / Errado</button></div></div>
+      <div class="form-group"><label>Banca</label>${SEL('pos.edital.banca', ['Cebraspe', 'FGV', 'FCC', 'Vunesp', 'Outra'])}</div>
     </div>
   </div>`;
 
@@ -5579,7 +5603,7 @@ function renderSidebar() {
   <div class="nav-section">Planilhas</div>
   <div class="nav-row">${it('controle', '🔁', 'Controle de Estudos', '', "clickGrupo('controle')")}<button class="nav-arrow" title="${UI.ctlOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('controle')">${UI.ctlOpen ? '▴' : '▾'}</button></div>${UI.ctlOpen ? `<div class="nav-sub">${CTL_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'controle' && UI.tab.controle === k ? 'active' : ''}" onclick="goCtl('${k}')">${l}</button>`).join('')}</div>` : ''}${it('pre', '📚', 'Pré-edital')}<div class="nav-row">${it('pos', '🎯', 'Pós-edital', '', "clickGrupo('pos')")}<button class="nav-arrow" title="${UI.posOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleGrupo('pos')">${UI.posOpen ? '▴' : '▾'}</button></div>${UI.posOpen ? `<div class="nav-sub">${POS_TABS.map(([k, l]) => `<button class="nav-item ${UI.page === 'pos' && UI.tab.pos === k ? 'active' : ''}" onclick="goPos('${k}')">${l}</button>`).join('')}<button class="nav-item ${UI.page === 'finpos' ? 'active' : ''}" onclick="nav('finpos')">${S.fase === 'pos' ? '🏁 Finalizar Pós-edital' : '▶️ Iniciar Pós-edital'}</button></div>` : ''}
   <div class="nav-section">Ferramentas e Simulados</div>
-  ${it('raiox', '🧭', 'Raio X de Editais/Tópicos')}${it('simulados', '📝', 'Simulados')}
+  ${it('raiox', '🧭', 'Raio X de Editais/Tópicos')}${PAGES.central ? it('central', '📚', 'Central de Estudos', ceHoje() ? `<span class="nav-badge warn">${ceHoje()}</span>` : '') : ''}${it('simulados', '📝', 'Simulados')}
   <div class="side-bottom">${S.guia.fim ? '' : guiaBtn()}
   <div class="nav-row"><button class="nav-item ${['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(UI.page) ? 'active' : ''}" onclick="toggleCfg()"><span class="ico">⚙️</span><span class="lbl">Dados e aparência</span></button><button class="nav-arrow" title="${UI.cfgOpen ? 'Recolher' : 'Expandir'} submenus" onclick="toggleCfg()">${UI.cfgOpen ? '▴' : '▾'}</button></div>${UI.cfgOpen ? `<div class="nav-sub">${SYNC_BLOQ ? `<button class="nav-item nav-off" onclick="toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.')" title="Em preparação"><span class="ico">☁️</span><span class="lbl">Sincronizar</span><span class="nav-badge">EM BREVE</span></button>` : it('sync', '☁️', 'Sincronizar', S.sync.on ? `<span class="nav-badge ${SY.status === 'ok' ? 'okb' : 'warn'}" title="${esc(SY.msg || 'Google Drive')}">${syRotulo()}</span>` : '')}${it('impexp', '🔄', 'Importar / Exportar', '', "nav('impexp')")}${it('backup', '💾', 'Backup e dados')}<button class="nav-item" onclick="pedirTrocaChave()"><span class="ico">🔑</span><span class="lbl">Chave de Acesso</span></button>${instrGrupo()}${it('tema', '🎨', 'Temas')}</div>` : ''}
   <div class="side-foot"><div class="lbl-sm" style="padding-left:4px">Fase atual <span class="qm" data-tip="Aqui você diz em que momento está:
@@ -5598,7 +5622,7 @@ function render() {
   renderSidebar();
   $('dlMyMat').innerHTML = minhasMaterias().map(m => `<option value="${esc(m)}">`).join('');
   $('dlMat').innerHTML = uniqSorted(S.materias).map(m => `<option value="${esc(m)}">`).join('');
-  $('main').innerHTML = `<div class="topbar"><button class="hamb" onclick="document.body.classList.toggle('menu-open')">☰</button><b>${esc(S.plano.nome) || 'Meu Plano de Estudos'}</b></div>` + avBanner() + guiaBanner() + PAGES[UI.page]();
+  $('main').innerHTML = `<div class="topbar"><button class="hamb" onclick="document.body.classList.toggle('menu-open')">☰</button><b>${esc(S.plano.nome) || 'Meu Plano de Estudos'}</b></div>` + corrBanner() + avBanner() + guiaBanner() + PAGES[UI.page]();
   if (UI.page === 'estudo') drHintUpdate();
   if (UI.page === 'plano' && $('mtTipo')) plMetaPrev();
   const ngActive = (UI.page === 'controle' && UI.tab.controle === 'selecao' && UI.selView === 'grafo')
@@ -7867,6 +7891,11 @@ function syMerge(L, R) {
     if (p === 'diario' || p === 'delD') return;
     if (fr[p] !== undefined && ((rk[p] || 0) > (lk[p] || 0) || fl[p] === undefined)) sySetPath(out, p, clone(fr[p]));
   });
+  /* Central de Estudos: junta item a item (vale a resposta/revisão mais recente de cada questão ou card) */
+  Object.keys(R.central || {}).forEach(a => {
+    const x = (L.central || {})[a], y = R.central[a], z = (out.central || {})[a]; if (a === 'cfg' || !x || !z) return;
+    ['q', 'c'].forEach(g => { z[g] = clone(x[g] || {}); Object.keys(y[g] || {}).forEach(k => { if (!z[g][k] || (y[g][k].t || 0) > (z[g][k].t || 0)) z[g][k] = clone(y[g][k]); }); });
+  });
   const del = new Set((L.delD || []).concat(R.delD || [])), byId = new Map(), rest = [];
   const preferR = (rk.diario || 0) > (lk.diario || 0);
   (L.diario || []).forEach(e => { if (e.id) byId.set(e.id, e); else rest.push(e); });
@@ -7877,7 +7906,7 @@ function syMerge(L, R) {
   out.upd = Math.max(L.upd || 0, R.upd || 0);
   return out;
 }
-const syVazio = s => !(s.diario && s.diario.length) && !(s.controle && s.controle.ciclo && s.controle.ciclo.rows.length) && !(s.pre.disc.length) && !(s.pos.disc.length) && !(s.pos.edital.rows.length) && !(s.raiox && ((s.raiox.editais && s.raiox.editais.length) || (s.raiox.tec && s.raiox.tec.materias && s.raiox.tec.materias.length))) && !(s.simulados && Object.keys(s.simulados).length);
+const syVazio = s => !(s.diario && s.diario.length) && !(s.controle && s.controle.ciclo && s.controle.ciclo.rows.length) && !(s.pre.disc.length) && !(s.pos.disc.length) && !(s.pos.edital.rows.length) && !(s.raiox && ((s.raiox.editais && s.raiox.editais.length) || (s.raiox.tec && s.raiox.tec.materias && s.raiox.tec.materias.length))) && !(s.simulados && Object.keys(s.simulados).length) && !(s.central && Object.keys(s.central).length);
 
 /* ---------- troca do estado local por outro (sem marcar como "alterado") ---------- */
 function syAplicar(novo, snapshot) {
@@ -7970,18 +7999,20 @@ async function syncNow(interativo) {
     const off = () => { if (!S.sync.on) throw { code: 'off' }; };
     await syToken(interativo); off();
     const sy = S.sync; let mudou = false; let f = await syFind(); off();
+    /* updEnv = versão que de fato subiu: o que for registrado DURANTE o envio continua pendente e sobe na próxima rodada */
     if (!f) {
-      const o = await syCreate(syPayload()); sy.fileId = o.id; sy.baseMod = o.modifiedTime; sy.baseUpd = S.upd; syLog('arquivo criado na nuvem');
+      const updEnv = S.upd, o = await syCreate(syPayload()); sy.fileId = o.id; sy.baseMod = o.modifiedTime; sy.baseUpd = updEnv; syLog('arquivo criado na nuvem');
     } else {
-      const primeira = f.id !== sy.fileId, remotoMudou = primeira || f.modifiedTime !== sy.baseMod, sujo = primeira ? !syVazio(S) : S.upd !== sy.baseUpd;
+      const primeira = f.id !== sy.fileId, remotoMudou = primeira || f.modifiedTime !== sy.baseMod; let sujo = primeira ? !syVazio(S) : S.upd !== sy.baseUpd;
       if (!remotoMudou && !sujo) { syLog('nada a sincronizar'); }
-      else if (!remotoMudou) { const o = await syUpdate(f.id, syPayload()); sy.baseMod = o.modifiedTime; sy.baseUpd = S.upd; syLog('alterações enviadas'); }
+      else if (!remotoMudou) { const updEnv = S.upd, o = await syUpdate(f.id, syPayload()); sy.baseMod = o.modifiedTime; sy.baseUpd = updEnv; syLog('alterações enviadas'); }
       else {
         const R = await syGet(f.id); off(); syValida(R); const RE = normalize(clone(R.estado)); ensureIdsDe(RE);
+        sujo = primeira ? !syVazio(S) : S.upd !== sy.baseUpd; /* confere de novo: pode ter havido registro DURANTE o download */
         if (syVazio(S) && f.id !== sy.fileId) { syAplicar(RE, false); sy.fileId = f.id; sy.baseMod = f.modifiedTime; sy.baseUpd = S.upd = RE.upd; mudou = true; syLog('dados baixados da nuvem'); }
         else if (primeira && !syVazio(S) && !syVazio(RE)) { SY.ask = { f, R: RE }; syLog('aguardando escolha na 1ª sincronização'); syStatus('ask', 'Este aparelho e a nuvem já têm dados. Escolha abaixo como continuar.'); if (UI.page !== 'sync') toast('☁️ Este aparelho e a nuvem já têm dados. Escolha como juntar.', 'Escolher', () => nav('sync')); return; }
         else if (!sujo) { syAplicar(RE, false); sy.fileId = f.id; sy.baseMod = f.modifiedTime; sy.baseUpd = S.upd = RE.upd; mudou = true; syLog('dados novos baixados'); }
-        else { const m = syMerge(clone(Object.assign({}, S, { sync: undefined })), RE); m.upd = Date.now(); syAplicar(m, true); sy.merge = Date.now(); mudou = true; const o = await syUpdate(f.id, syPayload()); sy.fileId = f.id; sy.baseMod = o.modifiedTime; sy.baseUpd = S.upd; syLog('dados dos dois aparelhos juntados'); }
+        else { const m = syMerge(clone(Object.assign({}, S, { sync: undefined })), RE); m.upd = Date.now(); syAplicar(m, true); sy.merge = Date.now(); mudou = true; const updEnv = S.upd, o = await syUpdate(f.id, syPayload()); sy.fileId = f.id; sy.baseMod = o.modifiedTime; sy.baseUpd = updEnv; syLog('dados dos dois aparelhos juntados'); }
       }
     }
     sy.last = Date.now(); sy.erro = ''; syLimpaSnap(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
@@ -8009,9 +8040,9 @@ async function syEscolher(modo) {
     if (modo === 'juntar') { const m = syMerge(clone(Object.assign({}, S, { sync: undefined })), a.R); syAplicar(m, true); }
     else if (modo === 'nuvem') { syAplicar(a.R, true); }
     else { kjInit(); S.updK = Object.assign({}, S.updK); Object.keys(KJ).forEach(k => { S.updK[k] = now; }); }
-    S.upd = now; const o = await syUpdate(a.f.id, syPayload()); sy.fileId = a.f.id; sy.baseMod = o.modifiedTime; sy.baseUpd = S.upd; sy.last = Date.now(); sy.erro = '';
+    S.upd = now; const o = await syUpdate(a.f.id, syPayload()); sy.fileId = a.f.id; sy.baseMod = o.modifiedTime; sy.baseUpd = now; sy.last = Date.now(); sy.erro = '';
     try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { }
-    syLog('primeira ligação: ' + modo); SY.busy = false; syStatus('ok', ''); syRender(); render(); toast('Sincronização ativada.');
+    syLog('primeira ligação: ' + modo); SY.busy = false; syStatus('ok', ''); syRender(); render(); toast('Sincronização ativada.'); if (S.upd !== sy.baseUpd) syAgenda();
   } catch (e) { SY.busy = false; SY.ask = a; syStatus('err', e && e.msg || 'Falha ao sincronizar.'); }
 }
 function syConectar() {
@@ -12308,7 +12339,8 @@ function iaApplyEditalImport() {
     if (rep) e.rows = [];
     if (!e.nome || rep) e.nome = nm;
     if (!e.horas && d.carga > 0) e.horas = d.carga;
-    if (d.tipoObj === 'Certo / Errado' || d.tipoObj === 'Múltipla Escolha') e.tipoObj = d.tipoObj;
+    if (d.tipoObj === 'Certo / Errado') e.tipoProva = 'CE'; else if (d.tipoObj === 'Múltipla Escolha') e.tipoProva = 'ME';
+    if (bn && typeof ceBancaNorm === 'function') e.banca = ceBancaNorm(bn) || 'Outra';
     if (d.discursiva != null) e.discursivas = d.discursiva ? 'Sim' : 'Não';
     if (d.discPontos > 0) e.discPontos = d.discPontos;
     if (!e.ementas) e.ementas = {};
@@ -12530,6 +12562,7 @@ const SIM_CATALOG = [
     id: 'lte',
     key: 'lte-al-simulado-v1',
     title: 'LTE Alagoas · ICMS e PAT',
+    arquivado: true,
     badge: 'Legislação',
     sub: 'Lei 5.900/1996 (ICMS/AL) + Lei 6.771/2006 (PAT/AL) · Padrão Cebraspe',
     mode: 'lte',
@@ -13562,7 +13595,7 @@ function pageSimulados() {
         </div>
       </div>
       <div class="sim-grid">
-        ${SIM_CATALOG.map(s => {
+        ${SIM_CATALOG.filter(s => !s.arquivado || UI.simArq).map(s => {
           const R = simLoadRounds(s), fav = simLoadFav(s), lastR = R[R.length - 1];
           const ks = simRoundStats(s, lastR);
           const pctProg = ks.tot ? Math.round(100 * ks.n / ks.tot) : 0;
@@ -13592,7 +13625,8 @@ function pageSimulados() {
             </div>
           </div>`;
         }).join('')}
-      </div>`;
+      </div>
+      <button type="button" class="btn-sec btn-sm" style="margin-top:14px" onclick="UI.simArq=!UI.simArq;render()">${UI.simArq ? 'Ocultar arquivados' : 'Mostrar arquivados (' + SIM_CATALOG.filter(s => s.arquivado).length + ')'}</button>`;
   }
 
   const R = simLoadRounds(sim), fav = simLoadFav(sim);
@@ -13725,7 +13759,7 @@ const GUIA_CHAT_QUICK = [
   'Como pausar uma matéria sem perder dados?',
   'Como sincronizar em outro aparelho?'
 ];
-const GUIA_VALID_PAGES = ['inicio', 'estudo', 'plano', 'checkpoint', 'desempenho', 'relatorio', 'raiox', 'simulados', 'controle', 'pre', 'pos', 'sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'];
+const GUIA_VALID_PAGES = ['inicio', 'estudo', 'plano', 'checkpoint', 'desempenho', 'relatorio', 'raiox', 'central', 'simulados', 'controle', 'pre', 'pos', 'sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'];
 let GUIA_BOT = { open: false, busy: false, msgs: [] };
 
 function guiaBotLoad() {
@@ -13880,4 +13914,6 @@ function guiaBotSend() {
 if (typeof checkAcessoLiberado === 'function' && checkAcessoLiberado()) {
   try { guiaBotLoad(); guiaBotSyncVis(true); } catch (e) { }
 }
-</script></body></html>
+</script>
+<script src="central/indice.js?v=1"></script>
+<script src="central/central.js?v=1"></script></body></html>
