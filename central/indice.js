@@ -2,6 +2,6 @@
    Para incluir um assunto: crie central/<id>.js e acrescente uma linha. Ao editar um conteúdo, aumente o "v" dele (evita versão antiga no navegador). */
 const CENTRAL_INDICE = [
   { nome: 'Direito Constitucional', ico: '⚖️', topicos: [
-    { id: 'const-remedios', titulo: 'Remédios Constitucionais', sub: 'HC, HD, MS, MI e ação popular (art. 5º)', v: 4, nq: 24, bancas: ['Cebraspe', 'FGV', 'FCC'] }
+    { id: 'const-remedios', titulo: 'Remédios Constitucionais', sub: 'HC, HD, MS, MI e ação popular (art. 5º)', v: 5, nq: 24, bancas: ['Cebraspe', 'FGV', 'FCC'] }
   ] }
 ];

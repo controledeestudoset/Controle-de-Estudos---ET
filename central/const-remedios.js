@@ -61,7 +61,7 @@ centralAdd({
       </tbody></table></div>` }
   ],
   /* bizus e jogos seguem a MESMA ORDEM dos blocos do resumo (1º bizu = 1º bloco…). '' = bloco sem bizu.
-     Jogos (id fixo): 'liga' = levar a peça certa até cada item; 'separa' = escolher a coluna de cada item; r = posição da resposta em op.
+     Jogos (id fixo): 'liga' = escolher entre várias respostas; 'separa' = escolher a coluna de cada item; r = posição da resposta em op.
      'caca' = tocar na palavra errada da frase, marcada entre [colchetes]; c = o correto. e = explicação. */
   bizus: [
     '<b>H é de graça:</b> <b>H</b>C e <b>H</b>D são gratuitos. Os outros não entram nessa regra.',
@@ -74,7 +74,7 @@ centralAdd({
     ''
   ],
   jogos: [
-    { id: 'cr-j1', tipo: 'liga', t: 'Leve cada remédio até o que ele protege', op: ['Habeas corpus', 'Habeas data', 'Mandado de segurança', 'Mandado de injunção', 'Ação popular'], itens: [
+    { id: 'cr-j1', tipo: 'liga', t: 'Qual remédio protege isto?', op: ['Habeas corpus', 'Habeas data', 'Mandado de segurança', 'Mandado de injunção', 'Ação popular'], itens: [
       { q: 'Direito líquido e certo não amparado por HC ou HD', r: 2, e: 'O mandado de segurança é residual: só entra quando não cabe HC nem HD.' },
       { q: 'Liberdade de locomoção', r: 0, e: 'Ir, vir e permanecer: habeas corpus.' },
       { q: 'Patrimônio público, moralidade administrativa e meio ambiente', r: 4, e: 'São bens de todos, defendidos pelo cidadão na ação popular.' },
