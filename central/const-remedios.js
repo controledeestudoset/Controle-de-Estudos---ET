@@ -60,21 +60,87 @@ centralAdd({
       <tr><td><b>FCC</b></td><td>Cobra a letra da Constituição e compara remédios parecidos</td><td>Decore as expressões exatas e quem pode propor cada ação</td></tr>
       </tbody></table></div>` }
   ],
+  /* bizus e jogos seguem a MESMA ORDEM dos blocos do resumo (1º bizu = 1º bloco…). '' = bloco sem bizu.
+     Jogos (id fixo): 'liga' = levar a peça certa até cada item; 'separa' = escolher a coluna de cada item; r = posição da resposta em op.
+     'caca' = tocar na palavra errada da frase, marcada entre [colchetes]; c = o correto. e = explicação. */
   bizus: [
     '<b>H é de graça:</b> <b>H</b>C e <b>H</b>D são gratuitos. Os outros não entram nessa regra.',
-    '<b>“1 ano” é só da associação.</b> Sindicato e entidade de classe não precisam.',
-    '<b>MS coletivo não tem MP nem Defensoria na lista; MI coletivo tem os dois.</b>',
+    '<b>Militar:</b> mérito da punição, não; legalidade, sim.',
     '<b>Informação minha = HD. Ver o processo = MS.</b>',
     '<b>Direito difícil não impede MS; fato duvidoso impede.</b>',
-    '<b>Militar:</b> mérito da punição, não; legalidade, sim.',
-    '<b>Ação popular é do eleitor:</b> empresa, estrangeiro e MP não propõem.'
+    '<b>“1 ano” é só da associação.</b> Sindicato e entidade de classe não precisam.',
+    '<b>MS coletivo não tem MP nem Defensoria na lista; MI coletivo tem os dois.</b>',
+    '<b>Ação popular é do eleitor:</b> empresa, estrangeiro e MP não propõem.',
+    ''
   ],
+  jogos: [
+    { id: 'cr-j1', tipo: 'liga', t: 'Leve cada remédio até o que ele protege', op: ['Habeas corpus', 'Habeas data', 'Mandado de segurança', 'Mandado de injunção', 'Ação popular'], itens: [
+      { q: 'Direito líquido e certo não amparado por HC ou HD', r: 2, e: 'O mandado de segurança é residual: só entra quando não cabe HC nem HD.' },
+      { q: 'Liberdade de locomoção', r: 0, e: 'Ir, vir e permanecer: habeas corpus.' },
+      { q: 'Patrimônio público, moralidade administrativa e meio ambiente', r: 4, e: 'São bens de todos, defendidos pelo cidadão na ação popular.' },
+      { q: 'Informação da pessoa do impetrante em banco de dados público', r: 1, e: 'Informação sobre a própria pessoa: habeas data.' },
+      { q: 'Direito constitucional travado por falta de norma regulamentadora', r: 3, e: 'Se falta a norma, cabe mandado de injunção.' }] },
+    { id: 'cr-j2', tipo: 'separa', t: 'Cabe habeas corpus?', op: ['Cabe', 'Não cabe'], itens: [
+      { q: 'Ameaça ilegal de prisão, ainda não cumprida', r: 0, e: 'O habeas corpus também é preventivo.' },
+      { q: 'Reexaminar o mérito de punição disciplinar militar', r: 1, e: 'O mérito fica fora; só a legalidade pode ser examinada.' },
+      { q: 'Punição disciplinar militar aplicada por autoridade incompetente', r: 0, e: 'Competência é questão de legalidade.' },
+      { q: 'Processo por infração em que a multa é a única pena cominada', r: 1, e: 'Não há risco à locomoção (Súmula 693/STF).' },
+      { q: 'Coação ilegal à locomoção praticada por um particular', r: 0, e: 'Cabe contra autoridade pública ou particular.' },
+      { q: 'Empresa como paciente, por responder a ação penal', r: 1, e: 'Pessoa jurídica não tem liberdade de locomoção.' },
+      { q: 'Pena privativa de liberdade já extinta', r: 1, e: 'Já não há restrição à liberdade (Súmula 695/STF).' }] },
+    { id: 'cr-j3', tipo: 'separa', t: 'Cabe habeas data?', op: ['Cabe', 'Não cabe'], itens: [
+      { q: 'Conhecer dados sobre si em banco governamental, após recusa', r: 0, e: 'É a finalidade clássica, e a recusa prévia já ocorreu.' },
+      { q: 'Obter vista de processo administrativo', r: 1, e: 'O caminho é o mandado de segurança.' },
+      { q: 'Corrigir dado pessoal errado em registro público, após recusa', r: 0, e: 'Retificar dados é uma das três finalidades.' },
+      { q: 'Obter informação que nunca foi pedida à autoridade', r: 1, e: 'Sem recusa, não cabe habeas data (Súmula 2/STJ).' },
+      { q: 'Empresa busca seus próprios dados de pagamento de tributos, negados pelo Fisco', r: 0, e: 'O STF admite (Tema 582), e pessoa jurídica pode impetrar.' }] },
+    { id: 'cr-j4', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
+      { q: 'O prazo de 120 dias para impetrar mandado de segurança tem natureza [prescricional].', c: 'decadencial', e: 'O prazo é decadencial: não se suspende nem se interrompe.' },
+      { q: 'Controvérsia sobre matéria de [fato] não impede a concessão de mandado de segurança.', c: 'direito', e: 'Súmula 625/STF. Já os fatos precisam estar provados de início.' },
+      { q: 'Não cabe mandado de segurança contra atos de gestão [pública] praticados por administradores de sociedade de economia mista.', c: 'comercial', e: 'A vedação da Lei 12.016/2009 atinge os atos de gestão comercial.' },
+      { q: 'O impetrante pode desistir do mandado de segurança [com] a concordância da outra parte, a qualquer tempo.', c: 'sem', e: 'A desistência não depende da outra parte.' }] },
+    { id: 'cr-j5', tipo: 'separa', t: 'Pode impetrar mandado de segurança coletivo?', op: ['Pode', 'Não pode'], itens: [
+      { q: 'Partido político com representação no Congresso Nacional', r: 0, e: 'É a exigência feita aos partidos.' },
+      { q: 'Associação em funcionamento há 8 meses', r: 1, e: 'A associação precisa de pelo menos 1 ano.' },
+      { q: 'Sindicato em funcionamento há 8 meses', r: 0, e: 'O prazo de 1 ano não vale para sindicatos.' },
+      { q: 'Entidade de classe sem autorização dos associados', r: 0, e: 'A autorização é dispensada (Súmula 629/STF).' },
+      { q: 'Cidadão, em nome da coletividade', r: 1, e: 'O instrumento do cidadão é a ação popular.' },
+      { q: 'Entidade de classe defendendo só parte da categoria', r: 0, e: 'É admitido (Súmula 630/STF).' }] },
+    { id: 'cr-j6', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
+      { q: 'O mandado de injunção protege as prerrogativas inerentes à nacionalidade, à soberania e à [propriedade].', c: 'cidadania', e: 'Nacionalidade, soberania e cidadania (CF, art. 5º, LXXI).' },
+      { q: 'Em regra, a decisão no mandado de injunção alcança [todos] até a edição da norma.', c: 'as partes', e: 'O alcance maior é exceção, quando inerente ou indispensável ao direito.' },
+      { q: 'A Lei 13.300/2016 permite que o Ministério Público e a Defensoria Pública impetrem mandado de injunção [individual].', c: 'coletivo', e: 'A lei incluiu os dois na lista do mandado de injunção coletivo.' }] },
+    { id: 'cr-j7', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
+      { q: 'Qualquer [pessoa] é parte legítima para propor ação popular.', c: 'cidadão', e: 'Pessoa jurídica, por exemplo, não pode (Súmula 365/STF).' },
+      { q: 'O autor da ação popular é isento de custas, salvo comprovada [derrota].', c: 'má-fé', e: 'Perder a ação não gera custas; a má-fé comprovada, sim.' },
+      { q: 'Se o autor desistir da ação popular, o [juiz] poderá assumi-la.', c: 'Ministério Público', e: 'O Ministério Público não propõe, mas pode dar prosseguimento.' },
+      { q: 'A ação popular contra ato do Presidente da República tramita na [última] instância.', c: 'primeira', e: 'Não há foro especial na ação popular.' }] },
+    { id: 'cr-j8', tipo: 'liga', t: 'De qual banca é este estilo?', op: ['Cebraspe', 'FGV', 'FCC'], itens: [
+      { q: 'Personagens, um caso concreto e a pergunta sobre o que fazer', r: 1, e: 'A FGV esconde o direito violado dentro da história.' },
+      { q: '“Nos termos da Constituição Federal, são gratuitas as ações de…”', r: 2, e: 'A FCC gosta da letra da Constituição.' },
+      { q: 'Uma única frase plausível, com um detalhe alterado', r: 0, e: 'No Certo/Errado do Cebraspe, um detalhe derruba o item.' }] }
+  ],
+  /* cruzadinha: p = resposta (uma palavra, com acento; o jogo ignora acentos), d = pista, e = explicação. A grade é montada sozinha. */
+  cruzadinha: { id: 'cr-cruz', palavras: [
+    { p: 'DECADENCIAL', d: 'Natureza do prazo de 120 dias do mandado de segurança.', e: 'É decadencial: não se suspende nem se interrompe.' },
+    { p: 'LOCOMOÇÃO', d: 'Liberdade protegida pelo habeas corpus.', e: 'Violência ou coação à locomoção: habeas corpus.' },
+    { p: 'INJUNÇÃO', d: 'Mandado cabível quando a falta de norma trava um direito constitucional.', e: 'Mandado de injunção (CF, art. 5º, LXXI).' },
+    { p: 'CIDADÃO', d: 'Único legitimado a propor ação popular.', e: 'Pessoa jurídica e Ministério Público não propõem.' },
+    { p: 'ASSOCIAÇÃO', d: 'No mandado de segurança coletivo, é a única que precisa de 1 ano de funcionamento.', e: 'Sindicato e entidade de classe não têm essa exigência.' },
+    { p: 'RECUSA', d: 'Sem esta atitude prévia da autoridade, não cabe habeas data.', e: 'Súmula 2/STJ: é preciso haver recusa da informação.' },
+    { p: 'RETIFICAR', d: 'Verbo: corrigir um dado pessoal, finalidade do habeas data.', e: 'As outras são conhecer a informação e anotar explicação.' },
+    { p: 'RESIDUAL', d: 'Caráter do mandado de segurança, por só caber quando não cabe HC nem HD.', e: 'Protege o direito líquido e certo não amparado por HC ou HD.' },
+    { p: 'PACIENTE', d: 'No habeas corpus, posição que a pessoa jurídica não pode ocupar.', e: 'Ela pode impetrar em favor de pessoa física, mas não ser paciente.' },
+    { p: 'SOBERANIA', d: 'Mandado de injunção: prerrogativas inerentes à nacionalidade, à ___ e à cidadania.', e: 'Nacionalidade, soberania e cidadania.' }
+  ] },
   tec: [
     { b: 'Cebraspe', n: 'Remédios Constitucionais — Cebraspe', u: 'https://www.tecconcursos.com.br/s/Q3wlN8' },
     { b: 'FGV', n: 'Remédios Constitucionais — FGV', u: 'https://www.tecconcursos.com.br/s/Q3yP8g' },
     { b: 'Vunesp', n: 'Remédios Constitucionais — Vunesp', u: 'https://www.tecconcursos.com.br/s/Q3yPBW' }
   ],
+  /* flashcards resumidos: só aparecem para quem tocar em "Flashcards" numa questão. O k da questão diz qual card ela cria; várias questões podem usar o mesmo. */
   cards: [
+    { id: 'cr-c19', f: 'Quais são os <b>5 remédios constitucionais</b> judiciais?', v: '• <b>Habeas corpus</b>: locomoção<br>• <b>Habeas data</b>: informação pessoal<br>• <b>Mandado de segurança</b>: direito líquido e certo<br>• <b>Mandado de injunção</b>: falta de norma<br>• <b>Ação popular</b>: patrimônio público e moralidade' },
     { id: 'cr-c01', f: 'Quais remédios constitucionais são <b>gratuitos</b> pela CF?', v: '• <b>Habeas corpus</b><br>• <b>Habeas data</b>' },
     { id: 'cr-c02', f: 'Habeas corpus:<br>• o que protege?<br>• contra quem cabe?', v: '• Liberdade de <b>locomoção</b><br>• Autoridade pública <b>ou particular</b>' },
     { id: 'cr-c03', f: 'Pessoa jurídica no HC:<br>• pode impetrar?<br>• pode ser paciente?', v: '• <b>Sim</b>, em favor de pessoa física<br>• <b>Não</b>: não tem liberdade de locomoção' },
@@ -152,7 +218,7 @@ centralAdd({
       alt: ['I, apenas.', 'I e II, apenas.', 'II e III, apenas.', 'I e III, apenas.', 'I, II e III.'], gab: 1,
       com: 'I e II estão corretas. Na III, <b>o correto seria:</b> direito líquido e certo <b>não amparado</b> por habeas corpus ou habeas data.',
       ex: ['A afirmativa II também está correta.', '', 'A III está errada e a I está correta.', 'A III está errada: o MS é residual.', 'A III está errada: o MS é residual.'] },
-    { id: 'cr-fcc05', b: 'FCC', tipo: 'ME', k: 'cr-c06', q: 'Associe as situações ao remédio constitucional adequado:<br><br>I. Retificação de dado pessoal incorreto em banco de dados público, após recusa administrativa.<br>II. Ameaça ilegal à liberdade de locomoção.<br>III. Falta de norma que inviabiliza o exercício de direito constitucional.<br><br>Os remédios são, respectivamente,',
+    { id: 'cr-fcc05', b: 'FCC', tipo: 'ME', k: 'cr-c19', q: 'Associe as situações ao remédio constitucional adequado:<br><br>I. Retificação de dado pessoal incorreto em banco de dados público, após recusa administrativa.<br>II. Ameaça ilegal à liberdade de locomoção.<br>III. Falta de norma que inviabiliza o exercício de direito constitucional.<br><br>Os remédios são, respectivamente,',
       alt: ['mandado de segurança, habeas corpus e ação popular.', 'habeas data, mandado de segurança e mandado de injunção.', 'mandado de injunção, habeas corpus e habeas data.', 'habeas data, habeas corpus e mandado de segurança.', 'habeas data, habeas corpus e mandado de injunção.'], gab: 4,
       com: 'Dado pessoal: habeas data. Locomoção: habeas corpus. Falta de norma regulamentadora: mandado de injunção.',
       ex: ['O dado pessoal é protegido por HD, e a falta de norma, por MI.', 'A locomoção é protegida por HC.', 'As situações I e III estão invertidas.', 'A falta de norma é resolvida por MI.', ''] },
