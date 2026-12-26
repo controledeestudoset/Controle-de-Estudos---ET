@@ -1,0 +1,164 @@
+/* Central de Estudos — Direito Constitucional › Remédios Constitucionais
+   Conteúdo autoral. Os códigos (id) são FIXOS: nunca reutilize nem renumere, pois o progresso do aluno depende deles.
+   Questões: tipo 'CE' (gab 'C' ou 'E') ou 'ME' (alt[] e gab = posição da correta, começando em 0; ex[] = porquê de cada alternativa). */
+centralAdd({
+  id: 'const-remedios',
+  revisado: '2026-12-26',
+  fontes: 'CF/88, art. 5º, LXVIII a LXXIII e LXXVII, e art. 142, § 2º · Leis 4.717/1965, 9.507/1997, 12.016/2009 e 13.300/2016 · Súmulas do STF e do STJ',
+  resumo: [
+    { t: '🗺️ Mapa rápido: qual remédio usar?', h: `
+      <p>Comece sempre pela pergunta: <b>o que está sendo violado?</b></p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Remédio</th><th>Protege</th><th>Quem propõe</th><th>É gratuito?</th></tr></thead><tbody>
+      <tr><td><b>Habeas corpus</b></td><td>Liberdade de locomoção</td><td>Qualquer pessoa, até sem advogado</td><td>✅ Sim</td></tr>
+      <tr><td><b>Habeas data</b></td><td>Informação <b>da pessoa do impetrante</b> em banco de dados governamental ou de caráter público</td><td>Pessoa física ou jurídica, brasileira ou estrangeira</td><td>✅ Sim</td></tr>
+      <tr><td><b>Mandado de segurança</b></td><td>Direito líquido e certo <b>não amparado por HC ou HD</b></td><td>Pessoa física ou jurídica</td><td>❌ Não</td></tr>
+      <tr><td><b>Mandado de injunção</b></td><td>Direito constitucional travado por <b>falta de norma regulamentadora</b></td><td>Quem tem o exercício do direito impedido</td><td>❌ Não</td></tr>
+      <tr><td><b>Ação popular</b></td><td>Patrimônio público, moralidade administrativa, meio ambiente e patrimônio histórico e cultural</td><td><b>Só o cidadão</b></td><td>⚠️ Isenta o autor, salvo comprovada má-fé</td></tr>
+      </tbody></table></div>` },
+    { t: '🔓 Habeas corpus (HC)', h: `
+      <ul><li><b>Cabe</b> quando alguém sofre, ou está ameaçado de sofrer, violência ou coação na locomoção, por ilegalidade ou abuso de poder. Pode ser preventivo ou repressivo.</li>
+      <li><b>Contra quem:</b> autoridade pública <b>ou particular</b>.</li>
+      <li><b>Pessoa jurídica:</b> pode impetrar a favor de uma pessoa física, mas <b>nunca ser a paciente</b> (não tem locomoção).</li>
+      <li><b>HC coletivo:</b> admitido pelo STF, embora sem previsão expressa.</li>
+      <li><b>Punição disciplinar militar:</b> não cabe para discutir o <b>mérito</b>; cabe para discutir a <b>legalidade</b>.</li></ul>
+      <p><b>Não cabe HC:</b> quando a pena de multa é a única cominada (Súmula 693/STF); contra exclusão de militar ou perda de patente ou função (Súmula 694/STF); quando a pena privativa já foi extinta (Súmula 695/STF).</p>` },
+    { t: '🗂️ Habeas data (HD)', h: `
+      <p>São <b>três finalidades</b>:</p>
+      <ol><li><b>Conhecer</b> informações sobre a própria pessoa;</li><li><b>Retificar</b> dados, quando não se prefira processo sigiloso, judicial ou administrativo;</li><li><b>Anotar</b> contestação ou explicação sobre dado <b>verdadeiro, mas justificável</b>, sob pendência judicial ou amigável (Lei 9.507/1997).</li></ol>
+      <ul><li><b>Exige recusa prévia</b> da informação (Súmula 2/STJ).</li>
+      <li><b>Não serve</b> para obter vista de processo administrativo.</li>
+      <li>O contribuinte pode usá-lo para acessar <b>seus próprios dados de pagamento de tributos</b> nos sistemas do Fisco (STF, Tema 582).</li></ul>` },
+    { t: '🛡️ Mandado de segurança (MS)', h: `
+      <ul><li><b>É residual:</b> só entra quando não cabe HC nem HD.</li>
+      <li><b>Direito líquido e certo</b> se refere aos <b>fatos</b>, que precisam estar provados de início. Controvérsia sobre a <b>matéria de direito não impede</b> a concessão (Súmula 625/STF).</li>
+      <li><b>Prazo:</b> 120 dias, <b>decadencial</b>, contados da ciência oficial do ato.</li>
+      <li><b>Desistência:</b> possível a qualquer tempo e sem concordância da outra parte.</li></ul>
+      <p><b>Não cabe MS contra:</b> atos de <b>gestão comercial</b> de empresa pública, sociedade de economia mista e concessionária; <b>lei em tese</b> (Súmula 266/STF); decisão judicial transitada em julgado; ato de que caiba recurso administrativo com efeito suspensivo, independentemente de caução.</p>
+      <p>⚠️ <b>Exceção clássica:</b> o recurso com efeito suspensivo <b>não impede</b> o MS contra <b>omissão</b> da autoridade (Súmula 429/STF).</p>` },
+    { t: '👥 Mandado de segurança coletivo', h: `
+      <p><b>Quem pode impetrar:</b></p>
+      <ul><li><b>Partido político</b> com representação no Congresso Nacional;</li>
+      <li><b>Organização sindical, entidade de classe ou associação</b>, em defesa dos interesses de seus membros ou associados.</li></ul>
+      <p>🎯 O requisito de <b>1 ano de funcionamento</b> vale só para a <b>associação</b>.</p>
+      <ul><li>Entidade de classe <b>não precisa de autorização</b> dos associados (Súmula 629/STF).</li>
+      <li>Pode agir mesmo que o interesse seja de <b>apenas parte</b> da categoria (Súmula 630/STF).</li></ul>` },
+    { t: '📜 Mandado de injunção (MI)', h: `
+      <ul><li><b>Cabe</b> quando a falta de norma regulamentadora torna inviável o exercício de direitos e liberdades constitucionais e das prerrogativas inerentes à <b>nacionalidade, à soberania e à cidadania</b>.</li>
+      <li><b>Decisão:</b> reconhecida a mora, fixa <b>prazo razoável</b> para editar a norma e define as <b>condições de exercício</b> do direito, caso a omissão continue.</li>
+      <li><b>Efeitos:</b> em regra, <b>só entre as partes</b> e até surgir a norma. Podem ser <i>ultra partes</i> ou <i>erga omnes</i> quando isso for inerente ou indispensável ao direito.</li>
+      <li><b>MI coletivo:</b> além de partido, sindicato, entidade de classe e associação, também cabem o <b>Ministério Público</b> e a <b>Defensoria Pública</b> (Lei 13.300/2016).</li></ul>` },
+    { t: '🗳️ Ação popular', h: `
+      <ul><li><b>Só o cidadão</b> propõe, provando a condição com o título eleitoral ou documento correspondente. <b>Pessoa jurídica não pode</b> (Súmula 365/STF).</li>
+      <li><b>Ministério Público:</b> não propõe, mas pode <b>assumir</b> a ação se o autor desistir.</li>
+      <li><b>Custas:</b> o autor é isento de custas e do ônus da sucumbência, <b>salvo comprovada má-fé</b>.</li>
+      <li><b>Onde:</b> na <b>primeira instância</b>, mesmo contra ato do Presidente da República.</li>
+      <li>O MS <b>não substitui</b> a ação popular (Súmula 101/STF).</li></ul>` },
+    { t: '🎯 Como cada banca cobra', h: `
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Banca</th><th>Estilo</th><th>Como se defender</th></tr></thead><tbody>
+      <tr><td><b>Cebraspe</b></td><td>Troca um detalhe da regra ou da súmula em uma frase plausível</td><td>Procure palavras como “depende”, “dispensa”, “somente” e “mérito”</td></tr>
+      <tr><td><b>FGV</b></td><td>Conta um caso com personagens e pede a solução com a justificativa certa</td><td>Descubra primeiro o direito violado; depois confira o “porquê” da alternativa</td></tr>
+      <tr><td><b>FCC</b></td><td>Cobra a letra da Constituição e compara remédios parecidos</td><td>Decore as expressões exatas e quem pode propor cada ação</td></tr>
+      </tbody></table></div>` }
+  ],
+  bizus: [
+    '<b>H é de graça:</b> <b>H</b>C e <b>H</b>D são gratuitos. Os outros não entram nessa regra.',
+    '<b>“1 ano” é só da associação.</b> Sindicato e entidade de classe não precisam.',
+    '<b>MS coletivo não tem MP nem Defensoria na lista; MI coletivo tem os dois.</b>',
+    '<b>Informação minha = HD. Ver o processo = MS.</b>',
+    '<b>Direito difícil não impede MS; fato duvidoso impede.</b>',
+    '<b>Militar:</b> mérito da punição, não; legalidade, sim.',
+    '<b>Ação popular é do eleitor:</b> empresa, estrangeiro e MP não propõem.'
+  ],
+  tec: [
+    { b: 'Cebraspe', n: 'Remédios Constitucionais — Cebraspe', u: 'https://www.tecconcursos.com.br/s/Q3wlN8' },
+    { b: 'FGV', n: 'Remédios Constitucionais — FGV', u: 'https://www.tecconcursos.com.br/s/Q3yP8g' },
+    { b: 'Vunesp', n: 'Remédios Constitucionais — Vunesp', u: 'https://www.tecconcursos.com.br/s/Q3yPBW' }
+  ],
+  cards: [
+    { id: 'cr-c01', f: 'Quais remédios constitucionais são <b>gratuitos</b> pela CF?', v: '• <b>Habeas corpus</b><br>• <b>Habeas data</b>' },
+    { id: 'cr-c02', f: 'Habeas corpus:<br>• o que protege?<br>• contra quem cabe?', v: '• Liberdade de <b>locomoção</b><br>• Autoridade pública <b>ou particular</b>' },
+    { id: 'cr-c03', f: 'Pessoa jurídica no HC:<br>• pode impetrar?<br>• pode ser paciente?', v: '• <b>Sim</b>, em favor de pessoa física<br>• <b>Não</b>: não tem liberdade de locomoção' },
+    { id: 'cr-c04', f: 'HC e punição disciplinar militar:<br>• mérito?<br>• legalidade?', v: '• Mérito: <b>não cabe</b><br>• Legalidade: <b>cabe</b>' },
+    { id: 'cr-c05', f: 'Cabe HC quando a <b>multa</b> é a única pena cominada?', v: '<b>Não</b> (Súmula 693/STF)' },
+    { id: 'cr-c06', f: 'Quais são as <b>3 finalidades</b> do habeas data?', v: '• <b>Conhecer</b> a informação<br>• <b>Retificar</b> o dado<br>• <b>Anotar</b> explicação sobre dado verdadeiro, mas justificável' },
+    { id: 'cr-c07', f: 'Qual é a condição <b>prévia</b> para impetrar habeas data?', v: '<b>Recusa</b> da informação pela autoridade (Súmula 2/STJ)' },
+    { id: 'cr-c08', f: 'Negaram vista de <b>processo administrativo</b>. HD ou MS?', v: '<b>Mandado de segurança</b>' },
+    { id: 'cr-c09', f: 'No MS, “direito líquido e certo” exige certeza sobre o quê?', v: '• Sobre os <b>fatos</b> (prova pré-constituída)<br>• Dúvida sobre o <b>direito</b> não impede (Súmula 625/STF)' },
+    { id: 'cr-c10', f: 'Prazo do mandado de segurança:<br>• quantos dias?<br>• qual a natureza?', v: '• <b>120 dias</b><br>• <b>Decadencial</b>' },
+    { id: 'cr-c11', f: 'Cabe MS contra ato de <b>gestão comercial</b> de sociedade de economia mista?', v: '<b>Não</b> (Lei 12.016/2009, art. 1º, § 2º)' },
+    { id: 'cr-c12', f: 'Há recurso administrativo com efeito suspensivo. Cabe MS contra a <b>omissão</b> da autoridade?', v: '<b>Sim</b> (Súmula 429/STF)' },
+    { id: 'cr-c13', f: 'MS coletivo: quem precisa de <b>1 ano</b> de funcionamento?', v: 'Somente a <b>associação</b>' },
+    { id: 'cr-c14', f: 'MS coletivo por entidade de classe:<br>• precisa de autorização?<br>• pode defender só parte da categoria?', v: '• <b>Não</b> (Súmula 629/STF)<br>• <b>Sim</b> (Súmula 630/STF)' },
+    { id: 'cr-c15', f: 'CF, art. 5º, LXXI: o MI protege direitos e liberdades constitucionais e as prerrogativas inerentes à <b>[n…]</b>, à <b>[s…]</b> e à <b>[c…]</b>.', v: '<b>nacionalidade</b>, <b>soberania</b> e <b>cidadania</b>' },
+    { id: 'cr-c16', f: 'Efeitos da decisão no mandado de injunção:<br>• regra?<br>• exceção?', v: '• <b>Entre as partes</b>, até a norma ser editada<br>• <b>Ultra partes</b> ou <b>erga omnes</b>, se inerente ou indispensável ao direito' },
+    { id: 'cr-c17', f: 'Quem pode propor <b>MI coletivo</b>, mas não está na lista do MS coletivo?', v: '• <b>Ministério Público</b><br>• <b>Defensoria Pública</b>' },
+    { id: 'cr-c18', f: 'Ação popular:<br>• quem propõe?<br>• e se o autor desistir?', v: '• Só o <b>cidadão</b><br>• O <b>Ministério Público</b> pode assumir' }
+  ],
+  questoes: [
+    /* ---------- estilo Cebraspe (Certo/Errado) ---------- */
+    { id: 'cr-ce01', b: 'Cebraspe', tipo: 'CE', k: 'cr-c02', q: 'O habeas corpus pode ser impetrado por qualquer pessoa, em favor próprio ou de terceiro, independentemente de representação por advogado.', gab: 'C', com: 'A legitimidade é universal e dispensa advogado, porque o que está em jogo é a liberdade de locomoção.' },
+    { id: 'cr-ce02', b: 'Cebraspe', tipo: 'CE', k: 'cr-c09', q: 'A existência de controvérsia sobre a matéria de direito impede a concessão do mandado de segurança, por afastar a liquidez e a certeza do direito alegado.', gab: 'E', com: '<b>O correto seria:</b> a controvérsia sobre matéria de direito <b>não impede</b> a concessão de mandado de segurança (Súmula 625/STF). A certeza exigida recai sobre os fatos.' },
+    { id: 'cr-ce03', b: 'Cebraspe', tipo: 'CE', k: 'cr-c14', q: 'A impetração de mandado de segurança coletivo por entidade de classe em favor de seus associados depende de autorização expressa destes.', gab: 'E', com: '<b>O correto seria:</b> a impetração <b>independe</b> da autorização dos associados (Súmula 629/STF).' },
+    { id: 'cr-ce04', b: 'Cebraspe', tipo: 'CE', k: 'cr-c14', q: 'Entidade de classe tem legitimidade para impetrar mandado de segurança ainda que a pretensão interesse apenas a uma parte da respectiva categoria.', gab: 'C', com: 'É o entendimento da Súmula 630/STF: não é preciso que toda a categoria tenha interesse.' },
+    { id: 'cr-ce05', b: 'Cebraspe', tipo: 'CE', k: 'cr-c08', q: 'O habeas data é o instrumento adequado para o interessado obter vista de processo administrativo cujo acesso lhe tenha sido negado.', gab: 'E', com: '<b>O correto seria:</b> o habeas data <b>não é meio idôneo</b> para obter vista de processo administrativo, segundo o STF. Nesse caso, o caminho é o mandado de segurança.' },
+    { id: 'cr-ce06', b: 'Cebraspe', tipo: 'CE', k: 'cr-c18', q: 'Sociedade empresária regularmente constituída no Brasil tem legitimidade para propor ação popular destinada a anular ato lesivo ao patrimônio público.', gab: 'E', com: '<b>O correto seria:</b> pessoa jurídica <b>não tem</b> legitimidade para propor ação popular (Súmula 365/STF). A ação é exclusiva do cidadão.' },
+    { id: 'cr-ce07', b: 'Cebraspe', tipo: 'CE', k: 'cr-c16', q: 'No mandado de injunção, a decisão tem, em regra, eficácia limitada às partes, mas pode alcançar terceiros quando isso for inerente ou indispensável ao exercício do direito objeto da impetração.', gab: 'C', com: 'É a regra do art. 9º, caput e § 1º, da Lei 13.300/2016, que admite eficácia <i>ultra partes</i> ou <i>erga omnes</i> nessa hipótese.' },
+    { id: 'cr-ce08', b: 'Cebraspe', tipo: 'CE', k: 'cr-c04', q: 'É cabível habeas corpus para que o Poder Judiciário reexamine o mérito de punição disciplinar militar.', gab: 'E', com: '<b>O correto seria:</b> <b>não cabe</b> habeas corpus para discutir o <b>mérito</b> de punição disciplinar militar. Admite-se apenas o exame da <b>legalidade</b>, como a competência da autoridade e o respeito à ampla defesa.' },
+    { id: 'cr-ce09', b: 'Cebraspe', tipo: 'CE', k: 'cr-c18', q: 'Embora não tenha legitimidade para propor originariamente a ação popular, o Ministério Público pode dar-lhe prosseguimento em caso de desistência do autor.', gab: 'C', com: 'A Lei 4.717/1965 permite que o Ministério Público assuma a ação já proposta pelo cidadão que desistiu.' },
+    { id: 'cr-ce10', b: 'Cebraspe', tipo: 'CE', k: 'cr-c12', q: 'A existência de recurso administrativo com efeito suspensivo não impede o uso do mandado de segurança contra omissão da autoridade.', gab: 'C', com: 'É o teor da Súmula 429/STF. Se a autoridade se omitiu, suspender o ato não resolve o problema do interessado.' },
+    { id: 'cr-ce11', b: 'Cebraspe', tipo: 'CE', k: 'cr-c07', q: 'Por se tratar de ação gratuita, a impetração do habeas data dispensa a demonstração de prévia recusa da informação pela autoridade administrativa.', gab: 'E', com: '<b>O correto seria:</b> <b>não cabe</b> habeas data se não houve recusa de informações pela autoridade administrativa (Súmula 2/STJ). A gratuidade é verdadeira, mas não afasta essa exigência.' },
+    { id: 'cr-ce12', b: 'Cebraspe', tipo: 'CE', k: 'cr-c17', q: 'O Ministério Público e a Defensoria Pública têm legitimidade para impetrar mandado de injunção coletivo.', gab: 'C', com: 'A Lei 13.300/2016 incluiu expressamente os dois entre os legitimados do mandado de injunção coletivo.' },
+
+    /* ---------- estilo FGV (caso concreto) ---------- */
+    { id: 'cr-fgv01', b: 'FGV', tipo: 'ME', k: 'cr-c08', q: 'Helena, servidora pública estadual, requereu vista dos autos de processo administrativo em que figura como interessada. Embora tenha comprovado documentalmente essa condição, o pedido foi indeferido sem justificativa pela autoridade competente. Pretendendo buscar judicialmente o acesso aos autos, Helena deve valer-se do:',
+      alt: ['habeas data, pois todo processo administrativo é um banco de dados de caráter público;', 'mandado de segurança, pois há direito líquido e certo cuja proteção não se faz por habeas data;', 'habeas data, desde que comprove a recusa administrativa, já ocorrida no caso;', 'mandado de injunção, pois a negativa tornou inviável o exercício de um direito;', 'direito de propor ação popular, pois a negativa ofende a moralidade administrativa.'], gab: 1,
+      com: 'O pedido é de <b>acesso aos autos</b>, e não de conhecimento de dados pessoais em registro. Por isso, o HD não é adequado, e o MS atua de forma residual.',
+      ex: ['O HD protege informações sobre a pessoa em registros ou bancos de dados; não serve para vista de processo.', '', 'A recusa prévia é requisito do HD, mas não o torna adequado para obter vista dos autos.', 'O MI pressupõe falta de norma regulamentadora, o que não ocorreu.', 'A ação popular anula ato lesivo a bens da coletividade; Helena defende direito próprio.'] },
+    { id: 'cr-fgv02', b: 'FGV', tipo: 'ME', k: 'cr-c13', q: 'A associação Beta e o sindicato Gama, ambos legalmente constituídos e em funcionamento há oito meses, pretendem impetrar mandados de segurança coletivos em defesa dos interesses de seus respectivos membros. Nenhum deles colheu autorização dos representados. À luz da ordem constitucional, é correto afirmar que:',
+      alt: ['ambos têm legitimidade, pois a Constituição não exige tempo mínimo de funcionamento;', 'nenhum deles tem legitimidade, pois ambos precisam funcionar há pelo menos um ano;', 'apenas Beta tem legitimidade, pois o prazo mínimo é exigido somente dos sindicatos;', 'apenas Gama tem legitimidade, pois o prazo mínimo é exigido somente das associações;', 'nenhum deles tem legitimidade, em razão da falta de autorização dos representados.'], gab: 3,
+      com: 'O funcionamento há pelo menos um ano é exigido <b>exclusivamente das associações</b>. A autorização dos membros também não é necessária.',
+      ex: ['A Constituição exige um ano de funcionamento das associações.', 'O prazo não se aplica às organizações sindicais.', 'É o inverso: a exigência recai sobre a associação.', '', 'O MS coletivo dispensa autorização dos representados.'] },
+    { id: 'cr-fgv03', b: 'FGV', tipo: 'ME', k: 'cr-c16', q: 'Caio é titular de um direito previsto na Constituição, mas não consegue exercê-lo porque a lei que deveria regulamentá-lo nunca foi editada. Ele impetrou mandado de injunção individual, e o tribunal reconheceu, pela primeira vez, a mora legislativa. Nesse caso, a decisão deverá:',
+      alt: ['limitar-se a comunicar a omissão ao órgão competente, em respeito à separação dos poderes;', 'editar a norma geral faltante, com efeitos permanentes para toda a coletividade;', 'fixar prazo razoável para a edição da norma e estabelecer as condições de exercício do direito, caso a omissão persista;', 'ser convertida em ação direta de inconstitucionalidade por omissão, por envolver lei em tese;', 'produzir efeitos necessariamente para todos os que estejam na mesma situação, sem exceção.'], gab: 2,
+      com: 'É a solução do art. 8º da Lei 13.300/2016: prazo para suprir a omissão e definição das condições de exercício, se ela não for suprida.',
+      ex: ['A lei vai além da mera comunicação: garante uma solução concreta.', 'O tribunal não legisla; os efeitos valem, em regra, para as partes e até a edição da norma.', '', 'São ações distintas, e não há essa conversão. O MI resolve um caso concreto.', 'A regra é a eficácia limitada às partes; a ampliação é excepcional.'] },
+    { id: 'cr-fgv04', b: 'FGV', tipo: 'ME', k: 'cr-c18', q: 'Marta, brasileira no pleno gozo de seus direitos políticos, pretende anular ato do Presidente da República que considera lesivo ao patrimônio público. Um colega afirmou que ela não poderia fazê-lo sozinha e que teria de arcar com as custas. Sobre a situação, é correto afirmar que Marta:',
+      alt: ['deve representar ao Ministério Público, único legitimado a propor a ação popular;', 'pode propor ação popular diretamente no Supremo Tribunal Federal, em razão da autoridade envolvida;', 'pode impetrar mandado de segurança, que substitui a ação popular quando há ato de autoridade;', 'pode propor ação popular, mas arcará com as custas se perder, ainda que esteja de boa-fé;', 'pode propor ação popular perante a primeira instância e, salvo comprovada má-fé, será isenta de custas.'], gab: 4,
+      com: 'O cidadão tem legitimidade própria, a ação tramita na primeira instância mesmo contra ato do Presidente, e a isenção só cai com <b>má-fé comprovada</b>.',
+      ex: ['A legitimidade é do cidadão; o MP não propõe a ação popular.', 'Não há foro especial na ação popular em razão da autoridade.', 'O MS não substitui a ação popular (Súmula 101/STF).', 'Perder a ação não basta: é preciso comprovar má-fé.', ''] },
+    { id: 'cr-fgv05', b: 'FGV', tipo: 'ME', k: 'cr-c06', q: 'A sociedade empresária Delta requereu à administração tributária informações sobre os próprios pagamentos de tributos registrados em sistema informatizado de controle da arrecadação. O pedido foi expressamente negado. Para obter essas informações, Delta:',
+      alt: ['não dispõe de remédio constitucional, pois os dados fiscais pertencem ao Estado;', 'deve impetrar mandado de injunção, por falta de norma que assegure o acesso;', 'pode impetrar habeas data, pois busca dados próprios constantes de registro de entidade governamental;', 'não pode impetrar habeas data, ação reservada às pessoas físicas;', 'deve impetrar habeas corpus, por se tratar de ação gratuita e de ampla legitimidade.'], gab: 2,
+      com: 'O STF reconheceu o habeas data como meio adequado para o contribuinte acessar dados próprios sobre pagamento de tributos (Tema 582). A pessoa jurídica também pode utilizá-lo.',
+      ex: ['O contribuinte tem direito de conhecer as informações que lhe dizem respeito.', 'O problema é a recusa da informação, não a falta de norma.', '', 'Pessoas físicas e jurídicas podem impetrar habeas data.', 'O HC protege apenas a liberdade de locomoção.'] },
+    { id: 'cr-fgv06', b: 'FGV', tipo: 'ME', k: 'cr-c03', q: 'A sociedade empresária Ômega e seu diretor, Tício, respondem a ação penal por crime ambiental, e há ameaça ilegal de prisão de Tício. O departamento jurídico cogita impetrar habeas corpus. É correto afirmar que Ômega:',
+      alt: ['pode impetrar habeas corpus em favor de Tício, mas não pode figurar como paciente;', 'pode figurar como paciente, por também responder à ação penal;', 'não pode impetrar habeas corpus, pois a ação é privativa de pessoas físicas;', 'pode impetrar habeas corpus somente depois de efetivada a prisão de Tício;', 'pode ser paciente, desde que Tício também figure na impetração.'], gab: 0,
+      com: 'A pessoa jurídica pode ser <b>impetrante</b> em favor de pessoa física, mas não <b>paciente</b>, porque não possui liberdade de locomoção.',
+      ex: ['', 'Responder a ação penal não dá à empresa liberdade de locomoção.', 'A pessoa jurídica pode impetrar em favor de pessoa física.', 'O HC também é preventivo: basta a ameaça.', 'A presença de Tício não muda o fato de que a empresa não tem locomoção a proteger.'] },
+
+    /* ---------- estilo FCC (literalidade e comparação) ---------- */
+    { id: 'cr-fcc01', b: 'FCC', tipo: 'ME', k: 'cr-c01', q: 'Nos termos da Constituição Federal, são gratuitas as ações de',
+      alt: ['habeas corpus e mandado de segurança.', 'habeas data e mandado de injunção.', 'habeas corpus e habeas data.', 'mandado de segurança e mandado de injunção.', 'habeas corpus, habeas data e mandado de segurança.'], gab: 2,
+      com: 'Art. 5º, LXXVII: “são gratuitas as ações de habeas-corpus e habeas-data”, além dos atos necessários ao exercício da cidadania, na forma da lei.',
+      ex: ['O MS não é gratuito.', 'O MI não é gratuito.', '', 'Nenhum dos dois é gratuito.', 'O MS não integra a lista.'] },
+    { id: 'cr-fcc02', b: 'FCC', tipo: 'ME', k: 'cr-c13', q: 'De acordo com a Constituição Federal, o mandado de segurança coletivo pode ser impetrado por',
+      alt: ['partido político com representação no Congresso Nacional.', 'partido político com registro há pelo menos um ano, ainda que sem representação no Congresso Nacional.', 'associação legalmente constituída e em funcionamento há pelo menos seis meses.', 'qualquer cidadão, em defesa dos interesses da coletividade.', 'associação legalmente constituída, independentemente do tempo de funcionamento.'], gab: 0,
+      com: 'É a letra do art. 5º, LXX, “a”.',
+      ex: ['', 'O que se exige do partido é representação no Congresso, não tempo de registro.', 'O prazo da associação é de pelo menos um ano.', 'O cidadão tem a ação popular, não o MS coletivo.', 'A associação precisa funcionar há pelo menos um ano.'] },
+    { id: 'cr-fcc03', b: 'FCC', tipo: 'ME', k: 'cr-c15', q: 'Conceder-se-á mandado de injunção sempre que a falta de norma regulamentadora torne inviável o exercício dos direitos e liberdades constitucionais e das prerrogativas inerentes à',
+      alt: ['nacionalidade, à igualdade e à cidadania.', 'dignidade, à soberania e à cidadania.', 'nacionalidade, à soberania e à propriedade.', 'nacionalidade, à soberania e à cidadania.', 'liberdade, à igualdade e à segurança.'], gab: 3,
+      com: 'Literalidade do art. 5º, LXXI: nacionalidade, soberania e cidadania.',
+      ex: ['Troca “soberania” por “igualdade”.', 'Troca “nacionalidade” por “dignidade”.', 'Troca “cidadania” por “propriedade”.', '', 'Lista direitos do caput do art. 5º, não as prerrogativas do inciso LXXI.'] },
+    { id: 'cr-fcc04', b: 'FCC', tipo: 'ME', k: 'cr-c10', q: 'Considere as afirmativas sobre o mandado de segurança individual:<br><br>I. O direito de impetrá-lo está sujeito ao prazo decadencial de 120 dias, contados da ciência oficial do ato impugnado.<br>II. Não cabe contra atos de gestão comercial praticados por administradores de sociedade de economia mista.<br>III. Protege direito líquido e certo, ainda que amparado por habeas data.<br><br>Está correto o que se afirma em',
+      alt: ['I, apenas.', 'I e II, apenas.', 'II e III, apenas.', 'I e III, apenas.', 'I, II e III.'], gab: 1,
+      com: 'I e II estão corretas. Na III, <b>o correto seria:</b> direito líquido e certo <b>não amparado</b> por habeas corpus ou habeas data.',
+      ex: ['A afirmativa II também está correta.', '', 'A III está errada e a I está correta.', 'A III está errada: o MS é residual.', 'A III está errada: o MS é residual.'] },
+    { id: 'cr-fcc05', b: 'FCC', tipo: 'ME', k: 'cr-c06', q: 'Associe as situações ao remédio constitucional adequado:<br><br>I. Retificação de dado pessoal incorreto em banco de dados público, após recusa administrativa.<br>II. Ameaça ilegal à liberdade de locomoção.<br>III. Falta de norma que inviabiliza o exercício de direito constitucional.<br><br>Os remédios são, respectivamente,',
+      alt: ['mandado de segurança, habeas corpus e ação popular.', 'habeas data, mandado de segurança e mandado de injunção.', 'mandado de injunção, habeas corpus e habeas data.', 'habeas data, habeas corpus e mandado de segurança.', 'habeas data, habeas corpus e mandado de injunção.'], gab: 4,
+      com: 'Dado pessoal: habeas data. Locomoção: habeas corpus. Falta de norma regulamentadora: mandado de injunção.',
+      ex: ['O dado pessoal é protegido por HD, e a falta de norma, por MI.', 'A locomoção é protegida por HC.', 'As situações I e III estão invertidas.', 'A falta de norma é resolvida por MI.', ''] },
+    { id: 'cr-fcc06', b: 'FCC', tipo: 'ME', k: 'cr-c18', q: 'Sobre a ação popular, a Constituição Federal estabelece que',
+      alt: ['qualquer pessoa, física ou jurídica, é parte legítima para propô-la.', 'o autor é sempre isento de custas judiciais, ainda que comprovada a má-fé.', 'seu objeto não alcança o meio ambiente, protegido por ação própria.', 'qualquer cidadão pode propô-la para anular ato lesivo à moralidade administrativa.', 'somente pode ser proposta para anular ato lesivo ao patrimônio da União.'], gab: 3,
+      com: 'O art. 5º, LXXIII, legitima <b>qualquer cidadão</b> e inclui a moralidade administrativa entre os bens protegidos.',
+      ex: ['A legitimidade é do cidadão, e não de qualquer pessoa.', 'A isenção não vale quando há comprovada má-fé.', 'O meio ambiente está expressamente incluído.', '', 'Abrange o patrimônio público ou de entidade de que o Estado participe, sem se limitar à União.'] }
+  ]
+});
