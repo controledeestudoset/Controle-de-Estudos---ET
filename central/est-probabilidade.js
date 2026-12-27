@@ -2,32 +2,31 @@
 centralAdd({
   id: 'est-probabilidade', revisado: '2026-12-26',
   fontes: 'Definições e teoremas consagrados da probabilidade; situações e contas próprias, conferidas por cálculo',
+  novo: 1,
   resumo: [
     { t: '🎲 Conceito e complementar', ini: 'é a parte que interessa dividida pelo total. Num dado, há 1 chance em 6 de sair o número 4.', h: `
-      <p><b>P(A) = casos favoráveis ÷ casos possíveis</b>, se todos têm a mesma chance.</p>
-      <ul><li>O resultado fica sempre entre <b>0</b> (impossível) e <b>1</b> (certo).</li>
-      <li><b>Complementar:</b> P(não A) = <b>1 − P(A)</b>.</li></ul>
-      <p><b>Exemplo:</b> 5 bolas azuis e 15 verdes. P(azul) = 5 ÷ 20 = <b>25%</b>. P(não azul) = <b>75%</b>.</p>` },
+      <div class="ce-cx ce-az"><b>P(A) = casos favoráveis ÷ casos possíveis</b>Vale se todos têm a <b>mesma chance</b>. O resultado fica entre <b>0</b> (impossível) e <b>1</b> (certo).</div>
+      <div class="ce-cx ce-vd"><b>Complementar</b>P(não A) = <b>1 − P(A)</b></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>5 bolas azuis e 15 verdes. P(azul) = 5 ÷ 20 = <b>25%</b>. P(não azul) = <b>75%</b>.</div>`,
+      av: ['Divida pelo <b>total</b>, e não pelas outras: 5 ÷ 20, e não 5 ÷ 15.', 'Deu maior que <b>1</b>? A conta está errada.', 'Favoráveis ÷ possíveis exige <b>mesma chance</b> para todos.'] },
     { t: '➕ União: A ou B', ini: 'para contar quem faz inglês ou espanhol, você soma os dois grupos e tira quem foi contado duas vezes.', h: `
-      <p><b>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</b></p>
-      <p><b>Exemplo:</b> P(A) = 0,5, P(B) = 0,4 e P(A ∩ B) = 0,2. União: 0,5 + 0,4 − 0,2 = <b>0,7</b>.</p>
-      <p><b>Mutuamente exclusivos:</b> não podem ocorrer juntos. P(A ∩ B) = <b>0</b>, e basta <b>somar</b>.</p>` },
+      <div class="ce-cx ce-az"><b>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</b>Tira-se a parte comum porque ela foi contada <b>duas vezes</b>.</div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>P(A) = 0,5, P(B) = 0,4 e P(A ∩ B) = 0,2. União: 0,5 + 0,4 − 0,2 = <b>0,7</b>.</div>`,
+      av: ['Só <b>soma direto</b> se forem mutuamente exclusivos.', '<b>Mutuamente exclusivos</b> não podem ocorrer juntos: P(A ∩ B) = 0.', 'O “ou” inclui o caso em que ocorrem os <b>dois</b>.'] },
     { t: '🔍 Condicional: A, sabendo que B', ini: 'quando você já sabe algo, o total diminui. Se a pessoa sorteada é mulher, você só olha para o grupo das mulheres.', h: `
-      <p><b>P(A | B) = P(A ∩ B) ÷ P(B)</b></p>
-      <p>O que vem <b>depois da barra</b> já aconteceu e vira o <b>novo total</b>.</p>
-      <p><b>Exemplo:</b> das 25 mulheres do setor, 10 são auditoras. P(auditora | mulher) = 10 ÷ 25 = <b>40%</b>.</p>
-      <p><b>Sem reposição:</b> o segundo sorteio tem um elemento a menos. Duas azuis em 5 azuis e 3 verdes: 5/8 × 4/7 = <b>5/14</b>.</p>` },
+      <div class="ce-cx ce-az"><b>P(A | B) = P(A ∩ B) ÷ P(B)</b>O que vem <b>depois da barra</b> já aconteceu e vira o <b>novo total</b>.</div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Das 25 mulheres do setor, 10 são auditoras. P(auditora | mulher) = 10 ÷ 25 = <b>40%</b>.</div>
+      <div class="ce-cx ce-am"><b>🧮 Sem reposição</b>O segundo sorteio tem um elemento a menos. Duas azuis em 5 azuis e 3 verdes: 5/8 × 4/7 = <b>5/14</b>.</div>`,
+      av: ['O divisor é o que <b>já aconteceu</b>.', 'P(A | B) <b>não é</b> P(B | A).', 'Sem reposição, muda o <b>total</b> e pode mudar o favorável.'] },
     { t: '🤝 Independência', ini: 'dois eventos são independentes quando um não interfere no outro. A moeda não sabe o que saiu no dado.', h: `
-      <p>Independentes: <b>P(A ∩ B) = P(A) × P(B)</b>. Saber de B não muda a chance de A.</p>
-      <p><b>Pelo menos um = 1 − nenhum.</b></p>
-      <p><b>Exemplo:</b> dois fiscais, separados, acham um erro com 0,8 e 0,5 de chance. Nenhum acha: 0,2 × 0,5 = 0,1. Pelo menos um acha: <b>0,9</b>.</p>
-      <p><b>Não confunda:</b> exclusivos com probabilidade maior que zero <b>nunca</b> são independentes. Se um ocorre, o outro está fora.</p>` },
+      <div class="ce-cx ce-az"><b>Independentes: P(A ∩ B) = P(A) × P(B)</b>Saber de B não muda a chance de A.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Pelo menos um = 1 − nenhum</b>Dois fiscais, separados, acham um erro com 0,8 e 0,5 de chance. Nenhum acha: 0,2 × 0,5 = 0,1. Pelo menos um acha: <b>0,9</b>.</div>`,
+      av: ['Exclusivos com probabilidade maior que zero <b>nunca</b> são independentes.', 'Não <b>some</b> 0,8 + 0,5: passaria de 1.', 'Só <b>multiplique direto</b> se houver independência.'] },
     { t: '🌳 Probabilidade total e Bayes', ini: 'primeiro você soma todos os caminhos que levam ao resultado. Depois, vê que parte dessa soma veio do caminho que interessa.', h: `
-      <p><b>Exemplo:</b> a máquina A faz 60% das peças, com 5% de defeito. A máquina B faz 40%, com 10%.</p>
-      <ol><li><b>Caminho A:</b> 0,6 × 0,05 = 0,03.</li><li><b>Caminho B:</b> 0,4 × 0,10 = 0,04.</li>
-      <li><b>Total com defeito:</b> 0,03 + 0,04 = <b>7%</b>.</li></ol>
-      <p><b>Bayes:</b> a peça tem defeito; qual a chance de ser da B?</p>
-      <p><b>Caminho pedido ÷ total</b> = 0,04 ÷ 0,07 ≈ <b>57,1%</b>.</p>` }
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>A máquina A faz 60% das peças, com 5% de defeito. A máquina B faz 40%, com 10%.</div>
+      <div class="ce-cp"><div><b>Caminho A</b>0,6 × 0,05 = 0,03</div><div><b>Caminho B</b>0,4 × 0,10 = 0,04</div><div class="ce-am"><b>Total com defeito</b>0,03 + 0,04 = <b>7%</b></div></div>
+      <div class="ce-cx ce-vd"><b>Bayes: a peça tem defeito; qual a chance de ser da B?</b><b>Caminho pedido ÷ total</b> = 0,04 ÷ 0,07 ≈ <b>57,1%</b>.</div>`,
+      av: ['<b>Dentro</b> do caminho, multiplica. <b>Entre</b> caminhos, soma.', 'Bayes parte do que <b>já se viu</b> e volta para a causa.', 'A resposta não é 10%: essa é a chance de defeito <b>sabendo</b> que é da B.'] }
   ],
   bizus: ['O que falta para 1 é o “não”.', 'OU soma, mas desconta o repetido.', 'Depois da barra está o novo total.', '“Pelo menos um”? Calcule “nenhum” e tire de 1.', 'Bayes: um caminho sobre todos os caminhos.'],
   jogos: [

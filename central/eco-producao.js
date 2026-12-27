@@ -2,48 +2,34 @@
 centralAdd({
   id: 'eco-producao', revisado: '2026-12-27',
   fontes: 'Teoria da produção e dos custos em resumo nosso, conferida em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '👷 Produção no curto prazo', ini: 'para produzir, a empresa junta fatores, como trabalhadores e máquinas. Alguns não mudam de um dia para o outro.', h: `
-      <ul><li><b>Curto prazo:</b> pelo menos <b>um</b> fator é fixo.</li><li><b>Longo prazo:</b> <b>todos</b> os fatores podem mudar.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pessoas</th><th>Total</th><th>Marginal</th><th>Médio</th></tr></thead><tbody>
-      <tr><td>1</td><td>10</td><td>10</td><td>10</td></tr>
-      <tr><td>2</td><td>24</td><td><b>14</b></td><td>12</td></tr>
-      <tr><td>3</td><td>30</td><td><b>6</b></td><td>10</td></tr></tbody></table></div>
-      <ul><li><b>Produto marginal:</b> o que a <b>última pessoa</b> acrescentou.</li><li><b>Produto médio:</b> total ÷ número de pessoas.</li></ul>
-      <p><b>Rendimentos marginais decrescentes:</b> com os outros fatores fixos, a partir de certo ponto cada pessoa a mais acrescenta <b>menos</b>.</p>
-      <p><b>Produto total máximo:</b> quando o marginal chega a <b>zero</b>.</p>` },
+      <div class="ce-cp"><div><b>Curto prazo</b>Pelo menos <b>um</b> fator é fixo</div><div><b>Longo prazo</b><b>Todos</b> os fatores podem mudar</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pessoas</th><th>Total</th><th>Marginal</th><th>Médio</th></tr></thead><tbody><tr><td>1</td><td>10</td><td>10</td><td>10</td></tr><tr><td>2</td><td>24</td><td><b>14</b></td><td>12</td></tr><tr><td>3</td><td>30</td><td><b>6</b></td><td>10</td></tr></tbody></table></div>
+      <ul><li><b>Produto marginal:</b> o que a <b>última pessoa</b> acrescentou.</li><li><b>Produto médio:</b> total ÷ número de pessoas.</li></ul>`,
+      av: ['Rendimentos marginais <b>decrescentes</b>: com os outros fatores <b>fixos</b>, a partir de certo ponto, cada pessoa a mais acrescenta <b>menos</b>.', 'O total é <b>máximo</b> quando o marginal chega a <b>zero</b>.', 'Curto prazo não é medido em <b>meses</b>: é ter fator fixo.'] },
     { t: '🏗️ Produção no longo prazo', ini: 'com tempo, a empresa pode mudar tudo: contratar gente, comprar máquinas e ampliar o prédio.', h: `
       <p><b>Isoquanta:</b> combinações de fatores que geram a <b>mesma produção</b>.</p>
-      <p><b>Rendimentos de escala</b>, ao dobrar <b>todos</b> os fatores:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Escala</th><th>Produção</th><th>Expoentes</th></tr></thead><tbody>
-      <tr><td><b>Crescente</b></td><td><b>Mais</b> que dobra</td><td>Somam mais de 1</td></tr>
-      <tr><td><b>Constante</b></td><td>Dobra</td><td>Somam <b>1</b></td></tr>
-      <tr><td><b>Decrescente</b></td><td><b>Menos</b> que dobra</td><td>Somam menos de 1</td></tr></tbody></table></div>
-      <p>Os expoentes são os da função <b>Cobb-Douglas</b>, como L<sup>0,3</sup> × K<sup>0,7</sup>, que tem escala constante. L é trabalho, e K é capital.</p>
-      <p><b>Melhor combinação:</b> o último real gasto rende <b>o mesmo</b> em cada fator. Se um rende mais por real, use <b>mais dele</b>.</p>` },
+      <h4>Rendimentos de escala, ao dobrar todos os fatores</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Escala</th><th>Produção</th><th>Expoentes</th></tr></thead><tbody><tr><td><b>Crescente</b></td><td><b>Mais</b> que dobra</td><td>Somam mais de 1</td></tr><tr><td><b>Constante</b></td><td>Dobra</td><td>Somam <b>1</b></td></tr><tr><td><b>Decrescente</b></td><td><b>Menos</b> que dobra</td><td>Somam menos de 1</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Cobb-Douglas</b>L<sup>0,3</sup> × K<sup>0,7</sup>: os expoentes somam 1, e a escala é <b>constante</b>. L é trabalho, e K é capital.</div>`,
+      av: ['Escala mexe em <b>todos</b> os fatores. Rendimento marginal, em <b>um só</b>.', 'Melhor combinação: o último real gasto rende <b>o mesmo</b> em cada fator.', 'Um fator rende mais por real? Use <b>mais dele</b>.'] },
     { t: '🧾 Custo fixo e variável', ini: 'há contas que chegam mesmo com a fábrica parada. Outras só aumentam quando se produz mais.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Custo</th><th>Quando a produção sobe</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Fixo</b></td><td><b>Não muda</b></td><td>Seguro do prédio</td></tr>
-      <tr><td><b>Variável</b></td><td><b>Sobe</b></td><td>Matéria-prima</td></tr></tbody></table></div>
-      <p><b>Custo total = fixo + variável</b></p>
-      <p><b>Cuidado:</b> o custo fixo <b>total</b> não muda. Já o custo fixo <b>por unidade</b> cai, porque é dividido por mais unidades.</p>
-      <p>No <b>longo prazo</b>, não há custo fixo: tudo pode mudar.</p>` },
+      <div class="ce-cp"><div><b>Fixo</b><small>Seguro do prédio</small><b>Não muda</b> com a produção</div><div class="ce-am"><b>Variável</b><small>Matéria-prima</small><b>Sobe</b> com a produção</div></div>
+      <p><b>Custo total = fixo + variável</b></p>`,
+      av: ['O fixo <b>total</b> não muda. O fixo <b>por unidade</b> cai.', 'No <b>longo prazo</b>, não há custo fixo.', 'Produção <b>zero</b> ainda tem custo fixo no curto prazo.'] },
     { t: '📉 Custo médio e custo marginal', ini: 'o médio diz quanto custa cada unidade. O marginal diz quanto custa fazer mais uma.', h: `
-      <ul><li><b>Custo médio:</b> custo total ÷ quantidade.</li><li><b>Custo marginal:</b> aumento do custo total com <b>uma unidade a mais</b>.</li></ul>
-      <p><b>Exemplo:</b> custo fixo 60 e variável de 8 por unidade. Com 20 unidades: 60 + 160 = 220. Médio: 220 ÷ 20 = <b>11</b>. Marginal: <b>8</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se o marginal é</th><th>O médio</th></tr></thead><tbody>
-      <tr><td><b>Menor</b> que o médio</td><td><b>Cai</b></td></tr>
-      <tr><td><b>Maior</b> que o médio</td><td><b>Sobe</b></td></tr>
-      <tr><td><b>Igual</b> ao médio</td><td>Está no <b>mínimo</b></td></tr></tbody></table></div>
-      <p><b>Pense em notas:</b> uma nota abaixo da sua média puxa a média para baixo.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Custo médio</b>Custo total ÷ quantidade</div><div class="ce-am"><b>Custo marginal</b>Aumento do custo total com <b>uma unidade a mais</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Fixo 60 e variável de 8 por unidade. Com 20 unidades: 60 + 160 = 220. Médio: 220 ÷ 20 = <b>11</b>. Marginal: <b>8</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se o marginal é</th><th>O médio</th></tr></thead><tbody><tr><td><b>Menor</b> que o médio</td><td><b>Cai</b></td></tr><tr><td><b>Maior</b> que o médio</td><td><b>Sobe</b></td></tr><tr><td><b>Igual</b> ao médio</td><td>Está no <b>mínimo</b></td></tr></tbody></table></div>`,
+      av: ['O marginal corta o médio no <b>mínimo</b> do médio.', 'Pense em notas: uma nota abaixo da média <b>puxa a média para baixo</b>.', 'O custo <b>fixo</b> não entra no marginal.'] },
     { t: '🤔 Custo de oportunidade e escala', ini: 'escolher uma coisa é abrir mão de outra. O economista também conta esse valor como custo.', h: `
-      <p><b>Custo de oportunidade:</b> valor da <b>melhor alternativa</b> deixada de lado.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lucro</th><th>Receita menos</th></tr></thead><tbody>
-      <tr><td><b>Contábil</b></td><td>Os gastos <b>pagos ou registrados</b></td></tr>
-      <tr><td><b>Econômico</b></td><td>Esses gastos <b>e</b> o custo de oportunidade</td></tr></tbody></table></div>
-      <p><b>Lucro econômico zero não é prejuízo:</b> o negócio rende tanto quanto a melhor alternativa. É o lucro <b>normal</b>.</p>
-      <p><b>No longo prazo, quando a produção cresce:</b></p>
-      <ul><li><b>Economia de escala:</b> o custo médio <b>cai</b>.</li><li><b>Deseconomia de escala:</b> o custo médio <b>sobe</b>.</li></ul>` }
+      <div class="ce-cx ce-az"><b>Custo de oportunidade</b>Valor da <b>melhor alternativa</b> deixada de lado.</div>
+      <div class="ce-cp"><div><b>Lucro contábil</b>Receita menos os gastos <b>pagos ou registrados</b></div><div class="ce-az"><b>Lucro econômico</b>Receita menos esses gastos <b>e</b> o custo de oportunidade</div></div>
+      <h4>No longo prazo, quando a produção cresce</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Economia de escala</b>O custo médio <b>cai</b></div><div class="ce-vm"><b>Deseconomia de escala</b>O custo médio <b>sobe</b></div></div>`,
+      av: ['Lucro econômico <b>zero não é prejuízo</b>: é o lucro <b>normal</b>.', 'É a <b>melhor</b> alternativa, e não a soma de todas.', 'Economia de escala é sobre o custo <b>médio</b>, e não sobre o total.'] }
   ],
   bizus: ['Curto prazo: algo está fixo.', 'Dobrou tudo e mais que dobrou: escala crescente.', 'Fixo total não muda; fixo médio cai.', 'O marginal corta o médio no mínimo.', 'Lucro econômico zero ainda é lucro normal.'],
   jogos: [

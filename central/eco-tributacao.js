@@ -2,48 +2,31 @@
 centralAdd({
   id: 'eco-tributacao', revisado: '2026-12-27',
   fontes: 'Princípios teóricos da tributação, curva de Laffer e conceitos de deficit em resumo nosso, conferidos em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '⚖️ Princípios teóricos da tributação', ini: 'como seria um bom sistema de tributos? A teoria econômica dá algumas respostas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Princípio</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Benefício</b></td><td>Paga mais quem <b>usa mais</b> o serviço</td></tr>
-      <tr><td><b>Capacidade de pagamento</b></td><td>Paga mais quem <b>pode mais</b></td></tr>
-      <tr><td><b>Neutralidade</b></td><td>O tributo deve <b>mudar pouco</b> as escolhas das pessoas</td></tr>
-      <tr><td><b>Simplicidade</b></td><td>Fácil de entender e de cobrar</td></tr></tbody></table></div>
-      <p><b>Equidade tem dois lados:</b></p>
-      <ul><li><b>Horizontal:</b> iguais pagam <b>igual</b>.</li><li><b>Vertical:</b> desiguais pagam <b>diferente</b>.</li></ul>
-      <p><b>Atenção:</b> são ideias da Economia, e não regras escritas na lei.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Benefício</b>Paga mais quem <b>usa mais</b> o serviço</div><div class="ce-az"><b>Capacidade de pagamento</b>Paga mais quem <b>pode mais</b></div><div class="ce-az"><b>Neutralidade</b>O tributo deve <b>mudar pouco</b> as escolhas</div><div class="ce-az"><b>Simplicidade</b>Fácil de entender e de cobrar</div></div>
+      <h4>Equidade tem dois lados</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Horizontal</b>Iguais pagam <b>igual</b></div><div class="ce-am"><b>Vertical</b>Desiguais pagam <b>diferente</b></div></div>`,
+      av: ['São ideias da <b>Economia</b>, e não regras escritas na lei.', '<b>Benefício</b> olha o uso. <b>Capacidade</b> olha a renda.', 'Pagar mais quem ganha mais é equidade <b>vertical</b>.'] },
     { t: '📊 Progressivo, proporcional e regressivo', ini: 'para saber se um tributo pesa mais no pobre ou no rico, compare o imposto com a renda.', h: `
-      <p><b>Olhe a parte da renda que vai para o imposto:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tributo</th><th>Se a renda sobe, a parte paga</th></tr></thead><tbody>
-      <tr><td><b>Progressivo</b></td><td><b>Sobe</b></td></tr>
-      <tr><td><b>Proporcional</b></td><td>Fica <b>igual</b></td></tr>
-      <tr><td><b>Regressivo</b></td><td><b>Cai</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> imposto de 10 na compra do gás. Para quem ganha 1.000, é 1% da renda. Para quem ganha 10.000, é 0,1%. É <b>regressivo</b>.</p>
-      <ul><li><b>Direto:</b> sobre <b>renda e patrimônio</b>.</li><li><b>Indireto:</b> sobre <b>consumo</b>. Tende a ser regressivo.</li></ul>
-      <p><b>Alíquota média:</b> imposto ÷ renda. <b>Marginal:</b> a que incide sobre o <b>último real</b> ganho.</p>` },
+      <p><b>Olhe a parte da renda que vai para o imposto</b> quando a renda sobe:</p>
+      <div class="ce-cp"><div class="ce-vd"><b>Progressivo</b>A parte paga <b>sobe</b></div><div><b>Proporcional</b>Fica <b>igual</b></div><div class="ce-vm"><b>Regressivo</b>A parte paga <b>cai</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Imposto de 10 na compra do gás. Para quem ganha 1.000, é 1% da renda. Para quem ganha 10.000, é 0,1%. É <b>regressivo</b>.</div>`,
+      av: ['Imposto <b>indireto</b>, sobre consumo, tende a ser regressivo.', '<b>Direto</b> é sobre renda e patrimônio.', 'Alíquota <b>média</b> é imposto ÷ renda. A <b>marginal</b> incide sobre o <b>último real</b> ganho.'] },
     { t: '🎯 Eficiência e tributação ótima', ini: 'com o imposto, algumas compras deixam de acontecer. Essa perda ninguém recebe, nem o governo.', h: `
-      <p><b>Peso morto:</b> perda que <b>não vira arrecadação</b>.</p>
-      <p><b>Conta, com linhas retas:</b> imposto por unidade × queda na quantidade ÷ 2.</p>
-      <p><b>Exemplo:</b> imposto de 4 e venda de 50 para 40. Peso morto: 4 × 10 ÷ 2 = <b>20</b>. Arrecadação: 4 × 40 = <b>160</b>.</p>
-      <p><b>Regra de Ramsey:</b> para perder menos eficiência, tribute mais os bens de demanda <b>menos elástica</b>.</p>
-      <p><b>O problema:</b> esses bens costumam ser <b>essenciais</b>, como remédio. O que é eficiente pode ser <b>injusto</b>.</p>
-      <p><b>Imposto de valor fixo por pessoa (lump-sum):</b> não muda as escolhas, mas é <b>regressivo</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Peso morto = imposto por unidade × queda na quantidade ÷ 2</b>Imposto de 4 e venda de 50 para 40. Peso morto: 4 × 10 ÷ 2 = <b>20</b>. Arrecadação: 4 × 40 = <b>160</b>.</div>
+      <div class="ce-cx ce-am"><b>Regra de Ramsey</b>Para perder menos eficiência, tribute mais os bens de demanda <b>menos elástica</b>. Só que eles costumam ser <b>essenciais</b>: o eficiente pode ser <b>injusto</b>.</div>`,
+      av: ['Peso morto é perda que <b>não vira arrecadação</b>.', 'A arrecadação usa a quantidade <b>depois</b> do imposto.', 'Imposto de valor fixo por pessoa (lump-sum) não muda as escolhas, mas é <b>regressivo</b>.'] },
     { t: '⛰️ Curva de Laffer e inflação', ini: 'com alíquota zero, nada se arrecada. Com alíquota de 100%, ninguém trabalha, e também nada se arrecada.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Alíquota</th><th>Se subir mais, a arrecadação</th></tr></thead><tbody>
-      <tr><td><b>Antes</b> do ponto máximo</td><td><b>Sobe</b></td></tr>
-      <tr><td><b>Depois</b> do ponto máximo</td><td><b>Cai</b></td></tr></tbody></table></div>
-      <p><b>Por que cai?</b> Há menos produção e mais <b>sonegação</b>.</p>
-      <p><b>Inflação e contas públicas:</b></p>
-      <ul><li><b>Efeito Tanzi</b> (ou Olivera-Tanzi): o tributo é pago tempos depois do fato. Com inflação, ele chega valendo <b>menos</b>.</li><li><b>Efeito Patinkin:</b> o governo atrasa o gasto, e a inflação <b>reduz o seu valor real</b>.</li><li><b>Imposto inflacionário:</b> perda de valor do dinheiro <b>na mão das pessoas</b>.</li></ul>` },
+      <div class="ce-fx"><div class="ce-vd"><b>Antes do ponto máximo</b><span>Alíquota sobe, arrecadação <b>sobe</b></span></div><div class="ce-am"><b>Ponto máximo</b></div><div class="ce-vm"><b>Depois do ponto máximo</b><span>Alíquota sobe, arrecadação <b>cai</b></span></div></div>
+      <h4>Inflação e contas públicas</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Efeito Tanzi (ou Olivera-Tanzi)</b>O tributo chega valendo <b>menos</b>, porque é pago tempos depois do fato</div><div class="ce-vd"><b>Efeito Patinkin</b>O governo atrasa o gasto, e a inflação <b>reduz o seu valor real</b></div><div><b>Imposto inflacionário</b>Perda de valor do dinheiro <b>na mão das pessoas</b></div></div>`,
+      av: ['<b>Tanzi</b> prejudica a receita. <b>Patinkin</b> alivia a despesa.', 'Na curva de Laffer, a arrecadação cai por menos produção e mais <b>sonegação</b>.', 'Imposto inflacionário <b>não</b> é tributo criado em lei.'] },
     { t: '🧾 Gasto e deficit público', ini: 'quando o governo gasta mais do que arrecada, há deficit. Existem três formas de medi-lo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Deficit</th><th>O que inclui</th></tr></thead><tbody>
-      <tr><td><b>Primário</b></td><td>Despesas menos receitas, <b>sem juros</b></td></tr>
-      <tr><td><b>Operacional</b></td><td>Primário <b>+ juros reais</b></td></tr>
-      <tr><td><b>Nominal</b></td><td>Operacional <b>+ correção monetária</b> da dívida</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> despesas sem juros 500, receitas 480, juros reais 30 e correção 10.</p>
-      <ul><li>Primário: 500 − 480 = <b>20</b>.</li><li>Operacional: 20 + 30 = <b>50</b>.</li><li>Nominal: 50 + 10 = <b>60</b>.</li></ul>
-      <p><b>Acima da linha:</b> receitas e despesas. <b>Abaixo da linha:</b> variação da <b>dívida</b>.</p>
-      <p><b>Lei de Wagner:</b> quando o país enriquece, o gasto público tende a crescer <b>mais que a renda</b>.</p>` }
+      <div class="ce-fx"><div class="ce-az"><b>Primário</b><span>Despesas menos receitas, <b>sem juros</b></span></div><div class="ce-am"><b>Operacional</b><span>Primário <b>+ juros reais</b></span></div><div class="ce-vm"><b>Nominal</b><span>Operacional <b>+ correção monetária</b> da dívida</span></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Despesas sem juros 500, receitas 480, juros reais 30 e correção 10</b><ul><li>Primário: 500 − 480 = <b>20</b></li><li>Operacional: 20 + 30 = <b>50</b></li><li>Nominal: 50 + 10 = <b>60</b></li></ul></div>`,
+      av: ['O <b>primário</b> não tem juros.', '<b>Acima da linha</b> olha receitas e despesas. <b>Abaixo da linha</b>, a variação da <b>dívida</b>.', '<b>Lei de Wagner</b>: quando o país enriquece, o gasto público tende a crescer <b>mais que a renda</b>.'] }
   ],
   bizus: ['Usa mais: benefício. Pode mais: capacidade.', 'Regressivo: pesa mais em quem ganha menos.', 'Ramsey: menos elástico, mais imposto.', 'Laffer: imposto demais arrecada menos.', 'Primário não tem juros; nominal tem tudo.'],
   jogos: [

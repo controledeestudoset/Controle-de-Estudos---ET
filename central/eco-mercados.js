@@ -2,44 +2,31 @@
 centralAdd({
   id: 'eco-mercados', revisado: '2026-12-27',
   fontes: 'Estruturas de mercado em resumo nosso, conferidas em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🗺️ Os tipos de mercado', ini: 'os mercados se diferenciam pelo número de vendedores e pelo tipo de produto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mercado</th><th>Vende&shy;dores</th><th>Produto</th></tr></thead><tbody>
-      <tr><td><b>Concorrência perfeita</b></td><td>Muitos</td><td><b>Igual</b></td></tr>
-      <tr><td><b>Concorrência monopolística</b></td><td>Muitos</td><td><b>Diferenciado</b></td></tr>
-      <tr><td><b>Oligopólio</b></td><td><b>Poucos</b></td><td>Igual ou diferenciado</td></tr>
-      <tr><td><b>Monopólio</b></td><td><b>Um</b></td><td>Sem substituto próximo</td></tr></tbody></table></div>
-      <p><b>Do lado de quem compra:</b> monopsônio é <b>um só comprador</b>; oligopsônio, <b>poucos</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mercado</th><th>Vende&shy;dores</th><th>Produto</th></tr></thead><tbody><tr><td><b>Concorrência perfeita</b></td><td>Muitos</td><td><b>Igual</b></td></tr><tr><td><b>Concorrência monopolística</b></td><td>Muitos</td><td><b>Diferenciado</b></td></tr><tr><td><b>Oligopólio</b></td><td><b>Poucos</b></td><td>Igual ou diferenciado</td></tr><tr><td><b>Monopólio</b></td><td><b>Um</b></td><td>Sem substituto próximo</td></tr></tbody></table></div>
+      <p><b>Do lado de quem compra:</b> monopsônio é <b>um só comprador</b>; oligopsônio, <b>poucos</b>.</p>`,
+      av: ['Concorrência monopolística tem <b>muitos</b> vendedores, apesar do nome.', 'O que a separa da perfeita é o produto <b>diferenciado</b>.', '<b>Monopsônio</b> é de comprador. <b>Monopólio</b>, de vendedor.'] },
     { t: '⚖️ Concorrência perfeita', ini: 'há tanta gente vendendo o mesmo produto que ninguém consegue mudar o preço sozinho.', h: `
       <p><b>A empresa é tomadora de preço:</b> aceita o preço do mercado. Há livre entrada e saída, e informação completa.</p>
-      <p><b>Lucro máximo, em qualquer mercado:</b> receita marginal = <b>custo marginal</b>, na parte em que o custo marginal sobe.</p>
-      <p><b>Aqui, a receita marginal é o próprio preço.</b> Então: preço = custo marginal.</p>
-      <p><b>Exemplo:</b> preço 30 e custo marginal 6 + 3q. 30 = 6 + 3q, e q = <b>8</b>.</p>
-      <ul><li><b>Lucro:</b> (preço − custo médio) × quantidade.</li><li><b>Curto prazo:</b> pode ter lucro ou prejuízo. <b>Para de produzir</b> se o preço fica abaixo do custo <b>variável</b> médio mínimo.</li><li><b>Longo prazo:</b> a entrada e a saída levam o lucro econômico a <b>zero</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>Lucro máximo, em qualquer mercado</b>Receita marginal = <b>custo marginal</b>, na parte em que o custo marginal sobe. Aqui, a receita marginal é o próprio <b>preço</b>.</div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Preço 30 e custo marginal 6 + 3q. 30 = 6 + 3q, e q = <b>8</b>. Lucro: (preço − custo médio) × quantidade.</div>
+      <div class="ce-cp"><div class="ce-am"><b>Curto prazo</b>Pode ter <b>lucro ou prejuízo</b></div><div class="ce-vd"><b>Longo prazo</b>Entrada e saída levam o lucro econômico a <b>zero</b></div></div>`,
+      av: ['<b>Para de produzir</b> se o preço fica abaixo do custo <b>variável</b> médio mínimo.', 'Com prejuízo, ainda pode valer a pena produzir no <b>curto prazo</b>.', 'Preço = custo marginal é próprio da concorrência <b>perfeita</b>.'] },
     { t: '👑 Monopólio', ini: 'com um só vendedor, é ele quem escolhe o preço. Mas, se cobrar demais, vende menos.', h: `
       <p><b>Barreiras à entrada:</b> patente, licença do governo, dono do único insumo ou custo fixo muito alto.</p>
-      <p><b>Receita marginal menor que o preço:</b> para vender mais uma, ele baixa o preço <b>de todas</b>.</p>
-      <p><b>Demanda em reta:</b> a receita marginal tem o <b>dobro</b> da inclinação.</p>
-      <p><b>Exemplo:</b> preço = 50 − q e custo marginal 10.</p>
-      <ul><li>Receita marginal: 50 − 2q.</li><li>50 − 2q = 10, e q = <b>20</b>.</li><li>Preço, <b>na demanda</b>: 50 − 20 = <b>30</b>.</li></ul>
-      <p><b>Comparado com a concorrência:</b> preço <b>maior</b>, quantidade <b>menor</b> e peso morto.</p>
-      <p><b>Discriminação de preços:</b> cobrar valores diferentes pelo mesmo produto, sem que o custo explique a diferença.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Preço = 50 − q e custo marginal 10</b><ul><li>Receita marginal: 50 − 2q, com o <b>dobro</b> da inclinação</li><li>50 − 2q = 10, e q = <b>20</b></li><li>Preço, <b>na demanda</b>: 50 − 20 = <b>30</b></li></ul></div>
+      <p><b>Comparado com a concorrência:</b> preço <b>maior</b>, quantidade <b>menor</b> e peso morto.</p>`,
+      av: ['O preço se lê na <b>demanda</b>, e não na receita marginal.', 'A receita marginal é <b>menor que o preço</b>: para vender mais uma, ele baixa o preço <b>de todas</b>.', '<b>Discriminação de preços</b> é cobrar valores diferentes pelo mesmo produto, sem que o custo explique a diferença.'] },
     { t: '🍕 Concorrência monopolística', ini: 'pense nas pizzarias do bairro. São muitas, mas cada uma tem o seu sabor e os seus clientes.', h: `
-      <ul><li><b>Muitos</b> vendedores;</li><li>produto <b>diferenciado</b>, por marca, sabor ou local;</li><li><b>livre entrada</b> e saída.</li></ul>
-      <p><b>Cada empresa tem algum poder</b> sobre o próprio preço.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>No longo prazo</th><th>Perfeita</th><th>Monopo&shy;lística</th></tr></thead><tbody>
-      <tr><td><b>Lucro econômico</b></td><td>Zero</td><td><b>Zero</b></td></tr>
-      <tr><td><b>Preço e custo marginal</b></td><td>Iguais</td><td>Preço <b>maior</b></td></tr>
-      <tr><td><b>Custo médio</b></td><td>Mínimo</td><td><b>Acima</b> do mínimo</td></tr></tbody></table></div>
-      <p>Por produzir menos que o ponto de custo médio mínimo, sobra <b>capacidade ociosa</b>.</p>` },
+      <ul><li><b>Muitos</b> vendedores.</li><li>Produto <b>diferenciado</b>, por marca, sabor ou local.</li><li><b>Livre entrada</b> e saída.</li></ul>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>No longo prazo</th><th>Perfeita</th><th>Monopo&shy;lística</th></tr></thead><tbody><tr><td><b>Lucro econômico</b></td><td>Zero</td><td><b>Zero</b></td></tr><tr><td><b>Preço e custo marginal</b></td><td>Iguais</td><td>Preço <b>maior</b></td></tr><tr><td><b>Custo médio</b></td><td>Mínimo</td><td><b>Acima</b> do mínimo</td></tr></tbody></table></div>`,
+      av: ['No longo prazo, o lucro econômico também é <b>zero</b>.', 'Mas o preço fica <b>acima</b> do custo marginal.', 'Sobra <b>capacidade ociosa</b>: produz menos que o ponto de custo médio mínimo.'] },
     { t: '♟️ Oligopólio e jogos', ini: 'com poucas empresas, cada uma olha o que a outra vai fazer, como em um jogo de xadrez.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Modelo</th><th>As empresas escolhem</th></tr></thead><tbody>
-      <tr><td><b>Cournot</b></td><td><b>Quantidade</b>, ao mesmo tempo</td></tr>
-      <tr><td><b>Bertrand</b></td><td><b>Preço</b>, ao mesmo tempo</td></tr>
-      <tr><td><b>Stackelberg</b></td><td>Quantidade, com uma <b>líder</b> na frente</td></tr></tbody></table></div>
-      <p><b>Bertrand com produto igual</b> e custo marginal igual e constante: o preço cai até o <b>custo marginal</b>.</p>
-      <p><b>Cartel:</b> as empresas combinam agir como um <b>monopólio</b>. Ele é instável, pois cada uma ganha se <b>furar o acordo</b>.</p>
-      <p><b>Equilíbrio de Nash:</b> ninguém melhora mudando <b>sozinho</b> a sua escolha. Ele nem sempre é o melhor resultado para o grupo.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Modelo</th><th>As empresas escolhem</th></tr></thead><tbody><tr><td><b>Cournot</b></td><td><b>Quantidade</b>, ao mesmo tempo</td></tr><tr><td><b>Bertrand</b></td><td><b>Preço</b>, ao mesmo tempo</td></tr><tr><td><b>Stackelberg</b></td><td>Quantidade, com uma <b>líder</b> na frente</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Cartel</b>As empresas combinam agir como um <b>monopólio</b>. É instável: cada uma ganha se <b>furar o acordo</b>.</div><div class="ce-az"><b>Equilíbrio de Nash</b>Ninguém melhora mudando <b>sozinho</b> a sua escolha</div></div>`,
+      av: ['Cournot é <b>quantidade</b>. Bertrand é <b>preço</b>.', 'Bertrand com produto igual e custo marginal igual e constante: o preço cai até o <b>custo marginal</b>.', 'O equilíbrio de Nash <b>nem sempre</b> é o melhor para o grupo.'] }
   ],
   bizus: ['Sônio compra; pólio vende.', 'Concorrência perfeita: preço igual ao custo marginal.', 'Monopólio: ache a quantidade e volte à demanda.', 'Monopolística: lucro zero, mas preço acima do custo marginal.', 'Cournot quantidade; Bertrand preço.'],
   jogos: [

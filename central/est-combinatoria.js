@@ -2,43 +2,32 @@
 centralAdd({
   id: 'est-combinatoria', revisado: '2026-12-27',
   fontes: 'Regras de contagem em resumo nosso, conferidas em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🧮 Princípio da contagem', ini: 'análise combinatória é contar de quantas formas algo pode acontecer, sem escrever uma por uma.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ligação</th><th>Conta</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td>Uma escolha <b>e</b> outra</td><td><b>Multiplica</b></td><td>2 sucos e 3 lanches: 2 × 3 = <b>6</b></td></tr>
-      <tr><td>Uma escolha <b>ou</b> outra</td><td><b>Soma</b></td><td>2 sucos ou 3 chás: 2 + 3 = <b>5</b></td></tr></tbody></table></div>
-      <p><b>Pode repetir?</b> Isso muda a conta.</p>
-      <ul><li>Dois algarismos, <b>com</b> repetição: 10 × 10 = <b>100</b>.</li><li>Dois algarismos <b>diferentes</b>: 10 × 9 = <b>90</b>.</li></ul>
-      <p><b>Dica:</b> comece pela posição que tem <b>restrição</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Uma escolha <b>e</b> outra</b><small>2 sucos e 3 lanches: 2 × 3 = 6</small><b>Multiplica</b></div><div class="ce-am"><b>Uma escolha <b>ou</b> outra</b><small>2 sucos ou 3 chás: 2 + 3 = 5</small><b>Soma</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Pode repetir?</b>Dois algarismos, <b>com</b> repetição: 10 × 10 = <b>100</b>. Dois algarismos <b>diferentes</b>: 10 × 9 = <b>90</b>.</div>`,
+      av: ['<b>E</b> multiplica. <b>OU</b> soma.', 'Veja sempre se pode <b>repetir</b>.', 'Comece pela posição que tem <b>restrição</b>.'] },
     { t: '🚶 Permutação', ini: 'permutar é trocar a ordem de todos os elementos, como em uma fila.', h: `
-      <p><b>Permutação de n elementos: n!</b></p>
-      <p><b>Fatorial:</b> multiplica do número até o 1. Exemplo: 3! = 3 × 2 × 1 = <b>6</b>. Por convenção, 0! = <b>1</b>.</p>
-      <p><b>Elementos que ficam juntos:</b></p>
-      <ul><li>conte o grupo como <b>um só</b>;</li><li>multiplique pelas trocas <b>dentro</b> do grupo.</li></ul>
-      <p><b>Exemplo:</b> 4 pessoas na fila, com Ana e Bia juntas. São 3 blocos: 3! = 6. Dentro do par: 2! = 2. Total: 6 × 2 = <b>12</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Permutação de n elementos: n!</b>O fatorial multiplica do número até o 1. Ex.: 3! = 3 × 2 × 1 = <b>6</b>.</div>
+      <h4>Elementos que ficam juntos</h4>
+      <div class="ce-pa"><div>Conte o grupo como <b>um só</b></div><div>Multiplique pelas trocas <b>dentro</b> do grupo</div></div>
+      <div class="ce-cx ce-az"><b>🧮 4 pessoas na fila, com Ana e Bia juntas</b>São 3 blocos: 3! = 6. Dentro do par: 2! = 2. Total: 6 × 2 = <b>12</b>.</div>`,
+      av: ['Por convenção, 0! = <b>1</b>.', 'Não esqueça as trocas <b>dentro</b> do grupo.', 'Permutação usa <b>todos</b> os elementos.'] },
     { t: '🥇 Arranjo: a ordem importa', ini: 'às vezes escolhemos só alguns elementos. Se trocar a ordem cria um resultado novo, é arranjo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pergunta</th><th>Tipo</th></tr></thead><tbody>
-      <tr><td>Trocar a ordem <b>muda</b> o resultado?</td><td><b>Arranjo</b></td></tr>
-      <tr><td>Trocar a ordem <b>não muda</b> nada?</td><td><b>Combinação</b></td></tr></tbody></table></div>
-      <p><b>Conta do arranjo:</b> multiplique as opções, tirando uma a cada vez.</p>
-      <p><b>Exemplo:</b> diretor e vice, entre 5 pessoas: 5 × 4 = <b>20</b>.</p>
-      <p><b>Fórmula:</b> n! ÷ (n − p)!</p>
-      <p><b>Sinais de arranjo:</b> cargos diferentes, pódio e senha sem repetir algarismo.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Trocar a ordem muda o resultado</b><b>Arranjo</b></div><div><b>Trocar a ordem não muda nada</b><b>Combinação</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Diretor e vice, entre 5 pessoas</b>Multiplique as opções, tirando uma a cada vez: 5 × 4 = <b>20</b>.</div>
+      <p><b>Fórmula:</b> n! ÷ (n − p)!</p>`,
+      av: ['Sinais de arranjo: <b>cargos diferentes</b>, <b>pódio</b> e <b>senha</b> sem repetir algarismo.', 'Dois cargos <b>iguais</b> não são arranjo.', 'Teste: <b>troque dois</b> de lugar. Mudou? É arranjo.'] },
     { t: '👥 Combinação: a ordem não importa', ini: 'em um grupo sem cargos, tanto faz quem foi chamado primeiro. O grupo é o mesmo.', h: `
+      <div class="ce-cx ce-az"><b>🧮 3 pessoas entre 5</b>Faça o arranjo e <b>divida por p!</b>: (5 × 4 × 3) ÷ (3 × 2 × 1) = 60 ÷ 6 = <b>10</b>.</div>
       <p><b>Fórmula:</b> n! ÷ [p! × (n − p)!]</p>
-      <p><b>Jeito rápido:</b> faça o arranjo e <b>divida por p!</b></p>
-      <p><b>Exemplo:</b> 3 pessoas entre 5: (5 × 4 × 3) ÷ (3 × 2 × 1) = 60 ÷ 6 = <b>10</b>.</p>
-      <p><b>Complementar:</b> escolher quem <b>entra</b> é escolher quem <b>sai</b>. Por isso, C(5, 2) = C(5, 3).</p>
-      <p><b>"Pelo menos um":</b> total <b>menos</b> os grupos com nenhum.</p>
-      <p><b>Dois grupos:</b> calcule cada combinação e <b>multiplique</b>.</p>` },
+      <div class="ce-cp"><div><b>Complementar</b>Escolher quem <b>entra</b> é escolher quem <b>sai</b>: C(5, 2) = C(5, 3)</div><div class="ce-am"><b>Pelo menos um</b>Total <b>menos</b> os grupos com nenhum</div><div><b>Dois grupos</b>Calcule cada combinação e <b>multiplique</b></div></div>`,
+      av: ['<b>Comissão</b> sem cargos é combinação.', 'Esqueceu de dividir por <b>p!</b>? Você contou o mesmo grupo várias vezes.', '<b>Pelo menos um</b> sai mais fácil pelo total menos nenhum.'] },
     { t: '🔁 Casos especiais', ini: 'algumas situações têm conta própria: letras repetidas, mesa redonda e objetos iguais.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>Letras repetidas</b></td><td>n! ÷ fatorial de cada <b>repetição</b></td></tr>
-      <tr><td><b>Mesa redonda</b></td><td><b>(n − 1)!</b></td></tr>
-      <tr><td><b>Itens iguais</b> entre grupos</td><td>C(itens + grupos − 1, grupos − 1)</td></tr></tbody></table></div>
-      <p><b>Anagramas de OVO:</b> 3! ÷ 2! = <b>3</b>, pois o O aparece duas vezes.</p>
-      <p><b>Mesa com 4 pessoas:</b> 3! = <b>6</b>. Girar a mesa não cria posição nova.</p>
-      <p><b>4 canetas iguais para 2 pessoas:</b> C(5, 1) = <b>5</b>. Alguém pode ficar sem nenhuma.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Conta</th></tr></thead><tbody><tr><td><b>Letras repetidas</b></td><td>n! ÷ fatorial de cada <b>repetição</b></td></tr><tr><td><b>Mesa redonda</b></td><td><b>(n − 1)!</b></td></tr><tr><td><b>Itens iguais</b> entre grupos</td><td>C(itens + grupos − 1, grupos − 1)</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Anagramas de OVO</b>3! ÷ 2! = <b>3</b>, pois o O aparece duas vezes</div><div class="ce-vd"><b>Mesa com 4 pessoas</b>3! = <b>6</b>. Girar a mesa não cria posição nova.</div><div class="ce-am"><b>4 canetas iguais para 2 pessoas</b>C(5, 1) = <b>5</b>. Alguém pode ficar sem nenhuma.</div></div>`,
+      av: ['Mesa redonda é <b>(n − 1)!</b>, e não n!.', 'Letra repetida: <b>divida</b> pelo fatorial da repetição.', 'Nos itens iguais, a conta aceita que alguém fique com <b>zero</b>.'] }
   ],
   bizus: ['E multiplica; OU soma.', 'Todos em fila: fatorial.', 'Tem cargo? A ordem importa.', 'Comissão sem cargo: combinação.', 'Mesa redonda: tire um e faça o fatorial.'],
   jogos: [

@@ -4,41 +4,33 @@ const LK = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm';
 centralAdd({
   id: 'let-kandir-incidencia', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'LC 87/1996, arts. 2º, 3º, 4º, 11 e 12, com as LC 114/2002, 190/2022 e 204/2023 (conferida no Planalto)',
+  novo: 1,
   resumo: [
     { t: '🚚 Onde o ICMS incide', ini: 'a Lei Kandir detalha quando o imposto aparece: venda de mercadoria, transporte entre cidades, comunicação e importação.', h: `
-      <ul><li>circulação de <b>mercadorias</b>, inclusive <b>comida e bebida</b> em bares e restaurantes;</li>
-      <li>transporte <b>interestadual</b> e <b>intermunicipal</b>, por qualquer via;</li><li>comunicação <b>onerosa</b>;</li>
-      <li>mercadoria com serviço <b>fora</b> da competência dos Municípios;</li><li><b>importação</b>, por pessoa física ou jurídica, <b>qualquer que seja a finalidade</b>.</li></ul>
-      <p><b>Também incide</b> na entrada, no Estado de destino, de <b>petróleo, derivados e energia elétrica</b> de outro Estado, quando <b>não</b> forem para comercializar ou industrializar.</p>
-      <p>A <b>natureza jurídica</b> da operação não importa para caracterizar o fato gerador.</p>` },
+      <h4>Incide sobre</h4>
+      <ul><li>Circulação de <b>mercadorias</b>, inclusive <b>comida e bebida</b> em bares e restaurantes.</li><li>Transporte <b>interestadual</b> e <b>intermunicipal</b>, por qualquer via.</li><li>Comunicação <b>onerosa</b>.</li><li>Mercadoria com serviço <b>fora</b> da competência dos Municípios.</li><li><b>Importação</b>, por pessoa física ou jurídica, <b>qualquer que seja a finalidade</b>.</li></ul>
+      <div class="ce-cx ce-am"><b>Também incide</b>Na entrada, no Estado de destino, de <b>petróleo, derivados e energia elétrica</b> de outro Estado, quando <b>não</b> forem para comercializar ou industrializar.</div>`,
+      av: ['A <b>natureza jurídica</b> da operação não importa para caracterizar o fato gerador.', 'A comunicação precisa ser <b>onerosa</b>: a gratuita não paga.', 'Comida servida em restaurante é ICMS, e não ISS.'] },
     { t: '🚫 Onde não incide', ini: 'algumas operações ficam de fora: exportar, vender livro ou passar a empresa inteira para outro dono.', h: `
-      <ul><li><b>livros, jornais, periódicos</b> e o papel para imprimi-los;</li><li><b>exportação</b>, inclusive de produtos primários;</li>
-      <li>venda <b>interestadual</b> de energia e petróleo para <b>industrializar ou comercializar</b>;</li><li><b>ouro</b> como ativo financeiro;</li>
-      <li>transferência da propriedade do <b>estabelecimento</b>;</li><li><b>alienação fiduciária</b> em garantia;</li>
-      <li><b>arrendamento mercantil</b>, <b>salvo a venda</b> do bem ao arrendatário;</li><li>bens <b>salvados de sinistro</b> para a seguradora.</li></ul>
-      <p><b>Equipara-se à exportação:</b> a saída com <b>fim específico de exportação</b> para empresa comercial exportadora ou armazém alfandegado.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Por causa do bem</b><ul><li><b>Livros, jornais, periódicos</b> e o papel para imprimi-los</li><li><b>Ouro</b> como ativo financeiro</li><li>Bens <b>salvados de sinistro</b> para a seguradora</li></ul></div><div class="ce-vd"><b>Por causa do destino</b><ul><li><b>Exportação</b>, inclusive de produtos primários</li><li>Venda <b>interestadual</b> de energia e petróleo para <b>industrializar ou comercializar</b></li></ul></div><div class="ce-vd"><b>Por causa do negócio</b><ul><li>Transferência da propriedade do <b>estabelecimento</b></li><li><b>Alienação fiduciária</b> em garantia</li><li><b>Arrendamento mercantil</b>, <b>salvo a venda</b> do bem ao arrendatário</li></ul></div></div>
+      <div class="ce-cx ce-az"><b>Equipara-se à exportação</b>A saída com <b>fim específico de exportação</b> para empresa comercial exportadora ou armazém alfandegado.</div>`,
+      av: ['No <b>arrendamento mercantil</b>, a venda do bem ao arrendatário <b>paga</b>.', 'Energia de outro Estado para <b>consumo</b> próprio paga. Para industrializar ou comercializar, não.', 'Vender a <b>empresa inteira</b> não é vender mercadoria.'] },
     { t: '👤 Quem é contribuinte', ini: 'em regra, é quem vende sempre ou em volume de comércio. Mas há casos em que uma única operação já basta.', h: `
-      <p><b>Regra:</b> pessoa física ou jurídica que atue com <b>habitualidade</b> <u>ou</u> em <b>volume</b> que mostre intuito comercial.</p>
-      <p><b>Mesmo sem habitualidade</b>, é contribuinte quem:</p>
-      <ul><li><b>importa</b> bem ou mercadoria;</li><li>recebe <b>serviço do exterior</b>;</li><li>arremata em <b>licitação</b> bens apreendidos ou abandonados;</li>
-      <li>compra, de outro Estado, <b>combustível ou energia</b> para consumo próprio.</li></ul>
-      <p><b>Diferencial de alíquota (DIFAL):</b></p>
-      <ul><li>destinatário <b>contribuinte</b>: ele mesmo recolhe;</li><li>destinatário <b>não contribuinte</b>: o <b>remetente</b> recolhe.</li></ul>` },
+      <div class="ce-cx ce-az"><b>Regra</b>Pessoa física ou jurídica que atue com <b>habitualidade</b> <b>ou</b> em <b>volume</b> que mostre intuito comercial.</div>
+      <h4>Mesmo sem habitualidade, é contribuinte quem</h4>
+      <ul><li><b>Importa</b> bem ou mercadoria.</li><li>Recebe <b>serviço do exterior</b>.</li><li>Arremata em <b>licitação</b> bens apreendidos ou abandonados.</li><li>Compra, de outro Estado, <b>combustível ou energia</b> para consumo próprio.</li></ul>
+      <h4>Quem recolhe o DIFAL</h4>
+      <div class="ce-cp"><div><b>Destinatário contribuinte</b>Ele mesmo</div><div><b>Destinatário não contribuinte</b>O <b>remetente</b></div></div>`,
+      av: ['É habitualidade <b>ou</b> volume. O item troca por “e”.', '<b>Pessoa física</b> também pode ser contribuinte.', 'Quem importa <b>uma única vez</b> também é contribuinte.'] },
     { t: '⏰ Quando ocorre o fato gerador', ini: 'a lei marca o instante exato em que o imposto nasce. Esse instante define a data e a regra que será usada.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Momento</th></tr></thead><tbody>
-      <tr><td>Venda</td><td><b>Saída</b> do estabelecimento</td></tr><tr><td>Restaurante</td><td><b>Fornecimento</b></td></tr>
-      <tr><td>Transporte</td><td><b>Início</b> da prestação</td></tr><tr><td>Transporte iniciado no exterior</td><td><b>Ato final</b></td></tr>
-      <tr><td>Importação</td><td><b>Desembaraço</b> aduaneiro</td></tr><tr><td>Licitação de bem apreendido</td><td><b>Aquisição</b></td></tr></tbody></table></div>
-      <p><b>Entre lojas do mesmo dono:</b> a saída <b>não é fato gerador</b> (LC 204/2023), e o <b>crédito é mantido</b>. Por <b>opção</b> do contribuinte, a transferência pode ser <b>equiparada</b> a operação tributada.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Momento</th></tr></thead><tbody><tr><td>Venda</td><td><b>Saída</b> do estabelecimento</td></tr><tr><td>Restaurante</td><td><b>Fornecimento</b></td></tr><tr><td>Transporte</td><td><b>Início</b> da prestação</td></tr><tr><td>Transporte iniciado no exterior</td><td><b>Ato final</b></td></tr><tr><td>Importação</td><td><b>Desembaraço</b> aduaneiro</td></tr><tr><td>Licitação de bem apreendido</td><td><b>Aquisição</b></td></tr></tbody></table></div>
+      <h4>Entre lojas do mesmo dono</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Regra</b>A saída <b>não é fato gerador</b> (LC 204/2023), e o <b>crédito é mantido</b></div><div class="ce-am"><b>Opção do contribuinte</b>A transferência pode ser <b>equiparada</b> a operação tributada</div></div>`,
+      av: ['Transporte conta do <b>início</b>. Só o iniciado no exterior conta do <b>ato final</b>.', 'Importação: <b>desembaraço</b>, e não a chegada ao estabelecimento.', 'Entre lojas do mesmo dono, o crédito é <b>mantido</b>, mesmo sem imposto na saída.'] },
     { t: '📍 Para qual Estado se paga', ini: 'além do “quando”, a lei diz “onde”. Isso define qual Estado recebe o imposto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Local</th></tr></thead><tbody>
-      <tr><td>Mercadoria</td><td>Estabelecimento onde ela está no <b>fato gerador</b></td></tr>
-      <tr><td>Importação</td><td>Estabelecimento da <b>entrada física</b>; sem ele, o <b>domicílio do adquirente</b></td></tr>
-      <tr><td>Mercadoria sem nota</td><td>Onde <b>se encontre</b></td></tr>
-      <tr><td>Transporte</td><td>Onde tem <b>início</b></td></tr>
-      <tr><td>Peixe capturado</td><td>Onde é <b>desembarcado</b></td></tr></tbody></table></div>
-      <p><b>Cada estabelecimento é autônomo</b>, mas <b>todos</b> os do mesmo titular <b>respondem</b> pelo crédito tributário.</p>
-      <p><b>Veículo</b> do comércio ambulante e da captura de pescado também é estabelecimento autônomo.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Local</th></tr></thead><tbody><tr><td>Mercadoria</td><td>Estabelecimento onde ela está no <b>fato gerador</b></td></tr><tr><td>Importação</td><td>Estabelecimento da <b>entrada física</b>; sem ele, o <b>domicílio do adquirente</b></td></tr><tr><td>Mercadoria sem nota</td><td>Onde <b>se encontre</b></td></tr><tr><td>Transporte</td><td>Onde tem <b>início</b></td></tr><tr><td>Peixe capturado</td><td>Onde é <b>desembarcado</b></td></tr></tbody></table></div>
+      <p><b>Veículo</b> do comércio ambulante e da captura de pescado também é estabelecimento autônomo.</p>`,
+      av: ['Cada estabelecimento é <b>autônomo</b>, mas <b>todos</b> os do mesmo titular <b>respondem</b> pelo crédito tributário.', 'Na importação, vale a <b>entrada física</b>, e não o porto do desembaraço.', 'Mercadoria <b>sem nota</b>: imposto do lugar onde ela <b>se encontre</b>.'] }
   ],
   bizus: ['Importou? Pagou, mesmo sendo pessoa física.', 'Leasing fica fora; a venda no final entra.', 'Habitualidade OU volume: basta um.', 'Transporte nasce no início; importação, no desembaraço.', 'Autônomos para apurar, juntos para responder.'],
   jogos: [

@@ -4,43 +4,32 @@ const L4 = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm', N = 'https://
 centralAdd({
   id: 'cp-bp', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 4.320/1964, arts. 43, 92, 98 e 101 a 106 · NBC TSP 11 (CFC), itens 70, 76 e 80',
+  novo: 1,
   resumo: [
     { t: '📸 O que o Balanço Patrimonial mostra', ini: 'é uma foto do patrimônio público num dia: o que o governo tem, o que deve e a diferença. Os outros balanços contam o filme do ano.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Demonstração</th><th>O que mostra</th></tr></thead><tbody>
-      <tr><td><b>Balanço Orçamentário</b></td><td>Receitas e despesas <b>previstas × realizadas</b></td></tr>
-      <tr><td><b>Balanço Financeiro</b></td><td>Receita e despesa orçamentárias, <b>extraorçamentários</b> e <b>saldos</b> do exercício anterior e para o seguinte</td></tr>
-      <tr><td><b>Balanço Patrimonial</b></td><td><b>Ativo, passivo e saldo patrimonial</b></td></tr>
-      <tr><td><b>Variações Patrimoniais (DVP)</b></td><td>Alterações no patrimônio e <b>resultado patrimonial</b></td></tr></tbody></table></div>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Demonstração</th><th>O que mostra</th></tr></thead><tbody><tr><td><b>Balanço Orçamentário</b></td><td>Receitas e despesas <b>previstas × realizadas</b></td></tr><tr><td><b>Balanço Financeiro</b></td><td>Receita e despesa orçamentárias, <b>extraorçamentários</b> e <b>saldos</b> do exercício anterior e para o seguinte</td></tr><tr><td><b>Balanço Patrimonial</b></td><td><b>Ativo, passivo e saldo patrimonial</b></td></tr><tr><td><b>Variações Patrimoniais (DVP)</b></td><td>Alterações no patrimônio e <b>resultado patrimonial</b></td></tr></tbody></table></div>`,
+      av: ['Previsto × realizado é o <b>Orçamentário</b>. Extraorçamentário e saldos de caixa são do <b>Financeiro</b>.', 'Quem mostra o <b>resultado patrimonial</b> é a DVP, e não o Balanço Patrimonial.', 'O Balanço Patrimonial traz <b>ativo, passivo e saldo patrimonial</b>.'] },
     { t: '🗓️ Circulante e não circulante', ini: 'essa divisão olha para o tempo. Se a previsão é receber ou pagar em até doze meses, é circulante. Se vai demorar mais, em regra não é.', h: `
       <p>É a visão <b>patrimonial</b>, da NBC TSP 11.</p>
-      <p><b>Ativo circulante</b>, se atender a <b>qualquer</b> destes critérios:</p>
-      <ul><li>será realizado, vendido ou consumido no <b>ciclo operacional</b>;</li><li>é mantido para ser <b>negociado</b>;</li><li>será realizado em até <b>12 meses</b> após a data das demonstrações;</li><li>é <b>caixa</b> ou equivalente, sem vedação de uso por pelo menos 12 meses.</li></ul>
-      <p><b>Passivo circulante</b> segue lógica parecida: ciclo operacional, negociação, exigência em até <b>12 meses</b> ou falta de direito incondicional de adiar o pagamento.</p>
-      <p>Se o ciclo não for claramente identificável, presume-se que dure <b>12 meses</b>.</p>` },
+      <h4>Ativo circulante: basta um destes</h4>
+      <ul><li>Será realizado, vendido ou consumido no <b>ciclo operacional</b>.</li><li>É mantido para ser <b>negociado</b>.</li><li>Será realizado em até <b>12 meses</b> após a data das demonstrações.</li><li>É <b>caixa</b> ou equivalente, sem vedação de uso por pelo menos 12 meses.</li></ul>
+      <p><b>Passivo circulante</b> segue lógica parecida: ciclo operacional, negociação, exigência em até <b>12 meses</b> ou falta de direito incondicional de adiar o pagamento.</p>`,
+      av: ['Basta atender a <b>qualquer</b> critério, e não a todos.', 'O prazo é de <b>12 meses</b> após a data das demonstrações.', 'Ciclo não identificável? Presume-se <b>12 meses</b>.'] },
     { t: '🔑 Financeiro e permanente', ini: 'essa outra divisão não olha para o tempo. Ela pergunta: precisa de autorização do Legislativo ou do orçamento para movimentar? Se não precisa, é financeiro.', h: `
-      <p>É a visão da <b>Lei 4.320/1964</b>, art. 105.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Depende de autorização?</th></tr></thead><tbody>
-      <tr><td><b>Ativo financeiro</b></td><td><b>Não</b>: créditos realizáveis sem autorização orçamentária e dinheiro</td></tr>
-      <tr><td><b>Ativo permanente</b></td><td><b>Sim</b>: bens e créditos cuja alienação exige autorização legislativa</td></tr>
-      <tr><td><b>Passivo financeiro</b></td><td><b>Não</b>: pagamento independe de autorização orçamentária</td></tr>
-      <tr><td><b>Passivo permanente</b></td><td><b>Sim</b>: amortização ou resgate exige autorização legislativa</td></tr></tbody></table></div>
-      <p><b>Exemplos usuais:</b> caixa e bancos (AF); imóveis (AP); restos a pagar e depósitos (PF); empréstimos de longo prazo (PP).</p>` },
+      <p>É a visão da <b>Lei 4.320/1964</b>, art. 105. A pergunta é: <b>depende de autorização?</b></p>
+      <div class="ce-cp"><div class="ce-az"><b>Ativo financeiro</b><b>Não</b> depende. Ex.: caixa e bancos.</div><div><b>Ativo permanente</b><b>Sim</b>: vender exige autorização legislativa. Ex.: imóveis.</div><div class="ce-vm"><b>Passivo financeiro</b><b>Não</b> depende. Ex.: restos a pagar e depósitos.</div><div><b>Passivo permanente</b><b>Sim</b>: amortização ou resgate exige autorização legislativa. Ex.: empréstimos de longo prazo.</div></div>`,
+      av: ['Financeiro × permanente não é circulante × não circulante. São <b>duas visões</b>.', 'O critério é a <b>autorização</b>, e não o prazo.', '<b>Restos a pagar</b> são passivo <b>financeiro</b>.'] },
     { t: '💵 Superavit financeiro', ini: 'é a sobra de dinheiro livre que veio do ano anterior. Com ela, o governo pode pagar novas despesas neste ano.', h: `
-      <p><b>Superavit financeiro = ativo financeiro − passivo financeiro</b>, se a diferença for <b>positiva</b>.</p>
-      <ul><li>É apurado no <b>Balanço Patrimonial do exercício anterior</b>.</li>
-      <li>É <b>fonte</b> para abrir créditos <b>suplementares e especiais</b>.</li>
-      <li>O cálculo ainda <b>conjuga</b> os saldos dos créditos adicionais transferidos e as operações de crédito vinculadas a eles.</li></ul>
-      <p><b>Não confunda:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Superavit</th><th>Onde nasce</th></tr></thead><tbody>
-      <tr><td><b>Financeiro</b></td><td>Balanço <b>Patrimonial</b></td></tr><tr><td><b>Orçamentário</b></td><td>Balanço <b>Orçamentário</b></td></tr><tr><td><b>Patrimonial</b></td><td><b>DVP</b></td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>Superavit financeiro</b>ativo financeiro − passivo financeiro, se a diferença for <b>positiva</b></div>
+      <ul><li>É apurado no <b>Balanço Patrimonial do exercício anterior</b>.</li><li>É <b>fonte</b> para abrir créditos <b>suplementares e especiais</b>.</li><li>O cálculo ainda <b>conjuga</b> os saldos dos créditos adicionais transferidos e as operações de crédito vinculadas a eles.</li></ul>
+      <h4>Onde nasce cada superavit</h4>
+      <div class="ce-cp"><div><b>Financeiro</b>Balanço <b>Patrimonial</b></div><div><b>Orçamentário</b>Balanço <b>Orçamentário</b></div><div><b>Patrimonial</b><b>DVP</b></div></div>`,
+      av: ['Superavit <b>financeiro</b> não sai do Balanço <b>Financeiro</b>. É a troca mais cobrada.', 'Usa-se o balanço do exercício <b>anterior</b>, e não o do atual.', 'Use ativo e passivo <b>financeiros</b>, e não os circulantes.'] },
     { t: '📏 Compensação e avaliação', ini: 'nas contas de compensação fica o que ainda não mexeu no patrimônio, mas pode vir a mexer. E a lei diz por qual valor cada coisa entra no balanço.', h: `
-      <p><b>Contas de compensação:</b> bens, valores, obrigações e situações que <b>possam vir a afetar</b> o patrimônio. Exemplo usual: garantias recebidas.</p>
-      <p><b>Avaliação pela Lei 4.320/1964 (art. 106):</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Valor</th></tr></thead><tbody>
-      <tr><td>Débitos, créditos e títulos de renda</td><td><b>Nominal</b></td></tr>
-      <tr><td>Bens móveis e imóveis</td><td><b>Aquisição</b>, produção ou construção</td></tr>
-      <tr><td>Bens de <b>almoxarifado</b></td><td><b>Preço médio ponderado</b> das compras</td></tr></tbody></table></div>
-      <p>A lei <b>permite</b> reavaliar bens móveis e imóveis.</p>` }
+      <div class="ce-cx ce-az"><b>Contas de compensação</b>Bens, valores, obrigações e situações que <b>possam vir a afetar</b> o patrimônio. Exemplo usual: garantias recebidas.</div>
+      <h4>Avaliação pela Lei 4.320/1964 (art. 106)</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Valor</th></tr></thead><tbody><tr><td>Débitos, créditos e títulos de renda</td><td><b>Nominal</b></td></tr><tr><td>Bens móveis e imóveis</td><td><b>Aquisição</b>, produção ou construção</td></tr><tr><td>Bens de <b>almoxarifado</b></td><td><b>Preço médio ponderado</b> das compras</td></tr></tbody></table></div>`,
+      av: ['Almoxarifado: <b>preço médio ponderado</b> das compras.', 'Contas de compensação <b>não</b> alteram o patrimônio agora.', 'A lei <b>permite</b> reavaliar bens móveis e imóveis.'] }
   ],
   bizus: ['Balanço Patrimonial é foto; os outros são filme.', 'Circulante olha o relógio: 12 meses.', 'Financeiro é livre; permanente pede licença.', 'Superavit FINANCEIRO nasce no PATRIMONIAL do ano passado.', 'Almoxarifado: sempre a média ponderada.'],
   jogos: [

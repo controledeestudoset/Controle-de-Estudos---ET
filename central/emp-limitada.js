@@ -4,42 +4,33 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/L10406compilada.htm'
 centralAdd({
   id: 'emp-limitada', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 997 a 1.032 e 1.052 a 1.085, com as mudanças das Leis 13.792/2019, 13.874/2019 e 14.451/2022, conferidos no Planalto; exemplos próprios',
+  novo: 1,
   resumo: [
     { t: '🌱 Sociedade simples', ini: 'é a forma típica de quem trabalha junto na própria profissão, sem organização de empresa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Contrato</b></td><td>Por <b>escrito</b></td></tr>
-      <tr><td><b>Registro</b></td><td>Pedir em <b>30 dias</b>, no Registro Civil das Pessoas Jurídicas</td></tr>
-      <tr><td><b>Contribuição</b></td><td>Bens <b>ou serviços</b></td></tr>
-      <tr><td><b>Mudar cláusula essencial</b></td><td>Consentimento de <b>todos</b></td></tr></tbody></table></div>
-      <ul><li><b>Primeiro</b> se cobram os bens da sociedade. Só <b>depois</b>, os do sócio, quando ele responde.</li><li>É <b>nula</b> a cláusula que exclui um sócio dos lucros <b>ou</b> das perdas.</li><li>Quem entra depois <b>também</b> responde pelas dívidas antigas.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody><tr><td><b>Contrato</b></td><td>Por <b>escrito</b></td></tr><tr><td><b>Registro</b></td><td>Pedir em <b>30 dias</b>, no Registro Civil das Pessoas Jurídicas</td></tr><tr><td><b>Contribuição</b></td><td>Bens <b>ou serviços</b></td></tr><tr><td><b>Mudar cláusula essencial</b></td><td>Consentimento de <b>todos</b></td></tr></tbody></table></div>
+      <p><b>Primeiro</b> se cobram os bens da sociedade. Só <b>depois</b>, os do sócio, quando ele responde.</p>`,
+      av: ['Na simples, o sócio <b>pode</b> contribuir com <b>serviços</b>. Na limitada, não.', 'É <b>nula</b> a cláusula que exclui um sócio dos lucros <b>ou</b> das perdas.', 'Quem entra depois <b>também</b> responde pelas dívidas antigas.'] },
     { t: '🧱 Limitada: quotas e limite', ini: 'cada sócio responde por suas quotas. Mas, se alguém não pagou a parte prometida, todos cobrem o que falta.', h: `
-      <p><b>Exemplo:</b> o capital é de 100. Ana pagou os 60 dela. Beto prometeu 40 e pagou 10. Faltam <b>30</b>. O credor pode cobrar esses 30 <b>também de Ana</b>.</p>
-      <ul><li>Pode ter <b>um só</b> sócio.</li><li>Quotas podem ser <b>iguais ou desiguais</b>.</li><li><b>Não</b> aceita contribuição em <b>serviços</b>.</li><li>Pelo valor dado aos <b>bens</b>, todos respondem por <b>5 anos</b> do registro.</li></ul>
-      <p><b>Ceder quota, se o contrato não disser nada:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Para quem</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Sócio</b></td><td><b>Livre</b>, sem ouvir os outros</td></tr>
-      <tr><td><b>Estranho</b></td><td>Só se não houver oposição de <b>mais de 1/4</b> do capital</td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: capital de 100</b><ul><li>Ana pagou os 60 dela</li><li>Beto prometeu 40 e pagou 10</li><li>Faltam <b>30</b>: o credor pode cobrar <b>também de Ana</b></li></ul></div>
+      <ul><li>Pode ter <b>um só</b> sócio.</li><li>Quotas podem ser <b>iguais ou desiguais</b>.</li><li><b>Não</b> aceita contribuição em <b>serviços</b>.</li></ul>
+      <h4>Ceder quota, se o contrato não disser nada</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>A outro sócio</b><b>Livre</b>, sem ouvir os outros</div><div class="ce-am"><b>A um estranho</b>Só se não houver oposição de <b>mais de 1/4</b> do capital</div></div>`,
+      av: ['Quem já pagou a sua quota <b>ainda responde</b> pelo que os outros não integralizaram.', 'Pelo valor dado aos <b>bens</b>, todos respondem por <b>5 anos</b> do registro.', 'Basta oposição de <b>mais de 1/4</b> para barrar o estranho.'] },
     { t: '👩‍💼 Quem administra', ini: 'o administrador pode ser sócio ou não. Se vier de fora, a lei pede aprovação maior enquanto o capital não estiver pago.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Administrador não sócio</th><th>Aprovação</th></tr></thead><tbody>
-      <tr><td>Capital <b>não</b> integralizado</td><td>No mínimo <b>2/3 dos sócios</b></td></tr>
-      <tr><td>Capital <b>integralizado</b></td><td><b>Mais da metade</b> do capital</td></tr></tbody></table></div>
-      <ul><li>A escolha é feita no <b>contrato</b> ou em <b>ato separado</b>.</li><li>Pode ser destituído <b>a qualquer tempo</b>.</li><li>Sócio nomeado no contrato: destituição por <b>mais da metade</b> do capital, salvo regra diversa.</li><li>Quem entra depois <b>não vira</b> administrador automaticamente.</li></ul>
-      <p><b>Conselho fiscal:</b> é <b>opcional</b>. Se houver, terá <b>3 ou mais</b> membros.</p>` },
+      <h4>Administrador que não é sócio</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Capital não integralizado</b>No mínimo <b>2/3 dos sócios</b></div><div class="ce-vd"><b>Capital integralizado</b><b>Mais da metade</b> do capital</div></div>
+      <ul><li>A escolha é feita no <b>contrato</b> ou em <b>ato separado</b>.</li><li>Pode ser destituído <b>a qualquer tempo</b>.</li><li>Sócio nomeado no contrato: destituição por <b>mais da metade</b> do capital, salvo regra diversa.</li></ul>`,
+      av: ['Antes de integralizar, conta-se <b>sócios</b>. Depois, <b>capital</b>.', 'Quem entra depois <b>não vira</b> administrador automaticamente.', 'Conselho fiscal é <b>opcional</b>. Se houver, terá <b>3 ou mais</b> membros.'] },
     { t: '🗳️ Decisões dos sócios', ini: 'para o que é mais sério, conta-se o capital inteiro. Para o resto, contam-se os votos de quem foi.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Decisão</th><th>Votos</th></tr></thead><tbody>
-      <tr><td>Mudar o contrato, fusão, incorporação, dissolução</td><td><b>Mais da metade do capital</b></td></tr>
-      <tr><td>Nomear em ato separado ou destituir administrador</td><td><b>Mais da metade do capital</b></td></tr>
-      <tr><td>Aprovar as contas</td><td><b>Maioria dos presentes</b>, se o contrato não exigir mais</td></tr></tbody></table></div>
-      <p><b>Mudou em 2022:</b> alterar o contrato exigia <b>3/4</b> do capital. Agora, basta mais da metade.</p>
-      <ul><li><b>Mais de 10</b> sócios: assembleia <b>obrigatória</b>.</li><li>Instalação em 1ª convocação: <b>3/4</b> do capital. Em 2ª: qualquer número.</li><li>Todos decidiram por <b>escrito</b>? Dispensa reunião.</li><li>Ao menos <b>uma por ano</b>, nos 4 meses após o exercício.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Decisão</th><th>Votos</th></tr></thead><tbody><tr><td>Mudar o contrato, fusão, incorporação, dissolução</td><td><b>Mais da metade do capital</b></td></tr><tr><td>Nomear em ato separado ou destituir administrador</td><td><b>Mais da metade do capital</b></td></tr><tr><td>Aprovar as contas</td><td><b>Maioria dos presentes</b>, se o contrato não exigir mais</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🆕 Mudou em 2022</b>Alterar o contrato exigia <b>3/4</b> do capital. Agora, basta <b>mais da metade</b>.</div>
+      <ul><li><b>Mais de 10</b> sócios: assembleia <b>obrigatória</b>.</li><li>Todos decidiram por <b>escrito</b>? Dispensa reunião.</li><li>Ao menos <b>uma por ano</b>, nos 4 meses após o exercício.</li></ul>`,
+      av: ['Contas: maioria dos <b>presentes</b>. Contrato: mais da metade do <b>capital</b>.', 'Os <b>3/4</b> hoje são da <b>instalação</b> em 1ª convocação, e não da mudança do contrato.', 'Em 2ª convocação, instala com <b>qualquer número</b>.'] },
     { t: '🚪 Sair ou ser excluído', ini: 'o sócio pode sair por vontade própria, por discordar de uma mudança ou porque os outros o excluíram.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Discordou</b> de mudança do contrato, fusão ou incorporação</td><td>Pode sair em <b>30 dias</b> da reunião</td></tr>
-      <tr><td><b>Remisso</b></td><td>Não pagou a quota: os outros podem tomá-la ou passá-la</td></tr>
-      <tr><td><b>Falta grave</b></td><td>Exclusão <b>judicial</b>, por iniciativa da maioria dos demais</td></tr></tbody></table></div>
-      <p><b>Exclusão sem juiz</b>, na limitada, exige:</p>
-      <ol><li>ato de <b>inegável gravidade</b> que ponha a empresa em risco;</li><li>maioria dos sócios, com <b>mais da metade</b> do capital;</li><li><b>previsão no contrato</b> de exclusão por justa causa;</li><li>reunião própria, com <b>direito de defesa</b>. Com só dois sócios, a reunião é dispensada.</li></ol>
-      <p>Quem sai ainda responde pelas obrigações anteriores por <b>até 2 anos</b> da averbação.</p>` }
+      <div class="ce-cp"><div><b>Discordou</b>De mudança do contrato, fusão ou incorporação: pode sair em <b>30 dias</b> da reunião</div><div class="ce-am"><b>Remisso</b>Não pagou a quota: os outros podem tomá-la ou passá-la</div><div class="ce-vm"><b>Falta grave</b>Exclusão <b>judicial</b>, por iniciativa da maioria dos demais</div></div>
+      <h4>Exclusão sem juiz, na limitada: exige tudo isto</h4>
+      <div class="ce-pa"><div>Ato de <b>inegável gravidade</b> que ponha a empresa em risco</div><div>Maioria dos sócios, com <b>mais da metade</b> do capital</div><div><b>Previsão no contrato</b> de exclusão por justa causa</div><div>Reunião própria, com <b>direito de defesa</b></div></div>`,
+      av: ['Sem <b>previsão no contrato</b>, a exclusão depende do juiz.', 'Com só <b>dois sócios</b>, a reunião é dispensada.', 'Quem sai ainda responde pelas obrigações anteriores por <b>até 2 anos</b> da averbação.'] }
   ],
   bizus: ['Simples aceita suor; limitada, não.', 'Quota sua, capital de todos.', 'De fora: 2/3 antes, metade e mais depois.', 'Passou de dez, assembleia.', 'Sem cláusula, sem exclusão pela via do contrato.'],
   jogos: [

@@ -4,41 +4,32 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm'
 centralAdd({
   id: 'civil-prescricao', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 189 a 211, já com a Lei 15.040/2024',
+  novo: 1,
   resumo: [
     { t: '⏳ Prescrição × decadência', ini: 'as duas são prazos que acabam. Na prescrição, você perde o poder de cobrar algo que alguém lhe deve. Na decadência, perde o próprio direito de fazer algo, como anular um contrato.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Prescrição</th><th>Decadência</th></tr></thead><tbody>
-      <tr><td><b>Extingue</b></td><td>A <b>pretensão</b></td><td>O <b>direito</b> potestativo</td></tr>
-      <tr><td><b>Prazo</b></td><td>Só da <b>lei</b>; as partes não alteram</td><td>Da lei <b>ou do contrato</b></td></tr>
-      <tr><td><b>Renúncia</b></td><td>Sim, <b>depois de consumada</b> e sem prejudicar terceiro</td><td><b>Nula</b>, se fixada em lei</td></tr>
-      <tr><td><b>Suspende e interrompe</b></td><td>Sim</td><td>Em regra, <b>não</b></td></tr></tbody></table></div>
-      <p>A prescrição pode ser alegada em <b>qualquer grau de jurisdição</b> por quem ela beneficia.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Prescrição</th><th>Decadência</th></tr></thead><tbody><tr><td><b>Extingue</b></td><td>A <b>pretensão</b></td><td>O <b>direito</b> potestativo</td></tr><tr><td><b>Prazo</b></td><td>Só da <b>lei</b>; as partes não alteram</td><td>Da lei <b>ou do contrato</b></td></tr><tr><td><b>Renúncia</b></td><td>Sim, <b>depois de consumada</b> e sem prejudicar terceiro</td><td><b>Nula</b>, se fixada em lei</td></tr><tr><td><b>Suspende e interrompe</b></td><td>Sim</td><td>Em regra, <b>não</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Como separar</b><ul><li><b>Pretensão</b>: exigir algo de alguém → prescrição</li><li><b>Direito potestativo</b>: mudar a situação do outro sozinho → decadência</li></ul></div>`,
+      av: ['Só a <b>decadência</b> pode vir do contrato.', 'Renúncia à prescrição só <b>depois de consumada</b>.', 'A prescrição pode ser alegada em <b>qualquer grau de jurisdição</b> por quem ela beneficia.'] },
     { t: '⏸️ Quando a prescrição não corre', ini: 'em algumas situações seria injusto o relógio andar: entre marido e mulher, entre pais e filhos menores ou contra uma criança. Nesses casos ele nem começa ou fica parado.', h: `
-      <p><b>Entre</b> pessoas próximas (art. 197):</p>
-      <ul><li>cônjuges, na constância da sociedade conjugal;</li><li>ascendentes e descendentes, durante o <b>poder familiar</b>;</li><li>tutelados ou curatelados e seus tutores ou curadores.</li></ul>
-      <p><b>Contra</b> certas pessoas (art. 198):</p>
-      <ul><li><b>absolutamente incapazes</b>: menores de 16 anos;</li><li>ausentes do País em <b>serviço público</b>;</li><li>quem serve às Forças Armadas em <b>tempo de guerra</b>.</li></ul>
-      <p><b>Também não corre:</b> pendente condição suspensiva, prazo não vencido ou ação de evicção.</p>
-      <p><b>Cuidado:</b> contra o <b>relativamente</b> incapaz (16 a 18 anos), a prescrição <b>corre</b>.</p>` },
+      <h4><b>Entre</b> pessoas próximas (art. 197)</h4>
+      <ul><li>Cônjuges, na constância da sociedade conjugal.</li><li>Ascendentes e descendentes, durante o <b>poder familiar</b>.</li><li>Tutelados ou curatelados e seus tutores ou curadores.</li></ul>
+      <h4><b>Contra</b> certas pessoas (art. 198)</h4>
+      <ul><li><b>Absolutamente incapazes</b>: menores de 16 anos.</li><li>Ausentes do País em <b>serviço público</b>.</li><li>Quem serve às Forças Armadas em <b>tempo de guerra</b>.</li></ul>
+      <p><b>Também não corre:</b> pendente condição suspensiva, prazo não vencido ou ação de evicção.</p>`,
+      av: ['Contra o <b>relativamente</b> incapaz (16 a 18 anos), a prescrição <b>corre</b>.', 'Entre pais e filhos, só durante o <b>poder familiar</b>.', 'Serviço militar comum não basta: é <b>tempo de guerra</b>.'] },
     { t: '🔁 Interrupção', ini: 'interromper é zerar o relógio e começar de novo. Acontece, por exemplo, quando o devedor reconhece por escrito que deve. Só vale uma vez.', h: `
-      <ul><li>Ocorre <b>uma única vez</b>.</li><li>O prazo <b>recomeça do zero</b>. Na suspensão, ele <b>continua</b> de onde parou.</li></ul>
-      <p><b>Causas principais (art. 202):</b> despacho do juiz que ordena a citação, <b>mesmo incompetente</b>; protesto, inclusive <b>cambial</b>; habilitação do título em inventário ou concurso; ato judicial que constitua o devedor em mora; <b>reconhecimento da dívida</b>, ainda que extrajudicial.</p>
-      <p><b>Efeito em relação a outros:</b> em regra, é pessoal. Mas alcança os <b>solidários</b>, e a interrupção contra o devedor principal <b>prejudica o fiador</b>.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>Interrupção</b><b>Recomeça do zero</b>. Ocorre <b>uma única vez</b>.</div><div class="ce-az"><b>Suspensão</b><b>Continua</b> de onde parou.</div></div>
+      <h4>Causas principais (art. 202)</h4>
+      <ul><li>Despacho do juiz que ordena a citação, <b>mesmo incompetente</b>.</li><li>Protesto, inclusive <b>cambial</b>.</li><li>Habilitação do título em inventário ou concurso.</li><li>Ato judicial que constitua o devedor em mora.</li><li><b>Reconhecimento da dívida</b>, ainda que extrajudicial.</li></ul>`,
+      av: ['É o <b>despacho</b> que interrompe, e não a citação.', 'Reconhecer a dívida <b>fora da Justiça</b> também interrompe.', 'O efeito é pessoal, em regra. Mas alcança os <b>solidários</b>, e a interrupção contra o devedor principal <b>prejudica o fiador</b>.'] },
     { t: '🗓️ Prazos que mais caem', ini: 'se a lei não disser nada, são 10 anos. Para os casos mais comuns, ela diz: é uma tabela curta que vale a pena gravar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Pretensão</th></tr></thead><tbody>
-      <tr><td><b>10 anos</b></td><td>Regra geral, sem prazo menor fixado</td></tr>
-      <tr><td><b>1 ano</b></td><td>Hospedagem e alimentos no local; emolumentos, custas e honorários de peritos e auxiliares da justiça</td></tr>
-      <tr><td><b>2 anos</b></td><td>Prestações <b>alimentares</b> vencidas</td></tr>
-      <tr><td><b>3 anos</b></td><td><b>Aluguéis</b>, <b>reparação civil</b>, enriquecimento sem causa, juros e dividendos</td></tr>
-      <tr><td><b>4 anos</b></td><td><b>Tutela</b>, desde a aprovação das contas</td></tr>
-      <tr><td><b>5 anos</b></td><td><b>Dívida líquida</b> em instrumento público ou particular; honorários de profissionais liberais</td></tr></tbody></table></div>
-      <p><b>Atualização:</b> o prazo de um ano do segurado saiu do Código Civil, revogado pela <b>Lei 15.040/2024</b>. E há agora prazo de <b>20 anos</b> para a reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual (§ 6º).</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Pretensão</th></tr></thead><tbody><tr><td><b>10 anos</b></td><td>Regra geral, sem prazo menor fixado</td></tr><tr><td><b>1 ano</b></td><td>Hospedagem e alimentos no local; emolumentos, custas e honorários de peritos e auxiliares da justiça</td></tr><tr><td><b>2 anos</b></td><td>Prestações <b>alimentares</b> vencidas</td></tr><tr><td><b>3 anos</b></td><td><b>Aluguéis</b>, <b>reparação civil</b>, enriquecimento sem causa, juros e dividendos</td></tr><tr><td><b>4 anos</b></td><td><b>Tutela</b>, desde a aprovação das contas</td></tr><tr><td><b>5 anos</b></td><td><b>Dívida líquida</b> em instrumento público ou particular; honorários de profissionais liberais</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🆕 O que mudou</b><ul><li>O prazo de um ano do <b>segurado</b> saiu do Código Civil, revogado pela <b>Lei 15.040/2024</b></li><li><b>20 anos</b> para a reparação civil de crianças e adolescentes vítimas de crimes contra a dignidade sexual (§ 6º)</li></ul></div>`,
+      av: ['<b>Alimentos</b>: 2 anos. <b>Aluguéis</b>: 3 anos.', '<b>Reparação civil</b> é 3 anos, e não 5.', 'Os <b>10 anos</b> só valem quando não há prazo menor fixado.'] },
     { t: '🧨 Regras da decadência', ini: 'a decadência é mais rígida: o relógio quase nunca para. A exceção que mais cai é a do menor de 16 anos.', h: `
-      <ul><li>Em regra, <b>não</b> se suspende nem se interrompe.</li>
-      <li><b>Exceção:</b> não corre contra o <b>absolutamente incapaz</b> (art. 208).</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Legal</th><th>Convencional</th></tr></thead><tbody>
-      <tr><td><b>Juiz conhece de ofício?</b></td><td>✅ Deve</td><td>❌ Não pode</td></tr>
-      <tr><td><b>Pode renunciar?</b></td><td>❌ Nula</td><td>A vedação do art. 209 só fala na fixada em lei</td></tr></tbody></table></div>
-      <p>A convencional pode ser alegada pela parte em <b>qualquer grau</b> de jurisdição.</p>` }
+      <ul><li>Em regra, <b>não</b> se suspende nem se interrompe.</li><li><b>Exceção:</b> não corre contra o <b>absolutamente incapaz</b> (art. 208).</li></ul>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Legal</th><th>Convencional</th></tr></thead><tbody><tr><td><b>Juiz conhece de ofício?</b></td><td>✅ Deve</td><td>❌ Não pode</td></tr><tr><td><b>Pode renunciar?</b></td><td>❌ Nula</td><td>A vedação do art. 209 só fala na fixada em lei</td></tr></tbody></table></div>`,
+      av: ['O juiz conhece de ofício só a decadência <b>legal</b>.', 'A <b>convencional</b> depende de alegação, em <b>qualquer grau</b> de jurisdição.', 'Renúncia à decadência fixada em <b>lei</b> é <b>nula</b>.'] }
   ],
   bizus: ['PREscrição mata a PREtensão; DEcadência mata o DireIto.', 'Contra menor de 16 não corre nada.', 'Suspendeu, continua. Interrompeu, zera, uma vez só.', 'Alimentos 2, aluguel 3, tutela 4, dívida líquida 5.', 'Decadência da lei: o juiz vê. Do contrato: a parte avisa.'],
   jogos: [

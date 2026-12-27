@@ -4,48 +4,32 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-nacionalidade', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 5º, LI, 12 e 13 (com a EC 131/2023), conferidos no Planalto; critérios, conceitos e demais diferenças entre nato e naturalizado em resumo nosso, conferidos em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '👶 Brasileiro nato', ini: 'nato é quem já nasce com direito a ser brasileiro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Onde nasceu</th><th>É nato se</th></tr></thead><tbody>
-      <tr><td><b>No Brasil</b></td><td><b>Sempre</b>, menos o filho de estrangeiro <b>a serviço do seu país</b></td></tr>
-      <tr><td><b>Fora</b>, com pai ou mãe <b>a serviço do Brasil</b></td><td><b>Sempre</b></td></tr>
-      <tr><td><b>Fora</b>, com pai ou mãe brasileiros</td><td>For <b>registrado</b> na repartição brasileira, <b>ou</b> vier morar aqui e <b>optar</b> depois dos 18</td></tr></tbody></table></div>
-      <p><b>Dois critérios:</b></p>
-      <ul><li><b><i>Jus soli</i>:</b> conta o <b>lugar</b> do nascimento. É a regra no Brasil.</li><li><b><i>Jus sanguinis</i>:</b> conta o <b>sangue</b> (os pais). Aqui, ele vem com uma condição a mais.</li></ul>
-      <p><b>Pai ou mãe:</b> basta <b>um</b> deles ser brasileiro.</p>
-      <p><b>A serviço do Brasil:</b> vale para qualquer serviço público, também de estado, município ou autarquia.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Onde nasceu</th><th>É nato se</th></tr></thead><tbody><tr><td><b>No Brasil</b></td><td><b>Sempre</b>, menos o filho de estrangeiro <b>a serviço do seu país</b></td></tr><tr><td><b>Fora</b>, com pai ou mãe <b>a serviço do Brasil</b></td><td><b>Sempre</b></td></tr><tr><td><b>Fora</b>, com pai ou mãe brasileiros</td><td>For <b>registrado</b> na repartição brasileira, <b>ou</b> vier morar aqui e <b>optar</b> depois dos 18</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b><i>Jus soli</i></b>Conta o <b>lugar</b> do nascimento. É a regra no Brasil.</div><div><b><i>Jus sanguinis</i></b>Conta o <b>sangue</b> (os pais). Aqui, vem com uma condição a mais.</div></div>`,
+      av: ['Filho de estrangeiro que nasce aqui é nato, <b>salvo</b> se o pai ou a mãe estiver <b>a serviço do seu país</b>.', 'Basta <b>um</b> dos pais ser brasileiro.', '<b>A serviço do Brasil</b> vale também para estado, município ou autarquia.'] },
     { t: '📝 Brasileiro naturalizado', ini: 'naturalizado é o estrangeiro que pediu para virar brasileiro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Precisa de</th></tr></thead><tbody>
-      <tr><td>Vem de país de <b>língua portuguesa</b></td><td><b>1 ano</b> sem interrupção e <b>idoneidade moral</b></td></tr>
-      <tr><td><b>Qualquer</b> estrangeiro</td><td>Mais de <b>15 anos</b> sem interrupção e <b>sem condenação penal</b></td></tr>
-      <tr><td><b>Outros</b> casos</td><td>O que a <b>lei</b> pedir</td></tr></tbody></table></div>
-      <p><b>Sempre precisa pedir.</b> Ninguém vira brasileiro sem querer.</p>
-      <p><b>Caso dos 15 anos (extraor&shy;dinária):</b> quem cumpre tudo tem <b>direito</b>. O governo não pode negar por escolha.</p>
-      <p><b>Caso de língua portuguesa (ordinária):</b> a decisão é <b>discri&shy;cionária</b>: o governo avalia.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Ordinária: país de língua portuguesa</b><small>decisão discricionária</small><b>1 ano</b> sem interrupção e <b>idoneidade moral</b></div><div class="ce-vd"><b>Extraordinária: qualquer estrangeiro</b><small>quem cumpre tem direito</small>Mais de <b>15 anos</b> sem interrupção e <b>sem condenação penal</b></div><div><b>Outros casos</b>O que a <b>lei</b> pedir</div></div>
+      <div class="ce-cx"><b>Sempre precisa pedir</b>Ninguém vira brasileiro sem querer.</div>`,
+      av: ['Nos <b>15 anos</b>, o governo não pode negar por escolha.', 'Na de língua portuguesa, o governo <b>avalia</b>.', 'Quinze anos aqui não naturalizam <b>sozinhos</b>: é preciso <b>pedir</b>.'] },
     { t: '🇵🇹 Português equiparado', ini: 'o português tem um tratamento especial. Ele não precisa se naturalizar.', h: `
-      <p><b>O português que mora aqui de forma permanente</b> recebe os direitos de um <b>brasileiro</b>.</p>
-      <p><b>Duas condições:</b></p>
-      <ul><li>morar no Brasil de forma <b>permanente</b>;</li><li>haver <b>reciprocidade</b>: Portugal deve fazer o mesmo com os brasileiros.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Equiparado</th><th>Naturalizado</th></tr></thead><tbody>
-      <tr><td><b>Vira brasileiro?</b></td><td><b>Não</b></td><td><b>Sim</b></td></tr>
-      <tr><td><b>Direitos</b></td><td>Os do natu&shy;ralizado</td><td>Os do natu&shy;ralizado</td></tr></tbody></table></div>
-      <p><b>Cuidado:</b> ele <b>não</b> tem os direitos do brasileiro <b>nato</b>. Não pode, por exemplo, ser presidente da República.</p>` },
+      <p><b>O português que mora aqui</b> recebe os direitos de um <b>brasileiro</b>, com duas condições:</p>
+      <div class="ce-pa"><div>Morar no Brasil de forma <b>permanente</b></div><div>Haver <b>reciprocidade</b>: Portugal deve fazer o mesmo com os brasileiros</div></div>
+      <div class="ce-cp"><div class="ce-az"><b>Equiparado</b><b>Não</b> vira brasileiro. Tem os direitos do naturalizado.</div><div><b>Naturalizado</b><b>Vira</b> brasileiro.</div></div>`,
+      av: ['Ele <b>não</b> tem os direitos do brasileiro <b>nato</b>: não pode ser presidente da República.', 'Equiparado <b>continua português</b>.', 'Sem <b>reciprocidade</b>, não há equiparação.'] },
     { t: '⚖️ Nato × naturalizado', ini: 'os dois são brasileiros. As diferenças são poucas e só a Constituição pode criá-las.', h: `
       <p><b>A lei não pode criar diferença.</b> Só a <b>Constituição</b> pode.</p>
-      <p><b>Cargos só de nato (MP3.COM):</b></p>
-      <ul><li><b>M</b>inistro do STF;</li><li><b>P</b>residente e vice da República;</li><li><b>P</b>residente da Câmara;</li><li><b>P</b>residente do Senado;</li><li><b>C</b>arreira diplomática;</li><li><b>O</b>ficial das Forças Armadas;</li><li><b>M</b>inistro da Defesa.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Nato</th><th>Naturalizado</th></tr></thead><tbody>
-      <tr><td><b>Extradição</b></td><td><b>Nunca</b></td><td>Crime comum <b>antes</b> da naturalização ou <b>tráfico</b></td></tr>
-      <tr><td><b>Dono de jornal ou TV</b></td><td>Pode</td><td>Só depois de <b>10 anos</b></td></tr></tbody></table></div>
-      <p><b>Pode ser deputado ou senador?</b> O naturalizado <b>pode</b>. Só não pode <b>presidir</b> a Casa.</p>` },
+      <div class="ce-cx ce-az"><b>Cargos só de nato: MP3.COM</b><ul><li><b>M</b>inistro do STF</li><li><b>P</b>residente e vice da República</li><li><b>P</b>residente da Câmara</li><li><b>P</b>residente do Senado</li><li><b>C</b>arreira diplomática</li><li><b>O</b>ficial das Forças Armadas</li><li><b>M</b>inistro da Defesa</li></ul></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Nato</th><th>Naturalizado</th></tr></thead><tbody><tr><td><b>Extradição</b></td><td><b>Nunca</b></td><td>Crime comum <b>antes</b> da naturalização ou <b>tráfico</b></td></tr><tr><td><b>Dono de jornal ou TV</b></td><td>Pode</td><td>Só depois de <b>10 anos</b></td></tr></tbody></table></div>`,
+      av: ['O naturalizado <b>pode</b> ser deputado ou senador. Só não pode <b>presidir</b> a Casa.', 'Dos ministros de Estado, só o da <b>Defesa</b> precisa ser nato.', 'Naturalizado pode ser extraditado por <b>tráfico</b>, sem importar a época.'] },
     { t: '❌ Perda da nacionalidade (regra nova)', ini: 'a regra mudou em 2023. Hoje, ter outra nacionalidade não faz perder a brasileira.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Só perde se</th><th>Quem</th></tr></thead><tbody>
-      <tr><td><b>Sentença</b> cancelar a naturalização, por <b>fraude</b> no processo ou <b>atentado</b> contra a ordem constitucional e o Estado Democrático</td><td><b>Natu&shy;ralizado</b></td></tr>
-      <tr><td>Fizer <b>pedido expresso</b> de perda</td><td>Nato ou natu&shy;ralizado</td></tr></tbody></table></div>
-      <p><b>Limite do pedido:</b> não vale se a pessoa fosse ficar <b>sem nenhuma</b> nacionalidade (apátrida).</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Só perde se</th><th>Quem</th></tr></thead><tbody><tr><td><b>Sentença</b> cancelar a naturalização, por <b>fraude</b> no processo ou <b>atentado</b> contra a ordem constitucional e o Estado Democrático</td><td><b>Natu&shy;ralizado</b></td></tr><tr><td>Fizer <b>pedido expresso</b> de perda</td><td>Nato ou natu&shy;ralizado</td></tr></tbody></table></div>
       <p><b>Quem pediu para perder pode voltar</b> a ser brasileiro, nos termos da lei.</p>
-      <p><b>Outra nacionalidade:</b> quem se naturaliza em outro país <b>continua brasileiro</b>. É a mudança da EC 131/2023.</p>
-      <p><b>Símbolos nacionais:</b> <b>bandeira, hino, armas e selo</b>. Estados e municípios podem ter os seus.</p>` }
+      <div class="ce-cx ce-am"><b>🆕 EC 131/2023</b>Quem se naturaliza em outro país <b>continua brasileiro</b>.</div>
+      <p><b>Símbolos nacionais:</b> <b>bandeira, hino, armas e selo</b>. Estados e municípios podem ter os seus.</p>`,
+      av: ['Ter <b>outra nacionalidade</b> já não faz perder a brasileira.', 'O pedido não vale se a pessoa fosse ficar <b>sem nenhuma</b> nacionalidade (apátrida).', 'O cancelamento por sentença atinge só o <b>naturalizado</b>.'] }
   ],
   bizus: ['Nasceu aqui: nato, salvo filho de estrangeiro a serviço do seu país.', 'Língua portuguesa, 1 ano; qualquer outro, 15.', 'Português equiparado não vira brasileiro.', 'MP3.COM: cargos só de nato.', 'Outra nacionalidade não tira a brasileira.'],
   jogos: [

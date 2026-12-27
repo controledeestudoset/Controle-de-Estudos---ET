@@ -2,39 +2,29 @@
 centralAdd({
   id: 'eco-demanda', revisado: '2026-12-26',
   fontes: 'Teoria microeconômica consagrada; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🛒 Demanda', ini: 'demanda é quanto as pessoas querem e podem comprar. Quando o preço sobe, elas compram menos. Quando cai, compram mais.', h: `
-      <p><b>Lei da demanda:</b> preço e quantidade demandada andam em sentidos <b>opostos</b>, com o resto constante.</p>
-      <p><b>A distinção que mais cai:</b></p>
-      <ul><li>Mudou o <b>preço do próprio bem</b>: movimento <b>ao longo</b> da curva. Muda a <b>quantidade demandada</b>.</li>
-      <li>Mudou <b>outro fator</b>: a curva inteira se <b>desloca</b>. Muda a <b>demanda</b>.</li></ul>
-      <p><b>O que desloca a demanda:</b> renda, preço de bens relacionados, gostos, expectativas e número de compradores.</p>` },
+      <div class="ce-cx ce-az"><b>Lei da demanda</b>Preço e quantidade demandada andam em sentidos <b>opostos</b>, com o resto constante.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Mudou o preço do próprio bem</b><small>muda a quantidade demandada</small>Movimento <b>ao longo</b> da curva</div><div class="ce-am"><b>Mudou outro fator</b><small>muda a demanda</small>A curva inteira se <b>desloca</b></div></div>
+      <p><b>O que desloca:</b> renda, preço de bens relacionados, gostos, expectativas e número de compradores.</p>`,
+      av: ['<b>Quantidade demandada</b> é um ponto. <b>Demanda</b> é a curva.', 'O preço do <b>próprio</b> bem nunca desloca a curva.', 'O preço de <b>outro</b> bem desloca.'] },
     { t: '🏭 Oferta', ini: 'oferta é quanto os produtores querem vender. Com preço maior, vender fica mais atraente, e eles oferecem mais.', h: `
-      <p><b>Lei da oferta:</b> preço e quantidade ofertada andam no <b>mesmo</b> sentido.</p>
-      <ul><li>Preço do próprio bem: movimento <b>ao longo</b> da curva.</li><li>Outros fatores: <b>deslocamento</b>.</li></ul>
-      <p><b>O que desloca a oferta:</b> custo dos insumos, tecnologia, tributos e subsídios, expectativas e número de vendedores.</p>
-      <p><b>Exemplo:</b> insumo mais caro desloca a oferta para a <b>esquerda</b>: menos produto a cada preço.</p>` },
+      <div class="ce-cx ce-az"><b>Lei da oferta</b>Preço e quantidade ofertada andam no <b>mesmo</b> sentido.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Preço do próprio bem</b>Movimento <b>ao longo</b> da curva</div><div class="ce-am"><b>Outros fatores</b><b>Deslocamento</b></div></div>
+      <p><b>O que desloca:</b> custo dos insumos, tecnologia, tributos e subsídios, expectativas e número de vendedores.</p>`,
+      av: ['Insumo mais caro desloca a oferta para a <b>esquerda</b>: menos produto a cada preço.', '<b>Tecnologia</b> mexe na oferta. <b>Renda e gosto</b> mexem na demanda.', '<b>Expectativas</b> deslocam as duas curvas.'] },
     { t: '🔗 Tipos de bens', ini: 'alguns produtos competem entre si, como manteiga e margarina. Outros são usados juntos, como carro e gasolina. E há os que você deixa de comprar quando ganha mais.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Substitutos</b></td><td>Preço de um <b>sobe</b>, demanda do outro <b>sobe</b></td></tr>
-      <tr><td><b>Complementares</b></td><td>Preço de um <b>sobe</b>, demanda do outro <b>cai</b></td></tr>
-      <tr><td><b>Normal</b></td><td>Renda <b>sobe</b>, demanda <b>sobe</b></td></tr>
-      <tr><td><b>Inferior</b></td><td>Renda <b>sobe</b>, demanda <b>cai</b></td></tr></tbody></table></div>
-      <p><b>“Inferior” não quer dizer ruim:</b> descreve só a reação à renda.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Substitutos</b>Preço de um <b>sobe</b>, demanda do outro <b>sobe</b></div><div class="ce-vd"><b>Complementares</b>Preço de um <b>sobe</b>, demanda do outro <b>cai</b></div><div><b>Normal</b>Renda <b>sobe</b>, demanda <b>sobe</b></div><div class="ce-am"><b>Inferior</b>Renda <b>sobe</b>, demanda <b>cai</b></div></div>`,
+      av: ['“Inferior” <b>não quer dizer ruim</b>: descreve só a reação à renda.', 'Substituto e complementar se definem pelo <b>preço do outro</b> bem.', 'Normal e inferior se definem pela <b>renda</b>.'] },
     { t: '🎯 Equilíbrio de mercado', ini: 'é o preço em que a quantidade que querem comprar é igual à que querem vender. Ninguém fica sem comprar e nada sobra.', h: `
-      <p><b>Conta:</b> iguale demanda e oferta. Com Qd = 100 − 2P e Qo = 20 + 2P:</p>
-      <p>100 − 2P = 20 + 2P → <b>P = 20</b> e <b>Q = 60</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Deslocamento</th><th>Preço</th><th>Quantidade</th></tr></thead><tbody>
-      <tr><td>Demanda <b>aumenta</b></td><td>↑</td><td>↑</td></tr><tr><td>Demanda <b>diminui</b></td><td>↓</td><td>↓</td></tr>
-      <tr><td>Oferta <b>aumenta</b></td><td>↓</td><td>↑</td></tr><tr><td>Oferta <b>diminui</b></td><td>↑</td><td>↓</td></tr></tbody></table></div>
-      <p><b>As duas ao mesmo tempo:</b> um dos resultados fica <b>indeterminado</b>. Se ambas aumentam, a quantidade sobe com certeza, mas o preço depende de qual deslocou mais.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Iguale demanda e oferta</b>Qd = 100 − 2P e Qo = 20 + 2P. Então, 100 − 2P = 20 + 2P. <b>P = 20</b> e <b>Q = 60</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Deslocamento</th><th>Preço</th><th>Quantidade</th></tr></thead><tbody><tr><td>Demanda <b>aumenta</b></td><td>↑</td><td>↑</td></tr><tr><td>Demanda <b>diminui</b></td><td>↓</td><td>↓</td></tr><tr><td>Oferta <b>aumenta</b></td><td>↓</td><td>↑</td></tr><tr><td>Oferta <b>diminui</b></td><td>↑</td><td>↓</td></tr></tbody></table></div>`,
+      av: ['As duas curvas mudam ao mesmo tempo? Um dos resultados fica <b>indeterminado</b>.', 'Se ambas <b>aumentam</b>, a quantidade sobe com certeza. O preço depende de qual deslocou mais.', 'Oferta aumenta: o preço <b>cai</b> e a quantidade <b>sobe</b>.'] },
     { t: '🚧 Controle de preços', ini: 'às vezes o governo proíbe vender acima ou abaixo de certo valor. Se o limite atrapalha o preço de equilíbrio, surge falta ou sobra de produto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Preço máximo (teto)</th><th>Preço mínimo (piso)</th></tr></thead><tbody>
-      <tr><td><b>Só tem efeito se</b></td><td>ficar <b>abaixo</b> do equilíbrio</td><td>ficar <b>acima</b> do equilíbrio</td></tr>
-      <tr><td><b>Gera</b></td><td><b>Escassez</b></td><td><b>Excesso</b> de oferta</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Limite de aluguel</td><td>Salário mínimo</td></tr></tbody></table></div>
-      <p><b>No mesmo mercado</b> (equilíbrio em 20):</p>
-      <ul><li>Teto de 15: Qd = 70 e Qo = 50 → faltam <b>20</b>.</li><li>Piso de 25: Qd = 50 e Qo = 70 → sobram <b>20</b>.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Preço máximo (teto)</th><th>Preço mínimo (piso)</th></tr></thead><tbody><tr><td><b>Só tem efeito se</b></td><td>ficar <b>abaixo</b> do equilíbrio</td><td>ficar <b>acima</b> do equilíbrio</td></tr><tr><td><b>Gera</b></td><td><b>Escassez</b></td><td><b>Excesso</b> de oferta</td></tr><tr><td><b>Exemplo</b></td><td>Limite de aluguel</td><td>Salário mínimo</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 No mesmo mercado, com equilíbrio em 20</b><ul><li>Teto de 15: Qd = 70 e Qo = 50 → faltam <b>20</b></li><li>Piso de 25: Qd = 50 e Qo = 70 → sobram <b>20</b></li></ul></div>`,
+      av: ['O <b>teto</b> só tem efeito <b>abaixo</b> do equilíbrio.', 'O <b>piso</b> só tem efeito <b>acima</b> do equilíbrio.', 'Teto gera <b>escassez</b>. Piso gera <b>excesso</b> de oferta.'] }
   ],
   bizus: ['Preço próprio anda NA curva; o resto anda COM a curva.', 'Insumo caro empurra a oferta para a esquerda.', 'Substituto sobe junto; complementar vai contra.', 'Duas curvas mexendo, uma resposta fica em aberto.', 'Teto só pega se for baixo; piso só pega se for alto.'],
   jogos: [

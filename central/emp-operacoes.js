@@ -4,38 +4,33 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/L10406compilada.htm'
 centralAdd({
   id: 'emp-operacoes', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 1.033 a 1.038 e 1.102 a 1.122, e Lei 6.404/1976, arts. 206, 207 e 219 a 234, conferidos no Planalto; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🔚 Da dissolução ao fim', ini: 'fechar uma sociedade é como encerrar uma festa: para a música, arrumam-se as contas e só depois se apaga a luz.', h: `
-      <ol><li><b>Dissolução:</b> surge a causa do fim.</li><li><b>Liquidação:</b> vendem-se os bens, pagam-se as dívidas e divide-se a sobra.</li><li><b>Extinção:</b> a sociedade <b>acaba</b>, com a averbação no registro.</li></ol>
-      <p><b>Causas de dissolução no Código Civil:</b></p>
-      <ul><li>fim do <b>prazo</b>. Se ninguém se opõe e a sociedade segue, ela passa a ter prazo <b>indeterminado</b>;</li><li>acordo de <b>todos</b> os sócios;</li><li>decisão da <b>maioria absoluta</b>, se o prazo é indeterminado;</li><li>perda da <b>autorização</b> para funcionar.</li></ul>
-      <p><b>Mudou em 2021:</b> ficar com <b>um só sócio</b> deixou de ser causa de dissolução nessa lista.</p>` },
+      <div class="ce-fx"><div class="ce-am"><b>Dissolução</b><span>Surge a causa do fim</span></div><div class="ce-az"><b>Liquidação</b><span>Vendem-se os bens, pagam-se as dívidas e divide-se a sobra</span></div><div class="ce-vm"><b>Extinção</b><span>A sociedade <b>acaba</b>, com a averbação no registro</span></div></div>
+      <h4>Causas de dissolução no Código Civil</h4>
+      <ul><li>Fim do <b>prazo</b>.</li><li>Acordo de <b>todos</b> os sócios.</li><li>Decisão da <b>maioria absoluta</b>, se o prazo é indeterminado.</li><li>Perda da <b>autorização</b> para funcionar.</li></ul>`,
+      av: ['<b>Um só sócio</b> deixou de ser causa de dissolução nessa lista em 2021.', 'Dissolver <b>não</b> é extinguir: ainda falta liquidar.', 'Acabou o prazo, ninguém se opôs e a sociedade seguiu: ela passa a ter prazo <b>indeterminado</b>.'] },
     { t: '🧹 Liquidação', ini: 'o liquidante é quem arruma a casa. Ele paga primeiro as dívidas e só depois divide o que sobrou.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Personalidade</b></td><td><b>Continua</b> até a extinção</td></tr>
-      <tr><td><b>Nome</b></td><td>Com a expressão <b>“em liquidação”</b></td></tr>
-      <tr><td><b>Liquidante</b></td><td>Sócio ou <b>pessoa de fora</b></td></tr>
-      <tr><td><b>Ordem</b></td><td><b>Credores</b> primeiro, sócios depois</td></tr></tbody></table></div>
-      <p>Depois da dissolução, os administradores só cuidam do que for <b>inadiável</b>. Fazer <b>novas operações</b> gera responsabilidade sem limite.</p>
-      <p><b>Credor que ficou sem receber:</b> pode cobrar de cada sócio, <b>até o que ele recebeu</b> na partilha.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody><tr><td><b>Personalidade</b></td><td><b>Continua</b> até a extinção</td></tr><tr><td><b>Nome</b></td><td>Com a expressão <b>“em liquidação”</b></td></tr><tr><td><b>Liquidante</b></td><td>Sócio ou <b>pessoa de fora</b></td></tr><tr><td><b>Ordem</b></td><td><b>Credores</b> primeiro, sócios depois</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Credor que ficou sem receber</b>Pode cobrar de cada sócio, <b>até o que ele recebeu</b> na partilha.</div>`,
+      av: ['A personalidade <b>continua</b> durante a liquidação.', 'Depois da dissolução, só o <b>inadiável</b>. Fazer <b>novas operações</b> gera responsabilidade sem limite.', '<b>Credores</b> primeiro, sócios depois.'] },
     { t: '🦋 Transformação', ini: 'a lagarta vira borboleta, mas é o mesmo bicho. Aqui, a sociedade muda de tipo e continua a mesma.', h: `
-      <p>A sociedade passa de um <b>tipo</b> para outro. Ex.: de limitada para anônima.</p>
-      <ul><li><b>Não há</b> dissolução nem liquidação.</li><li>Exige consentimento de <b>todos</b> os sócios, <b>salvo</b> se já prevista no ato constitutivo.</li><li>Se estava prevista, quem discorda pode <b>sair</b>.</li><li>Os direitos dos <b>credores</b> não são prejudicados.</li></ul>` },
+      <p>A sociedade passa de um <b>tipo</b> para outro.</p>
+      <div class="ce-fx"><div><b>Limitada</b></div><div class="ce-az"><b>Anônima</b><span><b>sem</b> dissolução nem liquidação</span></div></div>
+      <ul><li>Exige consentimento de <b>todos</b> os sócios, <b>salvo</b> se já prevista no ato constitutivo.</li><li>Se estava prevista, quem discorda pode <b>sair</b>.</li></ul>`,
+      av: ['<b>Não há</b> dissolução: a pessoa jurídica é a mesma.', 'A regra é a <b>unanimidade</b>, e não a maioria.', 'Os direitos dos <b>credores</b> não são prejudicados.'] },
     { t: '🔀 Incorporação, fusão e cisão', ini: 'uma engole a outra, as duas viram uma terceira ou uma se divide. É essa a diferença.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Operação</th><th>Imagem</th><th>Quem se extingue</th></tr></thead><tbody>
-      <tr><td><b>Incorporação</b></td><td>A + B = <b>A</b></td><td>A <b>incorporada</b></td></tr>
-      <tr><td><b>Fusão</b></td><td>A + B = <b>C</b></td><td><b>Todas</b> as que se uniram</td></tr>
-      <tr><td><b>Cisão total</b></td><td>A = <b>B + C</b></td><td>A <b>cindida</b></td></tr>
-      <tr><td><b>Cisão parcial</b></td><td>A = <b>A + B</b></td><td><b>Ninguém</b></td></tr></tbody></table></div>
-      <ul><li>Na incorporação e na fusão, a sucessora assume <b>todos</b> os direitos e obrigações.</li><li>As sociedades podem ser de tipos <b>diferentes</b>.</li><li>Na cisão, o patrimônio pode ir para sociedade <b>nova ou já existente</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Incorporação</b><small>some a incorporada</small>A + B = <b>A</b></div><div class="ce-vd"><b>Fusão</b><small>somem todas as que se uniram</small>A + B = <b>C</b></div><div class="ce-am"><b>Cisão total</b><small>some a cindida</small>A = <b>B + C</b></div><div><b>Cisão parcial</b><small>ninguém some</small>A = <b>A + B</b></div></div>
+      <ul><li>Na incorporação e na fusão, a sucessora assume <b>todos</b> os direitos e obrigações.</li><li>As sociedades podem ser de tipos <b>diferentes</b>.</li></ul>`,
+      av: ['Na <b>fusão</b> nasce sociedade <b>nova</b>. Na <b>incorporação</b>, não.', 'Cisão <b>parcial</b> não extingue a cindida.', 'Na cisão, o patrimônio pode ir para sociedade <b>nova ou já existente</b>.'] },
     { t: '🛡️ Proteção dos credores', ini: 'a empresa pode mudar de forma, mas não pode usar a mudança para fugir das dívidas.', h: `
       <p><b>Credor anterior prejudicado</b> pode pedir na Justiça a anulação:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lei</th><th>Operações</th><th>Prazo</th></tr></thead><tbody>
-      <tr><td><b>Código Civil</b></td><td>Incorporação, fusão e cisão</td><td><b>90 dias</b></td></tr>
-      <tr><td><b>Lei das S.A.</b></td><td>Incorporação e fusão</td><td><b>60 dias</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lei</th><th>Operações</th><th>Prazo</th></tr></thead><tbody><tr><td><b>Código Civil</b></td><td>Incorporação, fusão e cisão</td><td><b>90 dias</b></td></tr><tr><td><b>Lei das S.A.</b></td><td>Incorporação e fusão</td><td><b>60 dias</b></td></tr></tbody></table></div>
       <p>O prazo conta da <b>publicação</b> dos atos.</p>
-      <p><b>Na cisão de companhia:</b></p>
-      <ul><li><b>total:</b> as que receberam o patrimônio respondem <b>solidariamente</b>;</li><li><b>parcial:</b> a cindida e as que receberam respondem solidariamente pelas dívidas <b>anteriores</b>;</li><li>na parcial, o ato pode <b>afastar</b> a solidariedade. O credor anterior pode se opor, avisando em <b>90 dias</b>.</li></ul>` }
+      <h4>Na cisão de companhia</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Total</b>As que receberam o patrimônio respondem <b>solidariamente</b></div><div class="ce-am"><b>Parcial</b>A cindida e as que receberam respondem solidariamente pelas dívidas <b>anteriores</b></div></div>`,
+      av: ['Código Civil: <b>90 dias</b>. Lei das S.A.: <b>60 dias</b>.', 'Na cisão <b>parcial</b>, o ato pode <b>afastar</b> a solidariedade. O credor anterior pode se opor, avisando em <b>90 dias</b>.', 'Só o credor <b>anterior</b> à operação tem essa ação.'] }
   ],
   bizus: ['Dissolve, liquida, extingue: nessa ordem.', 'Credor antes, sócio depois.', 'Transformar troca a roupa, não a pessoa.', 'Incorporar: uma fica. Fundir: nasce outra.', 'Código, 90; S.A., 60.'],
   jogos: [

@@ -2,41 +2,32 @@
 centralAdd({
   id: 'est-hipoteses', revisado: '2026-12-27',
   fontes: 'Regras e fórmulas dos testes de hipóteses em resumo nosso, conferidas em material de estudo; dados e contas próprios',
+  novo: 1,
   resumo: [
     { t: '⚖️ As duas hipóteses', ini: 'o teste funciona como um julgamento. O réu é inocente até que haja prova forte contra ele.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Nula (H₀)</th><th>Alternativa (H₁)</th></tr></thead><tbody>
-      <tr><td><b>Papel</b></td><td>Presumida <b>verdadeira</b></td><td>O que se quer <b>provar</b></td></tr>
-      <tr><td><b>Sinal</b></td><td>Tem a <b>igualdade</b></td><td>≠, > ou &lt;</td></tr></tbody></table></div>
-      <p><b>O sinal de H₁ diz o lado do teste:</b></p>
-      <ul><li><b>></b> unilateral à <b>direita</b>;</li><li><b>&lt;</b> unilateral à <b>esquerda</b>;</li><li><b>≠</b> <b>bilateral</b>.</li></ul>
-      <p><b>As hipóteses falam da população</b>, e não da amostra.</p>
-      <p><b>Não rejeitar H₀</b> não prova que ela é verdadeira. Só faltou evidência contra ela.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Nula (H₀)</th><th>Alternativa (H₁)</th></tr></thead><tbody><tr><td><b>Papel</b></td><td>Presumida <b>verdadeira</b></td><td>O que se quer <b>provar</b></td></tr><tr><td><b>Sinal</b></td><td>Tem a <b>igualdade</b></td><td>≠, > ou &lt;</td></tr></tbody></table></div>
+      <h4>O sinal de H₁ diz o lado do teste</h4>
+      <div class="ce-cp"><div class="ce-az"><b>&gt;</b>Unilateral à <b>direita</b></div><div class="ce-az"><b>&lt;</b>Unilateral à <b>esquerda</b></div><div class="ce-am"><b>≠</b><b>Bilateral</b></div></div>`,
+      av: ['A <b>igualdade</b> fica sempre em H₀.', 'As hipóteses falam da <b>população</b>, e não da amostra.', '<b>Não rejeitar</b> H₀ não prova que ela é verdadeira: só faltou evidência.'] },
     { t: '🚨 Erros e poder do teste', ini: 'todo teste pode errar de dois jeitos: condenar um inocente ou soltar um culpado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Decisão</th><th>H₀ verdadeira</th><th>H₀ falsa</th></tr></thead><tbody>
-      <tr><td><b>Rejeitar</b></td><td>Erro tipo <b>I</b> (α)</td><td>Acerto: <b>poder</b></td></tr>
-      <tr><td><b>Não rejeitar</b></td><td>Acerto</td><td>Erro tipo <b>II</b> (β)</td></tr></tbody></table></div>
-      <ul><li><b>Nível de significância:</b> é o <b>α</b>.</li><li><b>Poder do teste:</b> 1 − <b>β</b>.</li></ul>
-      <p><b>Cuidado:</b> α e β <b>não</b> somam 1.</p>
-      <p><b>O poder cresce com:</b> amostra maior, α maior ou diferença real maior.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Decisão</th><th>H₀ verdadeira</th><th>H₀ falsa</th></tr></thead><tbody><tr><td><b>Rejeitar</b></td><td>Erro tipo <b>I</b> (α)</td><td>Acerto: <b>poder</b></td></tr><tr><td><b>Não rejeitar</b></td><td>Acerto</td><td>Erro tipo <b>II</b> (β)</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Nível de significância</b>É o <b>α</b></div><div class="ce-vd"><b>Poder do teste</b>1 − <b>β</b></div></div>`,
+      av: ['α e β <b>não</b> somam 1.', 'Tipo I: rejeitar o que era <b>verdadeiro</b>. Tipo II: não rejeitar o que era <b>falso</b>.', 'O poder cresce com amostra maior, α maior ou diferença real maior.'] },
     { t: '📏 Teste da média', ini: 'a conta mostra a quantos erros padrão a média da amostra está do valor de H₀.', h: `
-      <p><b>z = (média da amostra − valor de H₀) ÷ (σ ÷ raiz de n)</b></p>
-      <p><b>Exemplo:</b> H₀ diz 70. A amostra de 16 deu 73, com σ = 8. Erro padrão: 8 ÷ 4 = 2. Então, z = 3 ÷ 2 = <b>1,5</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Teste a 5%</th><th>Rejeita H₀ se</th></tr></thead><tbody>
-      <tr><td><b>À direita</b></td><td>z maior que <b>1,64</b></td></tr>
-      <tr><td><b>À esquerda</b></td><td>z menor que <b>−1,64</b></td></tr>
-      <tr><td><b>Bilateral</b></td><td>z fora de <b>−1,96 a 1,96</b></td></tr></tbody></table></div>
-      <p><b>Desvio da população desconhecido,</b> com dados normais: use o desvio da amostra e a <b>t de Student</b>, com <b>n − 1</b> graus de liberdade.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 z = (média da amostra − valor de H₀) ÷ (σ ÷ raiz de n)</b>H₀ diz 70. A amostra de 16 deu 73, com σ = 8. Erro padrão: 8 ÷ 4 = 2. Então, z = 3 ÷ 2 = <b>1,5</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Teste a 5%</th><th>Rejeita H₀ se</th></tr></thead><tbody><tr><td><b>À direita</b></td><td>z maior que <b>1,64</b></td></tr><tr><td><b>À esquerda</b></td><td>z menor que <b>−1,64</b></td></tr><tr><td><b>Bilateral</b></td><td>z fora de <b>−1,96 a 1,96</b></td></tr></tbody></table></div>`,
+      av: ['<b>1,64</b> é do unilateral. <b>1,96</b>, do bilateral.', 'Desvio da população <b>desconhecido</b>, com dados normais: <b>t de Student</b>, com <b>n − 1</b> graus.', 'Divida pelo <b>erro padrão</b>, e não pelo desvio.'] },
     { t: '🎯 Valor-p', ini: 'o valor-p mede o quanto o resultado seria raro se H₀ fosse verdadeira.', h: `
-      <p><b>Valor-p:</b> chance de obter um resultado <b>tão extremo quanto</b> o observado, ou mais, <b>supondo H₀ verdadeira</b>.</p>
-      <ul><li>Valor-p <b>menor</b> que α: <b>rejeita</b> H₀.</li><li>Valor-p <b>maior</b> que α: <b>não rejeita</b> H₀.</li></ul>
-      <p><b>Exemplo:</b> valor-p de 0,08. Rejeita a 10%, mas não rejeita a 5%.</p>
-      <p><b>O valor-p não é</b> a chance de H₀ ser verdadeira. Essa troca cai muito.</p>` },
+      <p>É a chance de obter um resultado <b>tão extremo quanto</b> o observado, ou mais, <b>supondo H₀ verdadeira</b>.</p>
+      <div class="ce-cp"><div class="ce-vm"><b>Valor-p menor que α</b><b>Rejeita</b> H₀</div><div class="ce-vd"><b>Valor-p maior que α</b><b>Não rejeita</b> H₀</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Valor-p de 0,08. Rejeita a 10%, mas não rejeita a 5%.</div>`,
+      av: ['O valor-p <b>não é</b> a chance de H₀ ser verdadeira.', 'Valor-p <b>pequeno</b> é evidência contra H₀.', 'A decisão depende do <b>α</b> escolhido.'] },
     { t: '🧮 Qui-quadrado', ini: 'este teste compara o que foi observado com o que seria esperado. Serve para contagens.', h: `
-      <p><b>Conta:</b> para cada célula, (observado − esperado)² ÷ <b>esperado</b>. Depois, some tudo.</p>
-      <p><b>Teste de independência</b>, em uma tabela:</p>
-      <ul><li><b>Esperado:</b> total da linha × total da coluna ÷ total geral.</li><li><b>Graus de liberdade:</b> (linhas − 1) × (colunas − 1).</li><li><b>H₀:</b> as variáveis são <b>independentes</b>.</li></ul>
-      <p><b>Exemplo:</b> linha com 40, coluna com 30 e total 100. Esperado: 40 × 30 ÷ 100 = <b>12</b>.</p>
-      <p><b>Valor alto</b> indica que o observado ficou <b>longe</b> do esperado. Isso leva a rejeitar H₀.</p>` }
+      <div class="ce-cx ce-az"><b>Conta</b>Para cada célula, (observado − esperado)² ÷ <b>esperado</b>. Depois, some tudo.</div>
+      <h4>Teste de independência, em uma tabela</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Esperado</b>Total da linha × total da coluna ÷ total geral</div><div class="ce-az"><b>Graus de liberdade</b>(linhas − 1) × (colunas − 1)</div><div class="ce-vd"><b>H₀</b>As variáveis são <b>independentes</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Linha com 40, coluna com 30 e total 100. Esperado: 40 × 30 ÷ 100 = <b>12</b>.</div>`,
+      av: ['Divide-se pelo <b>esperado</b>, e não pelo observado.', 'H₀ é que <b>são</b> independentes.', '<b>Valor alto</b>: o observado ficou longe do esperado. Isso leva a rejeitar H₀.'] }
   ],
   bizus: ['A igualdade fica na nula.', 'Tipo I: condena inocente. Tipo II: solta culpado.', 'Um lado: 1,64. Dois lados: 1,96.', 'Valor-p pequeno: rejeite a nula.', 'Qui-quadrado: observado contra esperado.'],
   jogos: [

@@ -4,41 +4,34 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/leis_2001/l10180.htm', D =
 centralAdd({
   id: 'cp-siafi', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 10.180/2001, arts. 14 a 18, e Decreto 6.976/2009, arts. 6º a 8º, conferidos no Planalto; Manual do SIAFI, em resumo nosso, conferido em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🏛️ Sistema de Contabilidade Federal', ini: 'é a rede de órgãos que cuida das contas da União. Uma casa coordena, e as outras executam.', h: `
       <p><b>Para que serve:</b> registrar os atos e fatos e mostrar a situação <b>orçamentária, financeira e patrimonial</b> da União. Inclui os <b>custos</b> dos programas.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Órgão</th><th>Quem é</th></tr></thead><tbody>
-      <tr><td><b>Central</b></td><td><b>Secretaria do Tesouro Nacional</b> (STN)</td></tr>
-      <tr><td><b>Setoriais</b></td><td>Unidades de gestão interna dos <b>Ministérios</b> e da <b>AGU</b></td></tr></tbody></table></div>
-      <p>O Decreto 6.976 inclui também as unidades do <b>Legislativo</b>, do <b>Judiciário</b> e do <b>MPU</b>.</p>
-      <p><b>Dupla ligação do setorial:</b> segue a orientação <b>técnica</b> da STN, mas continua <b>subordinado ao órgão</b> onde está.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Órgão central</b><span><b>Secretaria do Tesouro Nacional</b> (STN)</span></div><div><b>Órgãos setoriais</b><span>Unidades de gestão interna dos <b>Ministérios</b> e da <b>AGU</b></span></div></div>
+      <p>O Decreto 6.976 inclui também as unidades do <b>Legislativo</b>, do <b>Judiciário</b> e do <b>MPU</b>.</p>`,
+      av: ['O setorial segue a orientação <b>técnica</b> da STN, mas continua <b>subordinado ao órgão</b> onde está.', 'O órgão central é a <b>STN</b>, e não o TCU nem a CGU.', 'O sistema também cuida de <b>custos</b>.'] },
     { t: '🧩 Quem faz o quê', ini: 'a STN cria as regras para todos. O setorial acompanha de perto as unidades do seu órgão.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Órgão central</th><th>Órgão setorial</th></tr></thead><tbody>
-      <tr><td>Cria <b>normas</b> contábeis</td><td>Apoia os <b>ordenadores de despesa</b></td></tr>
-      <tr><td>Mantém o <b>PCASP</b></td><td>Faz a <b>conformidade contábil</b></td></tr>
-      <tr><td>Consolida as contas da <b>Federação</b></td><td>Analisa os balancetes das <b>suas unidades</b></td></tr></tbody></table></div>
-      <p><b>Consolidação nacional:</b> a STN a promove até <b>30 de junho</b>, com as contas do ano anterior.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Órgão central</b><ul><li>Cria <b>normas</b> contábeis</li><li>Mantém o <b>PCASP</b></li><li>Consolida as contas da <b>Federação</b></li></ul></div><div><b>Órgão setorial</b><ul><li>Apoia os <b>ordenadores de despesa</b></li><li>Faz a <b>conformidade contábil</b></li><li>Analisa os balancetes das <b>suas unidades</b></li></ul></div></div>
+      <div class="ce-cx ce-am"><b>📆 Consolidação nacional</b>A STN a promove até <b>30 de junho</b>, com as contas do ano anterior.</div>`,
+      av: ['A <b>conformidade contábil</b> é do setorial, e não do central.', 'O <b>PCASP</b> é mantido pelo órgão central.', 'As contas consolidadas são do ano <b>anterior</b>.'] },
     { t: '💻 SIAFI: o que é e para que serve', ini: 'é o programa em que o governo federal registra o orçamento, o dinheiro e a contabilidade.', h: `
-      <p>Registra e controla a execução <b>orçamentária, financeira e contábil</b> do governo federal.</p>
-      <p><b>Objetivos mais cobrados:</b></p>
-      <ul><li>controle <b>diário</b> da execução;</li><li>agilizar a <b>programação financeira</b>;</li><li>contabilidade como fonte <b>segura e tempestiva</b> de informações gerenciais;</li><li><b>transparência</b> dos gastos.</li></ul>
-      <p><b>Centraliza, mas não engessa:</b></p>
-      <ul><li>o <b>ordenador de despesa</b> mantém o controle da sua unidade;</li><li>o caixa é unificado, mas cada unidade tem seu <b>limite financeiro</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>SIAFI</b>Registra e controla a execução <b>orçamentária, financeira e contábil</b> do governo federal.</div>
+      <h4>Objetivos mais cobrados</h4>
+      <ul><li>Controle <b>diário</b> da execução.</li><li>Agilizar a <b>programação financeira</b>.</li><li>Contabilidade como fonte <b>segura e tempestiva</b> de informações gerenciais.</li><li><b>Transparência</b> dos gastos.</li></ul>`,
+      av: ['O SIAFI centraliza, mas o <b>ordenador de despesa</b> mantém o controle da sua unidade.', 'O caixa é unificado, mas cada unidade tem seu <b>limite financeiro</b>.', 'O controle da execução é <b>diário</b>, e não mensal.'] },
     { t: '🔌 Formas de uso e de acesso', ini: 'alguns órgãos fazem tudo no SIAFI. Outros têm contabilidade própria e só enviam os saldos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Modalidade</th><th>Como funciona</th></tr></thead><tbody>
-      <tr><td><b>Total</b></td><td><b>Todos</b> os atos e fatos no SIAFI</td></tr>
-      <tr><td><b>Parcial</b></td><td><b>Não substitui</b> a contabilidade do órgão. Exige envio de <b>balancetes</b></td></tr></tbody></table></div>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Acesso</th><th>Quem registra</th></tr></thead><tbody>
-      <tr><td><b>On-line</b></td><td>A <b>própria</b> unidade</td></tr>
-      <tr><td><b>Off-line</b></td><td><b>Outra</b> unidade, chamada Polo de Digitação</td></tr></tbody></table></div>` },
+      <h4>Como o órgão usa</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Total</b><b>Todos</b> os atos e fatos no SIAFI</div><div><b>Parcial</b><b>Não substitui</b> a contabilidade do órgão. Exige envio de <b>balancetes</b>.</div></div>
+      <h4>Quem registra</h4>
+      <div class="ce-cp"><div class="ce-az"><b>On-line</b>A <b>própria</b> unidade</div><div><b>Off-line</b><b>Outra</b> unidade, chamada Polo de Digitação</div></div>`,
+      av: ['<b>Off-line</b> não quer dizer sem internet: outra unidade registra.', 'No uso <b>parcial</b>, o órgão mantém contabilidade própria.', 'Total e parcial são <b>uso</b>. On-line e off-line são <b>acesso</b>.'] },
     { t: '🔐 Segurança e conformidades', ini: 'uma pessoa registra e outra confere. Assim fica mais difícil um erro passar.', h: `
       <p><b>SENHA</b> é o sistema que controla o acesso ao SIAFI.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conformidade</th><th>O que confere</th></tr></thead><tbody>
-      <tr><td><b>Registros de gestão</b></td><td>Se o registro tem <b>documento</b> que o comprove</td></tr>
-      <tr><td><b>Contábil</b></td><td>Se as <b>demonstrações</b> seguem as normas. Só <b>contador</b> com CRC</td></tr>
-      <tr><td><b>De operadores</b></td><td>Quem continua como <b>usuário</b>. É <b>mensal</b></td></tr></tbody></table></div>
-      <p><b>Registros de gestão:</b></p>
-      <ul><li>prazo de até <b>3 dias úteis</b>;</li><li>não analisa a <b>legalidade</b> do ato;</li><li>sem documento, sai <b>com restrição</b>;</li><li>quem <b>emite</b> documentos não faz essa conformidade. Exceção justificada: o ordenador de despesa.</li></ul>` }
+      <div class="ce-cp"><div class="ce-az"><b>Registros de gestão</b>Se o registro tem <b>documento</b> que o comprove</div><div class="ce-vd"><b>Contábil</b>Se as <b>demonstrações</b> seguem as normas. Só <b>contador</b> com CRC.</div><div><b>De operadores</b>Quem continua como <b>usuário</b>. É <b>mensal</b>.</div></div>
+      <h4>Registros de gestão</h4>
+      <ul><li>Prazo de até <b>3 dias úteis</b>.</li><li>Sem documento, sai <b>com restrição</b>.</li><li>Quem <b>emite</b> documentos não faz essa conformidade. Exceção justificada: o ordenador de despesa.</li></ul>`,
+      av: ['A conformidade de registros de gestão <b>não analisa a legalidade</b> do ato.', 'A <b>contábil</b> é privativa de contador com CRC. A de gestão, não.', 'O prazo é em dias <b>úteis</b>.'] }
   ],
   bizus: ['STN manda na técnica, não no setorial.', 'Central cria a regra; setorial confere.', 'Unifica o caixa, não apaga o limite.', 'Parcial manda balancete; off-line pede ajuda ao polo.', 'Quem emite não confere.'],
   jogos: [

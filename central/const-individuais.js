@@ -4,42 +4,31 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'const-individuais', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, art. 5º · Súmulas Vinculantes 5, 11 e 25',
+  novo: 1,
   resumo: [
     { t: '🧭 Regras que valem para todos os direitos', ini: 'o art. 5º é a lista de proteções da pessoa contra abusos, principalmente do Estado. Antes de decorar a lista, entenda como ela funciona: vale desde já, não é completa e pode crescer com tratados.', h: `
-      <ul><li><b>Aplicação imediata:</b> as normas de direitos e garantias não esperam lei para valer (§ 1º).</li>
-      <li><b>Lista aberta:</b> existem outros direitos, vindos do regime, dos princípios e de tratados (§ 2º).</li>
-      <li><b>Tratado de direitos humanos</b> equivale a <b>emenda</b> se aprovado em cada Casa, em <b>dois turnos</b>, por <b>três quintos</b> dos membros (§ 3º).</li>
-      <li><b>Legalidade:</b> o particular pode fazer tudo o que a lei não proíbe (II).</li>
-      <li><b>Estrangeiro:</b> o texto cita o residente, mas a proteção alcança também quem está só de passagem.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Aplicação imediata</b><small>§ 1º</small>As normas de direitos e garantias não esperam lei para valer</div><div class="ce-az"><b>Lista aberta</b><small>§ 2º</small>Existem outros direitos, vindos do regime, dos princípios e de tratados</div><div class="ce-az"><b>Tratado de direitos humanos</b><small>§ 3º</small>Equivale a <b>emenda</b> se aprovado em cada Casa, em <b>dois turnos</b>, por <b>três quintos</b> dos membros</div><div class="ce-az"><b>Legalidade</b><small>II</small>O particular pode fazer tudo o que a lei não proíbe</div></div>`,
+      av: ['Nem todo tratado vale como emenda: precisa ser de <b>direitos humanos</b> e passar pelo <b>rito</b> do § 3º.', 'O texto cita o estrangeiro <b>residente</b>, mas a proteção alcança também quem está <b>de passagem</b>.', 'A lista do art. 5º <b>não é fechada</b>.'] },
     { t: '🗣️ Liberdades', ini: 'são os espaços em que o Estado não pode mandar em você: o que pensa, em que acredita, com quem se reúne e a que grupo pertence. Cada liberdade tem um limite, e é o limite que a banca cobra.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Liberdade</th><th>Regra</th><th>Limite</th></tr></thead><tbody>
-      <tr><td><b>Pensamento</b></td><td>Livre</td><td>Vedado o <b>anonimato</b></td></tr>
-      <tr><td><b>Expressão</b></td><td>Sem censura e sem licença</td><td>Responde por dano à honra e à imagem</td></tr>
-      <tr><td><b>Crença</b></td><td>Inviolável</td><td>Perde direitos quem recusa a obrigação <b>e também</b> a prestação alternativa</td></tr>
-      <tr><td><b>Reunião</b></td><td>Pacífica, sem armas, em local aberto ao público, <b>sem autorização</b></td><td><b>Aviso prévio</b> e não frustrar outra já marcada</td></tr>
-      <tr><td><b>Associação</b></td><td>Plena, para fins lícitos, sem autorização</td><td>Vedada a <b>paramilitar</b></td></tr></tbody></table></div>
-      <p><b>Fim da associação:</b> suspender exige decisão judicial; <b>dissolver</b> exige decisão judicial <b>com trânsito em julgado</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Liberdade</th><th>Regra</th><th>Limite</th></tr></thead><tbody><tr><td><b>Pensamento</b></td><td>Livre</td><td>Vedado o <b>anonimato</b></td></tr><tr><td><b>Expressão</b></td><td>Sem censura e sem licença</td><td>Responde por dano à honra e à imagem</td></tr><tr><td><b>Crença</b></td><td>Inviolável</td><td>Perde direitos quem recusa a obrigação <b>e também</b> a prestação alternativa</td></tr><tr><td><b>Reunião</b></td><td>Pacífica, sem armas, em local aberto ao público, <b>sem autorização</b></td><td><b>Aviso prévio</b> e não frustrar outra já marcada</td></tr><tr><td><b>Associação</b></td><td>Plena, para fins lícitos, sem autorização</td><td>Vedada a <b>paramilitar</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Fim da associação</b><ul><li><b>Suspender</b>: decisão judicial</li><li><b>Dissolver</b>: decisão judicial <b>com trânsito em julgado</b></li></ul></div>`,
+      av: ['Reunião exige <b>aviso prévio</b>, e não autorização.', 'Na crença, só perde direitos quem recusa a obrigação <b>e também</b> a prestação alternativa.', 'O trânsito em julgado é só para <b>dissolver</b>.'] },
     { t: '🏠 Intimidade, casa e sigilo', ini: 'sua casa, sua imagem e suas conversas são protegidas. Só em situações listadas pela Constituição alguém pode entrar na casa ou ouvir uma ligação.', h: `
-      <p><b>Entrar na casa sem consentimento:</b></p>
-      <ul><li>a <b>qualquer hora</b>: flagrante delito, desastre ou para prestar socorro;</li><li><b>só durante o dia</b>: por determinação judicial.</li></ul>
-      <p><b>Interceptação telefônica:</b> só por <b>ordem judicial</b>, na forma da lei, para <b>investigação criminal ou instrução processual penal</b>.</p>
-      <p><b>Honra e imagem:</b> a violação gera indenização por dano material <b>ou moral</b>.</p>` },
+      <h4>Entrar na casa sem consentimento</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>A qualquer hora</b><ul><li>Flagrante delito</li><li>Desastre</li><li>Prestar socorro</li></ul></div><div class="ce-am"><b>Só durante o dia</b>Por determinação <b>judicial</b></div></div>
+      <div class="ce-cx ce-az"><b>📞 Interceptação telefônica</b>Só por <b>ordem judicial</b>, na forma da lei, para <b>investigação criminal ou instrução processual penal</b>.</div>`,
+      av: ['Ordem judicial <b>não</b> autoriza entrar à noite.', 'A ordem para interceptar telefone só pode ter fim <b>penal</b>: investigação criminal ou processo penal.', 'Honra e imagem: indenização por dano material <b>ou moral</b>.'] },
     { t: '🏡 Propriedade', ini: 'você tem direito ao que é seu, mas a propriedade precisa cumprir uma função para a sociedade. Em alguns casos o poder público pode usar ou tomar o bem, pagando por isso.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Desapropriação</th><th>Requisição</th></tr></thead><tbody>
-      <tr><td><b>Motivo</b></td><td>Necessidade ou utilidade pública, ou interesse social</td><td><b>Iminente perigo</b> público</td></tr>
-      <tr><td><b>Efeito</b></td><td>Perde a propriedade</td><td>Cede o uso</td></tr>
-      <tr><td><b>Indenização</b></td><td>Em regra, <b>justa, prévia e em dinheiro</b></td><td><b>Depois</b>, e só <b>se houver dano</b></td></tr></tbody></table></div>
-      <p><b>Pequena propriedade rural</b> trabalhada pela família não é penhorada por dívida da própria atividade produtiva.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Desapropriação</b><ul><li>Motivo: necessidade ou utilidade pública, ou interesse social</li><li><b>Perde</b> a propriedade</li><li>Indenização, em regra, <b>justa, prévia e em dinheiro</b></li></ul></div><div class="ce-am"><b>Requisição</b><ul><li>Motivo: <b>iminente perigo</b> público</li><li><b>Cede</b> o uso</li><li>Indenização <b>depois</b>, e só <b>se houver dano</b></li></ul></div></div>
+      <div class="ce-cx ce-vd"><b>Pequena propriedade rural</b>Trabalhada pela família, não é penhorada por dívida da própria atividade produtiva.</div>`,
+      av: ['Na <b>requisição</b>, só há indenização se houver <b>dano</b>.', '“Prévia e em dinheiro” é da desapropriação, <b>em regra</b>.', 'A proteção da pequena propriedade depende de ser <b>trabalhada pela família</b>.'] },
     { t: '⚖️ Garantias penais e processuais', ini: 'são as regras do jogo para quem é acusado: ser ouvido, poder se defender, não ser punido por lei nova e não pagar pelo crime de outra pessoa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Inafiançável</th><th>E também</th></tr></thead><tbody>
-      <tr><td>Racismo; ação de grupos armados contra a ordem constitucional</td><td>✅</td><td><b>Imprescritível</b></td></tr>
-      <tr><td>Tortura, tráfico, terrorismo e hediondos</td><td>✅</td><td><b>Insuscetível de graça ou anistia</b></td></tr></tbody></table></div>
-      <p><b>Novo (EC 142/2026):</b> a lei deve prever punição mais dura para membros de <b>facções e milícias</b>. A <b>vítima</b> tem direito a proteção, informação e participação no processo.</p>
-      <ul><li><b>Lei penal</b> só retroage para <b>beneficiar</b> o réu.</li>
-      <li><b>Pena</b> não passa do condenado; a reparação do dano alcança os sucessores <b>até o valor da herança</b>.</li>
-      <li><b>Extradição:</b> brasileiro nato, nunca; naturalizado, por crime comum <b>antes</b> da naturalização ou por tráfico, em qualquer época.</li>
-      <li><b>Prisão civil:</b> hoje, só do devedor de <b>alimentos</b>. A do depositário infiel é ilícita (Súmula Vinculante 25).</li>
-      <li><b>Contraditório e ampla defesa</b> valem no processo judicial <b>e no administrativo</b>. No disciplinar, a falta de advogado não ofende a Constituição (Súmula Vinculante 5).</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Inafiançável</th><th>E também</th></tr></thead><tbody><tr><td>Racismo; ação de grupos armados contra a ordem constitucional</td><td>✅</td><td><b>Imprescritível</b></td></tr><tr><td>Tortura, tráfico, terrorismo e hediondos</td><td>✅</td><td><b>Insuscetível de graça ou anistia</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 142/2026</b>A lei deve prever punição mais dura para membros de <b>facções e milícias</b>. A <b>vítima</b> tem direito a proteção, informação e participação no processo.</div>
+      <ul><li><b>Lei penal</b> só retroage para <b>beneficiar</b> o réu.</li><li><b>Pena</b> não passa do condenado; a reparação do dano alcança os sucessores <b>até o valor da herança</b>.</li><li><b>Prisão civil:</b> hoje, só do devedor de <b>alimentos</b> (Súmula Vinculante 25).</li></ul>
+      <h4>Extradição</h4>
+      <div class="ce-cp"><div><b>Brasileiro nato</b><b>Nunca</b></div><div><b>Naturalizado</b>Crime comum <b>antes</b> da naturalização, ou tráfico em <b>qualquer época</b></div></div>`,
+      av: ['<b>Racismo</b> é imprescritível. <b>Tortura</b> e <b>tráfico</b>, não: são insuscetíveis de graça ou anistia.', 'No processo disciplinar, a <b>falta de advogado</b> não ofende a Constituição (Súmula Vinculante 5).', 'Contraditório e ampla defesa valem também no processo <b>administrativo</b>.'] }
   ],
   bizus: ['Tratado vira emenda com 2 Casas, 2 turnos e 3/5.', 'Reunião: avisa, mas não pede.', 'Juiz só entra de dia; socorro entra a qualquer hora.', 'Desapropriou, paga antes. Requisitou, paga depois, se estragou.', 'RAÇÃO não prescreve: RAcismo e AÇÃO de grupos armados.'],
   jogos: [

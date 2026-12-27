@@ -4,40 +4,30 @@ const F = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm', L = 'http
 centralAdd({
   id: 'cp-custos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'LC 101/2000, arts. 4º, I, “e”, e 50, § 3º, e Lei 4.320/1964, art. 99, conferidos no Planalto; NBC TSP 34 e Manual de Informações de Custos, em resumo nosso, conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🏛️ Por que medir custos', ini: 'saber quanto custa cada atendimento ajuda o governo a comparar, corrigir e prestar contas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Norma</th><th>O que diz</th></tr></thead><tbody>
-      <tr><td><b>LRF, art. 50, § 3º</b></td><td>A Administração <b>manterá</b> sistema de custos</td></tr>
-      <tr><td><b>LRF, art. 4º</b></td><td>A <b>LDO</b> traz normas de controle de custos</td></tr>
-      <tr><td><b>NBC TSP 34</b></td><td>Diretrizes do sistema, com foco <b>gerencial</b></td></tr></tbody></table></div>
-      <p><b>Regime de competência:</b> o custo é do período do <b>consumo</b>. Não importa quando se paga nem quando se empenha.</p>
-      <p><b>Principais usuários:</b> os <b>gestores</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>LRF, art. 50, § 3º</b>A Administração <b>manterá</b> sistema de custos</div><div><b>LRF, art. 4º</b>A <b>LDO</b> traz normas de controle de custos</div><div><b>NBC TSP 34</b>Diretrizes do sistema, com foco <b>gerencial</b></div></div>
+      <div class="ce-cx ce-am"><b>Regime de competência</b>O custo é do período do <b>consumo</b>. Não importa quando se paga nem quando se empenha.</div>`,
+      av: ['O custo não nasce no <b>empenho</b> nem no pagamento: nasce no <b>consumo</b>.', 'Sistema de custos é <b>obrigação</b> da LRF, e não opção.', 'Os principais usuários são os <b>gestores</b>.'] },
     { t: '📖 Gasto, custo e perda', ini: 'comprar papel não é custo ainda. O custo aparece quando o papel é usado para prestar o serviço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Termo</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Gasto</b></td><td>Sai um ativo ou nasce um passivo</td></tr>
-      <tr><td><b>Desembolso</b></td><td><b>Pagamento</b> do gasto</td></tr>
-      <tr><td><b>Investimento</b></td><td>Vai para o <b>ativo</b>, por benefício futuro</td></tr>
-      <tr><td><b>Custo</b></td><td><b>Consumo</b> para gerar bem ou serviço</td></tr>
-      <tr><td><b>Perda</b></td><td>Consumo <b>anormal e imprevisível</b></td></tr></tbody></table></div>
-      <p><b>Perda não é custo.</b> Estragos de uma enchente ficam fora do custo do serviço.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Termo</th><th>Ideia</th></tr></thead><tbody><tr><td><b>Gasto</b></td><td>Sai um ativo ou nasce um passivo</td></tr><tr><td><b>Desembolso</b></td><td><b>Pagamento</b> do gasto</td></tr><tr><td><b>Investimento</b></td><td>Vai para o <b>ativo</b>, por benefício futuro</td></tr><tr><td><b>Custo</b></td><td><b>Consumo</b> para gerar bem ou serviço</td></tr><tr><td><b>Perda</b></td><td>Consumo <b>anormal e imprevisível</b></td></tr></tbody></table></div>`,
+      av: ['<b>Perda não é custo.</b> Estragos de uma enchente ficam fora do custo do serviço.', 'Comprar material para guardar é <b>investimento</b>. Vira custo no uso.', '<b>Desembolso</b> é pagar. Gasto pode existir sem pagamento.'] },
     { t: '🏷️ Tipos de custo', ini: 'o salário da professora liga-se direto à turma. A luz da escola precisa ser dividida entre as turmas.', h: `
-      <ul><li><b>Direto:</b> ligado ao objeto de forma objetiva.</li><li><b>Indireto:</b> precisa de <b>direcionador</b> ou, em último caso, de rateio.</li><li><b>Fixo:</b> não varia com o volume, dentro de certo intervalo.</li><li><b>Variável:</b> acompanha o volume.</li><li><b>Controlável:</b> o gestor consegue <b>influenciar</b>.</li></ul>
-      <p><b>Direcionador:</b> mostra a relação de <b>causa e efeito</b>. Ex.: a área ocupada, para a limpeza.</p>
-      <p><b>Objeto de custo:</b> aquilo que se quer medir. É <b>final</b> quando é o bem ou serviço <b>entregue à sociedade</b>.</p>
-      <p><b>Centro de responsabilidade:</b> unidade que conduz atividades e cujo gestor <b>presta contas</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Direto</b>Ligado ao objeto de forma objetiva</div><div class="ce-am"><b>Indireto</b>Precisa de <b>direcionador</b> ou, em último caso, de rateio</div><div><b>Fixo</b>Não varia com o volume, dentro de certo intervalo</div><div><b>Variável</b>Acompanha o volume</div><div class="ce-az"><b>Controlável</b>O gestor consegue <b>influenciar</b></div></div>
+      <h4>Três termos da norma</h4>
+      <div class="ce-cp"><div><b>Direcionador</b>Mostra a relação de <b>causa e efeito</b>. Ex.: a área ocupada, para a limpeza.</div><div><b>Objeto de custo</b>Aquilo que se quer medir. É <b>final</b> quando é o bem ou serviço <b>entregue à sociedade</b>.</div><div><b>Centro de responsabilidade</b>Conduz atividades, e o gestor <b>presta contas</b>.</div></div>`,
+      av: ['O rateio é o <b>último</b> recurso. Antes dele, busca-se o direcionador.', '<b>Controlável</b> é o que o gestor influencia, e não o que é fixo.', 'Objeto de custo <b>final</b> é o que chega à sociedade.'] },
     { t: '🧮 Métodos de custeio', ini: 'método de custeio é a escolha de quais custos entram na conta de cada serviço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Método</th><th>O que entra</th></tr></thead><tbody>
-      <tr><td><b>Variável</b></td><td>Só os custos <b>variáveis</b></td></tr>
-      <tr><td><b>Absorção</b></td><td>Também os <b>fixos</b></td></tr>
-      <tr><td><b>Absorção integral (pleno)</b></td><td><b>Tudo</b>: finalísticos e de suporte</td></tr></tbody></table></div>
+      <div class="ce-fx"><div><b>Variável</b><span>Só os custos <b>variáveis</b></span></div><div class="ce-az"><b>Absorção</b><span>Também os <b>fixos</b></span></div><div class="ce-vd"><b>Absorção integral (pleno)</b><span><b>Tudo</b>: finalísticos e de suporte</span></div></div>
       <p><b>A entidade escolhe o método</b> e o usa de forma consistente.</p>
-      <ul><li><b>Modelo no início:</b> a norma recomenda o custeio <b>direto</b>.</li><li><b>Modelo maduro:</b> recomenda a <b>absorção</b>.</li><li><b>ABC:</b> é incentivado para modelos maduros, mas <b>não obrigatório</b>.</li></ul>` },
+      <div class="ce-cp"><div><b>Modelo no início</b>A norma recomenda o custeio <b>direto</b></div><div><b>Modelo maduro</b>Recomenda a <b>absorção</b></div></div>`,
+      av: ['<b>ABC</b> é incentivado para modelos maduros, mas <b>não obrigatório</b>.', 'A norma não impõe um só método: a entidade <b>escolhe</b>.', 'O <b>pleno</b> inclui também os custos de <b>suporte</b>.'] },
     { t: '🛠️ Modelo e comparação', ini: 'antes de calcular, é preciso planejar o que medir, com quais dados e para quê.', h: `
-      <ol><li><b>Planejamento:</b> define finalidade, objetos e centros.</li><li><b>Estruturação:</b> escolhe método e mapeia os dados.</li><li><b>Implantação:</b> mede e evidencia os custos.</li><li><b>Gestão:</b> usa a informação para decidir.</li></ol>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Acumulação</th><th>Quando usar</th></tr></thead><tbody>
-      <tr><td><b>Por ordem</b></td><td>Demanda específica e com prazo. Ex.: <b>obra</b></td></tr>
-      <tr><td><b>Contínua</b></td><td>Demanda permanente. Ex.: atendimento diário</td></tr></tbody></table></div>
-      <p><b>Comparar o custo final entre órgãos?</b> Use o custeio <b>pleno</b>, para não deixar custos de fora.</p>` }
+      <div class="ce-pa"><div><b>Planejamento:</b> define finalidade, objetos e centros</div><div><b>Estruturação:</b> escolhe método e mapeia os dados</div><div><b>Implantação:</b> mede e evidencia os custos</div><div><b>Gestão:</b> usa a informação para decidir</div></div>
+      <h4>Como acumular</h4>
+      <div class="ce-cp"><div><b>Por ordem</b>Demanda específica e com prazo. Ex.: <b>obra</b>.</div><div><b>Contínua</b>Demanda permanente. Ex.: atendimento diário.</div></div>`,
+      av: ['Para comparar o custo final entre órgãos, use o custeio <b>pleno</b>.', 'Obra é acumulação por <b>ordem</b>. Atendimento diário é <b>contínua</b>.', 'O método é escolhido na <b>estruturação</b>, e não no planejamento.'] }
   ],
   bizus: ['Custo é consumo, não pagamento.', 'Perda é susto: fica fora do custo.', 'Indireto pede direcionador; rateio é o último recurso.', 'Começou agora? Custeio direto.', 'Plane-estru-implan-gestão.'],
   jogos: [

@@ -4,42 +4,36 @@ const N = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del4657compilado.ht
 centralAdd({
   id: 'civil-lindb', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'LINDB (DL 4.657/1942), arts. 1º a 30, LC 95/1998, art. 8º, e Constituição, art. 105, I, “i”, conferidos no Planalto; doutrina conferida em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🗓️ Quando a lei começa a valer', ini: 'publicar não é o mesmo que valer. Quase sempre há um tempo para as pessoas conhecerem a lei.', h: `
       <p>O tempo entre publicar e valer se chama <b>vacatio legis</b>. Vale o prazo que a lei trouxer. Se ela <b>nada disser</b>:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lugar</th><th>Começa a valer</th></tr></thead><tbody>
-      <tr><td><b>Brasil</b></td><td><b>45 dias</b> depois de publicada</td></tr>
-      <tr><td><b>Exterior</b></td><td><b>3 meses</b> depois de publicada</td></tr></tbody></table></div>
-      <p><b>Contagem da vacatio:</b> conte o dia da <b>publicação</b> e o <b>último dia</b>. A lei vale no dia <b>seguinte</b>.</p>
-      <p><b>Correção do texto:</b></p>
-      <ul><li>antes de valer: o prazo <b>recomeça</b>;</li><li>depois de valer: é <b>lei nova</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>No Brasil</b><b>45 dias</b> depois de publicada</div><div class="ce-am"><b>No exterior</b><b>3 meses</b> depois de publicada</div></div>
+      <p><b>Contagem:</b> conte o dia da <b>publicação</b> e o <b>último dia</b>. A lei vale no dia <b>seguinte</b>.</p>
+      <h4>Corrigiram o texto</h4>
+      <div class="ce-cp"><div><b>Antes de valer</b>O prazo <b>recomeça</b></div><div><b>Depois de valer</b>É <b>lei nova</b></div></div>`,
+      av: ['São <b>3 meses</b> no exterior, e não 90 dias.', 'Os 45 dias só valem se a lei <b>nada disser</b>.', 'Na contagem, entram o <b>primeiro</b> e o <b>último</b> dia.'] },
     { t: '♻️ Quando a lei deixa de valer', ini: 'a lei vale até que outra a mude ou a revogue. A exceção é a lei com prazo marcado.', h: `
-      <p><b>A lei nova revoga a antiga quando:</b></p>
-      <ul><li><b>declara</b> isso;</li><li>é <b>incompatível</b> com ela;</li><li>regula a matéria <b>por inteiro</b>.</li></ul>
-      <p><b>Disposições a par das já existentes:</b> a lei nova que só as acrescenta <b>não revoga nem modifica</b> a antiga.</p>
-      <p><b>Repristinação</b> é a volta da lei revogada. Ela <b>não é automática</b>: só ocorre se a lei disser.</p>
-      <p><b>Ex.:</b> a lei B revogou a A. Depois, a C revogou a B. A lei A <b>não volta</b>, salvo se a C mandar.</p>` },
+      <h4>A lei nova revoga a antiga quando</h4>
+      <div class="ce-pa"><div><b>Declara</b> isso</div><div>É <b>incompatível</b> com ela</div><div>Regula a matéria <b>por inteiro</b></div></div>
+      <div class="ce-cx ce-am"><b>Repristinação</b>É a volta da lei revogada. <b>Não é automática</b>: só ocorre se a lei disser.</div>
+      <div class="ce-fx"><div><b>Lei A</b></div><div><b>Lei B</b><span>revogou a A</span></div><div><b>Lei C</b><span>revogou a B</span></div><div class="ce-vm"><b>A lei A não volta</b><span>salvo se a C mandar</span></div></div>`,
+      av: ['Lei nova que só <b>acrescenta</b> disposições <b>a par</b> das existentes <b>não revoga nem modifica</b> a antiga.', 'Acabou a lei B? A lei A <b>não volta</b> sozinha.', 'A revogação pode ser <b>tácita</b>, por incompatibilidade.'] },
     { t: '🧩 Aplicação e lacunas', ini: 'o juiz não pode deixar de decidir porque a lei não previu o caso.', h: `
-      <p><b>Se a lei for omissa</b>, o juiz usa:</p>
-      <ul><li><b>analogia</b>;</li><li><b>costumes</b>;</li><li><b>princípios gerais de direito</b>.</li></ul>
-      <p><b>Equidade não está nessa lista.</b></p>
+      <h4>Se a lei for omissa, o juiz usa</h4>
+      <div class="ce-pa"><div><b>Analogia</b></div><div><b>Costumes</b></div><div><b>Princípios gerais de direito</b></div></div>
       <p><b>Ao aplicar a lei:</b> o juiz atende aos <b>fins sociais</b> e ao <b>bem comum</b>.</p>
-      <p><b>Não conhecer a lei</b> não autoriza descumpri-la.</p>
-      <p><b>Lei nova:</b> tem efeito imediato e geral, mas respeita:</p>
-      <ul><li><b>ato jurídico perfeito</b>: já consumado pela lei da época;</li><li><b>direito adquirido</b>: o titular já pode exercer;</li><li><b>coisa julgada</b>: decisão de que <b>não cabe mais recurso</b>.</li></ul>` },
+      <h4>A lei nova tem efeito imediato e geral, mas respeita</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Ato jurídico perfeito</b>Já <b>consumado</b> pela lei da época</div><div class="ce-az"><b>Direito adquirido</b>O titular <b>já pode exercer</b></div><div class="ce-az"><b>Coisa julgada</b>Decisão de que <b>não cabe mais recurso</b></div></div>`,
+      av: ['<b>Equidade não está nessa lista.</b>', '<b>Não conhecer a lei</b> não autoriza descumpri-la.', 'Lei nova tem efeito <b>imediato</b>, mas não atinge o ato já consumado.'] },
     { t: '🌍 Lei no espaço', ini: 'quando o caso envolve outro país, a LINDB diz qual lei usar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Assunto</th><th>Lei aplicável</th></tr></thead><tbody>
-      <tr><td><b>Personalidade, nome, capacidade e família</b></td><td>Do <b>domicílio</b> da pessoa</td></tr>
-      <tr><td><b>Bens</b></td><td>De onde eles <b>estão</b></td></tr>
-      <tr><td><b>Obrigações</b></td><td>De onde foram <b>constituídas</b></td></tr>
-      <tr><td><b>Sucessão</b></td><td>Do <b>domicílio do falecido</b></td></tr></tbody></table></div>
-      <p><b>Contrato:</b> considera-se feito onde <b>reside o proponente</b>.</p>
-      <p><b>Imóvel no Brasil:</b> só a Justiça <b>brasileira</b> julga ações sobre ele.</p>
-      <p><b>Sentença estrangeira:</b> quem homologa é o <b>STJ</b>, pela Constituição. O texto da LINDB ainda cita o STF.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Assunto</th><th>Lei aplicável</th></tr></thead><tbody><tr><td><b>Personalidade, nome, capacidade e família</b></td><td>Do <b>domicílio</b> da pessoa</td></tr><tr><td><b>Bens</b></td><td>De onde eles <b>estão</b></td></tr><tr><td><b>Obrigações</b></td><td>De onde foram <b>constituídas</b></td></tr><tr><td><b>Sucessão</b></td><td>Do <b>domicílio do falecido</b></td></tr></tbody></table></div>
+      <ul><li><b>Contrato:</b> considera-se feito onde <b>reside o proponente</b>.</li><li><b>Imóvel no Brasil:</b> só a Justiça <b>brasileira</b> julga ações sobre ele.</li></ul>`,
+      av: ['<b>Sentença estrangeira:</b> quem homologa é o <b>STJ</b>, pela Constituição. O texto da LINDB ainda cita o STF.', 'Capacidade segue o <b>domicílio</b>, e não a nacionalidade.', 'Sucessão: domicílio do <b>falecido</b>, e não o lugar dos bens.'] },
     { t: '🏛️ Regras para decisões públicas', ini: 'desde 2018, a LINDB também orienta quem decide sobre atos do governo.', h: `
-      <ul><li><b>Consequências práticas:</b> não se decide só com base em <b>valores abstratos</b>.</li><li><b>Invalidou um ato?</b> A decisão indica de modo expresso as <b>consequências</b>.</li><li><b>Gestão pública:</b> consideram-se as <b>dificuldades reais</b> do gestor.</li><li><b>Interpretação nova</b> que cria dever: exige <b>transição</b>, quando indispensável.</li><li><b>Situação já concluída:</b> julga-se pelas orientações da <b>época</b>.</li></ul>
-      <p><b>Agente público:</b> responde pessoalmente por decisão ou opinião técnica só com <b>dolo ou erro grosseiro</b>.</p>
-      <p>Essas regras valem nas esferas <b>administrativa, controladora e judicial</b>.</p>` }
+      <div class="ce-cp"><div><b>Consequências práticas</b>Não se decide só com base em <b>valores abstratos</b></div><div><b>Invalidou um ato?</b>A decisão indica de modo expresso as <b>consequências</b></div><div><b>Gestão pública</b>Consideram-se as <b>dificuldades reais</b> do gestor</div><div><b>Interpretação nova que cria dever</b>Exige <b>transição</b>, quando indispensável</div><div><b>Situação já concluída</b>Julga-se pelas orientações da <b>época</b></div></div>
+      <div class="ce-cx ce-am"><b>Agente público</b>Responde pessoalmente por decisão ou opinião técnica só com <b>dolo ou erro grosseiro</b>.</div>`,
+      av: ['<b>Culpa simples</b> não basta: é preciso <b>erro grosseiro</b> ou dolo.', 'Valem nas esferas <b>administrativa, controladora e judicial</b>, e não só para o juiz.', 'Mudou a orientação? O caso antigo se julga pela da <b>época</b>.'] }
   ],
   bizus: ['Aqui, 45 dias; lá fora, 3 meses.', 'Lei morta não ressuscita sozinha.', 'Lacuna é ACP: analogia, costumes, princípios.', 'Pessoa, domicílio. Bem, onde está. Contrato, onde nasceu.', 'Agente responde por dolo ou erro grosseiro.'],
   jogos: [

@@ -2,45 +2,33 @@
 centralAdd({
   id: 'est-regressao', revisado: '2026-12-27',
   fontes: 'Fórmulas da ANOVA e da regressão linear em resumo nosso, conferidas em material de estudo; dados e contas próprios',
+  novo: 1,
   resumo: [
     { t: '👥 ANOVA: comparar vários grupos', ini: 'ANOVA quer dizer análise de variância. Ela serve para saber se a média muda de um grupo para outro.', h: `
       <p>Usa-se, em geral, com <b>três ou mais</b> grupos.</p>
-      <ul><li><b>H₀:</b> todas as médias são <b>iguais</b>.</li><li><b>H₁:</b> <b>pelo menos uma</b> é diferente.</li></ul>
-      <p><b>Cuidado:</b> rejeitar H₀ <b>não</b> quer dizer que todas são diferentes. Também não diz qual difere.</p>
-      <p><b>O que ela supõe:</b></p>
-      <ul><li>observações <b>independentes</b>;</li><li>dados <b>normais</b> em cada grupo;</li><li><b>variâncias iguais</b> entre os grupos (homocedasticidade).</li></ul>` },
+      <div class="ce-cp"><div class="ce-vd"><b>H₀</b>Todas as médias são <b>iguais</b></div><div class="ce-am"><b>H₁</b><b>Pelo menos uma</b> é diferente</div></div>
+      <div class="ce-cx ce-az"><b>O que ela supõe</b><ul><li>Observações <b>independentes</b></li><li>Dados <b>normais</b> em cada grupo</li><li><b>Variâncias iguais</b> entre os grupos (homocedasticidade)</li></ul></div>`,
+      av: ['Rejeitar H₀ <b>não</b> quer dizer que todas são diferentes.', 'Também não diz <b>qual</b> difere.', 'Compara <b>médias</b>, apesar de o nome falar em variância.'] },
     { t: '📋 Tabela da ANOVA', ini: 'a variação total é dividida em duas partes: a que vem dos grupos e a que sobra, chamada de erro.', h: `
-      <p>São <b>k</b> grupos e <b>N</b> elementos no total.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Parte</th><th>Soma dos quadrados</th><th>Graus</th></tr></thead><tbody>
-      <tr><td><b>Grupos</b></td><td>60</td><td><b>k − 1</b> = 2</td></tr>
-      <tr><td><b>Erro</b></td><td>90</td><td><b>N − k</b> = 9</td></tr>
-      <tr><td><b>Total</b></td><td><b>150</b></td><td><b>N − 1</b> = 11</td></tr></tbody></table></div>
-      <p>Neste exemplo, são 3 grupos e 12 elementos.</p>
-      <ul><li><b>Quadrado médio:</b> soma dos quadrados ÷ graus. Grupos: 60 ÷ 2 = <b>30</b>. Erro: 90 ÷ 9 = <b>10</b>.</li><li><b>F:</b> quadrado médio dos <b>grupos</b> ÷ quadrado médio do <b>erro</b>. Aqui, 30 ÷ 10 = <b>3</b>.</li></ul>
-      <p><b>F alto</b> indica diferença entre os grupos.</p>` },
+      <p>São <b>k</b> grupos e <b>N</b> elementos no total. Neste exemplo, 3 grupos e 12 elementos.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Parte</th><th>Soma dos quadrados</th><th>Graus</th></tr></thead><tbody><tr><td><b>Grupos</b></td><td>60</td><td><b>k − 1</b> = 2</td></tr><tr><td><b>Erro</b></td><td>90</td><td><b>N − k</b> = 9</td></tr><tr><td><b>Total</b></td><td><b>150</b></td><td><b>N − 1</b> = 11</td></tr></tbody></table></div>
+      <div class="ce-pa"><div><b>Quadrado médio:</b> soma dos quadrados ÷ graus. Grupos: 60 ÷ 2 = <b>30</b>. Erro: 90 ÷ 9 = <b>10</b></div><div><b>F:</b> quadrado médio dos <b>grupos</b> ÷ quadrado médio do <b>erro</b>. Aqui, 30 ÷ 10 = <b>3</b></div></div>`,
+      av: ['Graus: grupos <b>k − 1</b>, erro <b>N − k</b>, total <b>N − 1</b>.', 'O F divide <b>quadrados médios</b>, e não somas.', '<b>F alto</b> indica diferença entre os grupos.'] },
     { t: '📈 A reta de regressão', ini: 'a regressão usa uma variável para prever outra, por meio de uma reta.', h: `
       <p><b>y previsto = a + b × x</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Letra</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>y</b></td><td>O que se quer <b>prever</b> (dependente)</td></tr>
-      <tr><td><b>x</b></td><td>O que <b>explica</b> (independente)</td></tr>
-      <tr><td><b>a</b></td><td>Valor previsto quando <b>x = 0</b></td></tr>
-      <tr><td><b>b</b></td><td>Quanto y muda quando x sobe <b>uma unidade</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> y = 7 + 2x. Com x = 4, o previsto é 7 + 8 = <b>15</b>.</p>
-      <p><b>Resíduo:</b> valor <b>observado − previsto</b>. Se o real foi 18, o resíduo é 18 − 15 = <b>3</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Letra</th><th>O que é</th></tr></thead><tbody><tr><td><b>y</b></td><td>O que se quer <b>prever</b> (dependente)</td></tr><tr><td><b>x</b></td><td>O que <b>explica</b> (independente)</td></tr><tr><td><b>a</b></td><td>Valor previsto quando <b>x = 0</b></td></tr><tr><td><b>b</b></td><td>Quanto y muda quando x sobe <b>uma unidade</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: y = 7 + 2x</b>Com x = 4, o previsto é 7 + 8 = <b>15</b>. Se o real foi 18, o resíduo é 18 − 15 = <b>3</b>.</div>`,
+      av: ['Resíduo é <b>observado − previsto</b>, nessa ordem.', '<b>b</b> é quanto y muda quando x sobe <b>uma unidade</b>.', '<b>y</b> é a dependente. <b>x</b> é a que explica.'] },
     { t: '✏️ Mínimos quadrados', ini: 'por uma nuvem de pontos passam muitas retas. Este método escolhe a melhor delas.', h: `
       <p>A reta escolhida é a que torna <b>mínima a soma dos quadrados dos resíduos</b>.</p>
-      <ul><li><b>b</b> = covariância de x e y ÷ <b>variância de x</b>.</li><li><b>a</b> = média de y − b × média de x.</li></ul>
-      <p><b>Exemplo:</b> covariância 6, variância de x igual a 3, médias x = 4 e y = 10.</p>
-      <ul><li>b = 6 ÷ 3 = <b>2</b>.</li><li>a = 10 − 2 × 4 = <b>2</b>.</li><li>Reta: y = 2 + 2x.</li></ul>
-      <p><b>A reta sempre passa</b> pelo ponto das <b>médias</b> de x e de y, quando tem o termo a.</p>
-      <p><b>O sinal de b</b> é o mesmo da covariância e da correlação.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>b</b>Covariância de x e y ÷ <b>variância de x</b></div><div class="ce-vd"><b>a</b>Média de y − b × média de x</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Covariância 6, variância de x igual a 3, médias x = 4 e y = 10</b><ul><li>b = 6 ÷ 3 = <b>2</b></li><li>a = 10 − 2 × 4 = <b>2</b></li><li>Reta: y = 2 + 2x</li></ul></div>`,
+      av: ['Divide-se pela variância de <b>x</b>, e não de y.', 'A reta sempre passa pelo ponto das <b>médias</b>, quando tem o termo a.', 'O sinal de <b>b</b> é o mesmo da covariância e da correlação.'] },
     { t: '🎯 Qualidade do ajuste: R²', ini: 'depois de achar a reta, falta saber se ela explica bem os dados.', h: `
-      <p><b>R², o coeficiente de determinação:</b> parte da variação de y <b>explicada</b> pela reta. Vai de <b>0 a 1</b>.</p>
-      <ul><li><b>R² = explicada ÷ total</b>, ou 1 − erro ÷ total.</li><li>Com uma só variável x, <b>R² = correlação ao quadrado</b>.</li></ul>
-      <p><b>Exemplo:</b> correlação de −0,9. R² = 0,81: a reta explica <b>81%</b> da variação.</p>
-      <p><b>O R² perde o sinal.</b> Para saber o sentido, olhe o <b>b</b>.</p>
-      <p><b>Teste do b:</b> H₀ diz que b = 0, ou seja, não há relação <b>linear</b>. Com uma só variável x, <b>F = t²</b>.</p>
-      <p><b>Cuidado:</b> relação entre variáveis não prova que uma <b>causa</b> a outra.</p>` }
+      <div class="ce-cx ce-az"><b>R², o coeficiente de determinação</b>Parte da variação de y <b>explicada</b> pela reta. Vai de <b>0 a 1</b>. R² = explicada ÷ total, ou 1 − erro ÷ total.</div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Com uma só variável x, R² = correlação ao quadrado. Correlação de −0,9: R² = 0,81, e a reta explica <b>81%</b> da variação.</div>
+      <p><b>Teste do b:</b> H₀ diz que b = 0, ou seja, não há relação <b>linear</b>. Com uma só variável x, <b>F = t²</b>.</p>`,
+      av: ['O R² <b>perde o sinal</b>. Para saber o sentido, olhe o <b>b</b>.', 'Relação entre variáveis não prova que uma <b>causa</b> a outra.', 'Correlação de −0,9 é <b>forte</b>, embora negativa.'] }
   ],
   bizus: ['ANOVA: pelo menos uma média difere.', 'F: grupos em cima, erro embaixo.', 'Resíduo: observado menos previsto.', 'Inclinação: covariância sobre variância de x.', 'R² é a correlação ao quadrado.'],
   jogos: [

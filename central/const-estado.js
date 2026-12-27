@@ -4,53 +4,39 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-estado', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 18 a 36 (com a EC 142, de dezembro de 2026), conferidos no Planalto; conceitos e mnemônicos em resumo nosso, conferidos em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🗺️ Os entes da federação', ini: 'o Brasil é dividido em partes que se governam. Cada parte se chama ente.', h: `
-      <p><b>São quatro entes:</b> União, estados, Distrito Federal e municípios. Todos têm <b>autonomia</b>.</p>
-      <p><b>Soberania</b> é só da <b>República</b>. Os entes têm autonomia, e não soberania.</p>
-      <p><b>Território não é ente:</b> ele faz parte da <b>União</b>. Hoje não existe nenhum.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Para criar</th><th>É preciso</th></tr></thead><tbody>
-      <tr><td><b>Estado</b> ou território</td><td><b>Plebiscito</b> e lei <b>complementar</b> do Congresso</td></tr>
-      <tr><td><b>Município</b></td><td>Estudo de <b>viabilidade</b>, <b>plebiscito</b> e lei <b>estadual</b>, no período fixado em lei complementar federal</td></tr></tbody></table></div>
-      <p><b>Nenhum ente pode:</b> ter religião oficial, recusar <b>documento público</b> nem criar diferença entre brasileiros.</p>
-      <p><b>Sair da federação é proibido.</b></p>` },
+      <div class="ce-cx ce-az"><b>São quatro entes</b>União, estados, Distrito Federal e municípios. Todos têm <b>autonomia</b>.</div>
+      <h4>Para criar</h4>
+      <div class="ce-cp"><div><b>Estado ou território</b><b>Plebiscito</b> e lei <b>complementar</b> do Congresso</div><div><b>Município</b>Estudo de <b>viabilidade</b>, <b>plebiscito</b> e lei <b>estadual</b>, no período fixado em lei complementar federal</div></div>
+      <div class="ce-cx ce-vm"><b>Nenhum ente pode</b><ul><li>Ter religião oficial</li><li>Recusar <b>documento público</b></li><li>Criar diferença entre brasileiros</li></ul></div>`,
+      av: ['<b>Território não é ente</b>: faz parte da <b>União</b>. Hoje não existe nenhum.', '<b>Soberania</b> é só da <b>República</b>. Os entes têm autonomia.', 'Município se cria por lei <b>estadual</b>, e não federal.'] },
     { t: '🏛️ Competências da União', ini: 'a Constituição divide o trabalho entre os entes. A União cuida do que interessa ao país todo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Exclusiva (art. 21)</th><th>Privativa (art. 22)</th></tr></thead><tbody>
-      <tr><td><b>Serve para</b></td><td><b>Fazer</b></td><td><b>Legislar</b></td></tr>
-      <tr><td><b>Pode passar?</b></td><td><b>Não</b></td><td><b>Sim</b>, aos estados</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Emitir moeda</td><td>Direito penal</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Exclusiva (art. 21)</b><ul><li>Serve para <b>fazer</b></li><li><b>Não</b> passa a outro</li><li>Ex.: emitir moeda</li></ul></div><div class="ce-am"><b>Privativa (art. 22)</b><ul><li>Serve para <b>legislar</b></li><li><b>Pode</b> passar aos estados</li><li>Ex.: direito penal</li></ul></div></div>
       <p><b>Como passar a privativa:</b> por lei <b>complementar</b>, e só para <b>questões específicas</b>.</p>
-      <p><b>Só a União legisla sobre (CAPACETE DE PM):</b> direito <b>c</b>ivil, <b>a</b>grário, <b>p</b>enal, <b>a</b>eronáutico, <b>c</b>omercial, <b>e</b>leitoral, <b>t</b>rabalho, <b>e</b>spacial, <b>de</b>sapropriação, <b>p</b>rocessual e <b>m</b>arítimo.</p>
-      <p><b>Também só a União:</b> trânsito e transporte, seguridade social e proteção de dados pessoais.</p>` },
+      <div class="ce-cx ce-az"><b>CAPACETE DE PM</b>Só a União legisla sobre direito <b>c</b>ivil, <b>a</b>grário, <b>p</b>enal, <b>a</b>eronáutico, <b>c</b>omercial, <b>e</b>leitoral, <b>t</b>rabalho, <b>e</b>spacial, <b>de</b>sapropriação, <b>p</b>rocessual e <b>m</b>arítimo.</div>
+      <p><b>Também só a União:</b> trânsito e transporte, seguridade social e proteção de dados pessoais.</p>`,
+      av: ['A privativa passa por lei <b>complementar</b>, e não ordinária.', 'Passa aos <b>estados</b>, e não aos municípios.', '<b>Trânsito</b> é da União, mesmo quando o município fiscaliza.'] },
     { t: '🤝 Comum e concorrente', ini: 'algumas tarefas são de todos. E algumas leis podem ser feitas por mais de um ente.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Comum (art. 23)</th><th>Concorrente (art. 24)</th></tr></thead><tbody>
-      <tr><td><b>Serve para</b></td><td><b>Fazer</b></td><td><b>Legislar</b></td></tr>
-      <tr><td><b>Quem</b></td><td><b>Todos</b> os entes</td><td>União, estados e DF</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Cuidar da saúde</td><td>Direito tributário</td></tr></tbody></table></div>
-      <p><b>Só a União, os estados e o DF legislam sobre (PUFETO):</b> direito <b>p</b>enitenciário, <b>u</b>rbanístico, <b>f</b>inanceiro, <b>e</b>conômico, <b>t</b>ributário e <b>o</b>rçamento.</p>
-      <p><b>Como funciona a concorrente:</b></p>
-      <ul><li>a União faz as <b>normas gerais</b>;</li><li>o estado <b>suplementa</b>;</li><li><b>sem lei federal</b>, o estado legisla por <b>completo</b>;</li><li>se a lei federal vier depois, ela <b>suspende</b> a estadual no que for contrária. Não revoga.</li></ul>
-      <p><b>Novo (EC 142/2026):</b> segurança pública e defesa social entraram no art. 24.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Comum (art. 23)</b><ul><li>Serve para <b>fazer</b></li><li><b>Todos</b> os entes</li><li>Ex.: cuidar da saúde</li></ul></div><div class="ce-az"><b>Concorrente (art. 24)</b><ul><li>Serve para <b>legislar</b></li><li>União, estados e DF</li><li>Ex.: direito tributário</li></ul></div></div>
+      <div class="ce-cx ce-az"><b>PUFETO</b>Direito <b>p</b>enitenciário, <b>u</b>rbanístico, <b>f</b>inanceiro, <b>e</b>conômico, <b>t</b>ributário e <b>o</b>rçamento</div>
+      <h4>Como funciona a concorrente</h4>
+      <div class="ce-pa"><div>A União faz as <b>normas gerais</b></div><div>O estado <b>suplementa</b></div><div><b>Sem lei federal</b>, o estado legisla por <b>completo</b></div><div>A lei federal veio depois? Ela <b>suspende</b> a estadual no que for contrária</div></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 142/2026</b>Segurança pública e defesa social entraram no art. 24.</div>`,
+      av: ['A lei federal posterior <b>suspende</b>, e <b>não revoga</b>, a estadual.', 'O <b>município</b> não está no artigo da concorrente.', 'Direito <b>penal</b> é privativa; <b>penitenciário</b>, concorrente.'] },
     { t: '🏙️ Estados, municípios e DF', ini: 'cada um tem a sua lei maior e as suas tarefas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ente</th><th>Lei maior</th><th>Competência</th></tr></thead><tbody>
-      <tr><td><b>Estado</b></td><td>Consti&shy;tuição estadual</td><td>O que <b>sobra</b> (residual)</td></tr>
-      <tr><td><b>Município</b></td><td>Lei <b>orgânica</b></td><td>Interesse <b>local</b></td></tr>
-      <tr><td><b>DF</b></td><td>Lei <b>orgânica</b></td><td>Do estado <b>e</b> do município</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Estado</b>Constituição estadual. Fica com o que <b>sobra</b> (residual).</div><div class="ce-vd"><b>Município</b>Lei <b>orgânica</b>. Interesse <b>local</b>.</div><div class="ce-am"><b>DF</b>Lei <b>orgânica</b>. Competências do estado <b>e</b> do município.</div></div>
       <p><b>Lei orgânica:</b> <b>2 turnos</b>, intervalo mínimo de <b>10 dias</b> e <b>2/3</b> dos votos.</p>
-      <p><b>O DF não pode</b> ser dividido em municípios. A polícia dele é mantida pela <b>União</b>.</p>
-      <p><b>Gás canalizado:</b> é do <b>estado</b>. <b>Ônibus da cidade:</b> é do <b>município</b>.</p>
-      <p><b>Região metropolitana:</b> o <b>estado</b> cria, por lei <b>complementar</b>.</p>
-      <p><b>Vereador</b> só tem imunidade por <b>opiniões, palavras e votos</b>, no mandato e dentro do município.</p>` },
+      <div class="ce-cp"><div><b>Gás canalizado</b>Do <b>estado</b></div><div><b>Ônibus da cidade</b>Do <b>município</b></div><div><b>Região metropolitana</b>O <b>estado</b> cria, por lei <b>complementar</b></div></div>`,
+      av: ['O DF <b>não pode</b> ser dividido em municípios. A polícia dele é mantida pela <b>União</b>.', 'A competência que sobra é do <b>estado</b>, e não da União.', '<b>Vereador</b> só tem imunidade por <b>opiniões, palavras e votos</b>, no mandato e dentro do município.'] },
     { t: '🚨 Intervenção', ini: 'a regra é cada um cuidar de si. Em casos graves, um ente pode entrar no outro por um tempo.', h: `
-      <p><b>Quem intervém em quem?</b> A União, nos <b>estados e no DF</b>. O estado, nos <b>seus municípios</b>.</p>
-      <p><b>A União não intervém em município</b>, salvo se ele estiver em <b>território</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Motivo</th><th>Quem provoca</th></tr></thead><tbody>
-      <tr><td>Invasão, ordem pública, dívida não paga por <b>mais de 2 anos</b></td><td>O <b>presidente</b> decide sozinho</td></tr>
-      <tr><td>Coação ao <b>Legislativo ou Executivo</b></td><td>O Poder <b>solicita</b></td></tr>
-      <tr><td>Coação ao <b>Judiciário</b></td><td>O <b>STF requisita</b></td></tr>
-      <tr><td>Princípio <b>sensível</b> ou recusa a lei federal</td><td><b>PGR</b> pede e o <b>STF</b> aceita</td></tr></tbody></table></div>
+      <div class="ce-fx"><div><b>União</b></div><div class="ce-az"><b>Estados e DF</b></div></div>
+      <div class="ce-fx"><div><b>Estado</b></div><div class="ce-vd"><b>Seus municípios</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Motivo</th><th>Quem provoca</th></tr></thead><tbody><tr><td>Invasão, ordem pública, dívida não paga por <b>mais de 2 anos</b></td><td>O <b>presidente</b> decide sozinho</td></tr><tr><td>Coação ao <b>Legislativo ou Executivo</b></td><td>O Poder <b>solicita</b></td></tr><tr><td>Coação ao <b>Judiciário</b></td><td>O <b>STF requisita</b></td></tr><tr><td>Princípio <b>sensível</b> ou recusa a lei federal</td><td><b>PGR</b> pede e o <b>STF</b> aceita</td></tr></tbody></table></div>
       <p><b>O decreto</b> vai ao Congresso em <b>24 horas</b>. Dispensa isso quando basta suspender o ato, nos casos que passam pela <b>Justiça</b> ou envolvem <b>lei federal</b>.</p>
-      <p><b>Princípios sensíveis:</b> forma republicana, direitos da pessoa humana, autonomia municipal, prestação de contas e gasto mínimo em <b>ensino e saúde</b>.</p>` }
+      <div class="ce-cx ce-az"><b>Princípios sensíveis</b><ul><li>Forma republicana</li><li>Direitos da pessoa humana</li><li>Autonomia municipal</li><li>Prestação de contas</li><li>Gasto mínimo em <b>ensino e saúde</b></li></ul></div>`,
+      av: ['A União <b>não intervém em município</b>, salvo se ele estiver em <b>território</b>.', 'O Legislativo e o Executivo <b>solicitam</b>. O STF <b>requisita</b>.', 'Dívida: só depois de <b>mais de 2 anos</b> sem pagar.'] }
   ],
   bizus: ['Soberania é da República; os entes têm autonomia.', 'Exclusiva faz e não passa; privativa legisla e pode passar.', 'Lei federal nova suspende a estadual; não revoga.', 'Estado fica com o que sobra; município, com o que é local.', 'A União não intervém em município de estado.'],
   jogos: [

@@ -4,44 +4,32 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm';
 centralAdd({
   id: 'cp-receita', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 4.320/1964, arts. 3º, 6º, 11, 35, 39, 52, 53, 56 e 57, conferidos no Planalto; MCASP, em resumo nosso, conferido em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '💰 Orçamentária ou extraorçamentária', ini: 'nem todo dinheiro que entra é do governo. A caução de uma empresa, por exemplo, terá de ser devolvida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Receita orçamentária</th><th>Ingresso extraorçamentário</th></tr></thead><tbody>
-      <tr><td><b>De quem é</b></td><td>Do <b>Estado</b></td><td>De <b>terceiros</b></td></tr>
-      <tr><td><b>Serve para</b></td><td><b>Pagar despesas</b></td><td>Ser <b>devolvido</b> ou repassado</td></tr>
-      <tr><td><b>Exemplos</b></td><td>Impostos, aluguéis, empréstimos</td><td>Caução, consignação, antecipação de receita (ARO)</td></tr></tbody></table></div>
-      <p><b>Não estava no orçamento?</b> Se foi arrecadada, continua <b>orçamentária</b>. A exceção são as entradas do quadro da direita e a emissão de papel-moeda.</p>
-      <p><b>Não são receita nova:</b> o <b>superávit financeiro</b> e o <b>cancelamento de restos a pagar</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Receita orçamentária</th><th>Ingresso extraorçamentário</th></tr></thead><tbody><tr><td><b>De quem é</b></td><td>Do <b>Estado</b></td><td>De <b>terceiros</b></td></tr><tr><td><b>Serve para</b></td><td><b>Pagar despesas</b></td><td>Ser <b>devolvido</b> ou repassado</td></tr><tr><td><b>Exemplos</b></td><td>Impostos, aluguéis, empréstimos</td><td>Caução, consignação, antecipação de receita (ARO)</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Não estava no orçamento?</b>Se foi arrecadada, continua <b>orçamentária</b>. A exceção são as entradas do quadro da direita e a emissão de papel-moeda.</div>`,
+      av: ['<b>Empréstimo</b> é receita orçamentária, mas a <b>ARO</b> é extraorçamentária.', '<b>Superávit financeiro</b> e <b>cancelamento de restos a pagar</b> não são receita nova.', 'Caução fica com o Estado, mas é <b>de terceiros</b>: será devolvida.'] },
     { t: '🗂️ Corrente ou de capital', ini: 'receita corrente é a do dia a dia. A de capital vem, por exemplo, de dívida nova ou da venda de um bem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Correntes</th><th>De capital</th></tr></thead><tbody>
-      <tr><td>Impostos, taxas e contribuições de melhoria</td><td><b>Operações de crédito</b></td></tr>
-      <tr><td>Contribuições</td><td><b>Alienação de bens</b></td></tr>
-      <tr><td>Patrimonial, agropecuária, industrial e de serviços</td><td><b>Amortização de empréstimos</b></td></tr>
-      <tr><td>Transferências correntes</td><td>Transferências <b>de capital</b></td></tr>
-      <tr><td>Outras correntes</td><td>Outras de capital</td></tr></tbody></table></div>
-      <p><b>Três trocas comuns:</b></p>
-      <ul><li><b>Juros</b> de empréstimo concedido: <b>corrente</b>. O <b>principal</b> que volta: <b>capital</b>.</li><li><b>Aluguel</b> do imóvel: <b>corrente</b>. <b>Venda</b> do imóvel: <b>capital</b>.</li><li><b>Contribuição de melhoria</b> é tributo. Não fica na origem “contribuições”.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Correntes</th><th>De capital</th></tr></thead><tbody><tr><td>Impostos, taxas e contribuições de melhoria</td><td><b>Operações de crédito</b></td></tr><tr><td>Contribuições</td><td><b>Alienação de bens</b></td></tr><tr><td>Patrimonial, agropecuária, industrial e de serviços</td><td><b>Amortização de empréstimos</b></td></tr><tr><td>Transferências correntes</td><td>Transferências <b>de capital</b></td></tr><tr><td>Outras correntes</td><td>Outras de capital</td></tr></tbody></table></div>
+      <h4>Três trocas comuns</h4>
+      <div class="ce-cp"><div><b>Empréstimo concedido</b><b>Juros</b>: corrente. <b>Principal</b> que volta: capital.</div><div><b>Imóvel</b><b>Aluguel</b>: corrente. <b>Venda</b>: capital.</div></div>`,
+      av: ['<b>Contribuição de melhoria</b> é tributo. Não fica na origem “contribuições”.', '<b>Juros</b> recebidos não são de capital.', '<b>Operação de crédito</b> é de capital, mesmo que pague despesa corrente.'] },
     { t: '🔢 O código da receita', ini: 'o código é como um endereço de oito números. Cada parte diz algo sobre o dinheiro que entrou.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dígito</th><th>Informa</th></tr></thead><tbody>
-      <tr><td><b>1º</b></td><td><b>Categoria econômica</b></td></tr>
-      <tr><td><b>2º</b></td><td><b>Origem</b></td></tr>
-      <tr><td><b>3º</b></td><td><b>Espécie</b></td></tr>
-      <tr><td><b>4º ao 7º</b></td><td>Desdobramentos</td></tr>
-      <tr><td><b>8º</b></td><td><b>Tipo</b></td></tr></tbody></table></div>
-      <p><b>Tipos mais cobrados:</b> <b>1</b> é o principal, <b>2</b> são multas e juros e <b>3</b> é a dívida ativa.</p>
-      <p><b>Primeiro dígito:</b> 1 é corrente, 2 é capital, <b>7</b> é corrente intraorçamentária e <b>8</b> é capital intraorçamentária.</p>
-      <p><b>Fonte de recursos:</b> agrupa receitas com as <b>mesmas regras de uso</b>. Liga a receita à despesa.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>1º</b><span>Categoria</span></div><div><b>2º</b><span>Origem</span></div><div><b>3º</b><span>Espécie</span></div><div><b>4º ao 7º</b><span>Desdobra&shy;mentos</span></div><div class="ce-vd"><b>8º</b><span>Tipo</span></div></div>
+      <div class="ce-cp"><div><b>Tipos mais cobrados</b><ul><li><b>1</b>: principal</li><li><b>2</b>: multas e juros</li><li><b>3</b>: dívida ativa</li></ul></div><div><b>Primeiro dígito</b><ul><li><b>1</b>: corrente</li><li><b>2</b>: capital</li><li><b>7</b>: corrente intraorçamentária</li><li><b>8</b>: capital intraorçamentária</li></ul></div></div>
+      <p><b>Fonte de recursos:</b> agrupa receitas com as <b>mesmas regras de uso</b>. Liga a receita à despesa.</p>`,
+      av: ['O <b>tipo</b> é o último dígito, e a <b>categoria</b>, o primeiro.', '<b>Origem</b> vem antes de <b>espécie</b>.', '<b>Fonte</b> não diz de onde veio a receita no código: diz como ela pode ser <b>usada</b>.'] },
     { t: '🪜 Etapas da receita', ini: 'primeiro o governo estima. Depois identifica quem deve, recebe pelo banco e junta tudo no caixa.', h: `
-      <ol><li><b>Previsão:</b> estimativa que vai para o orçamento.</li><li><b>Lançamento:</b> verifica o crédito e <b>quem deve</b>.</li><li><b>Arrecadação:</b> o contribuinte entrega o dinheiro ao <b>agente</b> ou banco.</li><li><b>Recolhimento:</b> o valor vai para a conta do <b>Tesouro</b>.</li></ol>
-      <ul><li>Nem toda receita passa por <b>todas</b> as etapas. Ex.: uma doação em dinheiro não tem lançamento.</li><li>A receita orçamentária é reconhecida na <b>arrecadação</b>.</li><li>No recolhimento, vale a <b>unidade de tesouraria</b>: sem caixas especiais.</li></ul>` },
+      <div class="ce-pa"><div><b>Previsão:</b> estimativa que vai para o orçamento</div><div><b>Lançamento:</b> verifica o crédito e quem deve</div><div><b>Arrecadação:</b> o contribuinte entrega o dinheiro ao agente ou banco</div><div><b>Recolhimento:</b> o valor vai para a conta do Tesouro</div></div>
+      <div class="ce-cx ce-am"><b>Quando a receita é reconhecida?</b>A orçamentária, na <b>arrecadação</b>.</div>`,
+      av: ['Arrecadar é o contribuinte <b>pagar ao banco</b>. Recolher é o banco levar ao <b>Tesouro</b>.', 'Nem toda receita passa por <b>todas</b> as etapas: doação em dinheiro não tem lançamento.', 'No recolhimento, vale a <b>unidade de tesouraria</b>: sem caixas especiais.'] },
     { t: '📈 Efeito no patrimônio', ini: 'receber um imposto deixa o governo mais rico. Pegar um empréstimo, não: entra dinheiro e nasce uma dívida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Receita</th><th>Situação líquida</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Efetiva</b></td><td><b>Aumenta</b></td><td>Aluguel recebido, sem direito registrado antes</td></tr>
-      <tr><td><b>Não efetiva</b></td><td><b>Não muda</b></td><td>Operação de crédito</td></tr></tbody></table></div>
-      <p><b>Não confunda:</b> a receita <b>patrimonial</b> aparece no <b>fato gerador</b> (competência). A <b>orçamentária</b>, na arrecadação.</p>
-      <p><b>Registro orçamentário da arrecadação:</b></p>
-      <ul><li>débito: <b>Receita a Realizar</b>;</li><li>crédito: <b>Receita Realizada</b>.</li></ul>
-      <p><b>Orçamento bruto:</b> receita entra pelo <b>total</b>. A parte que o ente deve transferir a outro aparece como <b>despesa</b>.</p>` }
+      <div class="ce-cp"><div class="ce-vd"><b>Efetiva</b>A situação líquida <b>aumenta</b>. Ex.: aluguel recebido, sem direito registrado antes.</div><div><b>Não efetiva</b>A situação líquida <b>não muda</b>. Ex.: operação de crédito.</div></div>
+      <h4>Registro orçamentário da arrecadação</h4>
+      <div class="ce-fx"><div><b>Débito</b><span>Receita a Realizar</span></div><div class="ce-vd"><b>Crédito</b><span>Receita Realizada</span></div></div>
+      <p><b>Orçamento bruto:</b> a receita entra pelo <b>total</b>. A parte que o ente deve transferir a outro aparece como <b>despesa</b>.</p>`,
+      av: ['Receita <b>patrimonial</b> aparece no <b>fato gerador</b>. A <b>orçamentária</b>, na arrecadação.', '<b>Operação de crédito</b> não aumenta o patrimônio: entra dinheiro e nasce dívida.', 'Não se registra só o valor <b>líquido</b> das transferências.'] }
   ],
   bizus: ['Entrou para devolver? É extra.', 'Capital: opera, ali, amor, trans, ou.', 'Um, principal; dois, multa e juros; três, dívida ativa.', 'Pre-lan-ar-re: previsão, lançamento, arrecadação, recolhimento.', 'Empréstimo enche o caixa, não a riqueza.'],
   jogos: [

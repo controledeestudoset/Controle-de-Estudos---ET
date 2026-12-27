@@ -4,43 +4,30 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm';
 centralAdd({
   id: 'cp-patrimonial', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 4.320/1964, arts. 94 a 96, 100 e 106, conferidos no Planalto; MCASP e NBC TSP 01, 03, 04, 07 e 08, em resumo nosso, conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🔄 Variações patrimoniais', ini: 'comprar um carro à vista só troca dinheiro por carro. Gastar com luz deixa o governo com menos riqueza.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Variação</th><th>Patrimônio líquido</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Qualitativa</b></td><td><b>Não muda</b></td><td>Compra de veículo à vista</td></tr>
-      <tr><td><b>Aumentativa (VPA)</b></td><td><b>Aumenta</b></td><td>Lançamento do IPTU</td></tr>
-      <tr><td><b>Diminutiva (VPD)</b></td><td><b>Diminui</b></td><td>Depreciação</td></tr></tbody></table></div>
-      <p>VPA e VPD são as variações <b>quantitativas</b>.</p>
-      <p><b>Nem toda variação passa pelo orçamento.</b> Depreciação e doação de um bem são <b>independentes</b> da execução orçamentária.</p>` },
+      <div class="ce-cp"><div><b>Qualitativa</b>O PL <b>não muda</b>. Ex.: compra de veículo à vista.</div><div class="ce-vd"><b>Aumentativa (VPA)</b>O PL <b>aumenta</b>. Ex.: lançamento do IPTU.</div><div class="ce-vm"><b>Diminutiva (VPD)</b>O PL <b>diminui</b>. Ex.: depreciação.</div></div>
+      <p>VPA e VPD são as variações <b>quantitativas</b>.</p>`,
+      av: ['<b>Nem toda variação passa pelo orçamento</b>: depreciação e doação de um bem são independentes dele.', 'O IPTU vira VPA no <b>lançamento</b>, e não quando é pago.', 'Compra à vista só troca um bem por outro: é <b>qualitativa</b>.'] },
     { t: '📦 Caixa, créditos e estoques', ini: 'a ideia é não mostrar um bem por valor maior do que ele pode render ou custar hoje.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Como se mede</th></tr></thead><tbody>
-      <tr><td><b>Moeda estrangeira</b></td><td>Câmbio da <b>data do balanço</b></td></tr>
-      <tr><td><b>Estoques em geral</b></td><td>Custo ou <b>valor realizável líquido</b>, o menor</td></tr>
-      <tr><td><b>Para distribuição gratuita</b></td><td>Custo ou <b>custo corrente de reposição</b>, o menor</td></tr>
-      <tr><td><b>Almoxarifado</b></td><td><b>Preço médio ponderado</b> das compras</td></tr></tbody></table></div>
-      <p><b>Valor realizável líquido:</b> preço estimado de venda <b>menos</b> os custos para concluir e vender.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Como se mede</th></tr></thead><tbody><tr><td><b>Moeda estrangeira</b></td><td>Câmbio da <b>data do balanço</b></td></tr><tr><td><b>Estoques em geral</b></td><td>Custo ou <b>valor realizável líquido</b>, o menor</td></tr><tr><td><b>Para distribuição gratuita</b></td><td>Custo ou <b>custo corrente de reposição</b>, o menor</td></tr><tr><td><b>Almoxarifado</b></td><td><b>Preço médio ponderado</b> das compras</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Valor realizável líquido</b>preço estimado de venda <b>menos</b> os custos para concluir e vender</div>`,
+      av: ['Estoque para <b>distribuição gratuita</b> usa custo <b>corrente de reposição</b>, pois não será vendido.', 'No almoxarifado, vale o <b>preço médio ponderado</b>, e não o PEPS.', 'Moeda estrangeira: câmbio da <b>data do balanço</b>.'] },
     { t: '🏛️ Imobilizado', ini: 'o bem entra pelo que custou para ficar pronto para uso. O conserto de rotina não aumenta esse valor.', h: `
-      <p><b>Entra no custo:</b> preço sem os descontos, tributos não recuperáveis, frete, preparo do local e instalação.</p>
-      <p><b>Fica fora:</b> custos administrativos.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Valor ou registro</th></tr></thead><tbody>
-      <tr><td><b>Recebido em doação</b></td><td><b>Valor justo</b> na data da aquisição</td></tr>
-      <tr><td><b>Transferido por outro órgão</b></td><td><b>Valor contábil líquido</b> da origem</td></tr>
-      <tr><td><b>Manutenção periódica</b></td><td><b>VPD</b></td></tr>
-      <tr><td><b>Melhoria significativa</b></td><td>Soma ao <b>ativo</b></td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Entra no custo</b>Preço sem os descontos, tributos não recuperáveis, frete, preparo do local e instalação</div><div class="ce-vm"><b>Fica fora</b>Custos administrativos</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Valor ou registro</th></tr></thead><tbody><tr><td><b>Recebido em doação</b></td><td><b>Valor justo</b> na data da aquisição</td></tr><tr><td><b>Transferido por outro órgão</b></td><td><b>Valor contábil líquido</b> da origem</td></tr><tr><td><b>Manutenção periódica</b></td><td><b>VPD</b></td></tr><tr><td><b>Melhoria significativa</b></td><td>Soma ao <b>ativo</b></td></tr></tbody></table></div>`,
+      av: ['Bem <b>doado</b> não entra por zero: usa o <b>valor justo</b>.', 'Bem <b>transferido por outro órgão</b> entra pelo <b>valor contábil líquido</b> da origem.', 'Manutenção periódica é <b>VPD</b>. Só a melhoria <b>significativa</b> vai para o ativo.'] },
     { t: '💡 Intangível', ini: 'intangível é o que não se pode tocar, mas tem valor. Um software é o exemplo mais comum.', h: `
-      <p>É ativo <b>não monetário</b>, <b>sem substância física</b>, <b>identificável</b> e controlado pela entidade.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Projeto interno</th><th>Registro</th></tr></thead><tbody>
-      <tr><td><b>Pesquisa</b></td><td><b>VPD</b>, sempre</td></tr>
-      <tr><td><b>Desenvolvimento</b></td><td><b>Ativo</b>, se cumprir todos os critérios</td></tr></tbody></table></div>
-      <p><b>O que já virou VPD não volta</b> para o ativo.</p>
-      <p><b>Software:</b> se for parte integrante da máquina, é <b>imobilizado</b>. Se não for, é <b>intangível</b>.</p>` },
+      <div class="ce-cx ce-az"><b>O que é</b>Ativo <b>não monetário</b>, <b>sem substância física</b>, <b>identificável</b> e controlado pela entidade</div>
+      <div class="ce-fx"><div class="ce-vm"><b>Pesquisa</b><span><b>VPD</b>, sempre</span></div><div class="ce-vd"><b>Desenvolvimento</b><span><b>Ativo</b>, se cumprir todos os critérios</span></div></div>
+      <h4>Software</h4>
+      <div class="ce-cp"><div><b>Parte integrante da máquina</b><b>Imobilizado</b></div><div><b>Não integrante</b><b>Intangível</b></div></div>`,
+      av: ['<b>O que já virou VPD não volta</b> para o ativo.', 'Pesquisa <b>nunca</b> vira ativo.', 'Nem todo software é intangível: depende de fazer <b>parte da máquina</b>.'] },
     { t: '⚖️ Tributos e provisões', ini: 'provisão é uma dívida que o ente já tem, mas ainda sem saber bem quanto ou quando vai pagar.', h: `
-      <p><b>Tributo</b> é transação <b>sem contraprestação</b>. A VPA nasce no <b>fato gerador</b>, não no pagamento.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Saída de recursos</th><th>Balanço</th><th>Nota explicativa</th></tr></thead><tbody>
-      <tr><td><b>Provável</b>, com valor estimável</td><td><b>Provisão</b></td><td>Sim</td></tr>
-      <tr><td><b>Possível</b></td><td>Não</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Remota</b></td><td>Não</td><td>Não</td></tr></tbody></table></div>
-      <p><b>Ativo contingente:</b> não vai para o balanço. Se a entrada for <b>provável</b>, vai para a nota explicativa.</p>` }
+      <div class="ce-cx ce-az"><b>Tributo</b>É transação <b>sem contraprestação</b>. A VPA nasce no <b>fato gerador</b>, não no pagamento.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Saída de recursos</th><th>Balanço</th><th>Nota explicativa</th></tr></thead><tbody><tr><td><b>Provável</b>, com valor estimável</td><td><b>Provisão</b></td><td>Sim</td></tr><tr><td><b>Possível</b></td><td>Não</td><td><b>Sim</b></td></tr><tr><td><b>Remota</b></td><td>Não</td><td>Não</td></tr></tbody></table></div>`,
+      av: ['Saída <b>possível</b> não vira provisão: vai só para a <b>nota</b>.', '<b>Ativo contingente</b> não vai para o balanço. Se a entrada for <b>provável</b>, vai para a nota.', 'A provisão exige valor <b>estimável</b>, além de ser provável.'] }
   ],
   bizus: ['Quali troca, quanti toca o PL.', 'Estoque: fica sempre o menor.', 'Doou? Valor justo. Transferiu? Valor da origem.', 'Pesquisa é VPD e não volta.', 'Provável, registra. Possível, anota. Remota, ignora.'],
   jogos: [

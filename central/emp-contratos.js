@@ -4,43 +4,32 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/L10406compilada.htm'
 centralAdd({
   id: 'emp-contratos', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 421-A, 693 a 721 e 1.361 a 1.368-B, Lei 13.966/2019, Lei 4.886/1965, Lei 6.099/1974 e Decreto-Lei 911/1969, conferidos no Planalto; súmulas do STJ e faturização, em resumo nosso, conferidas em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🤝 Contratos entre empresas', ini: 'a lei parte da ideia de que duas empresas negociam de igual para igual. Por isso, o juiz mexe pouco no contrato.', h: `
-      <p>O contrato empresarial <b>presume-se paritário</b>, até prova em contrário. Por isso:</p>
-      <ul><li>a divisão de <b>riscos</b> combinada deve ser respeitada;</li><li>a <b>revisão</b> é excepcional e limitada;</li><li>as partes podem fixar critérios para <b>interpretar</b> e rever o contrato.</li></ul>
-      <p><b>Comissão × agência × representação:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Contrato</th><th>O que a pessoa faz</th></tr></thead><tbody>
-      <tr><td><b>Comissão</b></td><td>Negocia em nome <b>próprio</b>, à conta do outro</td></tr>
-      <tr><td><b>Agência</b></td><td><b>Promove</b> negócios do outro, em zona determinada</td></tr>
-      <tr><td><b>Representação comercial</b></td><td><b>Medeia</b> negócios mercantis, com lei própria</td></tr></tbody></table></div>
-      <p>Se o agente já tem a <b>mercadoria</b> à disposição, o Código chama de <b>distribuição</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Contrato empresarial</b><b>Presume-se paritário</b>, até prova em contrário. A divisão de <b>riscos</b> deve ser respeitada, e a <b>revisão</b> é excepcional e limitada.</div>
+      <div class="ce-cp"><div><b>Comissão</b>Negocia em nome <b>próprio</b>, à conta do outro</div><div><b>Agência</b><b>Promove</b> negócios do outro, em zona determinada</div><div><b>Representação comercial</b><b>Medeia</b> negócios mercantis, com lei própria</div></div>`,
+      av: ['Na <b>comissão</b>, age em nome <b>próprio</b>, embora por conta do outro.', 'O agente já tem a <b>mercadoria</b> à disposição? O Código chama de <b>distribuição</b>.', 'As partes podem fixar critérios para <b>interpretar</b> e rever o contrato.'] },
     { t: '🧳 Comissão e representação', ini: 'e se o cliente não pagar? Em regra, o problema é de quem mandou vender. Uma cláusula pode mudar isso na comissão.', h: `
-      <p><b>Cláusula del credere:</b> quem intermediou responde também pelo <b>calote</b> do cliente.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Contrato</th><th>Del credere</th></tr></thead><tbody>
-      <tr><td><b>Comissão</b></td><td><b>Permitida</b>, até de forma parcial</td></tr>
-      <tr><td><b>Representação comercial</b></td><td><b>Proibida</b></td></tr></tbody></table></div>
-      <p><b>Representante comercial:</b></p>
-      <ul><li>pessoa física ou jurídica, <b>sem</b> vínculo de emprego;</li><li><b>registro</b> no conselho regional;</li><li>ganha a comissão quando o pedido é <b>pago</b>;</li><li>dispensado sem justo motivo, em contrato de prazo indeterminado: no mínimo <b>1/12</b> de tudo o que recebeu.</li></ul>` },
+      <div class="ce-cx ce-am"><b>Cláusula del credere</b>Quem intermediou responde também pelo <b>calote</b> do cliente.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Na comissão</b><b>Permitida</b>, até de forma parcial</div><div class="ce-vm"><b>Na representação comercial</b><b>Proibida</b></div></div>
+      <h4>Representante comercial</h4>
+      <ul><li>Pessoa física ou jurídica, <b>sem</b> vínculo de emprego.</li><li><b>Registro</b> no conselho regional.</li><li>Dispensado sem justo motivo, em contrato de prazo indeterminado: no mínimo <b>1/12</b> de tudo o que recebeu.</li></ul>`,
+      av: ['<b>Del credere</b>: comissão pode; representação, não.', 'O representante ganha a comissão quando o pedido é <b>pago</b>, e não quando é fechado.', 'Pode ser pessoa <b>jurídica</b>.'] },
     { t: '🍔 Franquia', ini: 'uma pessoa abre uma loja com a marca e o método de outra. Antes de assinar, ela precisa receber todas as informações.', h: `
       <p>O franqueador autoriza o uso da <b>marca</b> e do <b>método</b> de negócio, mediante remuneração.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Não gera</th><th>Pode adotar</th></tr></thead><tbody>
-      <tr><td>Relação de <b>consumo</b><br>Vínculo de <b>emprego</b></td><td>Empresa privada, <b>estatal</b> ou entidade <b>sem fins lucrativos</b></td></tr></tbody></table></div>
-      <p><b>Circular de Oferta de Franquia:</b></p>
-      <ul><li>por escrito, em <b>português</b>;</li><li>entregue <b>10 dias</b>, no mínimo, <b>antes</b> de assinar ou de pagar qualquer taxa;</li><li>sem isso, o franqueado pode pedir a <b>invalidação</b> e a <b>devolução</b> do que pagou de filiação ou royalties.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Não gera</b><ul><li>Relação de <b>consumo</b></li><li>Vínculo de <b>emprego</b></li></ul></div><div class="ce-vd"><b>Pode adotar</b>Empresa privada, <b>estatal</b> ou entidade <b>sem fins lucrativos</b></div></div>
+      <div class="ce-cx ce-az"><b>📄 Circular de Oferta de Franquia</b><ul><li>Por escrito, em <b>português</b></li><li>Entregue <b>10 dias</b>, no mínimo, <b>antes</b> de assinar ou de pagar qualquer taxa</li></ul></div>`,
+      av: ['O franqueado <b>não é consumidor</b> do franqueador.', 'Sem a circular, ele pode pedir a <b>invalidação</b> e a <b>devolução</b> do que pagou de filiação ou royalties.', '<b>Estatal</b> também pode ter franquia.'] },
     { t: '🚚 Arrendamento e alienação fiduciária', ini: 'nos dois, você usa o bem e o banco é o dono. A diferença está no que acontece no final.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Arrendamento mercantil</th><th>Alienação fiduciária</th></tr></thead><tbody>
-      <tr><td><b>Ideia</b></td><td>Aluguel com <b>opção de compra</b></td><td>Propriedade em <b>garantia</b> da dívida</td></tr>
-      <tr><td><b>No final</b></td><td>Compra, renova ou <b>devolve</b></td><td>Pagou tudo: o bem é <b>do devedor</b></td></tr>
-      <tr><td><b>Quem fornece</b></td><td>Só pessoa <b>jurídica</b> arrenda</td><td>Credor recebe a propriedade</td></tr></tbody></table></div>
-      <p><b>Alienação fiduciária de bem móvel, sem pagamento:</b></p>
-      <ul><li>o credor pode pedir <b>busca e apreensão</b>, comprovada a mora;</li><li>deve <b>vender</b> o bem e devolver a sobra;</li><li>é <b>nula</b> a cláusula que o deixa <b>ficar</b> com o bem;</li><li>se a venda não cobrir a dívida, o devedor paga o <b>resto</b>.</li></ul>
-      <p><b>Arrendamento (STJ):</b> cobrar antes o valor residual <b>não desfaz</b> o arrendamento (Súmula 293). Para haver mora, é preciso <b>notificar</b> (Súmula 369).</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Arrendamento mercantil</th><th>Alienação fiduciária</th></tr></thead><tbody><tr><td><b>Ideia</b></td><td>Aluguel com <b>opção de compra</b></td><td>Propriedade em <b>garantia</b> da dívida</td></tr><tr><td><b>No final</b></td><td>Compra, renova ou <b>devolve</b></td><td>Pagou tudo: o bem é <b>do devedor</b></td></tr><tr><td><b>Quem fornece</b></td><td>Só pessoa <b>jurídica</b> arrenda</td><td>Credor recebe a propriedade</td></tr></tbody></table></div>
+      <h4>Alienação fiduciária de bem móvel, sem pagamento</h4>
+      <ul><li>O credor pode pedir <b>busca e apreensão</b>, comprovada a mora.</li><li>Deve <b>vender</b> o bem e devolver a sobra.</li><li>Se a venda não cobrir a dívida, o devedor paga o <b>resto</b>.</li></ul>`,
+      av: ['É <b>nula</b> a cláusula que deixa o credor <b>ficar</b> com o bem.', 'Cobrar antes o valor residual <b>não desfaz</b> o arrendamento (Súmula 293 do STJ).', 'No arrendamento, para haver mora, é preciso <b>notificar</b> (Súmula 369 do STJ).'] },
     { t: '💵 Faturização', ini: 'a loja vende a prazo e precisa de dinheiro hoje. Ela passa os créditos a outra empresa, que paga com desconto.', h: `
       <p>Também se chama <b>fomento mercantil</b> ou <b>factoring</b>. A empresa administra e <b>compra</b> créditos de vendas a prazo.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quando paga à loja</th></tr></thead><tbody>
-      <tr><td><b>Convencional</b></td><td><b>Antes</b> do vencimento: há adiantamento</td></tr>
-      <tr><td><b>No vencimento</b> (<i>maturity</i>)</td><td><b>No vencimento</b>: não há adiantamento</td></tr></tbody></table></div>
-      <ul><li><b>Não é banco:</b> usa recursos próprios e não capta dinheiro do público.</li><li>Não precisa de autorização do <b>Banco Central</b>.</li><li>Mesmo assim, deve guardar <b>sigilo</b>.</li><li>Em regra, assume o risco de o cliente <b>não pagar</b>.</li></ul>` }
+      <div class="ce-cp"><div class="ce-az"><b>Convencional</b>Paga <b>antes</b> do vencimento: há adiantamento</div><div><b>No vencimento (<i>maturity</i>)</b>Paga <b>no vencimento</b>: não há adiantamento</div></div>`,
+      av: ['<b>Não é banco:</b> usa recursos próprios e não capta dinheiro do público.', 'Não precisa de autorização do <b>Banco Central</b>, mas deve guardar <b>sigilo</b>.', 'Em regra, a faturizadora assume o risco de o cliente <b>não pagar</b>.'] }
   ],
   bizus: ['Entre empresas, vale o combinado.', 'Del credere: comissão aceita, representação rejeita.', 'Circular dez dias antes da caneta e do dinheiro.', 'Fiduciário vende, não fica.', 'Factoring compra crédito; banco capta dinheiro.'],
   jogos: [

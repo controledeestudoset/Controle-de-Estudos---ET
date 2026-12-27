@@ -2,38 +2,32 @@
 centralAdd({
   id: 'est-amostragem', revisado: '2026-12-27',
   fontes: 'Técnicas de amostragem e distribuição amostral em resumo nosso, conferidas em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🥄 População, amostra e erros', ini: 'para saber se a sopa está salgada, basta provar uma colher. A sopa é a população; a colher é a amostra.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>População</th><th>Amostra</th></tr></thead><tbody>
-      <tr><td><b>É</b></td><td>O grupo <b>todo</b></td><td>Uma <b>parte</b></td></tr>
-      <tr><td><b>Medida</b></td><td><b>Parâmetro</b></td><td><b>Estatística</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>População</th><th>Amostra</th></tr></thead><tbody><tr><td><b>É</b></td><td>O grupo <b>todo</b></td><td>Uma <b>parte</b></td></tr><tr><td><b>Medida</b></td><td><b>Parâmetro</b></td><td><b>Estatística</b></td></tr></tbody></table></div>
       <p><b>Censo:</b> pesquisa com <b>todos</b> os elementos.</p>
-      <ul><li><b>Erro amostral:</b> surge porque só uma <b>parte</b> foi vista. Tende a cair com amostra maior.</li><li><b>Erro não amostral:</b> falha de <b>execução</b>, como digitação errada ou pergunta confusa. Pode ocorrer até no censo.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Erro amostral</b>Surge porque só uma <b>parte</b> foi vista. Tende a cair com amostra maior.</div><div class="ce-vm"><b>Erro não amostral</b>Falha de <b>execução</b>, como digitação errada ou pergunta confusa.</div></div>`,
+      av: ['O erro <b>não amostral</b> pode ocorrer até no <b>censo</b>.', '<b>Parâmetro</b> é da população. <b>Estatística</b> é da amostra.', 'Amostra maior não conserta <b>pergunta confusa</b>.'] },
     { t: '🎲 Amostragem probabilística', ini: 'é probabilística quando há sorteio, e cada elemento tem uma chance conhecida de entrar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Como se faz</th></tr></thead><tbody>
-      <tr><td><b>Simples</b></td><td>Sorteio direto, com a <b>mesma chance</b></td></tr>
-      <tr><td><b>Sistemática</b></td><td>Um a cada <b>k</b>, com início sorteado</td></tr>
-      <tr><td><b>Estratificada</b></td><td>Sorteia <b>dentro de todos</b> os grupos</td></tr>
-      <tr><td><b>Conglo&shy;merados</b></td><td>Sorteia <b>alguns grupos</b> e pesquisa neles</td></tr></tbody></table></div>
-      <p><b>Diferença que mais cai:</b></p>
-      <ul><li><b>Estratos:</b> iguais <b>por dentro</b> e diferentes entre si. Exemplo: faixas de renda.</li><li><b>Conglomerados:</b> variados <b>por dentro</b>, como uma miniatura da população. Exemplo: quarteirões.</li></ul>
-      <p><b>Estratificada proporcional:</b> cada grupo entra com a <b>mesma fatia</b> que tem na população. Se é 20% dela, é 20% da amostra.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Como se faz</th></tr></thead><tbody><tr><td><b>Simples</b></td><td>Sorteio direto, com a <b>mesma chance</b></td></tr><tr><td><b>Sistemática</b></td><td>Um a cada <b>k</b>, com início sorteado</td></tr><tr><td><b>Estratificada</b></td><td>Sorteia <b>dentro de todos</b> os grupos</td></tr><tr><td><b>Conglo&shy;merados</b></td><td>Sorteia <b>alguns grupos</b> e pesquisa neles</td></tr></tbody></table></div>
+      <h4>A diferença que mais cai</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Estratos</b><small>faixas de renda</small>Iguais <b>por dentro</b> e diferentes entre si</div><div class="ce-am"><b>Conglomerados</b><small>quarteirões</small>Variados <b>por dentro</b>, como uma miniatura da população</div></div>`,
+      av: ['Estratificada sorteia em <b>todos</b> os grupos. Conglomerados sorteia <b>alguns</b> grupos.', '<b>Proporcional</b>: grupo com 20% da população tem 20% da amostra.', 'Na sistemática, o <b>início</b> é sorteado.'] },
     { t: '🙋 Amostragem não probabilística', ini: 'aqui não há sorteio. Quem pesquisa, ou o próprio entrevistado, decide quem entra.', h: `
-      <ul><li><b>Conveniência:</b> quem está mais <b>fácil</b> de alcançar.</li><li><b>Julgamento:</b> quem o pesquisador <b>considera</b> adequado.</li><li><b>Cotas:</b> imita as proporções da população, mas <b>sem sorteio</b>.</li><li><b>Voluntários:</b> quem se <b>oferece</b>.</li><li><b>Bola de neve:</b> um participante <b>indica</b> outro.</li></ul>
-      <p><b>Problema:</b> não se conhece a chance de cada um entrar. Por isso, não dá para medir o erro amostral <b>pelas regras de probabilidade</b>.</p>
-      <p><b>Cotas × estratificada:</b> as duas respeitam proporções. Só a estratificada <b>sorteia</b>.</p>` },
+      <div class="ce-cp"><div><b>Conveniência</b>Quem está mais <b>fácil</b> de alcançar</div><div><b>Julgamento</b>Quem o pesquisador <b>considera</b> adequado</div><div><b>Cotas</b>Imita as proporções da população, mas <b>sem sorteio</b></div><div><b>Voluntários</b>Quem se <b>oferece</b></div><div><b>Bola de neve</b>Um participante <b>indica</b> outro</div></div>`,
+      av: ['Não se conhece a chance de cada um entrar. Por isso, não dá para medir o erro amostral <b>pelas regras de probabilidade</b>.', '<b>Cotas</b> e <b>estratificada</b> respeitam proporções. Só a estratificada <b>sorteia</b>.', '<b>Conveniência</b> não é amostra aleatória simples.'] },
     { t: '🎯 Distribuição da média da amostra', ini: 'cada amostra dá uma média um pouco diferente. Essas médias também têm centro e dispersão.', h: `
-      <p>Para uma população com média μ e desvio σ, e amostra de tamanho n:</p>
-      <ul><li><b>Média das médias:</b> é a própria <b>μ</b>.</li><li><b>Variância da média:</b> σ² ÷ <b>n</b>.</li><li><b>Erro padrão:</b> σ ÷ <b>raiz de n</b>.</li></ul>
-      <p><b>Exemplo:</b> σ = 10 e n = 4. Erro padrão: 10 ÷ 2 = <b>5</b>.</p>
-      <p><b>Quer metade do erro padrão?</b> A amostra precisa ser <b>4 vezes</b> maior, por causa da raiz.</p>
-      <p><b>Para achar probabilidade:</b> calcule o Z usando o <b>erro padrão</b>, e não o desvio σ.</p>` },
+      <p>População com média μ e desvio σ, e amostra de tamanho n:</p>
+      <div class="ce-cp"><div class="ce-az"><b>Média das médias</b>A própria <b>μ</b></div><div class="ce-az"><b>Variância da média</b>σ² ÷ <b>n</b></div><div class="ce-vd"><b>Erro padrão</b>σ ÷ <b>raiz de n</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>σ = 10 e n = 4. Erro padrão: 10 ÷ 2 = <b>5</b>.</div>`,
+      av: ['Metade do erro padrão exige amostra <b>4 vezes</b> maior, por causa da raiz.', 'No Z da média da amostra, use o <b>erro padrão</b>, e não o desvio σ.', 'A média das médias <b>não depende</b> de n.'] },
     { t: '🍰 Proporção e população finita', ini: 'proporção é a fatia da amostra que tem uma característica, como 20% de notas com erro.', h: `
       <p>Se a proporção na população é p:</p>
-      <ul><li><b>Média</b> da proporção amostral: <b>p</b>.</li><li><b>Variância:</b> p × (1 − p) ÷ <b>n</b>.</li><li><b>Erro padrão:</b> raiz da variância.</li></ul>
-      <p><b>Exemplo:</b> p = 0,1 e n = 9. Variância: 0,1 × 0,9 ÷ 9 = 0,01. Erro padrão: <b>0,1</b>.</p>
-      <p><b>População finita, sem reposição:</b> multiplique a <b>variância</b> por (N − n) ÷ (N − 1).</p>
-      <p>Esse é o <b>fator de correção</b>. Para amostra maior que 1, ele é <b>menor que 1</b> e reduz a variância.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Média</b><b>p</b></div><div class="ce-az"><b>Variância</b>p × (1 − p) ÷ <b>n</b></div><div class="ce-vd"><b>Erro padrão</b>Raiz da variância</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>p = 0,1 e n = 9. Variância: 0,1 × 0,9 ÷ 9 = 0,01. Erro padrão: <b>0,1</b>.</div>
+      <div class="ce-cx ce-am"><b>População finita, sem reposição</b>Multiplique a <b>variância</b> por (N − n) ÷ (N − 1).</div>`,
+      av: ['O fator de correção multiplica a <b>variância</b>, e não o erro padrão.', 'Para amostra maior que 1, ele é <b>menor que 1</b> e reduz a variância.', 'Pediu <b>erro padrão</b>? Tire a raiz no fim.'] }
   ],
   bizus: ['Parâmetro é da população.', 'Estrato: todos os grupos. Conglomerado: alguns grupos.', 'Cotas não têm sorteio.', 'Metade do erro, quatro vezes a amostra.', 'Sem reposição: use o fator de correção.'],
   jogos: [

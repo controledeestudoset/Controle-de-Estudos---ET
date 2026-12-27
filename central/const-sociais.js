@@ -4,59 +4,38 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
 centralAdd({
   id: 'const-sociais', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 6º a 11, e Emenda Constitucional 141/2026 (nova jornada), conferidas no Planalto; reserva do possível e decisões do STF em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏥 Quais são os direitos sociais', ini: 'são os direitos que melhoram a vida das pessoas: escola, saúde, casa, trabalho.', h: `
-      <p><b>São doze no art. 6º:</b> educação, saúde, <b>alimentação</b>, trabalho, <b>moradia</b>, <b>transporte</b>, lazer, segurança, previdência social, proteção à maternidade, proteção à infância e assistência aos desamparados.</p>
-      <p><b>Incluídos depois de 1988:</b> moradia, alimentação e transporte.</p>
+      <div class="ce-cx ce-az"><b>São doze no art. 6º</b>Educação, saúde, <b>alimentação</b>, trabalho, <b>moradia</b>, <b>transporte</b>, lazer, segurança, previdência social, proteção à maternidade, proteção à infância e assistência aos desamparados.</div>
       <p><b>Renda básica familiar:</b> é direito do brasileiro em <b>vulnerabilidade social</b>, na forma da lei.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ideia</th><th>O que diz</th></tr></thead><tbody>
-      <tr><td><b>Reserva do possível</b></td><td>O Estado faz o que o <b>dinheiro</b> permite</td></tr>
-      <tr><td><b>Mínimo existencial</b></td><td>O <b>básico</b> para viver não pode faltar</td></tr>
-      <tr><td><b>Vedação ao retrocesso</b></td><td>Não se pode <b>acabar</b> com o que já foi conquistado</td></tr></tbody></table></div>
-      <p><b>Limite:</b> a falta de dinheiro <b>não</b> serve de desculpa para negar o <b>mínimo existencial</b>.</p>` },
+      <h4>Três ideias</h4>
+      <div class="ce-cp"><div><b>Reserva do possível</b>O Estado faz o que o <b>dinheiro</b> permite</div><div><b>Mínimo existencial</b>O <b>básico</b> para viver não pode faltar</div><div><b>Vedação ao retrocesso</b>Não se pode <b>acabar</b> com o que já foi conquistado</div></div>`,
+      av: ['<b>Moradia, alimentação e transporte</b> entraram depois de 1988.', 'A falta de dinheiro <b>não</b> serve de desculpa para negar o <b>mínimo existencial</b>.', 'A renda básica é para quem está em <b>vulnerabilidade</b>, na forma da lei.'] },
     { t: '⏰ Jornada e descanso (regra nova)', ini: 'a Constituição mudou em outubro de 2026. O trabalhador passa a trabalhar menos horas por semana.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Antes</th><th>Depois da EC 141/2026</th></tr></thead><tbody>
-      <tr><td><b>Por dia</b></td><td>8 horas</td><td><b>8 horas</b></td></tr>
-      <tr><td><b>Por semana</b></td><td>44 horas</td><td><b>40 horas</b></td></tr>
-      <tr><td><b>Descanso</b></td><td>1 dia</td><td><b>2 dias</b></td></tr></tbody></table></div>
-      <p><b>A mudança das horas é aos poucos:</b></p>
-      <ul><li><b>2 meses</b> depois da publicação (16/10/2026): até <b>42 horas</b>;</li><li><b>1 ano depois disso:</b> até <b>40 horas</b>.</li></ul>
-      <p><b>O salário não pode cair</b> por causa da redução.</p>
-      <p><b>Descanso:</b> <b>um</b> dos dois dias deve ser, de preferência, o <b>domingo</b>.</p>
-      <p><b>Turno ininterrupto de revezamento:</b> <b>6 horas</b>, salvo negociação coletiva.</p>
-      <p><b>Hora extra:</b> no mínimo <b>50%</b> a mais.</p>
-      <p><b>Cuidado:</b> questões antigas ainda trazem 44 horas.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Antes</th><th>Depois da EC 141/2026</th></tr></thead><tbody><tr><td><b>Por dia</b></td><td>8 horas</td><td><b>8 horas</b></td></tr><tr><td><b>Por semana</b></td><td>44 horas</td><td><b>40 horas</b></td></tr><tr><td><b>Descanso</b></td><td>1 dia</td><td><b>2 dias</b></td></tr></tbody></table></div>
+      <h4>A mudança das horas é aos poucos</h4>
+      <div class="ce-fx"><div><b>2 meses depois da publicação (16/10/2026)</b><span>até <b>42 horas</b></span></div><div class="ce-vd"><b>1 ano depois disso</b><span>até <b>40 horas</b></span></div></div>
+      <div class="ce-cp"><div><b>Revezamento ininterrupto</b><b>6 horas</b>, salvo negociação coletiva</div><div><b>Hora extra</b>No mínimo <b>50%</b> a mais</div></div>`,
+      av: ['Questões antigas ainda trazem <b>44 horas</b>.', 'O <b>salário não pode cair</b> por causa da redução.', '<b>Um</b> dos dois dias de descanso deve ser, <b>de preferência</b>, o domingo.'] },
     { t: '💼 Outros direitos do trabalhador', ini: 'o art. 7º tem uma lista grande. Estes são os que mais caem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Direito</th><th>Número</th></tr></thead><tbody>
-      <tr><td><b>Férias</b></td><td>Salário e mais <b>1/3</b></td></tr>
-      <tr><td><b>Licença à gestante</b></td><td><b>120 dias</b></td></tr>
-      <tr><td><b>Aviso prévio</b></td><td>Mínimo de <b>30 dias</b></td></tr>
-      <tr><td><b>Creche</b></td><td>Até <b>5 anos</b></td></tr>
-      <tr><td><b>Cobrar na Justiça</b></td><td><b>5 anos</b>, até <b>2 anos</b> após o fim do contrato</td></tr></tbody></table></div>
-      <p><b>Salário não pode diminuir,</b> salvo <b>acordo ou convenção coletiva</b>.</p>
-      <p><b>Salário mínimo:</b> é <b>nacional</b>, fixado em <b>lei</b>, e não pode servir de índice para outros valores.</p>
-      <p><b>Idade para trabalhar:</b></p>
-      <ul><li>a partir de <b>14</b>: só <b>aprendiz</b>;</li><li>a partir de <b>16</b>: trabalho comum;</li><li>a partir de <b>18</b>: também o <b>noturno, perigoso ou insalubre</b>.</li></ul>
-      <p><b>Doméstico</b> tem quase todos os direitos. Não tem, por exemplo, <b>piso salarial</b> proporcional ao trabalho nem <b>participação nos lucros</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Direito</th><th>Número</th></tr></thead><tbody><tr><td><b>Férias</b></td><td>Salário e mais <b>1/3</b></td></tr><tr><td><b>Licença à gestante</b></td><td><b>120 dias</b></td></tr><tr><td><b>Aviso prévio</b></td><td>Mínimo de <b>30 dias</b></td></tr><tr><td><b>Creche</b></td><td>Até <b>5 anos</b></td></tr><tr><td><b>Cobrar na Justiça</b></td><td><b>5 anos</b>, até <b>2 anos</b> após o fim do contrato</td></tr></tbody></table></div>
+      <h4>Idade para trabalhar</h4>
+      <div class="ce-fx"><div><b>A partir de 14</b><span>só <b>aprendiz</b></span></div><div><b>A partir de 16</b><span>trabalho comum</span></div><div><b>A partir de 18</b><span>também o <b>noturno, perigoso ou insalubre</b></span></div></div>
+      <p><b>Salário mínimo:</b> é <b>nacional</b>, fixado em <b>lei</b>, e não pode servir de índice para outros valores.</p>`,
+      av: ['<b>Salário</b> pode diminuir por <b>acordo ou convenção coletiva</b>.', 'Para cobrar: <b>5 anos</b>, mas até <b>2 anos</b> após o fim do contrato.', '<b>Doméstico</b> não tem, por exemplo, <b>piso salarial</b> proporcional nem <b>participação nos lucros</b>.'] },
     { t: '🤝 Sindicatos', ini: 'sindicato é o grupo que defende os trabalhadores de uma categoria. O Estado não manda nele.', h: `
-      <p><b>É livre criar sindicato.</b> Não precisa de autorização do Estado, só de <b>registro</b>.</p>
-      <p><b>Unicidade:</b> só pode haver <b>um</b> sindicato da categoria na mesma área. A área mínima é a de <b>um município</b>.</p>
-      <p><b>Ninguém é obrigado</b> a entrar nem a continuar.</p>
-      <p><b>Negociação coletiva:</b> o sindicato é <b>obrigatório</b>.</p>
-      <p><b>Estabilidade do dirigente:</b> do registro da <b>candidatura</b> até <b>1 ano</b> depois do mandato. Vale também para o <b>suplente</b>. Perde se cometer <b>falta grave</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Contribuição</th><th>Quem não é filiado paga?</th></tr></thead><tbody>
-      <tr><td><b>Confede&shy;rativa</b></td><td><b>Não</b></td></tr>
-      <tr><td><b>Assis&shy;tencial</b></td><td>Pode ser cobrado, com <b>direito de oposição</b> (STF)</td></tr></tbody></table></div>
-      <p><b>Aposentado filiado</b> pode votar e ser votado.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Liberdade</b>Criar sindicato não precisa de autorização, só de <b>registro</b></div><div class="ce-am"><b>Unicidade</b><b>Um</b> sindicato da categoria na mesma área, que tem no mínimo <b>um município</b></div><div class="ce-vd"><b>Filiação</b><b>Ninguém é obrigado</b> a entrar nem a continuar</div><div><b>Negociação coletiva</b>O sindicato é <b>obrigatório</b></div></div>
+      <p><b>Estabilidade do dirigente:</b> do registro da <b>candidatura</b> até <b>1 ano</b> depois do mandato. Perde se cometer <b>falta grave</b>.</p>
+      <h4>Quem não é filiado paga?</h4>
+      <div class="ce-cp"><div><b>Confederativa</b><b>Não</b></div><div><b>Assistencial</b>Pode ser cobrado, com <b>direito de oposição</b> (STF)</div></div>`,
+      av: ['Exige <b>registro</b>, e não autorização do Estado.', 'A estabilidade começa na <b>candidatura</b> e vale também para o <b>suplente</b>.', '<b>Aposentado filiado</b> pode votar e ser votado.'] },
     { t: '✊ Greve e representação', ini: 'greve é parar o trabalho para pedir algo. É um direito do trabalhador.', h: `
       <p><b>Quem decide</b> quando parar e por quê? Os <b>trabalhadores</b>.</p>
-      <p><b>Limites:</b> a lei define os <b>serviços essenciais</b>, e quem comete <b>abuso</b> é punido.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Eficácia da norma</th></tr></thead><tbody>
-      <tr><td>Trabalhador da <b>empresa privada</b></td><td><b>Contida</b>: já vale</td></tr>
-      <tr><td><b>Servidor</b> público</td><td><b>Limitada</b>: depende de lei</td></tr>
-      <tr><td><b>Militar</b></td><td><b>Proibida</b></td></tr></tbody></table></div>
-      <p><b>Enquanto a lei do servidor não vem,</b> o STF manda usar a lei da iniciativa privada, no que couber.</p>
-      <p><b>Empresa com mais de 200 empregados:</b> eles elegem <b>um</b> representante para falar com o patrão.</p>` }
+      <div class="ce-cp"><div class="ce-vd"><b>Empresa privada</b>Norma <b>contida</b>: já vale</div><div class="ce-am"><b>Servidor público</b>Norma <b>limitada</b>: depende de lei</div><div class="ce-vm"><b>Militar</b><b>Proibida</b></div></div>
+      <div class="ce-cx ce-az"><b>Enquanto a lei do servidor não vem</b>O STF manda usar a lei da iniciativa privada, no que couber.</div>
+      <p><b>Limites:</b> a lei define os <b>serviços essenciais</b>, e quem comete <b>abuso</b> é punido.</p>`,
+      av: ['O servidor civil <b>pode</b> fazer greve, mesmo sem a lei própria.', 'Quem define a oportunidade são os <b>trabalhadores</b>, e não o sindicato patronal nem o Estado.', 'Representante eleito só em empresa com <b>mais de 200</b> empregados.'] }
   ],
   bizus: ['Mínimo existencial não espera o orçamento.', '40 horas por semana (com transição) e 2 dias de descanso.', 'Aprendiz 14, comum 16, perigoso 18.', 'Sindicato: um por categoria em cada base.', 'Mais de 200 empregados: um representante.'],
   jogos: [

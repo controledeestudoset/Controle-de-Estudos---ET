@@ -4,46 +4,31 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm'
 centralAdd({
   id: 'civil-negocio', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 104 a 184',
+  novo: 1,
   resumo: [
     { t: '📝 Validade do negócio', ini: 'negócio jurídico é um acordo de vontade que cria efeitos, como um contrato. Para valer, precisa de quem pode fazer, de algo permitido e da forma certa.', h: `
-      <p><b>Requisitos de validade:</b></p>
-      <ul><li><b>agente</b> capaz;</li><li><b>objeto</b> lícito, possível, determinado ou <b>determinável</b>;</li><li><b>forma</b> prescrita ou não proibida em lei.</li></ul>
-      <p><b>A regra é a forma livre.</b> Forma especial, só quando a lei exigir.</p>
-      <p><b>Escritura pública:</b> em regra, é essencial para direitos reais sobre imóveis de valor <b>superior a 30 salários mínimos</b>.</p>
-      <p><b>Silêncio</b> vale como aceitação só quando os <b>usos ou as circunstâncias</b> autorizarem e não for necessária declaração expressa.</p>` },
+      <h4>Requisitos de validade</h4>
+      <div class="ce-pa"><div><b>Agente</b> capaz</div><div><b>Objeto</b> lícito, possível, determinado ou <b>determinável</b></div><div><b>Forma</b> prescrita ou não proibida em lei</div></div>
+      <div class="ce-cx ce-az"><b>A regra é a forma livre</b>Forma especial, só quando a lei exigir.</div>
+      <div class="ce-cx ce-am"><b>Escritura pública</b>Em regra, é essencial para direitos reais sobre imóveis de valor <b>superior a 30 salários mínimos</b>.</div>`,
+      av: ['O objeto pode ser <b>determinável</b>: não precisa estar determinado desde já.', '<b>Silêncio</b> só vale como aceitação quando os <b>usos ou as circunstâncias</b> autorizarem e não for necessária declaração expressa.', 'Imóvel de até 30 salários mínimos não exige escritura <b>pública</b>, em regra.'] },
     { t: '⏳ Condição, termo e encargo', ini: 'são cláusulas que mexem no efeito do negócio. A condição depende de algo que pode não acontecer. O termo é uma data. O encargo é uma tarefa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Cláusula</th><th>Evento</th><th>Efeito</th></tr></thead><tbody>
-      <tr><td><b>Condição suspensiva</b></td><td>Futuro e <b>incerto</b></td><td>O direito só nasce se ocorrer</td></tr>
-      <tr><td><b>Condição resolutiva</b></td><td>Futuro e <b>incerto</b></td><td>O direito já vale e acaba se ocorrer</td></tr>
-      <tr><td><b>Termo inicial</b></td><td>Futuro e <b>certo</b></td><td>Suspende o exercício, não a aquisição</td></tr>
-      <tr><td><b>Encargo</b></td><td>Tarefa imposta</td><td>Em regra, <b>não</b> suspende nada</td></tr></tbody></table></div>
-      <p><b>Exceção do encargo:</b> suspende se for imposto <b>expressamente</b> como condição suspensiva.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>Condição suspensiva</b>Futuro e <b>incerto</b>. O direito só nasce <b>se ocorrer</b>.</div><div class="ce-vm"><b>Condição resolutiva</b>Futuro e <b>incerto</b>. O direito já vale e <b>acaba</b> se ocorrer.</div><div class="ce-az"><b>Termo inicial</b>Futuro e <b>certo</b>. Suspende o exercício, não a aquisição.</div><div><b>Encargo</b>Tarefa imposta. Em regra, <b>não</b> suspende nada.</div></div>
+      <div class="ce-cx ce-az"><b>Condição ou termo?</b><b>Se</b> passar na prova: condição. <b>Quando</b> chegar dezembro: termo.</div>`,
+      av: ['<b>Condição</b> é incerta. <b>Termo</b> é certo.', 'O termo inicial suspende o <b>exercício</b>, e não a <b>aquisição</b> do direito.', 'O encargo só suspende se for imposto <b>expressamente</b> como condição suspensiva.'] },
     { t: '🎭 Defeitos do negócio', ini: 'aqui a vontade nasceu torta. A pessoa se enganou, foi enganada, foi ameaçada ou estava em aperto. O negócio existe, mas pode ser anulado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Defeito</th><th>Palavra-chave</th></tr></thead><tbody>
-      <tr><td><b>Erro</b></td><td>Enganou-se <b>sozinho</b>, em ponto substancial</td></tr>
-      <tr><td><b>Dolo</b></td><td><b>Foi enganado</b> por alguém</td></tr>
-      <tr><td><b>Coação</b></td><td>Fundado temor de dano <b>iminente e considerável</b></td></tr>
-      <tr><td><b>Estado de perigo</b></td><td><b>Salvar-se</b> ou salvar a família de grave dano <b>conhecido</b> pela outra parte</td></tr>
-      <tr><td><b>Lesão</b></td><td>Premente <b>necessidade ou inexperiência</b>, com prestação desproporcional</td></tr>
-      <tr><td><b>Fraude contra credores</b></td><td>Devedor insolvente esvazia o patrimônio</td></tr></tbody></table></div>
-      <ul><li><b>Dolo acidental</b> não anula: gera só perdas e danos.</li>
-      <li><b>Não é coação:</b> ameaça de exercício normal de um direito e simples temor reverencial.</li>
-      <li>A lesão <b>não</b> exige que a outra parte saiba da necessidade.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Defeito</th><th>Palavra-chave</th></tr></thead><tbody><tr><td><b>Erro</b></td><td>Enganou-se <b>sozinho</b>, em ponto substancial</td></tr><tr><td><b>Dolo</b></td><td><b>Foi enganado</b> por alguém</td></tr><tr><td><b>Coação</b></td><td>Fundado temor de dano <b>iminente e considerável</b></td></tr><tr><td><b>Estado de perigo</b></td><td><b>Salvar-se</b> ou salvar a família de grave dano <b>conhecido</b> pela outra parte</td></tr><tr><td><b>Lesão</b></td><td>Premente <b>necessidade ou inexperiência</b>, com prestação desproporcional</td></tr><tr><td><b>Fraude contra credores</b></td><td>Devedor insolvente esvazia o patrimônio</td></tr></tbody></table></div>`,
+      av: ['<b>Dolo acidental</b> não anula: gera só perdas e danos.', 'Não é coação a ameaça de <b>exercício normal de um direito</b> nem o simples <b>temor reverencial</b>.', 'A <b>lesão</b> não exige que a outra parte saiba da necessidade. O <b>estado de perigo</b>, sim.'] },
     { t: '🚫 Nulo × anulável', ini: 'o nulo é tão grave que não tem conserto. O anulável tem defeito menor: as partes podem confirmar, e o prazo para reclamar acaba.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Nulo</th><th>Anulável</th></tr></thead><tbody>
-      <tr><td><b>Incapaz</b></td><td>Absolutamente</td><td>Relativamente</td></tr>
-      <tr><td><b>Causa típica</b></td><td>Objeto ilícito, forma desrespeitada, <b>simulação</b></td><td>Erro, dolo, coação, perigo, lesão, fraude contra credores</td></tr>
-      <tr><td><b>Quem alega</b></td><td>Qualquer interessado e o MP</td><td>Só os interessados</td></tr>
-      <tr><td><b>Juiz de ofício</b></td><td><b>Sim</b></td><td><b>Não</b></td></tr>
-      <tr><td><b>Confirmação</b></td><td>Não admite</td><td>Admite</td></tr>
-      <tr><td><b>Tempo</b></td><td>Não convalesce</td><td>Tem prazo de decadência</td></tr></tbody></table></div>
-      <p><b>Conversão:</b> o nulo pode subsistir como <b>outro</b> negócio, se tiver os requisitos deste e as partes o teriam querido.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Nulo</th><th>Anulável</th></tr></thead><tbody><tr><td><b>Incapaz</b></td><td>Absolutamente</td><td>Relativamente</td></tr><tr><td><b>Causa típica</b></td><td>Objeto ilícito, forma desrespeitada, <b>simulação</b></td><td>Erro, dolo, coação, perigo, lesão, fraude contra credores</td></tr><tr><td><b>Quem alega</b></td><td>Qualquer interessado e o MP</td><td>Só os interessados</td></tr><tr><td><b>Juiz de ofício</b></td><td><b>Sim</b></td><td><b>Não</b></td></tr><tr><td><b>Confirmação</b></td><td>Não admite</td><td>Admite</td></tr><tr><td><b>Tempo</b></td><td>Não convalesce</td><td>Tem prazo de decadência</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Conversão</b>O nulo pode subsistir como <b>outro</b> negócio, se tiver os requisitos deste e as partes o teriam querido.</div>`,
+      av: ['<b>Simulação</b> torna <b>nulo</b>, e não anulável.', 'Nulo: o juiz reconhece <b>de ofício</b>. Anulável: só se o interessado pedir.', 'Só o <b>anulável</b> se confirma.'] },
     { t: '📅 Simulação e prazos', ini: 'simular é fingir: o papel diz uma coisa e a verdade é outra. E, para anular um negócio, há prazo para agir.', h: `
-      <p><b>Simulação torna nulo</b> o negócio aparente. Mas <b>subsiste o que se dissimulou</b>, se válido na substância e na forma.</p>
-      <p><b>Prazo para anular: 4 anos</b>, contados:</p>
-      <ul><li><b>coação:</b> do dia em que ela <b>cessar</b>;</li><li><b>erro, dolo, fraude contra credores, estado de perigo e lesão:</b> do dia do <b>negócio</b>;</li><li><b>atos de incapazes:</b> do dia em que cessar a incapacidade.</li></ul>
-      <p><b>Lei diz “anulável” e não dá prazo?</b> São <b>2 anos</b> da conclusão do ato.</p>
-      <p><b>Efeito da anulação:</b> as partes voltam ao estado anterior ou são indenizadas.</p>` }
+      <div class="ce-cx ce-vm"><b>Simulação</b>Torna <b>nulo</b> o negócio aparente. Mas <b>subsiste o que se dissimulou</b>, se válido na substância e na forma.</div>
+      <h4>Prazo para anular: <b>4 anos</b>, contados</h4>
+      <div class="ce-cp"><div><b>Coação</b>Do dia em que ela <b>cessar</b></div><div><b>Erro, dolo, fraude contra credores, estado de perigo e lesão</b>Do dia do <b>negócio</b></div><div><b>Atos de incapazes</b>Do dia em que cessar a <b>incapacidade</b></div></div>
+      <p><b>Efeito da anulação:</b> as partes voltam ao estado anterior ou são indenizadas.</p>`,
+      av: ['Lei diz “anulável” e não dá prazo? São <b>2 anos</b> da conclusão do ato.', 'Só na <b>coação</b> e na <b>incapacidade</b> se espera cessar.', 'O negócio <b>escondido</b> pode valer, mesmo com o aparente nulo.'] }
   ],
   bizus: ['Agente, objeto e forma: faltou um, não vale.', 'Condição é talvez; termo é quando.', 'Perigo é para SALVAR; lesão é necessidade ou inexperiência.', 'Simulou, é NULO. Os outros vícios, anulável.', 'Coação conta de quando CESSA; os demais, do negócio.'],
   jogos: [

@@ -4,52 +4,36 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-fiscalizacao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 31 e 70 a 75 (com a EC 139/2026), conferidos no Planalto; decisões do STF em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🔎 O que se fiscaliza', ini: 'o dinheiro é do povo. Por isso, alguém precisa conferir como ele é gasto.', h: `
-      <p><b>Dois controles ao mesmo tempo:</b></p>
-      <ul><li><b>externo:</b> do <b>Congresso Nacional</b>, com o auxílio do <b>TCU</b>;</li><li><b>interno:</b> de <b>cada Poder</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Olha o quê</th><th>Com que critério</th></tr></thead><tbody>
-      <tr><td>Contábil, financeiro, orçamen&shy;tário, <b>opera&shy;cional</b> e patrimonial</td><td><b>Legalidade</b>, <b>legitimidade</b> e <b>econo&shy;micidade</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Externo</b>Do <b>Congresso Nacional</b>, com o auxílio do <b>TCU</b></div><div class="ce-vd"><b>Interno</b>De <b>cada Poder</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Olha o quê</th><th>Com que critério</th></tr></thead><tbody><tr><td>Contábil, financeiro, orçamen&shy;tário, <b>opera&shy;cional</b> e patrimonial</td><td><b>Legalidade</b>, <b>legitimidade</b> e <b>econo&shy;micidade</b></td></tr></tbody></table></div>
       <p><b>Também olha:</b> aplicação das <b>subvenções</b> (ajudas em dinheiro) e <b>renúncia de receitas</b>.</p>
-      <p><b>Quem presta contas?</b> <b>Qualquer pessoa</b>, física ou jurídica, <b>pública ou privada</b>, que cuide de dinheiro público.</p>
-      <p><b>Economicidade</b> é a melhor relação entre <b>custo e benefício</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Quem presta contas?</b><b>Qualquer pessoa</b>, física ou jurídica, <b>pública ou privada</b>, que cuide de dinheiro público.</div>`,
+      av: ['O titular do controle externo é o <b>Congresso</b>, e não o TCU.', 'O controle vai além da <b>legalidade</b>: olha legitimidade e economicidade.', '<b>Economicidade</b> é a relação entre <b>custo e benefício</b>, e não só o menor preço.'] },
     { t: '🧮 O que o TCU faz', ini: 'o tribunal de contas ajuda o Congresso, mas tem poderes próprios.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Verbo</th><th>O que</th></tr></thead><tbody>
-      <tr><td><b>Aprecia</b></td><td>Contas do <b>presidente</b>: parecer em <b>60 dias</b></td></tr>
-      <tr><td><b>Julga</b></td><td>Contas dos <b>administradores</b> e de quem causar <b>prejuízo</b></td></tr>
-      <tr><td><b>Registra</b></td><td>Admissão de pessoal e <b>aposen&shy;tadoria</b></td></tr>
-      <tr><td><b>Fiscaliza</b></td><td>Repasse da União por <b>convênio</b></td></tr></tbody></table></div>
-      <p><b>O TCU não julga o presidente.</b> Quem julga as contas dele é o <b>Congresso</b>.</p>
-      <p><b>Não precisa de registro:</b> a nomeação para <b>cargo em comissão</b>.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Aprecia</b>Contas do <b>presidente</b>: parecer em <b>60 dias</b></div><div class="ce-vm"><b>Julga</b>Contas dos <b>administradores</b> e de quem causar <b>prejuízo</b></div><div class="ce-vd"><b>Registra</b>Admissão de pessoal e <b>aposentadoria</b></div><div><b>Fiscaliza</b>Repasse da União por <b>convênio</b></div></div>
       <p><b>Auditoria:</b> o TCU pode fazer por <b>conta própria</b>, em qualquer dos três Poderes. Câmara, Senado e comissões também podem pedir.</p>
-      <p><b>Relatório ao Congresso:</b> a cada <b>trimestre</b> e a cada <b>ano</b>.</p>` },
+      <p><b>Relatório ao Congresso:</b> a cada <b>trimestre</b> e a cada <b>ano</b>.</p>`,
+      av: ['<b>O TCU não julga o presidente</b>: só dá parecer. Quem julga é o <b>Congresso</b>.', 'Não precisa de registro a nomeação para <b>cargo em comissão</b>.', 'O TCU audita por conta própria, sem esperar <b>pedido</b>.'] },
     { t: '⛔ Ato, contrato e multa', ini: 'o que acontece quando o TCU acha um erro? Depende do que está errado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Ato</th><th>Contrato</th></tr></thead><tbody>
-      <tr><td><b>1º passo</b></td><td>TCU dá <b>prazo</b> para corrigir</td><td>TCU dá <b>prazo</b> para corrigir</td></tr>
-      <tr><td><b>Quem susta</b></td><td><b>TCU</b></td><td><b>Congresso</b></td></tr>
-      <tr><td><b>Depois</b></td><td>Avisa a Câmara e o Senado</td><td><b>90 dias</b> sem medida: o TCU decide</td></tr></tbody></table></div>
-      <p><b>Multa:</b> o TCU aplica as punições da <b>lei</b>, entre elas a multa <b>proporcional ao dano</b>.</p>
-      <p><b>Título executivo:</b> a decisão com <b>débito ou multa</b> já pode ser cobrada na Justiça.</p>
-      <p><b>Quem cobra?</b> Não é o próprio tribunal: ele <b>não executa</b> suas decisões (STF).</p>
-      <p><b>Aposentadoria:</b> o tribunal tem <b>5 anos</b>, desde a chegada do processo, para analisar (STF).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Ato irregular</b>TCU dá <b>prazo</b> → o próprio <b>TCU</b> susta → avisa a Câmara e o Senado</div><div class="ce-am"><b>Contrato irregular</b>TCU dá <b>prazo</b> → o <b>Congresso</b> susta → <b>90 dias</b> sem medida: o TCU decide</div></div>
+      <ul><li><b>Multa:</b> o TCU aplica as punições da <b>lei</b>, entre elas a multa <b>proporcional ao dano</b>.</li><li><b>Título executivo:</b> a decisão com <b>débito ou multa</b> já pode ser cobrada na Justiça.</li><li><b>Aposentadoria:</b> o tribunal tem <b>5 anos</b>, desde a chegada do processo, para analisar (STF).</li></ul>`,
+      av: ['<b>Ato</b>: TCU susta. <b>Contrato</b>: Congresso. É a troca mais cobrada.', 'O tribunal <b>não executa</b> suas próprias decisões (STF).', 'No contrato, o TCU só decide depois de <b>90 dias</b> sem medida.'] },
     { t: '👩‍⚖️ Composição', ini: 'o TCU tem ministros, e os tribunais dos estados têm conselheiros.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>TCU</th><th>Tribunal do estado</th></tr></thead><tbody>
-      <tr><td><b>Membros</b></td><td><b>9</b> ministros</td><td><b>7</b> conselheiros</td></tr>
-      <tr><td><b>Garantias</b></td><td>De ministro do <b>STJ</b></td><td>Simetria</td></tr></tbody></table></div>
-      <p><b>Quem escolhe os 9?</b></p>
-      <ul><li><b>2/3 (seis):</b> Congresso Nacional;</li><li><b>1/3 (três):</b> presidente da República, com aprovação do <b>Senado</b>. Dois deles vêm, em rodízio, dos <b>auditores</b> e do <b>Ministério Público</b> junto ao tribunal.</li></ul>
-      <p><b>Requisitos:</b></p>
-      <ul><li>brasileiro, com <b>mais de 35 e menos de 70</b> anos;</li><li>idoneidade e <b>reputação ilibada</b>;</li><li>conhecimento notório e <b>mais de 10 anos</b> de atividade na área.</li></ul>
-      <p><b>Novo (EC 139/2026):</b> os tribunais de contas são <b>permanentes</b> e essenciais ao controle externo. É proibido <b>extinguir</b> os que existem e <b>criar</b> outros.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>TCU</th><th>Tribunal do estado</th></tr></thead><tbody><tr><td><b>Membros</b></td><td><b>9</b> ministros</td><td><b>7</b> conselheiros</td></tr><tr><td><b>Garantias</b></td><td>De ministro do <b>STJ</b></td><td>Simetria</td></tr></tbody></table></div>
+      <h4>Quem escolhe os 9</h4>
+      <div class="ce-cp"><div><b>2/3 (seis)</b><b>Congresso Nacional</b></div><div><b>1/3 (três)</b><b>Presidente da República</b>, com aprovação do <b>Senado</b>. Dois vêm, em rodízio, dos <b>auditores</b> e do <b>Ministério Público</b> junto ao tribunal.</div></div>
+      <div class="ce-cx ce-az"><b>Requisitos</b><ul><li>Brasileiro, com <b>mais de 35 e menos de 70</b> anos</li><li>Idoneidade e <b>reputação ilibada</b></li><li>Conhecimento notório e <b>mais de 10 anos</b> de atividade na área</li></ul></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 139/2026</b>Os tribunais de contas são <b>permanentes</b> e essenciais ao controle externo. É proibido <b>extinguir</b> os que existem e <b>criar</b> outros.</div>`,
+      av: ['As garantias são de ministro do <b>STJ</b>, e não do STF.', 'O Congresso escolhe a <b>maioria</b>: seis de nove.', 'TCU tem <b>9</b> ministros. Tribunal do estado, <b>7</b> conselheiros.'] },
     { t: '🏘️ Controle interno, município e povo', ini: 'cada Poder também vigia a si mesmo. E o cidadão pode ajudar.', h: `
       <p><b>Controle interno serve para:</b> avaliar as <b>metas do PPA</b>, comprovar a legalidade, vigiar as operações de <b>crédito</b> e <b>apoiar</b> o controle externo.</p>
-      <p><b>Achou erro e não avisou o TCU?</b> O responsável responde <b>junto</b> (responsabilidade solidária).</p>
-      <p><b>Quem pode denunciar ao TCU:</b> <b>cidadão, partido, associação ou sindicato</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>No município</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Controle externo</b></td><td><b>Câmara Municipal</b>, com auxílio do tribunal</td></tr>
-      <tr><td><b>Parecer</b> das contas do prefeito</td><td>Só cai por <b>2/3</b> dos vereadores</td></tr>
-      <tr><td><b>Contas</b> à mostra</td><td><b>60 dias</b> por ano, para qualquer contribuinte</td></tr></tbody></table></div>
-      <p><b>Tribunal do município</b> não pode ser criado. Os que já existiam <b>continuam</b>.</p>` }
+      <div class="ce-cx ce-vm"><b>Achou erro e não avisou o TCU?</b>O responsável responde <b>junto</b> (responsabilidade solidária).</div>
+      <h4>No município</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>No município</th><th>Regra</th></tr></thead><tbody><tr><td><b>Controle externo</b></td><td><b>Câmara Municipal</b>, com auxílio do tribunal</td></tr><tr><td><b>Parecer</b> das contas do prefeito</td><td>Só cai por <b>2/3</b> dos vereadores</td></tr><tr><td><b>Contas</b> à mostra</td><td><b>60 dias</b> por ano, para qualquer contribuinte</td></tr></tbody></table></div>`,
+      av: ['O parecer sobre o <b>prefeito</b> só cai por <b>2/3</b> dos vereadores.', 'Tribunal do município <b>não pode ser criado</b>. Os que já existiam <b>continuam</b>.', 'Podem denunciar ao TCU: <b>cidadão, partido, associação ou sindicato</b>.'] }
   ],
   bizus: ['Legalidade, legitimidade e economicidade.', 'Do presidente, o TCU aprecia; dos demais, julga.', 'Ato: susta o TCU. Contrato: susta o Congresso.', 'TCU 9, tribunal do estado 7.', 'O parecer do prefeito só cai por 2/3.'],
   jogos: [

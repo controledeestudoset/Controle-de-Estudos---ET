@@ -2,49 +2,33 @@
 centralAdd({
   id: 'eco-consumidor', revisado: '2026-12-27',
   fontes: 'Teoria do consumidor em resumo nosso, conferida em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '💰 Restrição orçamentária', ini: 'o dinheiro é limitado. A restrição orçamentária mostra tudo o que dá para comprar com ele.', h: `
-      <p><b>preço 1 × quantidade 1 + preço 2 × quantidade 2 = renda</b></p>
-      <p><b>Exemplo:</b> renda 60, lanche a 10 e suco a 5. Só lanches: <b>6</b>. Só sucos: <b>12</b>. Ou uma mistura.</p>
-      <p><b>Inclinação da reta</b>, sem o sinal: preço 1 ÷ preço 2, com o bem 1 no eixo horizontal. No exemplo, 10 ÷ 5 = <b>2</b>: um lanche custa 2 sucos.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>O que muda</th><th>A reta</th></tr></thead><tbody>
-      <tr><td><b>Renda</b></td><td>Desloca-se <b>em paralelo</b></td></tr>
-      <tr><td>Preço de <b>um</b> bem</td><td><b>Gira</b></td></tr>
-      <tr><td>Preços e renda, na <b>mesma proporção</b></td><td><b>Não muda</b></td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>🧮 preço 1 × quantidade 1 + preço 2 × quantidade 2 = renda</b>Renda 60, lanche a 10 e suco a 5. Só lanches: <b>6</b>. Só sucos: <b>12</b>. Inclinação: 10 ÷ 5 = <b>2</b>, ou seja, um lanche custa 2 sucos.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>O que muda</th><th>A reta</th></tr></thead><tbody><tr><td><b>Renda</b></td><td>Desloca-se <b>em paralelo</b></td></tr><tr><td>Preço de <b>um</b> bem</td><td><b>Gira</b></td></tr><tr><td>Preços e renda, na <b>mesma proporção</b></td><td><b>Não muda</b></td></tr></tbody></table></div>`,
+      av: ['A inclinação, sem o sinal, é <b>preço 1 ÷ preço 2</b>, com o bem 1 no eixo horizontal.', 'Mudou a <b>renda</b>? Paralela. Mudou <b>um</b> preço? Gira.', 'Preços e renda na <b>mesma proporção</b>: a reta não muda.'] },
     { t: '❤️ Preferências e curvas de indiferença', ini: 'uma curva de indiferença junta combinações que agradam do mesmo jeito. Para a pessoa, tanto faz.', h: `
       <p><b>Curva de indiferença:</b> cestas com a <b>mesma satisfação</b>.</p>
       <ul><li>Mais <b>longe da origem</b>: satisfação maior.</li><li>Elas <b>não se cruzam</b>.</li><li>Em geral, <b>descem</b> e são curvas para dentro (convexas).</li></ul>
-      <p><b>Taxa marginal de substituição (TMS):</b> quanto a pessoa aceita <b>abrir mão</b> de um bem para ter mais uma unidade do outro, sem ganhar nem perder satisfação.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bens</th><th>Curva</th></tr></thead><tbody>
-      <tr><td><b>Substitutos</b> perfeitos</td><td><b>Reta</b>: a troca é constante</td></tr>
-      <tr><td><b>Comple&shy;mentares</b> perfeitos</td><td>Forma de <b>L</b>, como pé direito e pé esquerdo do sapato</td></tr></tbody></table></div>
-      <p><b>Premissas:</b> sabe comparar as cestas (completude), é coerente (transitividade) e prefere <b>mais a menos</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Taxa marginal de substituição (TMS)</b>Quanto a pessoa aceita <b>abrir mão</b> de um bem para ter mais uma unidade do outro, sem ganhar nem perder satisfação.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bens</th><th>Curva</th></tr></thead><tbody><tr><td><b>Substitutos</b> perfeitos</td><td><b>Reta</b>: a troca é constante</td></tr><tr><td><b>Comple&shy;mentares</b> perfeitos</td><td>Forma de <b>L</b>, como pé direito e pé esquerdo do sapato</td></tr></tbody></table></div>`,
+      av: ['Substitutos perfeitos: <b>reta</b>. Complementares perfeitos: <b>L</b>.', 'Duas curvas de indiferença <b>nunca</b> se cruzam.', 'Premissas: <b>completude</b> (compara as cestas), <b>transitividade</b> (é coerente) e prefere <b>mais a menos</b>.'] },
     { t: '😋 Utilidade', ini: 'utilidade é o nome da satisfação que o consumo traz.', h: `
-      <ul><li><b>Total:</b> toda a satisfação somada.</li><li><b>Marginal:</b> o que a <b>última unidade</b> acrescentou.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fatias de bolo</th><th>Total</th><th>Marginal</th></tr></thead><tbody>
-      <tr><td>1</td><td>8</td><td>8</td></tr>
-      <tr><td>2</td><td>13</td><td><b>5</b></td></tr>
-      <tr><td>3</td><td>13</td><td><b>0</b></td></tr></tbody></table></div>
-      <p><b>Utilidade marginal decrescente:</b> cada unidade a mais agrada <b>menos</b> que a anterior.</p>
-      <p><b>Total máxima:</b> quando a marginal chega a <b>zero</b>.</p>
-      <p><b>Cardinal × ordinal:</b> a cardinal dá um <b>número</b> à satisfação; a ordinal só a põe em <b>ordem</b>. As curvas de indiferença bastam-se com a ordem.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Total</b>Toda a satisfação <b>somada</b></div><div class="ce-am"><b>Marginal</b>O que a <b>última unidade</b> acrescentou</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fatias de bolo</th><th>Total</th><th>Marginal</th></tr></thead><tbody><tr><td>1</td><td>8</td><td>8</td></tr><tr><td>2</td><td>13</td><td><b>5</b></td></tr><tr><td>3</td><td>13</td><td><b>0</b></td></tr></tbody></table></div>`,
+      av: ['A total é <b>máxima</b> quando a marginal chega a <b>zero</b>.', '<b>Marginal decrescente</b> não quer dizer total caindo: a total ainda sobe, só que menos.', '<b>Cardinal</b> dá um número. <b>Ordinal</b> só ordena, e isso basta às curvas de indiferença.'] },
     { t: '🎯 A melhor escolha', ini: 'a pessoa quer a maior satisfação possível, mas sem passar da renda.', h: `
-      <p><b>No gráfico:</b> é o ponto em que a reta do orçamento <b>encosta</b> na curva de indiferença mais alta possível.</p>
-      <p><b>Condição, na escolha comum, com os dois bens:</b></p>
-      <ul><li>TMS = <b>preço 1 ÷ preço 2</b>;</li><li>utilidade marginal por real <b>igual</b> nos dois bens.</li></ul>
-      <p><b>Se um bem rende mais por real,</b> compre <b>mais dele</b>.</p>
-      <p><b>Cobb-Douglas:</b> utilidade como x<sup>a</sup> × y<sup>b</sup>. A fatia da renda gasta em x é <b>a ÷ (a + b)</b>.</p>
-      <p><b>Exemplo:</b> utilidade x × y³ e renda 80. Em x: 1/4 de 80 = <b>20</b>. Em y: <b>60</b>.</p>
-      <p><b>Exceção:</b> com substitutos perfeitos, pode valer a pena comprar <b>só um</b> dos bens. É a solução de canto.</p>` },
+      <div class="ce-cx ce-az"><b>No gráfico</b>A reta do orçamento <b>encosta</b> na curva de indiferença mais alta possível.</div>
+      <h4>Condição, na escolha comum, com os dois bens</h4>
+      <ul><li>TMS = <b>preço 1 ÷ preço 2</b>.</li><li>Utilidade marginal por real <b>igual</b> nos dois bens.</li></ul>
+      <div class="ce-cx ce-vd"><b>🧮 Cobb-Douglas: x<sup>a</sup> × y<sup>b</sup></b>A fatia da renda gasta em x é <b>a ÷ (a + b)</b>. Com x × y³ e renda 80: em x, 1/4 de 80 = <b>20</b>. Em y, <b>60</b>.</div>`,
+      av: ['Um bem rende mais por real? Compre <b>mais dele</b>.', 'Iguala-se a utilidade <b>por real</b>, e não a utilidade pura.', 'Com substitutos perfeitos, pode valer a pena comprar <b>só um</b> dos bens: é a solução de canto.'] },
     { t: '🔀 Efeitos substituição e renda', ini: 'quando um preço cai, acontecem duas coisas: o bem fica barato perto dos outros, e o dinheiro rende mais.', h: `
-      <ul><li><b>Efeito substituição:</b> troca pelo bem que ficou <b>relativamente mais barato</b>.</li><li><b>Efeito renda:</b> mudança do <b>poder de compra</b>.</li></ul>
-      <p><b>Quando o preço cai, o consumo do bem:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Substi&shy;tuição</th><th>Renda</th><th>Total</th></tr></thead><tbody>
-      <tr><td><b>Normal</b></td><td>Sobe</td><td>Sobe</td><td><b>Sobe</b></td></tr>
-      <tr><td><b>Inferior</b> comum</td><td>Sobe</td><td>Cai pouco</td><td><b>Sobe</b></td></tr>
-      <tr><td><b>Giffen</b></td><td>Sobe</td><td>Cai <b>muito</b></td><td><b>Cai</b></td></tr></tbody></table></div>
-      <p><b>Giffen:</b> é um bem inferior em que o efeito renda <b>vence</b>. Preço e consumo andam <b>juntos</b>. Todo Giffen é inferior, mas nem todo inferior é Giffen.</p>
-      <p><b>Curva de Engel:</b> liga a <b>renda</b> à quantidade consumida. Sobe no bem normal e desce no inferior.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Efeito substituição</b>Troca pelo bem <b>relativamente mais barato</b></div><div class="ce-am"><b>Efeito renda</b>Mudança do <b>poder de compra</b></div></div>
+      <h4>Quando o preço cai, o consumo do bem</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Substi&shy;tuição</th><th>Renda</th><th>Total</th></tr></thead><tbody><tr><td><b>Normal</b></td><td>Sobe</td><td>Sobe</td><td><b>Sobe</b></td></tr><tr><td><b>Inferior</b> comum</td><td>Sobe</td><td>Cai pouco</td><td><b>Sobe</b></td></tr><tr><td><b>Giffen</b></td><td>Sobe</td><td>Cai <b>muito</b></td><td><b>Cai</b></td></tr></tbody></table></div>`,
+      av: ['<b>Giffen</b>: preço e consumo andam <b>juntos</b>, porque o efeito renda vence.', 'Todo Giffen é inferior, mas <b>nem todo inferior é Giffen</b>.', '<b>Curva de Engel</b> liga a <b>renda</b> à quantidade, e não o preço.'] }
   ],
   bizus: ['Renda desloca; preço de um bem gira.', 'Curvas de indiferença nunca se cruzam.', 'Total no máximo, marginal no zero.', 'No ótimo, cada real rende igual.', 'Giffen: preço e consumo andam juntos.'],
   jogos: [

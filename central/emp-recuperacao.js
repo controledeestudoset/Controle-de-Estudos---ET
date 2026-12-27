@@ -4,45 +4,33 @@ const LF = 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.
 centralAdd({
   id: 'emp-recuperacao', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 11.101/2005, já com a Lei 14.112/2020; Súmula 581 do STJ',
+  novo: 1,
   resumo: [
     { t: '🛟 Para que serve e quem pode pedir', ini: 'é um fôlego para a empresa em crise que ainda tem salvação. Ela negocia as dívidas e continua funcionando.', h: `
       <p><b>Objetivo:</b> preservar a empresa, os empregos e os interesses dos credores.</p>
-      <p><b>Requisitos do devedor, ao mesmo tempo:</b></p>
-      <ul><li>atividade <b>regular há mais de 2 anos</b>;</li>
-      <li>não ser falido, ou ter as responsabilidades extintas;</li>
-      <li>não ter obtido recuperação judicial <b>há menos de 5 anos</b>;</li>
-      <li>não ter condenação por <b>crime da Lei de Falências</b>, nem administrador ou controlador condenado.</li></ul>
-      <p><b>Também podem pedir:</b> cônjuge sobrevivente, herdeiros, inventariante ou sócio remanescente.</p>` },
+      <div class="ce-cx ce-az"><b>Requisitos, ao mesmo tempo</b><ul><li>Atividade <b>regular há mais de 2 anos</b></li><li>Não ser falido, ou ter as responsabilidades extintas</li><li>Não ter obtido recuperação judicial <b>há menos de 5 anos</b></li><li>Não ter condenação por <b>crime da Lei de Falências</b>, nem administrador ou controlador condenado</li></ul></div>
+      <p><b>Também podem pedir:</b> cônjuge sobrevivente, herdeiros, inventariante ou sócio remanescente.</p>`,
+      av: ['São <b>2 anos</b> de atividade <b>regular</b> e <b>5 anos</b> desde a última recuperação.', 'O <b>credor</b> pede falência, mas não pede a recuperação do devedor.', 'Os requisitos são <b>cumulativos</b>.'] },
     { t: '📋 Quais dívidas entram', ini: 'entram as dívidas que já existiam no dia do pedido, até as que ainda vão vencer. Mas alguns credores ficam de fora.', h: `
-      <p><b>Entram:</b> todos os créditos <b>existentes na data do pedido</b>, ainda que <b>não vencidos</b>.</p>
-      <p><b>Ficam de fora:</b></p>
-      <ul><li>credor com <b>propriedade fiduciária</b>;</li><li><b>arrendador mercantil</b> (leasing);</li><li>vendedor com <b>reserva de domínio</b>;</li><li><b>adiantamento de câmbio</b> para exportação.</li></ul>
-      <p><b>Fisco:</b> as <b>execuções fiscais não se suspendem</b>. O juízo da recuperação pode, porém, trocar a constrição de <b>bem de capital essencial</b>.</p>
-      <p><b>Fiador e coobrigado:</b> o credor <b>conserva</b> seus direitos contra eles. A Súmula 581 do STJ vai no mesmo sentido.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Entram</b>Todos os créditos <b>existentes na data do pedido</b>, ainda que <b>não vencidos</b></div><div class="ce-vm"><b>Ficam de fora</b><ul><li>Credor com <b>propriedade fiduciária</b></li><li><b>Arrendador mercantil</b> (leasing)</li><li>Vendedor com <b>reserva de domínio</b></li><li><b>Adiantamento de câmbio</b> para exportação</li></ul></div></div>
+      <p><b>Fisco:</b> as <b>execuções fiscais não se suspendem</b>. O juízo da recuperação pode, porém, trocar a constrição de <b>bem de capital essencial</b>.</p>`,
+      av: ['Dívida <b>não vencida</b> também entra.', 'O credor <b>conserva</b> seus direitos contra o <b>fiador e o coobrigado</b>. A Súmula 581 do STJ vai no mesmo sentido.', 'Crédito que nasce <b>depois</b> do pedido não entra.'] },
     { t: '⏸️ Processamento e suspensão', ini: 'o juiz primeiro aceita analisar o pedido. A partir daí, as cobranças param por um tempo, e o dono continua no comando.', h: `
       <p><b>Deferido o processamento, o juiz:</b> nomeia o <b>administrador judicial</b>, suspende as execuções e dispensa certidões negativas para a atividade, com as ressalvas da lei.</p>
-      <p><b>Suspensão:</b> <b>180 dias</b>, prorrogáveis por igual período <b>uma única vez</b>, em caráter excepcional.</p>
-      <ul><li>O <b>devedor continua</b> na condução da empresa, sob fiscalização. Só sai nos casos da lei.</li>
-      <li>Depois do deferimento, só <b>desiste</b> com aprovação da <b>assembleia</b>.</li>
-      <li>Para vender bens do ativo <b>não circulante</b>, em regra precisa de <b>autorização do juiz</b>.</li></ul>` },
+      <div class="ce-fx"><div class="ce-az"><b>180 dias</b><span>De suspensão</span></div><div class="ce-am"><b>+ 180 dias</b><span>Prorrogação <b>uma única vez</b>, em caráter excepcional</span></div></div>
+      <ul><li>Depois do deferimento, só <b>desiste</b> com aprovação da <b>assembleia</b>.</li><li>Para vender bens do ativo <b>não circulante</b>, em regra precisa de <b>autorização do juiz</b>.</li></ul>`,
+      av: ['O <b>devedor continua</b> na condução da empresa, sob fiscalização. Só sai nos casos da lei.', 'O administrador judicial <b>fiscaliza</b>, e não assume a empresa.', 'Deferir o <b>processamento</b> não é conceder a recuperação.'] },
     { t: '🗳️ Plano e assembleia', ini: 'a empresa apresenta um plano dizendo como vai pagar. Os credores votam, separados por grupos.', h: `
-      <p><b>Prazo do plano:</b> <b>60 dias</b>, improrrogável, da publicação da decisão que defere o processamento. Perdeu o prazo: <b>falência</b>.</p>
-      <p><b>Objeção:</b> qualquer credor, em <b>30 dias</b>. Havendo objeção, vai para a <b>assembleia</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Classe</th><th>Como aprova</th></tr></thead><tbody>
-      <tr><td><b>I</b> Trabalhista e <b>IV</b> ME e EPP</td><td>Maioria dos <b>credores presentes</b>, sem olhar o valor</td></tr>
-      <tr><td><b>II</b> Garantia real e <b>III</b> Quirografários</td><td>Mais da metade do <b>valor</b> presente <b>e</b> maioria dos <b>credores</b> presentes</td></tr></tbody></table></div>
-      <p><b>Regra:</b> <b>todas</b> as classes devem aprovar. A lei permite ao juiz conceder mesmo sem isso, se cumpridos os requisitos do art. 58, § 1º.</p>
-      <p><b>Plano rejeitado:</b> a assembleia vota se dá <b>30 dias</b> para os <b>credores</b> apresentarem o seu.</p>` },
+      <div class="ce-fx"><div><b>Processamento deferido</b></div><div class="ce-az"><b>Plano</b><span><b>60 dias</b>, improrrogável</span></div><div class="ce-am"><b>Objeção de credor</b><span><b>30 dias</b></span></div><div><b>Assembleia</b></div></div>
+      <h4>Como cada classe aprova</h4>
+      <div class="ce-cp"><div><b>I Trabalhista e IV ME e EPP</b>Maioria dos <b>credores presentes</b>, sem olhar o valor</div><div><b>II Garantia real e III Quirografários</b>Mais da metade do <b>valor</b> presente <b>e</b> maioria dos <b>credores</b> presentes</div></div>
+      <p><b>Regra:</b> <b>todas</b> as classes devem aprovar. A lei permite ao juiz conceder mesmo sem isso, se cumpridos os requisitos do art. 58, § 1º.</p>`,
+      av: ['Perdeu o prazo do plano: <b>falência</b>.', 'Plano rejeitado: a assembleia vota se dá <b>30 dias</b> para os <b>credores</b> apresentarem o seu.', 'Sem <b>objeção</b>, não há por que convocar a assembleia para votar o plano.'] },
     { t: '🏁 Efeitos, fim e versão extrajudicial', ini: 'aprovado o plano, as dívidas antigas são trocadas pelas novas. Se a empresa não cumprir durante a fiscalização, vem a falência.', h: `
-      <ul><li><b>Novação:</b> o plano substitui os créditos anteriores, <b>sem prejuízo das garantias</b>.</li>
-      <li>O juiz pode manter a recuperação por até <b>2 anos</b> da concessão. Descumprir o plano nesse período leva à <b>falência</b>.</li>
-      <li>Quem compra <b>filial ou unidade isolada</b> no plano <b>não herda</b> dívidas, nem tributárias nem trabalhistas. Há exceções, como o sócio ou parente do devedor.</li></ul>
-      <p><b>Plano especial para ME e EPP:</b> até <b>36 parcelas</b> mensais, com a primeira em até <b>180 dias</b> do pedido.</p>
-      <p><b>Recuperação extrajudicial:</b></p>
-      <ul><li>negociada fora e levada ao juiz para <b>homologar</b>;</li>
-      <li><b>não inclui</b> créditos <b>tributários</b>;</li>
-      <li>trabalhistas, só com <b>negociação coletiva</b> com o sindicato;</li>
-      <li>obriga todos os credores abrangidos se assinada por <b>mais da metade</b> dos créditos de cada espécie.</li></ul>` }
+      <div class="ce-cx ce-az"><b>Novação</b>O plano substitui os créditos anteriores, <b>sem prejuízo das garantias</b>.</div>
+      <ul><li>O juiz pode manter a recuperação por até <b>2 anos</b> da concessão. Descumprir o plano nesse período leva à <b>falência</b>.</li><li>Quem compra <b>filial ou unidade isolada</b> no plano <b>não herda</b> dívidas, nem tributárias nem trabalhistas. Há exceções, como o sócio ou parente do devedor.</li></ul>
+      <div class="ce-cp"><div><b>Plano especial para ME e EPP</b>Até <b>36 parcelas</b> mensais, com a primeira em até <b>180 dias</b> do pedido</div><div><b>Recuperação extrajudicial</b>Negociada fora e levada ao juiz para <b>homologar</b></div></div>`,
+      av: ['A extrajudicial <b>não inclui</b> créditos <b>tributários</b>. Trabalhistas, só com <b>negociação coletiva</b> com o sindicato.', 'Ela obriga todos os credores abrangidos se assinada por <b>mais da metade</b> dos créditos de cada espécie.', 'Na novação da recuperação, as <b>garantias</b> permanecem.'] }
   ],
   bizus: ['Mais de 2 anos de atividade, 5 anos sem repetir.', 'Fiduciário e leasing assistem de fora.', 'O dono fica; o administrador judicial fiscaliza.', '60 dias para o plano: perdeu, faliu.', 'Extrajudicial não mexe com o Fisco.'],
   jogos: [

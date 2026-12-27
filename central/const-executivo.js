@@ -4,56 +4,37 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-executivo', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 76 a 91 (com a EC 142, de dezembro de 2026), conferidos no Planalto; explicações em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🗳️ Eleição e posse', ini: 'o presidente governa o país. Ele é eleito junto com o vice.', h: `
-      <p><b>O presidente tem dois papéis:</b> chefe de <b>Estado</b> (fala pelo Brasil lá fora) e chefe de <b>governo</b> (administra aqui dentro).</p>
-      <p><b>Para vencer:</b> <b>maioria absoluta</b> dos votos válidos. <b>Brancos e nulos não contam.</b></p>
-      <p><b>Ninguém conseguiu?</b> Há <b>segundo turno</b> entre os dois mais votados.</p>
-      <p><b>Um dos dois morreu ou desistiu antes do segundo turno?</b> Entra o <b>terceiro</b> mais votado.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tema</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Mandato</b></td><td><b>4 anos</b>, a partir de <b>5 de janeiro</b></td></tr>
-      <tr><td><b>Posse</b></td><td>Em sessão do <b>Congresso</b></td></tr>
-      <tr><td><b>Não tomou posse</b></td><td>Após <b>10 dias</b>, sem força maior, o cargo fica <b>vago</b></td></tr>
-      <tr><td><b>Viagem</b> ao exterior</td><td>Mais de <b>15 dias</b> exige licença do Congresso</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Chefe de Estado</b>Fala pelo Brasil <b>lá fora</b></div><div class="ce-vd"><b>Chefe de governo</b>Administra <b>aqui dentro</b></div></div>
+      <div class="ce-cx ce-az"><b>Para vencer</b><b>Maioria absoluta</b> dos votos válidos. <b>Brancos e nulos não contam.</b> Ninguém conseguiu? <b>Segundo turno</b> entre os dois mais votados.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tema</th><th>Regra</th></tr></thead><tbody><tr><td><b>Mandato</b></td><td><b>4 anos</b>, a partir de <b>5 de janeiro</b></td></tr><tr><td><b>Posse</b></td><td>Em sessão do <b>Congresso</b></td></tr><tr><td><b>Não tomou posse</b></td><td>Após <b>10 dias</b>, sem força maior, o cargo fica <b>vago</b></td></tr><tr><td><b>Viagem</b> ao exterior</td><td>Mais de <b>15 dias</b> exige licença do Congresso</td></tr></tbody></table></div>`,
+      av: ['Um dos dois morreu ou desistiu antes do segundo turno? Entra o <b>terceiro</b> mais votado.', 'Votos <b>brancos e nulos</b> não entram na conta.', 'Licença do Congresso só para viagem de <b>mais de 15 dias</b>.'] },
     { t: '🔁 Quem entra no lugar', ini: 'se o presidente sai por um tempo ou para sempre, alguém precisa assumir.', h: `
-      <p><b>Substituir</b> é por um <b>tempo</b> (impedimento). <b>Suceder</b> é <b>de vez</b> (vaga).</p>
-      <p><b>Só o vice sucede.</b> Os outros assumem por pouco tempo.</p>
-      <p><b>A fila:</b> vice → presidente da <b>Câmara</b> → do <b>Senado</b> → do <b>STF</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Os dois cargos vagos</th><th>Eleição</th><th>Prazo</th></tr></thead><tbody>
-      <tr><td>Nos <b>2 primeiros</b> anos</td><td><b>Direta</b>: o povo</td><td><b>90 dias</b></td></tr>
-      <tr><td>Nos <b>2 últimos</b> anos</td><td><b>Indireta</b>: o Congresso</td><td><b>30 dias</b></td></tr></tbody></table></div>
-      <p><b>Quem for eleito assim</b> só <b>completa</b> o mandato que restava.</p>` },
+      <div class="ce-cp"><div><b>Substituir</b>Por um <b>tempo</b> (impedimento)</div><div><b>Suceder</b><b>De vez</b> (vaga)</div></div>
+      <div class="ce-fx"><div class="ce-az"><b>Vice</b></div><div><b>Presidente da Câmara</b></div><div><b>Do Senado</b></div><div><b>Do STF</b></div></div>
+      <h4>Os dois cargos vagos</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Nos 2 primeiros anos</b><b>Direta</b>: o povo, em <b>90 dias</b></div><div class="ce-am"><b>Nos 2 últimos anos</b><b>Indireta</b>: o Congresso, em <b>30 dias</b></div></div>`,
+      av: ['<b>Só o vice sucede.</b> Os outros assumem por pouco tempo.', 'Na fila, a <b>Câmara</b> vem antes do <b>Senado</b>.', 'Quem for eleito assim só <b>completa</b> o mandato que restava.'] },
     { t: '📋 O que o presidente faz', ini: 'a Constituição tem uma lista de tarefas só dele. Algumas ele pode passar a outros.', h: `
-      <p><b>Decreto comum:</b> explica como cumprir a <b>lei</b>.</p>
-      <p><b>Decreto autônomo:</b> não depende de lei. Só serve para:</p>
-      <ul><li><b>organizar</b> a administração, sem aumentar <b>despesa</b> nem criar ou extinguir <b>órgão</b>;</li><li><b>extinguir cargo vago</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pode delegar</th><th>A quem</th></tr></thead><tbody>
-      <tr><td><b>Decreto</b> autônomo</td><td rowspan="3"><b>Ministro</b>, <b>PGR</b> ou <b>AGU</b></td></tr>
-      <tr><td><b>Indulto</b> e comutar penas</td></tr>
-      <tr><td><b>Prover</b> cargos</td></tr></tbody></table></div>
-      <p><b>Não pode delegar:</b> sancionar e vetar, editar medida provisória, celebrar tratado, nomear ministro.</p>
+      <div class="ce-cp"><div><b>Decreto comum</b>Explica como cumprir a <b>lei</b></div><div class="ce-az"><b>Decreto autônomo</b><b>Não depende de lei</b></div></div>
+      <div class="ce-cx ce-az"><b>O decreto autônomo só serve para</b><ul><li><b>Organizar</b> a administração, sem aumentar <b>despesa</b> nem criar ou extinguir <b>órgão</b></li><li><b>Extinguir cargo vago</b></li></ul></div>
+      <h4>Delegar a <b>ministro</b>, <b>PGR</b> ou <b>AGU</b></h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Pode</b><ul><li><b>Decreto</b> autônomo</li><li><b>Indulto</b> e comutar penas</li><li><b>Prover</b> cargos</li></ul></div><div class="ce-vm"><b>Não pode</b><ul><li>Sancionar e vetar</li><li>Editar medida provisória</li><li>Celebrar tratado</li><li>Nomear ministro</li></ul></div></div>
       <p><b>Contas:</b> ele presta ao Congresso em <b>60 dias</b> da abertura da sessão legislativa.</p>
-      <p><b>Novo (EC 142/2026):</b> cabe a ele fixar a <b>Política Nacional de Inteligência</b>.</p>` },
+      <div class="ce-cx ce-am"><b>🆕 EC 142/2026</b>Cabe a ele fixar a <b>Política Nacional de Inteligência</b>.</div>`,
+      av: ['Decreto autônomo extingue <b>cargo vago</b>, mas não <b>órgão</b>.', 'Delega-se a <b>três</b>: ministro, PGR e AGU.', '<b>Medida provisória</b> não se delega.'] },
     { t: '⚖️ Responsabilidade do presidente', ini: 'o presidente também responde pelo que faz. Mas há um caminho especial.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Crime comum</th><th>Crime de respon&shy;sabilidade</th></tr></thead><tbody>
-      <tr><td><b>Autoriza</b></td><td>Câmara, <b>2/3</b></td><td>Câmara, <b>2/3</b></td></tr>
-      <tr><td><b>Julga</b></td><td><b>STF</b></td><td><b>Senado</b></td></tr>
-      <tr><td><b>Afasta</b></td><td>Quando o STF <b>recebe a denúncia</b></td><td>Quando o Senado <b>instaura</b> o processo</td></tr></tbody></table></div>
-      <p><b>O afastamento dura até 180 dias.</b> Passou disso, ele <b>volta</b>, e o processo continua.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Crime comum</th><th>Crime de respon&shy;sabilidade</th></tr></thead><tbody><tr><td><b>Autoriza</b></td><td>Câmara, <b>2/3</b></td><td>Câmara, <b>2/3</b></td></tr><tr><td><b>Julga</b></td><td><b>STF</b></td><td><b>Senado</b></td></tr><tr><td><b>Afasta</b></td><td>Quando o STF <b>recebe a denúncia</b></td><td>Quando o Senado <b>instaura</b> o processo</td></tr></tbody></table></div>
       <p><b>No Senado,</b> quem preside a sessão é o presidente do <b>STF</b>. A condenação exige <b>2/3</b>, com perda do cargo e <b>8 anos</b> sem função pública.</p>
-      <p><b>Prisão por crime comum:</b> só depois da <b>condenação</b>.</p>
-      <p><b>Ato estranho à função:</b> durante o mandato, ele <b>não responde</b>. Responde <b>depois</b>.</p>
-      <p><b>Governador</b> não tem essas duas últimas proteções.</p>` },
+      <div class="ce-cx ce-az"><b>Duas proteções do presidente</b><ul><li><b>Prisão</b> por crime comum só depois da <b>condenação</b></li><li><b>Ato estranho à função</b>: não responde durante o mandato; responde <b>depois</b></li></ul></div>`,
+      av: ['<b>Governador</b> não tem essas duas proteções.', 'O afastamento dura até <b>180 dias</b>. Passou disso, ele <b>volta</b>, e o processo continua.', 'O afastamento vem com o <b>recebimento</b> da denúncia ou a <b>instauração</b> no Senado, e não com a autorização da Câmara.'] },
     { t: '👥 Ministros e conselhos', ini: 'o presidente não trabalha sozinho. Ele tem ministros e dois conselhos.', h: `
-      <p><b>Ministro de Estado:</b> brasileiro, com mais de <b>21 anos</b> e direitos políticos. O presidente <b>nomeia e demite</b> quando quiser.</p>
-      <p><b>O ministro:</b> supervisiona a sua área, <b>referenda</b> (assina junto) os atos do presidente e expede <b>instruções</b>.</p>
-      <p><b>Ministro da Defesa</b> precisa ser <b>nato</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Conselho da República</th><th>Conselho de Defesa Nacional</th></tr></thead><tbody>
-      <tr><td><b>Tema</b></td><td><b>Demo&shy;cracia</b> e insti&shy;tuições</td><td><b>Sobe&shy;rania</b> e defesa</td></tr>
-      <tr><td><b>Tem cidadãos?</b></td><td><b>Sim</b>, seis natos</td><td><b>Não</b></td></tr>
-      <tr><td><b>Guerra e paz</b></td><td>Não opina</td><td><b>Opina</b></td></tr></tbody></table></div>
-      <p><b>Os dois são de consulta:</b> o presidente <b>ouve</b>, mas não é obrigado a seguir.</p>
-      <p><b>Os dois opinam</b> sobre intervenção federal, estado de defesa e estado de sítio.</p>` }
+      <p><b>Ministro de Estado:</b> brasileiro, com mais de <b>21 anos</b> e direitos políticos. O presidente <b>nomeia e demite</b> quando quiser. Ele supervisiona a área, <b>referenda</b> (assina junto) os atos do presidente e expede <b>instruções</b>.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Conselho da República</th><th>Conselho de Defesa Nacional</th></tr></thead><tbody><tr><td><b>Tema</b></td><td><b>Demo&shy;cracia</b> e insti&shy;tuições</td><td><b>Sobe&shy;rania</b> e defesa</td></tr><tr><td><b>Tem cidadãos?</b></td><td><b>Sim</b>, seis natos</td><td><b>Não</b></td></tr><tr><td><b>Guerra e paz</b></td><td>Não opina</td><td><b>Opina</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Os dois conselhos</b>São de <b>consulta</b>. Opinam sobre intervenção federal, estado de defesa e estado de sítio.</div>`,
+      av: ['O presidente <b>ouve</b>, mas não é obrigado a seguir.', '<b>Guerra e paz</b> é só com o Conselho de <b>Defesa</b>.', 'Só o ministro da <b>Defesa</b> precisa ser nato.'] }
   ],
   bizus: ['Brancos e nulos não entram na conta.', 'Primeiros 2 anos, povo em 90; últimos 2, Congresso em 30.', 'Delega DIP: Decreto, Indulto, Prover cargos.', 'Comum é no STF; responsabilidade é no Senado.', 'Conselho aconselha; não manda.'],
   jogos: [

@@ -2,42 +2,38 @@
 centralAdd({
   id: 'cp-pcasp', revisado: '2026-12-26',
   fontes: 'Regras do MCASP, Parte IV – PCASP (STN), em resumo nosso; exemplos e valores próprios',
+  novo: 1,
   resumo: [
     { t: '🗂️ O que é o PCASP', ini: 'é uma lista única de contas para todos os governos. Assim, a conta “caixa” tem o mesmo código na prefeitura, no Estado e na União, e dá para somar tudo.', h: `
       <p>O <b>Plano de Contas Aplicado ao Setor Público</b> é editado pela <b>STN</b>.</p>
-      <p><b>Objetivos:</b></p>
-      <ul><li><b>padronizar</b> os registros;</li><li><b>separar</b> as informações patrimonial, orçamentária e de controle;</li><li>permitir a <b>consolidação nacional</b> das contas.</li></ul>
-      <p><b>Alcança</b> a administração direta e a indireta das três esferas, inclusive as empresas estatais <b>dependentes</b>.</p>
-      <p><b>Níveis da conta:</b> classe, grupo, subgrupo, título, subtítulo, item e subitem. São <b>7</b>. O ente pode detalhar <b>além</b> do que a STN trouxe, mas não pode mudar o que já veio pronto.</p>` },
+      <ul><li><b>Padroniza</b> os registros.</li><li><b>Separa</b> as informações patrimonial, orçamentária e de controle.</li><li>Permite a <b>consolidação nacional</b> das contas.</li></ul>
+      <p><b>Alcança</b> a administração direta e a indireta das três esferas, inclusive as estatais <b>dependentes</b>.</p>
+      <div class="ce-cx ce-az"><b>7 níveis da conta</b>Classe, grupo, subgrupo, título, subtítulo, item e subitem</div>`,
+      av: ['O ente pode detalhar <b>além</b> do que a STN trouxe, mas <b>não pode mudar</b> o que já veio pronto.', 'Quem edita é a <b>STN</b>, e não o CFC.', 'Estatal <b>dependente</b> também usa o PCASP.'] },
     { t: '🔢 As 8 classes', ini: 'o primeiro número do código diz a família da conta. São oito famílias, organizadas em pares.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Classe</th><th>Nome</th><th>Natureza</th></tr></thead><tbody>
-      <tr><td><b>1</b></td><td>Ativo</td><td rowspan="4"><b>Patrimonial</b></td></tr><tr><td><b>2</b></td><td>Passivo e PL</td></tr>
-      <tr><td><b>3</b></td><td>VPD</td></tr><tr><td><b>4</b></td><td>VPA</td></tr>
-      <tr><td><b>5</b></td><td>Aprovação do planejamento e orçamento</td><td rowspan="2"><b>Orçamentária</b></td></tr><tr><td><b>6</b></td><td>Execução do planejamento e orçamento</td></tr>
-      <tr><td><b>7</b></td><td>Controles devedores</td><td rowspan="2"><b>Controle</b></td></tr><tr><td><b>8</b></td><td>Controles credores</td></tr></tbody></table></div>
-      <p><b>Saldo, em regra:</b> as classes <b>ímpares</b> são <b>devedoras</b>; as <b>pares</b>, <b>credoras</b>.</p>
-      <p><b>VPD e VPA</b> são as variações patrimoniais <b>diminutivas</b> e <b>aumentativas</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Classe</th><th>Nome</th><th>Natureza</th></tr></thead><tbody><tr><td><b>1</b></td><td>Ativo</td><td rowspan="4"><b>Patrimonial</b></td></tr><tr><td><b>2</b></td><td>Passivo e PL</td></tr><tr><td><b>3</b></td><td>VPD</td></tr><tr><td><b>4</b></td><td>VPA</td></tr><tr><td><b>5</b></td><td>Aprovação do planejamento e orçamento</td><td rowspan="2"><b>Orçamentária</b></td></tr><tr><td><b>6</b></td><td>Execução do planejamento e orçamento</td></tr><tr><td><b>7</b></td><td>Controles devedores</td><td rowspan="2"><b>Controle</b></td></tr><tr><td><b>8</b></td><td>Controles credores</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Classes ímpares</b><b>Devedoras</b>, em regra</div><div class="ce-vd"><b>Classes pares</b><b>Credoras</b>, em regra</div></div>`,
+      av: ['A <b>3</b> é VPD (diminutiva) e a <b>4</b> é VPA (aumentativa). A banca inverte.', 'São <b>oito</b> classes e <b>três</b> naturezas.', 'Passivo e PL estão juntos na classe <b>2</b>.'] },
     { t: '🔒 Lançamento fechado na mesma natureza', ini: 'cada natureza é uma caixa separada. O débito e o crédito precisam ficar dentro da mesma caixa.', h: `
       <p>Débito e crédito usam contas da <b>mesma natureza</b>:</p>
-      <ul><li><b>1 a 4</b> só com 1 a 4;</li><li><b>5 e 6</b> só entre si;</li><li><b>7 e 8</b> só entre si.</li></ul>
-      <p><b>Exemplo proibido:</b> debitar o caixa (classe 1) e creditar a receita realizada (classe 6).</p>
-      <p><b>Um mesmo fato</b> pode gerar lançamentos nas <b>três naturezas</b>, cada um fechado na sua.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>1 a 4</b>Patrimonial: só com 1 a 4</div><div class="ce-am"><b>5 e 6</b>Orçamentária: só entre si</div><div><b>7 e 8</b>Controle: só entre si</div></div>
+      <div class="ce-cx ce-vm"><b>🚫 Exemplo proibido</b>Debitar o caixa (classe 1) e creditar a receita realizada (classe 6).</div>`,
+      av: ['<b>Um mesmo fato</b> pode gerar lançamentos nas <b>três naturezas</b>, cada um fechado na sua.', 'Classe 1 com classe 6 <b>nunca</b> se cruzam.', 'Classes 1 a 4 podem se combinar <b>entre si</b>.'] },
     { t: '✍️ Lançamentos que mais caem', ini: 'o orçamento anda dentro da classe 6: o valor sai de uma etapa e entra na seguinte, como uma peça que muda de caixinha.', h: `
-      <p><b>Aprovação da LOA</b> (classes 5 e 6):</p>
-      <ul><li>Receita: D previsão inicial / C <b>receita a realizar</b>.</li><li>Despesa: D dotação inicial / C <b>crédito disponível</b>.</li></ul>
-      <p><b>Arrecadação</b> (orçamentária): D receita a realizar / C <b>receita realizada</b>.</p>
-      <p><b>Despesa</b> (orçamentária, classe 6):</p>
-      <ol><li><b>Empenho:</b> D crédito disponível / C <b>empenhado a liquidar</b>.</li><li><b>Liquidação:</b> D empenhado a liquidar / C <b>liquidado a pagar</b>.</li><li><b>Pagamento:</b> D liquidado a pagar / C <b>liquidado pago</b>.</li></ol>
-      <p><b>Em liquidação:</b> etapa usada quando o <b>fato gerador já ocorreu</b>, mas a liquidação ainda não terminou.</p>
-      <p><b>No patrimônio</b>, vale a <b>competência</b>: a VPD surge com o <b>fato gerador</b>, e não com o empenho.</p>` },
+      <h4>Aprovação da LOA</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Receita</b>D previsão inicial / C <b>receita a realizar</b></div><div class="ce-vm"><b>Despesa</b>D dotação inicial / C <b>crédito disponível</b></div></div>
+      <h4>Arrecadação</h4>
+      <p>D receita a realizar / C <b>receita realizada</b>.</p>
+      <h4>Despesa: o crédito de uma etapa é o débito da próxima</h4>
+      <div class="ce-pa"><div><b>Empenho:</b> D crédito disponível / C <b>empenhado a liquidar</b></div><div><b>Liquidação:</b> D empenhado a liquidar / C <b>liquidado a pagar</b></div><div><b>Pagamento:</b> D liquidado a pagar / C <b>liquidado pago</b></div></div>`,
+      av: ['<b>Em liquidação</b> é a etapa em que o <b>fato gerador já ocorreu</b>, mas a liquidação não terminou.', 'No patrimônio, a VPD surge com o <b>fato gerador</b>, e não com o empenho.', 'Os lançamentos da despesa ficam dentro da classe <b>6</b>.'] },
     { t: '🏷️ Atributo F/P e consolidação', ini: 'uma letra mostra se o valor é financeiro ou permanente. E um número no quinto nível avisa com quem foi a operação, para não contar duas vezes.', h: `
-      <p><b>Atributo:</b> <b>F</b> (financeiro) ou <b>P</b> (permanente). Serve para calcular o <b>superavit financeiro</b>.</p>
-      <p><b>5º nível (subtítulo):</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dígito</th><th>Significado</th></tr></thead><tbody>
-      <tr><td><b>1</b></td><td>Consolidação</td></tr><tr><td><b>2</b></td><td><b>Intra</b> OFSS: dentro do mesmo ente</td></tr>
-      <tr><td><b>3, 4 e 5</b></td><td><b>Inter</b> OFSS: com União, Estado e Município</td></tr></tbody></table></div>
-      <ul><li><b>Consolidar o ente:</b> exclui o <b>2</b>.</li><li><b>Consolidar o país:</b> exclui o <b>2, 3, 4 e 5</b>.</li></ul>
-      <p><b>OFSS</b> é o Orçamento Fiscal e da Seguridade Social.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>F</b>Financeiro</div><div><b>P</b>Permanente</div></div>
+      <p>O <b>atributo</b> serve para calcular o <b>superavit financeiro</b>.</p>
+      <h4>5º nível (subtítulo)</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dígito</th><th>Significado</th></tr></thead><tbody><tr><td><b>1</b></td><td>Consolidação</td></tr><tr><td><b>2</b></td><td><b>Intra</b> OFSS: dentro do mesmo ente</td></tr><tr><td><b>3, 4 e 5</b></td><td><b>Inter</b> OFSS: com União, Estado e Município</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Consolidar o ente</b>Exclui o <b>2</b></div><div><b>Consolidar o país</b>Exclui o <b>2, 3, 4 e 5</b></div></div>`,
+      av: ['<b>Intra</b> é dentro do mesmo ente. <b>Inter</b> é entre entes diferentes.', 'Para consolidar só <b>um ente</b>, exclui-se apenas o dígito <b>2</b>.', '<b>OFSS</b> é o Orçamento Fiscal e da Seguridade Social.'] }
   ],
   bizus: ['Sete níveis, uma língua só.', '1 a 4 patrimônio; 5 e 6 orçamento; 7 e 8 controle.', 'Caixa não conversa com receita realizada.', 'A etapa anterior sai no débito; a nova entra no crédito.', 'Intra é dentro de casa: some na conta do ente.'],
   jogos: [

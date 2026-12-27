@@ -4,40 +4,35 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm';
 centralAdd({
   id: 'civil-sucessoes', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 1.784 a 2.018, nos dispositivos citados, conferidos no Planalto; decisão do STF sobre a herança do companheiro conferida em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '⚱️ Abertura da sucessão', ini: 'sucessão é a passagem dos bens e das dívidas de quem morreu para os herdeiros.', h: `
-      <p><b>Quando:</b> com a <b>morte</b>. A herança passa aos herdeiros <b>desde logo</b>, antes do inventário.</p>
-      <ul><li><b>Lugar:</b> o <b>último domicílio</b> do falecido.</li><li><b>Lei aplicável:</b> a do dia da <b>morte</b>.</li><li><b>Quem pode herdar:</b> quem já nasceu ou já foi <b>concebido</b>.</li></ul>
-      <p><b>Dívidas:</b> o herdeiro <b>não paga</b> mais do que o valor da herança.</p>
-      <p><b>Até a partilha</b>, a herança é um <b>todo indivisível</b>. Para ceder sua parte, o herdeiro precisa de <b>escritura pública</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Quando</b>Com a <b>morte</b>. A herança passa aos herdeiros <b>desde logo</b>, antes do inventário.</div>
+      <div class="ce-cp"><div><b>Lugar</b>O <b>último domicílio</b> do falecido</div><div><b>Lei aplicável</b>A do dia da <b>morte</b></div><div><b>Quem pode herdar</b>Quem já nasceu ou já foi <b>concebido</b></div></div>
+      <p><b>Até a partilha</b>, a herança é um <b>todo indivisível</b>.</p>`,
+      av: ['O herdeiro <b>não paga</b> dívidas acima do valor da herança.', 'Vale a lei do dia da <b>morte</b>, e não a do inventário.', 'Para ceder sua parte antes da partilha, precisa de <b>escritura pública</b>.'] },
     { t: '✋ Aceitar, renunciar e perder', ini: 'ninguém é obrigado a receber herança. E há quem não mereça recebê-la.', h: `
       <p><b>Renúncia:</b> só por <b>instrumento público</b> ou <b>termo judicial</b>. Nunca por silêncio.</p>
-      <p><b>Aceitar ou renunciar</b> são atos <b>irrevogáveis</b>. Não valem em parte, com condição ou com prazo.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Renunciou</th><th>Foi excluído por indignidade</th></tr></thead><tbody>
-      <tr><td><b>Os filhos o representam?</b></td><td><b>Não</b></td><td><b>Sim</b>, como se ele já tivesse morrido</td></tr></tbody></table></div>
-      <p><b>Indignidade:</b> por exemplo, homicídio doloso contra o autor da herança. Depende de <b>sentença</b>.</p>
-      <p><b>Deserdação:</b> é feita em <b>testamento</b> e tira a parte do <b>herdeiro necessário</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Renunciou</b>Os filhos <b>não</b> o representam</div><div class="ce-vd"><b>Excluído por indignidade</b>Os filhos o <b>representam</b>, como se ele já tivesse morrido</div></div>
+      <div class="ce-cp"><div><b>Indignidade</b>Ex.: homicídio doloso contra o autor da herança. Depende de <b>sentença</b>.</div><div><b>Deserdação</b>Feita em <b>testamento</b>. Tira a parte do <b>herdeiro necessário</b>.</div></div>`,
+      av: ['Aceitar ou renunciar são atos <b>irrevogáveis</b>, e não valem em <b>parte</b>, com condição ou com prazo.', 'Filho de quem <b>renunciou</b> não representa. Filho do <b>indigno</b>, sim.', 'A <b>indignidade</b> não é automática: exige <b>sentença</b>.'] },
     { t: '👪 Ordem da sucessão legítima', ini: 'sem testamento, a lei diz quem herda e em que ordem.', h: `
-      <ul><li><b>1º:</b> descendentes, com o cônjuge;</li><li><b>2º:</b> ascendentes, com o cônjuge;</li><li><b>3º:</b> cônjuge sozinho;</li><li><b>4º:</b> colaterais até o <b>4º grau</b>.</li></ul>
-      <p><b>O cônjuge não divide com os descendentes</b> se o regime era:</p>
-      <ul><li>comunhão <b>universal</b>;</li><li>separação <b>obrigatória</b>;</li><li>comunhão <b>parcial</b>, sem bens particulares do falecido.</li></ul>
-      <p><b>Cônjuge com ascendentes:</b> fica com <b>1/3</b> se vivem pai e mãe. Se só há um deles, ou só avós, fica com <b>metade</b>.</p>
-      <p><b>Irmãos:</b> o unilateral recebe <b>metade</b> do que recebe o bilateral.</p>
-      <p><b>Companheiro:</b> para o STF, herda pelas <b>mesmas regras</b> do cônjuge.</p>` },
+      <div class="ce-fx"><div><b>1º</b><span>Descendentes, com o cônjuge</span></div><div><b>2º</b><span>Ascendentes, com o cônjuge</span></div><div><b>3º</b><span>Cônjuge sozinho</span></div><div><b>4º</b><span>Colaterais até o <b>4º grau</b></span></div></div>
+      <div class="ce-cx ce-vm"><b>O cônjuge não divide com os descendentes se o regime era</b><ul><li>Comunhão <b>universal</b></li><li>Separação <b>obrigatória</b></li><li>Comunhão <b>parcial</b>, sem bens particulares do falecido</li></ul></div>
+      <div class="ce-cp"><div><b>Cônjuge com pai e mãe vivos</b>Fica com <b>1/3</b></div><div><b>Cônjuge com um deles ou só avós</b>Fica com <b>metade</b></div></div>
+      <p><b>Companheiro:</b> para o STF, herda pelas <b>mesmas regras</b> do cônjuge.</p>`,
+      av: ['Na separação <b>convencional</b>, o cônjuge divide. A exceção é só a <b>obrigatória</b>.', 'Irmão <b>unilateral</b> recebe <b>metade</b> do que recebe o bilateral.', 'Com ascendentes, o cônjuge herda em <b>qualquer</b> regime.'] },
     { t: '📜 Testamento e legítima', ini: 'a pessoa pode escolher para quem deixa seus bens, mas com limite.', h: `
       <p><b>Herdeiros necessários:</b> descendentes, ascendentes e cônjuge.</p>
-      <p><b>Legítima:</b> é a <b>metade</b> da herança, reservada a eles. O testador só dispõe da outra metade.</p>
-      <p><b>O testamento:</b></p>
-      <ul><li>pode ser feito a partir dos <b>16 anos</b>;</li><li>é <b>pessoal</b> e pode ser <b>mudado</b> a qualquer tempo;</li><li>não pode ser <b>conjunto</b>, isto é, um só para duas pessoas.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma comum</th><th>Testemunhas</th></tr></thead><tbody>
-      <tr><td><b>Público</b></td><td>2</td></tr>
-      <tr><td><b>Cerrado</b></td><td>2</td></tr>
-      <tr><td><b>Particular</b></td><td>pelo menos <b>3</b></td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Legítima</b><b>Metade</b> da herança, reservada a eles</div><div class="ce-vd"><b>Parte disponível</b>A outra <b>metade</b>, livre para o testador</div></div>
+      <h4>O testamento</h4>
+      <ul><li>Pode ser feito a partir dos <b>16 anos</b>.</li><li>É <b>pessoal</b> e pode ser <b>mudado</b> a qualquer tempo.</li><li>Não pode ser <b>conjunto</b>, isto é, um só para duas pessoas.</li></ul>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma comum</th><th>Testemunhas</th></tr></thead><tbody><tr><td><b>Público</b></td><td>2</td></tr><tr><td><b>Cerrado</b></td><td>2</td></tr><tr><td><b>Particular</b></td><td>pelo menos <b>3</b></td></tr></tbody></table></div>`,
+      av: ['<b>Irmão</b> não é herdeiro necessário: pode ficar sem nada.', 'Quem tem 16 anos já pode <b>testar</b>.', 'Testamento <b>particular</b>: pelo menos <b>3</b> testemunhas. Os outros, 2.'] },
     { t: '📁 Inventário e partilha', ini: 'o inventário lista bens e dívidas. A partilha divide o que sobrou.', h: `
-      <ul><li><b>Inventariante:</b> administra a herança até a partilha.</li><li><b>Dívidas:</b> a <b>herança</b> paga primeiro. Depois da partilha, cada herdeiro responde na <b>proporção</b> do que recebeu.</li></ul>
-      <p><b>Colação:</b> o descendente informa as <b>doações</b> que recebeu em vida, para <b>igualar</b> as legítimas.</p>
-      <p><b>Sonegação:</b> quem <b>esconde</b> um bem da herança perde o direito sobre ele.</p>
-      <p><b>Partilha:</b> se os herdeiros <b>divergirem</b>, é sempre <b>judicial</b>. Qualquer um pode pedi-la, mesmo que o testador a proíba.</p>` }
+      <div class="ce-cp"><div><b>Inventariante</b>Administra a herança até a partilha</div><div><b>Dívidas</b>A <b>herança</b> paga primeiro. Depois da partilha, cada herdeiro responde na <b>proporção</b> do que recebeu.</div></div>
+      <div class="ce-cp"><div class="ce-az"><b>Colação</b>O descendente informa as <b>doações</b> que recebeu em vida, para <b>igualar</b> as legítimas</div><div class="ce-vm"><b>Sonegação</b>Quem <b>esconde</b> um bem perde o direito sobre ele</div></div>`,
+      av: ['Herdeiros <b>divergiram</b>? A partilha é sempre <b>judicial</b>.', 'Qualquer um pode pedir a partilha, <b>mesmo que o testador a proíba</b>.', 'Colação é <b>igualar</b> os filhos, e não devolver a doação ao Estado ou a terceiros.'] }
   ],
   bizus: ['Morreu, a herança já passou.', 'Quem renuncia não é representado; o indigno é.', 'Descendentes, ascendentes, cônjuge, colaterais.', 'Metade é da lei; metade é sua.', 'Escondeu, perdeu.'],
   jogos: [

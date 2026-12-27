@@ -4,32 +4,33 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp24.htm', L160 = 'ht
 centralAdd({
   id: 'let-convenios', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'LC 24/1975, LC 160/2017 e CF/88, arts. 150, § 6º, e 155, § 2º, XII, “g”, conferidos no Planalto',
+  novo: 1,
   resumo: [
     { t: '⚔️ Guerra fiscal e convênio', ini: 'um Estado baixa o imposto para atrair fábricas. O vizinho faz o mesmo. No fim, todos perdem. Por isso, benefício de ICMS precisa de acordo entre os Estados.', h: `
       <p>A Constituição manda a <b>lei complementar</b> regular como os Estados e o DF, por <b>deliberação conjunta</b>, concedem e revogam benefícios de ICMS.</p>
-      <p>Essa lei é a <b>LC 24/1975</b>. O acordo chama-se <b>convênio</b> e é feito no <b>Confaz</b>.</p>
-      <p><b>E a lei do Estado?</b> A Constituição também exige <b>lei específica</b> para conceder benefício, sem prejuízo do convênio.</p>
-      <p><b>Fim previsto:</b> o ICMS será extinto a partir de 2033.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>A lei</b><b>LC 24/1975</b></div><div class="ce-az"><b>O acordo</b>Chama-se <b>convênio</b></div><div class="ce-az"><b>O lugar</b>É feito no <b>Confaz</b></div></div>
+      <div class="ce-cx ce-am"><b>E a lei do Estado?</b>A Constituição também exige <b>lei específica</b> para conceder benefício, sem prejuízo do convênio.</div>
+      <p><b>Fim previsto:</b> o ICMS será extinto a partir de 2033.</p>`,
+      av: ['Convênio <b>não dispensa</b> a lei específica. São duas exigências.', 'Lei estadual <b>sozinha</b>, sem convênio, não basta para dar benefício de ICMS.', 'A decisão é <b>conjunta</b> dos Estados e do DF, e não da União.'] },
     { t: '🎁 O que precisa de convênio', ini: 'não é só a isenção. Tudo o que diminui o peso do ICMS, mesmo com outro nome, precisa do acordo.', h: `
-      <ul><li><b>Isenção</b></li><li><b>Redução da base de cálculo</b></li><li><b>Devolução</b> do tributo, total ou parcial, direta ou indireta</li><li><b>Crédito presumido</b></li><li><b>Outros incentivos</b> fiscais ou <b>financeiro-fiscais</b> que reduzam o ônus</li><li><b>Prorrogação</b> e extensão das isenções</li></ul>
-      <p><b>Municípios:</b> <b>não podem</b> conceder esses benefícios sobre a sua parcela do ICMS.</p>` },
+      <h4>Precisam de convênio</h4>
+      <ul><li><b>Isenção</b>.</li><li><b>Redução da base de cálculo</b>.</li><li><b>Devolução</b> do tributo, total ou parcial, direta ou indireta.</li><li><b>Crédito presumido</b>.</li><li><b>Outros incentivos</b> fiscais ou <b>financeiro-fiscais</b> que reduzam o ônus.</li><li><b>Prorrogação</b> e extensão das isenções.</li></ul>
+      <div class="ce-cx ce-vm"><b>Municípios</b><b>Não podem</b> conceder esses benefícios sobre a sua parcela do ICMS.</div>`,
+      av: ['Até <b>prorrogar</b> uma isenção exige convênio.', 'Incentivo <b>financeiro-fiscal</b>, que não mexe na alíquota, também entra.', 'A <b>devolução indireta</b> do imposto também entra.'] },
     { t: '🗳️ Quórum', ini: 'para dar benefício, todos os Estados presentes precisam concordar. Para tirar, basta a grande maioria.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ato</th><th>Quórum</th></tr></thead><tbody>
-      <tr><td><b>Instalar</b> a reunião</td><td>Representantes da <b>maioria</b> das unidades</td></tr>
-      <tr><td><b>Conceder</b></td><td><b>Unanimidade</b> dos Estados representados</td></tr>
-      <tr><td><b>Revogar</b>, no todo ou em parte</td><td><b>4/5</b> dos representantes presentes</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Instalar a reunião</b>Representantes da <b>maioria</b> das unidades</div><div class="ce-vd"><b>Conceder</b><b>Unanimidade</b> dos Estados representados</div><div class="ce-am"><b>Revogar, no todo ou em parte</b><b>4/5</b> dos representantes presentes</div></div>
       <p><b>Todos</b> os Estados e o DF são convocados. O governo federal <b>preside</b> a reunião.</p>
-      <p>O convênio pode limitar uma cláusula a <b>uma ou algumas</b> unidades.</p>` },
+      <p>O convênio pode limitar uma cláusula a <b>uma ou algumas</b> unidades.</p>`,
+      av: ['<b>Conceder</b> é unanimidade. <b>Revogar</b> é 4/5. A banca troca.', 'A unanimidade é dos Estados <b>representados</b>, e não de todos os do país.', 'A União <b>preside</b>, mas a deliberação é dos Estados e do DF.'] },
     { t: '📅 Do convênio à vigência', ini: 'aprovar na reunião não basta. Cada governador precisa ratificar. E quem fica calado concorda.', h: `
-      <ol><li><b>Até 10 dias</b> da reunião: publicação no DOU.</li><li><b>15 dias</b> da publicação: cada <b>Poder Executivo</b> ratifica ou não, por <b>decreto</b>.</li><li><b>Silêncio</b> = ratificação <b>tácita</b>.</li><li><b>Até 10 dias</b> do fim do prazo: publica-se a ratificação ou a rejeição.</li><li><b>30º dia</b> após essa publicação: <b>vigência</b>, salvo disposição em contrário.</li></ol>
-      <ul><li><b>Concessão:</b> é rejeitada se <b>um</b> Executivo não ratificar.</li><li><b>Revogação:</b> precisa da ratificação de <b>4/5</b> das unidades.</li><li>O convênio ratificado <b>obriga todas</b>, até as que <b>faltaram</b>, se foram convocadas.</li></ul>` },
+      <div class="ce-pa"><div><b>Até 10 dias</b> da reunião: publicação no DOU</div><div><b>15 dias</b> da publicação: cada <b>Poder Executivo</b> ratifica ou não, por <b>decreto</b></div><div><b>Até 10 dias</b> do fim do prazo: publica-se a ratificação ou a rejeição</div><div><b>30º dia</b> após essa publicação: <b>vigência</b>, salvo disposição em contrário</div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Concessão</b>É rejeitada se <b>um</b> Executivo não ratificar</div><div class="ce-am"><b>Revogação</b>Precisa da ratificação de <b>4/5</b> das unidades</div></div>`,
+      av: ['<b>Silêncio</b> vale como ratificação <b>tácita</b>.', 'Quem ratifica é o <b>Executivo</b>, por decreto.', 'O convênio <b>obriga todas</b> as unidades, até as que <b>faltaram</b>, se foram convocadas.'] },
     { t: '🚫 Sanções e LC 160/2017', ini: 'benefício sem convênio é nulo, e o imposto pode ser cobrado. Como havia muitos casos antigos, uma lei permitiu acertar o passado.', h: `
-      <p><b>Benefício sem convênio (LC 24, art. 8º), cumulativamente:</b></p>
-      <ul><li><b>nulidade</b> do ato;</li><li><b>ineficácia do crédito</b> de quem recebeu a mercadoria;</li><li><b>exigência</b> do imposto não pago ou devolvido.</li></ul>
+      <div class="ce-cx ce-vm"><b>Benefício sem convênio (LC 24, art. 8º), tudo junto</b><ul><li><b>Nulidade</b> do ato</li><li><b>Ineficácia do crédito</b> de quem recebeu a mercadoria</li><li><b>Exigência</b> do imposto não pago ou devolvido</li></ul></div>
       <p><b>LC 160/2017:</b> permitiu, por convênio, <b>perdoar</b> os créditos dos benefícios irregulares e <b>reinstituí-los</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quórum especial da LC 160</th></tr></thead><tbody>
-      <tr><td><b>2/3</b> das unidades federadas, <b>e</b></td></tr><tr><td><b>1/3</b> das unidades de <b>cada uma</b> das 5 regiões</td></tr></tbody></table></div>
-      <p>Esse quórum vale para essa <b>regularização</b>. A regra geral continua a <b>unanimidade</b>.</p>` }
+      <div class="ce-cx ce-az"><b>Quórum especial da LC 160</b><ul><li><b>2/3</b> das unidades federadas, <b>e</b></li><li><b>1/3</b> das unidades de <b>cada uma</b> das 5 regiões</li></ul></div>`,
+      av: ['O quórum de 2/3 vale só para essa <b>regularização</b>. A regra geral continua a <b>unanimidade</b>.', 'São os <b>dois</b> quóruns juntos, e não um ou outro.', 'Quem <b>recebeu</b> a mercadoria também perde: o crédito fica ineficaz.'] }
   ],
   bizus: ['Benefício de ICMS: só com acordo.', 'Mudou o nome, reduziu o ônus? Precisa de convênio.', 'Dar: todos. Tirar: quatro quintos.', 'Quem cala, ratifica.', 'LC 160: dois terços do país e um terço de cada região.'],
   jogos: [

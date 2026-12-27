@@ -4,47 +4,30 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-principios', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, preâmbulo e arts. 1º a 4º, conferidos no Planalto; posição do STF sobre o preâmbulo e explicações em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🇧🇷 A forma do Brasil', ini: 'o nome do país já conta muita coisa: República Federativa do Brasil.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>O quê</th><th>No Brasil</th><th>O oposto</th></tr></thead><tbody>
-      <tr><td><b>Forma de Estado</b></td><td><b>Federação</b></td><td>Estado unitário</td></tr>
-      <tr><td><b>Forma de governo</b></td><td><b>República</b></td><td>Monarquia</td></tr>
-      <tr><td><b>Sistema de governo</b></td><td><b>Presiden&shy;cialismo</b></td><td>Parlamen&shy;tarismo</td></tr>
-      <tr><td><b>Regime político</b></td><td><b>Democracia</b></td><td>Autocracia</td></tr></tbody></table></div>
-      <p><b>Federação:</b> há vários entes com <b>autonomia</b>. A união é <b>indissolúvel</b>: ninguém pode sair.</p>
-      <p><b>República:</b> o governante é <b>eleito</b>, fica por <b>tempo certo</b> e <b>presta contas</b>.</p>
-      <p><b>Democracia semidireta:</b> o povo decide por <b>representantes</b> e também <b>diretamente</b> (plebiscito, referendo e iniciativa popular).</p>
-      <p><b>Preâmbulo</b> (o texto de abertura): segundo o STF, <b>não tem força de norma</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Forma de Estado</b><small>oposto: Estado unitário</small><b>Federação</b></div><div class="ce-az"><b>Forma de governo</b><small>oposto: Monarquia</small><b>República</b></div><div class="ce-az"><b>Sistema de governo</b><small>oposto: Parlamentarismo</small><b>Presidencialismo</b></div><div class="ce-az"><b>Regime político</b><small>oposto: Autocracia</small><b>Democracia</b></div></div>
+      <ul><li><b>Federação:</b> há vários entes com <b>autonomia</b>. A união é <b>indissolúvel</b>: ninguém pode sair.</li><li><b>República:</b> o governante é <b>eleito</b>, fica por <b>tempo certo</b> e <b>presta contas</b>.</li><li><b>Democracia semidireta:</b> o povo decide por <b>representantes</b> e também <b>diretamente</b> (plebiscito, referendo e iniciativa popular).</li></ul>`,
+      av: ['Federação é forma de <b>Estado</b>. República é forma de <b>governo</b>. É a troca clássica.', 'O <b>preâmbulo</b>, segundo o STF, <b>não tem força de norma</b>.', 'A democracia é <b>semidireta</b>, e não só representativa.'] },
     { t: '🧱 Fundamentos (art. 1º)', ini: 'fundamento é a base da casa. São cinco.', h: `
-      <p><b>SO-CI-DI-VA-PLU:</b></p>
-      <ul><li><b>SO</b>berania;</li><li><b>CI</b>dadania;</li><li><b>DI</b>gnidade da pessoa humana;</li><li><b>VA</b>lores sociais do trabalho e da <b>livre iniciativa</b>;</li><li><b>PLU</b>ralismo político.</li></ul>
-      <p><b>Soberania:</b> o país não obedece a outro país. É do <b>Estado brasileiro</b>. Estados e municípios têm só <b>autonomia</b>.</p>
-      <p><b>Pluralismo político</b> não é só ter vários <b>partidos</b>. É aceitar <b>ideias diferentes</b> na sociedade.</p>
-      <p><b>Trabalho e livre iniciativa</b> aparecem <b>juntos</b>: nenhum anula o outro.</p>` },
+      <div class="ce-cx ce-az"><b>SO-CI-DI-VA-PLU</b><ul><li><b>SO</b>berania</li><li><b>CI</b>dadania</li><li><b>DI</b>gnidade da pessoa humana</li><li><b>VA</b>lores sociais do trabalho e da <b>livre iniciativa</b></li><li><b>PLU</b>ralismo político</li></ul></div>
+      <p><b>Trabalho e livre iniciativa</b> aparecem <b>juntos</b>: nenhum anula o outro.</p>`,
+      av: ['<b>Soberania</b> é do <b>Estado brasileiro</b>. Estados e municípios têm só <b>autonomia</b>.', '<b>Pluralismo político</b> não é só ter vários <b>partidos</b>. É aceitar <b>ideias diferentes</b>.', 'Fundamento não é objetivo: <b>erradicar a pobreza</b>, por exemplo, não está aqui.'] },
     { t: '⚖️ Separação dos Poderes (art. 2º)', ini: 'quem faz a lei não é quem julga. Isso evita que alguém mande em tudo.', h: `
-      <p><b>São três:</b> Legislativo, Executivo e Judiciário. São <b>independentes e harmônicos</b> entre si.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Poder</th><th>Função típica</th><th>Exemplo de atípica</th></tr></thead><tbody>
-      <tr><td><b>Legislativo</b></td><td>Legislar e <b>fiscalizar</b></td><td>Senado <b>julga</b> o presidente</td></tr>
-      <tr><td><b>Executivo</b></td><td>Administrar</td><td>Editar <b>medida provisória</b></td></tr>
-      <tr><td><b>Judiciário</b></td><td>Julgar</td><td>Fazer <b>concurso</b> para o tribunal</td></tr></tbody></table></div>
-      <p><b>Freios e contrapesos:</b> um Poder <b>controla</b> o outro. Exemplo: o presidente <b>veta</b> um projeto, e o Congresso pode <b>derrubar</b> o veto.</p>
-      <p><b>É cláusula pétrea.</b> Uma emenda não pode acabar com ela.</p>` },
+      <p>São <b>independentes e harmônicos</b> entre si.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Poder</th><th>Função típica</th><th>Exemplo de atípica</th></tr></thead><tbody><tr><td><b>Legislativo</b></td><td>Legislar e <b>fiscalizar</b></td><td>Senado <b>julga</b> o presidente</td></tr><tr><td><b>Executivo</b></td><td>Administrar</td><td>Editar <b>medida provisória</b></td></tr><tr><td><b>Judiciário</b></td><td>Julgar</td><td>Fazer <b>concurso</b> para o tribunal</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Freios e contrapesos</b>Um Poder <b>controla</b> o outro. O presidente <b>veta</b> um projeto, e o Congresso pode <b>derrubar</b> o veto.</div>`,
+      av: ['<b>Medida provisória</b> é função atípica do Executivo.', 'O Senado também <b>julga</b>: é função atípica do Legislativo.', 'A separação é <b>cláusula pétrea</b>: emenda não acaba com ela.'] },
     { t: '🎯 Objetivos (art. 3º)', ini: 'objetivo é aonde o país quer chegar. Por isso, começa com verbo.', h: `
-      <p><b>CON-GA-ER-PRO:</b></p>
-      <ul><li><b>CON</b>struir uma sociedade <b>livre, justa e solidária</b>;</li><li><b>GA</b>rantir o desenvolvimento <b>nacional</b>;</li><li><b>ER</b>radicar a pobreza e a marginalização e <b>reduzir</b> as desigualdades sociais e regionais;</li><li><b>PRO</b>mover o bem de todos, sem preconceito.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fundamento</th><th>Objetivo</th></tr></thead><tbody>
-      <tr><td><b>Base</b>: já existe</td><td><b>Meta</b>: buscar</td></tr>
-      <tr><td>Substan&shy;tivo: <b>cidadania</b></td><td>Verbo: <b>garantir</b></td></tr></tbody></table></div>
-      <p><b>Pegadinha clássica:</b> a pobreza se <b>erradica</b>; a desigualdade se <b>reduz</b>. A prova troca os dois.</p>` },
+      <div class="ce-cx ce-az"><b>CON-GA-ER-PRO</b><ul><li><b>CON</b>struir uma sociedade <b>livre, justa e solidária</b></li><li><b>GA</b>rantir o desenvolvimento <b>nacional</b></li><li><b>ER</b>radicar a pobreza e a marginalização e <b>reduzir</b> as desigualdades sociais e regionais</li><li><b>PRO</b>mover o bem de todos, sem preconceito</li></ul></div>
+      <div class="ce-cp"><div><b>Fundamento</b><b>Base</b>: já existe. É substantivo: <b>cidadania</b>.</div><div class="ce-vd"><b>Objetivo</b><b>Meta</b>: buscar. É verbo: <b>garantir</b>.</div></div>`,
+      av: ['A pobreza se <b>erradica</b>; a desigualdade se <b>reduz</b>. A prova troca os dois.', 'Começa com <b>verbo</b>? É objetivo.', 'O desenvolvimento é <b>nacional</b>, e não regional.'] },
     { t: '🌎 Relações internacionais (art. 4º)', ini: 'são as regras do Brasil para lidar com os outros países.', h: `
-      <p><b>São dez princípios:</b></p>
-      <ul><li><b>independência</b> nacional;</li><li>prevalência dos <b>direitos humanos</b>;</li><li><b>autodeterminação</b> dos povos;</li><li><b>não intervenção</b>;</li><li><b>igualdade</b> entre os Estados;</li><li>defesa da <b>paz</b>;</li><li><b>solução pacífica</b> dos conflitos;</li><li><b>repúdio</b> ao terrorismo e ao racismo;</li><li><b>cooperação</b> entre os povos;</li><li>concessão de <b>asilo político</b>.</li></ul>
-      <p><b>Autodeterminação:</b> cada povo escolhe o <b>seu próprio</b> governo.</p>
-      <p><b>Não confunda:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Artigo</th></tr></thead><tbody>
-      <tr><td><b>Soberania</b></td><td>1º: fundamento</td></tr>
-      <tr><td><b>Indepen&shy;dência nacional</b></td><td>4º: relação internacional</td></tr></tbody></table></div>
-      <p><b>América Latina:</b> o Brasil busca a integração <b>econômica, política, social e cultural</b>. Os alvos são os povos da América <b>Latina</b>, e não os do mundo todo.</p>` }
+      <h4>São dez princípios</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Entre os países</b><ul><li><b>Independência</b> nacional</li><li><b>Autodeterminação</b> dos povos</li><li><b>Não intervenção</b></li><li><b>Igualdade</b> entre os Estados</li><li><b>Cooperação</b> entre os povos</li></ul></div><div class="ce-vd"><b>Paz e direitos</b><ul><li>Prevalência dos <b>direitos humanos</b></li><li>Defesa da <b>paz</b></li><li><b>Solução pacífica</b> dos conflitos</li><li><b>Repúdio</b> ao terrorismo e ao racismo</li><li>Concessão de <b>asilo político</b></li></ul></div></div>
+      <p><b>Autodeterminação:</b> cada povo escolhe o <b>seu próprio</b> governo.</p>`,
+      av: ['<b>Soberania</b> está no art. 1º, como fundamento. <b>Independência nacional</b> está no art. 4º.', 'A integração <b>econômica, política, social e cultural</b> é com a América <b>Latina</b>, e não com o mundo todo.', '<b>Repúdio</b> é ao terrorismo e ao <b>racismo</b>.'] }
   ],
   bizus: ['Federação é o Estado; República é o governo.', 'SO-CI-DI-VA-PLU: os cinco fundamentos.', 'Independentes e harmônicos: um freia o outro.', 'Objetivo começa com verbo.', 'Soberania no 1º; independência no 4º.'],
   jogos: [

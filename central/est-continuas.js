@@ -2,43 +2,34 @@
 centralAdd({
   id: 'est-continuas', revisado: '2026-12-27',
   fontes: 'Fórmulas das distribuições contínuas em resumo nosso, conferidas em material de estudo; dados e contas próprios',
+  novo: 1,
   resumo: [
     { t: '🌊 Densidade: probabilidade é área', ini: 'variável contínua é uma medida, como tempo ou peso. Entre dois valores sempre cabe outro.', h: `
-      <p><b>A probabilidade é a área</b> embaixo da curva de densidade.</p>
-      <ul><li>A área <b>total</b> vale <b>1</b>.</li><li>A chance de um valor <b>exato</b> é <b>zero</b>.</li><li>Por isso, incluir ou não a ponta do intervalo <b>não muda</b> a conta.</li></ul>
-      <p><b>Função acumulada, F(x):</b> é a chance de a variável ser <b>até x</b>.</p>
-      <p><b>Entre a e b:</b> F(b) <b>−</b> F(a).</p>
-      <p><b>Exemplo:</b> a densidade é kx, de 0 a 2. A figura é um triângulo de base 2 e altura 2k. Área: 2 × 2k ÷ 2 = 2k. Como a área é 1, k = <b>1/2</b>.</p>` },
+      <div class="ce-cx ce-az"><b>A probabilidade é a área</b>Fica embaixo da curva de densidade. A área <b>total</b> vale <b>1</b>.</div>
+      <p><b>Função acumulada, F(x):</b> é a chance de a variável ser <b>até x</b>. <b>Entre a e b:</b> F(b) <b>−</b> F(a).</p>
+      <div class="ce-cx ce-az"><b>🧮 Densidade kx, de 0 a 2</b>A figura é um triângulo de base 2 e altura 2k. Área: 2 × 2k ÷ 2 = 2k. Como a área é 1, k = <b>1/2</b>.</div>`,
+      av: ['A chance de um valor <b>exato</b> é <b>zero</b>.', 'Por isso, incluir ou não a <b>ponta</b> do intervalo não muda a conta.', 'A <b>altura</b> da curva não é a probabilidade: a área é.'] },
     { t: '▭ Uniforme', ini: 'na uniforme, trechos do mesmo tamanho têm a mesma chance. O gráfico é um retângulo.', h: `
-      <p>De <b>a</b> até <b>b</b>:</p>
-      <ul><li><b>Média:</b> (a + b) ÷ 2.</li><li><b>Variância:</b> (b − a)² ÷ <b>12</b>.</li><li><b>Probabilidade:</b> tamanho do trecho pedido ÷ tamanho <b>total</b>.</li></ul>
-      <p><b>Exemplo:</b> espera de 0 a 20 minutos.</p>
-      <ul><li>Média: 20 ÷ 2 = <b>10</b>.</li><li>Chance de esperar mais de 15: 5 ÷ 20 = <b>25%</b>.</li></ul>` },
+      <p>Vai de <b>a</b> até <b>b</b>, com a mesma altura.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Média</b>(a + b) ÷ 2</div><div class="ce-az"><b>Variância</b>(b − a)² ÷ <b>12</b></div><div class="ce-vd"><b>Probabilidade</b>Trecho pedido ÷ tamanho <b>total</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Espera de 0 a 20 minutos</b>Média: 20 ÷ 2 = <b>10</b>. Chance de esperar mais de 15: 5 ÷ 20 = <b>25%</b>.</div>`,
+      av: ['Na variância, divide-se por <b>12</b>.', 'Use o <b>tamanho</b> do trecho: de 15 a 20 são 5.', 'Na média, <b>some</b> as pontas; na variância, <b>subtraia</b>.'] },
     { t: '⏳ Exponencial', ini: 'a exponencial mede o tempo até algo acontecer, como a próxima chamada.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Poisson</th><th>Exponencial</th></tr></thead><tbody>
-      <tr><td>Conta <b>quantas</b> vezes</td><td>Mede o <b>tempo</b> entre elas</td></tr>
-      <tr><td>Discreta</td><td>Contínua</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Poisson</th><th>Exponencial</th></tr></thead><tbody><tr><td>Conta <b>quantas</b> vezes</td><td>Mede o <b>tempo</b> entre elas</td></tr><tr><td>Discreta</td><td>Contínua</td></tr></tbody></table></div>
       <p><b>λ</b> é a taxa, ou seja, quantas vezes por período.</p>
-      <ul><li><b>Média:</b> 1 ÷ λ.</li><li><b>Desvio padrão:</b> também <b>1 ÷ λ</b>.</li><li><b>Chance de passar de t:</b> e<sup>−λt</sup>.</li></ul>
-      <p><b>Exemplo:</b> 4 chamadas por hora. O tempo médio entre elas é 1/4 de hora, ou <b>15 minutos</b>.</p>
-      <p><b>Sem memória:</b> já ter esperado <b>não muda</b> a chance de esperar mais.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Média</b>1 ÷ λ</div><div class="ce-az"><b>Desvio padrão</b>Também <b>1 ÷ λ</b></div><div class="ce-vd"><b>Chance de passar de t</b>e<sup>−λt</sup></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>4 chamadas por hora. O tempo médio entre elas é 1/4 de hora, ou <b>15 minutos</b>.</div>`,
+      av: ['<b>Sem memória</b>: já ter esperado não muda a chance de esperar mais.', 'Média e <b>desvio padrão</b> são iguais. Na Poisson, são iguais média e <b>variância</b>.', 'e<sup>−λt</sup> é a chance de <b>passar</b> de t, e não de ficar abaixo.'] },
     { t: '🔔 Normal', ini: 'a normal é a curva em forma de sino. A maioria dos valores fica perto da média.', h: `
       <p><b>É simétrica:</b> média = mediana = moda. Cada lado tem <b>50%</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Distância da média</th><th>Dados</th></tr></thead><tbody>
-      <tr><td>Até <b>1</b> desvio</td><td>cerca de <b>68%</b></td></tr>
-      <tr><td>Até <b>2</b> desvios</td><td>cerca de <b>95%</b></td></tr>
-      <tr><td>Até <b>3</b> desvios</td><td>cerca de <b>99,7%</b></td></tr></tbody></table></div>
-      <p><b>Valor padronizado:</b> Z = (valor − média) ÷ <b>desvio padrão</b>.</p>
-      <p><b>Z</b> diz a quantos desvios o valor está da média. A normal padrão tem média <b>0</b> e desvio <b>1</b>.</p>
-      <p><b>Exemplo:</b> média 170 e desvio 10. Para 185, Z = 15 ÷ 10 = <b>1,5</b>.</p>` },
+      <div class="ce-fx"><div class="ce-vd"><b>Até 1 desvio</b><span>cerca de <b>68%</b></span></div><div class="ce-am"><b>Até 2 desvios</b><span>cerca de <b>95%</b></span></div><div><b>Até 3 desvios</b><span>cerca de <b>99,7%</b></span></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Z = (valor − média) ÷ desvio padrão</b>Média 170 e desvio 10. Para 185, Z = 15 ÷ 10 = <b>1,5</b>.</div>`,
+      av: ['Divide-se pelo <b>desvio padrão</b>, e não pela variância.', 'A normal <b>padrão</b> tem média 0 e desvio 1.', 'Além de 2 desvios, sobram cerca de 5% nos <b>dois</b> lados.'] },
     { t: '➕ Somas e outras distribuições', ini: 'quando somamos muitas variáveis, o resultado costuma ficar parecido com a normal.', h: `
-      <p><b>Normais independentes:</b> a soma e a diferença também são <b>normais</b>.</p>
-      <ul><li>As médias <b>somam</b> ou <b>subtraem</b>, conforme a conta.</li><li>As <b>variâncias sempre somam</b>, até na diferença.</li></ul>
-      <p><b>Teorema Central do Limite:</b> com amostra <b>grande</b>, a <b>média da amostra</b> fica perto da normal, mesmo que os dados não sejam normais. A variância precisa ser finita.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Distribuição</th><th>Marca</th></tr></thead><tbody>
-      <tr><td><b>Qui-quadrado</b></td><td>Soma de <b>quadrados</b> de normais padrão independentes</td></tr>
-      <tr><td><b>t de Student</b></td><td>Simétrica, com caudas <b>mais pesadas</b> que as da normal</td></tr>
-      <tr><td><b>F</b></td><td><b>Razão</b> entre duas qui-quadrado, cada uma dividida por seus graus de liberdade</td></tr></tbody></table></div>` }
+      <div class="ce-cx ce-az"><b>Normais independentes</b>A soma e a diferença também são <b>normais</b>. As médias <b>somam</b> ou <b>subtraem</b>, conforme a conta.</div>
+      <div class="ce-cx ce-vd"><b>Teorema Central do Limite</b>Com amostra <b>grande</b>, a <b>média da amostra</b> fica perto da normal, mesmo que os dados não sejam normais. A variância precisa ser finita.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Distribuição</th><th>Marca</th></tr></thead><tbody><tr><td><b>Qui-quadrado</b></td><td>Soma de <b>quadrados</b> de normais padrão independentes</td></tr><tr><td><b>t de Student</b></td><td>Simétrica, com caudas <b>mais pesadas</b> que as da normal</td></tr><tr><td><b>F</b></td><td><b>Razão</b> entre duas qui-quadrado, cada uma dividida por seus graus de liberdade</td></tr></tbody></table></div>`,
+      av: ['As <b>variâncias sempre somam</b>, até na diferença.', 'O teorema fala da <b>média da amostra</b>, e não dos dados.', '<b>t de Student</b> tem caudas <b>mais pesadas</b> que as da normal.'] }
   ],
   bizus: ['Contínua: probabilidade é área.', 'Uniforme: trecho dividido pelo total.', 'Poisson conta; exponencial cronometra.', '68, 95 e 99,7: um, dois e três desvios.', 'Na diferença, as variâncias também somam.'],
   jogos: [

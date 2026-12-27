@@ -6,56 +6,35 @@ const A = 'https://www.planalto.gov.br/ccivil_03/leis/l9882.htm';
 centralAdd({
   id: 'const-controle', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 52, X, 97, 102 e 103, Leis 9.868/1999 e 9.882/1999, conferidas no Planalto; decisões do STF e explicações em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🧱 A ideia', ini: 'a Constituição está acima das outras normas. O controle verifica se elas a respeitam.', h: `
-      <p><b>Uma lei pode errar de duas formas:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Vício</th><th>Onde está o erro</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Formal</b></td><td>No <b>modo</b> de fazer</td><td>Município faz lei <b>penal</b></td></tr>
-      <tr><td><b>Material</b></td><td>No <b>conteúdo</b></td><td>Lei cria pena <b>perpétua</b></td></tr></tbody></table></div>
-      <p><b>Quando se controla:</b></p>
-      <ul><li><b>preventivo:</b> antes de a lei nascer. Exemplo: o <b>veto</b> do presidente;</li><li><b>repressivo:</b> depois de pronta. Em regra, cabe ao <b>Judiciário</b>.</li></ul>
-      <p><b>O Judiciário também previne, mas só em um caso:</b> mandado de segurança de <b>parlamentar</b> contra a tramitação que fere a Constituição.</p>
-      <p><b>Lei mais velha que a Constituição</b> não vira inconstitucional. Ela é <b>recebida</b> ou <b>revogada</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Vício formal</b>Erro no <b>modo</b> de fazer. Ex.: Município faz lei <b>penal</b>.</div><div class="ce-vm"><b>Vício material</b>Erro no <b>conteúdo</b>. Ex.: lei cria pena <b>perpétua</b>.</div></div>
+      <h4>Quando se controla</h4>
+      <div class="ce-cp"><div><b>Preventivo</b><b>Antes</b> de a lei nascer. Ex.: o <b>veto</b> do presidente.</div><div><b>Repressivo</b><b>Depois</b> de pronta. Em regra, cabe ao <b>Judiciário</b>.</div></div>`,
+      av: ['O Judiciário também previne, mas só em <b>um</b> caso: mandado de segurança de <b>parlamentar</b> contra a tramitação que fere a Constituição.', 'Lei <b>mais velha que a Constituição</b> não vira inconstitucional: é <b>recebida</b> ou <b>revogada</b>.', 'Quem não tem <b>competência</b> para o tema gera vício <b>formal</b>.'] },
     { t: '⚖️ Difuso e concentrado', ini: 'há dois caminhos para levar o problema ao Judiciário.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Difuso</th><th>Concentrado</th></tr></thead><tbody>
-      <tr><td><b>Quem julga</b></td><td><b>Qualquer</b> juiz ou tribunal</td><td>Só o <b>STF</b>*</td></tr>
-      <tr><td><b>Onde surge</b></td><td>Em um <b>caso concreto</b></td><td>Em ação sobre a <b>própria lei</b></td></tr>
-      <tr><td><b>Vale para</b></td><td>As <b>partes</b>, em regra</td><td><b>Todos</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Difuso</th><th>Concentrado</th></tr></thead><tbody><tr><td><b>Quem julga</b></td><td><b>Qualquer</b> juiz ou tribunal</td><td>Só o <b>STF</b>*</td></tr><tr><td><b>Onde surge</b></td><td>Em um <b>caso concreto</b></td><td>Em ação sobre a <b>própria lei</b></td></tr><tr><td><b>Vale para</b></td><td>As <b>partes</b>, em regra</td><td><b>Todos</b></td></tr></tbody></table></div>
       <p>* Quando a comparação é com a Constituição <b>Federal</b>. Com a do estado, quem julga é o Tribunal de Justiça.</p>
-      <p><b>Reserva de plenário:</b> no tribunal, só a <b>maioria absoluta</b> do pleno ou do órgão especial declara a lei inconstitucional.</p>
-      <ul><li>Uma turma <b>deixar de aplicar</b> a lei por esse motivo, mesmo sem declarar, também fere a regra (Súmula Vinculante 10).</li><li>O juiz de <b>primeiro grau</b> decide sozinho.</li></ul>
-      <p><b>Papel do Senado:</b> o texto diz que ele <b>suspende</b> a lei declarada inconstitucional pelo STF. Para o STF, hoje o Senado apenas dá <b>publicidade</b> à decisão.</p>` },
+      <div class="ce-cx ce-az"><b>Reserva de plenário</b>No tribunal, só a <b>maioria absoluta</b> do pleno ou do órgão especial declara a lei inconstitucional.</div>
+      <p><b>Papel do Senado:</b> o texto diz que ele <b>suspende</b> a lei declarada inconstitucional pelo STF. Para o STF, hoje o Senado apenas dá <b>publicidade</b> à decisão.</p>`,
+      av: ['A turma que só <b>deixa de aplicar</b> a lei por esse motivo também fere a regra (Súmula Vinculante 10).', 'O juiz de <b>primeiro grau</b> decide sozinho.', 'No difuso, a decisão vale, em regra, para as <b>partes</b>.'] },
     { t: '🎯 As quatro ações', ini: 'no controle concentrado, cada ação serve para um problema.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ação</th><th>Serve para</th><th>Norma</th></tr></thead><tbody>
-      <tr><td><b>ADI</b></td><td><b>Derrubar</b> a lei</td><td>Federal ou estadual</td></tr>
-      <tr><td><b>ADC</b></td><td><b>Confirmar</b> a lei</td><td>Só <b>federal</b></td></tr>
-      <tr><td><b>ADO</b></td><td>Atacar a <b>falta</b> de norma</td><td>A que não foi feita</td></tr>
-      <tr><td><b>ADPF</b></td><td>Proteger <b>preceito funda&shy;mental</b></td><td>Também <b>municipal</b> e <b>anterior</b> à Consti&shy;tuição</td></tr></tbody></table></div>
-      <p><b>ADPF é a última opção:</b> só cabe se não houver outro meio eficaz.</p>
-      <p><b>ADC exige discussão real:</b> os juízes precisam estar divergindo sobre a lei.</p>
-      <p><b>ADI e ADC são o espelho uma da outra:</b> ADI <b>negada</b> confirma a lei. ADC <b>negada</b> derruba a lei.</p>
-      <p><b>Na ADO,</b> o STF <b>avisa</b> o Poder que se omitiu. Se for órgão <b>administrativo</b>, há prazo de <b>30 dias</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>ADI</b><small>federal ou estadual</small><b>Derrubar</b> a lei</div><div class="ce-vd"><b>ADC</b><small>só federal</small><b>Confirmar</b> a lei</div><div class="ce-am"><b>ADO</b><small>a que não foi feita</small>Atacar a <b>falta</b> de norma</div><div class="ce-az"><b>ADPF</b><small>também municipal e anterior à Constituição</small>Proteger <b>preceito fundamental</b></div></div>
+      <div class="ce-cx ce-az"><b>ADI e ADC são o espelho uma da outra</b>ADI <b>negada</b> confirma a lei. ADC <b>negada</b> derruba a lei.</div>
+      <p><b>Na ADO,</b> o STF <b>avisa</b> o Poder que se omitiu. Se for órgão <b>administrativo</b>, há prazo de <b>30 dias</b>.</p>`,
+      av: ['<b>ADC</b> é só de lei <b>federal</b>. Lei <b>municipal</b> só na ADPF.', '<b>ADPF é a última opção:</b> só cabe se não houver outro meio eficaz.', 'ADC exige <b>discussão real</b>: os juízes precisam estar divergindo sobre a lei.'] },
     { t: '👥 Quem pode propor', ini: 'só uma lista fechada de autoridades e entidades pode propor essas ações. A lista é a mesma para as quatro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Quem</th></tr></thead><tbody>
-      <tr><td><b>Três pessoas</b></td><td>Presidente, <b>governador</b>, <b>PGR</b></td></tr>
-      <tr><td><b>Três mesas</b></td><td>Do Senado, da Câmara, da <b>Assembleia</b></td></tr>
-      <tr><td><b>Três entidades</b></td><td>Conselho Federal da <b>OAB</b>, <b>partido</b> com representante no Congresso, <b>confederação</b> sindical ou entidade nacional</td></tr></tbody></table></div>
-      <p><b>Alguns precisam mostrar interesse no tema</b> (pertinência temática):</p>
-      <ul><li><b>governador</b>;</li><li>mesa da <b>Assembleia</b>;</li><li><b>confederação</b> ou entidade de classe.</li></ul>
-      <p><b>Não podem propor:</b> prefeito, cidadão, sindicato e a mesa do <b>Congresso</b>.</p>
-      <p><b>Dois que são ouvidos na ADI:</b></p>
-      <ul><li><b>PGR:</b> dá a sua opinião;</li><li><b>AGU:</b> <b>defende</b> a lei. O STF dispensa a defesa quando ele próprio já decidiu contra a tese.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Três pessoas</b>Presidente, <b>governador</b>, <b>PGR</b></div><div class="ce-az"><b>Três mesas</b>Do Senado, da Câmara, da <b>Assembleia</b></div><div class="ce-az"><b>Três entidades</b>Conselho Federal da <b>OAB</b>, <b>partido</b> com representante no Congresso, <b>confederação</b> sindical ou entidade nacional</div></div>
+      <div class="ce-cx ce-am"><b>Precisam mostrar interesse no tema (pertinência temática)</b><ul><li><b>Governador</b></li><li>Mesa da <b>Assembleia</b></li><li><b>Confederação</b> ou entidade de classe</li></ul></div>
+      <h4>Dois que são ouvidos na ADI</h4>
+      <div class="ce-cp"><div><b>PGR</b>Dá a sua <b>opinião</b></div><div><b>AGU</b><b>Defende</b> a lei. O STF dispensa a defesa quando ele próprio já decidiu contra a tese.</div></div>`,
+      av: ['<b>Não podem propor:</b> prefeito, cidadão, sindicato e a mesa do <b>Congresso</b>.', 'Sindicato e federação, não; só a <b>confederação</b>.', 'A OAB e o partido <b>não</b> precisam mostrar pertinência.'] },
     { t: '📣 A decisão e os efeitos', ini: 'a decisão do STF nessas ações vale para muito mais gente que as partes.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Número</th><th>Para quê</th></tr></thead><tbody>
-      <tr><td><b>8</b> ministros</td><td>Presentes para <b>começar</b></td></tr>
-      <tr><td><b>6</b> ministros</td><td>Votando igual para <b>decidir</b></td></tr>
-      <tr><td><b>2/3</b> (8 votos)</td><td>Para <b>modular</b></td></tr></tbody></table></div>
-      <p><b>A decisão:</b></p>
-      <ul><li>vale para <b>todos</b>;</li><li><b>obriga</b> os outros juízes e a Administração;</li><li>em regra, <b>volta no tempo</b> e atinge a lei desde o início (<i>ex tunc</i>).</li></ul>
-      <p><b>Modular</b> é mudar a data em que a decisão passa a valer. Exige <b>segurança jurídica</b> ou <b>excepcional interesse social</b>.</p>
-      <p><b>Liminar na ADI:</b> em regra, vale <b>dali em diante</b> (<i>ex nunc</i>).</p>
-      <p><b>Depois de propor,</b> o autor <b>não pode desistir</b>. Da decisão final, só cabem <b>embargos de declaração</b>.</p>
-      <p><b>O Legislativo</b> não fica preso: pode fazer nova lei sobre o tema.</p>` }
+      <div class="ce-cp"><div><b>8 ministros</b>Presentes para <b>começar</b></div><div><b>6 ministros</b>Votando igual para <b>decidir</b></div><div><b>2/3 (8 votos)</b>Para <b>modular</b></div></div>
+      <div class="ce-cx ce-az"><b>A decisão</b><ul><li>Vale para <b>todos</b></li><li><b>Obriga</b> os outros juízes e a Administração</li><li>Em regra, <b>volta no tempo</b> e atinge a lei desde o início (<i>ex tunc</i>)</li></ul></div>
+      <div class="ce-cp"><div><b>Modular</b>Mudar a data em que a decisão passa a valer. Exige <b>segurança jurídica</b> ou <b>excepcional interesse social</b>.</div><div><b>Liminar na ADI</b>Em regra, vale <b>dali em diante</b> (<i>ex nunc</i>)</div></div>`,
+      av: ['Decisão final volta no tempo. <b>Liminar</b>, em regra, não.', 'Depois de propor, o autor <b>não pode desistir</b>. Da decisão final, só cabem <b>embargos de declaração</b>.', 'O <b>Legislativo</b> não fica preso: pode fazer nova lei sobre o tema.'] }
   ],
   bizus: ['Formal é o jeito; material é o conteúdo.', 'Difuso: qualquer juiz. Concentrado: só o STF.', 'Lei municipal ou antiga? ADPF.', 'Três pessoas, três mesas, três entidades.', '8 para começar, 6 para decidir, 8 para modular.'],
   jogos: [

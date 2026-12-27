@@ -2,44 +2,31 @@
 centralAdd({
   id: 'est-forma', revisado: '2026-12-27',
   fontes: 'Fórmulas de assimetria, curtose e box plot em resumo nosso, conferidas em material de estudo; dados e contas próprios',
+  novo: 1,
   resumo: [
     { t: '⛰️ Assimetria: para onde vai a cauda', ini: 'imagine o gráfico dos dados como uma montanha. Se um lado desce devagar, formando uma cauda, ela é assimétrica.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Cauda</th><th>Ordem</th></tr></thead><tbody>
-      <tr><td><b>Simétrica</b></td><td>Lados iguais</td><td>média = mediana = moda</td></tr>
-      <tr><td><b>Positiva</b></td><td>À <b>direita</b></td><td><b>média</b> > mediana > moda</td></tr>
-      <tr><td><b>Negativa</b></td><td>À <b>esquerda</b></td><td><b>média</b> &lt; mediana &lt; moda</td></tr></tbody></table></div>
-      <p><b>Por quê?</b> Os valores extremos <b>puxam a média</b> para o lado da cauda.</p>
-      <p><b>Exemplo:</b> salários. Muitos ganham pouco, e poucos ganham muito. A cauda fica à <b>direita</b>.</p>
-      <p><b>Essa ordem</b> vale para a curva típica, com <b>uma só</b> moda.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Cauda</th><th>Ordem</th></tr></thead><tbody><tr><td><b>Simétrica</b></td><td>Lados iguais</td><td>média = mediana = moda</td></tr><tr><td><b>Positiva</b></td><td>À <b>direita</b></td><td><b>média</b> > mediana > moda</td></tr><tr><td><b>Negativa</b></td><td>À <b>esquerda</b></td><td><b>média</b> &lt; mediana &lt; moda</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Exemplo: salários</b>Muitos ganham pouco, e poucos ganham muito. A cauda fica à <b>direita</b>.</div>`,
+      av: ['O nome segue a <b>cauda</b>, e não onde está a maioria dos dados.', 'Os valores extremos <b>puxam a média</b> para o lado da cauda.', 'A ordem vale para a curva típica, com <b>uma só</b> moda.'] },
     { t: '📏 Coeficientes de assimetria', ini: 'o coeficiente é um número que diz o lado e a força da assimetria.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Coeficiente</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>1º de Pearson</b></td><td>(média − moda) ÷ desvio padrão</td></tr>
-      <tr><td><b>2º de Pearson</b></td><td><b>3</b> × (média − mediana) ÷ desvio padrão</td></tr>
-      <tr><td><b>Quartílico</b> (Bowley)</td><td>(Q3 + Q1 − 2 × mediana) ÷ (Q3 − Q1)</td></tr></tbody></table></div>
-      <p><b>O sinal diz o lado:</b> positivo, direita; negativo, esquerda; zero, sem assimetria por essa medida.</p>
-      <p><b>Exemplo:</b> média 30, mediana 28 e desvio 10. 2º de Pearson: 3 × 2 ÷ 10 = <b>0,6</b>. A assimetria é positiva.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Coeficiente</th><th>Conta</th></tr></thead><tbody><tr><td><b>1º de Pearson</b></td><td>(média − moda) ÷ desvio padrão</td></tr><tr><td><b>2º de Pearson</b></td><td><b>3</b> × (média − mediana) ÷ desvio padrão</td></tr><tr><td><b>Quartílico</b> (Bowley)</td><td>(Q3 + Q1 − 2 × mediana) ÷ (Q3 − Q1)</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Média 30, mediana 28 e desvio 10. 2º de Pearson: 3 × 2 ÷ 10 = <b>0,6</b>. A assimetria é positiva.</div>`,
+      av: ['O <b>sinal</b> diz o lado: positivo, direita; negativo, esquerda.', 'O 1º usa a <b>moda</b>. O 2º usa a <b>mediana</b> e tem o <b>3</b>.', '<b>Zero</b> quer dizer sem assimetria <b>por essa medida</b>.'] },
     { t: '🏔️ Curtose: pico e achatamento', ini: 'a curtose compara a curva com a normal, que é a curva em forma de sino.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Curva</th><th>Forma</th><th>Percentílico</th></tr></thead><tbody>
-      <tr><td><b>Leptocúrtica</b></td><td>Mais <b>afilada</b></td><td>menor que 0,263</td></tr>
-      <tr><td><b>Mesocúrtica</b></td><td>Como a <b>normal</b></td><td>igual a 0,263</td></tr>
-      <tr><td><b>Platicúrtica</b></td><td>Mais <b>achatada</b></td><td>maior que 0,263</td></tr></tbody></table></div>
-      <p><b>Coeficiente percentílico:</b> (Q3 − Q1) ÷ [2 × (P90 − P10)].</p>
-      <p><b>Coeficiente por momentos:</b> na normal, vale <b>3</b>. <b>Maior</b> que 3: leptocúrtica. <b>Menor</b>: platicúrtica.</p>
-      <p><b>Cuidado:</b> os dois andam em sentidos <b>opostos</b>. Se o enunciado falar em <b>excesso</b> de curtose, a normal vale <b>zero</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Curva</th><th>Forma</th><th>Percentílico</th></tr></thead><tbody><tr><td><b>Leptocúrtica</b></td><td>Mais <b>afilada</b></td><td>menor que 0,263</td></tr><tr><td><b>Mesocúrtica</b></td><td>Como a <b>normal</b></td><td>igual a 0,263</td></tr><tr><td><b>Platicúrtica</b></td><td>Mais <b>achatada</b></td><td>maior que 0,263</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Percentílico</b>(Q3 − Q1) ÷ [2 × (P90 − P10)]</div>
+      <div class="ce-cx ce-am"><b>Por momentos</b>Na normal, vale <b>3</b>. <b>Maior</b> que 3: leptocúrtica. <b>Menor</b>: platicúrtica.</div>`,
+      av: ['Os dois coeficientes andam em sentidos <b>opostos</b>.', 'Se o enunciado falar em <b>excesso</b> de curtose, a normal vale <b>zero</b>.', '<b>Lepto</b> é afilada. <b>Plati</b> é achatada.'] },
     { t: '📦 Box plot', ini: 'é um desenho que resume os dados em cinco números, com uma caixa no meio.', h: `
       <p><b>Os cinco números:</b> mínimo, <b>Q1</b>, <b>mediana</b>, <b>Q3</b> e máximo.</p>
-      <ul><li><b>Caixa:</b> vai de Q1 a Q3 e tem os <b>50% centrais</b> dos dados.</li><li><b>Traço dentro da caixa:</b> a <b>mediana</b>, e não a média.</li><li><b>Tamanho da caixa:</b> Q3 − Q1, a amplitude interquartílica (<b>AIQ</b>).</li><li><b>Hastes:</b> as linhas que saem da caixa.</li></ul>
-      <p><b>Lendo a forma:</b></p>
-      <ul><li>mediana <b>perto de Q1</b>: indica assimetria <b>positiva</b>;</li><li>mediana <b>perto de Q3</b>: indica assimetria <b>negativa</b>.</li></ul>
-      <p><b>Cada parte tem 25%:</b> parte comprida não tem mais dados, e sim dados mais <b>espalhados</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Caixa</b>De Q1 a Q3: os <b>50% centrais</b></div><div class="ce-vd"><b>Traço dentro</b>A <b>mediana</b></div><div><b>Tamanho da caixa</b>Q3 − Q1, a amplitude interquartílica (<b>AIQ</b>)</div><div><b>Hastes</b>As linhas que saem da caixa</div></div>
+      <h4>Lendo a forma</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Mediana perto de Q1</b>Indica assimetria <b>positiva</b></div><div class="ce-vm"><b>Mediana perto de Q3</b>Indica assimetria <b>negativa</b></div></div>`,
+      av: ['O traço é a <b>mediana</b>, e não a média.', 'Cada parte tem <b>25%</b> dos dados.', 'Parte comprida não tem <b>mais</b> dados, e sim dados mais <b>espalhados</b>.'] },
     { t: '🚨 Valores discrepantes', ini: 'discrepante é o valor muito distante dos outros, também chamado de outlier.', h: `
-      <p><b>Limites:</b></p>
-      <ul><li><b>Inferior:</b> Q1 − <b>1,5</b> × AIQ.</li><li><b>Superior:</b> Q3 + <b>1,5</b> × AIQ.</li></ul>
-      <p>Fora deles, o valor é <b>discrepante</b> e aparece como um <b>ponto</b> separado.</p>
-      <p><b>Exemplo:</b> Q1 = 40 e Q3 = 60.</p>
-      <ul><li>AIQ = 60 − 40 = 20.</li><li>1,5 × 20 = 30.</li><li>Limites: 40 − 30 = <b>10</b> e 60 + 30 = <b>90</b>.</li></ul>
-      <p>O valor 95 é discrepante. O 85 não é.</p>
-      <p><b>Com discrepantes, a haste para no último dado dentro do limite</b>, e não no limite.</p>` }
+      <div class="ce-cp"><div class="ce-vm"><b>Limite inferior</b>Q1 − <b>1,5</b> × AIQ</div><div class="ce-vm"><b>Limite superior</b>Q3 + <b>1,5</b> × AIQ</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: Q1 = 40 e Q3 = 60</b><ul><li>AIQ = 60 − 40 = 20</li><li>1,5 × 20 = 30</li><li>Limites: 40 − 30 = <b>10</b> e 60 + 30 = <b>90</b></li><li>O valor 95 é discrepante. O 85 não é.</li></ul></div>`,
+      av: ['Multiplica-se a <b>AIQ</b> por 1,5, e não o quartil.', 'O discrepante aparece como um <b>ponto</b> separado.', 'Com discrepantes, a haste para no <b>último dado dentro do limite</b>, e não no limite.'] }
   ],
   bizus: ['A média vai para o lado da cauda.', 'Segundo de Pearson: tem o 3 e a mediana.', 'Lepto é afilada; plati é achatada.', 'Na caixa, o traço é a mediana.', 'Uma vez e meia a caixa, para cada lado.'],
   jogos: [

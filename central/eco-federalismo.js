@@ -4,48 +4,31 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'eco-federalismo', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 157 a 161, conferidos no Planalto, com a EC 132/2023; teoria do federalismo fiscal em resumo nosso, conferida em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🗺️ Por que dividir o governo', ini: 'quem conhece melhor o buraco da rua: a prefeitura ou o governo federal? Essa é a ideia de descentralizar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Melhor no local</th><th>Melhor no central</th></tr></thead><tbody>
-      <tr><td>As pessoas de cada lugar querem coisas <b>diferentes</b></td><td>Todos usam o <b>mesmo</b> serviço, como a defesa</td></tr>
-      <tr><td>O efeito fica <b>no lugar</b></td><td>O efeito <b>atinge os vizinhos</b></td></tr>
-      <tr><td>Não há ganho em produzir em grande quantidade</td><td>Há <b>economia de escala</b></td></tr></tbody></table></div>
-      <p><b>Oates</b> (teorema da descentralização): sem efeito nos vizinhos nem ganho de escala, é melhor que o <b>governo local</b> decida.</p>
-      <p><b>Tiebout</b> (votar com os pés): a pessoa <b>se muda</b> para a cidade que oferece os serviços e tributos de que gosta.</p>
-      <p><b>As três funções:</b> a <b>alocativa</b> pode ser dividida. A <b>distributiva</b> e a <b>estabilizadora</b> cabem sobretudo ao governo <b>central</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Melhor no local</th><th>Melhor no central</th></tr></thead><tbody><tr><td>As pessoas de cada lugar querem coisas <b>diferentes</b></td><td>Todos usam o <b>mesmo</b> serviço, como a defesa</td></tr><tr><td>O efeito fica <b>no lugar</b></td><td>O efeito <b>atinge os vizinhos</b></td></tr><tr><td>Não há ganho em produzir em grande quantidade</td><td>Há <b>economia de escala</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Oates</b><small>teorema da descentralização</small>Sem efeito nos vizinhos nem ganho de escala, é melhor que o <b>governo local</b> decida</div><div class="ce-am"><b>Tiebout</b><small>votar com os pés</small>A pessoa <b>se muda</b> para a cidade que oferece os serviços e tributos de que gosta</div></div>`,
+      av: ['<b>Alocativa</b> pode ser dividida. <b>Distributiva</b> e <b>estabilizadora</b> cabem sobretudo ao governo <b>central</b>.', 'Efeito que <b>atinge os vizinhos</b> pede governo central.', '<b>Votar com os pés</b> é Tiebout, e não Oates.'] },
     { t: '🧲 Quem cobra qual tributo', ini: 'se a cidade tributar algo que se muda com facilidade, ele vai embora para a cidade vizinha.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Base do tributo</th><th>Melhor com</th></tr></thead><tbody>
-      <tr><td><b>Parada</b>, como o imóvel</td><td>Governo <b>local</b></td></tr>
-      <tr><td><b>Móvel</b>, como a renda</td><td>Governo <b>central</b></td></tr></tbody></table></div>
-      <p><b>Também importam:</b></p>
-      <ul><li><b>facilidade</b> de cobrar;</li><li><b>economia de escala</b> na cobrança;</li><li>uso para <b>redistribuir renda</b>, que fica melhor com o governo central.</li></ul>
-      <p><b>Guerra fiscal:</b> os governos reduzem tributos para <b>atrair empresas</b> uns dos outros. No fim, todos podem arrecadar menos.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Base parada, como o imóvel</b>Governo <b>local</b></div><div class="ce-az"><b>Base móvel, como a renda</b>Governo <b>central</b></div></div>
+      <ul><li><b>Facilidade</b> de cobrar também importa.</li><li><b>Economia de escala</b> na cobrança também.</li><li>O uso para <b>redistribuir renda</b> fica melhor com o governo central.</li></ul>`,
+      av: ['O que decide é a <b>mobilidade</b> da base.', '<b>Guerra fiscal</b>: os governos reduzem tributos para <b>atrair empresas</b> uns dos outros.', 'No fim da guerra fiscal, <b>todos</b> podem arrecadar menos.'] },
     { t: '🔁 Transferências entre governos', ini: 'nem sempre o governo que mais gasta é o que mais arrecada. As transferências corrigem isso.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Desequilíbrio</th><th>Entre quem</th></tr></thead><tbody>
-      <tr><td><b>Vertical</b></td><td>Níveis <b>diferentes</b>: a União arrecada mais, e o município precisa</td></tr>
-      <tr><td><b>Horizontal</b></td><td>O <b>mesmo</b> nível: estado rico e estado pobre</td></tr></tbody></table></div>
-      <p><b>Tipos de transferência:</b></p>
-      <ul><li><b>Incondicional:</b> quem recebe gasta <b>como quiser</b>.</li><li><b>Condicional:</b> só vale para um <b>fim definido</b>.</li><li><b>Com contrapartida:</b> quem recebe também <b>põe uma parte</b>.</li></ul>
-      <p><b>Efeito nos vizinhos?</b> A transferência condicional com contrapartida estimula o governo local a oferecer <b>mais</b> do serviço.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Desequilíbrio vertical</b>Níveis <b>diferentes</b>: a União arrecada mais, e o município precisa</div><div class="ce-am"><b>Desequilíbrio horizontal</b>O <b>mesmo</b> nível: estado rico e estado pobre</div></div>
+      <h4>Tipos de transferência</h4>
+      <div class="ce-cp"><div><b>Incondicional</b>Quem recebe gasta <b>como quiser</b></div><div><b>Condicional</b>Só vale para um <b>fim definido</b></div><div><b>Com contrapartida</b>Quem recebe também <b>põe uma parte</b></div></div>`,
+      av: ['Estado rico e estado pobre: desequilíbrio <b>horizontal</b>.', 'Há efeito nos vizinhos? A condicional com <b>contrapartida</b> estimula o governo local a oferecer <b>mais</b> do serviço.', 'Só a <b>incondicional</b> deixa o uso livre.'] },
     { t: '🇧🇷 Repartição direta no Brasil', ini: 'parte do imposto cobrado por um governo já pertence a outro. A Constituição diz quanto.', h: `
-      <p><b>O que cabe ao Município:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imposto</th><th>Parte</th></tr></thead><tbody>
-      <tr><td><b>IPVA</b> (do Estado)</td><td><b>50%</b></td></tr>
-      <tr><td><b>ICMS</b> (do Estado)</td><td><b>25%</b></td></tr>
-      <tr><td><b>IBS</b>, na parte dos Estados</td><td><b>25%</b></td></tr>
-      <tr><td><b>ITR</b> (da União)</td><td><b>50%</b>, ou <b>100%</b> se o Município fiscaliza e cobra</td></tr></tbody></table></div>
-      <p><b>Imposto de renda retido na fonte</b> sobre o que o Estado, o DF ou o Município paga: fica <b>100%</b> com quem pagou.</p>
-      <p><b>O caminho é sempre para baixo:</b> da União para Estados e Municípios, e dos Estados para os Municípios. O Município <b>não reparte</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imposto</th><th>Parte</th></tr></thead><tbody><tr><td><b>IPVA</b> (do Estado)</td><td><b>50%</b></td></tr><tr><td><b>ICMS</b> (do Estado)</td><td><b>25%</b></td></tr><tr><td><b>IBS</b>, na parte dos Estados</td><td><b>25%</b></td></tr><tr><td><b>ITR</b> (da União)</td><td><b>50%</b>, ou <b>100%</b> se o Município fiscaliza e cobra</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>100% de quem pagou</b>O imposto de renda <b>retido na fonte</b> sobre o que o Estado, o DF ou o Município paga.</div>`,
+      av: ['A repartição é sempre <b>para baixo</b>: o Município <b>não reparte</b>.', 'ITR é <b>50%</b>, ou <b>100%</b> se o Município fiscaliza e cobra.', 'IPVA é <b>50%</b>. ICMS é <b>25%</b>.'] },
     { t: '🏦 Fundos de participação', ini: 'a União separa metade de três impostos e a divide por meio de fundos.', h: `
       <p><b>Impostos:</b> renda (IR), produtos industrializados (IPI) e <b>Seletivo</b>. Total entregue: <b>50%</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Destino</th><th>Parte</th></tr></thead><tbody>
-      <tr><td><b>FPE</b> (Estados e DF)</td><td><b>21,5%</b></td></tr>
-      <tr><td><b>FPM</b> (Municípios)</td><td><b>22,5% + 1% + 1% + 1%</b> = 25,5%</td></tr>
-      <tr><td>Fundos do Norte, Nordeste e Centro-Oeste</td><td><b>3%</b></td></tr></tbody></table></div>
-      <p>Os três de 1% são entregues em <b>julho, setembro e dezembro</b>.</p>
-      <p><b>Outros repasses da União aos Estados e ao DF:</b> 10% do IPI e do Seletivo, conforme as <b>exportações</b> de industrializados; e 29% da <b>Cide-combustíveis</b>.</p>
-      <p><b>Quem calcula as cotas:</b> o <b>Tribunal de Contas da União</b>.</p>
-      <p><b>A União pode reter?</b> Em regra, <b>não</b>. Mas pode condicionar a entrega ao pagamento de <b>seus créditos</b> e ao gasto mínimo em <b>saúde</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Destino</th><th>Parte</th></tr></thead><tbody><tr><td><b>FPE</b> (Estados e DF)</td><td><b>21,5%</b></td></tr><tr><td><b>FPM</b> (Municípios)</td><td><b>22,5% + 1% + 1% + 1%</b> = 25,5%</td></tr><tr><td>Fundos do Norte, Nordeste e Centro-Oeste</td><td><b>3%</b></td></tr></tbody></table></div>
+      <h4>Outros repasses da União aos Estados e ao DF</h4>
+      <div class="ce-cp"><div><b>10% do IPI e do Seletivo</b>Conforme as <b>exportações</b> de industrializados</div><div><b>29% da Cide-combustíveis</b>Contribuição sobre combustíveis</div></div>`,
+      av: ['Os três de 1% do FPM saem em <b>julho, setembro e dezembro</b>.', 'Quem calcula as cotas é o <b>Tribunal de Contas da União</b>.', 'A União, em regra, <b>não pode reter</b>. Mas pode condicionar a entrega ao pagamento de <b>seus créditos</b> e ao gasto mínimo em <b>saúde</b>.'] }
   ],
   bizus: ['Gosto local, governo local.', 'Base parada fica com a cidade.', 'Vertical: níveis diferentes. Horizontal: mesmo nível.', 'IPVA metade; ICMS um quarto.', 'FPE 21,5; FPM 25,5; regiões 3: soma 50.'],
   jogos: [

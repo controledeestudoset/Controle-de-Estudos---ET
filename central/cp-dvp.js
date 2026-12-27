@@ -4,41 +4,32 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm', F = 'https://w
 centralAdd({
   id: 'cp-dvp', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 4.320/1964, arts. 100 e 104, e LC 101/2000, art. 50, II e VI, conferidos no Planalto; MCASP e NBC TSP 11 e 12, em resumo nosso, conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '📊 O que a DVP mostra', ini: 'a DVP conta por que o patrimônio do governo cresceu ou diminuiu no ano.', h: `
-      <p><b>Resultado patrimonial = VPA − VPD</b></p>
-      <ul><li><b>VPA</b> maior: superávit.</li><li><b>VPD</b> maior: déficit.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Classes do PCASP</b></td><td><b>3</b> (VPD) e <b>4</b> (VPA)</td></tr>
-      <tr><td><b>Compensar VPA com VPD</b></td><td>Em regra, <b>não pode</b></td></tr>
-      <tr><td><b>LRF</b></td><td>Destaque para o dinheiro da <b>venda de ativos</b></td></tr></tbody></table></div>
-      <p><b>Parece a DRE, mas não é igual:</b> no setor público, o resultado <b>não</b> é indicador de desempenho.</p>` },
+      <div class="ce-cx ce-az"><b>Resultado patrimonial</b>VPA − VPD</div>
+      <div class="ce-cp"><div class="ce-vd"><b>VPA maior</b>Superávit</div><div class="ce-vm"><b>VPD maior</b>Déficit</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody><tr><td><b>Classes do PCASP</b></td><td><b>3</b> (VPD) e <b>4</b> (VPA)</td></tr><tr><td><b>Compensar VPA com VPD</b></td><td>Em regra, <b>não pode</b></td></tr><tr><td><b>LRF</b></td><td>Destaque para o dinheiro da <b>venda de ativos</b></td></tr></tbody></table></div>`,
+      av: ['Parece a DRE, mas o resultado <b>não</b> é indicador de desempenho no setor público.', 'VPA e VPD, em regra, <b>não</b> se compensam.', 'A LRF pede destaque para o dinheiro da <b>venda de ativos</b>.'] },
     { t: '🧭 Grupos e termos antigos', ini: 'superveniência é algo que surge. Insubsistência é algo que some. Falta ver se isso é bom ou ruim.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Termo</th><th>O que houve</th><th>PL</th></tr></thead><tbody>
-      <tr><td>Superveniência <b>do ativo</b></td><td>Surge um bem</td><td><b>Aumenta</b></td></tr>
-      <tr><td>Insubsistência <b>do passivo</b></td><td>Some uma dívida</td><td><b>Aumenta</b></td></tr>
-      <tr><td>Superveniência <b>do passivo</b></td><td>Surge uma dívida</td><td><b>Diminui</b></td></tr>
-      <tr><td>Insubsistência <b>do ativo</b></td><td>Some um bem</td><td><b>Diminui</b></td></tr></tbody></table></div>
-      <p><b>Depreciação</b> fica no grupo de VPD “<b>uso de bens, serviços e consumo de capital fixo</b>”.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>O PL aumenta</b><ul><li>Superveniência <b>do ativo</b>: surge um bem</li><li>Insubsistência <b>do passivo</b>: some uma dívida</li></ul></div><div class="ce-vm"><b>O PL diminui</b><ul><li>Superveniência <b>do passivo</b>: surge uma dívida</li><li>Insubsistência <b>do ativo</b>: some um bem</li></ul></div></div>
+      <div class="ce-cx ce-am"><b>🔑 Como lembrar</b><b>Superveniência</b> é surgir. <b>Insubsistência</b> é sumir. Depois, pergunte: isso é bom para o patrimônio?</div>`,
+      av: ['Insubsistência <b>do passivo</b> é boa: a dívida sumiu, e o PL <b>aumenta</b>.', 'Superveniência não é sempre boa: a <b>do passivo</b> diminui o PL.', '<b>Depreciação</b> fica no grupo “uso de bens, serviços e consumo de capital fixo”.'] },
     { t: '💧 DFC: os três fluxos', ini: 'a DFC separa o dinheiro em três partes: o dia a dia, os bens duráveis e as dívidas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fluxo</th><th>Entra</th><th>Sai</th></tr></thead><tbody>
-      <tr><td><b>Operacional</b></td><td>Tributos, serviços</td><td>Pessoal, fornecedores</td></tr>
-      <tr><td><b>Investimento</b></td><td>Venda de bens</td><td>Compra de bens</td></tr>
-      <tr><td><b>Financiamento</b></td><td>Empréstimo tomado</td><td>Amortização da dívida</td></tr></tbody></table></div>
-      <p><b>Caixa final</b> = caixa inicial + soma dos três fluxos.</p>
-      <p><b>Equivalentes de caixa:</b> aplicações de <b>curto prazo</b>, <b>alta liquidez</b> e risco <b>insignificante</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fluxo</th><th>Entra</th><th>Sai</th></tr></thead><tbody><tr><td><b>Operacional</b></td><td>Tributos, serviços</td><td>Pessoal, fornecedores</td></tr><tr><td><b>Investimento</b></td><td>Venda de bens</td><td>Compra de bens</td></tr><tr><td><b>Financiamento</b></td><td>Empréstimo tomado</td><td>Amortização da dívida</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Caixa final</b>caixa inicial + soma dos três fluxos</div>
+      <p><b>Equivalentes de caixa:</b> aplicações de <b>curto prazo</b>, <b>alta liquidez</b> e risco <b>insignificante</b>.</p>`,
+      av: ['<b>Tributos</b> arrecadados são fluxo <b>operacional</b>.', 'Empréstimo <b>tomado</b> é financiamento, e não receita operacional.', 'A soma dos fluxos dá a <b>variação</b> do caixa. O saldo final ainda soma o inicial.'] },
     { t: '🧮 DFC: regras do MCASP', ini: 'só entra na DFC o que mexe com dinheiro. Trocar um bem por uma dívida, sem caixa, fica fora.', h: `
-      <p><b>Método direto:</b> obrigatório pelo MCASP. A NBC TSP 12 aceita também o indireto, mas incentiva o direto.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Fluxo no MCASP</th></tr></thead><tbody>
-      <tr><td><b>Juros</b> pagos ou recebidos</td><td><b>Operacional</b></td></tr>
-      <tr><td><b>Dividendos recebidos</b></td><td><b>Investimento</b></td></tr>
-      <tr><td><b>Dividendos pagos</b></td><td><b>Financiamento</b></td></tr></tbody></table></div>
-      <p><b>Sem movimento de caixa?</b> Fica fora da DFC e vai para as <b>notas explicativas</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>MCASP</b>Método <b>direto</b> obrigatório</div><div><b>NBC TSP 12</b>Aceita também o indireto, mas incentiva o direto</div></div>
+      <h4>Onde entra no MCASP</h4>
+      <div class="ce-cp"><div><b>Juros pagos ou recebidos</b><b>Operacional</b></div><div><b>Dividendos recebidos</b><b>Investimento</b></div><div><b>Dividendos pagos</b><b>Financiamento</b></div></div>`,
+      av: ['<b>Obrigatório</b> é no MCASP. A NBC TSP 12 aceita os dois métodos.', 'Dividendos <b>recebidos</b> e <b>pagos</b> ficam em fluxos diferentes.', 'Sem movimento de caixa? Fica fora da DFC e vai para as <b>notas explicativas</b>.'] },
     { t: '📝 DMPL e notas explicativas', ini: 'a DMPL mostra o caminho do patrimônio líquido no ano. As notas explicam o que os quadros não dizem.', h: `
-      <p><b>DMPL:</b> mostra a evolução do <b>patrimônio líquido</b>.</p>
-      <ul><li><b>Obrigatória:</b> estatais dependentes que sejam <b>sociedades anônimas</b>.</li><li><b>Facultativa:</b> demais órgãos e entidades.</li></ul>
-      <p><b>Notas explicativas:</b> são <b>parte integrante</b> das demonstrações.</p>
-      <p><b>Cuidado:</b> mudar o <b>método de avaliação</b> é mudar a <b>política contábil</b>, e não a estimativa.</p>` }
+      <p>A <b>DMPL</b> mostra a evolução do <b>patrimônio líquido</b>.</p>
+      <div class="ce-cp"><div class="ce-vm"><b>Obrigatória</b>Estatais dependentes que sejam <b>sociedades anônimas</b></div><div class="ce-vd"><b>Facultativa</b>Demais órgãos e entidades</div></div>
+      <div class="ce-cx ce-az"><b>Notas explicativas</b>São <b>parte integrante</b> das demonstrações.</div>`,
+      av: ['A DMPL <b>não</b> é obrigatória para todo o setor público.', 'Notas explicativas não são anexo opcional.', 'Mudar o <b>método de avaliação</b> é mudar a <b>política contábil</b>, e não a estimativa.'] }
   ],
   bizus: ['VPA menos VPD: esse é o resultado.', 'Dívida que some, alegria no PL.', 'Dia a dia, bens e dívidas: três fluxos.', 'Dividendo que vem é investimento; o que vai é financiamento.', 'DMPL obriga estatal dependente S.A.'],
   jogos: [

@@ -4,34 +4,36 @@ const L4 = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm';
 centralAdd({
   id: 'cp-bo', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 4.320/1964, arts. 35, 36 e 102, no Planalto · estrutura do MCASP, em resumo nosso, conferida em material de estudo',
+  novo: 1,
   resumo: [
     { t: '📋 O que o Balanço Orçamentário mostra', ini: 'é a comparação entre o plano e o que aconteceu. O governo esperava arrecadar tanto e gastar tanto. E no fim, como foi?', h: `
-      <p>Confronta receitas e despesas <b>previstas × realizadas</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quadro (MCASP)</th><th>Mostra</th></tr></thead><tbody>
-      <tr><td><b>Principal</b></td><td>Receitas e despesas do exercício</td></tr>
-      <tr><td><b>Restos a pagar não processados</b></td><td>Execução dos que vieram de anos anteriores</td></tr>
-      <tr><td><b>Restos a pagar processados</b></td><td>Execução dos já liquidados em anos anteriores</td></tr></tbody></table></div>
-      <p><b>Regra da Lei 4.320:</b> pertencem ao exercício a receita <b>arrecadada</b> e a despesa <b>empenhada</b>.</p>` },
+      <div class="ce-cx ce-az"><b>A ideia</b>Confronta receitas e despesas <b>previstas × realizadas</b>.</div>
+      <h4>Os três quadros do MCASP</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Principal</b>Receitas e despesas do exercício</div><div><b>Restos a pagar não processados</b>Execução dos que vieram de anos anteriores</div><div><b>Restos a pagar processados</b>Execução dos já liquidados em anos anteriores</div></div>
+      <div class="ce-cx ce-am"><b>Regra da Lei 4.320</b>Pertencem ao exercício a receita <b>arrecadada</b> e a despesa <b>empenhada</b>.</div>`,
+      av: ['Despesa do exercício é a <b>empenhada</b>, e não a paga.', 'Os restos a pagar têm quadros <b>próprios</b>, fora do principal.', 'Previsto × realizado é o <b>Orçamentário</b>, e não o Financeiro.'] },
     { t: '💵 Lado da receita', ini: 'primeiro vem o que a lei orçamentária previu. Depois, a previsão corrigida durante o ano. Por fim, o que entrou de verdade.', h: `
-      <ul><li><b>Previsão inicial:</b> a da LOA. <b>Não muda</b> durante o ano.</li><li><b>Previsão atualizada:</b> inclui a reestimativa.</li><li><b>Receitas realizadas:</b> as <b>arrecadadas</b>.</li><li><b>Saldo:</b> mostra excesso ou falta de arrecadação.</li></ul>
-      <p>A receita aparece por <b>categoria econômica e origem</b>, em valor <b>líquido</b> das deduções.</p>` },
+      <div class="ce-fx"><div><b>Previsão inicial</b><span>A da LOA</span></div><div class="ce-az"><b>Previsão atualizada</b><span>Inclui a reestimativa</span></div><div class="ce-vd"><b>Receitas realizadas</b><span>As <b>arrecadadas</b></span></div></div>
+      <p><b>Saldo:</b> mostra excesso ou falta de arrecadação.</p>
+      <p>A receita aparece por <b>categoria econômica e origem</b>, em valor <b>líquido</b> das deduções.</p>`,
+      av: ['A previsão <b>inicial</b> não muda durante o ano. Quem muda é a <b>atualizada</b>.', 'Realizada é a <b>arrecadada</b>, e não a lançada.', 'A receita aparece por <b>origem</b>. A despesa, por <b>grupo de natureza</b>.'] },
     { t: '🧾 Lado da despesa', ini: 'aqui aparecem o limite para gastar e as três fases do gasto: reservar, conferir a entrega e pagar.', h: `
-      <ul><li><b>Dotação inicial:</b> a da LOA. <b>Não muda</b>.</li><li><b>Dotação atualizada:</b> inicial + créditos adicionais − anulações.</li><li><b>Empenhadas, liquidadas e pagas:</b> três colunas.</li><li><b>Saldo da dotação:</b> atualizada − <b>empenhada</b>. É a <b>economia orçamentária</b>.</li></ul>
-      <p>A despesa aparece por <b>categoria econômica e grupo de natureza</b>.</p>
-      <p><b>No fim do ano:</b></p>
-      <ul><li>empenhada − liquidada = restos a pagar <b>não processados</b>;</li><li>liquidada − paga = restos a pagar <b>processados</b>.</li></ul>
-      <p>Isso vale se não houver empenho anulado ou cancelado.</p>` },
+      <div class="ce-cp"><div><b>Dotação inicial</b>A da LOA. <b>Não muda</b>.</div><div class="ce-az"><b>Dotação atualizada</b>inicial + créditos adicionais − anulações</div></div>
+      <div class="ce-fx"><div><b>Empenhadas</b></div><div><b>Liquidadas</b></div><div><b>Pagas</b></div></div>
+      <div class="ce-cx ce-vd"><b>Saldo da dotação</b>atualizada − <b>empenhada</b>. É a <b>economia orçamentária</b>.</div>
+      <h4>No fim do ano</h4>
+      <div class="ce-cp"><div><b>Empenhada − liquidada</b>Restos a pagar <b>não processados</b></div><div><b>Liquidada − paga</b>Restos a pagar <b>processados</b></div></div>`,
+      av: ['A economia compara a dotação com a <b>empenhada</b>, e não com a paga.', 'As contas de restos a pagar valem se não houver empenho <b>anulado</b> ou cancelado.', 'A despesa aparece por <b>categoria e grupo de natureza</b>.'] },
     { t: '⚖️ Resultado orçamentário', ini: 'arrecadou mais do que empenhou? Superavit. Empenhou mais do que arrecadou? Deficit.', h: `
-      <p style="text-align:center"><b>Resultado = receita realizada − despesa empenhada</b></p>
+      <div class="ce-cx ce-az"><b>Resultado orçamentário</b>receita realizada − despesa empenhada</div>
       <p><b>Exemplo:</b> arrecadou 500, empenhou 470, liquidou 440 e pagou 420. Resultado: 500 − 470 = <b>30</b> de superavit.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Resultado</th><th>Aparece junto</th></tr></thead><tbody>
-      <tr><td><b>Superavit</b></td><td>às <b>despesas</b></td></tr><tr><td><b>Deficit</b></td><td>às <b>receitas</b></td></tr></tbody></table></div>
-      <p>É assim para os dois lados <b>fecharem iguais</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Superavit</b>Aparece junto às <b>despesas</b></div><div class="ce-vm"><b>Deficit</b>Aparece junto às <b>receitas</b></div></div>`,
+      av: ['Use a despesa <b>empenhada</b>. O item dá também a liquidada e a paga para confundir.', 'O superavit fica do lado das <b>despesas</b> para os dois lados <b>fecharem iguais</b>.', 'Deficit aparece nas <b>receitas</b>, e não nas despesas.'] },
     { t: '🏦 Saldos de exercícios anteriores', ini: 'se sobrou dinheiro do ano passado, o governo pode usar. Mas essa sobra não é receita deste ano, porque já foi contada antes.', h: `
       <p>O <b>superavit financeiro</b> do ano anterior pode abrir crédito adicional.</p>
       <ul><li><b>Não</b> é receita orçamentária do ano.</li><li><b>Não</b> entra no cálculo do resultado orçamentário.</li><li>A despesa feita com ele é despesa <b>do ano</b>.</li></ul>
-      <p><b>Efeito:</b> a dotação atualizada pode ficar <b>maior</b> que a previsão atualizada, e pode surgir <b>deficit</b> mesmo com dinheiro em caixa.</p>
-      <p><b>Não confunda:</b> superavit <b>orçamentário</b> sai deste balanço. Superavit <b>financeiro</b> sai do Balanço <b>Patrimonial</b>.</p>` }
+      <div class="ce-cp"><div><b>Superavit orçamentário</b>Sai <b>deste</b> balanço</div><div><b>Superavit financeiro</b>Sai do Balanço <b>Patrimonial</b></div></div>`,
+      av: ['Pode surgir <b>deficit</b> mesmo com dinheiro em caixa: a despesa conta, e o saldo anterior não.', 'A dotação atualizada pode ficar <b>maior</b> que a previsão atualizada.', 'Superavit <b>financeiro</b> não se calcula no Balanço Orçamentário.'] }
   ],
   bizus: ['Orçamentário: o plano contra a realidade.', 'Inicial nasce na LOA e não muda.', 'Economia orçamentária: podia gastar e não empenhou.', 'Resultado: ARRECADOU menos EMPENHOU.', 'Sobra do ano passado paga conta, mas não vira receita.'],
   jogos: [

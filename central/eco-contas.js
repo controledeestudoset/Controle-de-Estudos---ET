@@ -2,50 +2,32 @@
 centralAdd({
   id: 'eco-contas', revisado: '2026-12-27',
   fontes: 'Contas nacionais e balanço de pagamentos (padrão BPM6, do FMI) em resumo nosso, conferidos em material de estudo; dados e contas próprios',
+  novo: 1,
   resumo: [
     { t: '🏭 O que é o PIB', ini: 'o PIB soma tudo o que foi produzido dentro do país em um período, como um ano.', h: `
-      <p><b>PIB:</b> valor dos bens e serviços <b>finais</b>, produzidos <b>dentro</b> do país. Não importa se a empresa é estrangeira.</p>
-      <p><b>Por que só os finais?</b> Para não contar duas vezes. A farinha já está no preço do pão.</p>
-      <p><b>Exemplo:</b> trigo vendido por 20, farinha por 50 e pão por 90. O PIB é <b>90</b>. Pelo valor adicionado: 20 + 30 + 40 = <b>90</b>.</p>
-      <p><b>Três formas de medir, com o mesmo resultado:</b></p>
-      <ul><li><b>produto:</b> soma dos valores adicionados;</li><li><b>renda:</b> salários, juros, aluguéis e lucros;</li><li><b>despesa:</b> soma dos gastos com bens finais.</li></ul>
-      <p><b>Nominal:</b> preços <b>do ano</b>. <b>Real:</b> preços de um <b>ano-base</b>. O real mostra se a produção cresceu.</p>
-      <p><b>Deflator:</b> PIB nominal ÷ PIB real × 100.</p>` },
+      <div class="ce-cx ce-az"><b>PIB</b>Valor dos bens e serviços <b>finais</b>, produzidos <b>dentro</b> do país. Não importa se a empresa é estrangeira.</div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Trigo vendido por 20, farinha por 50 e pão por 90. O PIB é <b>90</b>. Pelo valor adicionado: 20 + 30 + 40 = <b>90</b>.</div>
+      <h4>Três formas de medir, com o mesmo resultado</h4>
+      <div class="ce-cp"><div><b>Produto</b>Soma dos <b>valores adicionados</b></div><div><b>Renda</b>Salários, juros, aluguéis e lucros</div><div><b>Despesa</b>Gastos com bens <b>finais</b></div></div>`,
+      av: ['Só os <b>finais</b>, para não contar duas vezes.', '<b>Nominal</b> usa preços do ano. <b>Real</b> usa preços de um ano-base e mostra se a produção cresceu.', 'Deflator: PIB <b>nominal ÷ real</b> × 100.'] },
     { t: '🛍️ Despesa, poupança e investimento', ini: 'tudo o que se produz é comprado por alguém: famílias, empresas, governo ou outros países.', h: `
       <p><b>PIB = C + I + G + X − M</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Letra</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>C</b></td><td>Consumo das famílias</td></tr>
-      <tr><td><b>I</b></td><td>Investimento, com a variação de <b>estoques</b></td></tr>
-      <tr><td><b>G</b></td><td>Gastos do governo com bens e serviços</td></tr>
-      <tr><td><b>X − M</b></td><td>Exportações <b>menos</b> importações</td></tr></tbody></table></div>
-      <p><b>Absorção interna:</b> C + I + G.</p>
-      <p><b>Investimento = poupança.</b> A poupança é a soma de três: <b>privada</b>, do <b>governo</b> e <b>externa</b>.</p>
-      <p><b>Exemplo:</b> investimento 100, poupança privada 60 e do governo 10. A externa é 100 − 70 = <b>30</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Letra</th><th>O que é</th></tr></thead><tbody><tr><td><b>C</b></td><td>Consumo das famílias</td></tr><tr><td><b>I</b></td><td>Investimento, com a variação de <b>estoques</b></td></tr><tr><td><b>G</b></td><td>Gastos do governo com bens e serviços</td></tr><tr><td><b>X − M</b></td><td>Exportações <b>menos</b> importações</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Investimento = poupança privada + do governo + externa</b>Investimento 100, privada 60 e do governo 10. A externa é 100 − 70 = <b>30</b>.</div>`,
+      av: ['<b>Estoques</b> entram no investimento.', '<b>Absorção interna</b> é C + I + G, sem o setor externo.', 'As importações entram <b>com sinal de menos</b>.'] },
     { t: '🔁 Do PIB aos outros agregados', ini: 'o PIB tem parentes próximos. Cada nome diz o que foi tirado ou somado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>De</th><th>Para</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>Bruto</b></td><td><b>Líquido</b></td><td>− depreciação</td></tr>
-      <tr><td><b>Interno</b></td><td><b>Nacional</b></td><td>− renda líquida enviada ao exterior</td></tr>
-      <tr><td><b>Preço de mercado</b></td><td><b>Custo de fatores</b></td><td>− impostos indiretos + subsídios</td></tr></tbody></table></div>
-      <p><b>Renda líquida enviada:</b> o que foi enviado <b>menos</b> o que foi recebido.</p>
-      <p><b>Exemplo:</b> PIB de 300. O país enviou 25 de renda e recebeu 10. Líquida enviada: 15. PNB: 300 − 15 = <b>285</b>.</p>
-      <p><b>Enviou mais do que recebeu?</b> O PNB fica <b>menor</b> que o PIB. É o caso típico do Brasil.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>De</th><th>Para</th><th>Conta</th></tr></thead><tbody><tr><td><b>Bruto</b></td><td><b>Líquido</b></td><td>− depreciação</td></tr><tr><td><b>Interno</b></td><td><b>Nacional</b></td><td>− renda líquida enviada ao exterior</td></tr><tr><td><b>Preço de mercado</b></td><td><b>Custo de fatores</b></td><td>− impostos indiretos + subsídios</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>PIB de 300. O país enviou 25 de renda e recebeu 10. Líquida enviada: 15. PNB: 300 − 15 = <b>285</b>.</div>`,
+      av: ['<b>Interno</b> para <b>nacional</b>: tira a renda <b>líquida</b> enviada, e não a bruta.', 'Enviou mais do que recebeu? O PNB fica <b>menor</b> que o PIB. É o caso típico do Brasil.', 'De mercado para custo de fatores: <b>tira</b> impostos indiretos e <b>soma</b> subsídios.'] },
     { t: '🌎 Transações correntes', ini: 'o balanço de pagamentos registra as transações entre quem mora no país e quem mora fora.', h: `
-      <p><b>Residente:</b> quem tem no país o seu <b>centro de interesse econômico</b>. A nacionalidade não decide.</p>
-      <p><b>Transações correntes têm quatro partes:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Exemplos</th></tr></thead><tbody>
-      <tr><td><b>Bens</b></td><td>Exportação e importação de mercadorias</td></tr>
-      <tr><td><b>Serviços</b></td><td>Frete, viagem, seguro, <b>uso</b> de marca</td></tr>
-      <tr><td><b>Renda primária</b></td><td>Salários, <b>juros e lucros</b></td></tr>
-      <tr><td><b>Renda secundária</b></td><td><b>Transferências</b>, como ajuda à família</td></tr></tbody></table></div>
-      <p><b>Dica:</b> a primária paga um <b>fator</b> de produção. A secundária não tem nada em troca.</p>` },
+      <p><b>Residente:</b> quem tem no país o seu <b>centro de interesse econômico</b>.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Bens</b>Exportação e importação de mercadorias</div><div class="ce-az"><b>Serviços</b>Frete, viagem, seguro, <b>uso</b> de marca</div><div class="ce-am"><b>Renda primária</b>Salários, <b>juros e lucros</b></div><div><b>Renda secundária</b><b>Transferências</b>, como ajuda à família</div></div>`,
+      av: ['A <b>nacionalidade</b> não decide quem é residente.', 'A primária paga um <b>fator</b> de produção. A secundária não tem <b>nada em troca</b>.', '<b>Juros e lucros</b> são renda primária, e não serviço.'] },
     { t: '🏦 Conta capital e conta financeira', ini: 'além de comprar e vender bens, os países também trocam empresas, ações e empréstimos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>O que registra</th></tr></thead><tbody>
-      <tr><td><b>Capital</b></td><td>Compra e venda de <b>marcas e patentes</b>; transferências de capital</td></tr>
-      <tr><td><b>Financeira</b></td><td>Investimento <b>direto</b>, em <b>carteira</b>, derivativos, empréstimos e <b>reservas</b></td></tr></tbody></table></div>
-      <ul><li><b>Investimento direto:</b> busca <b>influência</b> na gestão da empresa.</li><li><b>Em carteira:</b> ações e títulos, sem essa influência.</li></ul>
-      <p><b>Usar × comprar a marca:</b> pagar pelo <b>uso</b> é serviço; <b>comprar</b> a marca é conta capital.</p>
-      <p><b>Deficit em transações correntes:</b> o país usa <b>poupança externa</b> para se financiar.</p>
-      <p><b>Erros e omissões:</b> valor que faz as contas <b>fecharem</b>.</p>` }
+      <div class="ce-cp"><div><b>Conta capital</b>Compra e venda de <b>marcas e patentes</b>; transferências de capital</div><div class="ce-az"><b>Conta financeira</b>Investimento <b>direto</b>, em <b>carteira</b>, derivativos, empréstimos e <b>reservas</b></div></div>
+      <h4>Investimento</h4>
+      <div class="ce-cp"><div><b>Direto</b>Busca <b>influência</b> na gestão da empresa</div><div><b>Em carteira</b>Ações e títulos, <b>sem</b> essa influência</div></div>`,
+      av: ['Pagar pelo <b>uso</b> da marca é serviço. <b>Comprar</b> a marca é conta capital.', 'Deficit em transações correntes: o país usa <b>poupança externa</b>.', '<b>Erros e omissões</b> é o valor que faz as contas <b>fecharem</b>.'] }
   ],
   bizus: ['PIB: final e dentro do país.', 'C mais I mais G, mais o que sai, menos o que entra.', 'Líquido tira depreciação; nacional tira renda enviada.', 'Primária paga fator; secundária é transferência.', 'Usar marca é serviço; comprar marca é capital.'],
   jogos: [

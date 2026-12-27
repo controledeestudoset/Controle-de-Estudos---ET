@@ -2,43 +2,32 @@
 centralAdd({
   id: 'eco-falhas', revisado: '2026-12-26',
   fontes: 'Teoria consagrada de finanças públicas; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🏮 Tipos de bens', ini: 'há bens que todos usam ao mesmo tempo e ninguém consegue barrar, como a luz do poste. Se ninguém é obrigado a pagar, quase ninguém paga.', h: `
       <p>Duas perguntas: o uso de um <b>tira</b> do outro (<b>rival</b>)? Dá para <b>barrar</b> quem não paga (<b>excludente</b>)?</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Rival</th><th>Excludente</th></tr></thead><tbody>
-      <tr><td><b>Privado</b> (sanduíche)</td><td>Sim</td><td>Sim</td></tr>
-      <tr><td><b>Público</b> (defesa nacional)</td><td><b>Não</b></td><td><b>Não</b></td></tr>
-      <tr><td><b>De clube</b> (TV por assinatura)</td><td>Não</td><td>Sim</td></tr>
-      <tr><td><b>Recurso comum</b> (peixe no mar)</td><td>Sim</td><td>Não</td></tr></tbody></table></div>
-      <p><b>Carona (free rider):</b> usa sem pagar. Por isso o mercado oferece bem público <b>de menos</b>.</p>
-      <p><b>Tragédia dos comuns:</b> o recurso comum é usado <b>demais</b>.</p>
-      <p><b>Atenção:</b> “público” aqui <b>não</b> quer dizer “do governo”.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Rival</th><th>Excludente</th></tr></thead><tbody><tr><td><b>Privado</b> (sanduíche)</td><td>Sim</td><td>Sim</td></tr><tr><td><b>Público</b> (defesa nacional)</td><td><b>Não</b></td><td><b>Não</b></td></tr><tr><td><b>De clube</b> (TV por assinatura)</td><td>Não</td><td>Sim</td></tr><tr><td><b>Recurso comum</b> (peixe no mar)</td><td>Sim</td><td>Não</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-am"><b>Carona (free rider)</b>Usa sem pagar. O mercado oferece bem público <b>de menos</b>.</div><div class="ce-vm"><b>Tragédia dos comuns</b>O recurso comum é usado <b>demais</b></div></div>`,
+      av: ['“Público” aqui <b>não</b> quer dizer “do governo”.', '<b>TV por assinatura</b> é de clube: não rival, mas excludente.', '<b>Peixe no mar</b> é rival, mas não excludente.'] },
     { t: '🏭 Externalidades', ini: 'é quando a sua ação afeta quem não participou do negócio. A fábrica suja o rio e o vizinho paga a conta.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>O mercado produz</th><th>Remédio</th></tr></thead><tbody>
-      <tr><td><b>Negativa</b> (poluição)</td><td><b>Demais</b></td><td>Imposto, limite, licença</td></tr>
-      <tr><td><b>Positiva</b> (vacina)</td><td><b>De menos</b></td><td>Subsídio, oferta pública</td></tr></tbody></table></div>
-      <ul><li><b>Negativa na produção:</b> custo social <b>maior</b> que o privado.</li><li><b>Positiva no consumo:</b> benefício social <b>maior</b> que o privado.</li>
-      <li><b>Imposto de Pigou:</b> faz quem polui pagar o <b>custo externo</b>.</li>
-      <li><b>Teorema de Coase:</b> com direitos bem definidos e <b>custo de transação baixo</b>, as partes negociam e chegam à solução eficiente.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Negativa (poluição)</b><small>Imposto, limite, licença</small>O mercado produz <b>demais</b></div><div class="ce-vd"><b>Positiva (vacina)</b><small>Subsídio, oferta pública</small>O mercado produz <b>de menos</b></div></div>
+      <ul><li><b>Negativa na produção:</b> custo social <b>maior</b> que o privado.</li><li><b>Positiva no consumo:</b> benefício social <b>maior</b> que o privado.</li><li><b>Imposto de Pigou:</b> faz quem polui pagar o <b>custo externo</b>.</li></ul>`,
+      av: ['<b>Coase</b> exige direitos bem definidos e <b>custo de transação baixo</b>. Aí, as partes negociam e chegam à solução eficiente.', 'Externalidade <b>positiva</b> também é falha de mercado.', 'Pigou é <b>imposto</b>. Coase é <b>negociação</b>.'] },
     { t: '🙈 Informação assimétrica', ini: 'um lado do negócio sabe mais do que o outro. Quem vende o carro usado conhece o defeito; quem compra, não.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Problema</th><th>Quando</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Seleção adversa</b></td><td><b>Antes</b> do contrato: característica oculta</td><td>Só os mais doentes procuram o plano de saúde</td></tr>
-      <tr><td><b>Risco moral</b></td><td><b>Depois</b> do contrato: ação oculta</td><td>Com seguro, a pessoa cuida menos do carro</td></tr></tbody></table></div>
-      <p><b>Remédios:</b></p>
-      <ul><li><b>Sinalização:</b> quem sabe mais <b>mostra</b> a qualidade, como a garantia do vendedor.</li><li><b>Filtragem:</b> quem sabe menos <b>separa</b> os perfis, como o exame prévio.</li><li><b>Franquia</b> no seguro: reduz o risco moral.</li></ul>` },
+      <div class="ce-fx"><div class="ce-am"><b>Seleção adversa</b><span><b>Antes</b>: característica oculta</span></div><div><b>Contrato</b></div><div class="ce-vm"><b>Risco moral</b><span><b>Depois</b>: ação oculta</span></div></div>
+      <div class="ce-cx ce-az"><b>Exemplos</b><ul><li><b>Seleção adversa</b>: só os mais doentes procuram o plano de saúde</li><li><b>Risco moral</b>: com seguro, a pessoa cuida menos do carro</li></ul></div>
+      <h4>Remédios</h4>
+      <div class="ce-cp"><div><b>Sinalização</b>Quem sabe <b>mais</b> mostra a qualidade, como a garantia do vendedor</div><div><b>Filtragem</b>Quem sabe <b>menos</b> separa os perfis, como o exame prévio</div><div><b>Franquia no seguro</b>Reduz o <b>risco moral</b></div></div>`,
+      av: ['<b>Antes</b> do contrato é seleção adversa. <b>Depois</b> é risco moral.', 'Sinaliza quem <b>sabe mais</b>. Filtra quem <b>sabe menos</b>.', 'Franquia combate o <b>risco moral</b>, e não a seleção adversa.'] },
     { t: '⚡ Monopólio natural e outras falhas', ini: 'às vezes sai mais barato ter uma empresa só. Duas redes de água na mesma rua seriam desperdício.', h: `
-      <p><b>Monopólio natural:</b> custo fixo alto e <b>economia de escala</b>. Uma empresa atende todo o mercado com <b>custo menor</b> que várias.</p>
+      <div class="ce-cx ce-az"><b>Monopólio natural</b>Custo fixo alto e <b>economia de escala</b>. Uma empresa atende todo o mercado com <b>custo menor</b> que várias.</div>
       <p><b>Resposta do governo:</b> <b>regular</b> preço e qualidade, ou produzir diretamente.</p>
-      <p><b>Outras falhas:</b></p>
-      <ul><li><b>mercados incompletos:</b> o bem não é oferecido, mesmo havendo quem pague o seu custo;</li><li><b>poder de mercado:</b> poucos vendedores mandam no preço;</li><li>desemprego e inflação.</li></ul>
-      <p><b>Bem meritório:</b> a sociedade considera importante e o governo estimula, como a educação. Ele <b>pode ser</b> rival e excludente: não é o mesmo que bem público.</p>` },
+      <h4>Outras falhas</h4>
+      <div class="ce-cp"><div><b>Mercados incompletos</b>O bem não é oferecido, mesmo havendo quem pague o seu custo</div><div><b>Poder de mercado</b>Poucos vendedores mandam no preço</div><div><b>Instabilidade</b>Desemprego e inflação</div></div>`,
+      av: ['Dividir o monopólio natural em várias empresas <b>aumenta</b> o custo.', '<b>Bem meritório</b>, como a educação, <b>pode ser</b> rival e excludente.', 'Meritório <b>não é</b> o mesmo que bem público.'] },
     { t: '🏛️ Funções do governo (Musgrave)', ini: 'o governo entra em três frentes: oferecer o que falta, dividir melhor a renda e segurar a economia nas crises.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Função</th><th>O que faz</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Alocativa</b></td><td>Oferece bens e corrige falhas</td><td>Iluminação, defesa</td></tr>
-      <tr><td><b>Distributiva</b></td><td>Melhora a divisão da renda</td><td>Imposto progressivo, transferência aos pobres</td></tr>
-      <tr><td><b>Estabilizadora</b></td><td>Cuida de emprego, preços e crescimento</td><td>Gasto maior na recessão</td></tr></tbody></table></div>
-      <p>Uma mesma política pode atender a <b>mais de uma</b> função.</p>
-      <p><b>Falha de governo:</b> a intervenção também pode errar, por falta de informação, custo alto ou captura por grupos de interesse.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Alocativa</b><small>Iluminação, defesa</small>Oferece bens e corrige falhas</div><div class="ce-vd"><b>Distributiva</b><small>Imposto progressivo, transferência aos pobres</small>Melhora a divisão da renda</div><div class="ce-am"><b>Estabilizadora</b><small>Gasto maior na recessão</small>Cuida de emprego, preços e crescimento</div></div>`,
+      av: ['Uma mesma política pode atender a <b>mais de uma</b> função.', 'Combater <b>desemprego e inflação</b> é estabilizadora.', '<b>Falha de governo</b>: a intervenção também pode errar, por falta de informação, custo alto ou captura por grupos de interesse.'] }
   ],
   bizus: ['Bem público: dois “nãos”. Não rival e não excludente.', 'Negativa sobra; positiva falta.', 'Seleção vem antes; moral vem depois.', 'Uma rede só sai mais barata: monopólio natural.', 'ADE: Alocativa, Distributiva, Estabilizadora.'],
   jogos: [

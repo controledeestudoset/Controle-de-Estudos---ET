@@ -4,51 +4,33 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm';
 centralAdd({
   id: 'cp-conceitos', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 4.320/1964, arts. 35, 83, 85, 86 e 89, conferidos no Planalto; NBC TSP Estrutura Conceitual, em resumo nosso, conferida em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🏛️ Para que serve e a quem se aplica', ini: 'a contabilidade pública conta à sociedade o que foi feito com o dinheiro dela. Ela não olha só para o orçamento.', h: `
       <p>Ela mostra os fatos <b>orçamentários</b>, <b>financeiros</b> e <b>patrimoniais</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Aplica as NBC TSP?</th></tr></thead><tbody>
-      <tr><td>União, estados, DF e municípios</td><td><b>Obrigatório</b></td></tr>
-      <tr><td>Autarquias, fundações públicas, fundos e consórcios públicos</td><td><b>Obrigatório</b></td></tr>
-      <tr><td>Estatal <b>dependente</b></td><td><b>Obrigatório</b></td></tr>
-      <tr><td>Estatal <b>independente</b></td><td><b>Facultativo</b>, em regra</td></tr></tbody></table></div>
-      <p><b>Dependente</b> é a estatal que recebe do ente dinheiro para pagar pessoal, custeio ou capital.</p>
-      <p><b>Conflito:</b> uma NBC TSP específica prevalece sobre a <b>Estrutura Conceitual</b>.</p>` },
+      <h4>Quem aplica as NBC TSP</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Obrigatório</b><ul><li>União, estados, DF e municípios</li><li>Autarquias, fundações públicas, fundos e consórcios públicos</li><li>Estatal <b>dependente</b></li></ul></div><div><b>Facultativo, em regra</b>Estatal <b>independente</b></div></div>
+      <p><b>Dependente</b> é a estatal que recebe do ente dinheiro para pagar pessoal, custeio ou capital.</p>`,
+      av: ['Nem toda estatal é obrigada: só a <b>dependente</b>.', 'Conflito? A NBC TSP <b>específica</b> prevalece sobre a <b>Estrutura Conceitual</b>.', 'A contabilidade pública não mostra só o orçamento: mostra também o <b>patrimônio</b>.'] },
     { t: '👥 Relatórios e usuários', ini: 'o relatório é feito para o público em geral, não para um órgão que quer um dado sob medida.', h: `
       <p>Os <b>relatórios contábeis de propósito geral</b> servem para <b>prestar contas</b> e <b>apoiar decisões</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Usuário</th><th>Exemplos</th></tr></thead><tbody>
-      <tr><td><b>Primário</b></td><td>Quem <b>usa os serviços</b>, quem <b>fornece recursos</b> e seus representantes (Legislativo)</td></tr>
-      <tr><td><b>Outros</b></td><td>Imprensa, analistas, agências de risco, auditoria</td></tr></tbody></table></div>
-      <p>Esses outros podem usar o relatório, mas ele <b>não é feito</b> para as necessidades específicas deles.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Usuários primários</b>Quem <b>usa os serviços</b>, quem <b>fornece recursos</b> e seus representantes (Legislativo)</div><div><b>Outros</b>Imprensa, analistas, agências de risco, auditoria</div></div>`,
+      av: ['O <b>Legislativo</b> é usuário primário: representa a população.', '<b>Imprensa</b> e agências de risco usam o relatório, mas ele <b>não é feito</b> para elas.', 'O foco vai além de quem financia: inclui quem <b>usa</b> o serviço.'] },
     { t: '✅ Qualidade da informação', ini: 'uma informação boa importa, é fiel, dá para entender, chega a tempo, permite comparar e pode ser conferida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Característica</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Relevância</b></td><td>Pode <b>influenciar</b>: confirma ou ajuda a prever</td></tr>
-      <tr><td><b>Representação fidedigna</b></td><td><b>Completa</b>, <b>neutra</b> e livre de erro material</td></tr>
-      <tr><td><b>Compreensibilidade</b></td><td>O usuário <b>entende</b></td></tr>
-      <tr><td><b>Tempestividade</b></td><td>Chega <b>a tempo</b></td></tr>
-      <tr><td><b>Comparabilidade</b></td><td>Mostra <b>semelhanças e diferenças</b></td></tr>
-      <tr><td><b>Verificabilidade</b></td><td>Pode ser <b>conferida</b></td></tr></tbody></table></div>
-      <p><b>Três restrições:</b> <b>materialidade</b>, <b>custo-benefício</b> e <b>equilíbrio</b> entre as características.</p>
-      <p><b>Cuidado:</b> usar sempre os mesmos critérios é <b>consistência</b>. Ela ajuda a chegar à comparabilidade.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Característica</th><th>Ideia</th></tr></thead><tbody><tr><td><b>Relevância</b></td><td>Pode <b>influenciar</b>: confirma ou ajuda a prever</td></tr><tr><td><b>Representação fidedigna</b></td><td><b>Completa</b>, <b>neutra</b> e livre de erro material</td></tr><tr><td><b>Compreensibilidade</b></td><td>O usuário <b>entende</b></td></tr><tr><td><b>Tempestividade</b></td><td>Chega <b>a tempo</b></td></tr><tr><td><b>Comparabilidade</b></td><td>Mostra <b>semelhanças e diferenças</b></td></tr><tr><td><b>Verificabilidade</b></td><td>Pode ser <b>conferida</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Três restrições</b><b>Materialidade</b>, <b>custo-benefício</b> e <b>equilíbrio</b> entre as características</div>`,
+      av: ['Materialidade é <b>restrição</b>, e não característica qualitativa.', 'Usar sempre os mesmos critérios é <b>consistência</b>. Ela ajuda a chegar à comparabilidade.', 'Representação fidedigna: <b>completa</b>, <b>neutra</b> e livre de erro <b>material</b>.'] },
     { t: '🧱 Ativo, passivo e resultado', ini: 'uma praça não dá lucro, mas presta serviço à população. No setor público, isso basta para ela poder ser ativo.', h: `
-      <ul><li><b>Ativo:</b> recurso <b>controlado</b> no presente, vindo de evento <b>passado</b>.</li><li><b>Passivo:</b> obrigação <b>presente</b>, vinda de evento <b>passado</b>, cuja extinção deve gerar <b>saída de recursos</b>.</li></ul>
-      <p><b>Recurso</b> é o que tem <b>potencial de serviços</b> <b>ou</b> pode gerar <b>benefícios econômicos</b>.</p>
-      <p><b>Não são exigidos</b> para haver ativo:</p>
-      <ul><li><b>forma física</b>;</li><li><b>propriedade legal</b>. Ela é só um sinal de controle.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Elemento</th><th>Situação líquida</th></tr></thead><tbody>
-      <tr><td><b>Receita</b></td><td><b>Aumenta</b>, sem vir de aporte dos proprietários</td></tr>
-      <tr><td><b>Despesa</b></td><td><b>Diminui</b>, sem ser distribuição a proprietários</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Ativo</b>Recurso <b>controlado</b> no presente, vindo de evento <b>passado</b></div><div class="ce-vm"><b>Passivo</b>Obrigação <b>presente</b>, vinda de evento <b>passado</b>, cuja extinção deve gerar <b>saída de recursos</b></div></div>
+      <div class="ce-cx ce-am"><b>Recurso</b>Tem <b>potencial de serviços</b> <b>ou</b> pode gerar <b>benefícios econômicos</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Receita</b><b>Aumenta</b> a situação líquida, sem vir de aporte dos proprietários</div><div class="ce-vm"><b>Despesa</b><b>Diminui</b> a situação líquida, sem ser distribuição a proprietários</div></div>`,
+      av: ['Um bem pode ser ativo <b>sem gerar dinheiro</b>: basta o potencial de <b>serviços</b>.', 'Forma <b>física</b> não é exigida.', '<b>Propriedade legal</b> não é exigida: é só um sinal de controle.'] },
     { t: '⚖️ Registrar e medir', ini: 'para entrar na demonstração, o item precisa se encaixar na definição e ter um valor confiável.', h: `
-      <p><b>Reconhecer exige:</b> atender à <b>definição</b> e poder ser <b>mensurado</b> com as qualidades da informação.</p>
-      <p>Saída do item: <b>desreconhecimento</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bases do ativo</th><th>Bases do passivo</th></tr></thead><tbody>
-      <tr><td>Custo histórico</td><td>Custo histórico</td></tr>
-      <tr><td>Valor de mercado</td><td>Valor de mercado</td></tr>
-      <tr><td><b>Custo de reposição</b> ou substituição</td><td><b>Custo de cumprimento</b> da obrigação</td></tr>
-      <tr><td><b>Preço líquido de venda</b></td><td><b>Custo de liberação</b></td></tr>
-      <tr><td><b>Valor em uso</b></td><td><b>Preço presumido</b></td></tr></tbody></table></div>
-      <p><b>Dois regimes convivem:</b></p>
-      <ul><li><b>patrimonial:</b> competência;</li><li><b>orçamentário:</b> receita <b>arrecadada</b> e despesa <b>empenhada</b>.</li></ul>` }
+      <p><b>Para reconhecer:</b> atender à <b>definição</b> e poder ser <b>mensurado</b> com as qualidades da informação. A saída do item é o <b>desreconhecimento</b>.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bases do ativo</th><th>Bases do passivo</th></tr></thead><tbody><tr><td>Custo histórico</td><td>Custo histórico</td></tr><tr><td>Valor de mercado</td><td>Valor de mercado</td></tr><tr><td><b>Custo de reposição</b> ou substituição</td><td><b>Custo de cumprimento</b> da obrigação</td></tr><tr><td><b>Preço líquido de venda</b></td><td><b>Custo de liberação</b></td></tr><tr><td><b>Valor em uso</b></td><td><b>Preço presumido</b></td></tr></tbody></table></div>
+      <h4>Dois regimes convivem</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Patrimonial</b><b>Competência</b></div><div class="ce-am"><b>Orçamentário</b>Receita <b>arrecadada</b> e despesa <b>empenhada</b></div></div>`,
+      av: ['O regime orçamentário não é de caixa puro: a despesa vale no <b>empenho</b>.', '<b>Valor em uso</b> é base do ativo. <b>Custo de cumprimento</b> é base do passivo.', 'Custo de <b>liberação</b> e preço <b>presumido</b> são do passivo.'] }
   ],
   bizus: ['Dependente deve; independente escolhe.', 'Propósito geral não é sob medida.', 'Fidedigna é CNL: completa, neutra, livre de erro.', 'Controle vale mais que escritura.', 'Orçamento: arrecadou, empenhou. Patrimônio: competência.'],
   jogos: [

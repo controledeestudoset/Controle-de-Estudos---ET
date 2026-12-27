@@ -4,43 +4,34 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm';
 centralAdd({
   id: 'cp-despesa', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 4.320/1964, arts. 12, 35, 36, 58, 60 e 62 a 64, conferidos no Planalto; MCASP e Portaria Interministerial 163/2001, em resumo nosso, conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🗂️ Corrente ou de capital', ini: 'pintar a escola é manter. Construir a escola é investir. O tipo de gasto muda a classificação.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Categoria</th><th>Grupos</th></tr></thead><tbody>
-      <tr><td><b>3 – Corrente</b></td><td><b>1</b> Pessoal e encargos<br><b>2</b> Juros e encargos da dívida<br><b>3</b> Outras correntes</td></tr>
-      <tr><td><b>4 – Capital</b></td><td><b>4</b> Investimentos<br><b>5</b> Inversões financeiras<br><b>6</b> Amortização da dívida</td></tr></tbody></table></div>
-      <p><b>Três trocas comuns:</b></p>
-      <ul><li><b>Juros</b> da dívida: <b>corrente</b>. <b>Principal</b>: <b>capital</b>.</li><li>Prédio <b>novo, em obra</b>: <b>investimento</b>. Prédio <b>já em uso</b>: <b>inversão financeira</b>.</li><li>Comprar imóvel <b>necessário para uma obra</b>: <b>investimento</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>3 – Corrente</b><ul><li><b>1</b>: Pessoal e encargos</li><li><b>2</b>: Juros e encargos da dívida</li><li><b>3</b>: Outras correntes</li></ul></div><div class="ce-vd"><b>4 – Capital</b><ul><li><b>4</b>: Investimentos</li><li><b>5</b>: Inversões financeiras</li><li><b>6</b>: Amortização da dívida</li></ul></div></div>
+      <h4>Três trocas comuns</h4>
+      <div class="ce-cp"><div><b>Dívida</b><b>Juros</b>: corrente. <b>Principal</b>: capital.</div><div><b>Prédio</b><b>Novo, em obra</b>: investimento. <b>Já em uso</b>: inversão financeira.</div></div>`,
+      av: ['Imóvel <b>necessário para uma obra</b> é <b>investimento</b>, e não inversão.', 'Prédio já <b>em uso</b> é <b>inversão financeira</b>.', '<b>Juros</b> da dívida são despesa corrente.'] },
     { t: '🔢 O código da despesa', ini: 'o código conta uma história: que tipo de gasto é, como o dinheiro será aplicado e o que será comprado.', h: `
-      <p>Exemplo: <b>3.3.90.30</b>, compra direta de material de consumo.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Parte</th><th>Informa</th><th>No exemplo</th></tr></thead><tbody>
-      <tr><td><b>1º dígito</b></td><td><b>Categoria</b></td><td>3: corrente</td></tr>
-      <tr><td><b>2º dígito</b></td><td><b>Grupo</b></td><td>3: outras correntes</td></tr>
-      <tr><td><b>3º e 4º</b></td><td><b>Modalidade</b> de aplicação</td><td>90: aplicação direta</td></tr>
-      <tr><td><b>5º e 6º</b></td><td><b>Elemento</b></td><td>30: material de consumo</td></tr></tbody></table></div>
-      <ul><li><b>Modalidade:</b> diz se o ente gasta <b>direto</b> ou <b>transfere</b>. Evita contar o mesmo dinheiro duas vezes.</li><li><b>Elemento:</b> é o <b>objeto</b> do gasto.</li><li><b>Subelemento</b> (7º e 8º): facultativo.</li></ul>
-      <p>Pela Portaria 163, a lei orçamentária detalha, no mínimo, até a <b>modalidade</b>.</p>` },
+      <h4>Exemplo: 3.3.90.30, compra direta de material de consumo</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Parte</th><th>Informa</th><th>No exemplo</th></tr></thead><tbody><tr><td><b>1º dígito</b></td><td><b>Categoria</b></td><td>3: corrente</td></tr><tr><td><b>2º dígito</b></td><td><b>Grupo</b></td><td>3: outras correntes</td></tr><tr><td><b>3º e 4º</b></td><td><b>Modalidade</b> de aplicação</td><td>90: aplicação direta</td></tr><tr><td><b>5º e 6º</b></td><td><b>Elemento</b></td><td>30: material de consumo</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Modalidade</b>Diz se o ente gasta <b>direto</b> ou <b>transfere</b>. Evita contar o mesmo dinheiro duas vezes.</div><div><b>Elemento</b>É o <b>objeto</b> do gasto. O subelemento (7º e 8º) é facultativo.</div></div>`,
+      av: ['Os dois “3” do começo são coisas diferentes: <b>categoria</b> e <b>grupo</b>.', 'Pela Portaria 163, a lei orçamentária detalha, no mínimo, até a <b>modalidade</b>, e não até o elemento.', '<b>Modalidade</b> de aplicação não é modalidade de licitação.'] },
     { t: '🪜 Etapas da despesa', ini: 'primeiro se reserva o dinheiro. Depois se confere a entrega. Só então se paga.', h: `
-      <ol><li><b>Fixação:</b> o limite de gasto entra no orçamento.</li><li><b>Empenho:</b> reserva o dinheiro para um fim.</li><li><b>Liquidação:</b> verifica o <b>direito do credor</b>.</li><li><b>Pagamento:</b> entrega o dinheiro.</li></ol>
-      <p>Não se faz despesa <b>sem empenho prévio</b>. Em casos especiais, só a <b>nota</b> de empenho é dispensada.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Empenho</th><th>Uso</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Ordinário</b></td><td>Valor certo, <b>pago de uma vez</b></td><td>Compra de uma mesa</td></tr>
-      <tr><td><b>Estimativo</b></td><td>Valor <b>não conhecido</b> antes</td><td>Conta de luz</td></tr>
-      <tr><td><b>Global</b></td><td>Valor certo, <b>parcelado</b></td><td>Aluguel</td></tr></tbody></table></div>` },
+      <div class="ce-pa"><div><b>Fixação:</b> o limite de gasto entra no orçamento</div><div><b>Empenho:</b> reserva o dinheiro para um fim</div><div><b>Liquidação:</b> verifica o direito do credor</div><div><b>Pagamento:</b> entrega o dinheiro</div></div>
+      <h4>Tipos de empenho</h4>
+      <div class="ce-cp"><div><b>Ordinário</b>Valor certo, <b>pago de uma vez</b>: compra de uma mesa</div><div><b>Estimativo</b>Valor <b>não conhecido</b> antes: conta de luz</div><div><b>Global</b>Valor certo, <b>parcelado</b>: aluguel</div></div>`,
+      av: ['Não se faz despesa <b>sem empenho prévio</b>. Em casos especiais, só a <b>nota</b> de empenho é dispensada.', 'O direito do credor é verificado na <b>liquidação</b>, e não no empenho.', 'Aluguel é empenho <b>global</b>. Conta de luz é <b>estimativo</b>.'] },
     { t: '📉 Efeito no patrimônio', ini: 'pagar salário diminui a riqueza do governo. Comprar um carro, não: sai dinheiro e entra um bem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Despesa</th><th>Situação líquida</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Efetiva</b></td><td><b>Diminui</b></td><td>Serviço de limpeza</td></tr>
-      <tr><td><b>Não efetiva</b></td><td><b>Não muda</b></td><td>Compra de veículo</td></tr></tbody></table></div>
-      <p><b>Fogem do comum:</b></p>
-      <ul><li>material para <b>estoque</b>: corrente e <b>não efetiva</b>;</li><li>transferência de <b>capital</b>: de capital e <b>efetiva</b>.</li></ul>
-      <p><b>Quando a riqueza diminui (VPD) em relação à liquidação?</b></p>
-      <ul><li><b>Antes:</b> 13º salário, reconhecido mês a mês.</li><li><b>Junto:</b> serviço de limpeza.</li><li><b>Depois:</b> material de estoque, quando é usado.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Efetiva</b>A situação líquida <b>diminui</b>. Ex.: serviço de limpeza.</div><div><b>Não efetiva</b>A situação líquida <b>não muda</b>. Ex.: compra de veículo.</div></div>
+      <h4>A VPD em relação à liquidação</h4>
+      <div class="ce-cp"><div><b>Antes</b><b>13º salário</b>, reconhecido mês a mês</div><div><b>Junto</b>Serviço de <b>limpeza</b></div><div><b>Depois</b><b>Material de estoque</b>, quando é usado</div></div>`,
+      av: ['Material para <b>estoque</b> é despesa corrente, mas <b>não efetiva</b>.', 'Transferência de <b>capital</b> é despesa de capital, mas <b>efetiva</b>.', 'VPD (a queda da riqueza) não coincide sempre com a <b>liquidação</b>.'] },
     { t: '📅 Virada do ano', ini: 'chegou 31 de dezembro e a conta não foi paga. Ela passa para o ano seguinte com outro nome.', h: `
-      <p><b>Restos a pagar:</b> despesa <b>empenhada e não paga</b> até 31 de dezembro.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Situação</th></tr></thead><tbody>
-      <tr><td><b>Processados</b></td><td>Empenhada e <b>liquidada</b></td></tr>
-      <tr><td><b>Não processados</b></td><td>Empenhada e <b>não liquidada</b></td></tr></tbody></table></div>
-      <ul><li>Pagar restos a pagar no ano seguinte é saída <b>extraorçamentária</b>.</li><li><b>Despesa de exercícios anteriores</b> é outra coisa: precisa de <b>novo empenho</b>, com dotação do ano atual.</li><li>Devolver caução e repassar consignação também são saídas <b>extraorçamentárias</b>.</li></ul>` }
+      <div class="ce-cx ce-am"><b>Restos a pagar</b>Despesa <b>empenhada e não paga</b> até 31 de dezembro</div>
+      <div class="ce-cp"><div class="ce-az"><b>Processados</b>Empenhada e <b>liquidada</b></div><div><b>Não processados</b>Empenhada e <b>não liquidada</b></div></div>
+      <h4>São saídas extraorçamentárias</h4>
+      <ul><li>Pagar <b>restos a pagar</b> no ano seguinte.</li><li>Devolver <b>caução</b>.</li><li>Repassar <b>consignação</b>.</li></ul>`,
+      av: ['<b>Processado</b> quer dizer liquidado, e não pago.', '<b>Despesa de exercícios anteriores</b> é outra coisa: precisa de <b>novo empenho</b>, com dotação do ano atual.', 'Pagar restos a pagar <b>não</b> é nova despesa orçamentária.'] }
   ],
   bizus: ['Juro corre; principal é capital.', 'CGME: categoria, grupo, modalidade, elemento.', 'Empenha, confere, paga.', 'Troca de bem não empobrece.', 'Conferiu e não pagou: processado.'],
   jogos: [

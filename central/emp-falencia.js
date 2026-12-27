@@ -4,46 +4,31 @@ const LF = 'https://www.planalto.gov.br/ccivil_03/_ato2004-2006/2005/lei/l11101.
 centralAdd({
   id: 'emp-falencia', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 11.101/2005, já com a Lei 14.112/2020',
+  novo: 1,
   resumo: [
     { t: '🏚️ Quem pode falir', ini: 'falência é o processo que junta os bens de uma empresa quebrada, vende tudo e paga os credores em ordem. Só vale para empresário.', h: `
-      <p>A lei se aplica ao <b>empresário</b> e à <b>sociedade empresária</b>.</p>
-      <p><b>Ficam fora:</b></p>
-      <ul><li><b>empresa pública</b> e <b>sociedade de economia mista</b>;</li><li>instituição financeira, cooperativa de crédito, consórcio, seguradora, previdência complementar, plano de saúde e equiparadas.</li></ul>
-      <p><b>Juízo competente:</b> o do local do <b>principal estabelecimento</b> do devedor, ou da filial de empresa com sede fora do Brasil.</p>
-      <p><b>Sócio de responsabilidade ilimitada:</b> a falência da sociedade também acarreta a dele.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Pode falir</b>O <b>empresário</b> e a <b>sociedade empresária</b></div><div class="ce-vm"><b>Fica fora</b><ul><li><b>Empresa pública</b> e <b>sociedade de economia mista</b></li><li>Instituição financeira, cooperativa de crédito, consórcio, seguradora, previdência complementar, plano de saúde e equiparadas</li></ul></div></div>
+      <p><b>Juízo competente:</b> o do local do <b>principal estabelecimento</b> do devedor, ou da filial de empresa com sede fora do Brasil.</p>`,
+      av: ['Vale o <b>principal estabelecimento</b>, e não a sede do contrato social.', 'Estatal <b>não</b> vai à falência por essa lei.', 'Sócio de responsabilidade <b>ilimitada</b> também vai à falência com a sociedade.'] },
     { t: '📨 O pedido de falência', ini: 'não basta dever. É preciso mostrar um dos sinais de quebra que a lei prevê, como não pagar um título protestado de valor alto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Motivo</th><th>O que exige</th></tr></thead><tbody>
-      <tr><td><b>Impontualidade</b></td><td>Título executivo <b>protestado</b>, em soma <b>acima de 40 salários mínimos</b></td></tr>
-      <tr><td><b>Execução frustrada</b></td><td>Não paga, não deposita e não nomeia bens. <b>Qualquer</b> quantia líquida</td></tr>
-      <tr><td><b>Atos de falência</b></td><td>Condutas suspeitas, como liquidação precipitada ou abandono do estabelecimento</td></tr></tbody></table></div>
-      <ul><li>Credores podem <b>se unir</b> para passar dos 40 salários mínimos.</li>
-      <li><b>Quem pede:</b> o próprio devedor, cônjuge sobrevivente, herdeiro ou inventariante, sócio e qualquer credor.</li>
-      <li><b>Contestação:</b> 10 dias. Nesse prazo, o devedor pode <b>depositar o valor</b> ou pedir <b>recuperação judicial</b>. O depósito serve para os dois primeiros motivos.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Impontualidade</b>Título executivo <b>protestado</b>, em soma <b>acima de 40 salários mínimos</b></div><div class="ce-am"><b>Execução frustrada</b>Não paga, não deposita e não nomeia bens. <b>Qualquer</b> quantia líquida.</div><div class="ce-vm"><b>Atos de falência</b>Condutas suspeitas, como liquidação precipitada ou abandono do estabelecimento</div></div>
+      <p><b>Quem pede:</b> o próprio devedor, cônjuge sobrevivente, herdeiro ou inventariante, sócio e qualquer credor.</p>
+      <p><b>Contestação:</b> 10 dias. Nesse prazo, o devedor pode <b>depositar o valor</b> ou pedir <b>recuperação judicial</b>.</p>`,
+      av: ['Os <b>40 salários mínimos</b> são só da impontualidade.', 'Credores podem <b>se unir</b> para passar dos 40 salários mínimos.', 'O <b>depósito</b> serve para os dois primeiros motivos, e não para os atos de falência.'] },
     { t: '⚡ Efeitos da falência', ini: 'decretada a falência, o dono perde o comando dos bens e as cobranças param. Quem assume é o administrador judicial.', h: `
-      <ul><li>O devedor <b>perde a administração</b> dos bens e fica <b>inabilitado</b> para atividade empresarial.</li>
-      <li><b>Suspendem-se</b> a prescrição e as execuções sujeitas à falência.</li>
-      <li>As <b>execuções fiscais</b> seguem regras próprias.</li>
-      <li>Ações por <b>quantia ilíquida</b> continuam no juízo de origem. As trabalhistas seguem na Justiça do Trabalho até apurar o valor.</li>
-      <li>Contratos <b>bilaterais não se resolvem</b> pela falência. O administrador judicial pode cumpri-los, nos casos da lei.</li></ul>
-      <p><b>Termo legal:</b> fixado na sentença, não pode retroagir por <b>mais de 90 dias</b> do pedido ou do primeiro protesto.</p>` },
+      <ul><li>O devedor <b>perde a administração</b> dos bens e fica <b>inabilitado</b> para atividade empresarial.</li><li><b>Suspendem-se</b> a prescrição e as execuções sujeitas à falência.</li><li>Ações por <b>quantia ilíquida</b> continuam no juízo de origem. As trabalhistas seguem na Justiça do Trabalho até apurar o valor.</li></ul>
+      <div class="ce-cx ce-am"><b>Termo legal</b>Fixado na sentença, não pode retroagir por <b>mais de 90 dias</b> do pedido ou do primeiro protesto.</div>`,
+      av: ['Contratos <b>bilaterais não se resolvem</b> pela falência. O administrador judicial pode cumpri-los, nos casos da lei.', 'As <b>execuções fiscais</b> seguem regras próprias.', 'Nem toda ação vai para o juízo da falência: a <b>ilíquida</b> fica onde está.'] },
     { t: '🥇 Ordem dos créditos', ini: 'o dinheiro é pouco, então existe uma fila. Primeiro, as despesas da própria falência. Depois, trabalhador, banco com garantia, Fisco e os demais.', h: `
       <p><b>Antes da fila:</b> restituições e créditos <b>extraconcursais</b>, como a remuneração do administrador judicial e os tributos de fatos geradores <b>posteriores</b> à falência.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ordem</th><th>Crédito</th></tr></thead><tbody>
-      <tr><td><b>1º</b></td><td><b>Trabalhista</b> até <b>150 salários mínimos</b> por credor, e <b>acidente de trabalho</b> sem esse limite</td></tr>
-      <tr><td><b>2º</b></td><td><b>Garantia real</b>, até o valor do bem</td></tr>
-      <tr><td><b>3º</b></td><td><b>Tributário</b>, exceto multas</td></tr>
-      <tr><td><b>4º</b></td><td><b>Quirografário</b>, com os saldos que sobraram dos dois primeiros</td></tr>
-      <tr><td><b>5º</b></td><td><b>Multas</b>, inclusive as <b>tributárias</b></td></tr>
-      <tr><td><b>6º</b></td><td><b>Subordinado</b></td></tr>
-      <tr><td><b>7º</b></td><td><b>Juros</b> vencidos após a decretação</td></tr></tbody></table></div>
-      <p>Privilégio especial e geral <b>não são mais classes próprias</b>: entram como quirografários.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ordem</th><th>Crédito</th></tr></thead><tbody><tr><td><b>1º</b></td><td><b>Trabalhista</b> até <b>150 salários mínimos</b> por credor, e <b>acidente de trabalho</b> sem esse limite</td></tr><tr><td><b>2º</b></td><td><b>Garantia real</b>, até o valor do bem</td></tr><tr><td><b>3º</b></td><td><b>Tributário</b>, exceto multas</td></tr><tr><td><b>4º</b></td><td><b>Quirografário</b>, com os saldos que sobraram dos dois primeiros</td></tr><tr><td><b>5º</b></td><td><b>Multas</b>, inclusive as <b>tributárias</b></td></tr><tr><td><b>6º</b></td><td><b>Subordinado</b></td></tr><tr><td><b>7º</b></td><td><b>Juros</b> vencidos após a decretação</td></tr></tbody></table></div>`,
+      av: ['<b>Garantia real</b> vem antes do <b>tributo</b>.', 'A <b>multa tributária</b> fica no 5º lugar, separada do tributo.', 'Privilégio especial e geral <b>não são mais classes próprias</b>: entram como quirografários.'] },
     { t: '🔍 Atos ineficazes e fim', ini: 'a lei desfaz negócios feitos perto da quebra que prejudicam os credores. E, no fim, o falido pode recomeçar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Ineficaz (129)</th><th>Revogável (130)</th></tr></thead><tbody>
-      <tr><td><b>Intenção de fraudar</b></td><td><b>Não importa</b></td><td><b>Precisa provar</b> o conluio e o prejuízo</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Ato gratuito nos <b>2 anos</b> antes da falência; pagar dívida <b>não vencida</b> no termo legal</td><td>Qualquer ato com fraude</td></tr></tbody></table></div>
-      <p>A ineficácia pode ser declarada <b>de ofício</b>.</p>
-      <p><b>Quem compra a empresa na falência</b> não herda dívidas, <b>nem tributárias nem trabalhistas</b>. Não vale para sócio, parente até o 4º grau ou agente do falido.</p>
-      <p><b>Extinguem as obrigações do falido:</b> pagar tudo; pagar <b>mais de 25%</b> dos quirografários após realizado o ativo; <b>3 anos</b> da decretação; ou o encerramento da falência.</p>` }
+      <div class="ce-cp"><div class="ce-vm"><b>Ineficaz (129)</b>A intenção <b>não importa</b>. Ex.: ato gratuito nos <b>2 anos</b> antes da falência; pagar dívida <b>não vencida</b> no termo legal.</div><div class="ce-am"><b>Revogável (130)</b><b>Precisa provar</b> o conluio e o prejuízo. Vale para qualquer ato com fraude.</div></div>
+      <div class="ce-cx ce-vd"><b>Quem compra a empresa na falência</b>Não herda dívidas, <b>nem tributárias nem trabalhistas</b>. Não vale para sócio, parente até o 4º grau ou agente do falido.</div>
+      <h4>Extinguem as obrigações do falido</h4>
+      <ul><li>Pagar <b>tudo</b>.</li><li>Pagar <b>mais de 25%</b> dos quirografários após realizado o ativo.</li><li><b>3 anos</b> da decretação.</li><li>O encerramento da falência.</li></ul>`,
+      av: ['Ato ineficaz dispensa prova de <b>fraude</b> e pode ser declarado <b>de ofício</b>.', 'Ato revogável exige <b>conluio</b> e <b>prejuízo</b>.', 'A proteção do comprador cai se ele for <b>parente</b> ou <b>agente</b> do falido.'] }
   ],
   bizus: ['Estatal não fale.', 'Protestado e acima de 40; execução, qualquer valor.', 'Ilíquida continua onde está.', 'Trabalho, garantia, tributo; multa vem depois do quirografário.', 'Ineficaz: não importa a intenção. Revogável: prove o conluio.'],
   jogos: [

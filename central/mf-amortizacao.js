@@ -2,40 +2,30 @@
 centralAdd({
   id: 'mf-amortizacao', revisado: '2026-12-26',
   fontes: 'Fórmulas consagradas da matemática financeira; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🧱 A prestação tem duas partes', ini: 'cada parcela paga duas coisas: um pedaço da dívida e o aluguel do dinheiro, que são os juros. Só o pedaço da dívida faz o saldo cair.', h: `
-      <p><b>Prestação = amortização + juros</b></p>
-      <ul><li><b>Juros</b> = taxa × <b>saldo devedor anterior</b>.</li>
-      <li><b>Saldo novo</b> = saldo anterior − <b>amortização</b> (e não − prestação).</li></ul>
-      <p><b>Exemplo:</b> saldo de R$ 5.000, taxa de 2% e prestação de R$ 600. Juros = 100. Amortização = 500. Saldo novo = <b>R$ 4.500</b>.</p>
-      <p>Isso vale no <b>SAC</b>, na <b>Price</b> e no <b>SAM</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Prestação = amortização + juros</b>Isso vale no <b>SAC</b>, na <b>Price</b> e no <b>SAM</b>.</div>
+      <div class="ce-pa"><div><b>Juros</b> = taxa × <b>saldo devedor anterior</b></div><div><b>Amortização</b> = prestação − juros</div><div><b>Saldo novo</b> = saldo anterior − <b>amortização</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Saldo de R$ 5.000, taxa de 2% e prestação de R$ 600. Juros = 100. Amortização = 500. Saldo novo = <b>R$ 4.500</b>.</div>`,
+      av: ['Do saldo sai a <b>amortização</b>, e não a prestação inteira.', 'Os juros são sobre o saldo <b>anterior</b>, e não sobre a dívida inicial.', 'Saldo de 5.000 − 600 seria o <b>erro clássico</b>.'] },
     { t: '📉 SAC: amortização constante', ini: 'você devolve sempre o mesmo pedaço da dívida. Como o saldo diminui, os juros também diminuem, e a parcela fica cada vez menor.', h: `
-      <p><b>Amortização = dívida ÷ número de parcelas</b></p>
-      <p><b>Exemplo:</b> R$ 1.200 em 4 parcelas, a 10%. Amortização: R$ 300.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nº</th><th>Juros</th><th>Prestação</th><th>Saldo</th></tr></thead><tbody>
-      <tr><td>1</td><td>120</td><td>420</td><td>900</td></tr><tr><td>2</td><td>90</td><td>390</td><td>600</td></tr>
-      <tr><td>3</td><td>60</td><td>360</td><td>300</td></tr><tr><td>4</td><td>30</td><td>330</td><td>0</td></tr></tbody></table></div>
-      <p>Juros e prestação caem sempre o mesmo valor: <b>amortização × taxa</b> (300 × 10% = 30).</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Amortização = dívida ÷ número de parcelas</b>R$ 1.200 em 4 parcelas, a 10%. Amortização: R$ 300.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nº</th><th>Juros</th><th>Prestação</th><th>Saldo</th></tr></thead><tbody><tr><td>1</td><td>120</td><td>420</td><td>900</td></tr><tr><td>2</td><td>90</td><td>390</td><td>600</td></tr><tr><td>3</td><td>60</td><td>360</td><td>300</td></tr><tr><td>4</td><td>30</td><td>330</td><td>0</td></tr></tbody></table></div>`,
+      av: ['A <b>prestação</b> cai. O que é constante é a <b>amortização</b>.', 'Juros e prestação caem sempre <b>amortização × taxa</b> (300 × 10% = 30).', 'Última prestação: amortização + juros sobre <b>uma</b> amortização.'] },
     { t: '🟰 Price: prestação constante', ini: 'você paga sempre o mesmo valor. No começo, quase tudo são juros. Com o tempo, a parte dos juros cai e a da dívida cresce.', h: `
       <p><b>Prestação = dívida × i ÷ (1 − (1 + i)<sup>−n</sup>)</b></p>
-      <p><b>Exemplo:</b> R$ 2.100 em 2 parcelas, a 10%. Prestação: <b>R$ 1.210</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nº</th><th>Juros</th><th>Amortização</th><th>Saldo</th></tr></thead><tbody>
-      <tr><td>1</td><td>210</td><td>1.000</td><td>1.100</td></tr><tr><td>2</td><td>110</td><td>1.100</td><td>0</td></tr></tbody></table></div>
-      <ul><li>A amortização <b>cresce</b>: cada uma é a anterior × <b>(1 + i)</b>.</li>
-      <li><b>Taxa anual com parcelas mensais:</b> na Tabela Price, use a <b>proporcional</b>. 12% ao ano → 1% ao mês.</li></ul>` },
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>R$ 2.100 em 2 parcelas, a 10%. Prestação: <b>R$ 1.210</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nº</th><th>Juros</th><th>Amortização</th><th>Saldo</th></tr></thead><tbody><tr><td>1</td><td>210</td><td>1.000</td><td>1.100</td></tr><tr><td>2</td><td>110</td><td>1.100</td><td>0</td></tr></tbody></table></div>`,
+      av: ['A prestação é constante, mas a <b>amortização cresce</b>: cada uma é a anterior × <b>(1 + i)</b>.', 'Taxa anual com parcelas mensais, na Tabela Price: use a <b>proporcional</b>. 12% ao ano → 1% ao mês.', 'Os <b>juros</b> caem a cada parcela.'] },
     { t: '⚖️ SAM: o meio do caminho', ini: 'é a média entre os outros dois. Calcule a parcela no SAC, calcule na Price, some e divida por dois.', h: `
-      <p><b>Prestação SAM = (prestação SAC + prestação Price) ÷ 2</b></p>
-      <p><b>Exemplo:</b> R$ 2.100 em 2 parcelas, a 10%.</p>
-      <ul><li>1ª no SAC: 1.050 + 210 = 1.260.</li><li>1ª na Price: 1.210.</li><li>1ª no SAM: (1.260 + 1.210) ÷ 2 = <b>R$ 1.235</b>.</li></ul>
-      <p>As prestações do SAM são <b>decrescentes</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Prestação SAM = (prestação SAC + prestação Price) ÷ 2</b>É a <b>média</b> das duas.</div>
+      <h4>🧮 R$ 2.100 em 2 parcelas, a 10%</h4>
+      <div class="ce-cp"><div><b>1ª no SAC</b>1.050 + 210 = 1.260</div><div><b>1ª na Price</b>1.210</div><div class="ce-vd"><b>1ª no SAM</b>(1.260 + 1.210) ÷ 2 = <b>R$ 1.235</b></div></div>`,
+      av: ['As prestações do SAM são <b>decrescentes</b>.', 'Tira-se a média da <b>mesma</b> parcela nos dois sistemas.', 'O SAM fica <b>entre</b> SAC e Price.'] },
     { t: '🆚 Comparando os sistemas', ini: 'no SAC, você começa pagando mais e termina pagando menos. Como a dívida cai mais rápido, no fim paga menos juros.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>SAC</th><th>Price</th></tr></thead><tbody>
-      <tr><td><b>Amortização</b></td><td><b>Constante</b></td><td>Crescente</td></tr>
-      <tr><td><b>Prestação</b></td><td>Decrescente</td><td><b>Constante</b></td></tr>
-      <tr><td><b>Juros</b></td><td>Decrescentes</td><td>Decrescentes</td></tr>
-      <tr><td><b>1ª prestação</b></td><td><b>Maior</b></td><td>Menor</td></tr>
-      <tr><td><b>Total de juros</b></td><td>Menor</td><td><b>Maior</b></td></tr></tbody></table></div>
-      <p>O <b>SAM</b> fica sempre <b>entre os dois</b>. A comparação vale para a mesma dívida, taxa e prazo.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>SAC</th><th>Price</th></tr></thead><tbody><tr><td><b>Amortização</b></td><td><b>Constante</b></td><td>Crescente</td></tr><tr><td><b>Prestação</b></td><td>Decrescente</td><td><b>Constante</b></td></tr><tr><td><b>Juros</b></td><td>Decrescentes</td><td>Decrescentes</td></tr><tr><td><b>1ª prestação</b></td><td><b>Maior</b></td><td>Menor</td></tr><tr><td><b>Total de juros</b></td><td>Menor</td><td><b>Maior</b></td></tr></tbody></table></div>`,
+      av: ['SAC: <b>1ª prestação maior</b> e <b>menos juros</b> no total.', 'Os <b>juros</b> caem nos dois sistemas.', 'O <b>SAM</b> fica sempre entre os dois, para a mesma dívida, taxa e prazo.'] }
   ],
   bizus: ['O saldo cai pela amortização, nunca pela prestação.', 'SAC: o A constante é o da Amortização.', 'PRICE: PREÇO fixo todo mês.', 'SAM: some, ache a metade.', 'SAC dói no começo e alivia no fim.'],
   jogos: [

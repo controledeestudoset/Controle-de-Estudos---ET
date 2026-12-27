@@ -4,42 +4,28 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/L10406compilada.htm'
 centralAdd({
   id: 'emp-societario', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 50, 981 a 998, 1.039 a 1.052 e 1.091, conferidos no Planalto; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🤝 O que é sociedade', ini: 'duas pessoas juntam dinheiro ou trabalho para um negócio e combinam dividir o resultado. Isso é sociedade.', h: `
       <p>Os sócios <b>contribuem</b> com bens ou serviços, exercem atividade <b>econômica</b> e <b>partilham</b> os resultados.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quando é</th></tr></thead><tbody>
-      <tr><td><b>Empresária</b></td><td>Exerce atividade própria de <b>empresário</b></td></tr>
-      <tr><td><b>Simples</b></td><td>As <b>demais</b>. Ex.: sociedade de médicos que atendem pessoalmente</td></tr></tbody></table></div>
-      <p><b>Dois casos em que o objeto não importa:</b></p>
-      <ul><li>sociedade <b>por ações</b>: sempre empresária;</li><li><b>cooperativa</b>: sempre simples.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Empresária</b>Exerce atividade própria de <b>empresário</b></div><div class="ce-vd"><b>Simples</b>As <b>demais</b>. Ex.: médicos que atendem pessoalmente.</div></div>
+      <div class="ce-cx ce-am"><b>Dois casos em que o objeto não importa</b><ul><li>Sociedade <b>por ações</b>: sempre empresária</li><li><b>Cooperativa</b>: sempre simples</li></ul></div>`,
+      av: ['<b>Cooperativa</b> é sempre <b>simples</b>, mesmo que venda muito.', '<b>S.A.</b> é sempre <b>empresária</b>.', 'Nos demais casos, olha-se a <b>atividade</b>, e não o tamanho.'] },
     { t: '🪪 Quando nasce a pessoa jurídica', ini: 'assinar o contrato não basta. A sociedade vira uma nova pessoa quando é inscrita no registro certo.', h: `
-      <p>A personalidade vem com a <b>inscrição</b> do ato constitutivo no <b>registro próprio</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sociedade</th><th>Registro</th></tr></thead><tbody>
-      <tr><td><b>Empresária</b></td><td><b>Junta Comercial</b></td></tr>
-      <tr><td><b>Simples</b></td><td><b>Registro Civil das Pessoas Jurídicas</b></td></tr></tbody></table></div>
-      <p><b>O que muda:</b> a sociedade passa a ter <b>nome</b>, <b>patrimônio</b> e <b>dívidas</b> próprios, separados dos sócios.</p>
-      <p>Sem personalidade ficam a sociedade <b>em comum</b> e a sociedade em <b>conta de participação</b>.</p>` },
+      <div class="ce-fx"><div><b>Ato constitutivo</b></div><div class="ce-az"><b>Inscrição no registro próprio</b></div><div class="ce-vd"><b>Personalidade</b><span><b>nome</b>, <b>patrimônio</b> e <b>dívidas</b> próprios</span></div></div>
+      <div class="ce-cp"><div><b>Empresária</b><b>Junta Comercial</b></div><div><b>Simples</b><b>Registro Civil das Pessoas Jurídicas</b></div></div>`,
+      av: ['A personalidade vem com a <b>inscrição</b>, e não com a assinatura do contrato.', 'Sem personalidade ficam a sociedade <b>em comum</b> e a <b>em conta de participação</b>.', 'Sociedade <b>simples</b> não vai à Junta, em regra.'] },
     { t: '👻 Sociedades sem personalidade', ini: 'uma ainda não foi registrada. A outra é um acordo interno: só um sócio aparece para o público.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Em comum</th><th>Conta de participação</th></tr></thead><tbody>
-      <tr><td><b>O que é</b></td><td>Ato constitutivo <b>não inscrito</b></td><td>Sócio <b>ostensivo</b> + <b>participante</b></td></tr>
-      <tr><td><b>Quem responde</b></td><td><b>Todos</b>, solidária e ilimitadamente</td><td>Perante terceiros, só o <b>ostensivo</b></td></tr>
-      <tr><td><b>Prova</b></td><td>Sócio: só por <b>escrito</b><br>Terceiro: <b>qualquer</b> meio</td><td><b>Qualquer</b> meio</td></tr></tbody></table></div>
-      <ul><li><b>Em comum:</b> quem <b>contratou</b> pela sociedade não pode pedir que cobrem primeiro os bens dela.</li><li><b>Conta de participação:</b> registrar o contrato <b>não dá</b> personalidade.</li><li>O participante que <b>negocia</b> com terceiros responde junto pelo que fizer.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Em comum</th><th>Conta de participação</th></tr></thead><tbody><tr><td><b>O que é</b></td><td>Ato constitutivo <b>não inscrito</b></td><td>Sócio <b>ostensivo</b> + <b>participante</b></td></tr><tr><td><b>Quem responde</b></td><td><b>Todos</b>, solidária e ilimitadamente</td><td>Perante terceiros, só o <b>ostensivo</b></td></tr><tr><td><b>Prova</b></td><td>Sócio: só por <b>escrito</b><br>Terceiro: <b>qualquer</b> meio</td><td><b>Qualquer</b> meio</td></tr></tbody></table></div>`,
+      av: ['<b>Em comum:</b> quem <b>contratou</b> pela sociedade não pode pedir que cobrem primeiro os bens dela.', '<b>Conta de participação:</b> registrar o contrato <b>não dá</b> personalidade.', 'O participante que <b>negocia</b> com terceiros responde junto pelo que fizer.'] },
     { t: '🧩 Tipos e responsabilidade', ini: 'para separar os tipos, pergunte: o sócio pode perder os bens pessoais por dívida da sociedade?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quem responde e como</th></tr></thead><tbody>
-      <tr><td><b>Nome coletivo</b></td><td>Só pessoas <b>físicas</b>; todos sem limite</td></tr>
-      <tr><td><b>Comandita simples</b></td><td><b>Comanditado:</b> sem limite<br><b>Comanditário:</b> só sua quota</td></tr>
-      <tr><td><b>Limitada</b></td><td>Valor das quotas; todos respondem pela <b>integralização</b></td></tr>
-      <tr><td><b>Anônima</b></td><td>Preço de <b>emissão</b> das ações</td></tr>
-      <tr><td><b>Comandita por ações</b></td><td>Acionista <b>diretor:</b> sem limite, depois dos bens sociais</td></tr></tbody></table></div>
-      <p>O comanditário <b>não</b> pode administrar nem pôr o nome na firma. Se fizer isso, responde como comanditado.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quem responde e como</th></tr></thead><tbody><tr><td><b>Nome coletivo</b></td><td>Só pessoas <b>físicas</b>; todos sem limite</td></tr><tr><td><b>Comandita simples</b></td><td><b>Comanditado:</b> sem limite<br><b>Comanditário:</b> só sua quota</td></tr><tr><td><b>Limitada</b></td><td>Valor das quotas; todos respondem pela <b>integralização</b></td></tr><tr><td><b>Anônima</b></td><td>Preço de <b>emissão</b> das ações</td></tr><tr><td><b>Comandita por ações</b></td><td>Acionista <b>diretor:</b> sem limite, depois dos bens sociais</td></tr></tbody></table></div>`,
+      av: ['<b>Comanditado</b> responde sem limite. <b>Comanditário</b>, só pela quota.', 'O comanditário que <b>administra</b> ou põe o nome na firma responde como comanditado.', 'Na limitada, todos respondem pelo que <b>falta integralizar</b>, e não só pela própria quota.'] },
     { t: '🎭 Desconsideração', ini: 'a pessoa jurídica protege os bens do sócio. Se ele abusa dessa proteção, o juiz pode afastá-la naquele caso.', h: `
-      <p><b>Exige abuso da personalidade</b>, por:</p>
-      <ul><li><b>desvio de finalidade:</b> usar a sociedade para lesar credores <b>e</b> praticar atos ilícitos; ou</li><li><b>confusão patrimonial:</b> misturar o dinheiro da sociedade com o do sócio.</li></ul>
+      <div class="ce-cx ce-vm"><b>Exige abuso da personalidade</b><ul><li><b>Desvio de finalidade</b>: usar a sociedade para lesar credores <b>e</b> praticar atos ilícitos; ou</li><li><b>Confusão patrimonial</b>: misturar o dinheiro da sociedade com o do sócio</li></ul></div>
       <p><b>Quem pede:</b> a parte ou o Ministério Público, quando atuar no processo. O juiz não age sozinho.</p>
-      <p><b>Quem é atingido:</b> sócio ou administrador <b>beneficiado</b> pelo abuso.</p>
-      <p><b>Não bastam:</b> falta de bens, simples grupo econômico ou mudança da atividade.</p>
-      <p>A sociedade <b>não acaba</b>. O afastamento vale só para certas obrigações.</p>` }
+      <p><b>Quem é atingido:</b> sócio ou administrador <b>beneficiado</b> pelo abuso.</p>`,
+      av: ['<b>Não bastam:</b> falta de bens, simples grupo econômico ou mudança da atividade.', 'A sociedade <b>não acaba</b>. O afastamento vale só para certas obrigações.', 'Não atinge <b>todos</b> os sócios: só o <b>beneficiado</b>.'] }
   ],
   bizus: ['Ações, empresária; cooperativa, simples.', 'Registro certo, pessoa nova.', 'Ostensivo aparece; participante participa.', 'ComanditáRIO: resultado limitado. ComanditaDO: danado, sem limite.', 'Sem abuso, sem desconsideração.'],
   jogos: [

@@ -4,58 +4,37 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-teoria', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 5º, § 1º, e 60, conferidos no Planalto; sentidos, classificações, eficácia, poder constituinte e recepção em resumo nosso, conferidos em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📖 Sentidos de Constituição', ini: 'a Constituição é a lei mais importante do país. Autores a explicam de jeitos diferentes.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sentido</th><th>Autor</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Sociológico</b></td><td><b>Lassalle</b></td><td>Soma dos <b>fatores reais de poder</b></td></tr>
-      <tr><td><b>Político</b></td><td><b>Schmitt</b></td><td><b>Decisão</b> política fundamental</td></tr>
-      <tr><td><b>Jurídico</b></td><td><b>Kelsen</b></td><td><b>Norma</b> superior às outras</td></tr></tbody></table></div>
-      <p><b>Lassalle:</b> se o papel não combina com o poder real, vira só uma <b>folha de papel</b>.</p>
-      <p><b>Schmitt</b> separa <b>Constituição</b> (o que é fundamental) de <b>lei constitucional</b> (o resto que está no texto).</p>
-      <p><b>Supremacia:</b> a Constituição está no <b>topo</b>. Toda lei precisa respeitá-la.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Sociológico</b><b>Lassalle</b>: soma dos <b>fatores reais de poder</b></div><div class="ce-am"><b>Político</b><b>Schmitt</b>: <b>decisão</b> política fundamental</div><div class="ce-vd"><b>Jurídico</b><b>Kelsen</b>: <b>norma</b> superior às outras</div></div>
+      <div class="ce-cx ce-az"><b>🔝 Supremacia</b>A Constituição está no <b>topo</b>. Toda lei precisa respeitá-la.</div>`,
+      av: ['<b>Folha de papel</b> é de <b>Lassalle</b>: o papel que não combina com o poder real.', '<b>Schmitt</b> separa <b>Constituição</b> (o fundamental) de <b>lei constitucional</b> (o resto do texto).', 'Norma superior é <b>Kelsen</b>. A banca troca os autores.'] },
     { t: '🏷️ Classificações', ini: 'dá para classificar uma Constituição por origem, forma e facilidade de mudar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>A de 1988 é</th><th>O oposto</th></tr></thead><tbody>
-      <tr><td><b>Origem</b></td><td><b>Promul&shy;gada</b> (popular)</td><td>Outorgada (imposta)</td></tr>
-      <tr><td><b>Forma</b></td><td><b>Escrita</b></td><td>Não escrita</td></tr>
-      <tr><td><b>Elaboração</b></td><td><b>Dogmática</b></td><td>Histórica</td></tr>
-      <tr><td><b>Mudança</b></td><td><b>Rígida</b></td><td>Flexível</td></tr>
-      <tr><td><b>Extensão</b></td><td><b>Analítica</b> (longa)</td><td>Sintética (curta)</td></tr>
-      <tr><td><b>Conteúdo</b></td><td><b>Formal</b></td><td>Material</td></tr></tbody></table></div>
-      <p><b>Rígida</b> não é <b>imutável</b>: ela muda, mas por um caminho <b>mais difícil</b> que o da lei comum.</p>
-      <p><b>Formal:</b> é constitucional tudo o que <b>está no texto</b>, qualquer que seja o assunto.</p>
-      <p><b>Semirrígida:</b> uma parte muda fácil e outra, difícil. Exemplo: a de <b>1824</b>.</p>
-      <p><b>Dirigente:</b> a de 1988 também traça <b>metas</b> para o Estado.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>A de 1988 é</th><th>O oposto</th></tr></thead><tbody><tr><td><b>Origem</b></td><td><b>Promul&shy;gada</b> (popular)</td><td>Outorgada (imposta)</td></tr><tr><td><b>Forma</b></td><td><b>Escrita</b></td><td>Não escrita</td></tr><tr><td><b>Elaboração</b></td><td><b>Dogmática</b></td><td>Histórica</td></tr><tr><td><b>Mudança</b></td><td><b>Rígida</b></td><td>Flexível</td></tr><tr><td><b>Extensão</b></td><td><b>Analítica</b> (longa)</td><td>Sintética (curta)</td></tr><tr><td><b>Conteúdo</b></td><td><b>Formal</b></td><td>Material</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Semirrígida</b>Uma parte muda fácil e outra, difícil. Ex.: a de <b>1824</b>.</div><div><b>Dirigente</b>A de 1988 também traça <b>metas</b> para o Estado.</div></div>`,
+      av: ['<b>Rígida</b> não é <b>imutável</b>: ela muda, mas por um caminho <b>mais difícil</b> que o da lei comum.', '<b>Formal:</b> é constitucional tudo o que <b>está no texto</b>, qualquer que seja o assunto.', '<b>Promulgada</b> é a popular. <b>Outorgada</b> é a imposta.'] },
     { t: '⚡ Eficácia das normas', ini: 'algumas normas funcionam na hora. Outras precisam de uma lei para funcionar por completo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Eficácia</th><th>Aplica já?</th><th>A lei pode</th></tr></thead><tbody>
-      <tr><td><b>Plena</b></td><td><b>Sim</b></td><td><b>Não</b> reduz</td></tr>
-      <tr><td><b>Contida</b></td><td><b>Sim</b></td><td><b>Reduzir</b></td></tr>
-      <tr><td><b>Limitada</b></td><td><b>Não</b> por inteiro</td><td><b>Completar</b></td></tr></tbody></table></div>
-      <p><b>Exemplo de contida:</b> a liberdade de profissão. Todos podem trabalhar, mas a lei pode exigir <b>qualificação</b>.</p>
-      <p><b>Exemplo de limitada:</b> o direito de greve do <b>servidor</b>, que depende de lei.</p>
-      <p><b>A limitada se divide em duas:</b></p>
-      <ul><li><b>organizativa:</b> manda criar um órgão ou uma estrutura;</li><li><b>programática:</b> traça uma <b>meta</b> do Estado.</li></ul>
-      <p><b>Cuidado:</b> a limitada já produz <b>algum efeito</b>. Ela <b>revoga</b> lei antiga contrária e <b>impede</b> lei nova contrária.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Eficácia</th><th>Aplica já?</th><th>A lei pode</th></tr></thead><tbody><tr><td><b>Plena</b></td><td><b>Sim</b></td><td><b>Não</b> reduz</td></tr><tr><td><b>Contida</b></td><td><b>Sim</b></td><td><b>Reduzir</b></td></tr><tr><td><b>Limitada</b></td><td><b>Não</b> por inteiro</td><td><b>Completar</b></td></tr></tbody></table></div>
+      <h4>Exemplos</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Contida</b>Liberdade de profissão: todos podem trabalhar, mas a lei pode exigir <b>qualificação</b></div><div class="ce-am"><b>Limitada</b>Greve do <b>servidor</b>: depende de lei</div></div>
+      <h4>A limitada se divide em duas</h4>
+      <div class="ce-cp"><div><b>Organizativa</b>Manda criar um órgão ou uma estrutura</div><div><b>Programática</b>Traça uma <b>meta</b> do Estado</div></div>`,
+      av: ['A limitada já produz <b>algum efeito</b>: <b>revoga</b> lei antiga contrária e <b>impede</b> lei nova contrária.', 'A <b>contida</b> já vale por inteiro. A lei só pode <b>reduzir</b>.', 'Contida e limitada são trocadas: na limitada, a lei <b>completa</b>.'] },
     { t: '🛠️ Poder constituinte', ini: 'alguém precisa ter o poder de fazer a Constituição. Outro poder só faz reformas nela.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Originário</th><th>Derivado</th></tr></thead><tbody>
-      <tr><td><b>Faz</b></td><td>Uma <b>nova</b> Cons&shy;tituição</td><td><b>Muda</b> ou completa</td></tr>
-      <tr><td><b>Limites</b></td><td><b>Sem</b> limite jurídico</td><td><b>Com</b> limites</td></tr>
-      <tr><td><b>Natureza</b></td><td><b>Inicial</b> e político</td><td><b>Subor&shy;dinado</b> e jurídico</td></tr></tbody></table></div>
-      <p><b>Quem é o dono do poder?</b> O <b>povo</b>.</p>
-      <p><b>Derivado reformador:</b> faz as <b>emendas</b>.</p>
-      <p><b>Derivado decorrente:</b> os <b>estados</b> fazem as suas Constituições.</p>
-      <p><b>Mutação constitucional:</b> muda o <b>sentido</b>, sem mudar o <b>texto</b>. É o poder constituinte <b>difuso</b>.</p>
-      <p><b>Limites da emenda:</b></p>
-      <ul><li><b>votação:</b> 2 turnos em cada Casa, com <b>3/5</b> dos votos;</li><li><b>momento:</b> não pode haver emenda durante <b>intervenção federal</b>, estado de <b>defesa</b> ou de <b>sítio</b>;</li><li><b>assunto:</b> as <b>cláusulas pétreas</b>.</li></ul>
-      <p><b>Cláusulas pétreas:</b> federação; voto direto, secreto, universal e periódico; separação dos Poderes; direitos e garantias individuais.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Originário</th><th>Derivado</th></tr></thead><tbody><tr><td><b>Faz</b></td><td>Uma <b>nova</b> Cons&shy;tituição</td><td><b>Muda</b> ou completa</td></tr><tr><td><b>Limites</b></td><td><b>Sem</b> limite jurídico</td><td><b>Com</b> limites</td></tr><tr><td><b>Natureza</b></td><td><b>Inicial</b> e político</td><td><b>Subor&shy;dinado</b> e jurídico</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Quem é o dono do poder?</b>O <b>povo</b>.</div>
+      <div class="ce-cp"><div><b>Reformador</b>Faz as <b>emendas</b></div><div><b>Decorrente</b>Os <b>estados</b> fazem as suas Constituições</div><div><b>Difuso</b><b>Mutação</b>: muda o <b>sentido</b>, sem mudar o <b>texto</b></div></div>
+      <h4>Limites da emenda</h4>
+      <ul><li><b>Votação:</b> 2 turnos em cada Casa, com <b>3/5</b> dos votos.</li><li><b>Momento:</b> não pode durante <b>intervenção federal</b>, estado de <b>defesa</b> ou de <b>sítio</b>.</li><li><b>Assunto:</b> as <b>cláusulas pétreas</b>.</li></ul>
+      <div class="ce-cx ce-vm"><b>🔒 Cláusulas pétreas</b><ul><li>Federação</li><li>Voto direto, secreto, universal e periódico</li><li>Separação dos Poderes</li><li>Direitos e garantias individuais</li></ul></div>`,
+      av: ['O originário não tem limite <b>jurídico</b>. O derivado tem.', 'Voto <b>obrigatório</b> não está entre as cláusulas pétreas.', 'Constituição <b>estadual</b> vem do poder <b>decorrente</b>, que é derivado.'] },
     { t: '🔄 Nova Constituição e interpretação', ini: 'quando nasce uma Constituição, o que acontece com as leis antigas?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Norma antiga</th><th>O que ocorre</th></tr></thead><tbody>
-      <tr><td><b>Constituição</b> anterior</td><td><b>Revogada</b> por inteiro</td></tr>
-      <tr><td>Lei <b>compatível</b></td><td><b>Recep&shy;cionada</b>: continua</td></tr>
-      <tr><td>Lei <b>incompatível</b></td><td><b>Revogada</b></td></tr></tbody></table></div>
-      <p><b>Só importa o conteúdo.</b> O tipo de norma pode ser outro. Exemplo: o <b>Código Tributário</b> nasceu como lei ordinária e hoje vale como <b>lei complementar</b> nas normas gerais.</p>
-      <p><b>Repristinação:</b> lei já revogada <b>não volta sozinha</b>. Só volta se houver previsão <b>expressa</b>.</p>
-      <p><b>Princípios para interpretar:</b></p>
-      <ul><li><b>Unidade:</b> ler a Constituição como um <b>todo</b>.</li><li><b>Concordância prática:</b> no conflito, <b>harmonizar</b>, sem anular um dos direitos.</li><li><b>Máxima efetividade:</b> dar à norma o <b>maior efeito</b>.</li><li><b>Interpretação conforme:</b> a <b>lei</b> tem vários sentidos; escolhe-se o que <b>combina</b> com a Constituição.</li></ul>` }
+      <div class="ce-cp"><div class="ce-vm"><b>Constituição anterior</b><b>Revogada</b> por inteiro</div><div class="ce-vd"><b>Lei antiga compatível</b><b>Recepcionada</b>: continua</div><div class="ce-vm"><b>Lei antiga incompatível</b><b>Revogada</b></div></div>
+      <p><b>Só importa o conteúdo.</b> O <b>Código Tributário</b> nasceu como lei ordinária e hoje vale como <b>lei complementar</b> nas normas gerais.</p>
+      <h4>Princípios para interpretar</h4>
+      <div class="ce-cp"><div><b>Unidade</b>Ler a Constituição como um <b>todo</b></div><div><b>Concordância prática</b>No conflito, <b>harmonizar</b>, sem anular um dos direitos</div><div><b>Máxima efetividade</b>Dar à norma o <b>maior efeito</b></div><div><b>Interpretação conforme</b>A <b>lei</b> tem vários sentidos; escolhe-se o que <b>combina</b> com a Constituição</div></div>`,
+      av: ['Lei antiga incompatível é <b>revogada</b>, e não declarada inconstitucional.', '<b>Repristinação:</b> lei já revogada <b>não volta sozinha</b>. Só com previsão <b>expressa</b>.', 'Na interpretação <b>conforme</b>, quem tem vários sentidos é a <b>lei</b>, e não a Constituição.'] }
   ],
   bizus: ['Lassalle, poder real; Schmitt, decisão; Kelsen, norma.', 'A de 1988: promulgada, escrita, dogmática, rígida, analítica e formal.', 'Contida: a lei reduz. Limitada: a lei completa.', 'Originário cria sem limite; derivado reforma com limite.', 'Recepção olha o conteúdo, e não a forma.'],
   jogos: [

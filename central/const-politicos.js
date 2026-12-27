@@ -4,56 +4,39 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-politicos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 14 a 17 (com as ECs 142 e 143, de dezembro de 2026), conferidos no Planalto; Súmula Vinculante 18 e explicações em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🗳️ Voto e participação', ini: 'o povo manda no país. O voto é uma das formas de mandar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Voto</th><th>Quem</th></tr></thead><tbody>
-      <tr><td><b>Obri&shy;gatório</b></td><td>Maiores de <b>18</b></td></tr>
-      <tr><td><b>Facultativo</b></td><td><b>16 e 17</b> anos, maiores de <b>70</b> e <b>analfabetos</b></td></tr>
-      <tr><td><b>Proibido</b></td><td><b>Estrangeiro</b> e <b>conscrito</b> (no serviço militar obrigatório)</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Obrigatório</b>Maiores de <b>18</b></div><div class="ce-vd"><b>Facultativo</b><b>16 e 17</b> anos, maiores de <b>70</b> e <b>analfabetos</b></div><div class="ce-vm"><b>Proibido</b><b>Estrangeiro</b> e <b>conscrito</b> (no serviço militar obrigatório)</div></div>
       <p><b>O voto é</b> direto, secreto, universal, periódico e de <b>igual valor</b>.</p>
-      <p><b>O povo decide direto por três meios:</b></p>
-      <ul><li><b>plebiscito:</b> consulta <b>antes</b> do ato;</li><li><b>referendo:</b> consulta <b>depois</b> do ato;</li><li><b>iniciativa popular:</b> o povo <b>propõe</b> uma lei.</li></ul>` },
+      <h4>O povo decide direto por três meios</h4>
+      <div class="ce-cp"><div><b>Plebiscito</b>Consulta <b>antes</b> do ato</div><div><b>Referendo</b>Consulta <b>depois</b> do ato</div><div><b>Iniciativa popular</b>O povo <b>propõe</b> uma lei</div></div>`,
+      av: ['<b>Plebiscito</b> vem antes; <b>referendo</b>, depois.', 'O <b>analfabeto</b> pode votar, mas não é obrigado.', 'Só o militar <b>conscrito</b> não vota. Os outros militares votam.'] },
     { t: '✅ Quem pode ser eleito', ini: 'para ser candidato, a pessoa precisa cumprir seis condições.', h: `
       <p><b>As seis condições:</b> nacionalidade brasileira, direitos políticos <b>plenos</b>, alistamento, domicílio no lugar, filiação a <b>partido</b> e idade mínima.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Idade</th><th>Cargo</th></tr></thead><tbody>
-      <tr><td><b>35</b></td><td>Presidente, vice e <b>senador</b></td></tr>
-      <tr><td><b>30</b></td><td>Governador e vice</td></tr>
-      <tr><td><b>21</b></td><td>Deputado, prefeito, vice-prefeito e juiz de paz</td></tr>
-      <tr><td><b>18</b></td><td>Vereador</td></tr></tbody></table></div>
-      <p><b>Analfabeto pode votar?</b> <b>Sim</b>. <b>Pode ser eleito?</b> <b>Não</b>.</p>
-      <p><b>Militar candidato:</b></p>
-      <ul><li>com <b>menos de 10 anos</b> de serviço: <b>sai</b> da atividade;</li><li>com <b>mais de 10</b>: é <b>agregado</b> (afastado) e, se eleito, vai para a <b>inatividade</b>.</li></ul>` },
+      <div class="ce-fx"><div><b>18</b><span>Vereador</span></div><div><b>21</b><span>Deputado, prefeito, vice-prefeito e juiz de paz</span></div><div><b>30</b><span>Governador e vice</span></div><div><b>35</b><span>Presidente, vice e <b>senador</b></span></div></div>
+      <h4>Militar candidato</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Menos de 10 anos de serviço</b><b>Sai</b> da atividade</div><div class="ce-az"><b>Mais de 10</b>É <b>agregado</b> (afastado) e, se eleito, vai para a <b>inatividade</b></div></div>`,
+      av: ['Analfabeto pode <b>votar</b>, mas não pode ser <b>eleito</b>.', '<b>Senador</b> é 35, como o presidente. Governador é 30.', 'Deputado é <b>21</b>, e só o vereador é 18.'] },
     { t: '🚫 Inelegibilidades', ini: 'algumas pessoas não podem ser candidatas, para a disputa ser justa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Reeleição</b> no Executivo</td><td><b>Uma</b> vez seguida</td></tr>
-      <tr><td><b>Outro cargo</b></td><td>O chefe do Executivo deve <b>renunciar 6 meses</b> antes</td></tr>
-      <tr><td><b>Parentes</b></td><td>Cônjuge e parentes até o <b>2º grau</b>, no território do chefe</td></tr></tbody></table></div>
-      <p><b>Reeleição não exige renúncia.</b> Quem disputa <b>outro</b> cargo é que precisa sair.</p>
-      <p><b>Parente que já tem mandato</b> e tenta a <b>reeleição</b> <b>pode</b> concorrer.</p>
-      <p><b>Exemplo:</b> a filha do prefeito não pode ser vereadora <b>naquele município</b>, mas pode ser deputada estadual.</p>
-      <p><b>Separar durante o mandato não resolve:</b> o ex-cônjuge continua inelegível (Súmula Vinculante 18).</p>
-      <p><b>Outros casos de inelegibilidade</b> só por lei <b>complementar</b>.</p>
-      <p><b>Impugnar o mandato:</b> até <b>15 dias</b> da diplomação, com prova de abuso econômico, corrupção ou fraude. Corre em <b>segredo</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Regra</th></tr></thead><tbody><tr><td><b>Reeleição</b> no Executivo</td><td><b>Uma</b> vez seguida</td></tr><tr><td><b>Outro cargo</b></td><td>O chefe do Executivo deve <b>renunciar 6 meses</b> antes</td></tr><tr><td><b>Parentes</b></td><td>Cônjuge e parentes até o <b>2º grau</b>, no território do chefe</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>A filha do prefeito não pode ser vereadora <b>naquele município</b>, mas pode ser deputada estadual.</div>
+      <p><b>Impugnar o mandato:</b> até <b>15 dias</b> da diplomação, com prova de abuso econômico, corrupção ou fraude. Corre em <b>segredo</b>.</p>`,
+      av: ['<b>Reeleição não exige renúncia.</b> Quem disputa <b>outro</b> cargo é que precisa sair.', '<b>Parente que já tem mandato</b> e tenta a <b>reeleição</b> <b>pode</b> concorrer.', '<b>Separar durante o mandato não resolve</b> (Súmula Vinculante 18). Outros casos, só por lei <b>complementar</b>.'] },
     { t: '⛔ Perda e suspensão (regra nova)', ini: 'ninguém pode ter os direitos políticos cassados. Mas eles podem ser perdidos ou suspensos.', h: `
-      <p><b>Cassação é proibida.</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Causa (art. 15)</th><th>Efeito</th></tr></thead><tbody>
-      <tr><td>Cancelar a <b>naturalização</b> por sentença final</td><td><b>Perda</b></td></tr>
-      <tr><td><b>Condenação criminal</b> final</td><td>Suspensão, <b>enquanto durar</b></td></tr>
-      <tr><td><b>Prisão provisória</b> (nova)</td><td>Suspensão, <b>enquanto recolhido</b></td></tr>
-      <tr><td><b>Improbi&shy;dade</b></td><td>Suspensão</td></tr>
-      <tr><td>Incapacidade civil <b>absoluta</b></td><td>Suspensão</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vm"><b>Cassação é proibida</b>O que existe é <b>perda</b> ou <b>suspensão</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Causa (art. 15)</th><th>Efeito</th></tr></thead><tbody><tr><td>Cancelar a <b>naturalização</b> por sentença final</td><td><b>Perda</b></td></tr><tr><td><b>Condenação criminal</b> final</td><td>Suspensão, <b>enquanto durar</b></td></tr><tr><td><b>Prisão provisória</b> (nova)</td><td>Suspensão, <b>enquanto recolhido</b></td></tr><tr><td><b>Improbi&shy;dade</b></td><td>Suspensão</td></tr><tr><td>Incapacidade civil <b>absoluta</b></td><td>Suspensão</td></tr></tbody></table></div>
       <p><b>A sexta causa</b> é recusar uma obrigação de todos <b>e</b> também a prestação alternativa.</p>
-      <p><b>O que mudou:</b> antes de dezembro de 2026, o preso provisório <b>podia votar</b>. A EC 142/2026 incluiu esse caso no art. 15. Questões antigas trazem a regra anterior.</p>
-      <p><b>Anualidade eleitoral:</b> a lei que muda o processo eleitoral <b>vale logo</b>, mas <b>não se aplica</b> à eleição que ocorra em até <b>1 ano</b>.</p>` },
+      <div class="ce-cx ce-am"><b>🆕 EC 142/2026</b>Antes de dezembro de 2026, o preso provisório <b>podia votar</b>. Agora, o caso está no art. 15.</div>`,
+      av: ['Questões antigas trazem a regra anterior sobre o <b>preso provisório</b>.', '<b>Improbidade</b> suspende, e não faz perder.', 'Anualidade: a lei eleitoral <b>vale logo</b>, mas <b>não se aplica</b> à eleição que ocorra em até <b>1 ano</b>.'] },
     { t: '🎌 Partidos políticos', ini: 'partido é livre para nascer, mas tem regras a cumprir.', h: `
       <p><b>Quatro deveres:</b> ter caráter <b>nacional</b>, não receber dinheiro <b>estrangeiro</b>, <b>prestar contas</b> à Justiça Eleitoral e funcionar no Parlamento conforme a lei.</p>
-      <p><b>Como nasce:</b> primeiro, a <b>personalidade jurídica</b> na lei civil. Depois, o registro do estatuto no <b>TSE</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Coligação</th><th>Pode?</th></tr></thead><tbody>
-      <tr><td>Eleição <b>majoritária</b> (prefeito, senador)</td><td><b>Sim</b></td></tr>
-      <tr><td>Eleição <b>proporcional</b> (vereador, deputado)</td><td><b>Não</b></td></tr></tbody></table></div>
+      <div class="ce-fx"><div><b>1º</b><span><b>Personalidade jurídica</b> na lei civil</span></div><div class="ce-az"><b>2º</b><span>Registro do estatuto no <b>TSE</b></span></div></div>
+      <h4>Coligação</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Eleição majoritária</b><b>Pode</b>: prefeito, senador</div><div class="ce-vm"><b>Eleição proporcional</b><b>Não pode</b>: vereador, deputado</div></div>
       <p><b>Dinheiro do fundo e tempo de TV:</b> só para partido com um <b>mínimo</b> de votos ou de deputados federais. A regra completa é de <b>3%</b> dos votos válidos ou <b>15</b> deputados, em <b>1/3</b> dos estados, com aumento aos poucos até as eleições de 2030.</p>
-      <p><b>Deputado ou vereador que sai do partido</b> perde o mandato. Não perde com <b>anuência</b> do partido ou <b>justa causa</b>.</p>
-      <p><b>Doação de campanha:</b> a EC 143/2026 permite doação de <b>pessoa física e jurídica</b>, nos termos da lei. Antes, a empresa não podia doar.</p>` }
+      <div class="ce-cx ce-am"><b>🆕 EC 143/2026</b>Permite doação de campanha de <b>pessoa física e jurídica</b>, nos termos da lei. Antes, a empresa não podia doar.</div>`,
+      av: ['O partido nasce na lei <b>civil</b>. O TSE vem <b>depois</b>.', 'Deputado ou vereador que sai do partido perde o mandato, salvo <b>anuência</b> do partido ou <b>justa causa</b>.', 'Coligação é proibida só na eleição <b>proporcional</b>.'] }
   ],
   bizus: ['Plebiscito é antes; referendo é depois.', '35, 30, 21 e 18.', 'Mesmo cargo: não renuncia. Outro cargo: renuncia 6 meses antes.', 'Cassar, nunca; suspender ou perder, só no art. 15.', 'Coligação só na majoritária.'],
   jogos: [

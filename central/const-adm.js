@@ -4,42 +4,33 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'const-adm', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, arts. 37, 38 e 41 · Súmulas Vinculantes 13, 43 e 44',
+  novo: 1,
   resumo: [
     { t: '🏛️ Princípios do art. 37', ini: 'são as regras de conduta de quem administra o que é de todos. O servidor não age como dono: age em nome da lei e do interesse público.', h: `
-      <ul><li><b>Legalidade:</b> a Administração só faz o que a lei <b>autoriza</b>.</li>
-      <li><b>Impessoalidade:</b> sem favorecer nem perseguir; a obra é do órgão, e não do gestor.</li>
-      <li><b>Moralidade:</b> não basta ser legal, precisa ser honesto.</li>
-      <li><b>Publicidade:</b> transparência como regra, sigilo como exceção.</li>
-      <li><b>Eficiência:</b> bom resultado com bom uso dos recursos. Entrou com a <b>EC 19/1998</b>.</li></ul>
-      <p>Valem para a administração <b>direta e indireta</b>, de <b>todos os Poderes</b> e entes. O <b>nepotismo</b> é vedado mesmo sem lei específica (Súmula Vinculante 13).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Legalidade</b>A Administração só faz o que a lei <b>autoriza</b></div><div class="ce-az"><b>Impessoalidade</b>Sem favorecer nem perseguir; a obra é do órgão, e não do gestor</div><div class="ce-az"><b>Moralidade</b>Não basta ser legal, precisa ser honesto</div><div class="ce-az"><b>Publicidade</b>Transparência como regra, sigilo como exceção</div><div class="ce-az"><b>Eficiência</b>Bom resultado com bom uso dos recursos</div></div>
+      <p>Valem para a administração <b>direta e indireta</b>, de <b>todos os Poderes</b> e entes.</p>`,
+      av: ['<b>Eficiência</b> não é original: entrou com a <b>EC 19/1998</b>.', 'O <b>nepotismo</b> é vedado mesmo sem lei específica (Súmula Vinculante 13).', 'Os princípios alcançam também a administração <b>indireta</b>.'] },
     { t: '📝 Acesso a cargos e concurso', ini: 'para entrar no serviço público, a regra é passar em concurso. As exceções são o cargo em comissão e a contratação temporária.', h: `
-      <ul><li><b>Quem pode:</b> brasileiros que cumpram os requisitos da lei e <b>estrangeiros, na forma da lei</b>.</li>
-      <li><b>Validade do concurso:</b> <b>até</b> dois anos, prorrogável <b>uma vez</b>, por igual período.</li>
-      <li><b>Psicotécnico:</b> só se previsto em <b>lei</b> (Súmula Vinculante 44).</li>
-      <li><b>Mudança para outra carreira sem concurso:</b> inconstitucional (Súmula Vinculante 43).</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Função de confiança</th><th>Cargo em comissão</th></tr></thead><tbody>
-      <tr><td><b>Quem ocupa</b></td><td><b>Só</b> servidor de cargo efetivo</td><td>Qualquer pessoa, com percentual mínimo para servidores de carreira</td></tr>
-      <tr><td><b>Para quê</b></td><td colspan="2">Apenas <b>direção, chefia e assessoramento</b></td></tr></tbody></table></div>` },
+      <ul><li><b>Quem pode:</b> brasileiros que cumpram os requisitos da lei e <b>estrangeiros, na forma da lei</b>.</li><li><b>Validade do concurso:</b> <b>até</b> dois anos, prorrogável <b>uma vez</b>, por igual período.</li></ul>
+      <div class="ce-cp"><div class="ce-vm"><b>Função de confiança</b><b>Só</b> servidor de cargo efetivo</div><div class="ce-am"><b>Cargo em comissão</b>Qualquer pessoa, com percentual mínimo para servidores de carreira</div></div>
+      <div class="ce-cx ce-az"><b>Para que servem as duas</b>Apenas <b>direção, chefia e assessoramento</b></div>`,
+      av: ['<b>Função de confiança</b> é só de servidor <b>efetivo</b>. O cargo em comissão, não.', 'Psicotécnico só se previsto em <b>lei</b> (Súmula Vinculante 44): o edital não basta.', 'Mudar para outra carreira sem concurso é inconstitucional (Súmula Vinculante 43).'] },
     { t: '➕ Acumulação e mandato eletivo', ini: 'em regra, ninguém pode ter dois cargos públicos pagos. A Constituição abre poucas exceções, e sempre com horários compatíveis.', h: `
-      <p><b>Pode acumular</b>, com compatibilidade de horários e respeito ao teto:</p>
-      <ol><li>dois cargos de <b>professor</b>;</li><li>um de <b>professor com outro de qualquer natureza</b>;</li><li>dois privativos de <b>profissionais de saúde</b> com profissão regulamentada.</li></ol>
-      <p>A proibição alcança também empregos e funções nas estatais e em suas subsidiárias.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mandato</th><th>O que acontece com o cargo</th></tr></thead><tbody>
-      <tr><td>Federal, estadual ou distrital</td><td>Fica afastado</td></tr><tr><td><b>Prefeito</b></td><td>Fica afastado e <b>escolhe a remuneração</b></td></tr>
-      <tr><td><b>Vereador</b></td><td>Horário compatível: <b>acumula</b>. Incompatível: regra do Prefeito</td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-vd"><b>Pode acumular, com compatibilidade de horários e respeito ao teto</b><ul><li>Dois cargos de <b>professor</b></li><li>Um de <b>professor com outro de qualquer natureza</b></li><li>Dois privativos de <b>profissionais de saúde</b> com profissão regulamentada</li></ul></div>
+      <h4>Servidor eleito</h4>
+      <div class="ce-cp"><div><b>Federal, estadual ou distrital</b>Fica <b>afastado</b></div><div><b>Prefeito</b>Fica afastado e <b>escolhe a remuneração</b></div><div><b>Vereador</b>Horário compatível: <b>acumula</b>. Incompatível: regra do Prefeito.</div></div>`,
+      av: ['Só o <b>vereador</b> pode acumular, se o horário permitir.', 'A proibição alcança também <b>empregos e funções</b> nas estatais e em suas subsidiárias.', 'Mesmo nos casos permitidos, é preciso <b>compatibilidade</b> de horários.'] },
     { t: '🛡️ Estabilidade', ini: 'depois de três anos e de uma avaliação, o servidor concursado de cargo efetivo não pode ser demitido por vontade do chefe. Isso protege o serviço de pressões políticas.', h: `
-      <p><b>Para adquirir:</b> cargo <b>efetivo</b> por concurso + <b>três anos</b> de efetivo exercício + <b>avaliação especial</b> por comissão.</p>
-      <p><b>Perde o cargo por:</b></p>
-      <ol><li>sentença judicial <b>transitada em julgado</b>;</li><li><b>processo administrativo</b> com ampla defesa;</li><li><b>avaliação periódica</b> de desempenho, na forma de lei complementar, com ampla defesa.</li></ol>
-      <p>Há ainda o <b>excesso de despesa com pessoal</b>, previsto no art. 169.</p>
-      <ul><li><b>Demissão invalidada:</b> reintegração. O ocupante estável volta ao cargo de origem, <b>sem indenização</b>.</li>
-      <li><b>Cargo extinto:</b> disponibilidade com remuneração <b>proporcional</b> ao tempo de serviço.</li></ul>
-      <p><b>Novo (EC 143/2026):</b> todo valor pago a agente público deve ser divulgado, de forma <b>individualizada</b>, no portal do ente e em um portal <b>nacional</b>.</p>` },
+      <h4>Para adquirir</h4>
+      <div class="ce-pa"><div>Cargo <b>efetivo</b> por concurso</div><div><b>Três anos</b> de efetivo exercício</div><div><b>Avaliação especial</b> por comissão</div></div>
+      <div class="ce-cx ce-vm"><b>Perde o cargo por</b><ul><li>Sentença judicial <b>transitada em julgado</b></li><li><b>Processo administrativo</b> com ampla defesa</li><li><b>Avaliação periódica</b>, na forma de lei complementar, com ampla defesa</li><li><b>Excesso de despesa com pessoal</b> (art. 169)</li></ul></div>
+      <div class="ce-cp"><div><b>Demissão invalidada</b>Reintegração. O ocupante estável volta ao cargo de origem, <b>sem indenização</b>.</div><div><b>Cargo extinto</b>Disponibilidade com remuneração <b>proporcional</b> ao tempo de serviço</div></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 143/2026</b>Todo valor pago a agente público deve ser divulgado, de forma <b>individualizada</b>, no portal do ente e em um portal <b>nacional</b>.</div>`,
+      av: ['A estabilidade exige também a <b>avaliação especial</b>, e não só os três anos.', 'Na disponibilidade, a remuneração é <b>proporcional</b>, e não integral.', 'Cargo em <b>comissão</b> não dá estabilidade.'] },
     { t: '⚖️ Responsabilidade e improbidade', ini: 'se um agente público causa dano a alguém trabalhando, quem paga à vítima é o Estado. Depois, o Estado cobra do agente, se ele agiu com dolo ou culpa.', h: `
-      <ul><li><b>Estado diante da vítima:</b> responde <b>sem prova de culpa</b> (objetiva).</li>
-      <li><b>Agente diante do Estado:</b> só com <b>dolo ou culpa</b> (regresso, subjetiva).</li>
-      <li>Alcança também as empresas privadas <b>prestadoras de serviço público</b>.</li></ul>
-      <p><b>Improbidade gera quatro consequências</b> (§ 4º): <b>suspensão</b> dos direitos políticos, <b>perda</b> da função pública, <b>indisponibilidade</b> dos bens e <b>ressarcimento</b> ao erário, sem prejuízo da ação penal.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Estado diante da vítima</b>Responde <b>sem prova de culpa</b> (objetiva)</div><div class="ce-am"><b>Agente diante do Estado</b>Só com <b>dolo ou culpa</b> (regresso, subjetiva)</div></div>
+      <div class="ce-cx ce-vm"><b>Improbidade: quatro consequências (§ 4º)</b><ul><li><b>Suspensão</b> dos direitos políticos</li><li><b>Perda</b> da função pública</li><li><b>Indisponibilidade</b> dos bens</li><li><b>Ressarcimento</b> ao erário</li></ul></div>`,
+      av: ['Direitos políticos: <b>suspensão</b>, e não perda. Função pública: <b>perda</b>.', 'Alcança também empresas privadas <b>prestadoras de serviço público</b>.', 'As consequências da improbidade não impedem a ação <b>penal</b>.'] }
   ],
   bizus: ['LIMPE: legalidade, impessoalidade, moralidade, publicidade e eficiência.', 'Função de confiança é só para efetivo; comissão aceita gente de fora.', 'Vereador é o único que pode manter os dois.', 'Estável em 3 anos; juiz vitalício em 2.', 'Improbidade SUSPENDE direitos políticos; não cassa.'],
   jogos: [

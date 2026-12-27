@@ -4,59 +4,40 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-ordem', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 170 a 191 e 193 a 231, conferidos no Planalto; explicações em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '💼 Atividade econômica', ini: 'a economia é livre, mas precisa respeitar as pessoas.', h: `
-      <p><b>Duas bases:</b> valorização do <b>trabalho</b> humano e <b>livre iniciativa</b>.</p>
-      <p><b>Abrir um negócio</b> não depende de autorização, <b>salvo</b> quando a lei exigir.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Papel do Estado</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Regular</b></td><td>Fiscaliza, incentiva e planeja</td></tr>
-      <tr><td><b>Ser empresário</b></td><td>Exceção: <b>segurança nacional</b> ou relevante <b>interesse coletivo</b></td></tr>
-      <tr><td><b>Prestar serviço público</b></td><td>Direto, ou por concessão e permissão, <b>com licitação</b></td></tr></tbody></table></div>
-      <p><b>O planejamento do Estado</b> é obrigatório para o setor <b>público</b> e só <b>indicativo</b> para o privado.</p>
-      <p><b>Estatal que atua no mercado</b> não pode ter vantagem de imposto que as empresas privadas não tenham.</p>
-      <p><b>Só da União</b> (monopólio): pesquisa e extração de <b>petróleo</b> e gás, refino e minérios <b>nucleares</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Duas bases</b>Valorização do <b>trabalho</b> humano e <b>livre iniciativa</b></div>
+      <h4>O papel do Estado</h4>
+      <div class="ce-cp"><div><b>Regular</b>Fiscaliza, incentiva e planeja</div><div class="ce-am"><b>Ser empresário</b>Exceção: <b>segurança nacional</b> ou relevante <b>interesse coletivo</b></div><div><b>Prestar serviço público</b>Direto, ou por concessão e permissão, <b>com licitação</b></div></div>
+      <p><b>Só da União</b> (monopólio): pesquisa e extração de <b>petróleo</b> e gás, refino e minérios <b>nucleares</b>.</p>`,
+      av: ['Abrir um negócio não depende de autorização, <b>salvo</b> quando a lei exigir.', 'O planejamento é obrigatório para o setor <b>público</b> e só <b>indicativo</b> para o privado.', 'Estatal que atua no mercado não pode ter <b>vantagem de imposto</b> que as privadas não tenham.'] },
     { t: '🏘️ Cidade e campo', ini: 'a propriedade precisa ser útil para a sociedade. É a função social.', h: `
       <p><b>Plano diretor:</b> obrigatório para cidade com mais de <b>20 mil</b> habitantes. Quem aprova é a <b>Câmara Municipal</b>.</p>
-      <p><b>Terreno urbano parado?</b> O município segue esta ordem:</p>
-      <ol><li>mandar <b>dividir ou construir</b>;</li><li><b>IPTU</b> que sobe com o tempo;</li><li><b>desapropriar</b>, pagando em <b>títulos</b>.</li></ol>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Usucapião especial</th><th>Cidade</th><th>Campo</th></tr></thead><tbody>
-      <tr><td><b>Área até</b></td><td><b>250 m²</b></td><td><b>50 hectares</b></td></tr>
-      <tr><td><b>Tempo</b></td><td>5 anos</td><td>5 anos</td></tr>
-      <tr><td><b>Uso</b></td><td>Moradia</td><td>Moradia e <b>produção</b></td></tr></tbody></table></div>
-      <p><b>Nos dois,</b> a pessoa não pode ter <b>outro imóvel</b>. Imóvel <b>público</b> nunca se adquire assim.</p>
-      <p><b>Reforma agrária:</b> é da <b>União</b>, e paga em títulos. As <b>benfeitorias</b> úteis e necessárias são pagas em <b>dinheiro</b>.</p>
-      <p><b>Não vai para a reforma agrária:</b> a propriedade <b>produtiva</b> e a pequena ou média, se o dono não tiver outra.</p>` },
+      <h4>Terreno urbano parado: nesta ordem</h4>
+      <div class="ce-pa"><div>Mandar <b>dividir ou construir</b></div><div><b>IPTU</b> que sobe com o tempo</div><div><b>Desapropriar</b>, pagando em <b>títulos</b></div></div>
+      <h4>Usucapião especial</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Usucapião especial</th><th>Cidade</th><th>Campo</th></tr></thead><tbody><tr><td><b>Área até</b></td><td><b>250 m²</b></td><td><b>50 hectares</b></td></tr><tr><td><b>Tempo</b></td><td>5 anos</td><td>5 anos</td></tr><tr><td><b>Uso</b></td><td>Moradia</td><td>Moradia e <b>produção</b></td></tr></tbody></table></div>
+      <p><b>Reforma agrária:</b> é da <b>União</b>, e paga em títulos.</p>`,
+      av: ['Imóvel <b>público</b> nunca se adquire por usucapião, e a pessoa não pode ter <b>outro imóvel</b>.', 'Na reforma agrária, as <b>benfeitorias</b> úteis e necessárias são pagas em <b>dinheiro</b>.', 'Não vai para a reforma agrária a propriedade <b>produtiva</b>, nem a pequena ou média, se o dono não tiver outra.'] },
     { t: '🏥 Seguridade social', ini: 'seguridade é o conjunto de três áreas: saúde, previdência e assistência.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Área</th><th>Para quem</th><th>Precisa pagar?</th></tr></thead><tbody>
-      <tr><td><b>Saúde</b></td><td><b>Todos</b></td><td><b>Não</b></td></tr>
-      <tr><td><b>Previ&shy;dência</b></td><td>Quem <b>contribui</b></td><td><b>Sim</b></td></tr>
-      <tr><td><b>Assis&shy;tência</b></td><td>Quem <b>precisa</b></td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>Hospital particular no SUS:</b> pode participar, de forma <b>complementar</b>. Têm preferência os <b>filantrópicos</b> e os sem fins lucrativos.</p>
-      <p><b>Dinheiro público</b> não pode ser dado como auxílio a hospital com <b>fins lucrativos</b>.</p>
+      <div class="ce-cp"><div class="ce-vd"><b>Saúde</b>Para <b>todos</b>. <b>Não</b> precisa pagar.</div><div class="ce-am"><b>Previdência</b>Para quem <b>contribui</b></div><div class="ce-vd"><b>Assistência</b>Para quem <b>precisa</b>. <b>Não</b> precisa pagar.</div></div>
       <p><b>Aposentadoria no regime geral:</b> <b>65</b> anos (homem) e <b>62</b> (mulher), mais tempo mínimo de contribuição. No campo: <b>60</b> e <b>55</b>.</p>
-      <p><b>Assistência:</b> garante <b>um salário mínimo</b> por mês à pessoa <b>idosa</b> ou com <b>deficiência</b> que não tenha como se sustentar.</p>
-      <p><b>Criar benefício novo</b> exige dizer de onde vem o <b>dinheiro</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Assistência</b>Garante <b>um salário mínimo</b> por mês à pessoa <b>idosa</b> ou com <b>deficiência</b> que não tenha como se sustentar.</div>
+      <p><b>Criar benefício novo</b> exige dizer de onde vem o <b>dinheiro</b>.</p>`,
+      av: ['Só a <b>previdência</b> exige contribuição.', 'Hospital particular pode participar do SUS, de forma <b>complementar</b>. Têm preferência os <b>filantrópicos</b> e os sem fins lucrativos.', 'Dinheiro público não pode ser dado como <b>auxílio</b> a hospital com <b>fins lucrativos</b>.'] },
     { t: '📚 Educação', ini: 'a educação é direito de todos e dever do Estado e da família.', h: `
-      <p><b>Obrigatória e gratuita:</b> dos <b>4 aos 17 anos</b>. Quem não estudou na idade certa também tem direito.</p>
-      <p><b>Creche e pré-escola:</b> até os <b>5 anos</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ente</th><th>Foco</th><th>Mínimo dos impostos</th></tr></thead><tbody>
-      <tr><td><b>União</b></td><td>Ensino federal e <b>apoio</b> aos demais</td><td><b>18%</b></td></tr>
-      <tr><td><b>Estados</b></td><td>Funda&shy;mental e <b>médio</b></td><td><b>25%</b></td></tr>
-      <tr><td><b>Municípios</b></td><td>Funda&shy;mental e <b>infantil</b></td><td><b>25%</b></td></tr></tbody></table></div>
-      <p><b>Escola privada</b> é livre, com <b>autorização</b> e avaliação do poder público.</p>
-      <p><b>Ensino religioso</b> na escola pública: a <b>matrícula é facultativa</b>.</p>
-      <p><b>Universidade</b> tem <b>autonomia</b> e une ensino, pesquisa e extensão.</p>
-      <p><b>Esporte:</b> a Justiça comum só julga caso de disciplina ou competição <b>depois</b> de esgotada a <b>justiça desportiva</b>.</p>` },
+      <p><b>Obrigatória e gratuita:</b> dos <b>4 aos 17 anos</b>. Quem não estudou na idade certa também tem direito. <b>Creche e pré-escola:</b> até os <b>5 anos</b>.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ente</th><th>Foco</th><th>Mínimo dos impostos</th></tr></thead><tbody><tr><td><b>União</b></td><td>Ensino federal e <b>apoio</b> aos demais</td><td><b>18%</b></td></tr><tr><td><b>Estados</b></td><td>Funda&shy;mental e <b>médio</b></td><td><b>25%</b></td></tr><tr><td><b>Municípios</b></td><td>Funda&shy;mental e <b>infantil</b></td><td><b>25%</b></td></tr></tbody></table></div>
+      <ul><li><b>Escola privada</b> é livre, com <b>autorização</b> e avaliação do poder público.</li><li><b>Universidade</b> tem <b>autonomia</b> e une ensino, pesquisa e extensão.</li></ul>`,
+      av: ['União, <b>18%</b>. Estados e municípios, <b>25%</b>.', '<b>Ensino religioso</b> na escola pública: a <b>matrícula é facultativa</b>.', '<b>Esporte:</b> a Justiça comum só julga disciplina ou competição <b>depois</b> de esgotada a <b>justiça desportiva</b>.'] },
     { t: '🌳 Ambiente, família e indígenas', ini: 'a ordem social também protege a natureza e os grupos mais frágeis.', h: `
       <p><b>Meio ambiente:</b> é de <b>todos</b>, inclusive de quem ainda vai nascer.</p>
-      <ul><li>obra que pode causar grande dano exige <b>estudo de impacto</b>, com <b>publicidade</b>;</li><li>quem causa dano pode sofrer punição <b>penal</b> e <b>administrativa</b>, e ainda <b>reparar</b> o dano;</li><li><b>empresa</b> também responde.</li></ul>
-      <p><b>Patrimônio nacional:</b> Amazônia, Mata Atlântica, Serra do Mar, Pantanal e Zona Costeira.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Criança</b> e jovem</td><td>Prioridade <b>absoluta</b></td></tr>
-      <tr><td>Menor de <b>18</b></td><td>Não responde pela lei <b>penal</b> comum</td></tr>
-      <tr><td>Maior de <b>65</b></td><td>Ônibus urbano <b>gratuito</b></td></tr></tbody></table></div>
-      <p><b>Terras indígenas:</b> são da <b>União</b>. Os indígenas têm a <b>posse permanente</b> e o uso exclusivo do solo e dos rios.</p>
-      <ul><li>não podem ser <b>vendidas</b>;</li><li><b>mineração</b> nelas exige autorização do <b>Congresso</b>, ouvida a comunidade.</li></ul>` }
+      <ul><li>Obra que pode causar grande dano exige <b>estudo de impacto</b>, com <b>publicidade</b>.</li><li>Quem causa dano pode sofrer punição <b>penal</b> e <b>administrativa</b>, e ainda <b>reparar</b> o dano.</li></ul>
+      <div class="ce-cx ce-az"><b>Patrimônio nacional</b>Amazônia, Mata Atlântica, Serra do Mar, Pantanal e Zona Costeira</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Regra</th></tr></thead><tbody><tr><td><b>Criança</b> e jovem</td><td>Prioridade <b>absoluta</b></td></tr><tr><td>Menor de <b>18</b></td><td>Não responde pela lei <b>penal</b> comum</td></tr><tr><td>Maior de <b>65</b></td><td>Ônibus urbano <b>gratuito</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Terras indígenas</b>São da <b>União</b>. Os indígenas têm a <b>posse permanente</b> e o uso exclusivo do solo e dos rios. Não podem ser <b>vendidas</b>.</div>`,
+      av: ['<b>Cerrado</b> e <b>Caatinga</b> não estão na lista do patrimônio nacional.', '<b>Empresa</b> também responde por dano ambiental.', '<b>Mineração</b> em terra indígena exige autorização do <b>Congresso</b>, ouvida a comunidade.'] }
   ],
   bizus: ['Estado empresário é exceção.', 'Urbano 250 m², rural 50 hectares, os dois em 5 anos.', 'Saúde: todos. Previdência: quem paga. Assistência: quem precisa.', 'Município: infantil. Estado: médio.', 'Terra indígena: posse deles, propriedade da União.'],
   jogos: [

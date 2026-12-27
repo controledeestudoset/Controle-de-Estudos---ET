@@ -4,41 +4,32 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm'
 centralAdd({
   id: 'emp-empresario', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 966 a 978, 1.142 a 1.150 e 1.155 a 1.166, já com a Lei 14.382/2022',
+  novo: 1,
   resumo: [
     { t: '👔 Quem é empresário', ini: 'empresário é quem faz do negócio uma profissão e organiza pessoas, dinheiro e equipamentos para produzir ou vender algo. Um médico sozinho no consultório, em regra, não é.', h: `
-      <p>É quem exerce <b>profissionalmente</b> atividade <b>econômica organizada</b> para a produção ou a circulação de <b>bens ou serviços</b>.</p>
-      <p><b>Em regra, não é empresário:</b> quem exerce profissão intelectual <b>científica, literária ou artística</b>, <b>mesmo com auxiliares</b>.</p>
-      <p><b>Exceção:</b> passa a ser, se a profissão for <b>elemento de empresa</b>. Exemplo comum: o médico que se torna só uma parte de um hospital organizado.</p>
-      <p><b>Rural:</b> <b>pode</b> pedir inscrição. Depois de inscrito, fica <b>equiparado</b> ao empresário sujeito a registro.</p>` },
+      <div class="ce-cx ce-az"><b>É empresário</b>Quem exerce <b>profissionalmente</b> atividade <b>econômica organizada</b> para a produção ou a circulação de <b>bens ou serviços</b>.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Em regra, não é</b>Quem exerce profissão intelectual <b>científica, literária ou artística</b>, <b>mesmo com auxiliares</b></div><div class="ce-vd"><b>Passa a ser</b>Se a profissão for <b>elemento de empresa</b>. Ex.: o médico que se torna só uma parte de um hospital organizado.</div></div>
+      <p><b>Rural:</b> <b>pode</b> pedir inscrição. Depois de inscrito, fica <b>equiparado</b> ao empresário sujeito a registro.</p>`,
+      av: ['Ter <b>auxiliares</b> não transforma o médico em empresário.', 'Para o <b>rural</b>, a inscrição é <b>opcional</b>.', 'É preciso <b>organização</b> e profissionalismo, e não só vender.'] },
     { t: '📝 Registro e capacidade', ini: 'antes de abrir as portas, o empresário precisa se inscrever na Junta Comercial. E precisa ser capaz e não ter proibição legal, como a que atinge muitos servidores.', h: `
-      <ul><li>Inscrição <b>obrigatória</b>, <b>antes</b> do início da atividade, no Registro Público de Empresas Mercantis (Juntas Comerciais).</li>
-      <li>Pode ser empresário quem tem <b>plena capacidade civil</b> e <b>não é legalmente impedido</b>.</li>
-      <li>O <b>impedido</b> que exerce a atividade <b>responde</b> pelas obrigações que contrair.</li>
-      <li>O <b>incapaz</b> pode <b>continuar</b> uma empresa, mas não iniciar: representado ou assistido e com <b>autorização judicial</b>.</li>
-      <li><b>Casado</b>: vende imóvel da empresa <b>sem</b> outorga do cônjuge, em <b>qualquer</b> regime de bens.</li></ul>` },
+      <div class="ce-cx ce-az"><b>Inscrição</b><b>Obrigatória</b>, <b>antes</b> do início da atividade, no Registro Público de Empresas Mercantis (Juntas Comerciais).</div>
+      <p><b>Pode ser empresário</b> quem tem <b>plena capacidade civil</b> e <b>não é legalmente impedido</b>.</p>
+      <div class="ce-cp"><div class="ce-vm"><b>Impedido que exerce</b><b>Responde</b> pelas obrigações que contrair</div><div class="ce-am"><b>Incapaz</b>Pode <b>continuar</b> uma empresa, mas não iniciar: representado ou assistido e com <b>autorização judicial</b></div><div class="ce-vd"><b>Casado</b>Vende imóvel da empresa <b>sem</b> outorga do cônjuge, em <b>qualquer</b> regime de bens</div></div>`,
+      av: ['O incapaz <b>continua</b>, mas não <b>inicia</b> empresa.', 'O impedido <b>não se livra</b> das dívidas por ser impedido.', 'Vender imóvel da <b>empresa</b> dispensa o cônjuge, até na comunhão universal.'] },
     { t: '🏪 Estabelecimento', ini: 'estabelecimento é o conjunto de tudo o que a empresa usa para funcionar: máquinas, estoque, marca, ponto. Não é o prédio nem o endereço.', h: `
-      <p>É o <b>complexo de bens organizado</b> para o exercício da empresa, por empresário ou sociedade empresária.</p>
-      <ul><li><b>Não se confunde</b> com o <b>local</b> da atividade, que pode ser físico ou <b>virtual</b>.</li>
-      <li>Pode ser <b>objeto unitário</b> de negócios: vendido, arrendado ou dado em usufruto por inteiro.</li></ul>
-      <p><b>Não troque:</b> <b>empresa</b> é a atividade; <b>empresário</b> é quem a exerce; <b>estabelecimento</b> é o conjunto de bens.</p>` },
+      <div class="ce-cx ce-az"><b>Estabelecimento</b>É o <b>complexo de bens organizado</b> para o exercício da empresa, por empresário ou sociedade empresária.</div>
+      <h4>Não troque</h4>
+      <div class="ce-cp"><div><b>Empresa</b>É a <b>atividade</b></div><div><b>Empresário</b>É <b>quem a exerce</b></div><div><b>Estabelecimento</b>É o <b>conjunto de bens</b></div></div>`,
+      av: ['<b>Não se confunde</b> com o <b>local</b> da atividade, que pode ser físico ou <b>virtual</b>.', 'Pode ser vendido, arrendado ou dado em usufruto <b>por inteiro</b>.', 'Estabelecimento <b>não</b> é pessoa: quem deve é o empresário.'] },
     { t: '🤝 Trespasse: a venda do estabelecimento', ini: 'trespasse é vender o negócio inteiro. A lei protege quem tinha dinheiro a receber e protege também quem comprou.', h: `
-      <ul><li><b>Vale contra terceiros</b> só depois de <b>averbado</b> no registro e <b>publicado</b> na imprensa oficial.</li>
-      <li><b>Sem bens suficientes</b> para pagar o passivo, a eficácia depende do pagamento de todos os credores ou do consentimento deles, em <b>30 dias</b> da notificação.</li>
-      <li><b>Dívidas anteriores:</b> o comprador responde pelas <b>contabilizadas</b>. O vendedor continua <b>solidário por 1 ano</b>.</li>
-      <li><b>Concorrência:</b> sem autorização expressa, o vendedor não pode concorrer por <b>5 anos</b>.</li>
-      <li><b>Contratos:</b> o comprador assume os que não têm caráter pessoal.</li></ul>
-      <p><b>O ano começa:</b> na <b>publicação</b>, para dívidas vencidas; no <b>vencimento</b>, para as outras.</p>
-      <p><b>Atenção:</b> essa é a regra do Código Civil. Dívidas tributárias e trabalhistas seguem leis próprias.</p>` },
+      <p><b>Vale contra terceiros</b> só depois de <b>averbado</b> no registro e <b>publicado</b> na imprensa oficial.</p>
+      <div class="ce-cp"><div class="ce-vm"><b>Dívidas anteriores</b>O comprador responde pelas <b>contabilizadas</b>. O vendedor continua <b>solidário por 1 ano</b>.</div><div class="ce-am"><b>Concorrência</b>Sem autorização expressa, o vendedor não pode concorrer por <b>5 anos</b></div><div><b>Contratos</b>O comprador assume os que <b>não</b> têm caráter pessoal</div></div>
+      <div class="ce-cx ce-az"><b>O ano do vendedor começa</b><ul><li>Dívida vencida: na <b>publicação</b></li><li>As outras: no <b>vencimento</b></li></ul></div>
+      <div class="ce-cx ce-am"><b>Sem bens para pagar o passivo</b>A eficácia depende do pagamento de todos os credores ou do consentimento deles, em <b>30 dias</b> da notificação.</div>`,
+      av: ['O comprador só responde pelas dívidas <b>contabilizadas</b>.', '<b>1 ano</b> é a solidariedade; <b>5 anos</b>, a concorrência.', 'Dívidas <b>tributárias e trabalhistas</b> seguem leis próprias.'] },
     { t: '🏷️ Nome empresarial', ini: 'é o nome com que a empresa se apresenta e assina contratos. Pode ser firma, feita com o nome da pessoa, ou denominação, que costuma mostrar a atividade.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Nome</th></tr></thead><tbody>
-      <tr><td>Empresário individual</td><td><b>Firma</b></td></tr>
-      <tr><td>Sociedade limitada</td><td><b>Firma ou denominação</b>, com “limitada”</td></tr>
-      <tr><td>Sociedade anônima</td><td><b>Denominação</b></td></tr>
-      <tr><td>Cooperativa</td><td><b>Denominação</b>, com “cooperativa”</td></tr>
-      <tr><td>Conta de participação</td><td><b>Não pode ter</b></td></tr></tbody></table></div>
-      <ul><li>O nome empresarial <b>não pode ser vendido</b>.</li>
-      <li>O registro garante uso exclusivo no <b>Estado</b>. Para todo o País, é preciso registro na forma de lei especial.</li>
-      <li>Omitir “limitada” torna <b>solidários e ilimitados</b> os administradores que usarem o nome.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Nome</th></tr></thead><tbody><tr><td>Empresário individual</td><td><b>Firma</b></td></tr><tr><td>Sociedade limitada</td><td><b>Firma ou denominação</b>, com “limitada”</td></tr><tr><td>Sociedade anônima</td><td><b>Denominação</b></td></tr><tr><td>Cooperativa</td><td><b>Denominação</b>, com “cooperativa”</td></tr><tr><td>Conta de participação</td><td><b>Não pode ter</b></td></tr></tbody></table></div>`,
+      av: ['O nome empresarial <b>não pode ser vendido</b>.', 'O registro garante uso exclusivo no <b>Estado</b>. Para todo o País, é preciso registro na forma de lei especial.', 'Omitir “limitada” torna <b>solidários e ilimitados</b> os administradores que usarem o nome.'] }
   ],
   bizus: ['Empresário: profissional, econômico e organizado.', 'Incapaz continua, não começa.', 'Empresa é o que se FAZ; estabelecimento é o que se TEM.', 'Trespasse: 1 ano devendo junto, 5 anos sem concorrer.', 'S.A. não tem firma. Individual não tem denominação.'],
   jogos: [

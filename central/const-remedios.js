@@ -5,60 +5,42 @@ centralAdd({
   id: 'const-remedios',
   revisado: '2026-12-26',
   fontes: 'CF/88, art. 5º, LXVIII a LXXIII e LXXVII, e art. 142, § 2º · Leis 4.717/1965, 9.507/1997, 12.016/2009 e 13.300/2016 · Súmulas do STF e do STJ',
+  novo: 1,
   resumo: [
     { t: '🗺️ Mapa rápido: qual remédio usar?', ini: 'remédio constitucional é uma ação para proteger um direito que o poder público violou ou ameaça violar. Cada remédio serve para um tipo de problema, e o segredo é reconhecer qual direito está em jogo.', h: `
       <p>Comece sempre pela pergunta: <b>o que está sendo violado?</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ação</th><th>Protege</th><th>Quem propõe</th><th>Grátis?</th></tr></thead><tbody>
-      <tr><td><b>Habeas corpus</b></td><td>Liberdade de loco&shy;moção</td><td>Qualquer pessoa, até sem advogado</td><td>✅ Sim</td></tr>
-      <tr><td><b>Habeas data</b></td><td>Infor&shy;mação <b>da pessoa do impe&shy;trante</b> em banco de dados governa&shy;mental ou de caráter público</td><td>Pessoa física ou jurídica, brasi&shy;leira ou estran&shy;geira</td><td>✅ Sim</td></tr>
-      <tr><td><b>Mandado de segu&shy;rança</b></td><td>Direito líquido e certo <b>não amparado por HC ou HD</b></td><td>Pessoa física ou jurídica</td><td>❌ Não</td></tr>
-      <tr><td><b>Mandado de injun&shy;ção</b></td><td>Direito consti&shy;tucional travado por <b>falta de norma regula&shy;menta&shy;dora</b></td><td>Quem tem o exer&shy;cício do direito impedido</td><td>❌ Não</td></tr>
-      <tr><td><b>Ação popular</b></td><td>Patri&shy;mônio público, morali&shy;dade adminis&shy;trativa, meio ambiente e patri&shy;mônio histórico e cultural</td><td><b>Só o cidadão</b></td><td>⚠️ Isenta o autor, salvo compro&shy;vada má-fé</td></tr>
-      </tbody></table></div>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ação</th><th>Protege</th><th>Quem propõe</th><th>Grátis?</th></tr></thead><tbody><tr><td><b>Habeas corpus</b></td><td>Liberdade de loco&shy;moção</td><td>Qualquer pessoa, até sem advogado</td><td>✅ Sim</td></tr><tr><td><b>Habeas data</b></td><td>Infor&shy;mação <b>da pessoa do impe&shy;trante</b> em banco de dados governa&shy;mental ou de caráter público</td><td>Pessoa física ou jurídica, brasi&shy;leira ou estran&shy;geira</td><td>✅ Sim</td></tr><tr><td><b>Mandado de segu&shy;rança</b></td><td>Direito líquido e certo <b>não amparado por HC ou HD</b></td><td>Pessoa física ou jurídica</td><td>❌ Não</td></tr><tr><td><b>Mandado de injun&shy;ção</b></td><td>Direito consti&shy;tucional travado por <b>falta de norma regula&shy;menta&shy;dora</b></td><td>Quem tem o exer&shy;cício do direito impedido</td><td>❌ Não</td></tr><tr><td><b>Ação popular</b></td><td>Patri&shy;mônio público, morali&shy;dade adminis&shy;trativa, meio ambiente e patri&shy;mônio histórico e cultural</td><td><b>Só o cidadão</b></td><td>⚠️ Isenta o autor, salvo compro&shy;vada má-fé</td></tr></tbody></table></div>`,
+      av: ['Informação da <b>própria pessoa</b>: habeas data. Informação de interesse geral: mandado de segurança.', '<b>Ação popular</b> é só do <b>cidadão</b>.', 'Só HC e HD são <b>grátis</b> sempre. A ação popular isenta o autor, salvo má-fé.'] },
     { t: '🔓 Habeas corpus (HC)', ini: 'é a ação de quem foi preso, ou pode ser preso, de forma ilegal. Protege o direito de ir, vir e ficar. Exemplo: alguém preso sem ordem do juiz e sem flagrante. “Paciente” é a pessoa protegida; “impetrante” é quem faz o pedido.', h: `
-      <ul><li><b>Cabe</b> quando alguém sofre, ou está ameaçado de sofrer, violência ou coação na locomoção, por ilegalidade ou abuso de poder. Pode ser preventivo ou repressivo.</li>
-      <li><b>Contra quem:</b> autoridade pública <b>ou particular</b>.</li>
-      <li><b>Pessoa jurídica:</b> pode impetrar a favor de uma pessoa física, mas <b>nunca ser a paciente</b> (não tem locomoção).</li>
-      <li><b>HC coletivo:</b> admitido pelo STF, embora sem previsão expressa.</li>
-      <li><b>Punição disciplinar militar:</b> não cabe para discutir o <b>mérito</b>; cabe para discutir a <b>legalidade</b>.</li></ul>
-      <p><b>Não cabe HC:</b> quando a pena de multa é a única cominada (Súmula 693/STF); contra exclusão de militar ou perda de patente ou função (Súmula 694/STF); quando a pena privativa já foi extinta (Súmula 695/STF).</p>` },
+      <div class="ce-cx ce-az"><b>Cabe</b>Quando alguém sofre, ou está ameaçado de sofrer, violência ou coação na locomoção, por ilegalidade ou abuso de poder. Pode ser <b>preventivo</b> ou <b>repressivo</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Admite-se</b><ul><li>Contra autoridade pública <b>ou particular</b></li><li><b>HC coletivo</b>, pelo STF, embora sem previsão expressa</li></ul></div><div class="ce-vm"><b>Não cabe</b><ul><li>Se a pena de multa é a única cominada (Súmula 693/STF)</li><li>Contra exclusão de militar ou perda de patente ou função (Súmula 694/STF)</li><li>Se a pena privativa já foi extinta (Súmula 695/STF)</li></ul></div></div>`,
+      av: ['<b>Pessoa jurídica</b> pode impetrar a favor de uma pessoa física, mas <b>nunca ser a paciente</b>.', 'Punição disciplinar militar: não cabe para o <b>mérito</b>; cabe para a <b>legalidade</b>.', 'Cabe contra <b>particular</b>, e não só contra autoridade.'] },
     { t: '🗂️ Habeas data (HD)', ini: 'serve para você ver ou corrigir informações sobre você guardadas pelo governo ou em cadastro público. Exemplo: seu nome aparece com um dado errado e o órgão se recusa a corrigir. Primeiro você pede ao órgão; só depois vai à Justiça.', h: `
-      <p>São <b>três finalidades</b>:</p>
-      <ol><li><b>Conhecer</b> informações sobre a própria pessoa;</li><li><b>Retificar</b> dados, quando não se prefira processo sigiloso, judicial ou administrativo;</li><li><b>Anotar</b> contestação ou explicação sobre dado <b>verdadeiro, mas justificável</b>, sob pendência judicial ou amigável (Lei 9.507/1997).</li></ol>
-      <ul><li><b>Exige recusa prévia</b> da informação (Súmula 2/STJ) ou demora de <b>mais de 10 dias</b> sem decisão (Lei 9.507/1997, art. 8º).</li>
-      <li><b>Não serve</b> para obter vista de processo administrativo.</li>
-      <li>O contribuinte pode usá-lo para acessar <b>seus próprios dados de pagamento de tributos</b> nos sistemas do Fisco (STF, Tema 582).</li></ul>` },
+      <h4>São três finalidades</h4>
+      <div class="ce-pa"><div><b>Conhecer</b> informações sobre a própria pessoa</div><div><b>Retificar</b> dados, quando não se prefira processo sigiloso, judicial ou administrativo</div><div><b>Anotar</b> contestação ou explicação sobre dado <b>verdadeiro, mas justificável</b>, sob pendência judicial ou amigável (Lei 9.507/1997)</div></div>
+      <div class="ce-cx ce-az"><b>Dados do Fisco</b>O contribuinte pode usá-lo para acessar <b>seus próprios dados de pagamento de tributos</b> (STF, Tema 582).</div>`,
+      av: ['<b>Exige recusa prévia</b> da informação (Súmula 2/STJ) ou demora de <b>mais de 10 dias</b> sem decisão (Lei 9.507/1997, art. 8º).', '<b>Não serve</b> para obter vista de processo administrativo.', 'O dado é da pessoa do <b>impetrante</b>, e não de terceiro.'] },
     { t: '🛡️ Mandado de segurança (MS)', ini: 'é usado quando uma autoridade desrespeita um direito que você consegue provar só com documentos, e nem o habeas corpus nem o habeas data resolvem. Exemplo: você foi aprovado dentro das vagas e a posse foi negada sem motivo.', h: `
-      <ul><li><b>É residual:</b> só entra quando não cabe HC nem HD.</li>
-      <li><b>Direito líquido e certo</b> se refere aos <b>fatos</b>, que precisam estar provados de início. Controvérsia sobre a <b>matéria de direito não impede</b> a concessão (Súmula 625/STF).</li>
-      <li><b>Prazo:</b> 120 dias, <b>decadencial</b>, contados da ciência oficial do ato.</li>
-      <li><b>Desistência:</b> possível a qualquer tempo e sem concordância da outra parte.</li></ul>
-      <p><b>Não cabe MS contra:</b> atos de <b>gestão comercial</b> de empresa pública, sociedade de economia mista e concessionária; <b>lei em tese</b> (Súmula 266/STF); decisão judicial transitada em julgado; ato de que caiba recurso administrativo com efeito suspensivo, independentemente de caução.</p>
-      <p>⚠️ <b>Exceção clássica:</b> o recurso com efeito suspensivo <b>não impede</b> o MS contra <b>omissão</b> da autoridade (Súmula 429/STF).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>É residual</b>Só entra quando não cabe HC nem HD</div><div class="ce-az"><b>Prazo</b><b>120 dias</b>, <b>decadencial</b>, contados da ciência oficial do ato</div><div class="ce-az"><b>Desistência</b>A qualquer tempo e sem concordância da outra parte</div></div>
+      <div class="ce-cx ce-vm"><b>Não cabe contra</b><ul><li>Atos de <b>gestão comercial</b> de empresa pública, sociedade de economia mista e concessionária</li><li><b>Lei em tese</b> (Súmula 266/STF)</li><li>Decisão judicial transitada em julgado</li><li>Ato de que caiba recurso administrativo com efeito suspensivo, independentemente de caução</li></ul></div>`,
+      av: ['<b>Direito líquido e certo</b> se refere aos <b>fatos</b> provados de início. Dúvida sobre a <b>matéria de direito não impede</b> a concessão (Súmula 625/STF).', 'O recurso com efeito suspensivo <b>não impede</b> o MS contra <b>omissão</b> da autoridade (Súmula 429/STF).', 'O prazo é <b>decadencial</b>, e não prescricional.'] },
     { t: '👥 Mandado de segurança coletivo', ini: 'é o mesmo mandado de segurança, só que pedido por um grupo organizado em favor de seus membros. Em vez de cada pessoa entrar com a própria ação, o sindicato ou a associação entra por todos.', h: `
-      <p><b>Quem pode impetrar:</b></p>
-      <ul><li><b>Partido político</b> com representação no Congresso Nacional;</li>
-      <li><b>Organização sindical, entidade de classe ou associação</b>, em defesa dos interesses de seus membros ou associados.</li></ul>
-      <p>🎯 O requisito de <b>1 ano de funcionamento</b> vale só para a <b>associação</b>.</p>
-      <ul><li>Entidade de classe <b>não precisa de autorização</b> dos associados (Súmula 629/STF).</li>
-      <li>Pode agir mesmo que o interesse seja de <b>apenas parte</b> da categoria (Súmula 630/STF).</li></ul>` },
+      <h4>Quem pode impetrar</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Partido político</b>Com representação no <b>Congresso Nacional</b></div><div class="ce-az"><b>Sindicato, entidade de classe ou associação</b>Em defesa dos interesses de seus <b>membros ou associados</b></div></div>
+      <div class="ce-cx ce-am"><b>1 ano de funcionamento</b>O requisito vale só para a <b>associação</b>.</div>`,
+      av: ['<b>Sindicato</b> não precisa de 1 ano.', 'Entidade de classe <b>não precisa de autorização</b> dos associados (Súmula 629/STF).', 'Pode agir mesmo que o interesse seja de <b>apenas parte</b> da categoria (Súmula 630/STF).'] },
     { t: '📜 Mandado de injunção (MI)', ini: 'é para quando a Constituição garante um direito, mas falta a lei que explica como usá-lo. Sem a lei, o direito fica travado, e a pessoa pede ao Judiciário uma solução.', h: `
-      <ul><li><b>Cabe</b> quando a falta de norma regulamentadora torna inviável o exercício de direitos e liberdades constitucionais e das prerrogativas inerentes à <b>nacionalidade, à soberania e à cidadania</b>.</li>
-      <li><b>Decisão:</b> reconhecida a mora, fixa <b>prazo razoável</b> para editar a norma e define as <b>condições de exercício</b> do direito, caso a omissão continue.</li>
-      <li><b>Efeitos:</b> em regra, <b>só entre as partes</b> e até surgir a norma. Podem ser <i>ultra partes</i> ou <i>erga omnes</i> quando isso for inerente ou indispensável ao direito.</li>
-      <li><b>MI coletivo:</b> além de partido, sindicato, entidade de classe e associação, também cabem o <b>Ministério Público</b> e a <b>Defensoria Pública</b> (Lei 13.300/2016).</li></ul>` },
+      <div class="ce-cx ce-az"><b>Cabe</b>Quando a falta de norma regulamentadora torna inviável o exercício de direitos e liberdades constitucionais e das prerrogativas inerentes à <b>nacionalidade, à soberania e à cidadania</b>.</div>
+      <h4>A decisão, reconhecida a demora</h4>
+      <div class="ce-pa"><div>Fixa <b>prazo razoável</b> para editar a norma</div><div>Define as <b>condições de exercício</b> do direito, caso a omissão continue</div></div>
+      <p><b>MI coletivo:</b> além de partido, sindicato, entidade de classe e associação, também cabem o <b>Ministério Público</b> e a <b>Defensoria Pública</b> (Lei 13.300/2016).</p>`,
+      av: ['Em regra, vale <b>só entre as partes</b> e até surgir a norma.', 'Pode alcançar mais gente (<i>ultra partes</i> ou <i>erga omnes</i>) quando isso for inerente ou indispensável ao direito.', 'O problema é a <b>falta de norma</b>, e não o descumprimento de norma que já existe.'] },
     { t: '🗳️ Ação popular', ini: 'é a ação do eleitor para defender o que é de todos. Exemplo: um cidadão descobre um contrato que causa prejuízo à prefeitura e pede à Justiça que o anule.', h: `
-      <ul><li><b>Só o cidadão</b> propõe, provando a condição com o título eleitoral ou documento correspondente. <b>Pessoa jurídica não pode</b> (Súmula 365/STF).</li>
-      <li><b>Ministério Público:</b> não propõe, mas pode <b>assumir</b> a ação se o autor desistir.</li>
-      <li><b>Custas:</b> o autor é isento de custas e do ônus da sucumbência, <b>salvo comprovada má-fé</b>.</li>
-      <li><b>Onde:</b> na <b>primeira instância</b>, mesmo contra ato do Presidente da República.</li>
-      <li>O MS <b>não substitui</b> a ação popular (Súmula 101/STF).</li></ul>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Quem propõe</b><b>Só o cidadão</b>, com o título eleitoral ou documento correspondente</div><div class="ce-am"><b>Ministério Público</b>Não propõe, mas pode <b>assumir</b> a ação se o autor desistir</div><div><b>Custas</b>O autor é isento de custas e do ônus da sucumbência, <b>salvo comprovada má-fé</b></div></div>`,
+      av: ['<b>Pessoa jurídica não pode</b> propor (Súmula 365/STF).', 'Corre na <b>primeira instância</b>, mesmo contra ato do Presidente da República.', 'O MS <b>não substitui</b> a ação popular (Súmula 101/STF).'] },
     { t: '🎯 Como cada banca cobra', ini: 'cada banca tem um jeito de perguntar a mesma coisa. Conhecer esse jeito ajuda a errar menos, mesmo sabendo a matéria.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Banca</th><th>Estilo</th><th>Como se defender</th></tr></thead><tbody>
-      <tr><td><b>Cebraspe</b></td><td>Troca um detalhe da regra ou da súmula em uma frase plausível</td><td>Procure palavras como “depende”, “dispensa”, “somente” e “mérito”</td></tr>
-      <tr><td><b>FGV</b></td><td>Conta um caso com personagens e pede a solução com a justificativa certa</td><td>Descubra primeiro o direito violado; depois confira o “porquê” da alternativa</td></tr>
-      <tr><td><b>FCC</b></td><td>Cobra a letra da Constituição e compara remédios parecidos</td><td>Decore as expressões exatas e quem pode propor cada ação</td></tr>
-      </tbody></table></div>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Banca</th><th>Estilo</th><th>Como se defender</th></tr></thead><tbody><tr><td><b>Cebraspe</b></td><td>Troca um detalhe da regra ou da súmula em uma frase plausível</td><td>Procure palavras como “depende”, “dispensa”, “somente” e “mérito”</td></tr><tr><td><b>FGV</b></td><td>Conta um caso com personagens e pede a solução com a justificativa certa</td><td>Descubra primeiro o direito violado; depois confira o “porquê” da alternativa</td></tr><tr><td><b>FCC</b></td><td>Cobra a letra da Constituição e compara remédios parecidos</td><td>Decore as expressões exatas e quem pode propor cada ação</td></tr></tbody></table></div>`,
+      av: ['<b>Cebraspe:</b> palavras como “depende”, “dispensa” e “somente” pedem conferência. Não são erro por si sós.', '<b>FGV:</b> a conclusão pode estar certa, e o <b>porquê</b>, errado.', '<b>FCC:</b> confira quem pode <b>propor</b> cada ação.'] }
   ],
   /* bizus e jogos seguem a MESMA ORDEM dos blocos do resumo (1º bizu = 1º bloco…). '' = bloco sem bizu.
      Jogos (id fixo): 'liga' = escolher entre várias respostas; 'separa' = escolher a coluna de cada item; r = posição da resposta em op.

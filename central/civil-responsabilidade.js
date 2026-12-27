@@ -4,43 +4,34 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm';
 centralAdd({
   id: 'civil-responsabilidade', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 186 a 188, 206, § 3º, V, e 927 a 954, conferidos no Planalto; súmulas do STJ e causas que rompem o nexo conferidas em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🧩 Elementos e culpa', ini: 'quem causa dano a outra pessoa pode ter de pagar por ele.', h: `
-      <p><b>Regra:</b> a responsabilidade é <b>subjetiva</b>, isto é, depende de culpa. São quatro elementos:</p>
-      <ul><li><b>conduta</b>: ação ou omissão;</li><li><b>culpa</b>: intenção, negligência ou imprudência;</li><li><b>dano</b>: material ou moral;</li><li><b>nexo causal</b>: a conduta causou o dano.</li></ul>
-      <p><b>Abuso de direito</b> também é ato ilícito: a pessoa tem o direito, mas <b>passa dos limites</b> ao usá-lo.</p>
-      <p><b>Prazo:</b> a pretensão de reparação civil prescreve em <b>3 anos</b>.</p>` },
+      <p><b>Regra:</b> a responsabilidade é <b>subjetiva</b>, isto é, depende de culpa.</p>
+      <div class="ce-fx"><div><b>Conduta</b><span>Ação ou omissão</span></div><div><b>Culpa</b><span>Intenção, negligência ou imprudência</span></div><div><b>Nexo causal</b><span>A conduta causou o dano</span></div><div class="ce-vm"><b>Dano</b><span>Material ou moral</span></div></div>
+      <div class="ce-cx ce-am"><b>Abuso de direito</b>Também é ato ilícito: a pessoa tem o direito, mas <b>passa dos limites</b> ao usá-lo.</div>`,
+      av: ['O dano só <b>moral</b> também se indeniza.', 'A pretensão de reparação civil prescreve em <b>3 anos</b>.', 'Exercer um direito <b>com abuso</b> é ilícito.'] },
     { t: '⚡ Responsabilidade objetiva', ini: 'em alguns casos, a vítima não precisa provar a culpa de ninguém.', h: `
-      <p><b>Quando ocorre:</b></p>
-      <ul><li>a <b>lei</b> prevê; ou</li><li>a <b>atividade</b> normal do autor traz, por natureza, <b>risco</b> para os outros.</li></ul>
-      <p><b>Continua necessário:</b> provar o <b>dano</b> e o <b>nexo causal</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem responde</th><th>Pelo quê</th></tr></thead><tbody>
-      <tr><td><b>Empresa</b></td><td>Danos dos produtos que pôs em circulação</td></tr>
-      <tr><td><b>Dono do animal</b></td><td>Danos do animal, salvo <b>culpa da vítima</b> ou <b>força maior</b></td></tr>
-      <tr><td><b>Morador do prédio</b></td><td>Coisas que caem ou são jogadas dele</td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>Quando ocorre</b><ul><li>A <b>lei</b> prevê; ou</li><li>A <b>atividade</b> normal do autor traz, por natureza, <b>risco</b> para os outros</li></ul></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem responde</th><th>Pelo quê</th></tr></thead><tbody><tr><td><b>Empresa</b></td><td>Danos dos produtos que pôs em circulação</td></tr><tr><td><b>Dono do animal</b></td><td>Danos do animal, salvo <b>culpa da vítima</b> ou <b>força maior</b></td></tr><tr><td><b>Morador do prédio</b></td><td>Coisas que caem ou são jogadas dele</td></tr></tbody></table></div>`,
+      av: ['Dispensa a <b>culpa</b>, mas não o <b>dano</b> nem o <b>nexo causal</b>.', 'Dono do animal se livra com <b>culpa da vítima</b> ou <b>força maior</b>, e não provando cuidado.', 'Coisa que cai do prédio: responde quem <b>mora</b>, e não só o dono.'] },
     { t: '👨‍👧 Dano causado por outra pessoa', ini: 'às vezes, paga quem não causou o dano, porque respondia por quem o causou.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem paga</th><th>Por quem</th></tr></thead><tbody>
-      <tr><td><b>Pais</b></td><td>Filhos menores sob sua autoridade e companhia</td></tr>
-      <tr><td><b>Tutor e curador</b></td><td>Pupilos e curatelados</td></tr>
-      <tr><td><b>Empregador</b></td><td>Empregados, no trabalho ou <b>em razão dele</b></td></tr>
-      <tr><td><b>Dono de hotel</b></td><td>Hóspedes</td></tr></tbody></table></div>
-      <p>Todos respondem <b>mesmo sem culpa própria</b> e de forma <b>solidária</b> com quem causou o dano.</p>
-      <p><b>Regresso:</b> quem pagou pode cobrar do causador. A exceção é o <b>descendente incapaz</b>.</p>
-      <p><b>O incapaz também pode pagar</b>, se os responsáveis não tiverem essa obrigação ou não tiverem dinheiro. O valor é <b>equitativo</b> e não pode deixá-lo sem o necessário.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem paga</th><th>Por quem</th></tr></thead><tbody><tr><td><b>Pais</b></td><td>Filhos menores sob sua autoridade e companhia</td></tr><tr><td><b>Tutor e curador</b></td><td>Pupilos e curatelados</td></tr><tr><td><b>Empregador</b></td><td>Empregados, no trabalho ou <b>em razão dele</b></td></tr><tr><td><b>Dono de hotel</b></td><td>Hóspedes</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Como respondem</b><b>Mesmo sem culpa própria</b> e de forma <b>solidária</b> com quem causou o dano.</div>
+      <p><b>O incapaz também pode pagar</b>, se os responsáveis não tiverem essa obrigação ou não tiverem dinheiro. O valor é <b>equitativo</b> e não pode deixá-lo sem o necessário.</p>`,
+      av: ['Quem pagou cobra do causador, <b>salvo</b> do <b>descendente incapaz</b>.', 'O empregador responde pelo ato no trabalho <b>ou em razão dele</b>.', 'Não adianta o pai provar que <b>vigiou</b> bem.'] },
     { t: '🛡️ O que afasta e a relação com o crime', ini: 'nem todo dano é ilícito, e nem todo processo criminal decide o caso civil.', h: `
-      <p><b>Não são atos ilícitos:</b></p>
-      <ul><li>legítima defesa;</li><li>exercício regular de um direito;</li><li>destruir coisa alheia para afastar <b>perigo iminente</b>, sem excesso.</li></ul>
-      <p><b>Atenção ao perigo iminente:</b> se a vítima não causou o perigo, ela <b>tem direito à indenização</b>, mesmo sem ilícito.</p>
-      <p><b>Rompem o nexo causal:</b> culpa <b>exclusiva</b> da vítima, caso fortuito e força maior.</p>
-      <p><b>Justiça criminal:</b> as responsabilidades são <b>independentes</b>. Mas, se lá se decidiu sobre a <b>existência do fato</b> ou a <b>autoria</b>, isso não se discute mais no cível.</p>` },
+      <div class="ce-cx ce-vd"><b>Não são atos ilícitos</b><ul><li>Legítima defesa</li><li>Exercício regular de um direito</li><li>Destruir coisa alheia para afastar <b>perigo iminente</b>, sem excesso</li></ul></div>
+      <div class="ce-cx ce-vm"><b>Rompem o nexo causal</b>Culpa <b>exclusiva</b> da vítima, caso fortuito e força maior.</div>
+      <p><b>Justiça criminal:</b> as responsabilidades são <b>independentes</b>.</p>`,
+      av: ['No perigo iminente, a vítima que não o causou <b>tem direito à indenização</b>, mesmo sem ilícito.', 'O que o crime decidiu sobre a <b>existência do fato</b> ou a <b>autoria</b> não se discute mais no cível.', 'Culpa <b>concorrente</b> não rompe o nexo.'] },
     { t: '💰 Indenização', ini: 'a ideia é reparar o dano, no tamanho dele.', h: `
-      <p><b>Medida:</b> a <b>extensão do dano</b>, e não a gravidade da culpa.</p>
-      <ul><li><b>Culpa pequena e dano enorme:</b> o juiz <b>pode reduzir</b> o valor.</li><li><b>Vítima também teve culpa:</b> o valor leva em conta a culpa dos dois.</li></ul>
-      <p><b>Pode somar?</b> Sim, para o STJ:</p>
-      <ul><li>dano <b>material + moral</b> (Súmula 37);</li><li>dano <b>estético + moral</b> (Súmula 387).</li></ul>
-      <p><b>Mais de um autor:</b> todos respondem de forma <b>solidária</b>.</p>
-      <p><b>Herança:</b> passam aos herdeiros o direito de cobrar e o dever de pagar.</p>
-      <p><b>Uso comercial da imagem</b> sem autorização: não precisa provar prejuízo (Súmula 403 do STJ).</p>` }
+      <div class="ce-cx ce-az"><b>Medida</b>A <b>extensão do dano</b>, e não a gravidade da culpa.</div>
+      <div class="ce-cp"><div class="ce-am"><b>Culpa pequena e dano enorme</b>O juiz <b>pode reduzir</b> o valor</div><div><b>Vítima também teve culpa</b>O valor leva em conta a culpa dos <b>dois</b></div></div>
+      <h4>Pode somar? Sim, para o STJ</h4>
+      <ul><li>Dano <b>material + moral</b> (Súmula 37).</li><li>Dano <b>estético + moral</b> (Súmula 387).</li></ul>
+      <p><b>Mais de um autor:</b> todos respondem de forma <b>solidária</b>.</p>`,
+      av: ['O direito de cobrar e o dever de pagar <b>passam aos herdeiros</b>.', 'Uso comercial da <b>imagem</b> sem autorização: não precisa provar prejuízo (Súmula 403 do STJ).', 'Dano <b>estético</b> e <b>moral</b> são coisas diferentes e se somam.'] }
   ],
   bizus: ['Conduta, culpa, dano e nexo.', 'Objetiva: some a culpa, fica o nexo.', 'O patrão paga, mas cobra do empregado.', 'Crime decidiu fato e autor? O cível não rediscute.', 'O dano dá a medida.'],
   jogos: [

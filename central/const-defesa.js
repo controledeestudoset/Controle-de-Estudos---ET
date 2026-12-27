@@ -4,57 +4,39 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-defesa', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 136 a 144-B, já com a EC 142, de dezembro de 2026, conferidos no Planalto; explicações em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🟡 Estado de defesa', ini: 'é a medida mais leve para uma crise grave em um lugar certo.', h: `
-      <p><b>Quando:</b> a ordem pública ou a paz social está <b>ameaçada</b> por crise institucional ou <b>atingida</b> por grande <b>calamidade</b> natural.</p>
-      <p><b>Onde:</b> em <b>locais restritos</b> e determinados.</p>
-      <p><b>O caminho:</b></p>
-      <ol><li>o presidente <b>ouve</b> os dois conselhos: da República e de Defesa Nacional;</li><li>ele <b>decreta</b>;</li><li>em <b>24 horas</b>, envia ao Congresso;</li><li>o Congresso decide em <b>10 dias</b>, por <b>maioria absoluta</b>.</li></ol>
+      <div class="ce-cx ce-am"><b>Quando</b>A ordem pública ou a paz social está <b>ameaçada</b> por crise institucional ou <b>atingida</b> por grande <b>calamidade</b> natural. Vale em <b>locais restritos</b> e determinados.</div>
+      <div class="ce-pa"><div>O presidente <b>ouve</b> os dois conselhos: da República e de Defesa Nacional</div><div>Ele <b>decreta</b></div><div>Em <b>24 horas</b>, envia ao Congresso</div><div>O Congresso decide em <b>10 dias</b>, por <b>maioria absoluta</b></div></div>
       <p><b>Prazo:</b> até <b>30 dias</b>, com <b>uma</b> prorrogação de até 30.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tema</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Pode restringir</b></td><td>Reunião, sigilo de corres&shy;pondência e de telefone</td></tr>
-      <tr><td><b>Prisão</b></td><td>Até <b>10 dias</b>, salvo ordem do juiz</td></tr>
-      <tr><td><b>Preso isolado</b></td><td><b>Proibido</b></td></tr></tbody></table></div>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tema</th><th>Regra</th></tr></thead><tbody><tr><td><b>Pode restringir</b></td><td>Reunião, sigilo de corres&shy;pondência e de telefone</td></tr><tr><td><b>Prisão</b></td><td>Até <b>10 dias</b>, salvo ordem do juiz</td></tr><tr><td><b>Preso isolado</b></td><td><b>Proibido</b></td></tr></tbody></table></div>`,
+      av: ['O presidente decreta <b>primeiro</b>, e o Congresso avalia <b>depois</b>.', 'A prorrogação é <b>uma só</b>.', 'Preso <b>isolado</b>, sem comunicação, é proibido.'] },
     { t: '🔴 Estado de sítio', ini: 'é a medida mais forte. Por isso, o presidente precisa pedir antes.', h: `
-      <p><b>A grande diferença:</b> no estado de <b>defesa</b>, o presidente decreta e o Congresso avalia <b>depois</b>. No de <b>sítio</b>, o Congresso autoriza <b>antes</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Motivo</th><th>Prazo</th></tr></thead><tbody>
-      <tr><td><b>Comoção</b> grave de repercussão nacional</td><td rowspan="2">Até <b>30 dias</b>, prorro&shy;gável por até 30 de <b>cada vez</b></td></tr>
-      <tr><td>Estado de defesa que <b>não funcionou</b></td></tr>
-      <tr><td><b>Guerra</b> ou ataque armado estrangeiro</td><td><b>Enquanto durar</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-am"><b>Defesa</b>Decreta, e o Congresso avalia <b>depois</b></div><div class="ce-vm"><b>Sítio</b>O Congresso autoriza <b>antes</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Motivo</th><th>Prazo</th></tr></thead><tbody><tr><td><b>Comoção</b> grave de repercussão nacional</td><td rowspan="2">Até <b>30 dias</b>, prorro&shy;gável por até 30 de <b>cada vez</b></td></tr><tr><td>Estado de defesa que <b>não funcionou</b></td></tr><tr><td><b>Guerra</b> ou ataque armado estrangeiro</td><td><b>Enquanto durar</b></td></tr></tbody></table></div>
       <p><b>O Congresso</b> autoriza por <b>maioria absoluta</b> e fica <b>funcionando</b> até o fim.</p>
-      <p><b>Nos dois primeiros motivos, só cabem estas medidas:</b> ficar em certo local, detenção em prédio que não seja de presos comuns, restrição à imprensa e às comunicações, suspensão de reunião, <b>busca em casa</b>, intervenção em empresa de serviço público e requisição de bens.</p>
-      <p><b>Fala de parlamentar</b> na Casa pode ser divulgada, se a <b>Mesa</b> liberar.</p>` },
+      <div class="ce-cx ce-az"><b>Nos dois primeiros motivos, só cabem</b><ul><li>Ficar em certo local</li><li>Detenção em prédio que não seja de presos comuns</li><li>Restrição à imprensa e às comunicações</li><li>Suspensão de reunião</li><li><b>Busca em casa</b></li><li>Intervenção em empresa de serviço público</li><li>Requisição de bens</li></ul></div>`,
+      av: ['Na <b>guerra</b>, dura <b>enquanto durar</b>. Nos outros, até 30 dias de <b>cada vez</b>.', 'Fala de parlamentar na Casa pode ser divulgada, se a <b>Mesa</b> liberar.', 'A lista fechada de medidas vale para os <b>dois primeiros</b> motivos, e não para a guerra.'] },
     { t: '👁️ Controle das medidas', ini: 'poder especial exige fiscalização especial.', h: `
-      <p><b>Durante:</b> a Mesa do Congresso cria uma comissão de <b>5 membros</b> para acompanhar.</p>
-      <p><b>Depois:</b></p>
-      <ul><li>os efeitos <b>acabam</b>;</li><li>quem cometeu abuso <b>responde</b>;</li><li>o presidente <b>presta contas</b> ao Congresso, com o nome de quem foi atingido.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Defesa</th><th>Sítio</th></tr></thead><tbody>
-      <tr><td><b>Congresso</b></td><td>Avalia <b>depois</b></td><td>Autoriza <b>antes</b></td></tr>
-      <tr><td><b>Alcance</b></td><td>Local <b>restrito</b></td><td>Pode ser <b>nacional</b></td></tr>
-      <tr><td><b>Entrar em casa</b></td><td><b>Não</b> previsto</td><td>Previsto</td></tr></tbody></table></div>
-      <p><b>Nos dois casos,</b> a Constituição <b>não</b> pode ser emendada.</p>` },
+      <h4>Durante</h4>
+      <p>A Mesa do Congresso cria uma comissão de <b>5 membros</b> para acompanhar.</p>
+      <h4>Depois</h4>
+      <ul><li>Os efeitos <b>acabam</b>.</li><li>Quem cometeu abuso <b>responde</b>.</li><li>O presidente <b>presta contas</b> ao Congresso, com o nome de quem foi atingido.</li></ul>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Defesa</th><th>Sítio</th></tr></thead><tbody><tr><td><b>Congresso</b></td><td>Avalia <b>depois</b></td><td>Autoriza <b>antes</b></td></tr><tr><td><b>Alcance</b></td><td>Local <b>restrito</b></td><td>Pode ser <b>nacional</b></td></tr><tr><td><b>Entrar em casa</b></td><td><b>Não</b> previsto</td><td>Previsto</td></tr></tbody></table></div>`,
+      av: ['<b>Busca em casa</b> é do estado de <b>sítio</b>, e não do de defesa.', 'Nos dois casos, a Constituição <b>não</b> pode ser emendada.', 'Acabou o estado, acabam os efeitos, mas <b>não a responsabilidade</b> pelos abusos.'] },
     { t: '🎖️ Forças Armadas', ini: 'são três: Marinha, Exército e Aeronáutica.', h: `
       <p><b>Base:</b> <b>hierarquia</b> e <b>disciplina</b>. O chefe máximo é o <b>presidente da República</b>.</p>
       <p><b>Para que servem:</b> defender a <b>Pátria</b> e garantir os Poderes. A pedido de um deles, garantem também a <b>lei e a ordem</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>O militar</th><th>Pode?</th></tr></thead><tbody>
-      <tr><td>Fazer <b>greve</b></td><td><b>Não</b></td></tr>
-      <tr><td>Entrar em <b>sindicato</b></td><td><b>Não</b></td></tr>
-      <tr><td>Filiar-se a <b>partido</b>, na ativa</td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>Punição disciplinar militar:</b> não cabe <i>habeas corpus</i> para discutir se foi <b>justa</b>.</p>
-      <p><b>Serviço militar</b> é obrigatório. Em tempo de <b>paz</b>:</p>
-      <ul><li><b>mulheres</b> e <b>religiosos</b> (eclesiásticos) são isentos;</li><li>quem alega <b>crença</b> ou convicção recebe serviço <b>alternativo</b>.</li></ul>` },
+      <div class="ce-cx ce-vm"><b>O militar não pode</b><ul><li>Fazer <b>greve</b></li><li>Entrar em <b>sindicato</b></li><li>Filiar-se a <b>partido</b>, na ativa</li></ul></div>
+      <h4>Serviço militar em tempo de paz</h4>
+      <div class="ce-cp"><div><b>Isentos</b><b>Mulheres</b> e <b>religiosos</b> (eclesiásticos)</div><div><b>Serviço alternativo</b>Quem alega <b>crença</b> ou convicção</div></div>`,
+      av: ['Partido é proibido ao militar <b>na ativa</b>.', 'Punição disciplinar: não cabe <i>habeas corpus</i> para discutir se foi <b>justa</b>.', 'A isenção de mulheres e religiosos vale em tempo de <b>paz</b>.'] },
     { t: '🚓 Segurança pública', ini: 'cada polícia tem a sua tarefa. A EC 142, de dezembro de 2026, mudou várias regras.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Órgão</th><th>Tarefa</th></tr></thead><tbody>
-      <tr><td><b>Federal</b></td><td>Investiga crimes contra a <b>União</b>, crime organizado e milícias entre estados; cuida de <b>fronteiras</b></td></tr>
-      <tr><td><b>Rodoviária Federal</b></td><td>Patrulha rodovias, <b>ferrovias</b> e <b>hidrovias</b> federais</td></tr>
-      <tr><td><b>Civil</b></td><td><b>Investiga</b> os demais crimes, menos os militares</td></tr>
-      <tr><td><b>Militar</b></td><td><b>Patrulha</b> as ruas</td></tr>
-      <tr><td><b>Penal</b></td><td>Cuida dos <b>presídios</b></td></tr>
-      <tr><td><b>Municipal</b></td><td>Patrulha e faz trabalho <b>comunitário</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Órgão</th><th>Tarefa</th></tr></thead><tbody><tr><td><b>Federal</b></td><td>Investiga crimes contra a <b>União</b>, crime organizado e milícias entre estados; cuida de <b>fronteiras</b></td></tr><tr><td><b>Rodoviária Federal</b></td><td>Patrulha rodovias, <b>ferrovias</b> e <b>hidrovias</b> federais</td></tr><tr><td><b>Civil</b></td><td><b>Investiga</b> os demais crimes, menos os militares</td></tr><tr><td><b>Militar</b></td><td><b>Patrulha</b> as ruas</td></tr><tr><td><b>Penal</b></td><td>Cuida dos <b>presídios</b></td></tr><tr><td><b>Municipal</b></td><td>Patrulha e faz trabalho <b>comunitário</b></td></tr></tbody></table></div>
       <p><b>Bombeiros militares</b> cuidam da <b>defesa civil</b>.</p>
-      <p><b>O que mudou:</b></p>
-      <ul><li>a polícia <b>ferroviária</b> federal saiu da lista;</li><li>entrou a <b>polícia municipal</b>, de natureza <b>civil</b>;</li><li>o <b>SUSP</b>, sistema único que integra os órgãos, foi para a Constituição;</li><li><b>corregedorias</b> e <b>ouvidorias</b> têm autonomia.</li></ul>
-      <p><b>Guarda × polícia municipal:</b> a guarda protege <b>bens e serviços</b> da cidade. A cidade não pode ter os dois órgãos com tarefas <b>repetidas</b>.</p>` }
+      <div class="ce-cx ce-am"><b>🆕 O que mudou</b><ul><li>A polícia <b>ferroviária</b> federal saiu da lista</li><li>Entrou a <b>polícia municipal</b>, de natureza <b>civil</b></li><li>O <b>SUSP</b>, sistema único que integra os órgãos, foi para a Constituição</li><li><b>Corregedorias</b> e <b>ouvidorias</b> têm autonomia</li></ul></div>`,
+      av: ['<b>Militar</b> patrulha. <b>Civil</b> investiga.', 'Quem patrulha as <b>ferrovias</b> agora é a <b>Rodoviária Federal</b>.', 'A <b>guarda</b> protege bens e serviços da cidade. A cidade não pode ter guarda e polícia com tarefas <b>repetidas</b>.'] }
   ],
   bizus: ['Defesa: decreta e depois mostra.', 'Sítio: pede antes.', 'Comissão de cinco acompanha os dois.', 'Militar: sem greve, sem sindicato, sem partido.', 'Civil investiga; militar patrulha.'],
   jogos: [

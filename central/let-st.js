@@ -4,46 +4,37 @@ const LK = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm', CF = 'htt
 centralAdd({
   id: 'let-st', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, arts. 150, § 7º, e 155, § 2º, XII, “b”, e LC 87/1996, arts. 6º a 10, conferidos no Planalto; STF, Tema 201',
+  novo: 1,
   resumo: [
     { t: '🔁 O que é e quem paga', ini: 'em vez de cobrar de cem lojas, o Estado cobra de uma fábrica. A fábrica paga o imposto das lojas também.', h: `
       <p>Na substituição tributária (ST), a lei manda uma pessoa pagar o ICMS de operações <b>de outras</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>Substituto</b></td><td><b>Recolhe</b> o imposto ao Estado</td></tr>
-      <tr><td><b>Substituído</b></td><td>Praticou ou praticará a operação, mas <b>não recolhe</b></td></tr></tbody></table></div>
-      <p><b>Quem pode ser substituto:</b> <b>contribuinte</b> do ICMS ou <b>depositário</b> a qualquer título.</p>
-      <p><b>Quem dispõe:</b></p>
-      <ul><li><b>Lei complementar</b> federal: regras gerais.</li><li><b>Lei estadual</b>: atribui a responsabilidade e define as <b>mercadorias, bens ou serviços</b>.</li></ul>
-      <p>Para cobrar a ST, a <b>entrada</b> da mercadoria no adquirente também conta como fato gerador.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Substituto</b><b>Recolhe</b> o imposto ao Estado</div><div><b>Substituído</b>Praticou ou praticará a operação, mas <b>não recolhe</b></div></div>
+      <h4>Quem dispõe</h4>
+      <div class="ce-cp"><div><b>Lei complementar federal</b>Regras gerais</div><div><b>Lei estadual</b>Atribui a responsabilidade e define as <b>mercadorias, bens ou serviços</b></div></div>`,
+      av: ['O substituto pode ser <b>contribuinte</b> do ICMS ou <b>depositário</b> a qualquer título.', 'Decreto não basta: a responsabilidade vem de <b>lei estadual</b>.', 'Para cobrar a ST, a <b>entrada</b> da mercadoria no adquirente também conta como fato gerador.'] },
     { t: '↔️ As três modalidades', ini: 'depende de quando ocorreu a venda que está sendo paga: antes, agora ou depois.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Imposto de operações</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Para trás</b> (antecedente)</td><td>Que <b>já ocorreram</b></td><td>Laticínio paga pelo produtor de leite</td></tr>
-      <tr><td><b>Concomitante</b></td><td>Que ocorrem <b>ao mesmo tempo</b></td><td>Vendedor paga pelo frete do autônomo</td></tr>
-      <tr><td><b>Para frente</b> (subsequente)</td><td>Que <b>ainda vão ocorrer</b></td><td>Fábrica de bebidas paga pelas lojas</td></tr></tbody></table></div>
-      <p><b>Para trás</b> = pagamento <b>adiado</b> (diferimento).</p>
-      <p><b>Para frente</b> = pagamento <b>antecipado</b>, com fato gerador <b>presumido</b>. Tem base na <b>Constituição</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Imposto de operações</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Para trás</b> (antecedente)</td><td>Que <b>já ocorreram</b></td><td>Laticínio paga pelo produtor de leite</td></tr><tr><td><b>Concomitante</b></td><td>Que ocorrem <b>ao mesmo tempo</b></td><td>Vendedor paga pelo frete do autônomo</td></tr><tr><td><b>Para frente</b> (subsequente)</td><td>Que <b>ainda vão ocorrer</b></td><td>Fábrica de bebidas paga pelas lojas</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Para trás</b>Pagamento <b>adiado</b> (diferimento)</div><div class="ce-az"><b>Para frente</b>Pagamento <b>antecipado</b>, com fato gerador <b>presumido</b></div></div>`,
+      av: ['O nome olha a <b>operação</b>: para trás já ocorreu; para frente ainda vai ocorrer.', '<b>Diferimento</b> é para trás. <b>Antecipação</b> é para frente.', 'A ST para frente tem base na <b>Constituição</b>.'] },
     { t: '📏 Base de cálculo da ST', ini: 'na ST para frente, ninguém sabe ainda o preço final. A lei diz como estimar.', h: `
       <p><b>Antecedente ou concomitante:</b> valor da operação praticada pelo <b>substituído</b>.</p>
-      <p><b>Subsequente = soma de:</b></p>
-      <ol><li>valor da operação <b>própria</b> do substituto (ou do substituído intermediário);</li><li><b>seguro, frete</b> e outros encargos cobrados;</li><li><b>MVA</b>: margem de valor agregado, que inclui o <b>lucro</b>.</li></ol>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se houver…</th><th>A base</th></tr></thead><tbody>
-      <tr><td>Preço final <b>fixado por órgão público</b></td><td><b>É</b> esse preço</td></tr>
-      <tr><td>Preço <b>sugerido</b> pelo fabricante ou importador</td><td>A lei <b>pode</b> adotá-lo</td></tr>
-      <tr><td>Preço final <b>usual</b> no mercado</td><td><b>Pode</b> substituir a soma</td></tr></tbody></table></div>
-      <p>A margem vem de <b>pesquisa de preços</b>, ainda que por <b>amostragem</b>, pela <b>média ponderada</b>. Os critérios devem estar em <b>lei</b>.</p>` },
+      <h4>Subsequente: some</h4>
+      <div class="ce-pa"><div>Valor da operação <b>própria</b> do substituto (ou do substituído intermediário)</div><div><b>Seguro, frete</b> e outros encargos cobrados</div><div><b>MVA</b>: margem de valor agregado, que inclui o <b>lucro</b></div></div>
+      <h4>E se houver preço de referência</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se houver…</th><th>A base</th></tr></thead><tbody><tr><td>Preço final <b>fixado por órgão público</b></td><td><b>É</b> esse preço</td></tr><tr><td>Preço <b>sugerido</b> pelo fabricante ou importador</td><td>A lei <b>pode</b> adotá-lo</td></tr><tr><td>Preço final <b>usual</b> no mercado</td><td><b>Pode</b> substituir a soma</td></tr></tbody></table></div>`,
+      av: ['Preço <b>fixado por órgão público</b>: a base <b>é</b> ele. Preço <b>sugerido</b>: a lei <b>pode</b> adotar.', 'A MVA <b>inclui o lucro</b> das vendas seguintes.', 'A margem vem de <b>pesquisa de preços</b>, ainda que por <b>amostragem</b>, pela <b>média ponderada</b>. Os critérios devem estar em <b>lei</b>.'] },
     { t: '🧾 Quanto recolher', ini: 'calcula-se o imposto da cadeia inteira e desconta-se o que a fábrica já deve pela própria venda.', h: `
-      <p><b>ICMS-ST</b> = (base da ST × alíquota <b>interna do destino</b>) − ICMS da <b>operação própria</b> do substituto.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Exemplo</th><th>Valor</th></tr></thead><tbody>
-      <tr><td>Venda da fábrica, com ICMS próprio de 18%</td><td>1.000 → <b>180</b></td></tr>
-      <tr><td>MVA de 50%: base da ST</td><td>1.000 × 1,5 = <b>1.500</b></td></tr>
-      <tr><td>18% sobre a base da ST</td><td><b>270</b></td></tr>
-      <tr><td>ICMS-ST</td><td>270 − 180 = <b>90</b></td></tr></tbody></table></div>
-      <p>Total recolhido pela fábrica: 180 + 90 = <b>270</b>.</p>` },
+      <div class="ce-cx ce-az"><b>ICMS-ST</b>(base da ST × alíquota <b>interna do destino</b>) − ICMS da <b>operação própria</b> do substituto</div>
+      <h4>Exemplo: venda de 1.000, ICMS de 18% e MVA de 50%</h4>
+      <div class="ce-pa"><div>ICMS próprio: 1.000 × 18% = <b>180</b></div><div>Base da ST: 1.000 × 1,5 = <b>1.500</b></div><div>18% sobre a base da ST: <b>270</b></div><div>ICMS-ST: 270 − 180 = <b>90</b></div></div>
+      <p>Total recolhido pela fábrica: 180 + 90 = <b>270</b>.</p>`,
+      av: ['Não esqueça de <b>subtrair</b> o ICMS próprio. O 270 costuma aparecer como alternativa.', 'O ICMS-ST é <b>90</b>, mas o <b>total</b> recolhido é 270. Veja o que se pede.', 'A alíquota é a <b>interna do destino</b>, e não a interestadual.'] },
     { t: '💸 Restituição e outros Estados', ini: 'se a venda presumida não ocorrer, ou sair mais barata, quem pagou a mais tem direito de receber.', h: `
-      <ul><li><b>Fato gerador não ocorreu:</b> o <b>substituído</b> tem direito à restituição. A Constituição a quer <b>imediata e preferencial</b>.</li>
-      <li><b>Venda por preço menor que o presumido:</b> cabe restituir a <b>diferença</b> (STF, Tema 201).</li></ul>
-      <p><b>Passo a passo:</b> pedido → <b>90 dias</b> sem decisão → o substituído pode <b>se creditar</b> do valor atualizado.</p>
-      <p>Veio depois decisão contrária <b>irrecorrível</b>? <b>15 dias</b> para <b>estornar</b>, com atualização e acréscimos legais.</p>
-      <p><b>ST em operação interestadual:</b> depende de <b>acordo específico</b> entre os Estados interessados.</p>` }
+      <div class="ce-cp"><div class="ce-vm"><b>A venda não ocorreu</b>O <b>substituído</b> tem direito à restituição, <b>imediata e preferencial</b></div><div class="ce-am"><b>Vendeu por menos que o presumido</b>Cabe restituir a <b>diferença</b> (STF, Tema 201)</div></div>
+      <h4>Passo a passo</h4>
+      <div class="ce-fx"><div><b>Pedido</b></div><div><b>90 dias sem decisão</b></div><div class="ce-vd"><b>Pode se creditar</b><span>do valor atualizado</span></div></div>
+      <p>Veio depois decisão contrária <b>irrecorrível</b>? <b>15 dias</b> para <b>estornar</b>, com atualização e acréscimos legais.</p>`,
+      av: ['Quem pede é o <b>substituído</b>, e não a fábrica.', 'Preço menor que o presumido <b>também</b> dá restituição.', 'ST em operação <b>interestadual</b> depende de <b>acordo específico</b> entre os Estados interessados.'] }
   ],
   bizus: ['Substituto recolhe; substituído não.', 'Para trás, adia. Para frente, antecipa.', 'Preço fixado pelo governo? É a base.', 'Imposto da cadeia menos o imposto próprio.', '90 dias sem resposta: credita. Perdeu? 15 dias: estorna.'],
   jogos: [

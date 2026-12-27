@@ -2,45 +2,32 @@
 centralAdd({
   id: 'est-estimacao', revisado: '2026-12-27',
   fontes: 'Propriedades dos estimadores e intervalos de confiança em resumo nosso, conferidos em material de estudo; dados e contas próprios',
+  novo: 1,
   resumo: [
     { t: '📍 Estimador e não viés', ini: 'estimar é usar a amostra para chegar perto de um valor da população, que não conhecemos.', h: `
-      <ul><li><b>Pontual:</b> dá <b>um só valor</b>. Exemplo: a média é 50.</li><li><b>Intervalar:</b> dá uma <b>faixa</b>. Exemplo: de 45 a 55.</li></ul>
+      <div class="ce-cp"><div class="ce-az"><b>Pontual</b><b>Um só valor</b>. Ex.: a média é 50.</div><div class="ce-am"><b>Intervalar</b>Uma <b>faixa</b>. Ex.: de 45 a 55.</div></div>
       <p><b>Estimador</b> é a fórmula; <b>estimativa</b> é o número que ela dá.</p>
-      <p><b>Não viesado:</b> a <b>esperança</b> do estimador é igual ao parâmetro. Na média, ele acerta.</p>
-      <ul><li><b>Média da amostra:</b> é não viesada.</li><li><b>Variância da amostra:</b> é não viesada se dividir por <b>n − 1</b>.</li></ul>
-      <p><b>Dica:</b> em uma soma com pesos, como 0,2 de X₁ mais 0,8 de X₂, o estimador da média é não viesado se os <b>pesos somam 1</b>.</p>` },
+      <div class="ce-cx ce-vd"><b>Não viesado</b>A <b>esperança</b> do estimador é igual ao parâmetro. Na média, ele acerta.</div>`,
+      av: ['A variância da amostra é não viesada se dividir por <b>n − 1</b>.', 'A <b>média</b> da amostra é não viesada.', 'Soma com pesos, como 0,2 de X₁ mais 0,8 de X₂: o estimador da média é não viesado se os <b>pesos somam 1</b>.'] },
     { t: '🏅 Qualidades do estimador', ini: 'há mais de uma forma de estimar. Estas qualidades ajudam a escolher a melhor.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Qualidade</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Eficiência</b></td><td>Entre não viesados, o de <b>menor variância</b></td></tr>
-      <tr><td><b>Consistência</b></td><td>Com amostra <b>maior</b>, chega mais perto do parâmetro</td></tr>
-      <tr><td><b>Suficiência</b></td><td>Usa <b>toda</b> a informação da amostra sobre o parâmetro</td></tr></tbody></table></div>
-      <p><b>Erro quadrático médio = variância + viés²</b></p>
-      <p><b>Exemplo:</b> variância 5 e viés 3. Erro: 5 + 9 = <b>14</b>.</p>
-      <p><b>Dois métodos para criar estimadores:</b></p>
-      <ul><li><b>Máxima verossimilhança:</b> escolhe o valor que torna a amostra observada <b>mais provável</b>.</li><li><b>Momentos:</b> iguala as médias da <b>amostra</b> às da <b>população</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Eficiência</b>Entre não viesados, o de <b>menor variância</b></div><div class="ce-az"><b>Consistência</b>Com amostra <b>maior</b>, chega mais perto do parâmetro</div><div class="ce-az"><b>Suficiência</b>Usa <b>toda</b> a informação da amostra sobre o parâmetro</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Erro quadrático médio = variância + viés²</b>Variância 5 e viés 3. Erro: 5 + 9 = <b>14</b>.</div>
+      <h4>Dois métodos para criar estimadores</h4>
+      <div class="ce-cp"><div><b>Máxima verossimilhança</b>Escolhe o valor que torna a amostra observada <b>mais provável</b></div><div><b>Momentos</b>Iguala as médias da <b>amostra</b> às da <b>população</b></div></div>`,
+      av: ['O viés entra <b>ao quadrado</b>.', '<b>Consistência</b> fala de amostra grande. <b>Eficiência</b>, de variância.', 'Não viesado <b>não</b> quer dizer sempre certo: ele acerta <b>na média</b>.'] },
     { t: '↔️ Intervalo de confiança da média', ini: 'em vez de um só número, damos uma faixa e dizemos quanta confiança temos no método.', h: `
-      <p>Com desvio σ conhecido:</p>
-      <p><b>média da amostra ± z × σ ÷ raiz de n</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Confiança</th><th>z</th></tr></thead><tbody>
-      <tr><td>90%</td><td>1,64</td></tr><tr><td><b>95%</b></td><td><b>1,96</b></td></tr><tr><td>99%</td><td>2,58</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> média 80, σ = 12, n = 36 e z = 1,96. Margem: 1,96 × 2 = 3,92. Intervalo: de <b>76,08 a 83,92</b>.</p>
-      <p><b>O que muda a largura:</b> mais confiança <b>alarga</b>; amostra maior <b>estreita</b>.</p>
-      <p><b>O que 95% quer dizer:</b> repetindo o método muitas vezes, cerca de 95% dos intervalos <b>conterão</b> o parâmetro. O parâmetro é fixo; o que varia é o <b>intervalo</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Com desvio σ conhecido</b><b>média da amostra ± z × σ ÷ raiz de n</b></div>
+      <div class="ce-fx"><div><b>90%</b><span>z = 1,64</span></div><div class="ce-az"><b>95%</b><span>z = <b>1,96</b></span></div><div class="ce-am"><b>99%</b><span>z = 2,58</span></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Média 80, σ = 12, n = 36 e z = 1,96. Margem: 1,96 × 2 = 3,92. Intervalo: de <b>76,08 a 83,92</b>.</div>`,
+      av: ['Mais confiança <b>alarga</b>. Amostra maior <b>estreita</b>.', '95% quer dizer: repetindo o método muitas vezes, cerca de 95% dos <b>intervalos</b> conterão o parâmetro.', 'O parâmetro é <b>fixo</b>. O que varia é o intervalo.'] },
     { t: '📐 Tamanho da amostra', ini: 'antes da pesquisa, dá para calcular quantas pessoas ouvir para ter o erro desejado.', h: `
-      <p><b>Para a média:</b> n = (z × σ ÷ erro)²</p>
-      <p><b>Exemplo:</b> z = 2, σ = 15 e erro 5. Conta: (2 × 15 ÷ 5)² = 6² = <b>36</b>.</p>
-      <p><b>Para a proporção:</b> n = z² × p × (1 − p) ÷ erro²</p>
-      <p><b>Não sabe o p?</b> Use <b>0,5</b>. É o valor que exige a <b>maior</b> amostra, e por isso é seguro.</p>
-      <p><b>Erro pela metade:</b> amostra <b>4 vezes</b> maior.</p>
-      <p><b>Deu número quebrado?</b> Arredonde <b>para cima</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Para a média</b>n = (z × σ ÷ erro)²</div><div class="ce-vd"><b>Para a proporção</b>n = z² × p × (1 − p) ÷ erro²</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>z = 2, σ = 15 e erro 5. Conta: (2 × 15 ÷ 5)² = 6² = <b>36</b>.</div>`,
+      av: ['Não sabe o p? Use <b>0,5</b>: é o valor que exige a <b>maior</b> amostra.', 'Erro pela metade: amostra <b>4 vezes</b> maior.', 'Deu número quebrado? Arredonde <b>para cima</b>.'] },
     { t: '🧪 t de Student e proporção', ini: 'quase nunca conhecemos o desvio da população. Nesse caso, a tabela usada muda.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Desvio da população</th><th>Usa</th></tr></thead><tbody>
-      <tr><td><b>Conhecido</b></td><td><b>z</b>, da normal</td></tr>
-      <tr><td><b>Desconhecido</b>, com dados normais</td><td><b>t</b>, com <b>n − 1</b> graus de liberdade</td></tr></tbody></table></div>
-      <p><b>Conta com t:</b> média ± t × <b>desvio da amostra</b> ÷ raiz de n.</p>
-      <p><b>O t dá intervalo mais largo</b> que o z, para a mesma confiança. Com amostra grande, os dois ficam <b>parecidos</b>.</p>
-      <p><b>Intervalo da proporção:</b> proporção da amostra ± z × raiz de [p × (1 − p) ÷ n].</p>
-      <p>Aqui, p é a proporção <b>da amostra</b>. A conta vale para amostra <b>grande</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Desvio da população</th><th>Usa</th></tr></thead><tbody><tr><td><b>Conhecido</b></td><td><b>z</b>, da normal</td></tr><tr><td><b>Desconhecido</b>, com dados normais</td><td><b>t</b>, com <b>n − 1</b> graus de liberdade</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Conta com t</b>média ± t × <b>desvio da amostra</b> ÷ raiz de n</div><div class="ce-vd"><b>Intervalo da proporção</b>proporção da amostra ± z × raiz de [p × (1 − p) ÷ n]</div></div>`,
+      av: ['O t dá intervalo <b>mais largo</b> que o z. Com amostra grande, ficam <b>parecidos</b>.', 'Graus de liberdade do t: <b>n − 1</b>.', 'No intervalo da proporção, p é a proporção <b>da amostra</b>, e a amostra deve ser <b>grande</b>.'] }
   ],
   bizus: ['Não viesado: na média, acerta.', 'Erro quadrático: variância mais viés ao quadrado.', 'Mais confiança, intervalo mais largo.', 'Não sabe a proporção? Use meio.', 'Desvio desconhecido: t, com n menos 1.'],
   jogos: [

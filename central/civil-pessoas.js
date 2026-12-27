@@ -4,38 +4,35 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm';
 centralAdd({
   id: 'civil-pessoas', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 1º a 21 e 40 a 69, conferidos no Planalto; Súmula 227 do STJ conferida em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '👶 Personalidade e capacidade', ini: 'toda pessoa tem direitos e deveres. Nem toda pessoa pode agir sozinha.', h: `
-      <p><b>Personalidade:</b> começa do <b>nascimento com vida</b>. A lei protege os direitos do <b>nascituro</b> desde a concepção.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Incapacidade</th><th>Quem</th></tr></thead><tbody>
-      <tr><td><b>Absoluta</b></td><td><b>Só</b> os menores de 16 anos</td></tr>
-      <tr><td><b>Relativa</b></td><td>Os que têm entre 16 e 18 anos, os ébrios habituais, os viciados em tóxico, os pródigos e quem <b>não puder exprimir a vontade</b></td></tr></tbody></table></div>
-      <p><b>Pródigo</b> é quem gasta de forma descontrolada e arruína o próprio patrimônio.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Concepção</b><span>A lei protege os direitos do <b>nascituro</b></span></div><div class="ce-vd"><b>Nascimento com vida</b><span>Começa a <b>personalidade</b></span></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Incapacidade</th><th>Quem</th></tr></thead><tbody><tr><td><b>Absoluta</b></td><td><b>Só</b> os menores de 16 anos</td></tr><tr><td><b>Relativa</b></td><td>Os que têm entre 16 e 18 anos, os ébrios habituais, os viciados em tóxico, os pródigos e quem <b>não puder exprimir a vontade</b></td></tr></tbody></table></div>
+      <div class="ce-cx"><b>Pródigo</b>Quem gasta de forma descontrolada e arruína o próprio patrimônio. É <b>relativamente</b> incapaz.</div>`,
+      av: ['<b>Absolutamente</b> incapaz é <b>só</b> o menor de 16 anos.', 'Quem <b>não puder exprimir a vontade</b> é incapaz <b>relativo</b>.', 'A personalidade começa no nascimento <b>com vida</b>, e não na concepção.'] },
     { t: '🎓 Emancipação e fim da pessoa', ini: 'emancipar é tornar o menor capaz antes dos 18 anos.', h: `
-      <p><b>Pelos pais:</b> filho com <b>16 anos completos</b>, por <b>instrumento público</b>. Não precisa de juiz.</p>
-      <p><b>Também emancipam:</b></p>
-      <ul><li><b>casamento</b>;</li><li>emprego público <b>efetivo</b>;</li><li>colação de grau em curso <b>superior</b>;</li><li>negócio ou emprego que dê <b>economia própria</b>, com 16 anos completos.</li></ul>
-      <p><b>Fim da pessoa natural:</b> ocorre com a <b>morte</b>.</p>
-      <p><b>Morte presumida sem ausência:</b> quando a morte era <b>extremamente provável</b>, ou se a pessoa sumiu na guerra e não apareceu até <b>2 anos</b> após o fim dela.</p>
-      <p><b>Comoriência:</b> se não dá para saber quem morreu primeiro, presume-se que morreram <b>juntos</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Pelos pais</b>Filho com <b>16 anos completos</b>, por <b>instrumento público</b>. Não precisa de juiz.</div>
+      <h4>Também emancipam</h4>
+      <ul><li><b>Casamento</b>.</li><li>Emprego público <b>efetivo</b>.</li><li>Colação de grau em curso <b>superior</b>.</li><li>Negócio ou emprego que dê <b>economia própria</b>, com 16 anos completos.</li></ul>
+      <h4>Fim da pessoa natural: a <b>morte</b></h4>
+      <div class="ce-cp"><div><b>Morte presumida sem ausência</b>Morte <b>extremamente provável</b>, ou sumiu na guerra e não apareceu até <b>2 anos</b> após o fim dela</div><div><b>Comoriência</b>Não dá para saber quem morreu primeiro: presume-se que morreram <b>juntos</b></div></div>`,
+      av: ['Emancipação pelos pais <b>dispensa</b> o juiz, mas exige instrumento <b>público</b>.', 'Cargo em <b>comissão</b> não emancipa: a lei fala em emprego <b>efetivo</b>.', 'Comoriência é morte <b>simultânea</b> presumida: um não herda do outro.'] },
     { t: '🪪 Direitos da personalidade', ini: 'são os direitos que protegem a própria pessoa: corpo, nome, imagem e vida privada.', h: `
-      <p><b>Regra:</b> são <b>intransmissíveis</b> e <b>irrenunciáveis</b>, salvo os casos previstos em lei.</p>
-      <ul><li><b>Corpo após a morte:</b> pode ser doado, de forma <b>gratuita</b>, com fim científico ou altruístico. A pessoa pode <b>voltar atrás</b> a qualquer tempo.</li><li><b>Tratamento:</b> ninguém é obrigado a fazer um que traga <b>risco de vida</b>.</li><li><b>Nome:</b> não se usa o de outro em propaganda <b>sem autorização</b>.</li><li><b>Pseudônimo</b> em atividade lícita: tem a <b>mesma proteção</b> do nome.</li><li><b>Imagem:</b> o uso comercial <b>sem autorização</b> pode ser proibido.</li></ul>` },
+      <div class="ce-cx ce-az"><b>Regra</b>São <b>intransmissíveis</b> e <b>irrenunciáveis</b>, salvo os casos previstos em lei.</div>
+      <ul><li><b>Corpo após a morte:</b> pode ser doado, de forma <b>gratuita</b>, com fim científico ou altruístico.</li><li><b>Tratamento:</b> ninguém é obrigado a fazer um que traga <b>risco de vida</b>.</li><li><b>Nome:</b> não se usa o de outro em propaganda <b>sem autorização</b>.</li><li><b>Imagem:</b> o uso comercial <b>sem autorização</b> pode ser proibido.</li></ul>`,
+      av: ['Quem doou o corpo pode <b>voltar atrás</b> a qualquer tempo.', '<b>Pseudônimo</b> em atividade lícita tem a <b>mesma proteção</b> do nome.', 'A doação do corpo é sempre <b>gratuita</b>.'] },
     { t: '🏢 Pessoa jurídica', ini: 'é uma organização que tem direitos e deveres próprios, separados dos de seus membros.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Direito público interno</th><th>Direito privado</th></tr></thead><tbody>
-      <tr><td>União, Estados, DF, Territórios, Municípios e <b>autarquias</b></td><td>Associações, sociedades, fundações, organizações religiosas, <b>partidos políticos</b> e empreendimentos de economia solidária</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Direito público interno</b>União, Estados, DF, Territórios, Municípios e <b>autarquias</b></div><div class="ce-vd"><b>Direito privado</b>Associações, sociedades, fundações, organizações religiosas, <b>partidos políticos</b> e empreendimentos de economia solidária</div></div>
       <p><b>A de direito privado nasce</b> com a <b>inscrição no registro</b>.</p>
-      <ul><li><b>Associação:</b> união de <b>pessoas</b>, sem fim econômico.</li><li><b>Fundação:</b> <b>bens</b> destinados a um fim. Nasce por escritura pública ou testamento.</li></ul>
-      <p><b>Fundação:</b> quem vela por ela é o <b>Ministério Público</b> do Estado onde ela fica.</p>
-      <p><b>Dano moral:</b> a pessoa jurídica <b>pode</b> sofrer (Súmula 227 do STJ).</p>` },
+      <div class="ce-cp"><div><b>Associação</b>União de <b>pessoas</b>, sem fim econômico</div><div><b>Fundação</b><b>Bens</b> destinados a um fim. Nasce por escritura pública ou testamento.</div></div>`,
+      av: ['<b>Partido político</b> é pessoa de direito <b>privado</b>.', 'Quem vela pela fundação é o <b>Ministério Público</b> do Estado onde ela fica.', 'A pessoa jurídica <b>pode</b> sofrer dano moral (Súmula 227 do STJ).'] },
     { t: '🎭 Desconsideração da personalidade', ini: 'em regra, o bem do sócio não paga a dívida da empresa. O abuso abre uma exceção.', h: `
-      <p><b>Requisito:</b> <b>abuso</b> da personalidade. Ele aparece de duas formas:</p>
-      <ul><li><b>Desvio de finalidade:</b> usar a pessoa jurídica para <b>lesar credores</b> e praticar ilícitos.</li><li><b>Confusão patrimonial:</b> na prática, os patrimônios <b>não estão separados</b>.</li></ul>
+      <div class="ce-cx ce-vm"><b>Requisito: abuso da personalidade</b><ul><li><b>Desvio de finalidade</b>: usar a pessoa jurídica para <b>lesar credores</b> e praticar ilícitos</li><li><b>Confusão patrimonial</b>: na prática, os patrimônios <b>não estão separados</b></li></ul></div>
       <p><b>Quem decide:</b> o <b>juiz</b>, a pedido da parte ou do Ministério Público, quando ele atua no processo.</p>
       <p><b>Quem é atingido:</b> o sócio ou administrador que se <b>beneficiou</b> do abuso, direta ou indiretamente.</p>
-      <p><b>Não bastam, sozinhos:</b></p>
-      <ul><li>existir <b>grupo econômico</b>;</li><li><b>mudar ou ampliar</b> a atividade da empresa.</li></ul>
-      <p><b>Desconsideração inversa:</b> a pessoa jurídica responde por obrigação do <b>sócio</b>, com os mesmos requisitos.</p>` }
+      <div class="ce-cx ce-am"><b>Desconsideração inversa</b>A pessoa jurídica responde por obrigação do <b>sócio</b>, com os mesmos requisitos.</div>`,
+      av: ['<b>Grupo econômico</b>, sozinho, <b>não basta</b>.', '<b>Mudar ou ampliar</b> a atividade também não basta.', 'Basta <b>uma</b> das duas formas: desvio <b>ou</b> confusão.'] }
   ],
   bizus: ['Absolutamente incapaz: só o menor de 16.', 'Dos pais, cartório; sem juiz.', 'Personalidade não se vende nem se renuncia.', 'Associação junta gente; fundação junta bens.', 'Sem abuso, o sócio fica de fora.'],
   jogos: [

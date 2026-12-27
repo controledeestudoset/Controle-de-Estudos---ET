@@ -4,55 +4,40 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-legislativo', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 44 a 69 (com a EC 142, de dezembro de 2026), conferidos no Planalto; decisões do STF sobre foro e comissões de inquérito em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏛️ Câmara e Senado', ini: 'o Congresso faz as leis do país. Ele tem duas Casas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Câmara</th><th>Senado</th></tr></thead><tbody>
-      <tr><td><b>Representa</b></td><td>O <b>povo</b></td><td>Os <b>estados</b> e o DF</td></tr>
-      <tr><td><b>Eleição</b></td><td><b>Propor&shy;cional</b></td><td><b>Majo&shy;ritária</b></td></tr>
-      <tr><td><b>Por estado</b></td><td>De <b>8 a 70</b></td><td><b>3</b></td></tr>
-      <tr><td><b>Mandato</b></td><td><b>4 anos</b></td><td><b>8 anos</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Câmara</th><th>Senado</th></tr></thead><tbody><tr><td><b>Representa</b></td><td>O <b>povo</b></td><td>Os <b>estados</b> e o DF</td></tr><tr><td><b>Eleição</b></td><td><b>Propor&shy;cional</b></td><td><b>Majo&shy;ritária</b></td></tr><tr><td><b>Por estado</b></td><td>De <b>8 a 70</b></td><td><b>3</b></td></tr><tr><td><b>Mandato</b></td><td><b>4 anos</b></td><td><b>8 anos</b></td></tr></tbody></table></div>
       <p><b>Senado se renova</b> por <b>1/3</b> e, quatro anos depois, por <b>2/3</b>. Cada senador tem <b>2 suplentes</b>.</p>
-      <p><b>Legislatura:</b> dura <b>4 anos</b>. <b>Sessão legislativa:</b> dura <b>1 ano</b>, de 2 de fevereiro a 17 de julho e de 1º de agosto a 22 de dezembro.</p>
-      <p><b>Para votar</b> é preciso a presença da <b>maioria absoluta</b>. Em regra, aprova-se com a <b>maioria dos votos</b>.</p>
-      <p><b>Sem LDO aprovada, não há recesso</b> no meio do ano.</p>` },
+      <div class="ce-cp"><div><b>Legislatura</b>Dura <b>4 anos</b></div><div><b>Sessão legislativa</b>Dura <b>1 ano</b>: de 2 de fevereiro a 17 de julho e de 1º de agosto a 22 de dezembro</div></div>`,
+      av: ['A Câmara representa o <b>povo</b>. O Senado, os <b>estados</b>.', 'Para votar, é preciso a <b>presença</b> da maioria absoluta. Em regra, aprova-se com a <b>maioria dos votos</b>.', 'Sem <b>LDO</b> aprovada, não há recesso no meio do ano.'] },
     { t: '📋 Quem faz o quê', ini: 'cada Casa tem tarefas só suas, que não passam pela sanção do presidente.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>Congresso</b></td><td><b>Julga</b> as contas do presidente; <b>susta</b> decreto que passou do limite; resolve sobre <b>tratados</b>; autoriza <b>referendo</b> e convoca <b>plebiscito</b></td></tr>
-      <tr><td><b>Câmara</b></td><td><b>Autoriza</b> o processo contra o presidente, por <b>2/3</b>; faz a <b>tomada</b> de contas dele, se atrasar 60 dias</td></tr>
-      <tr><td><b>Senado</b></td><td><b>Julga</b> o presidente e o ministro do STF por crime de <b>responsa&shy;bilidade</b>; aprova <b>autoridades</b>; fixa limites de <b>dívida</b></td></tr></tbody></table></div>
-      <p><b>CPI:</b> pedido de <b>1/3</b> dos membros, <b>fato certo</b> e <b>prazo certo</b>.</p>
-      <ul><li><b>Pode:</b> quebrar sigilo bancário, fiscal e de <b>dados</b> telefônicos, e ouvir testemunha.</li><li><b>Não pode:</b> mandar <b>grampear</b>, prender (salvo flagrante), <b>julgar</b> nem punir.</li></ul>
-      <p><b>Novo (EC 142/2026):</b> o Congresso também pode sustar ato do <b>CNJ</b> e do <b>CNMP</b> que exceda o poder de regulamentar em segurança pública e área penal.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>O que faz</th></tr></thead><tbody><tr><td><b>Congresso</b></td><td><b>Julga</b> as contas do presidente; <b>susta</b> decreto que passou do limite; resolve sobre <b>tratados</b>; autoriza <b>referendo</b> e convoca <b>plebiscito</b></td></tr><tr><td><b>Câmara</b></td><td><b>Autoriza</b> o processo contra o presidente, por <b>2/3</b>; faz a <b>tomada</b> de contas dele, se atrasar 60 dias</td></tr><tr><td><b>Senado</b></td><td><b>Julga</b> o presidente e o ministro do STF por crime de <b>responsa&shy;bilidade</b>; aprova <b>autoridades</b>; fixa limites de <b>dívida</b></td></tr></tbody></table></div>
+      <h4>CPI: pedido de <b>1/3</b> dos membros, <b>fato certo</b> e <b>prazo certo</b></h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Pode</b>Quebrar sigilo bancário, fiscal e de <b>dados</b> telefônicos, e ouvir testemunha</div><div class="ce-vm"><b>Não pode</b>Mandar <b>grampear</b>, prender (salvo flagrante), <b>julgar</b> nem punir</div></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 142/2026</b>O Congresso também pode sustar ato do <b>CNJ</b> e do <b>CNMP</b> que exceda o poder de regulamentar em segurança pública e área penal.</div>`,
+      av: ['O Congresso <b>autoriza</b> referendo e <b>convoca</b> plebiscito.', 'CPI quebra sigilo de <b>dados</b> telefônicos, mas não ouve conversas.', 'Quem <b>julga</b> as contas do presidente é o Congresso; a Câmara só faz a <b>tomada</b> de contas.'] },
     { t: '🛡️ Imunidades e perda do mandato', ini: 'o parlamentar tem proteções para trabalhar sem medo. Mas também pode perder o mandato.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imunidade</th><th>O que protege</th></tr></thead><tbody>
-      <tr><td><b>Material</b></td><td><b>Opiniões, palavras e votos</b> ligados ao mandato</td></tr>
-      <tr><td><b>Formal: prisão</b></td><td>Só em <b>flagrante</b> de crime <b>inafian&shy;çável</b>; a Casa decide em seguida</td></tr>
-      <tr><td><b>Formal: processo</b></td><td>A Casa pode <b>sustar</b> a ação por crime <b>posterior</b> à diplomação</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imunidade</th><th>O que protege</th></tr></thead><tbody><tr><td><b>Material</b></td><td><b>Opiniões, palavras e votos</b> ligados ao mandato</td></tr><tr><td><b>Formal: prisão</b></td><td>Só em <b>flagrante</b> de crime <b>inafian&shy;çável</b>; a Casa decide em seguida</td></tr><tr><td><b>Formal: processo</b></td><td>A Casa pode <b>sustar</b> a ação por crime <b>posterior</b> à diplomação</td></tr></tbody></table></div>
       <p><b>Foro no STF:</b> desde a <b>diplomação</b>, para crime no mandato e <b>ligado a ele</b>.</p>
-      <p><b>Perda do mandato:</b></p>
-      <ul><li>a Casa <b>decide</b> (maioria absoluta): falta de <b>decoro</b>, violar proibição do cargo e <b>condenação criminal</b>;</li><li>a Mesa só <b>declara</b>: faltar a <b>1/3</b> das sessões ordinárias, perder os direitos políticos e decisão da Justiça <b>Eleitoral</b>.</li></ul>
-      <p><b>Não perde</b> quem vira <b>ministro</b> ou <b>secretário</b> de estado.</p>` },
+      <h4>Perda do mandato</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>A Casa decide (maioria absoluta)</b><ul><li>Falta de <b>decoro</b></li><li>Violar proibição do cargo</li><li><b>Condenação criminal</b></li></ul></div><div class="ce-am"><b>A Mesa só declara</b><ul><li>Faltar a <b>1/3</b> das sessões ordinárias</li><li>Perder os direitos políticos</li><li>Decisão da Justiça <b>Eleitoral</b></li></ul></div></div>`,
+      av: ['<b>Não perde</b> quem vira <b>ministro</b> ou <b>secretário</b> de estado.', 'Condenação criminal: a Casa <b>decide</b>. A perda dos direitos políticos: a Mesa <b>declara</b>.', 'A Casa só pode sustar ação por crime <b>posterior</b> à diplomação.'] },
     { t: '📜 Como nasce uma lei', ini: 'o projeto passa pelas duas Casas e depois vai ao presidente.', h: `
-      <p><b>Caminho:</b> iniciativa → Casa iniciadora → Casa revisora → sanção ou veto → promulgação → publicação.</p>
-      <p><b>A revisora:</b></p>
-      <ul><li><b>aprovou:</b> vai ao presidente;</li><li><b>rejeitou:</b> é arquivado;</li><li><b>mudou:</b> volta à iniciadora.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Veto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Prazo</b></td><td><b>15 dias úteis</b>; o silêncio é <b>sanção</b></td></tr>
-      <tr><td><b>Parcial</b></td><td>Artigo, parágrafo, inciso ou alínea <b>inteiros</b></td></tr>
-      <tr><td><b>Derrubar</b></td><td>Sessão <b>conjunta</b>, 30 dias, <b>maioria absoluta</b></td></tr></tbody></table></div>
-      <p><b>Lei ordinária:</b> maioria <b>simples</b>. <b>Lei complementar:</b> maioria <b>absoluta</b>.</p>
-      <p><b>Iniciativa popular:</b> <b>1%</b> do eleitorado, em <b>5 estados</b>, com <b>0,3%</b> em cada. Começa na <b>Câmara</b>.</p>
-      <p><b>Projeto rejeitado</b> só volta no mesmo ano com pedido da <b>maioria absoluta</b> de uma Casa.</p>` },
+      <div class="ce-fx"><div><b>Iniciativa</b></div><div><b>Casa iniciadora</b></div><div><b>Casa revisora</b></div><div class="ce-az"><b>Sanção ou veto</b></div><div><b>Promulgação</b></div><div class="ce-vd"><b>Publicação</b></div></div>
+      <h4>A revisora</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Aprovou</b>Vai ao presidente</div><div class="ce-vm"><b>Rejeitou</b>É arquivado</div><div class="ce-am"><b>Mudou</b>Volta à iniciadora</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Veto</th><th>Regra</th></tr></thead><tbody><tr><td><b>Prazo</b></td><td><b>15 dias úteis</b>; o silêncio é <b>sanção</b></td></tr><tr><td><b>Parcial</b></td><td>Artigo, parágrafo, inciso ou alínea <b>inteiros</b></td></tr><tr><td><b>Derrubar</b></td><td>Sessão <b>conjunta</b>, 30 dias, <b>maioria absoluta</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Lei ordinária</b>Maioria <b>simples</b></div><div><b>Lei complementar</b>Maioria <b>absoluta</b></div></div>
+      <p><b>Iniciativa popular:</b> <b>1%</b> do eleitorado, em <b>5 estados</b>, com <b>0,3%</b> em cada. Começa na <b>Câmara</b>.</p>`,
+      av: ['O <b>silêncio</b> do presidente é <b>sanção</b>.', 'O veto parcial não atinge <b>palavra</b> solta: só artigo, parágrafo, inciso ou alínea <b>inteiros</b>.', 'Projeto <b>rejeitado</b> só volta no mesmo ano com pedido da <b>maioria absoluta</b> de uma Casa.'] },
     { t: '⚡ Emenda e medida provisória', ini: 'mudar a Constituição é difícil de propósito. Já a medida provisória é rápida, mas dura pouco.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Emenda</th><th>Medida provisória</th></tr></thead><tbody>
-      <tr><td><b>Quem propõe</b></td><td><b>1/3</b> de uma Casa, presidente ou mais da metade das <b>assem&shy;bleias</b></td><td>Só o <b>presidente</b></td></tr>
-      <tr><td><b>Votação</b></td><td><b>2 turnos</b> em cada Casa, <b>3/5</b></td><td>Maioria simples</td></tr>
-      <tr><td><b>Sanção</b></td><td><b>Não</b> tem</td><td>Só se o texto <b>mudar</b></td></tr></tbody></table></div>
-      <p><b>Cláusulas pétreas:</b> forma <b>federativa</b>, <b>voto</b> direto, secreto, universal e periódico, <b>separação</b> dos Poderes e direitos <b>individuais</b>.</p>
-      <p><b>Não se emenda</b> durante intervenção <b>federal</b>, estado de defesa ou de sítio.</p>
-      <p><b>Medida provisória:</b></p>
-      <ul><li>vale <b>60 dias</b>, mais <b>60</b>; não conta o recesso;</li><li>tranca a pauta depois de <b>45 dias</b>;</li><li>começa na <b>Câmara</b>;</li><li>rejeitada ou vencida, <b>não volta</b> na mesma sessão legislativa.</li></ul>
-      <p><b>Não cabe em:</b> direito <b>penal</b>, processual, <b>eleitoral</b>, nacionalidade, orçamento (salvo crédito extraordinário) e matéria de lei <b>complementar</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Emenda</th><th>Medida provisória</th></tr></thead><tbody><tr><td><b>Quem propõe</b></td><td><b>1/3</b> de uma Casa, presidente ou mais da metade das <b>assem&shy;bleias</b></td><td>Só o <b>presidente</b></td></tr><tr><td><b>Votação</b></td><td><b>2 turnos</b> em cada Casa, <b>3/5</b></td><td>Maioria simples</td></tr><tr><td><b>Sanção</b></td><td><b>Não</b> tem</td><td>Só se o texto <b>mudar</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-vm"><b>🔒 Cláusulas pétreas</b><ul><li>Forma <b>federativa</b></li><li><b>Voto</b> direto, secreto, universal e periódico</li><li><b>Separação</b> dos Poderes</li><li>Direitos <b>individuais</b></li></ul></div>
+      <h4>Medida provisória</h4>
+      <ul><li>Vale <b>60 dias</b>, mais <b>60</b>; não conta o recesso.</li><li>Tranca a pauta depois de <b>45 dias</b>.</li><li>Começa na <b>Câmara</b>.</li><li>Rejeitada ou vencida, <b>não volta</b> na mesma sessão legislativa.</li></ul>
+      <p><b>Não cabe em:</b> direito <b>penal</b>, processual, <b>eleitoral</b>, nacionalidade, orçamento (salvo crédito extraordinário) e matéria de lei <b>complementar</b>.</p>`,
+      av: ['<b>Emenda não tem sanção</b> nem veto.', '<b>Não se emenda</b> durante intervenção <b>federal</b>, estado de defesa ou de sítio.', 'Medida provisória pode abrir crédito <b>extraordinário</b>.'] }
   ],
   bizus: ['Câmara é o povo; Senado são os estados.', 'Câmara autoriza; Senado julga.', 'Decoro: a Casa decide. Faltas: a Mesa declara.', 'O silêncio do presidente é sanção.', 'Emenda: 2 turnos e 3/5, sem sanção.'],
   jogos: [

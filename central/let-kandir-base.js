@@ -4,46 +4,36 @@ const LK = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp87.htm', SJ = 'htt
 centralAdd({
   id: 'let-kandir-base', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'LC 87/1996, arts. 12 a 25 e 33, com as LC 102/2000, 171/2019, 190/2022, 204/2023 e 227/2026 (conferida no Planalto); Súmula 457 do STJ',
+  novo: 1,
   resumo: [
     { t: '🧮 O que entra na base', ini: 'a base é o valor sobre o qual o imposto é calculado. No ICMS, ela inclui o próprio imposto e quase tudo o que se cobra do comprador.', h: `
-      <p><b>Regra:</b> na saída de mercadoria, a base é o <b>valor da operação</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entra</th><th>Não entra</th></tr></thead><tbody>
-      <tr><td>O <b>próprio ICMS</b> (“por dentro”)</td><td>Desconto <b>incondicional</b></td></tr>
-      <tr><td>Desconto <b>sob condição</b></td><td><b>IPI</b>, se cumpridos os 3 requisitos</td></tr>
-      <tr><td><b>Seguro, juros</b> e outros valores cobrados</td><td></td></tr>
-      <tr><td><b>Frete</b> feito pelo remetente ou por sua conta e ordem, cobrado em separado</td><td></td></tr>
-      <tr><td><b>Imposto Seletivo</b>, a partir de 1º/1/2027</td><td></td></tr></tbody></table></div>
-      <p><b>IPI fora da base, tudo junto:</b> operação <b>entre contribuintes</b> + produto para <b>industrializar ou comercializar</b> + fato gerador dos <b>dois</b> impostos.</p>
-      <p><b>Conta por dentro:</b> valor sem ICMS ÷ (1 − alíquota). Ex.: 820 ÷ 0,82 = 1.000. ICMS de 18%: <b>180</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Regra</b>Na saída de mercadoria, a base é o <b>valor da operação</b>.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Entra</b><ul><li>O <b>próprio ICMS</b> (“por dentro”)</li><li>Desconto <b>sob condição</b></li><li><b>Seguro, juros</b> e outros valores cobrados</li><li><b>Frete</b> feito pelo remetente ou por sua conta e ordem, cobrado em separado</li><li><b>Imposto Seletivo</b>, a partir de 1º/1/2027</li></ul></div><div class="ce-vd"><b>Não entra</b><ul><li>Desconto <b>incondicional</b></li><li><b>IPI</b>, se cumpridos os 3 requisitos</li></ul></div></div>
+      <p><b>Os 3 requisitos do IPI, juntos:</b> operação <b>entre contribuintes</b>, produto para <b>industrializar ou comercializar</b> e fato gerador dos <b>dois</b> impostos.</p>
+      <div class="ce-cx ce-az"><b>🧮 Conta por dentro: valor sem ICMS ÷ (1 − alíquota)</b>820 ÷ 0,82 = <b>1.000</b>. ICMS de 18%: <b>180</b>.</div>`,
+      av: ['Desconto <b>sob condição</b> entra. <b>Incondicional</b> não entra.', 'Na conta por dentro, <b>divide-se</b>. Aplicar 18% sobre 820 está errado.', 'Venda a <b>consumidor final</b>: o IPI <b>entra</b> na base.'] },
     { t: '🚢 Importação e valor duvidoso', ini: 'na importação, somam-se a mercadoria e o que se paga para ela entrar no país. E, se o valor declarado não merecer fé, o Fisco pode arbitrar.', h: `
-      <p><b>Importação = soma de:</b></p>
-      <ul><li>valor da mercadoria nos <b>documentos de importação</b>;</li><li>imposto de importação (<b>II</b>);</li><li><b>IPI</b>;</li><li><b>IOF-câmbio</b>;</li><li>outros impostos, taxas, contribuições e <b>despesas aduaneiras</b>;</li><li>o <b>próprio ICMS</b>.</li></ul>
-      <p><b>Câmbio:</b> usa-se a <b>mesma taxa do II</b>. Se o dólar mudar até o pagamento, <b>nada</b> é acrescido ou devolvido.</p>
-      <p><b>Arbitramento:</b> cabe quando declarações ou documentos forem <b>omissos</b> ou <b>não merecerem fé</b>. Exige <b>processo regular</b> e admite <b>contestação</b>.</p>` },
+      <h4>Importação: some tudo</h4>
+      <ul><li>Valor da mercadoria nos <b>documentos de importação</b>.</li><li>Imposto de importação (<b>II</b>), <b>IPI</b> e <b>IOF-câmbio</b>.</li><li>Outros impostos, taxas, contribuições e <b>despesas aduaneiras</b>.</li><li>O <b>próprio ICMS</b>.</li></ul>
+      <p><b>Câmbio:</b> usa-se a <b>mesma taxa do II</b>.</p>
+      <div class="ce-cx ce-am"><b>Arbitramento</b>Cabe quando declarações ou documentos forem <b>omissos</b> ou <b>não merecerem fé</b>. Exige <b>processo regular</b> e admite <b>contestação</b>.</div>`,
+      av: ['Se o dólar mudar até o pagamento, <b>nada</b> é acrescido ou devolvido.', 'Na importação, o <b>IPI entra</b> na base.', 'Arbitrar <b>não</b> é punição: exige motivo, processo e direito de contestar.'] },
     { t: '✅ O que dá crédito', ini: 'crédito é o ICMS da compra, que você desconta do ICMS da venda. Mas nem toda compra dá crédito.', h: `
       <p><b>Não cumulatividade:</b> compensa-se o devido em cada operação com o <b>cobrado nas anteriores</b>, pelo <b>mesmo ou por outro Estado</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entrada</th><th>Dá crédito?</th></tr></thead><tbody>
-      <tr><td>Mercadoria para revenda tributada</td><td><b>Sim</b></td></tr>
-      <tr><td>Insumo de produto <b>exportado</b></td><td><b>Sim</b></td></tr>
-      <tr><td>Compra <b>isenta</b> ou não tributada</td><td><b>Não</b></td></tr>
-      <tr><td>Item <b>alheio</b> à atividade</td><td><b>Não</b></td></tr>
-      <tr><td>Saída seguinte isenta ou não tributada, no país</td><td><b>Não</b>, em regra</td></tr>
-      <tr><td>Material de <b>uso ou consumo</b></td><td>Só a partir de <b>1º/1/2033</b></td></tr>
-      <tr><td>Energia usada na <b>indústria</b></td><td><b>Sim</b></td></tr></tbody></table></div>
-      <p><b>Veículo de transporte pessoal:</b> presume-se alheio à atividade, <b>salvo prova em contrário</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entrada</th><th>Dá crédito?</th></tr></thead><tbody><tr><td>Mercadoria para revenda tributada</td><td><b>Sim</b></td></tr><tr><td>Insumo de produto <b>exportado</b></td><td><b>Sim</b></td></tr><tr><td>Compra <b>isenta</b> ou não tributada</td><td><b>Não</b></td></tr><tr><td>Item <b>alheio</b> à atividade</td><td><b>Não</b></td></tr><tr><td>Saída seguinte isenta ou não tributada, no país</td><td><b>Não</b>, em regra</td></tr><tr><td>Material de <b>uso ou consumo</b></td><td>Só a partir de <b>1º/1/2033</b></td></tr><tr><td>Energia usada na <b>indústria</b></td><td><b>Sim</b></td></tr></tbody></table></div>
+      <p><b>Veículo de transporte pessoal:</b> presume-se alheio à atividade, <b>salvo prova em contrário</b>.</p>`,
+      av: ['Insumo de produto <b>exportado</b> dá crédito, embora a saída não pague.', 'Material de <b>uso ou consumo</b> só dá crédito a partir de <b>1º/1/2033</b>.', 'A presunção sobre o veículo é <b>relativa</b>: cabe prova.'] },
     { t: '🏭 Crédito do ativo permanente', ini: 'a máquina comprada para a empresa dá crédito, mas aos poucos: em 48 parcelas mensais.', h: `
-      <ul><li>Apropriação de <b>1/48 por mês</b>.</li><li>A primeira parcela é a do <b>mês da entrada</b> do bem.</li>
-      <li>Só vale a proporção das <b>saídas tributadas</b>. A <b>exportação conta como tributada</b>.</li>
-      <li><b>Vendeu o bem antes de 4 anos?</b> Perde as parcelas que <b>faltam</b>, a partir da venda.</li>
-      <li>No fim do <b>48º mês</b>, o saldo que sobrar é <b>cancelado</b>.</li></ul>
-      <p><b>Conta:</b> crédito total 9.600 → 9.600 ÷ 48 = 200 por mês. Com 75% de saídas tributadas: <b>150</b>.</p>` },
+      <div class="ce-pa"><div>Apropria-se <b>1/48 por mês</b></div><div>A primeira parcela é a do <b>mês da entrada</b> do bem</div><div>Só vale a proporção das <b>saídas tributadas</b></div><div>No fim do <b>48º mês</b>, o saldo que sobrar é <b>cancelado</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: crédito total de 9.600</b><ul><li>9.600 ÷ 48 = <b>200</b> por mês</li><li>Com 75% de saídas tributadas: <b>150</b></li></ul></div>`,
+      av: ['<b>Exportação conta como tributada</b> na proporção.', 'Vendeu o bem antes de 4 anos? Perde as parcelas que <b>faltam</b>, a partir da venda.', 'A 1ª parcela é no mês da <b>entrada</b>, e não no seguinte.'] },
     { t: '↩️ Estorno e apuração', ini: 'se a mercadoria não gerar uma venda tributada, o crédito volta para trás. No fim do período, compara-se débito com crédito.', h: `
-      <p><b>Estorna-se o crédito</b> quando a mercadoria:</p>
-      <ul><li>sair <b>isenta ou não tributada</b>, sem que isso fosse previsível na entrada;</li><li>virar produto com saída isenta ou não tributada;</li><li>for usada em fim <b>alheio</b> à atividade;</li><li><b>perecer, deteriorar-se ou se extraviar</b>.</li></ul>
-      <p><b>Exportação:</b> <b>não</b> se estorna.</p>
-      <p><b>Fim do período:</b> débito maior → <b>paga</b> a diferença. Crédito maior → <b>passa</b> ao período seguinte.</p>
-      <p><b>Lojas do mesmo dono, no mesmo Estado:</b> apuram em separado e <b>compensam</b> os saldos entre si.</p>
-      <p><b>Prazo para usar o crédito:</b> <b>5 anos</b> da emissão do documento. É preciso documento <b>idôneo</b>.</p>` }
+      <h4>Estorna-se o crédito quando a mercadoria</h4>
+      <ul><li>Sair <b>isenta ou não tributada</b>, sem que isso fosse previsível na entrada.</li><li>Virar produto com saída isenta ou não tributada.</li><li>For usada em fim <b>alheio</b> à atividade.</li><li><b>Perecer, deteriorar-se ou se extraviar</b>.</li></ul>
+      <h4>Fim do período</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Débito maior</b><b>Paga</b> a diferença</div><div class="ce-vd"><b>Crédito maior</b><b>Passa</b> ao período seguinte</div></div>
+      <p><b>Lojas do mesmo dono, no mesmo Estado:</b> apuram em separado e <b>compensam</b> os saldos entre si.</p>`,
+      av: ['Na <b>exportação</b>, <b>não</b> se estorna.', 'Mercadoria <b>furtada ou estragada</b> exige estorno.', 'O prazo para usar o crédito é de <b>5 anos</b> da emissão do documento, que precisa ser <b>idôneo</b>.'] }
   ],
   bizus: ['Desconto com condição entra; sem condição, sai.', 'Importou? Some tudo, até o próprio ICMS.', 'Uso e consumo: só em 2033.', 'Ativo permanente: 48 meses.', 'Perdeu a mercadoria, estorna o crédito.'],
   jogos: [

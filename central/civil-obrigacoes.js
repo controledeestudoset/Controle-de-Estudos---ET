@@ -4,50 +4,33 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm';
 centralAdd({
   id: 'civil-obrigacoes', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 233 a 388, conferidos no Planalto; situações próprias',
+  novo: 1,
   resumo: [
     { t: '📦 Tipos de obrigação', ini: 'na obrigação, uma pessoa deve algo a outra: dar, fazer ou não fazer.', h: `
-      <p><b>Dar coisa certa</b> (este carro). Se ela se perder antes da entrega:</p>
-      <ul><li><b>sem culpa</b> do devedor: a obrigação <b>se resolve</b>;</li><li><b>com culpa</b>: ele paga o <b>equivalente</b> mais perdas e danos.</li></ul>
-      <p><b>Dar coisa incerta</b> (dez sacas de café): indica ao menos o <b>gênero e a quantidade</b>.</p>
-      <ul><li>Antes da escolha, o devedor <b>não pode alegar perda</b>, nem por força maior.</li></ul>
-      <p><b>Alternativa:</b> entregar uma coisa <b>ou</b> outra.</p>
-      <p><b>Quem escolhe?</b> Na incerta e na alternativa, em regra, o <b>devedor</b>.</p>
-      <p><b>Fazer, em caso urgente:</b> o credor pode mandar executar o serviço <b>sem autorização do juiz</b> e cobrar depois.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Dar coisa certa</b><b>Este</b> carro</div><div class="ce-am"><b>Dar coisa incerta</b><b>Dez sacas de café</b>: ao menos <b>gênero e quantidade</b></div><div class="ce-vd"><b>Alternativa</b>Uma coisa <b>ou</b> outra</div></div>
+      <h4>A coisa certa se perdeu antes da entrega</h4>
+      <div class="ce-cp"><div><b>Sem culpa do devedor</b>A obrigação <b>se resolve</b></div><div class="ce-vm"><b>Com culpa</b>Paga o <b>equivalente</b> mais perdas e danos</div></div>
+      <p><b>Fazer, em caso urgente:</b> o credor pode mandar executar o serviço <b>sem autorização do juiz</b> e cobrar depois.</p>`,
+      av: ['Na incerta e na alternativa, quem escolhe, em regra, é o <b>devedor</b>.', 'Na coisa incerta, antes da escolha, o devedor <b>não pode alegar perda</b>, nem por força maior.', 'Mandar executar sem juiz só em caso <b>urgente</b>.'] },
     { t: '👥 Solidária e indivisível', ini: 'quando há vários devedores, é preciso saber quanto cobrar de cada um.', h: `
-      <p><b>Solidariedade:</b> cada devedor responde pela <b>dívida toda</b>. Ela <b>não se presume</b>: vem da <b>lei</b> ou da <b>vontade</b> das partes.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Solidária</b>Cada devedor responde pela <b>dívida toda</b>, por força da <b>lei</b> ou da <b>vontade</b></div><div class="ce-am"><b>Indivisível</b>Cada um responde por tudo porque a <b>coisa não se divide</b>. Ex.: um cavalo.</div></div>
       <ul><li>O credor cobra de <b>um, de alguns ou de todos</b>.</li><li>Quem paga tudo cobra dos outros a <b>parte de cada um</b>.</li></ul>
-      <p><b>Indivisível:</b> cada um responde pela dívida toda porque a <b>coisa não se divide</b>. Ex.: um cavalo.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Virou perdas e danos</th><th>O que acontece</th></tr></thead><tbody>
-      <tr><td><b>Indivisível</b></td><td><b>Deixa</b> de ser indivisível</td></tr>
-      <tr><td><b>Solidária entre credores</b></td><td>A solidariedade <b>continua</b></td></tr></tbody></table></div>` },
+      <h4>Virou perdas e danos</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Indivisível</b><b>Deixa</b> de ser indivisível</div><div class="ce-vd"><b>Solidária entre credores</b>A solidariedade <b>continua</b></div></div>`,
+      av: ['A solidariedade <b>não se presume</b>: vem da <b>lei</b> ou da <b>vontade</b>.', 'Virou dinheiro, a <b>indivisível</b> se divide. A solidariedade <b>permanece</b>.', 'Quem pagou tudo cobra só a <b>parte</b> de cada um.'] },
     { t: '🔄 Cessão e assunção', ini: 'o crédito pode mudar de dono, e a dívida também. As regras são diferentes.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Cessão de crédito</th><th>Assunção de dívida</th></tr></thead><tbody>
-      <tr><td><b>Muda</b></td><td>O <b>credor</b></td><td>O <b>devedor</b></td></tr>
-      <tr><td><b>A outra parte</b></td><td>O devedor precisa ser <b>notificado</b></td><td>O credor precisa <b>consentir</b> de forma expressa</td></tr>
-      <tr><td><b>Silêncio</b></td><td>Não substitui a notificação</td><td>Vale como <b>recusa</b></td></tr></tbody></table></div>
-      <p><b>Devedor não sabia da cessão?</b> Se pagou ao credor antigo, está <b>livre</b>.</p>
-      <p><b>Quem cede por preço</b> responde pela <b>existência</b> do crédito. Não responde pela <b>solvência</b> do devedor, salvo se combinado.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Cessão de crédito</th><th>Assunção de dívida</th></tr></thead><tbody><tr><td><b>Muda</b></td><td>O <b>credor</b></td><td>O <b>devedor</b></td></tr><tr><td><b>A outra parte</b></td><td>O devedor precisa ser <b>notificado</b></td><td>O credor precisa <b>consentir</b> de forma expressa</td></tr><tr><td><b>Silêncio</b></td><td>Não substitui a notificação</td><td>Vale como <b>recusa</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>O devedor não sabia da cessão?</b>Se pagou ao credor antigo, está <b>livre</b>.</div>`,
+      av: ['Na <b>cessão</b>, o devedor é só <b>notificado</b>. Na <b>assunção</b>, o credor precisa <b>consentir</b>.', 'Silêncio do credor na assunção é <b>recusa</b>.', 'Quem cede por preço responde pela <b>existência</b> do crédito, e não pela <b>solvência</b>, salvo se combinado.'] },
     { t: '💵 Pagamento', ini: 'pagar é cumprir a obrigação. Importa quem paga, a quem, onde e como se prova.', h: `
-      <p><b>Lugar:</b> em regra, o domicílio do <b>devedor</b>.</p>
-      <p><b>Coisa diferente:</b> o credor não é obrigado a aceitar, <b>nem se valer mais</b>.</p>
-      <p><b>Credor putativo</b> é quem parece ser o credor, mas não é. O pagamento feito a ele de <b>boa-fé</b> vale.</p>
-      <p><b>Terceiro não interessado</b> que paga em <b>nome próprio</b>: tem <b>reembolso</b>, mas não assume os direitos do credor.</p>
-      <p><b>Presunções:</b></p>
-      <ul><li>quitou a <b>última</b> parcela: presumem-se pagas as anteriores;</li><li>quitou o <b>capital</b> sem ressalva: presumem-se pagos os juros.</li></ul>
-      <p>As duas admitem <b>prova em contrário</b>.</p>` },
+      <div class="ce-cp"><div><b>Lugar</b>Em regra, o domicílio do <b>devedor</b></div><div><b>Coisa diferente</b>O credor não é obrigado a aceitar, <b>nem se valer mais</b></div><div><b>Credor putativo</b>Parece ser o credor, mas não é. Pago de <b>boa-fé</b>, vale.</div><div><b>Terceiro não interessado</b>Pagou em <b>nome próprio</b>: tem <b>reembolso</b>, mas não assume os direitos do credor</div></div>
+      <h4>Presunções</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Quitou a última parcela</b>Presumem-se pagas as <b>anteriores</b></div><div class="ce-vd"><b>Quitou o capital sem ressalva</b>Presumem-se pagos os <b>juros</b></div></div>`,
+      av: ['As duas presunções admitem <b>prova em contrário</b>.', 'O lugar é o domicílio do <b>devedor</b>, e não o do credor.', 'Oferecer coisa <b>mais valiosa</b> não obriga o credor.'] },
     { t: '✅ Outras formas de extinção', ini: 'a dívida também pode acabar sem o pagamento comum.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>O que acontece</th></tr></thead><tbody>
-      <tr><td><b>Consignação</b></td><td>O devedor <b>deposita</b> a coisa, em juízo ou em banco</td></tr>
-      <tr><td><b>Sub-rogação</b></td><td>Quem paga <b>assume o lugar</b> do credor</td></tr>
-      <tr><td><b>Imputação</b></td><td>Indica <b>qual dívida</b> está sendo paga</td></tr>
-      <tr><td><b>Dação</b></td><td>O credor <b>aceita</b> coisa diferente</td></tr>
-      <tr><td><b>Novação</b></td><td>Uma dívida <b>nova</b> substitui a antiga</td></tr>
-      <tr><td><b>Compensação</b></td><td>Os dois se devem, e as dívidas <b>se abatem</b></td></tr>
-      <tr><td><b>Confusão</b></td><td>Credor e devedor viram a <b>mesma pessoa</b></td></tr>
-      <tr><td><b>Remissão</b></td><td>O credor <b>perdoa</b>, e o devedor aceita</td></tr></tbody></table></div>
-      <p><b>Compensação:</b> as dívidas devem ser <b>líquidas, vencidas e de coisas fungíveis</b>.</p>
-      <p><b>Novação:</b> exige a <b>intenção de novar</b>. Em regra, acaba com as garantias da dívida antiga.</p>
-      <p><b>Capital e juros:</b> o pagamento cobre primeiro os <b>juros vencidos</b>, salvo se combinado o contrário.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>O que acontece</th></tr></thead><tbody><tr><td><b>Consignação</b></td><td>O devedor <b>deposita</b> a coisa, em juízo ou em banco</td></tr><tr><td><b>Sub-rogação</b></td><td>Quem paga <b>assume o lugar</b> do credor</td></tr><tr><td><b>Imputação</b></td><td>Indica <b>qual dívida</b> está sendo paga</td></tr><tr><td><b>Dação</b></td><td>O credor <b>aceita</b> coisa diferente</td></tr><tr><td><b>Novação</b></td><td>Uma dívida <b>nova</b> substitui a antiga</td></tr><tr><td><b>Compensação</b></td><td>Os dois se devem, e as dívidas <b>se abatem</b></td></tr><tr><td><b>Confusão</b></td><td>Credor e devedor viram a <b>mesma pessoa</b></td></tr><tr><td><b>Remissão</b></td><td>O credor <b>perdoa</b>, e o devedor aceita</td></tr></tbody></table></div>
+      <p><b>Capital e juros:</b> o pagamento cobre primeiro os <b>juros vencidos</b>, salvo se combinado o contrário.</p>`,
+      av: ['<b>Compensação:</b> dívidas <b>líquidas, vencidas e de coisas fungíveis</b>.', '<b>Novação</b> exige a <b>intenção de novar</b> e, em regra, acaba com as garantias da dívida antiga.', '<b>Confusão</b> é virar a mesma pessoa. <b>Compensação</b> são duas pessoas que se devem.'] }
   ],
   bizus: ['Sem culpa, resolve; com culpa, indeniza.', 'Solidariedade não se presume.', 'Crédito, notifica; dívida, consente.', 'Paga-se na casa do devedor.', 'Dação troca a coisa; novação troca a dívida.'],
   jogos: [

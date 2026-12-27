@@ -4,40 +4,40 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'let-constituicao', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, art. 155, II e § 2º · ADCT, arts. 128 e 129, incluídos pela EC 132/2023',
+  novo: 1,
   resumo: [
     { t: '🚚 O que o ICMS alcança', ini: 'é o imposto do Estado que aparece quando uma mercadoria circula, quando alguém é transportado de uma cidade a outra e no telefone ou na internet.', h: `
       <p>Imposto dos <b>Estados e do DF</b> sobre:</p>
-      <ul><li>circulação de <b>mercadorias</b>;</li><li>transporte <b>interestadual</b> e <b>intermunicipal</b>;</li><li><b>comunicação</b>.</li></ul>
-      <p><b>Incide também:</b></p>
-      <ul><li>na <b>importação</b>, por pessoa física ou jurídica, <b>mesmo sem ser contribuinte habitual</b> e para <b>qualquer finalidade</b>. Cabe ao Estado do <b>destinatário</b>;</li>
-      <li>no <b>valor total</b>, quando a mercadoria vem com serviço <b>fora</b> da competência dos Municípios.</li></ul>
-      <p><b>Fica fora:</b> transporte dentro do mesmo Município. Ali o imposto é o ISS.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Mercadorias</b>A <b>circulação</b> delas</div><div class="ce-az"><b>Transporte</b><b>Interestadual</b> e <b>intermunicipal</b></div><div class="ce-az"><b>Comunicação</b>A prestação do serviço</div></div>
+      <h4>Incide também</h4>
+      <ul><li>Na <b>importação</b>, por pessoa física ou jurídica, <b>mesmo sem ser contribuinte habitual</b> e para <b>qualquer finalidade</b>. Cabe ao Estado do <b>destinatário</b>.</li><li>No <b>valor total</b>, quando a mercadoria vem com serviço <b>fora</b> da competência dos Municípios.</li></ul>`,
+      av: ['Transporte <b>dentro do mesmo Município</b> fica fora: ali o imposto é o ISS.', 'Pessoa física que importa para <b>uso próprio</b> também paga.', 'Na importação, o imposto é do Estado do <b>destinatário</b>.'] },
     { t: '🔄 Não cumulatividade', ini: 'para não cobrar imposto sobre imposto, a empresa desconta o que já foi cobrado na etapa anterior e paga só a diferença.', h: `
       <p>Compensa-se o devido em cada operação com o <b>montante cobrado nas anteriores</b>, pelo <b>mesmo ou outro Estado</b> ou pelo DF.</p>
-      <p><b>Exemplo:</b> compra com ICMS de R$ 180 e venda com ICMS de R$ 270. A pagar: 270 − 180 = <b>R$ 90</b>.</p>
-      <p><b>Isenção ou não incidência</b>, salvo se a legislação disser o contrário:</p>
-      <ul><li><b>não gera crédito</b> para a operação <b>seguinte</b>;</li><li><b>anula</b> o crédito das operações <b>anteriores</b>.</li></ul>
-      <p><b>Exportação é diferente:</b> não paga o imposto e <b>mantém</b> o crédito.</p>` },
+      <div class="ce-fx"><div><b>Compra</b><span>ICMS de R$ 180</span></div><div><b>Venda</b><span>ICMS de R$ 270</span></div><div class="ce-az"><b>A pagar</b><span>270 − 180 = <b>R$ 90</b></span></div></div>
+      <div class="ce-cx ce-vm"><b>Isenção ou não incidência, salvo se a legislação disser o contrário</b><ul><li><b>Não gera crédito</b> para a operação <b>seguinte</b></li><li><b>Anula</b> o crédito das operações <b>anteriores</b></li></ul></div>`,
+      av: ['<b>Exportação é diferente:</b> não paga o imposto e <b>mantém</b> o crédito.', 'O crédito vale também pelo imposto cobrado em <b>outro Estado</b>.', 'A isenção no meio atinge os <b>dois lados</b>: a seguinte e a anterior.'] },
     { t: '⚖️ Seletividade e alíquotas', ini: 'o Estado pode cobrar menos do que é essencial, como comida, e mais do que é supérfluo. E o Senado define alguns limites para evitar briga entre Estados.', h: `
-      <p><b>Seletividade:</b> o ICMS <b>poderá</b> ser seletivo pela essencialidade. No IPI, a Constituição manda: <b>será</b>.</p>
-      <p>O STF decidiu (Tema 745) que o Estado que adota a seletividade não pode cobrar de <b>energia e telecomunicações</b> mais do que cobra das operações em geral.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Senado e alíquotas</th><th>Quem propõe</th><th>Quem aprova</th></tr></thead><tbody>
-      <tr><td><b>Interestaduais</b> (estabelecerá)</td><td>Presidente ou 1/3</td><td>Maioria absoluta</td></tr>
-      <tr><td><b>Mínimas</b> internas (facultado)</td><td>1/3</td><td>Maioria absoluta</td></tr>
-      <tr><td><b>Máximas</b> internas (facultado, em conflito)</td><td>Maioria absoluta</td><td>2/3</td></tr></tbody></table></div>
-      <p><b>Piso:</b> a alíquota interna não pode ser menor que a interestadual, <b>salvo</b> deliberação dos Estados e do DF.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>ICMS</b><b>Poderá</b> ser seletivo pela essencialidade</div><div class="ce-vd"><b>IPI</b><b>Será</b> seletivo</div></div>
+      <div class="ce-cx ce-am"><b>STF, Tema 745</b>O Estado que adota a seletividade não pode cobrar de <b>energia e telecomunicações</b> mais do que cobra das operações em geral.</div>
+      <h4>Senado e alíquotas</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Senado e alíquotas</th><th>Quem propõe</th><th>Quem aprova</th></tr></thead><tbody><tr><td><b>Interestaduais</b> (estabelecerá)</td><td>Presidente ou 1/3</td><td>Maioria absoluta</td></tr><tr><td><b>Mínimas</b> internas (facultado)</td><td>1/3</td><td>Maioria absoluta</td></tr><tr><td><b>Máximas</b> internas (facultado, em conflito)</td><td>Maioria absoluta</td><td>2/3</td></tr></tbody></table></div>
+      <p><b>Piso:</b> a alíquota interna não pode ser menor que a interestadual, <b>salvo</b> deliberação dos Estados e do DF.</p>`,
+      av: ['As interestaduais o Senado <b>estabelecerá</b>. As internas, é <b>facultado</b>.', 'Só as <b>máximas</b> internas pedem <b>2/3</b> para aprovar.', 'No ICMS, a seletividade é <b>possível</b>; no IPI, obrigatória.'] },
     { t: '📦 Diferencial de alíquota (DIFAL)', ini: 'quando você compra de outro Estado para uso próprio, o imposto é dividido: uma parte fica onde está o vendedor e a diferença vai para o seu Estado.', h: `
       <p>Vale na venda a <b>consumidor final</b> de outro Estado, <b>contribuinte ou não</b>.</p>
-      <ul><li><b>Origem</b> fica com a alíquota <b>interestadual</b>.</li>
-      <li><b>Destino</b> fica com a <b>diferença</b>: interna do destino − interestadual.</li></ul>
-      <p><b>Quem recolhe a diferença:</b></p>
-      <ul><li>destinatário <b>contribuinte</b>: ele mesmo, o <b>destinatário</b>;</li><li>destinatário <b>não contribuinte</b>: o <b>remetente</b>.</li></ul>
-      <p><b>Exemplo simplificado:</b> venda de R$ 1.000, interestadual de 12% e interna do destino de 18%. Origem: R$ 120. Destino: R$ 60.</p>` },
+      <div class="ce-fx"><div><b>Origem</b><span>Fica com a alíquota <b>interestadual</b></span></div><div class="ce-vd"><b>Destino</b><span>Fica com a <b>diferença</b> até a interna do destino</span></div></div>
+      <h4>Quem recolhe a diferença</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Destinatário contribuinte</b>Ele mesmo, o <b>destinatário</b></div><div class="ce-am"><b>Destinatário não contribuinte</b>O <b>remetente</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo simplificado: venda de R$ 1.000, interestadual de 12% e interna do destino de 18%</b><ul><li>Origem: <b>R$ 120</b></li><li>Destino: <b>R$ 60</b></li></ul></div>`,
+      av: ['O DIFAL existe para contribuinte <b>e</b> para não contribuinte.', 'O que muda é <b>quem recolhe</b>, e não quem recebe.', 'Usa-se a alíquota interna do <b>destino</b>, e não a da origem.'] },
     { t: '🚫 Não incidência, IPI na base e fim do ICMS', ini: 'algumas operações não pagam ICMS porque a própria Constituição mandou. E o imposto tem data para acabar: ele será trocado pelo IBS.', h: `
-      <p><b>Não incide:</b></p>
-      <ul><li><b>exportação</b>, com manutenção do crédito;</li><li><b>petróleo</b>, seus combustíveis derivados e <b>energia elétrica</b> destinados a <b>outros Estados</b>;</li><li><b>ouro</b> ativo financeiro ou instrumento cambial;</li><li><b>rádio e TV</b> de recepção livre e gratuita.</li></ul>
-      <p><b>IPI fora da base do ICMS</b> se houver, ao mesmo tempo: operação <b>entre contribuintes</b>, produto para <b>industrialização ou comercialização</b> e fato gerador dos <b>dois</b> impostos.</p>
-      <p><b>Transição (EC 132/2023):</b> as alíquotas do ICMS caem para <b>9/10 em 2029</b>, <b>8/10 em 2030</b>, <b>7/10 em 2031</b> e <b>6/10 em 2032</b>. A partir de <b>2033</b>, o imposto é <b>extinto</b>.</p>` }
+      <div class="ce-cx ce-vm"><b>Não incide</b><ul><li><b>Exportação</b>, com manutenção do crédito</li><li><b>Petróleo</b>, seus combustíveis derivados e <b>energia elétrica</b> destinados a <b>outros Estados</b></li><li><b>Ouro</b> ativo financeiro ou instrumento cambial</li><li><b>Rádio e TV</b> de recepção livre e gratuita</li></ul></div>
+      <h4>IPI fora da base do ICMS: os três requisitos juntos</h4>
+      <div class="ce-pa"><div>Operação <b>entre contribuintes</b></div><div>Produto para <b>industrialização ou comercialização</b></div><div>Fato gerador dos <b>dois</b> impostos</div></div>
+      <h4>Fim do ICMS (EC 132/2023)</h4>
+      <div class="ce-fx"><div><b>2029</b><span>9/10</span></div><div><b>2030</b><span>8/10</span></div><div><b>2031</b><span>7/10</span></div><div><b>2032</b><span>6/10</span></div><div class="ce-vm"><b>2033</b><span><b>Extinto</b></span></div></div>`,
+      av: ['Faltou <b>um</b> dos três requisitos? O IPI <b>entra</b> na base.', 'As frações são o que <b>resta</b> da alíquota.', 'A energia que não paga é a destinada a <b>outro Estado</b>.'] }
   ],
   bizus: ['Importou? Tem ICMS, até para pessoa física.', 'Isenção quebra a corrente do crédito; exportação não.', 'ICMS PODE, IPI DEVE ser seletivo.', 'Compra por contribuinte: ele recolhe. Por não contribuinte: recolhe quem vende.', '9, 8, 7, 6… e acabou em 2033.'],
   jogos: [

@@ -2,40 +2,30 @@
 centralAdd({
   id: 'est-posicao', revisado: '2026-12-26',
   fontes: 'Definições e fórmulas consagradas da estatística descritiva; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '➗ Médias', ini: 'média é repartir tudo por igual. Se três amigos têm 2, 4 e 9 reais, juntam 15 e cada um fica com 5. As outras médias servem para casos especiais, como velocidades.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Média</th><th>Como calcular</th><th>Exemplo com 4 e 16</th></tr></thead><tbody>
-      <tr><td><b>Aritmética</b></td><td>Soma ÷ quantidade</td><td>20 ÷ 2 = <b>10</b></td></tr>
-      <tr><td><b>Geométrica</b></td><td>Raiz n-ésima do produto</td><td>√64 = <b>8</b></td></tr>
-      <tr><td><b>Harmônica</b></td><td>Quantidade ÷ soma dos inversos</td><td>2 ÷ (1/4 + 1/16) = <b>6,4</b></td></tr></tbody></table></div>
-      <p><b>Ordem</b> (valores positivos): aritmética ≥ geométrica ≥ harmônica. São iguais só se <b>todos os valores forem iguais</b>.</p>
-      <p><b>Ponderada:</b> soma de (valor × peso) ÷ <b>soma dos pesos</b>. É a que se usa com frequências e para juntar grupos de tamanhos diferentes.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Média</th><th>Como calcular</th><th>Exemplo com 4 e 16</th></tr></thead><tbody><tr><td><b>Aritmética</b></td><td>Soma ÷ quantidade</td><td>20 ÷ 2 = <b>10</b></td></tr><tr><td><b>Geométrica</b></td><td>Raiz n-ésima do produto</td><td>√64 = <b>8</b></td></tr><tr><td><b>Harmônica</b></td><td>Quantidade ÷ soma dos inversos</td><td>2 ÷ (1/4 + 1/16) = <b>6,4</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Ponderada</b>Soma de (valor × peso) ÷ <b>soma dos pesos</b>. É a que se usa com frequências e para juntar grupos de tamanhos diferentes.</div>`,
+      av: ['<b>Ordem</b>, com valores positivos: aritmética ≥ geométrica ≥ harmônica.', 'São iguais só se <b>todos os valores forem iguais</b>.', 'Juntou grupos de tamanhos diferentes? Use a <b>ponderada</b>, e não a média das médias.'] },
     { t: '🔧 Propriedades da média', ini: 'se todos ganham 5 pontos a mais, a média também sobe 5. Se todas as notas dobram, a média dobra. A média acompanha o que você faz com todos os dados.', h: `
-      <ul><li><b>Somar k</b> a todos os valores: a média aumenta <b>k</b>.</li>
-      <li><b>Multiplicar todos por k:</b> a média fica multiplicada por <b>k</b>.</li>
-      <li>A <b>soma dos desvios</b> em relação à média é <b>zero</b>.</li>
-      <li>A <b>soma dos quadrados dos desvios</b> é <b>mínima</b> quando medida em relação à média.</li>
-      <li>É <b>sensível a valores extremos</b>.</li></ul>
-      <p><b>Truque que resolve muita questão:</b> total = média × quantidade.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Somar k a todos</b>A média aumenta <b>k</b></div><div class="ce-az"><b>Multiplicar todos por k</b>A média fica multiplicada por <b>k</b></div></div>
+      <div class="ce-cx ce-vd"><b>🧮 Truque que resolve muita questão</b>Total = <b>média × quantidade</b>.</div>`,
+      av: ['A <b>soma dos desvios</b> em relação à média é <b>zero</b>.', 'A <b>soma dos quadrados</b> dos desvios é <b>mínima</b> em relação à média.', 'A média é <b>sensível a valores extremos</b>.'] },
     { t: '🎯 Mediana', ini: 'é o valor que fica no meio da fila, com os dados em ordem. Metade está antes e metade depois. Por isso um valor absurdo na ponta quase não a afeta.', h: `
-      <p><b>Primeiro ordene os dados.</b> Depois:</p>
-      <ul><li><b>n ímpar:</b> valor da posição <b>(n + 1) ÷ 2</b>.</li><li><b>n par:</b> média dos <b>dois centrais</b>.</li></ul>
-      <p><b>Dados em classes</b> (interpolação linear):</p>
-      <p>Md = limite inferior + [(n/2 − acumulada anterior) ÷ frequência da classe] × amplitude</p>
-      <p>Somar ou multiplicar todos por k muda a mediana do <b>mesmo jeito</b> que a média. Ela <b>resiste a valores extremos</b>.</p>` },
+      <p><b>Primeiro ordene os dados.</b></p>
+      <div class="ce-cp"><div class="ce-az"><b>n ímpar</b>Valor da posição <b>(n + 1) ÷ 2</b></div><div class="ce-am"><b>n par</b>Média dos <b>dois centrais</b></div></div>
+      <div class="ce-cx"><b>Dados em classes (interpolação linear)</b>Md = limite inferior + [(n/2 − acumulada anterior) ÷ frequência da classe] × amplitude</div>`,
+      av: ['Não ordenou? O resultado sai <b>errado</b>.', '(n + 1) ÷ 2 dá a <b>posição</b>, e não o valor.', 'A mediana <b>resiste a valores extremos</b>. A média, não.'] },
     { t: '📈 Moda e forma da distribuição', ini: 'moda é o valor que mais aparece. Comparando moda, mediana e média, dá para saber para que lado a distribuição se estica.', h: `
-      <ul><li>Pode haver <b>nenhuma, uma ou várias</b> modas.</li><li>É a única que serve para dados <b>qualitativos nominais</b>, como cor ou marca.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Distribuição unimodal</th><th>Ordem típica</th></tr></thead><tbody>
-      <tr><td><b>Simétrica</b></td><td>média = mediana = moda</td></tr>
-      <tr><td><b>Assimétrica à direita</b> (positiva)</td><td>moda &lt; mediana &lt; <b>média</b></td></tr>
-      <tr><td><b>Assimétrica à esquerda</b> (negativa)</td><td><b>média</b> &lt; mediana &lt; moda</td></tr></tbody></table></div>
-      <p><b>Relação empírica de Pearson:</b> moda ≈ 3 × mediana − 2 × média.</p>` },
+      <p><b>Moda</b> é o valor que mais aparece. Pode haver <b>nenhuma, uma ou várias</b>.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Distribuição unimodal</th><th>Ordem típica</th></tr></thead><tbody><tr><td><b>Simétrica</b></td><td>média = mediana = moda</td></tr><tr><td><b>Assimétrica à direita</b> (positiva)</td><td>moda &lt; mediana &lt; <b>média</b></td></tr><tr><td><b>Assimétrica à esquerda</b> (negativa)</td><td><b>média</b> &lt; mediana &lt; moda</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Relação empírica de Pearson</b>moda ≈ 3 × mediana − 2 × média</div>`,
+      av: ['A moda é a única que serve para dados <b>qualitativos nominais</b>, como cor ou marca.', 'Assimétrica à <b>direita</b>: a <b>média</b> é a maior.', 'A mediana fica no <b>meio</b> das três, nas duas assimetrias.'] },
     { t: '📏 Quartis, decis e percentis', ini: 'são cortes na fila ordenada. A mediana corta ao meio; os quartis cortam em quatro partes; os percentis, em cem.', h: `
-      <ul><li><b>Q1</b> deixa 25% dos dados até ele; <b>Q2</b>, 50%; <b>Q3</b>, 75%.</li>
-      <li><b>Mediana = Q2 = D5 = P50.</b></li>
-      <li><b>Q1 = P25</b> e <b>Q3 = P75</b>.</li>
-      <li>São <b>3 quartis</b>, <b>9 decis</b> e <b>99 percentis</b>: um corte a menos que o número de partes.</li></ul>
-      <p><b>Intervalo interquartílico:</b> Q3 − Q1, que contém cerca de <b>50%</b> centrais dos dados.</p>` }
+      <div class="ce-fx"><div class="ce-az"><b>Q1 = P25</b><span>25% dos dados até ele</span></div><div class="ce-vd"><b>Q2 = mediana = D5 = P50</b><span>50%</span></div><div class="ce-am"><b>Q3 = P75</b><span>75%</span></div></div>
+      <p><b>Intervalo interquartílico:</b> Q3 − Q1.</p>`,
+      av: ['São <b>3 quartis</b>, <b>9 decis</b> e <b>99 percentis</b>: um corte a menos que o número de partes.', 'Q3 − Q1 contém cerca de <b>50%</b> centrais dos dados.', '<b>Mediana, Q2, D5 e P50</b> são a mesma medida.'] }
   ],
   bizus: ['A ≥ G ≥ H: a ordem das médias é a do alfabeto, da maior para a menor.', 'Mexeu em todos, a média mexe igual.', 'Mediana sem ordenar é erro na certa.', 'A média corre atrás da cauda.', 'Q2, D5 e P50 são a mesma coisa: a mediana.'],
   jogos: [

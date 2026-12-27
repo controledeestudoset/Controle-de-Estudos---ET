@@ -2,50 +2,32 @@
 centralAdd({
   id: 'est-discretas', revisado: '2026-12-27',
   fontes: 'Fórmulas de esperança, variância e distribuições discretas em resumo nosso, conferidas em material de estudo; dados e contas próprios',
+  novo: 1,
   resumo: [
     { t: '🎯 Variável discreta e esperança', ini: 'variável aleatória é um número que depende do acaso. Ela é discreta quando dá para contar os valores.', h: `
       <p><b>Exemplos:</b> número de filhos, de multas ou de ligações.</p>
-      <p><b>As probabilidades somam 1.</b></p>
-      <p><b>Esperança, E(X):</b> é a <b>média</b> esperada. Multiplique cada valor pela sua probabilidade e <b>some</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Valor</th><th>Chance</th><th>Produto</th></tr></thead><tbody>
-      <tr><td>1</td><td>0,2</td><td>0,2</td></tr>
-      <tr><td>2</td><td>0,5</td><td>1,0</td></tr>
-      <tr><td>4</td><td>0,3</td><td>1,2</td></tr>
-      <tr><td><b>Soma</b></td><td><b>1,0</b></td><td><b>2,4</b></td></tr></tbody></table></div>
-      <p>A esperança é <b>2,4</b>. Ela pode ser um valor que a variável nunca assume.</p>` },
+      <div class="ce-cx ce-az"><b>Esperança, E(X)</b>É a <b>média</b> esperada. Multiplique cada valor pela sua probabilidade e <b>some</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Valor</th><th>Chance</th><th>Produto</th></tr></thead><tbody><tr><td>1</td><td>0,2</td><td>0,2</td></tr><tr><td>2</td><td>0,5</td><td>1,0</td></tr><tr><td>4</td><td>0,3</td><td>1,2</td></tr><tr><td><b>Soma</b></td><td><b>1,0</b></td><td><b>2,4</b></td></tr></tbody></table></div>`,
+      av: ['As probabilidades somam <b>1</b>.', 'A esperança pode ser um valor que a variável <b>nunca assume</b>.', 'Não é a média simples dos valores: cada um tem o seu <b>peso</b>.'] },
     { t: '📐 Variância e propriedades', ini: 'a variância mede o quanto os valores se espalham em volta da média.', h: `
-      <p><b>V(X) = E(X²) − [E(X)]²</b></p>
-      <p><b>Leia assim:</b> média dos quadrados <b>menos</b> o quadrado da média.</p>
-      <p><b>Exemplo:</b> X vale 1 ou 5, com chance 0,5 cada. E(X) = 3. E(X²) = 0,5 × 1 + 0,5 × 25 = 13. V(X) = 13 − 9 = <b>4</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mudança</th><th>Média</th><th>Variância</th></tr></thead><tbody>
-      <tr><td><b>Somar</b> b</td><td>Soma b</td><td><b>Não muda</b></td></tr>
-      <tr><td><b>Multiplicar</b> por a</td><td>Vezes a</td><td>Vezes <b>a²</b></td></tr></tbody></table></div>
-      <p><b>Desvio padrão:</b> raiz da variância.</p>` },
+      <div class="ce-cx ce-az"><b>V(X) = E(X²) − [E(X)]²</b>Média dos quadrados <b>menos</b> o quadrado da média.</div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>X vale 1 ou 5, com chance 0,5 cada. E(X) = 3. E(X²) = 0,5 × 1 + 0,5 × 25 = 13. V(X) = 13 − 9 = <b>4</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mudança</th><th>Média</th><th>Variância</th></tr></thead><tbody><tr><td><b>Somar</b> b</td><td>Soma b</td><td><b>Não muda</b></td></tr><tr><td><b>Multiplicar</b> por a</td><td>Vezes a</td><td>Vezes <b>a²</b></td></tr></tbody></table></div>`,
+      av: ['Em E(X²), eleva-se o <b>valor</b> ao quadrado, e não a chance.', 'Somar constante <b>não muda</b> a variância.', 'Multiplicar por a: variância vezes <b>a²</b>.'] },
     { t: '✅ Bernoulli e binomial', ini: 'muitas situações só têm dois resultados: deu certo ou não deu. Chamamos isso de sucesso e fracasso.', h: `
       <p><b>p</b> é a chance de sucesso, e <b>q = 1 − p</b> é a de fracasso.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Bernoulli</th><th>Binomial</th></tr></thead><tbody>
-      <tr><td><b>Tentativas</b></td><td><b>Uma</b></td><td><b>n</b>, independentes</td></tr>
-      <tr><td><b>Média</b></td><td>p</td><td><b>n × p</b></td></tr>
-      <tr><td><b>Variância</b></td><td>p × q</td><td><b>n × p × q</b></td></tr></tbody></table></div>
-      <p><b>Chance de k sucessos:</b> C(n, k) × p<sup>k</sup> × q<sup>n − k</sup>.</p>
-      <p><b>Exemplo:</b> 3 lançamentos de moeda, com exatamente 1 cara: 3 × 0,5 × 0,25 = <b>0,375</b>.</p>
-      <p><b>Pelo menos um sucesso:</b> 1 − q<sup>n</sup>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Bernoulli</th><th>Binomial</th></tr></thead><tbody><tr><td><b>Tentativas</b></td><td><b>Uma</b></td><td><b>n</b>, independentes</td></tr><tr><td><b>Média</b></td><td>p</td><td><b>n × p</b></td></tr><tr><td><b>Variância</b></td><td>p × q</td><td><b>n × p × q</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Chance de k sucessos: C(n, k) × p<sup>k</sup> × q<sup>n − k</sup></b>3 lançamentos de moeda, com exatamente 1 cara: 3 × 0,5 × 0,25 = <b>0,375</b>.</div>`,
+      av: ['Não esqueça o <b>C(n, k)</b>: o sucesso pode vir em posições diferentes.', 'Pelo menos um sucesso: <b>1 − q<sup>n</sup></b>.', 'A binomial exige tentativas <b>independentes</b> e chance fixa.'] },
     { t: '⏱️ Poisson', ini: 'a distribuição de Poisson conta quantas vezes algo acontece em um período ou espaço.', h: `
-      <p><b>Exemplos:</b> chamadas por hora, erros por página e carros por minuto.</p>
-      <p><b>λ</b> (lambda) é a <b>média</b> de ocorrências.</p>
-      <ul><li><b>Média = variância = λ</b>.</li><li>O desvio padrão é a <b>raiz</b> de λ.</li></ul>
-      <p><b>Chance de k ocorrências:</b> e<sup>−λ</sup> × λ<sup>k</sup> ÷ k!</p>
-      <p><b>Chance de nenhuma:</b> e<sup>−λ</sup>. A prova costuma dar o valor.</p>
-      <p><b>Ajuste o período:</b> 6 chamadas por hora são <b>3</b> em meia hora.</p>` },
+      <p><b>Exemplos:</b> chamadas por hora, erros por página e carros por minuto. <b>λ</b> (lambda) é a <b>média</b> de ocorrências.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Chance de k ocorrências</b>e<sup>−λ</sup> × λ<sup>k</sup> ÷ k!</div><div class="ce-vd"><b>Chance de nenhuma</b>e<sup>−λ</sup>. A prova costuma dar o valor.</div></div>
+      <div class="ce-cx ce-am"><b>🧮 Ajuste o período</b>6 chamadas por hora são <b>3</b> em meia hora.</div>`,
+      av: ['Na Poisson, <b>média = variância = λ</b>.', 'O desvio padrão é a <b>raiz</b> de λ.', 'Ajuste o λ ao período <b>antes</b> de usar a fórmula.'] },
     { t: '🎣 Geométrica e hipergeométrica', ini: 'essas duas parecem com a binomial, mas mudam um detalhe importante.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Distribuição</th><th>O que conta</th></tr></thead><tbody>
-      <tr><td><b>Binomial</b></td><td>Sucessos em <b>n tentativas</b>, com chance fixa</td></tr>
-      <tr><td><b>Geométrica</b></td><td>Tentativas até o <b>primeiro sucesso</b></td></tr>
-      <tr><td><b>Hiper&shy;geométrica</b></td><td>Sucessos em sorteio <b>sem reposição</b></td></tr></tbody></table></div>
-      <p><b>Geométrica:</b></p>
-      <ul><li>chance de o 1º sucesso vir na tentativa k: <b>q<sup>k − 1</sup> × p</b>;</li><li>média: <b>1 ÷ p</b>.</li></ul>
-      <p><b>Exemplo:</b> com p = 0,5, a chance de acertar só na 2ª é 0,5 × 0,5 = <b>0,25</b>.</p>
-      <p><b>Por que sem reposição muda?</b> A cada retirada, a chance da próxima se <b>altera</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Distribuição</th><th>O que conta</th></tr></thead><tbody><tr><td><b>Binomial</b></td><td>Sucessos em <b>n tentativas</b>, com chance fixa</td></tr><tr><td><b>Geométrica</b></td><td>Tentativas até o <b>primeiro sucesso</b></td></tr><tr><td><b>Hiper&shy;geométrica</b></td><td>Sucessos em sorteio <b>sem reposição</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Geométrica</b>Chance de o 1º sucesso vir na tentativa k: <b>q<sup>k − 1</sup> × p</b>. Média: <b>1 ÷ p</b>. Com p = 0,5, acertar só na 2ª: 0,5 × 0,5 = <b>0,25</b>.</div>`,
+      av: ['<b>Sem reposição</b> é hipergeométrica: a chance da próxima se altera.', '<b>Com reposição</b>, em n tentativas, é binomial.', '<b>Até o primeiro</b> sucesso é geométrica.'] }
   ],
   bizus: ['Valor vezes chance, e depois some.', 'Somar não muda a variância; multiplicar muda ao quadrado.', 'Binomial: média np, variância npq.', 'Poisson: média igual à variância.', 'Sem reposição: hipergeométrica.'],
   jogos: [

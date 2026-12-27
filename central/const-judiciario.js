@@ -4,58 +4,37 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-judiciario', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 92 a 114 (com a EC 143, de dezembro de 2026, nos precatórios), conferidos no Planalto; explicações em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏛️ Quem faz parte', ini: 'o Judiciário resolve conflitos. Ele tem vários tribunais, cada um com uma área.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tribunal</th><th>Membros</th><th>Função principal</th></tr></thead><tbody>
-      <tr><td><b>STF</b></td><td><b>11</b></td><td>Guardar a <b>Consti&shy;tuição</b></td></tr>
-      <tr><td><b>STJ</b></td><td>No mínimo <b>33</b></td><td>Guardar a <b>lei federal</b></td></tr>
-      <tr><td><b>TST</b></td><td><b>27</b></td><td>Área do <b>trabalho</b></td></tr>
-      <tr><td><b>CNJ</b></td><td><b>15</b></td><td><b>Fiscalizar</b> o Judiciário</td></tr></tbody></table></div>
-      <p><b>CNJ é do Judiciário, mas não julga processos.</b> Ele cuida da parte <b>administrativa</b>.</p>
-      <p><b>Não são do Judiciário:</b> tribunal de <b>contas</b>, Ministério Público e Defensoria.</p>
-      <p><b>Quinto constitucional:</b> <b>1/5</b> das vagas dos tribunais dos estados, do DF e dos regionais federais vai para <b>advogados</b> e membros do <b>Ministério Público</b>, com mais de <b>10 anos</b> na carreira.</p>
-      <p><b>No STJ, é 1/3</b>, e não 1/5.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tribunal</th><th>Membros</th><th>Função principal</th></tr></thead><tbody><tr><td><b>STF</b></td><td><b>11</b></td><td>Guardar a <b>Consti&shy;tuição</b></td></tr><tr><td><b>STJ</b></td><td>No mínimo <b>33</b></td><td>Guardar a <b>lei federal</b></td></tr><tr><td><b>TST</b></td><td><b>27</b></td><td>Área do <b>trabalho</b></td></tr><tr><td><b>CNJ</b></td><td><b>15</b></td><td><b>Fiscalizar</b> o Judiciário</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vm"><b>Não são do Judiciário</b>Tribunal de <b>contas</b>, Ministério Público e Defensoria.</div>
+      <div class="ce-cx ce-az"><b>Quinto constitucional</b><b>1/5</b> das vagas dos tribunais dos estados, do DF e dos regionais federais vai para <b>advogados</b> e membros do <b>Ministério Público</b>, com mais de <b>10 anos</b> na carreira.</div>`,
+      av: ['<b>No STJ, é 1/3</b>, e não 1/5.', 'O CNJ <b>é do Judiciário, mas não julga processos</b>.', 'O número do STJ é <b>mínimo</b>: 33.'] },
     { t: '🛡️ Garantias e proibições do juiz', ini: 'o juiz precisa decidir sem medo e sem interesse. Por isso, tem garantias e proibições.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Garantia</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Vitali&shy;ciedade</b></td><td>Só perde o cargo por <b>sentença final</b>; no 1º grau, vem após <b>2 anos</b></td></tr>
-      <tr><td><b>Inamo&shy;vibilidade</b></td><td>Não é removido, salvo <b>interesse público</b>, por maioria absoluta do tribunal ou do CNJ</td></tr>
-      <tr><td><b>Irredu&shy;tibilidade</b></td><td>O salário não cai</td></tr></tbody></table></div>
-      <p><b>O juiz não pode:</b></p>
-      <ul><li>ter outro cargo, salvo <b>um</b> de <b>professor</b>;</li><li>receber custas ou participação em processo;</li><li>ter atividade <b>político-partidária</b>;</li><li>advogar onde julgava, por <b>3 anos</b> depois de sair (<b>quarentena</b>).</li></ul>
-      <p><b>Para entrar:</b> concurso e <b>3 anos</b> de atividade jurídica.</p>
-      <p><b>Julgamentos</b> são <b>públicos</b>, e as decisões precisam de <b>motivos</b>. Sem eles, são nulas.</p>
-      <p><b>Declarar uma lei inconstitucional:</b> o tribunal precisa da <b>maioria absoluta</b> (reserva de plenário).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Vitaliciedade</b>Só perde o cargo por <b>sentença final</b>; no 1º grau, vem após <b>2 anos</b></div><div class="ce-az"><b>Inamovibilidade</b>Não é removido, salvo <b>interesse público</b>, por maioria absoluta do tribunal ou do CNJ</div><div class="ce-az"><b>Irredutibilidade</b>O salário não cai</div></div>
+      <div class="ce-cx ce-vm"><b>O juiz não pode</b><ul><li>Ter outro cargo, salvo <b>um</b> de <b>professor</b></li><li>Receber custas ou participação em processo</li><li>Ter atividade <b>político-partidária</b></li><li>Advogar onde julgava, por <b>3 anos</b> depois de sair (<b>quarentena</b>)</li></ul></div>
+      <p><b>Para entrar:</b> concurso e <b>3 anos</b> de atividade jurídica.</p>`,
+      av: ['Vitaliciedade em <b>2 anos</b>. Atividade jurídica e quarentena, <b>3</b>.', 'Decisão sem <b>motivos</b> é nula.', 'Declarar lei inconstitucional no tribunal exige <b>maioria absoluta</b> (reserva de plenário).'] },
     { t: '⚖️ Supremo Tribunal Federal', ini: 'o STF dá a última palavra sobre a Constituição.', h: `
       <p><b>11 ministros</b> natos, com mais de <b>35</b> e menos de <b>70</b> anos. O presidente nomeia, e o <b>Senado</b> aprova por <b>maioria absoluta</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Crime comum</th><th>Respon&shy;sabilidade</th></tr></thead><tbody>
-      <tr><td><b>Presidente</b> e vice</td><td>STF</td><td><b>Senado</b></td></tr>
-      <tr><td><b>Ministro</b> de Estado</td><td>STF</td><td>STF*</td></tr>
-      <tr><td><b>Deputado e senador</b></td><td>STF</td><td>–</td></tr>
-      <tr><td><b>Governador</b></td><td><b>STJ</b></td><td>–</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Crime comum</th><th>Respon&shy;sabilidade</th></tr></thead><tbody><tr><td><b>Presidente</b> e vice</td><td>STF</td><td><b>Senado</b></td></tr><tr><td><b>Ministro</b> de Estado</td><td>STF</td><td>STF*</td></tr><tr><td><b>Deputado e senador</b></td><td>STF</td><td>–</td></tr><tr><td><b>Governador</b></td><td><b>STJ</b></td><td>–</td></tr></tbody></table></div>
       <p>* Se o crime do ministro for ligado ao do presidente, quem julga é o <b>Senado</b>.</p>
-      <p><b>Recurso extraordinário:</b> quando a decisão fere a <b>Constituição</b>. Exige <b>repercussão geral</b>, que só é recusada por <b>2/3</b> dos ministros.</p>
-      <p><b>Súmula vinculante:</b></p>
-      <ul><li><b>2/3</b> dos ministros, depois de várias decisões iguais;</li><li>obriga os <b>outros juízes</b> e a <b>Administração</b> de todos os entes;</li><li>não obriga o <b>Legislativo</b> ao fazer leis;</li><li>quem descumpre sofre <b>reclamação</b> no STF.</li></ul>` },
+      <div class="ce-cx ce-az"><b>Recurso extraordinário</b>Quando a decisão fere a <b>Constituição</b>. Exige <b>repercussão geral</b>, que só é recusada por <b>2/3</b> dos ministros.</div>
+      <div class="ce-cx ce-am"><b>Súmula vinculante</b><ul><li><b>2/3</b> dos ministros, depois de várias decisões iguais</li><li>Obriga os <b>outros juízes</b> e a <b>Administração</b> de todos os entes</li><li>Quem descumpre sofre <b>reclamação</b> no STF</li></ul></div>`,
+      av: ['<b>Governador</b> por crime comum é no <b>STJ</b>.', 'Súmula vinculante não obriga o <b>Legislativo</b> ao fazer leis.', 'Os 2/3 servem para <b>recusar</b> a repercussão geral, e não para aceitar.'] },
     { t: '🏢 STJ e as outras Justiças', ini: 'cada tipo de processo tem o seu lugar.', h: `
-      <p><b>Recurso especial (STJ):</b> quando a decisão fere <b>lei federal</b> ou diverge de outro tribunal.</p>
-      <p><b>STJ também:</b> julga <b>governador</b> por crime comum e <b>homologa sentença estrangeira</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Justiça</th><th>Julga</th></tr></thead><tbody>
-      <tr><td><b>Federal</b></td><td>Causas da <b>União</b>, de autarquia e de <b>empresa pública</b> federal</td></tr>
-      <tr><td><b>Estadual</b></td><td>O que <b>sobra</b>, e as causas de <b>sociedade de economia mista</b></td></tr>
-      <tr><td><b>Do trabalho</b></td><td>Relação de <b>trabalho</b>, greve e sindicato</td></tr></tbody></table></div>
-      <p><b>Fora da Justiça Federal,</b> mesmo com a União: <b>falência</b>, acidente de trabalho, causa eleitoral e trabalhista.</p>
-      <p><b>Caixa</b> é empresa pública: Justiça <b>Federal</b>. <b>Banco do Brasil</b> é economia mista: Justiça <b>Estadual</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Recurso especial (STJ)</b>Fere <b>lei federal</b> ou diverge de outro tribunal</div><div><b>O STJ também</b>Julga <b>governador</b> por crime comum e <b>homologa sentença estrangeira</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Justiça</th><th>Julga</th></tr></thead><tbody><tr><td><b>Federal</b></td><td>Causas da <b>União</b>, de autarquia e de <b>empresa pública</b> federal</td></tr><tr><td><b>Estadual</b></td><td>O que <b>sobra</b>, e as causas de <b>sociedade de economia mista</b></td></tr><tr><td><b>Do trabalho</b></td><td>Relação de <b>trabalho</b>, greve e sindicato</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vm"><b>Fora da Justiça Federal, mesmo com a União</b><b>Falência</b>, acidente de trabalho, causa eleitoral e trabalhista</div>`,
+      av: ['<b>Caixa</b> é empresa pública: Justiça <b>Federal</b>. <b>Banco do Brasil</b> é economia mista: Justiça <b>Estadual</b>.', '<b>Lei federal</b> é STJ. <b>Constituição</b> é STF.', 'Sentença estrangeira é com o <b>STJ</b>, e não com o STF.'] },
     { t: '📬 CNJ e precatórios', ini: 'o CNJ vigia os tribunais. E o precatório é a fila de quem ganhou uma ação contra o governo.', h: `
       <p><b>CNJ:</b> <b>15</b> membros, mandato de <b>2 anos</b>, <b>uma</b> recondução. Quem preside é o presidente do <b>STF</b>.</p>
-      <p><b>O CNJ controla</b> a parte administrativa e financeira e os <b>deveres dos juízes</b>. Ele <b>não</b> muda sentença nem controla o <b>STF</b>.</p>
-      <p><b>Precatório:</b> pago por <b>ordem de chegada</b>, com preferências:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ordem</th><th>Quem</th></tr></thead><tbody>
-      <tr><td><b>1º</b></td><td>Dívida <b>alimentar</b> de quem tem <b>60 anos</b>, doença grave ou deficiência, até um limite</td></tr>
-      <tr><td><b>2º</b></td><td>As outras dívidas <b>alimen&shy;tares</b> (salário, aposen&shy;tadoria)</td></tr>
-      <tr><td><b>3º</b></td><td>As demais</td></tr></tbody></table></div>
+      <h4>Precatório: por ordem de chegada, com preferências</h4>
+      <div class="ce-fx"><div class="ce-vd"><b>1º</b><span>Dívida <b>alimentar</b> de quem tem <b>60 anos</b>, doença grave ou deficiência, até um limite</span></div><div class="ce-az"><b>2º</b><span>As outras <b>alimentares</b> (salário, aposentadoria)</span></div><div><b>3º</b><span>As demais</span></div></div>
       <p><b>Apresentado até 1º de fevereiro:</b> é pago até o fim do <b>ano seguinte</b>.</p>
-      <p><b>Pequeno valor (RPV)</b> não entra na fila.</p>
-      <p><b>Novo (EC 143/2026):</b> precatórios de valor <b>elevado</b> contra a União passam antes por uma câmara de <b>conciliação</b>.</p>` }
+      <div class="ce-cx ce-am"><b>🆕 EC 143/2026</b>Precatórios de valor <b>elevado</b> contra a União passam antes por uma câmara de <b>conciliação</b>.</div>`,
+      av: ['O CNJ <b>não</b> muda sentença nem controla o <b>STF</b>.', '<b>Pequeno valor (RPV)</b> não entra na fila.', 'A primeira preferência tem <b>limite</b> de valor.'] }
   ],
   bizus: ['CNJ fiscaliza; não julga processos.', 'Vitalício em 2 anos; quarentena de 3.', 'Súmula vinculante: 2/3, e não alcança o legislador.', 'Extraordinário é da Constituição; especial é da lei federal.', 'Até 1º de fevereiro, paga no ano seguinte.'],
   jogos: [

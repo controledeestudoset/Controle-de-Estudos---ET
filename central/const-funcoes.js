@@ -4,54 +4,33 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm';
 centralAdd({
   id: 'const-funcoes', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 127 a 135, conferidos no Planalto; explicações em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🧭 Quem são', ini: 'o juiz só age quando alguém pede. Estas instituições levam os pedidos até ele.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Instituição</th><th>Defende</th></tr></thead><tbody>
-      <tr><td><b>Ministério Público</b></td><td>A <b>sociedade</b></td></tr>
-      <tr><td><b>Advocacia Pública</b></td><td>O <b>Estado</b> (União, estados, DF)</td></tr>
-      <tr><td><b>Defensoria Pública</b></td><td>Os <b>necessi&shy;tados</b></td></tr>
-      <tr><td><b>Advocacia</b> privada</td><td>O <b>cliente</b></td></tr></tbody></table></div>
-      <p><b>Nenhuma delas é do Judiciário.</b> Elas também não são um quarto Poder.</p>
-      <p><b>Três princípios do Ministério Público e da Defensoria:</b></p>
-      <ul><li><b>unidade:</b> formam um só corpo;</li><li><b>indivisibilidade:</b> um membro pode substituir o outro;</li><li><b>independência funcional:</b> ninguém manda no que o membro decide no processo.</li></ul>
-      <p><b>Advocacia Pública</b> não tem esses princípios na Constituição.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Ministério Público</b>Defende a <b>sociedade</b></div><div class="ce-am"><b>Advocacia Pública</b>Defende o <b>Estado</b> (União, estados, DF)</div><div class="ce-vd"><b>Defensoria Pública</b>Defende os <b>necessitados</b></div><div><b>Advocacia privada</b>Defende o <b>cliente</b></div></div>
+      <h4>Três princípios do Ministério Público e da Defensoria</h4>
+      <ul><li><b>Unidade:</b> formam um só corpo.</li><li><b>Indivisibilidade:</b> um membro pode substituir o outro.</li><li><b>Independência funcional:</b> ninguém manda no que o membro decide no processo.</li></ul>`,
+      av: ['<b>Nenhuma delas é do Judiciário</b>, nem um quarto Poder.', 'A <b>Advocacia Pública</b> não tem esses princípios na Constituição.', '<b>Indivisibilidade</b> é um substituir o outro. <b>Unidade</b> é ser um só corpo.'] },
     { t: '⚖️ Ministério Público: organização', ini: 'há um Ministério Público da União e um em cada estado.', h: `
       <p><b>O da União tem quatro ramos:</b> <b>Federal</b>, do <b>Trabalho</b>, <b>Militar</b> e do <b>Distrito Federal e Territórios</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Chefe da União (PGR)</th><th>Chefe no estado (PGJ)</th></tr></thead><tbody>
-      <tr><td><b>Escolha</b></td><td>Presidente, com o <b>Senado</b></td><td>Gover&shy;nador, em <b>lista tríplice</b></td></tr>
-      <tr><td><b>Mandato</b></td><td><b>2 anos</b></td><td><b>2 anos</b></td></tr>
-      <tr><td><b>Recondução</b></td><td><b>Permitida</b>, sem dizer quantas</td><td>Só <b>uma</b></td></tr>
-      <tr><td><b>Destituição</b></td><td>Presidente, com maioria absoluta do <b>Senado</b></td><td>Maioria absoluta da <b>Assem&shy;bleia</b></td></tr></tbody></table></div>
-      <p><b>O PGR</b> deve ser da <b>carreira</b> e ter mais de <b>35 anos</b>.</p>
-      <p><b>CNMP:</b> <b>14</b> membros, mandato de 2 anos. Quem preside é o <b>PGR</b>. Ele controla a parte <b>administrativa</b> e os deveres dos membros.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Chefe da União (PGR)</th><th>Chefe no estado (PGJ)</th></tr></thead><tbody><tr><td><b>Escolha</b></td><td>Presidente, com o <b>Senado</b></td><td>Gover&shy;nador, em <b>lista tríplice</b></td></tr><tr><td><b>Mandato</b></td><td><b>2 anos</b></td><td><b>2 anos</b></td></tr><tr><td><b>Recondução</b></td><td><b>Permitida</b>, sem dizer quantas</td><td>Só <b>uma</b></td></tr><tr><td><b>Destituição</b></td><td>Presidente, com maioria absoluta do <b>Senado</b></td><td>Maioria absoluta da <b>Assem&shy;bleia</b></td></tr></tbody></table></div>
+      <p><b>CNMP:</b> <b>14</b> membros, mandato de 2 anos. Quem preside é o <b>PGR</b>. Ele controla a parte <b>administrativa</b> e os deveres dos membros.</p>`,
+      av: ['A <b>lista tríplice</b> é para o chefe do <b>estado</b>. A Constituição não a exige para o PGR.', 'O PGR pode ser reconduzido <b>mais de uma vez</b>. O PGJ, só <b>uma</b>.', 'O PGR deve ser da <b>carreira</b> e ter mais de <b>35 anos</b>.'] },
     { t: '📋 Ministério Público: funções e regras', ini: 'o Ministério Público acusa em crimes, mas faz muito mais que isso.', h: `
-      <p><b>O que faz:</b></p>
-      <ul><li>promove a <b>ação penal pública</b>, de forma <b>privativa</b>;</li><li>conduz o <b>inquérito civil</b> e propõe a <b>ação civil pública</b>;</li><li>controla a <b>atividade policial</b> (controle <b>externo</b>);</li><li>defende os direitos dos <b>povos indígenas</b>.</li></ul>
-      <p><b>Ação civil pública não é só dele.</b> Outros também podem propor.</p>
-      <p><b>Não pode:</b> representar ou dar consultoria a <b>entidade pública</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Garantias</th><th>Proibições</th></tr></thead><tbody>
-      <tr><td><b>Vitali&shy;ciedade</b>, após 2 anos</td><td><b>Advogar</b></td></tr>
-      <tr><td><b>Inamovi&shy;bilidade</b></td><td>Atividade <b>político-partidária</b></td></tr>
-      <tr><td><b>Irreduti&shy;bilidade</b></td><td>Receber <b>honorários</b></td></tr></tbody></table></div>
-      <p><b>Outro cargo público?</b> Só <b>um</b> de magistério.</p>` },
+      <div class="ce-cx ce-vd"><b>O que faz</b><ul><li>Promove a <b>ação penal pública</b>, de forma <b>privativa</b></li><li>Conduz o <b>inquérito civil</b> e propõe a <b>ação civil pública</b></li><li>Controla a <b>atividade policial</b> (controle <b>externo</b>)</li><li>Defende os direitos dos <b>povos indígenas</b></li></ul></div>
+      <div class="ce-cp"><div class="ce-az"><b>Garantias</b><ul><li><b>Vitaliciedade</b>, após 2 anos</li><li><b>Inamovibilidade</b></li><li><b>Irredutibilidade</b></li></ul></div><div class="ce-vm"><b>Proibições</b><ul><li><b>Advogar</b></li><li>Atividade <b>político-partidária</b></li><li>Receber <b>honorários</b></li></ul></div></div>
+      <p><b>Outro cargo público?</b> Só <b>um</b> de magistério.</p>`,
+      av: ['<b>Ação civil pública não é só dele.</b> A ação <b>penal</b> pública é que é privativa.', '<b>Não pode</b> representar nem dar consultoria a <b>entidade pública</b>.', 'O controle da polícia é <b>externo</b>, e não interno.'] },
     { t: '🏛️ Advocacia Pública', ini: 'o governo também precisa de advogado. São os advogados públicos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>AGU</th><th>Procu&shy;radorias dos estados e do DF</th></tr></thead><tbody>
-      <tr><td><b>Defende</b></td><td>A <b>União</b></td><td>O <b>estado</b> ou o DF</td></tr>
-      <tr><td><b>Dá consultoria</b></td><td>Só ao <b>Executivo</b></td><td>À unidade federada</td></tr></tbody></table></div>
-      <p><b>Cuidado:</b> a AGU <b>representa</b> a União inteira (os três Poderes), mas só <b>aconselha</b> o Executivo.</p>
-      <p><b>Chefe da AGU:</b> o presidente escolhe <b>livremente</b>. Precisa ter mais de <b>35 anos</b>, e <b>não</b> precisa ser da carreira nem passar pelo Senado.</p>
-      <p><b>Dívida de tributo da União:</b> quem cobra é a <b>Procuradoria-Geral da Fazenda Nacional</b>.</p>
-      <p><b>Procurador do estado:</b> concurso, com a <b>OAB</b> em todas as fases, e <b>estabilidade</b> após <b>3 anos</b>.</p>
-      <p><b>Estabilidade não é vitaliciedade.</b> O advogado público não é vitalício.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>AGU</th><th>Procu&shy;radorias dos estados e do DF</th></tr></thead><tbody><tr><td><b>Defende</b></td><td>A <b>União</b></td><td>O <b>estado</b> ou o DF</td></tr><tr><td><b>Dá consultoria</b></td><td>Só ao <b>Executivo</b></td><td>À unidade federada</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Chefe da AGU</b>O presidente escolhe <b>livremente</b>. Mais de <b>35 anos</b>.</div><div><b>Procurador do estado</b>Concurso, com a <b>OAB</b> em todas as fases, e <b>estabilidade</b> após <b>3 anos</b></div></div>
+      <p><b>Dívida de tributo da União:</b> quem cobra é a <b>Procuradoria-Geral da Fazenda Nacional</b>.</p>`,
+      av: ['A AGU <b>representa</b> os três Poderes, mas só <b>aconselha</b> o Executivo.', 'O chefe da AGU <b>não</b> precisa ser da carreira nem passar pelo Senado.', '<b>Estabilidade não é vitaliciedade</b>: o advogado público não é vitalício.'] },
     { t: '🤲 Advocacia e Defensoria', ini: 'quem não pode pagar advogado tem direito a um de graça.', h: `
       <p><b>Advogado:</b> é <b>indispensável</b> à Justiça e <b>inviolável</b> pelo que diz no trabalho, <b>nos limites da lei</b>.</p>
-      <p><b>Nem sempre é obrigatório:</b> o <i>habeas corpus</i>, por exemplo, dispensa advogado.</p>
-      <p><b>Defensoria Pública:</b></p>
-      <ul><li>defende os <b>necessitados</b>, de forma <b>integral e gratuita</b>;</li><li>atua na Justiça e <b>fora dela</b>;</li><li>defende direitos <b>individuais e coletivos</b>;</li><li>tem <b>autonomia</b> e faz a própria proposta de orçamento.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Promotor</th><th>Defensor</th></tr></thead><tbody>
-      <tr><td><b>Vitalício?</b></td><td><b>Sim</b></td><td><b>Não</b></td></tr>
-      <tr><td><b>Inamovível?</b></td><td><b>Sim</b></td><td><b>Sim</b></td></tr>
-      <tr><td><b>Advoga por fora?</b></td><td><b>Não</b></td><td><b>Não</b></td></tr></tbody></table></div>` }
+      <div class="ce-cx ce-vd"><b>Defensoria Pública</b><ul><li>Defende os <b>necessitados</b>, de forma <b>integral e gratuita</b></li><li>Atua na Justiça e <b>fora dela</b></li><li>Defende direitos <b>individuais e coletivos</b></li><li>Tem <b>autonomia</b> e faz a própria proposta de orçamento</li></ul></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Promotor</th><th>Defensor</th></tr></thead><tbody><tr><td><b>Vitalício?</b></td><td><b>Sim</b></td><td><b>Não</b></td></tr><tr><td><b>Inamovível?</b></td><td><b>Sim</b></td><td><b>Sim</b></td></tr><tr><td><b>Advoga por fora?</b></td><td><b>Não</b></td><td><b>Não</b></td></tr></tbody></table></div>`,
+      av: ['Advogado <b>nem sempre é obrigatório</b>: o <i>habeas corpus</i>, por exemplo, dispensa.', 'Defensor é <b>inamovível</b>, mas <b>não</b> é vitalício.', 'A Defensoria atua também <b>fora</b> da Justiça e em direitos <b>coletivos</b>.'] }
   ],
   bizus: ['Essenciais à Justiça, mas fora do Judiciário.', 'PGR passa pelo Senado; PGJ vem de lista tríplice.', 'Ação penal pública é privativa; ação civil pública, não.', 'AGU: representa a União, aconselha o Executivo.', 'Defensor é inamovível, mas não é vitalício.'],
   jogos: [

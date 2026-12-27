@@ -4,44 +4,33 @@ const L43 = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm';
 centralAdd({
   id: 'cp-bf', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 4.320/1964, arts. 3º, 43 e 103, conferidos no Planalto; estrutura do MCASP, em resumo nosso; contas próprias, conferidas por cálculo',
+  novo: 1,
   resumo: [
     { t: '💧 Para que serve', ini: 'é o extrato do ano: quanto dinheiro havia, quanto entrou, quanto saiu e quanto sobrou.', h: `
-      <p>O <b>Balanço Financeiro (BF)</b> mostra:</p>
-      <ul><li>a receita e a despesa <b>orçamentárias</b>;</li><li>os recebimentos e pagamentos <b>extraorçamentários</b>;</li><li>o saldo em espécie que <b>veio do ano anterior</b>;</li><li>o saldo que <b>passa ao ano seguinte</b>.</li></ul>
-      <p><b>Dois lados, com total igual:</b> <b>ingressos</b> (de onde veio) = <b>dispêndios</b> (para onde foi).</p>
-      <p>No MCASP, receitas e despesas aparecem por <b>fonte ou destinação de recursos</b>: <b>ordinária</b> (uso livre) ou <b>vinculada</b> (uso definido).</p>` },
+      <ul><li>Receita e despesa <b>orçamentárias</b>.</li><li>Recebimentos e pagamentos <b>extraorçamentários</b>.</li><li>Saldo que <b>veio do ano anterior</b>.</li><li>Saldo que <b>passa ao ano seguinte</b>.</li></ul>
+      <div class="ce-cx ce-az"><b>Dois lados, com total igual</b><b>ingressos</b> (de onde veio) = <b>dispêndios</b> (para onde foi)</div>
+      <p>No MCASP, a <b>fonte ou destinação</b> pode ser <b>ordinária</b> (uso livre) ou <b>vinculada</b> (uso definido).</p>`,
+      av: ['O balanço mostra também o <b>extraorçamentário</b>, e não só o orçamento.', 'O saldo <b>inicial</b> fica nos ingressos; o <b>final</b>, nos dispêndios.', 'Os totais são <b>sempre iguais</b>: isso não quer dizer resultado zero.'] },
     { t: '🧱 A estrutura', ini: 'as mesmas linhas aparecem dos dois lados: uma para o que entrou, outra para o que saiu.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ingressos</th><th>Dispêndios</th></tr></thead><tbody>
-      <tr><td>Receita orçamentária <b>arrecadada</b></td><td>Despesa orçamentária <b>empenhada</b></td></tr>
-      <tr><td>Transferências financeiras <b>recebidas</b></td><td>Transferências financeiras <b>concedidas</b></td></tr>
-      <tr><td>Recebimentos <b>extraorçamentários</b></td><td>Pagamentos <b>extraorçamentários</b></td></tr>
-      <tr><td>Saldo do exercício <b>anterior</b></td><td>Saldo para o exercício <b>seguinte</b></td></tr></tbody></table></div>
-      <p><b>Transferência financeira:</b> dinheiro que passa entre órgãos <b>do mesmo ente</b>. <b>Não</b> é receita nem despesa orçamentária.</p>
-      <p><b>Extraorçamentários comuns:</b> depósitos em garantia, consignações descontadas da folha e restos a pagar.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ingressos</th><th>Dispêndios</th></tr></thead><tbody><tr><td>Receita orçamentária <b>arrecadada</b></td><td>Despesa orçamentária <b>empenhada</b></td></tr><tr><td>Transferências financeiras <b>recebidas</b></td><td>Transferências financeiras <b>concedidas</b></td></tr><tr><td>Recebimentos <b>extraorçamentários</b></td><td>Pagamentos <b>extraorçamentários</b></td></tr><tr><td>Saldo do exercício <b>anterior</b></td><td>Saldo para o exercício <b>seguinte</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Transferência financeira</b>Dinheiro que passa entre órgãos <b>do mesmo ente</b>. <b>Não</b> é receita nem despesa orçamentária.</div>
+      <p><b>Extraorçamentários comuns:</b> depósitos em garantia, consignações descontadas da folha e restos a pagar.</p>`,
+      av: ['A despesa entra pela <b>empenhada</b>, e não pela paga.', 'Transferência <b>financeira</b> não é a transferência corrente ou de capital do orçamento.', 'O saldo para o exercício <b>seguinte</b> fica nos dispêndios.'] },
     { t: '🔁 O truque dos restos a pagar', ini: 'a despesa entra inteira, até a parte não paga. Para o saldo fechar, essa parte volta como se fosse entrada.', h: `
       <p>A despesa entra pelo valor <b>empenhado</b>. Mas parte dela <b>ainda não saiu</b> do caixa.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Restos a pagar</th><th>Vai para</th></tr></thead><tbody>
-      <tr><td><b>Inscritos</b> neste ano</td><td><b>Ingresso</b> extraorçamentário</td></tr>
-      <tr><td>De anos anteriores, <b>pagos</b> neste ano</td><td><b>Dispêndio</b> extraorçamentário</td></tr></tbody></table></div>
-      <p><b>Inscritos</b> = despesa empenhada − despesa paga.</p>
-      <p><b>Exemplo:</b> empenhou 100 e pagou 80. Sai 100 e volta 20. Efeito no caixa: <b>−80</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Inscritos neste ano</b><b>Ingresso</b> extraorçamentário</div><div class="ce-vm"><b>De anos anteriores, pagos neste ano</b><b>Dispêndio</b> extraorçamentário</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: empenhou 100 e pagou 80</b><ul><li>Sai a despesa: 100</li><li>Voltam os inscritos (100 − 80): 20</li><li>Efeito no caixa: <b>−80</b></li></ul></div>`,
+      av: ['Inscrição de restos a pagar é <b>ingresso</b>, embora não entre dinheiro. É um ajuste.', '<b>Pagar</b> restos de anos anteriores é dispêndio.', 'Inscritos = despesa empenhada − despesa <b>paga</b>.'] },
     { t: '🧮 Resultado financeiro', ini: 'é quanto o dinheiro em caixa aumentou ou diminuiu no ano. Há dois caminhos, e os dois dão o mesmo número.', h: `
-      <p><b>Caminho 1:</b> saldo para o exercício <b>seguinte</b> − saldo do exercício <b>anterior</b>.</p>
-      <p><b>Caminho 2:</b> (receitas + transferências recebidas + recebimentos extra) − (despesas + transferências concedidas + pagamentos extra).</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ingressos</th><th>Dispêndios</th></tr></thead><tbody>
-      <tr><td>Receita: 500</td><td>Despesa empenhada: 460</td></tr>
-      <tr><td>RP inscritos: 40</td><td>RP pagos: 30</td></tr>
-      <tr><td>Saldo anterior: 70</td><td>Saldo seguinte: <b>120</b></td></tr>
-      <tr><td>Total: <b>610</b></td><td>Total: <b>610</b></td></tr></tbody></table></div>
-      <p><b>Resultado:</b> 120 − 70 = <b>50</b>. Ou 540 − 490 = <b>50</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Caminho 1</b>saldo para o exercício <b>seguinte</b> − saldo do exercício <b>anterior</b></div><div class="ce-az"><b>Caminho 2</b>(receitas + transferências recebidas + recebimentos extra) − (despesas + transferências concedidas + pagamentos extra)</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ingressos</th><th>Dispêndios</th></tr></thead><tbody><tr><td>Receita: 500</td><td>Despesa empenhada: 460</td></tr><tr><td>RP inscritos: 40</td><td>RP pagos: 30</td></tr><tr><td>Saldo anterior: 70</td><td>Saldo seguinte: <b>120</b></td></tr><tr><td>Total: <b>610</b></td><td>Total: <b>610</b></td></tr></tbody></table></div>
+      <p><b>Resultado:</b> 120 − 70 = <b>50</b>. Ou 540 − 490 = <b>50</b>.</p>`,
+      av: ['No caminho 2, os <b>saldos</b> ficam fora da conta.', 'Os dois caminhos dão o <b>mesmo</b> valor. Use um para conferir o outro.', 'Resultado financeiro não é o <b>saldo final</b>: é a <b>variação</b> do caixa.'] },
     { t: '🕵️ Como interpretar', ini: 'caixa maior não quer dizer que as contas vão bem. Pode ser só conta que ainda não foi paga.', h: `
-      <p>Resultado financeiro <b>positivo</b> costuma indicar equilíbrio, mas <b>não prova</b> boa gestão. Ele pode vir de <b>mais restos a pagar</b> ou de dívida nova.</p>
-      <p><b>Não confunda:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Conta</th><th>Onde</th></tr></thead><tbody>
-      <tr><td><b>Resultado financeiro</b></td><td>Saldo final − saldo inicial de caixa</td><td><b>BF</b></td></tr>
-      <tr><td><b>Superavit financeiro</b></td><td>Ativo financeiro − passivo financeiro</td><td><b>Balanço Patrimonial</b></td></tr>
-      <tr><td><b>Resultado orçamentário</b></td><td>Receita arrecadada − despesa empenhada</td><td><b>Balanço Orçamentário</b></td></tr></tbody></table></div>
-      <p>Só o <b>superavit financeiro</b> é fonte para abrir <b>crédito adicional</b>.</p>` }
+      <div class="ce-cx ce-am"><b>Resultado positivo</b>Costuma indicar equilíbrio, mas <b>não prova</b> boa gestão. Pode vir de <b>mais restos a pagar</b> ou de dívida nova.</div>
+      <h4>Não confunda</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Conta</th><th>Onde</th></tr></thead><tbody><tr><td><b>Resultado financeiro</b></td><td>Saldo final − saldo inicial de caixa</td><td><b>BF</b></td></tr><tr><td><b>Superavit financeiro</b></td><td>Ativo financeiro − passivo financeiro</td><td><b>Balanço Patrimonial</b></td></tr><tr><td><b>Resultado orçamentário</b></td><td>Receita arrecadada − despesa empenhada</td><td><b>Balanço Orçamentário</b></td></tr></tbody></table></div>`,
+      av: ['Só o <b>superavit financeiro</b> é fonte para abrir <b>crédito adicional</b>.', 'Resultado financeiro sai do <b>BF</b>. Superavit financeiro sai do <b>Balanço Patrimonial</b>.', 'O resultado <b>orçamentário</b> não usa saldo de caixa.'] }
   ],
   bizus: ['Tinha, entrou, saiu, sobrou.', 'Recebida à esquerda, concedida à direita.', 'Inscreveu, entra; pagou, sai.', 'Resultado: o que sobrou menos o que havia.', 'Resultado é do BF; superavit é do BP.'],
   jogos: [

@@ -2,37 +2,32 @@
 centralAdd({
   id: 'est-dispersao', revisado: '2026-12-26',
   fontes: 'Definições e fórmulas consagradas da estatística descritiva; dados e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '↔️ Amplitude total e interquartílica', ini: 'dispersão mede o quanto os números estão espalhados. O jeito mais simples é ver a distância entre o maior e o menor.', h: `
-      <ul><li><b>Amplitude total</b> = <b>maior − menor</b>. Usa só dois valores e sofre muito com extremos.</li>
-      <li><b>Amplitude interquartílica</b> = <b>Q3 − Q1</b>. Mostra os <b>50% centrais</b> e quase não sofre com extremos.</li></ul>
-      <p><b>Exemplo:</b> 3, 3, 7, 7 → amplitude total = 7 − 3 = <b>4</b>.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>Amplitude total</b><b>Maior − menor</b>. Usa só dois valores e sofre muito com extremos.</div><div class="ce-az"><b>Amplitude interquartílica</b><b>Q3 − Q1</b>. Mostra os <b>50% centrais</b> e quase não sofre com extremos.</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>3, 3, 7, 7 → amplitude total = 7 − 3 = <b>4</b>.</div>`,
+      av: ['A amplitude total <b>ignora</b> o que há entre o maior e o menor.', 'Há valor extremo? A <b>interquartílica</b> é mais segura.', 'Amplitude é <b>diferença</b>, e não o maior valor.'] },
     { t: '🎯 Variância e desvio padrão', ini: 'você mede a distância de cada número até a média. Eleva ao quadrado, para o negativo não anular o positivo, e tira a média disso.', h: `
-      <ol><li>Ache a <b>média</b>.</li><li>Subtraia a média de cada valor e <b>eleve ao quadrado</b>.</li><li>Some e <b>divida</b>.</li></ol>
-      <p><b>Exemplo:</b> 3, 3, 7, 7. Média 5. Quadrados: 4 + 4 + 4 + 4 = 16.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Variância</th><th>Divide por</th><th>No exemplo</th></tr></thead><tbody>
-      <tr><td><b>Populacional</b></td><td><b>n</b></td><td>16 ÷ 4 = 4</td></tr>
-      <tr><td><b>Amostral</b></td><td><b>n − 1</b></td><td>16 ÷ 3 ≈ 5,33</td></tr></tbody></table></div>
-      <p><b>Desvio padrão</b> = <b>raiz da variância</b>. Aqui, √4 = 2. Ele volta à <b>unidade dos dados</b>; a variância fica na unidade ao quadrado.</p>
-      <p>Variância <b>zero</b> significa que todos os valores são <b>iguais</b>.</p>` },
+      <div class="ce-pa"><div>Ache a <b>média</b></div><div>Subtraia a média de cada valor e <b>eleve ao quadrado</b></div><div>Some e <b>divida</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>3, 3, 7, 7. Média 5. Quadrados: 4 + 4 + 4 + 4 = 16.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Variância</th><th>Divide por</th><th>No exemplo</th></tr></thead><tbody><tr><td><b>Populacional</b></td><td><b>n</b></td><td>16 ÷ 4 = 4</td></tr><tr><td><b>Amostral</b></td><td><b>n − 1</b></td><td>16 ÷ 3 ≈ 5,33</td></tr></tbody></table></div>
+      <p><b>Desvio padrão</b> = <b>raiz da variância</b>. Aqui, √4 = 2.</p>`,
+      av: ['Amostral divide por <b>n − 1</b>. Populacional, por <b>n</b>.', 'O desvio padrão volta à <b>unidade dos dados</b>. A variância fica na unidade ao quadrado.', 'Variância <b>zero</b>: todos os valores são <b>iguais</b>.'] },
     { t: '⚡ Atalho da variância', ini: 'dá para achar a variância sem calcular distância por distância. Basta ter a média dos quadrados e o quadrado da média.', h: `
-      <p><b>Variância populacional = média dos quadrados − quadrado da média</b></p>
-      <p><b>Exemplo:</b> 3, 3, 7, 7.</p>
-      <ul><li>Média dos quadrados: (9 + 9 + 49 + 49) ÷ 4 = <b>29</b>.</li><li>Quadrado da média: 5² = <b>25</b>.</li><li>Variância: 29 − 25 = <b>4</b>.</li></ul>
-      <p>É o caminho quando a questão dá só a <b>soma dos valores</b> e a <b>soma dos quadrados</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Atalho</b>Variância populacional = <b>média dos quadrados − quadrado da média</b>.</div>
+      <h4>🧮 Exemplo com 3, 3, 7, 7</h4>
+      <div class="ce-fx"><div class="ce-az"><b>Média dos quadrados</b><span>(9 + 9 + 49 + 49) ÷ 4 = <b>29</b></span></div><div class="ce-am"><b>Quadrado da média</b><span>5² = <b>25</b></span></div><div class="ce-vd"><b>Variância</b><span>29 − 25 = <b>4</b></span></div></div>`,
+      av: ['É o caminho quando a questão dá só a <b>soma dos valores</b> e a <b>soma dos quadrados</b>.', 'Média dos quadrados <b>não é</b> quadrado da média.', 'O atalho dá a variância <b>populacional</b>.'] },
     { t: '🔧 Somar e multiplicar os dados', ini: 'se todos ganham o mesmo bônus, a distância entre eles não muda. Se todos os salários dobram, a distância também dobra.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Medida</th><th>Somar k</th><th>Multiplicar por k</th></tr></thead><tbody>
-      <tr><td><b>Média</b></td><td>+ k</td><td>× k</td></tr>
-      <tr><td><b>Desvio padrão</b></td><td><b>Não muda</b></td><td>× |k|</td></tr>
-      <tr><td><b>Variância</b></td><td><b>Não muda</b></td><td>× <b>k²</b></td></tr></tbody></table></div>
-      <p><b>|k|</b> é k sem o sinal: o desvio padrão nunca é negativo.</p>
-      <p><b>Exemplo:</b> desvio padrão 2. Se Y = 3X + 5, o desvio padrão de Y é 3 × 2 = <b>6</b>. O “+ 5” não conta.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Medida</th><th>Somar k</th><th>Multiplicar por k</th></tr></thead><tbody><tr><td><b>Média</b></td><td>+ k</td><td>× k</td></tr><tr><td><b>Desvio padrão</b></td><td><b>Não muda</b></td><td>× |k|</td></tr><tr><td><b>Variância</b></td><td><b>Não muda</b></td><td>× <b>k²</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Desvio padrão 2. Se Y = 3X + 5, o desvio padrão de Y é 3 × 2 = <b>6</b>. O “+ 5” não conta.</div>`,
+      av: ['<b>Somar</b> uma constante não muda desvio padrão nem variância.', 'Multiplicar por k: a variância fica vezes <b>k²</b>.', '|k| é k sem o sinal: o desvio padrão <b>nunca é negativo</b>.'] },
     { t: '📐 Coeficiente de variação', ini: 'um erro de R$ 10 é muito num lanche e pouco num carro. O coeficiente compara o espalhamento com o tamanho da média.', h: `
-      <p><b>CV = desvio padrão ÷ média</b> (em geral, em %).</p>
-      <ul><li><b>Não tem unidade:</b> serve para comparar grupos com médias ou unidades diferentes.</li>
-      <li><b>Menor CV</b> = grupo <b>mais homogêneo</b>, em termos relativos.</li></ul>
-      <p><b>Exemplo:</b> média 50 e desvio 10 → CV = <b>20%</b>. Média 200 e desvio 20 → CV = <b>10%</b>. O segundo é mais homogêneo, mesmo com desvio maior.</p>
-      <p>Se todos os valores positivos sobem na mesma porcentagem, o CV <b>não muda</b>.</p>` }
+      <div class="ce-cx ce-az"><b>CV = desvio padrão ÷ média</b>Em geral, em %. <b>Menor CV</b> = grupo <b>mais homogêneo</b>, em termos relativos.</div>
+      <h4>🧮 Quem é mais homogêneo?</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Média 50 e desvio 10</b>CV = <b>20%</b></div><div class="ce-vd"><b>Média 200 e desvio 20</b>CV = <b>10%</b>: mais homogêneo</div></div>`,
+      av: ['Desvio <b>maior</b> pode ter CV <b>menor</b>.', 'O CV <b>não tem unidade</b>: serve para comparar grupos com médias ou unidades diferentes.', 'Todos os valores positivos sobem na mesma <b>porcentagem</b>? O CV não muda.'] }
   ],
   bizus: ['Interquartílica: só o miolo, sem os extremos.', 'Amostra perde um: divide por n − 1.', 'Média dos quadrados menos quadrado da média.', 'Somar não espalha; multiplicar espalha.', 'Comparou grupos diferentes? Desvio sobre média.'],
   jogos: [

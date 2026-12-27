@@ -2,42 +2,30 @@
 centralAdd({
   id: 'est-conjuntas', revisado: '2026-12-27',
   fontes: 'Fórmulas de distribuição conjunta, covariância e correlação em resumo nosso, conferidas em material de estudo; dados e contas próprios',
+  novo: 1,
   resumo: [
     { t: '🧩 Tabela conjunta e marginais', ini: 'às vezes olhamos duas variáveis ao mesmo tempo. A tabela conjunta mostra a chance de cada par.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Y = 0</th><th>Y = 1</th><th>Total</th></tr></thead><tbody>
-      <tr><td><b>X = 0</b></td><td>0,3</td><td>0,2</td><td><b>0,5</b></td></tr>
-      <tr><td><b>X = 1</b></td><td>0,1</td><td>0,4</td><td><b>0,5</b></td></tr>
-      <tr><td><b>Total</b></td><td><b>0,4</b></td><td><b>0,6</b></td><td><b>1</b></td></tr></tbody></table></div>
-      <ul><li><b>Conjunta:</b> as células de dentro. P(X = 1 e Y = 1) = <b>0,4</b>.</li><li><b>Marginal:</b> os <b>totais</b>, na margem. P(Y = 1) = 0,2 + 0,4 = <b>0,6</b>.</li></ul>
-      <p><b>Todas as células somam 1.</b></p>
-      <p><b>Marginal de X:</b> some sobre <b>todos os valores de Y</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Y = 0</th><th>Y = 1</th><th>Total</th></tr></thead><tbody><tr><td><b>X = 0</b></td><td>0,3</td><td>0,2</td><td><b>0,5</b></td></tr><tr><td><b>X = 1</b></td><td>0,1</td><td>0,4</td><td><b>0,5</b></td></tr><tr><td><b>Total</b></td><td><b>0,4</b></td><td><b>0,6</b></td><td><b>1</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Conjunta</b>As células de <b>dentro</b>. P(X = 1 e Y = 1) = <b>0,4</b>.</div><div class="ce-vd"><b>Marginal</b>Os <b>totais</b>. P(Y = 1) = 0,2 + 0,4 = <b>0,6</b>.</div></div>`,
+      av: ['Todas as células somam <b>1</b>.', 'Marginal de X: some sobre <b>todos os valores de Y</b>.', 'A conjunta é <b>“e”</b>: os dois ao mesmo tempo.'] },
     { t: '🔍 Condicional', ini: 'na condicional, já sabemos o valor de uma variável. Por isso, só uma linha ou coluna interessa.', h: `
-      <p><b>Condicional = conjunta ÷ marginal</b> do que já se sabe.</p>
-      <p><b>Exemplo, na tabela do primeiro bloco:</b> sabendo que X = 1, qual é a chance de Y = 1?</p>
-      <ul><li>Conjunta: 0,4.</li><li>Marginal de X = 1: 0,5.</li><li>0,4 ÷ 0,5 = <b>0,8</b>.</li></ul>
-      <p><b>Esperança condicional:</b> é a média de Y usando só as chances <b>condicionais</b>.</p>
-      <p>No exemplo: 0 × 0,2 + 1 × 0,8 = <b>0,8</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Condicional = conjunta ÷ marginal do que já se sabe</b>É a chance de um valor, <b>sabendo</b> o outro.</div>
+      <div class="ce-cx ce-az"><b>🧮 Na tabela do primeiro bloco: sabendo que X = 1, qual é a chance de Y = 1?</b><ul><li>Conjunta: 0,4</li><li>Marginal de X = 1: 0,5</li><li>0,4 ÷ 0,5 = <b>0,8</b></li></ul></div>
+      <div class="ce-cx ce-vd"><b>🧮 Esperança condicional</b>É a média de Y usando só as chances <b>condicionais</b>. No exemplo: 0 × 0,2 + 1 × 0,8 = <b>0,8</b>.</div>`,
+      av: ['Divida pela marginal do que <b>já se sabe</b>.', '<b>Conjunta</b> 0,4 e <b>condicional</b> 0,8 são coisas diferentes.', 'As condicionais, para um X fixo, somam <b>1</b>.'] },
     { t: '🤝 Independência', ini: 'duas variáveis são independentes quando saber o valor de uma não ajuda a prever a outra.', h: `
-      <p><b>Conjunta = marginal × marginal</b>, em <b>todas</b> as células.</p>
-      <p><b>Teste, na tabela do primeiro bloco:</b></p>
-      <ul><li>P(X = 1) × P(Y = 1) = 0,5 × 0,6 = 0,3.</li><li>A célula conjunta vale 0,4.</li><li>São diferentes: as variáveis <b>não são</b> independentes.</li></ul>
-      <p><b>Basta uma célula falhar</b> para não haver independência.</p>` },
+      <div class="ce-cx ce-az"><b>Independentes se</b>Conjunta = <b>marginal × marginal</b>, em <b>todas</b> as células.</div>
+      <div class="ce-cx ce-az"><b>🧮 Teste, na tabela do primeiro bloco</b><ul><li>P(X = 1) × P(Y = 1) = 0,5 × 0,6 = 0,3</li><li>A célula conjunta vale 0,4</li><li>São diferentes: <b>não são</b> independentes</li></ul></div>`,
+      av: ['<b>Basta uma célula falhar</b> para não haver independência.', 'Uma célula que dá certo <b>não prova</b> independência.', 'Compare com o <b>produto</b> das marginais, e não com a soma.'] },
     { t: '↗️ Covariância', ini: 'a covariância mostra se duas variáveis andam para o mesmo lado ou para lados opostos.', h: `
-      <p><b>Cov(X, Y) = E(XY) − E(X) × E(Y)</b></p>
-      <p><b>Leia assim:</b> média do produto <b>menos</b> o produto das médias.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sinal</th><th>Sentido</th></tr></thead><tbody>
-      <tr><td><b>Positiva</b></td><td>Tendem a subir <b>juntas</b></td></tr>
-      <tr><td><b>Negativa</b></td><td>Uma sobe, e a outra tende a <b>cair</b></td></tr>
-      <tr><td><b>Zero</b></td><td>Sem relação <b>linear</b></td></tr></tbody></table></div>
-      <p><b>Exemplo, na mesma tabela:</b> E(XY) = 0,4. Então, 0,4 − 0,5 × 0,6 = <b>0,1</b>.</p>
-      <p><b>Cuidado com a mão única:</b> independentes têm covariância <b>zero</b>. Mas covariância zero <b>não prova</b> independência.</p>
-      <p><b>Constantes:</b> Cov(aX, bY) = <b>a × b</b> × Cov(X, Y). Somar constante não muda nada.</p>` },
+      <div class="ce-cx ce-az"><b>Cov(X, Y) = E(XY) − E(X) × E(Y)</b>Média do produto <b>menos</b> o produto das médias. Na mesma tabela: E(XY) = 0,4, e 0,4 − 0,5 × 0,6 = <b>0,1</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Positiva</b>Tendem a subir <b>juntas</b></div><div class="ce-vm"><b>Negativa</b>Uma sobe, e a outra tende a <b>cair</b></div><div><b>Zero</b>Sem relação <b>linear</b></div></div>
+      <p><b>Constantes:</b> Cov(aX, bY) = <b>a × b</b> × Cov(X, Y).</p>`,
+      av: ['Independentes têm covariância <b>zero</b>.', 'Mas covariância zero <b>não prova</b> independência.', 'Somar constante <b>não muda</b> a covariância.'] },
     { t: '📈 Correlação e variância da soma', ini: 'a correlação é a covariância em uma escala fixa. Assim, dá para dizer se a relação é forte ou fraca.', h: `
-      <p><b>Correlação = Cov(X, Y) ÷ (desvio de X × desvio de Y)</b></p>
-      <ul><li>Vai de <b>−1 a 1</b> e não tem unidade.</li><li><b>1 ou −1:</b> todos os pontos em uma <b>reta</b>, que sobe ou que desce.</li><li>Trocar metros por centímetros <b>não muda</b> a correlação.</li></ul>
-      <p><b>Variância da soma e da diferença:</b></p>
-      <ul><li>V(X + Y) = V(X) + V(Y) <b>+ 2</b> × Cov.</li><li>V(X − Y) = V(X) + V(Y) <b>− 2</b> × Cov.</li></ul>
-      <p><b>Se forem independentes,</b> a covariância é zero. Nos dois casos, basta <b>somar</b> as variâncias.</p>` }
+      <div class="ce-cx ce-az"><b>Correlação = Cov(X, Y) ÷ (desvio de X × desvio de Y)</b>Vai de <b>−1 a 1</b> e não tem unidade. Em <b>1 ou −1</b>, todos os pontos estão em uma <b>reta</b>, que sobe ou que desce.</div>
+      <div class="ce-cp"><div class="ce-am"><b>Soma</b>V(X + Y) = V(X) + V(Y) <b>+ 2</b> × Cov</div><div class="ce-az"><b>Diferença</b>V(X − Y) = V(X) + V(Y) <b>− 2</b> × Cov</div></div>`,
+      av: ['<b>Independentes</b>: nos dois casos, basta <b>somar</b> as variâncias.', 'Trocar metros por centímetros <b>não muda</b> a correlação.', 'Na diferença, V(Y) continua <b>somando</b>.'] }
   ],
   bizus: ['Marginal está na margem: é o total.', 'Condicional: célula dividida pelo total.', 'Independentes: a célula é o produto dos totais.', 'Média do produto menos produto das médias.', 'Correlação nunca passa de 1.'],
   jogos: [

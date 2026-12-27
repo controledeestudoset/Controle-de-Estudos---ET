@@ -2,47 +2,31 @@
 centralAdd({
   id: 'eco-elasticidade', revisado: '2026-12-26',
   fontes: 'Teoria microeconômica consagrada; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '📏 Elasticidade-preço da demanda', ini: 'mede o quanto as pessoas reagem quando o preço muda. Se o sal sobe 10%, quase ninguém deixa de comprar. Se a viagem sobe 10%, muita gente desiste.', h: `
-      <p><b>EPD = variação % da quantidade ÷ variação % do preço</b></p>
-      <p>O resultado é negativo, porque preço e quantidade andam em sentidos opostos. As provas costumam usar o valor <b>sem o sinal</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Valor sem sinal</th><th>Demanda</th></tr></thead><tbody>
-      <tr><td>Maior que 1</td><td><b>Elástica</b>: reage muito</td></tr>
-      <tr><td>Igual a 1</td><td><b>Unitária</b></td></tr>
-      <tr><td>Menor que 1</td><td><b>Inelástica</b>: reage pouco</td></tr>
-      <tr><td>Zero</td><td><b>Perfeitamente inelástica</b>: reta vertical</td></tr>
-      <tr><td>Infinito</td><td><b>Perfeitamente elástica</b>: reta horizontal</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> o preço sobe 10% e a quantidade cai 5%. EPD = 5 ÷ 10 = <b>0,5</b>: inelástica.</p>` },
+      <div class="ce-cx ce-az"><b>EPD = variação % da quantidade ÷ variação % do preço</b>O preço sobe 10% e a quantidade cai 5%: 5 ÷ 10 = <b>0,5</b>, inelástica.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Valor sem sinal</th><th>Demanda</th></tr></thead><tbody><tr><td>Maior que 1</td><td><b>Elástica</b>: reage muito</td></tr><tr><td>Igual a 1</td><td><b>Unitária</b></td></tr><tr><td>Menor que 1</td><td><b>Inelástica</b>: reage pouco</td></tr><tr><td>Zero</td><td><b>Perfeitamente inelástica</b>: reta vertical</td></tr><tr><td>Infinito</td><td><b>Perfeitamente elástica</b>: reta horizontal</td></tr></tbody></table></div>`,
+      av: ['O resultado é negativo, mas as provas costumam usar o valor <b>sem o sinal</b>.', 'Perfeitamente <b>inelástica</b> é reta <b>vertical</b>. Perfeitamente <b>elástica</b>, horizontal.', 'A quantidade vai em <b>cima</b> da divisão, e o preço, embaixo.'] },
     { t: '🔎 O que torna a demanda elástica', ini: 'quanto mais fácil trocar o produto por outro, mais a pessoa reage ao preço.', h: `
-      <p><b>A demanda é mais elástica quando:</b></p>
-      <ul><li>há muitos <b>substitutos</b> próximos;</li><li>o bem é <b>supérfluo</b>, e não essencial;</li>
-      <li>o gasto <b>pesa muito</b> no orçamento;</li><li>há <b>mais tempo</b> para se adaptar;</li>
-      <li>o mercado é definido de forma <b>restrita</b>: “uma marca de arroz” reage mais do que “alimentos”.</li></ul>
-      <p><b>Na demanda em linha reta</b>, a elasticidade <b>muda em cada ponto</b>: é elástica na parte de cima, unitária no meio e inelástica na parte de baixo.</p>` },
+      <div class="ce-cx ce-az"><b>A demanda é mais elástica quando</b><ul><li>Há muitos <b>substitutos</b> próximos</li><li>O bem é <b>supérfluo</b></li><li>O gasto <b>pesa muito</b> no orçamento</li><li>Há <b>mais tempo</b> para se adaptar</li><li>O mercado é <b>restrito</b>: “uma marca de arroz” reage mais do que “alimentos”</li></ul></div>
+      <h4>Na demanda em linha reta</h4>
+      <div class="ce-fx"><div class="ce-vd"><b>Parte de cima</b><span>Elástica</span></div><div class="ce-am"><b>Meio</b><span>Unitária</span></div><div class="ce-vm"><b>Parte de baixo</b><span>Inelástica</span></div></div>`,
+      av: ['Na linha reta, a elasticidade <b>muda em cada ponto</b>.', 'Inclinação constante <b>não</b> quer dizer elasticidade constante.', 'Mercado <b>amplo</b> é menos elástico que o restrito.'] },
     { t: '💵 Receita total', ini: 'subir o preço aumenta o caixa? Depende de quantos clientes vão embora. Se poucos saem, a receita sobe.', h: `
       <p><b>Receita total = preço × quantidade</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Demanda</th><th>Preço sobe</th><th>Preço cai</th></tr></thead><tbody>
-      <tr><td><b>Elástica</b></td><td>Receita <b>cai</b></td><td>Receita <b>sobe</b></td></tr>
-      <tr><td><b>Inelástica</b></td><td>Receita <b>sobe</b></td><td>Receita <b>cai</b></td></tr>
-      <tr><td><b>Unitária</b></td><td colspan="2">Receita <b>não muda</b></td></tr></tbody></table></div>
-      <p>Na demanda em linha reta, a receita é <b>máxima</b> no ponto de elasticidade <b>unitária</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Demanda</th><th>Preço sobe</th><th>Preço cai</th></tr></thead><tbody><tr><td><b>Elástica</b></td><td>Receita <b>cai</b></td><td>Receita <b>sobe</b></td></tr><tr><td><b>Inelástica</b></td><td>Receita <b>sobe</b></td><td>Receita <b>cai</b></td></tr><tr><td><b>Unitária</b></td><td colspan="2">Receita <b>não muda</b></td></tr></tbody></table></div>`,
+      av: ['Demanda <b>inelástica</b>: subir o preço <b>aumenta</b> a receita.', 'Demanda <b>elástica</b>: subir o preço <b>reduz</b> a receita.', 'Na linha reta, a receita é <b>máxima</b> na elasticidade <b>unitária</b>.'] },
     { t: '🔗 Renda, cruzada e oferta', ini: 'a mesma conta serve para medir a reação à renda, ao preço de outro bem ou a reação do produtor. Aqui o sinal importa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Elasticidade</th><th>Positiva</th><th>Negativa</th></tr></thead><tbody>
-      <tr><td><b>Renda</b></td><td>Bem <b>normal</b></td><td>Bem <b>inferior</b></td></tr>
-      <tr><td><b>Cruzada</b></td><td><b>Substitutos</b></td><td><b>Complementares</b></td></tr></tbody></table></div>
-      <ul><li><b>Renda maior que 1:</b> bem normal de <b>luxo</b> (superior).</li>
-      <li><b>Renda entre 0 e 1:</b> bem normal <b>necessário</b>.</li>
-      <li><b>Cruzada zero:</b> bens <b>independentes</b>.</li></ul>
-      <p><b>Exemplo da cruzada:</b> o preço de X sobe 10% e a demanda por Y sobe 4%. São 4 ÷ 10 = <b>+0,4</b>: substitutos.</p>
-      <p><b>Elasticidade-preço da oferta:</b> em regra é <b>positiva</b> e cresce com o <b>tempo</b> de adaptação do produtor.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Elasticidade</th><th>Positiva</th><th>Negativa</th></tr></thead><tbody><tr><td><b>Renda</b></td><td>Bem <b>normal</b></td><td>Bem <b>inferior</b></td></tr><tr><td><b>Cruzada</b></td><td><b>Substitutos</b></td><td><b>Complementares</b></td></tr></tbody></table></div>
+      <ul><li><b>Renda maior que 1:</b> bem normal de <b>luxo</b> (superior).</li><li><b>Renda entre 0 e 1:</b> bem normal <b>necessário</b>.</li><li><b>Cruzada zero:</b> bens <b>independentes</b>.</li></ul>
+      <div class="ce-cx ce-az"><b>🧮 Cruzada</b>O preço de X sobe 10% e a demanda por Y sobe 4%. São 4 ÷ 10 = <b>+0,4</b>: substitutos.</div>`,
+      av: ['Na renda e na cruzada, o <b>sinal importa</b>.', 'Bem <b>necessário</b> continua sendo normal.', 'A elasticidade-preço da <b>oferta</b>, em regra, é <b>positiva</b> e cresce com o <b>tempo</b> de adaptação do produtor.'] },
     { t: '🧾 Quem paga o imposto?', ini: 'a lei diz quem recolhe, mas o mercado decide quem suporta. Quem tem menos saída acaba pagando a maior parte.', h: `
-      <p><b>O lado mais inelástico suporta a maior parte do tributo</b>, seja quem for o obrigado a recolher.</p>
-      <ul><li>Demanda <b>perfeitamente inelástica</b>: o <b>consumidor</b> paga tudo.</li>
-      <li>Demanda <b>perfeitamente elástica</b>: o <b>produtor</b> paga tudo.</li></ul>
-      <p><b>Parte do consumidor</b> = Eo ÷ (Eo + Ed)<br><b>Parte do produtor</b> = Ed ÷ (Eo + Ed)</p>
-      <p>Eo é a elasticidade da oferta, e Ed, a da demanda sem o sinal.</p>
-      <p><b>Exemplo:</b> Eo = 3 e Ed = 1. Consumidor: 3 ÷ 4 = <b>75%</b>. Produtor: <b>25%</b>.</p>
-      <p><b>Peso morto:</b> é a perda de eficiência pelas trocas que deixam de ocorrer. Cresce quando oferta e demanda são <b>mais elásticas</b>.</p>` }
+      <div class="ce-cx ce-az"><b>Regra</b>O lado <b>mais inelástico</b> suporta a maior parte do tributo, seja quem for o obrigado a recolher.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Demanda perfeitamente inelástica</b>O <b>consumidor</b> paga tudo</div><div class="ce-am"><b>Demanda perfeitamente elástica</b>O <b>produtor</b> paga tudo</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Consumidor = Eo ÷ (Eo + Ed) · Produtor = Ed ÷ (Eo + Ed)</b>Eo é a elasticidade da oferta, e Ed, a da demanda sem o sinal. Com Eo = 3 e Ed = 1, o consumidor paga 3 ÷ 4 = <b>75%</b>, e o produtor, <b>25%</b>.</div>`,
+      av: ['Na parte do consumidor, em cima vai a elasticidade da <b>oferta</b>.', 'Não importa quem <b>recolhe</b> por lei, e sim quem é mais inelástico.', 'O <b>peso morto</b> cresce quando oferta e demanda são <b>mais elásticas</b>.'] }
   ],
   bizus: ['Em cima vai a quantidade; embaixo, o preço.', 'Tem substituto? Tem fuga.', 'Elástica: preço e receita brigam. Inelástica: andam juntos.', 'Cruzada: “+” substitui, “−” acompanha.', 'Quem não consegue fugir paga o imposto.'],
   jogos: [

@@ -2,48 +2,29 @@
 centralAdd({
   id: 'eco-moeda', revisado: '2026-12-27',
   fontes: 'Moeda, agregados e política monetária em resumo nosso, conferidos em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🪙 Para que serve a moeda', ini: 'antes da moeda, era preciso trocar um produto por outro. Quem tinha peixe precisava achar alguém que quisesse peixe.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Função</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Meio de troca</b></td><td>Pagar o almoço</td></tr>
-      <tr><td><b>Unidade de conta</b></td><td>Ver o preço na etiqueta</td></tr>
-      <tr><td><b>Reserva de valor</b></td><td>Guardar para o mês que vem</td></tr></tbody></table></div>
-      <p><b>A inflação</b> prejudica sobretudo a <b>reserva de valor</b>.</p>
-      <p><b>Moeda fiduciária:</b> vale pela <b>confiança</b>, e não por ouro guardado. É o caso do real.</p>
-      <p><b>Por que as pessoas querem moeda?</b></p>
-      <ul><li><b>Transação:</b> pagar as compras. Cresce com a <b>renda</b>.</li><li><b>Precaução:</b> cobrir imprevistos. Também cresce com a renda.</li><li><b>Especulação:</b> esperar a hora de aplicar. Cai quando os <b>juros</b> sobem.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Meio de troca</b>Pagar o almoço</div><div class="ce-az"><b>Unidade de conta</b>Ver o preço na etiqueta</div><div class="ce-az"><b>Reserva de valor</b>Guardar para o mês que vem</div></div>
+      <h4>Por que as pessoas querem moeda</h4>
+      <div class="ce-cp"><div><b>Transação</b>Pagar as compras. Cresce com a <b>renda</b>.</div><div><b>Precaução</b>Cobrir imprevistos. Cresce com a <b>renda</b>.</div><div><b>Especulação</b>Esperar a hora de aplicar. Cai quando os <b>juros</b> sobem.</div></div>`,
+      av: ['A inflação prejudica sobretudo a <b>reserva de valor</b>.', 'Moeda <b>fiduciária</b> vale pela confiança, e não por ouro guardado. É o caso do real.', 'Só o motivo <b>especulação</b> depende dos juros nessa divisão.'] },
     { t: '📚 Agregados monetários', ini: 'nem todo dinheiro está na carteira. Os agregados somam o dinheiro em grupos, do mais fácil de usar ao mais difícil.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>O que entra</th></tr></thead><tbody>
-      <tr><td><b>M1</b></td><td>Papel-moeda com o público + <b>depósitos à vista</b></td></tr>
-      <tr><td><b>M2</b></td><td>M1 + <b>poupança</b> + títulos de bancos + depósitos especiais remunerados</td></tr>
-      <tr><td><b>M3</b></td><td>M2 + <b>cotas de fundos</b> + operações compromissadas</td></tr>
-      <tr><td><b>M4</b></td><td>M3 + <b>títulos públicos</b> de alta liquidez</td></tr></tbody></table></div>
-      <p><b>Cada grupo contém o anterior.</b> O M1 é chamado de <b>meios de pagamento</b>.</p>
-      <p><b>Base monetária:</b> papel-moeda com o público + <b>reservas dos bancos</b>.</p>
-      <p><b>Cuidado:</b> depósito à vista entra no M1, mas <b>não</b> na base.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>O que entra</th></tr></thead><tbody><tr><td><b>M1</b></td><td>Papel-moeda com o público + <b>depósitos à vista</b></td></tr><tr><td><b>M2</b></td><td>M1 + <b>poupança</b> + títulos de bancos + depósitos especiais remunerados</td></tr><tr><td><b>M3</b></td><td>M2 + <b>cotas de fundos</b> + operações compromissadas</td></tr><tr><td><b>M4</b></td><td>M3 + <b>títulos públicos</b> de alta liquidez</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Base monetária</b>Papel-moeda com o público + <b>reservas dos bancos</b>.</div>`,
+      av: ['Depósito à vista entra no <b>M1</b>, mas <b>não</b> na base.', 'Cada grupo <b>contém o anterior</b>.', '<b>Poupança</b> está no M2. <b>Títulos públicos</b>, no M4.'] },
     { t: '✖️ Multiplicador monetário', ini: 'você deposita 100, o banco guarda uma parte e empresta o resto. Quem recebe deposita de novo, e o dinheiro se multiplica.', h: `
-      <p><b>Multiplicador = M1 ÷ base monetária</b></p>
-      <p>Também: <b>1 ÷ [1 − d × (1 − r)]</b></p>
-      <ul><li><b>d:</b> parte do M1 que está em depósitos à vista;</li><li><b>r:</b> parte dos depósitos que o banco guarda como reserva.</li></ul>
-      <p><b>Exemplo:</b> d = 0,8 e r = 0,25. 1 − 0,8 × 0,75 = 0,4. Multiplicador: 1 ÷ 0,4 = <b>2,5</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se sobe</th><th>O multiplicador</th></tr></thead><tbody>
-      <tr><td><b>Reserva</b> dos bancos (r)</td><td><b>Cai</b></td></tr>
-      <tr><td><b>Depósito</b> à vista (d)</td><td><b>Sobe</b></td></tr></tbody></table></div>
-      <p><b>Quem cria moeda?</b> O Banco Central cria a base. Os <b>bancos comerciais</b> também criam moeda, ao emprestar.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Multiplicador = M1 ÷ base monetária, ou 1 ÷ [1 − d × (1 − r)]</b><ul><li><b>d</b>: parte do M1 em depósitos à vista</li><li><b>r</b>: parte dos depósitos guardada como reserva</li><li>Com d = 0,8 e r = 0,25: 1 − 0,8 × 0,75 = 0,4, e 1 ÷ 0,4 = <b>2,5</b></li></ul></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se sobe</th><th>O multiplicador</th></tr></thead><tbody><tr><td><b>Reserva</b> dos bancos (r)</td><td><b>Cai</b></td></tr><tr><td><b>Depósito</b> à vista (d)</td><td><b>Sobe</b></td></tr></tbody></table></div>`,
+      av: ['<b>Reserva</b> maior reduz o multiplicador. <b>Depósito</b> maior aumenta.', 'Os <b>bancos comerciais</b> também criam moeda, ao emprestar.', 'O Banco Central cria a <b>base</b>.'] },
     { t: '🎛️ Instrumentos do Banco Central', ini: 'o Banco Central tem três ferramentas principais para pôr ou tirar dinheiro da economia.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Instrumento</th><th>Mais moeda</th><th>Menos moeda</th></tr></thead><tbody>
-      <tr><td><b>Mercado aberto</b></td><td><b>Compra</b> títulos</td><td><b>Vende</b> títulos</td></tr>
-      <tr><td><b>Depósito compulsório</b></td><td>Reduz</td><td>Aumenta</td></tr>
-      <tr><td><b>Taxa de redesconto</b></td><td>Reduz</td><td>Aumenta</td></tr></tbody></table></div>
-      <ul><li><b>Compulsório:</b> parte dos depósitos que o banco é <b>obrigado</b> a recolher.</li><li><b>Redesconto:</b> empréstimo do Banco Central <b>aos bancos</b>.</li></ul>
-      <p><b>Pense no caminho do dinheiro:</b> quando o Banco Central compra um título, ele <b>paga</b>, e a moeda entra na economia.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Instrumento</th><th>Mais moeda</th><th>Menos moeda</th></tr></thead><tbody><tr><td><b>Mercado aberto</b></td><td><b>Compra</b> títulos</td><td><b>Vende</b> títulos</td></tr><tr><td><b>Depósito compulsório</b></td><td>Reduz</td><td>Aumenta</td></tr><tr><td><b>Taxa de redesconto</b></td><td>Reduz</td><td>Aumenta</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Compulsório</b>Parte dos depósitos que o banco é <b>obrigado</b> a recolher</div><div><b>Redesconto</b>Empréstimo do Banco Central <b>aos bancos</b></div></div>`,
+      av: ['O Banco Central <b>compra</b> título? Ele paga, e a moeda <b>entra</b> na economia.', '<b>Vende</b> título? A moeda <b>sai</b>.', 'Compulsório <b>maior</b> é menos moeda.'] },
     { t: '📉 Expandir ou contrair', ini: 'com mais dinheiro na praça, o crédito fica mais barato. Com menos, fica mais caro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Política</th><th>Juros</th><th>Demanda</th></tr></thead><tbody>
-      <tr><td><b>Expansionista</b></td><td><b>Caem</b></td><td><b>Sobe</b></td></tr>
-      <tr><td><b>Contracionista</b></td><td><b>Sobem</b></td><td><b>Cai</b></td></tr></tbody></table></div>
-      <ul><li><b>Contra a inflação de demanda:</b> contracionista.</li><li><b>Contra a recessão:</b> expansionista.</li></ul>
-      <p><b>Como age:</b> juros mais altos desanimam o <b>investimento</b> e o <b>consumo</b> a prazo.</p>
-      <p><b>Monetária × fiscal:</b> a monetária mexe com moeda e juros, pelo Banco Central. A fiscal mexe com <b>gastos e tributos</b>, pelo governo.</p>` }
+      <div class="ce-cp"><div class="ce-vd"><b>Expansionista</b><small>contra a recessão</small>Juros <b>caem</b>, demanda <b>sobe</b></div><div class="ce-vm"><b>Contracionista</b><small>contra a inflação de demanda</small>Juros <b>sobem</b>, demanda <b>cai</b></div></div>
+      <p><b>Como age:</b> juros mais altos desanimam o <b>investimento</b> e o <b>consumo</b> a prazo.</p>`,
+      av: ['<b>Monetária</b> mexe com moeda e juros, pelo Banco Central.', '<b>Fiscal</b> mexe com gastos e tributos, pelo governo.', 'Subir os <b>juros</b> é política contracionista.'] }
   ],
   bizus: ['Troca, conta e reserva.', 'M1 é o dinheiro pronto para uso.', 'Mais reserva, menos multiplicador.', 'Comprou título, pagou: entrou moeda.', 'Contrair a moeda sobe os juros.'],
   jogos: [

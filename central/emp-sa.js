@@ -4,42 +4,32 @@ const SA = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'emp-sa', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 6.404/1976, com as mudanças das Leis 10.303/2001 e 14.195/2021 e da Lei Complementar 182/2021, conferida no Planalto; exemplos e contas próprios',
+  novo: 1,
   resumo: [
     { t: '🏢 O que é a companhia', ini: 'o capital é dividido em pedaços chamados ações. Quem compra uma ação arrisca só o preço dela.', h: `
       <ul><li>O acionista responde até o <b>preço de emissão</b> das ações que subscreveu ou adquiriu.</li><li>É <b>sempre empresária</b>, seja qual for o objeto.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Companhia</th><th>Valores mobiliários</th></tr></thead><tbody>
-      <tr><td><b>Aberta</b></td><td><b>Admitidos</b> à negociação no mercado</td></tr>
-      <tr><td><b>Fechada</b></td><td><b>Não</b> admitidos</td></tr></tbody></table></div>
-      <p><b>Para constituir:</b></p>
-      <ol><li><b>2 pessoas</b>, pelo menos, subscrevem <b>todas</b> as ações;</li><li>entrada mínima de <b>10%</b> do preço das ações subscritas em <b>dinheiro</b>;</li><li><b>depósito</b> dessa entrada em banco.</li></ol>` },
+      <div class="ce-cp"><div class="ce-az"><b>Aberta</b>Valores mobiliários <b>admitidos</b> à negociação no mercado</div><div><b>Fechada</b><b>Não</b> admitidos</div></div>
+      <h4>Para constituir</h4>
+      <div class="ce-pa"><div><b>2 pessoas</b>, pelo menos, subscrevem <b>todas</b> as ações</div><div>Entrada mínima de <b>10%</b> do preço das ações subscritas em <b>dinheiro</b></div><div><b>Depósito</b> dessa entrada em banco</div></div>`,
+      av: ['O limite é o preço de <b>emissão</b>, e não o de mercado.', 'Na S.A., cada um responde pelas <b>suas</b> ações. Não há solidariedade pelas dos outros, como na limitada.', 'Os 10% são das ações subscritas em <b>dinheiro</b>.'] },
     { t: '🎫 Ações', ini: 'há ações que dão voto e ações que dão vantagem no dinheiro. A lei limita as que não votam.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Espécie</th><th>O que marca</th></tr></thead><tbody>
-      <tr><td><b>Ordinária</b></td><td><b>Voto</b></td></tr>
-      <tr><td><b>Preferencial</b></td><td><b>Vantagem</b>: prioridade no dividendo ou no reembolso</td></tr>
-      <tr><td><b>De fruição</b></td><td>Pode substituir ação <b>totalmente amortizada</b></td></tr></tbody></table></div>
-      <ul><li>Preferenciais <b>sem voto</b> ou com voto restrito: até <b>50%</b> do total de ações.</li><li>Regra: uma ordinária, <b>um voto</b>.</li><li><b>Voto plural</b>, desde 2021: até <b>10 votos</b> por ordinária. Na aberta, a classe deve ser criada <b>antes</b> da negociação em mercado.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Ordinária</b><b>Voto</b></div><div class="ce-vd"><b>Preferencial</b><b>Vantagem</b>: prioridade no dividendo ou no reembolso</div><div><b>De fruição</b>Pode substituir ação <b>totalmente amortizada</b></div></div>
+      <ul><li>Preferenciais <b>sem voto</b> ou com voto restrito: até <b>50%</b> do total de ações.</li><li>Regra: uma ordinária, <b>um voto</b>.</li></ul>
+      <div class="ce-cx ce-am"><b>🆕 Voto plural, desde 2021</b>Até <b>10 votos</b> por ordinária. Na aberta, a classe deve ser criada <b>antes</b> da negociação em mercado.</div>`,
+      av: ['O voto <b>plural</b> é da <b>ordinária</b>, e não da preferencial.', 'A vantagem da preferencial é <b>prioridade</b>, e não garantia de lucro.', 'O limite de 50% é das preferenciais <b>sem voto</b> ou com voto restrito.'] },
     { t: '📜 Outros títulos', ini: 'a companhia também capta dinheiro sem emitir ações. Quem tem esses títulos não vira sócio só por isso.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Título</th><th>O que dá ao titular</th></tr></thead><tbody>
-      <tr><td><b>Debênture</b></td><td>Direito de <b>crédito</b> contra a companhia</td></tr>
-      <tr><td><b>Bônus de subscrição</b></td><td>Direito de <b>subscrever ações</b>, pagando o preço</td></tr>
-      <tr><td><b>Parte beneficiária</b></td><td>Crédito <b>eventual</b>: participação nos lucros</td></tr></tbody></table></div>
-      <p><b>Partes beneficiárias:</b></p>
-      <ul><li>até <b>10%</b> dos lucros;</li><li>sem valor nominal e <b>fora</b> do capital;</li><li><b>proibidas</b> na companhia <b>aberta</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Debênture</b>Direito de <b>crédito</b> contra a companhia</div><div class="ce-vd"><b>Bônus de subscrição</b>Direito de <b>subscrever ações</b>, pagando o preço</div><div class="ce-am"><b>Parte beneficiária</b>Crédito <b>eventual</b>: participação nos lucros</div></div>
+      <div class="ce-cx ce-am"><b>Partes beneficiárias</b><ul><li>Até <b>10%</b> dos lucros</li><li>Sem valor nominal e <b>fora</b> do capital</li></ul></div>`,
+      av: ['Partes beneficiárias são <b>proibidas</b> na companhia <b>aberta</b>.', 'Debenturista é <b>credor</b>, e não sócio.', 'Bônus de subscrição não dá ação de graça: <b>paga-se o preço</b>.'] },
     { t: '🏛️ Órgãos', ini: 'a assembleia decide o principal. O conselho orienta. A diretoria executa e assina. O fiscal confere.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Órgão</th><th>Composição</th><th>Papel</th></tr></thead><tbody>
-      <tr><td><b>Assembleia geral</b></td><td>Acionistas</td><td>Reforma o estatuto, julga as contas</td></tr>
-      <tr><td><b>Conselho de administração</b></td><td>No mínimo <b>3</b></td><td>Orienta e elege os diretores</td></tr>
-      <tr><td><b>Diretoria</b></td><td><b>1 ou mais</b></td><td><b>Representa</b> a companhia</td></tr>
-      <tr><td><b>Conselho fiscal</b></td><td>De <b>3 a 5</b></td><td>Fiscaliza</td></tr></tbody></table></div>
-      <ul><li>Conselho de administração: <b>obrigatório</b> na aberta e na de <b>capital autorizado</b>.</li><li>Conselho fiscal: <b>existe</b> sempre, mas pode <b>não funcionar</b> sempre.</li><li>Gestão de conselheiros de administração e diretores: até <b>3 anos</b>, com reeleição.</li><li>Na aberta, em regra, o presidente do conselho <b>não</b> pode ser também o principal executivo.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Órgão</th><th>Composição</th><th>Papel</th></tr></thead><tbody><tr><td><b>Assembleia geral</b></td><td>Acionistas</td><td>Reforma o estatuto, julga as contas</td></tr><tr><td><b>Conselho de administração</b></td><td>No mínimo <b>3</b></td><td>Orienta e elege os diretores</td></tr><tr><td><b>Diretoria</b></td><td><b>1 ou mais</b></td><td><b>Representa</b> a companhia</td></tr><tr><td><b>Conselho fiscal</b></td><td>De <b>3 a 5</b></td><td>Fiscaliza</td></tr></tbody></table></div>
+      <ul><li>Gestão de conselheiros de administração e diretores: até <b>3 anos</b>, com reeleição.</li><li>Na aberta, em regra, o presidente do conselho <b>não</b> pode ser também o principal executivo.</li></ul>`,
+      av: ['Conselho de administração só é <b>obrigatório</b> na aberta e na de <b>capital autorizado</b>.', 'Conselho fiscal <b>existe</b> sempre, mas pode <b>não funcionar</b> sempre.', 'Quem <b>representa</b> a companhia é a <b>diretoria</b>, e não o conselho.'] },
     { t: '⚖️ Acionistas e administradores', ini: 'o acionista tem direitos que ninguém pode tirar. O administrador responde quando age mal, e não por todo prejuízo.', h: `
-      <p><b>Direitos essenciais</b> (nem o estatuto nem a assembleia tiram):</p>
-      <ul><li><b>lucros</b> e <b>acervo</b> na liquidação;</li><li><b>fiscalizar</b> a gestão;</li><li><b>preferência</b> na subscrição;</li><li><b>retirada</b>, nos casos da lei.</li></ul>
-      <p>O <b>voto não está</b> nessa lista.</p>
+      <div class="ce-cx ce-az"><b>Direitos essenciais: nem o estatuto nem a assembleia tiram</b><ul><li><b>Lucros</b> e <b>acervo</b> na liquidação</li><li><b>Fiscalizar</b> a gestão</li><li><b>Preferência</b> na subscrição</li><li><b>Retirada</b>, nos casos da lei</li></ul></div>
       <p><b>Controlador:</b> tem, de modo <b>permanente</b>, a maioria dos votos <b>e usa</b> de fato esse poder.</p>
-      <p><b>Dividendo obrigatório, se o estatuto não disser nada:</b> metade do lucro líquido ajustado.</p>
-      <p><b>Exemplo:</b> lucro de 1.000, reserva legal de 50 e reserva para contingências de 150. (1.000 − 50 − 150) ÷ 2 = <b>400</b>.</p>
-      <p><b>O administrador não responde</b> por ato <b>regular</b> de gestão. Responde se agir com <b>culpa ou dolo</b>, ou se <b>violar</b> a lei ou o estatuto.</p>` }
+      <div class="ce-cx ce-vd"><b>🧮 Dividendo obrigatório, se o estatuto não disser nada: metade do lucro líquido ajustado</b>Lucro de 1.000, reserva legal de 50 e reserva para contingências de 150: (1.000 − 50 − 150) ÷ 2 = <b>400</b>.</div>`,
+      av: ['O <b>voto não está</b> nos direitos essenciais.', 'Ter a maioria e <b>não usar</b> não faz o controlador.', 'O administrador não responde por ato <b>regular</b> de gestão. Responde por <b>culpa ou dolo</b>, ou por <b>violar</b> a lei ou o estatuto.'] }
   ],
   bizus: ['Pagou a ação, acabou o risco.', 'Ordinária vota; preferencial tem vantagem.', 'Debênture é dívida; bônus é bilhete para comprar ação.', 'Conselho pensa; diretor assina.', 'Voto não é direito essencial.'],
   jogos: [

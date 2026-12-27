@@ -4,49 +4,35 @@ const D = 'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/decreto/d120
 centralAdd({
   id: 'eco-inflacao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Decreto 12.079/2024 (meta para a inflação), arts. 1º a 6º, conferido no Planalto; inflação, curva de Phillips, índices, câmbio e modelo de Solow em resumo nosso, conferidos em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🎈 Tipos de inflação', ini: 'inflação é quando os preços sobem no geral, e não só o do tomate. O mesmo dinheiro passa a comprar menos.', h: `
       <p><b>Inflação:</b> alta <b>generalizada e contínua</b> dos preços.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>De onde vem</th></tr></thead><tbody>
-      <tr><td><b>De demanda</b></td><td>Compra-se <b>mais</b> do que se produz</td></tr>
-      <tr><td><b>De custos</b></td><td>Produzir fica <b>mais caro</b>, como na alta do petróleo</td></tr>
-      <tr><td><b>Inercial</b></td><td>A inflação <b>passada</b> é repassada, como nos contratos com reajuste automático</td></tr></tbody></table></div>
-      <ul><li><b>Deflação:</b> os preços <b>caem</b>.</li><li><b>Desinflação:</b> os preços ainda sobem, mas <b>mais devagar</b>.</li><li><b>Estagflação:</b> inflação com <b>economia parada</b>.</li></ul>
-      <p><b>Quem perde mais?</b> Em geral, quem tem renda fixa sem reajuste e guarda dinheiro em espécie.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>De demanda</b>Compra-se <b>mais</b> do que se produz</div><div class="ce-am"><b>De custos</b>Produzir fica <b>mais caro</b>, como na alta do petróleo</div><div><b>Inercial</b>A inflação <b>passada</b> é repassada, como nos contratos com reajuste automático</div></div>
+      <h4>Não troque</h4>
+      <div class="ce-cp"><div><b>Deflação</b>Os preços <b>caem</b></div><div><b>Desinflação</b>Ainda sobem, mas <b>mais devagar</b></div><div><b>Estagflação</b>Inflação com <b>economia parada</b></div></div>`,
+      av: ['Alta de <b>um só</b> produto não é inflação.', 'Na <b>desinflação</b>, os preços continuam subindo.', 'Em geral, perde mais quem tem <b>renda fixa sem reajuste</b> e guarda dinheiro em espécie.'] },
     { t: '📉 Curva de Phillips', ini: 'com a economia aquecida, há emprego, mas os preços sobem. Com a economia fria, ocorre o contrário.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Curva</th><th>Há troca?</th></tr></thead><tbody>
-      <tr><td><b>Curto</b></td><td><b>Desce</b></td><td><b>Sim</b>: menos desemprego, mais inflação</td></tr>
-      <tr><td><b>Longo</b></td><td><b>Vertical</b></td><td><b>Não</b>: o desemprego volta à taxa natural</td></tr></tbody></table></div>
-      <p><b>Expectativas:</b></p>
-      <ul><li><b>Adaptativas:</b> olham para o <b>passado</b>.</li><li><b>Racionais:</b> usam <b>toda a informação</b> disponível.</li></ul>
-      <p><b>Se todos esperam mais inflação,</b> a curva de curto prazo sobe.</p>
-      <p><b>Lei de Okun:</b> quando o desemprego fica <b>acima</b> da taxa natural, o produto fica <b>abaixo</b> do potencial.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Curto prazo</b>A curva <b>desce</b>: menos desemprego, mais inflação</div><div><b>Longo prazo</b>A curva é <b>vertical</b>: o desemprego volta à taxa natural</div></div>
+      <h4>Expectativas</h4>
+      <div class="ce-cp"><div><b>Adaptativas</b>Olham para o <b>passado</b></div><div><b>Racionais</b>Usam <b>toda a informação</b> disponível</div></div>`,
+      av: ['A troca entre inflação e desemprego só existe no <b>curto</b> prazo.', 'Se todos esperam mais inflação, a curva de curto prazo <b>sobe</b>.', '<b>Lei de Okun:</b> desemprego <b>acima</b> da taxa natural, produto <b>abaixo</b> do potencial.'] },
     { t: '🎯 Metas e índices de inflação', ini: 'o governo anuncia a inflação que quer. O Banco Central trabalha para chegar lá.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Faz o quê</th></tr></thead><tbody>
-      <tr><td><b>Conselho Monetário Nacional</b></td><td><b>Fixa</b> a meta e a tolerância, por proposta do Ministro da Fazenda</td></tr>
-      <tr><td><b>Banco Central</b></td><td><b>Executa</b> a política para cumprir a meta</td></tr></tbody></table></div>
-      <p><b>Desde 2025, a meta é contínua:</b> olha os últimos <b>12 meses</b>, mês a mês.</p>
-      <ul><li><b>Descumprimento:</b> <b>6 meses seguidos</b> fora da faixa.</li><li><b>Se descumprir:</b> nota no Relatório de Política Monetária e <b>carta aberta</b> ao Ministro da Fazenda.</li><li><b>Mudar a meta:</b> só com <b>36 meses</b> de antecedência.</li></ul>
-      <p><b>Valor atual:</b> 3%, com tolerância de 1,5 ponto. A faixa vai de <b>1,5% a 4,5%</b>.</p>
-      <p><b>Índices:</b> o da meta é o <b>IPCA</b> (IBGE), para famílias de 1 a 40 salários mínimos. O INPC (IBGE) vai de 1 a 5. O IGP-M é da FGV.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Conselho Monetário Nacional</b><b>Fixa</b> a meta e a tolerância, por proposta do Ministro da Fazenda</div><div class="ce-vd"><b>Banco Central</b><b>Executa</b> a política para cumprir a meta</div></div>
+      <div class="ce-cx ce-am"><b>🆕 Meta contínua, desde 2025</b><ul><li>Olha os últimos <b>12 meses</b>, mês a mês</li><li>Descumprimento: <b>6 meses seguidos</b> fora da faixa</li><li>Consequência: nota no Relatório de Política Monetária e <b>carta aberta</b> ao Ministro da Fazenda</li><li>Mudar a meta: só com <b>36 meses</b> de antecedência</li></ul></div>
+      <p><b>Valor atual:</b> 3%, com tolerância de 1,5 ponto. A faixa vai de <b>1,5% a 4,5%</b>.</p>`,
+      av: ['Quem <b>fixa</b> é o CMN. Quem <b>executa</b> é o Banco Central.', 'O índice da meta é o <b>IPCA</b> (IBGE), para famílias de 1 a 40 salários mínimos.', 'O <b>INPC</b> (IBGE) vai de 1 a 5. O <b>IGP-M</b> é da FGV.'] },
     { t: '💱 Câmbio', ini: 'a taxa de câmbio diz quantos reais custa um dólar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dólar</th><th>Real</th><th>Ajuda</th></tr></thead><tbody>
-      <tr><td>De 5 para <b>6</b></td><td>Perde valor</td><td>As <b>exportações</b></td></tr>
-      <tr><td>De 5 para <b>4</b></td><td>Ganha valor</td><td>As <b>importações</b></td></tr></tbody></table></div>
-      <p><b>Regimes:</b></p>
-      <ul><li><b>Fixo:</b> o Banco Central compra e vende dólares para <b>manter</b> a taxa.</li><li><b>Flutuante:</b> o <b>mercado</b> define a taxa.</li><li><b>Flutuação suja:</b> o mercado define, mas o Banco Central <b>às vezes intervém</b>.</li></ul>
-      <p><b>Câmbio real</b> = câmbio nominal × preço <b>de fora</b> ÷ preço <b>daqui</b>.</p>
-      <p><b>Exemplo:</b> dólar a 5. Um bem custa 20 dólares lá e 80 reais aqui. 5 × 20 ÷ 80 = <b>1,25</b>. O de fora está mais caro.</p>
-      <p><b>Lembre:</b> entrada de dólares faz o dólar <b>cair</b>. Juros internos altos atraem dólares.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Dólar de 5 para 6</b><small>ajuda as exportações</small>O real <b>perde</b> valor</div><div class="ce-am"><b>Dólar de 5 para 4</b><small>ajuda as importações</small>O real <b>ganha</b> valor</div></div>
+      <h4>Regimes</h4>
+      <div class="ce-cp"><div><b>Fixo</b>O Banco Central compra e vende dólares para <b>manter</b> a taxa</div><div><b>Flutuante</b>O <b>mercado</b> define a taxa</div><div><b>Flutuação suja</b>O mercado define, mas o Banco Central <b>às vezes intervém</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Câmbio real = nominal × preço de fora ÷ preço daqui</b>Dólar a 5. Um bem custa 20 dólares lá e 80 reais aqui: 5 × 20 ÷ 80 = <b>1,25</b>. O de fora está mais caro.</div>`,
+      av: ['Dólar <b>sobe</b>, real <b>perde</b> valor.', '<b>Entrada</b> de dólares faz o dólar <b>cair</b>.', 'Juros internos <b>altos</b> atraem dólares.'] },
     { t: '🌱 Crescimento: modelo de Solow', ini: 'por que alguns países enriquecem? Solow olha para máquinas, pessoas e tecnologia.', h: `
-      <ul><li><b>Poupança</b> vira investimento e <b>aumenta</b> o capital.</li><li><b>Desgaste</b> e mais população <b>reduzem</b> o capital por trabalhador.</li></ul>
-      <p><b>Estado estacionário:</b> o que se investe só <b>repõe</b> o que se perde. O capital por trabalhador para de mudar.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se sobe</th><th>Efeito de longo prazo, por trabalhador</th></tr></thead><tbody>
-      <tr><td><b>Poupança</b></td><td>Produto <b>maior</b>, mas o ritmo de crescimento volta ao que era</td></tr>
-      <tr><td><b>População</b></td><td>Produto <b>menor</b></td></tr>
-      <tr><td><b>Tecnologia</b></td><td>Crescimento <b>contínuo</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> produto = raiz de k, poupança 20%, desgaste 10% e população fixa. 0,2 × raiz de k = 0,1 × k. Raiz de k = 2, e k = <b>4</b>.</p>
-      <p><b>Regra de ouro:</b> a poupança que leva ao <b>maior consumo</b> por trabalhador no longo prazo.</p>` }
+      <div class="ce-cp"><div class="ce-vd"><b>Aumenta o capital por trabalhador</b><b>Poupança</b>, que vira investimento</div><div class="ce-vm"><b>Reduz o capital por trabalhador</b><b>Desgaste</b> e mais população</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se sobe</th><th>Efeito de longo prazo, por trabalhador</th></tr></thead><tbody><tr><td><b>Poupança</b></td><td>Produto <b>maior</b>, mas o ritmo de crescimento volta ao que era</td></tr><tr><td><b>População</b></td><td>Produto <b>menor</b></td></tr><tr><td><b>Tecnologia</b></td><td>Crescimento <b>contínuo</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Estado estacionário: o que se investe só repõe o que se perde</b>Produto = raiz de k, poupança 20%, desgaste 10% e população fixa. 0,2 × raiz de k = 0,1 × k. Raiz de k = 2, e k = <b>4</b>.</div>`,
+      av: ['Poupar mais eleva o <b>nível</b> do produto, e não o ritmo de crescimento no longo prazo.', 'Só a <b>tecnologia</b> traz crescimento contínuo por trabalhador.', '<b>Regra de ouro</b>: a poupança que leva ao maior <b>consumo</b>, e não ao maior produto.'] }
   ],
   bizus: ['Demanda puxa; custo empurra; inércia repete.', 'Phillips: troca só no curto prazo.', 'CMN fixa; Banco Central executa.', 'Dólar caro ajuda quem exporta.', 'Solow: só a tecnologia sustenta o crescimento.'],
   jogos: [

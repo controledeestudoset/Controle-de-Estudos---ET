@@ -2,48 +2,32 @@
 centralAdd({
   id: 'eco-modelos', revisado: '2026-12-27',
   fontes: 'Modelos clássico, keynesiano, IS-LM e IS-LM-BP em resumo nosso, conferidos em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🏛️ Modelo clássico', ini: 'para os clássicos, o mercado se ajusta sozinho. Se algo sobra, o preço cai até vender.', h: `
       <ul><li>Preços e salários são <b>flexíveis</b>.</li><li>A economia tende ao <b>pleno emprego</b>.</li><li><b>Lei de Say:</b> a <b>oferta</b> cria a sua própria demanda.</li></ul>
-      <p><b>Teoria quantitativa da moeda: M × V = P × Y</b></p>
-      <p>M é a moeda, V é a velocidade com que ela circula, P são os preços, e Y é o produto.</p>
-      <p><b>Exemplo:</b> M = 200, V = 5 e Y = 500. P = 1.000 ÷ 500 = <b>2</b>.</p>
-      <p><b>Com V e Y fixos,</b> mais moeda só traz <b>preços maiores</b>. O produto não muda: a moeda é <b>neutra</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Teoria quantitativa: M × V = P × Y</b>M é a moeda, V é a velocidade, P são os preços, e Y é o produto. Com M = 200, V = 5 e Y = 500: P = 1.000 ÷ 500 = <b>2</b>.</div>`,
+      av: ['Com V e Y fixos, mais moeda só traz <b>preços maiores</b>: a moeda é <b>neutra</b>.', 'Na Lei de Say, a <b>oferta</b> cria a demanda, e não o contrário.', 'Pleno emprego <b>automático</b> é ideia clássica, e não keynesiana.'] },
     { t: '🛒 Modelo keynesiano', ini: 'para Keynes, quem puxa a economia é a demanda. Se ninguém compra, a fábrica para, mesmo com gente querendo trabalhar.', h: `
       <p><b>A demanda determina a renda</b>, e pode haver equilíbrio <b>com desemprego</b>.</p>
-      <p><b>Propensão marginal a consumir (c):</b> parte de cada real a mais de renda que vai para o <b>consumo</b>. O resto é poupado.</p>
-      <p><b>Multiplicador = 1 ÷ (1 − c)</b></p>
-      <p><b>Exemplo:</b> c = 0,8. Multiplicador: 1 ÷ 0,2 = <b>5</b>. Um gasto a mais de 10 eleva a renda em <b>50</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se sobe</th><th>O multiplicador</th></tr></thead><tbody>
-      <tr><td>Propensão a <b>consumir</b></td><td><b>Sobe</b></td></tr>
-      <tr><td>Imposto sobre a renda</td><td><b>Cai</b></td></tr>
-      <tr><td>Propensão a <b>importar</b></td><td><b>Cai</b></td></tr></tbody></table></div>
-      <p><b>Por que cai?</b> Parte do dinheiro sai do giro: vai para o governo ou para fora do país.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Multiplicador = 1 ÷ (1 − c)</b>c é a propensão marginal a consumir. Com c = 0,8: 1 ÷ 0,2 = <b>5</b>. Um gasto a mais de 10 eleva a renda em <b>50</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se sobe</th><th>O multiplicador</th></tr></thead><tbody><tr><td>Propensão a <b>consumir</b></td><td><b>Sobe</b></td></tr><tr><td>Imposto sobre a renda</td><td><b>Cai</b></td></tr><tr><td>Propensão a <b>importar</b></td><td><b>Cai</b></td></tr></tbody></table></div>`,
+      av: ['Quanto <b>maior</b> a propensão a consumir, <b>maior</b> o multiplicador.', 'Imposto sobre a renda e importação <b>reduzem</b> o multiplicador, porque o dinheiro sai do giro.', 'Equilíbrio <b>não</b> significa pleno emprego.'] },
     { t: '✂️ IS-LM', ini: 'este modelo junta duas perguntas: quanto se produz e qual é a taxa de juros.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>IS</th><th>LM</th></tr></thead><tbody>
-      <tr><td><b>Mercado</b></td><td>De <b>bens</b></td><td>De <b>moeda</b></td></tr>
-      <tr><td><b>Inclinação</b></td><td><b>Desce</b></td><td><b>Sobe</b></td></tr>
-      <tr><td><b>Quem desloca</b></td><td>Política <b>fiscal</b></td><td>Política <b>monetária</b></td></tr></tbody></table></div>
-      <p><b>Políticas expansionistas, no caso comum:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Política</th><th>Renda</th><th>Juros</th></tr></thead><tbody>
-      <tr><td><b>Fiscal</b> (mais gasto)</td><td>Sobe</td><td><b>Sobem</b></td></tr>
-      <tr><td><b>Monetária</b> (mais moeda)</td><td>Sobe</td><td><b>Caem</b></td></tr></tbody></table></div>
-      <p><b>Efeito deslocamento</b> (crowding out): o gasto do governo sobe os juros, e isso <b>reduz o investimento privado</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>IS</th><th>LM</th></tr></thead><tbody><tr><td><b>Mercado</b></td><td>De <b>bens</b></td><td>De <b>moeda</b></td></tr><tr><td><b>Inclinação</b></td><td><b>Desce</b></td><td><b>Sobe</b></td></tr><tr><td><b>Quem desloca</b></td><td>Política <b>fiscal</b></td><td>Política <b>monetária</b></td></tr></tbody></table></div>
+      <h4>Políticas expansionistas, no caso comum</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Política</th><th>Renda</th><th>Juros</th></tr></thead><tbody><tr><td><b>Fiscal</b> (mais gasto)</td><td>Sobe</td><td><b>Sobem</b></td></tr><tr><td><b>Monetária</b> (mais moeda)</td><td>Sobe</td><td><b>Caem</b></td></tr></tbody></table></div>`,
+      av: ['As duas sobem a <b>renda</b>. A diferença está nos <b>juros</b>.', '<b>Efeito deslocamento</b> (crowding out): o gasto do governo sobe os juros e <b>reduz o investimento privado</b>.', 'Fiscal desloca a <b>IS</b>. Monetária desloca a <b>LM</b>.'] },
     { t: '🧗 Casos extremos', ini: 'em situações extremas, uma das políticas perde toda a força.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Armadilha da liquidez</th><th>Caso clássico</th></tr></thead><tbody>
-      <tr><td><b>LM</b></td><td><b>Horizontal</b></td><td><b>Vertical</b></td></tr>
-      <tr><td><b>Fiscal</b></td><td>Efeito <b>máximo</b></td><td><b>Nenhum</b> na renda</td></tr>
-      <tr><td><b>Monetária</b></td><td><b>Nenhum</b> efeito</td><td>Efeito <b>máximo</b></td></tr></tbody></table></div>
-      <p><b>Armadilha da liquidez:</b> os juros já estão muito baixos. As pessoas <b>guardam</b> toda moeda a mais, e os juros não caem.</p>
-      <p><b>Caso clássico:</b> a demanda por moeda não reage aos juros. O gasto do governo <b>expulsa</b> o mesmo valor de investimento privado.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Armadilha da liquidez</th><th>Caso clássico</th></tr></thead><tbody><tr><td><b>LM</b></td><td><b>Horizontal</b></td><td><b>Vertical</b></td></tr><tr><td><b>Fiscal</b></td><td>Efeito <b>máximo</b></td><td><b>Nenhum</b> na renda</td></tr><tr><td><b>Monetária</b></td><td><b>Nenhum</b> efeito</td><td>Efeito <b>máximo</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Armadilha da liquidez</b>Os juros já estão muito baixos. As pessoas <b>guardam</b> toda moeda a mais.</div><div class="ce-am"><b>Caso clássico</b>A demanda por moeda não reage aos juros. O gasto do governo <b>expulsa</b> o mesmo valor de investimento privado.</div></div>`,
+      av: ['LM <b>horizontal</b>: só a <b>fiscal</b> funciona.', 'LM <b>vertical</b>: só a <b>monetária</b> funciona.', 'Na armadilha, mais moeda <b>não derruba</b> os juros.'] },
     { t: '🌐 Economia aberta', ini: 'quando o dinheiro cruza a fronteira com liberdade, ele corre para onde os juros são maiores.', h: `
-      <p><b>Com capital livre</b> para entrar e sair, em uma economia pequena, os juros internos seguem os de fora. Então, a força da política depende do <b>câmbio</b>:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Câmbio</th><th>Fiscal</th><th>Monetária</th></tr></thead><tbody>
-      <tr><td><b>Fixo</b></td><td><b>Funciona</b></td><td>Não funciona</td></tr>
-      <tr><td><b>Flutuante</b></td><td>Não funciona</td><td><b>Funciona</b></td></tr></tbody></table></div>
-      <p><b>Por que a monetária falha no câmbio fixo?</b></p>
-      <ul><li>Mais moeda pressiona os juros para baixo.</li><li>O capital sai, e o câmbio ameaça subir.</li><li>O Banco Central <b>vende dólares</b> para segurar o câmbio e, ao vender, <b>recolhe</b> a moeda que tinha posto.</li></ul>
-      <p>Esse modelo se chama <b>Mundell-Fleming</b>, ou IS-LM-BP.</p>` }
+      <p><b>Com capital livre</b>, em uma economia pequena, os juros internos seguem os de fora. A força da política depende do <b>câmbio</b>:</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Câmbio</th><th>Fiscal</th><th>Monetária</th></tr></thead><tbody><tr><td><b>Fixo</b></td><td><b>Funciona</b></td><td>Não funciona</td></tr><tr><td><b>Flutuante</b></td><td>Não funciona</td><td><b>Funciona</b></td></tr></tbody></table></div>
+      <h4>Por que a monetária falha no câmbio fixo</h4>
+      <div class="ce-fx"><div class="ce-vd"><b>Mais moeda</b><span>Pressiona os juros para <b>baixo</b></span></div><div class="ce-am"><b>O capital sai</b><span>O câmbio ameaça subir</span></div><div class="ce-vm"><b>O Banco Central vende dólares</b><span>E <b>recolhe</b> a moeda que tinha posto</span></div></div>`,
+      av: ['<b>Fixo</b>: fiscal funciona. <b>Flutuante</b>: monetária funciona.', 'A conclusão vale com capital <b>livre</b> para entrar e sair.', 'O modelo se chama <b>Mundell-Fleming</b>, ou IS-LM-BP.'] }
   ],
   bizus: ['Clássico: a oferta manda. Keynes: a demanda manda.', 'Multiplicador: um sobre o que se poupa.', 'IS bens e fiscal; LM moeda e monetária.', 'LM deitada: fiscal. LM em pé: monetária.', 'Fixo com fiscal; flutuante com monetária.'],
   jogos: [

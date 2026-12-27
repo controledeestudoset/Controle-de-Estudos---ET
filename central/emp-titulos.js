@@ -4,46 +4,34 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/L10406compilada.htm'
 centralAdd({
   id: 'emp-titulos', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 887 a 914, Lei 7.357/1985 (cheque), Lei 5.474/1968 e Lei 13.775/2018 (duplicata), conferidos no Planalto; Lei Uniforme (Decreto 57.663/1966) e súmulas do STJ, em resumo nosso, conferidas em trechos transcritos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🧾 O que é título de crédito', ini: 'é um documento que vale pelo que está escrito nele. Quem o tem pode cobrar sem contar toda a história da dívida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Princípio</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Cartularidade</b></td><td>É preciso ter o <b>documento</b></td></tr>
-      <tr><td><b>Literalidade</b></td><td>Vale o que está <b>escrito</b> nele</td></tr>
-      <tr><td><b>Autonomia</b></td><td>Cada obrigação é <b>independente</b> das outras</td></tr></tbody></table></div>
-      <p><b>Dois efeitos da autonomia:</b></p>
-      <ul><li><b>Abstração:</b> ao circular, o título se <b>solta</b> do negócio de origem.</li><li><b>Defesas pessoais</b> não valem contra terceiro de <b>boa-fé</b>.</li></ul>
-      <p>Faltou requisito legal? O papel não vale como título, mas o <b>negócio</b> continua válido.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Cartularidade</b>É preciso ter o <b>documento</b></div><div class="ce-az"><b>Literalidade</b>Vale o que está <b>escrito</b> nele</div><div class="ce-az"><b>Autonomia</b>Cada obrigação é <b>independente</b> das outras</div></div>
+      <h4>Dois efeitos da autonomia</h4>
+      <div class="ce-cp"><div><b>Abstração</b>Ao circular, o título se <b>solta</b> do negócio de origem</div><div><b>Defesas pessoais</b><b>Não valem</b> contra terceiro de <b>boa-fé</b></div></div>`,
+      av: ['Faltou requisito legal? O papel não vale como título, mas o <b>negócio</b> continua válido.', 'Contra terceiro de <b>má-fé</b>, a defesa pessoal pode valer.', 'Combinado <b>fora</b> do título não conta: é a literalidade.'] },
     { t: '🗂️ Os quatro títulos', ini: 'alguns são ordem: “pague a Fulano”. Outro é promessa: “eu pagarei”.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Título</th><th>Natureza</th><th>Aceite</th></tr></thead><tbody>
-      <tr><td><b>Letra de câmbio</b></td><td>Ordem</td><td><b>Facultativo</b></td></tr>
-      <tr><td><b>Nota promissória</b></td><td><b>Promessa</b></td><td>Não há</td></tr>
-      <tr><td><b>Cheque</b></td><td>Ordem, <b>à vista</b></td><td><b>Não admite</b></td></tr>
-      <tr><td><b>Duplicata</b></td><td>Ordem</td><td><b>Obrigatório</b>, em regra</td></tr></tbody></table></div>
-      <p>A duplicata é <b>causal</b>: só nasce de venda de mercadoria ou prestação de serviço. Os outros três são <b>abstratos</b>.</p>
-      <p><b>Quem participa:</b> o <b>sacador</b> emite, o <b>sacado</b> recebe a ordem e o <b>tomador</b> é o credor.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Título</th><th>Natureza</th><th>Aceite</th></tr></thead><tbody><tr><td><b>Letra de câmbio</b></td><td>Ordem</td><td><b>Facultativo</b></td></tr><tr><td><b>Nota promissória</b></td><td><b>Promessa</b></td><td>Não há</td></tr><tr><td><b>Cheque</b></td><td>Ordem, <b>à vista</b></td><td><b>Não admite</b></td></tr><tr><td><b>Duplicata</b></td><td>Ordem</td><td><b>Obrigatório</b>, em regra</td></tr></tbody></table></div>
+      <p><b>Quem participa:</b> o <b>sacador</b> emite, o <b>sacado</b> recebe a ordem e o <b>tomador</b> é o credor.</p>`,
+      av: ['<b>Nota promissória</b> é <b>promessa</b>. As demais são <b>ordem</b>.', 'A duplicata é <b>causal</b>: só nasce de venda de mercadoria ou prestação de serviço. Os outros três são <b>abstratos</b>.', '<b>Cheque</b> não admite aceite.'] },
     { t: '✍️ Endosso e aval', ini: 'o endosso passa o título adiante. O aval garante o pagamento. Os dois são feitos no próprio título.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Endosso</th><th>Aval</th></tr></thead><tbody>
-      <tr><td><b>Serve para</b></td><td><b>Transferir</b></td><td><b>Garantir</b></td></tr>
-      <tr><td><b>Só a assinatura basta</b></td><td>No <b>verso</b></td><td>Na <b>frente</b></td></tr>
-      <tr><td><b>Parcial</b></td><td><b>Nulo</b></td><td>Depende da lei</td></tr></tbody></table></div>
-      <p><b>Compare as leis:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Código Civil</th><th>Letra, nota e cheque</th></tr></thead><tbody>
-      <tr><td><b>Aval parcial</b></td><td><b>Proibido</b></td><td><b>Permitido</b></td></tr>
-      <tr><td><b>Endossante garante o pagamento</b></td><td>Só se houver <b>cláusula</b></td><td><b>Sim</b>, salvo cláusula contrária</td></tr></tbody></table></div>
-      <p>A lei <b>especial</b> vem primeiro. O Código vale para o que ela não disser.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Endosso</b><b>Transferir</b>. Só a assinatura basta no <b>verso</b>. Parcial: <b>nulo</b>.</div><div class="ce-vd"><b>Aval</b><b>Garantir</b>. Só a assinatura basta na <b>frente</b>. Parcial: depende da lei.</div></div>
+      <h4>Compare as leis</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Código Civil</th><th>Letra, nota e cheque</th></tr></thead><tbody><tr><td><b>Aval parcial</b></td><td><b>Proibido</b></td><td><b>Permitido</b></td></tr><tr><td><b>Endossante garante o pagamento</b></td><td>Só se houver <b>cláusula</b></td><td><b>Sim</b>, salvo cláusula contrária</td></tr></tbody></table></div>`,
+      av: ['A lei <b>especial</b> vem primeiro. O Código vale para o que ela não disser.', 'Aval parcial é <b>proibido</b> no Código e <b>permitido</b> em letra, nota e cheque.', '<b>Endosso</b> parcial é nulo.'] },
     { t: '🏦 Cheque', ini: 'é uma ordem para o banco pagar na hora. Por lei, mesmo o cheque “para daqui a 30 dias” é à vista.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Quanto</th></tr></thead><tbody>
-      <tr><td>Apresentar, <b>mesmo lugar</b> do pagamento</td><td><b>30 dias</b></td></tr>
-      <tr><td>Apresentar, <b>outro lugar</b></td><td><b>60 dias</b></td></tr>
-      <tr><td>Executar</td><td><b>6 meses</b> do fim da apresentação</td></tr></tbody></table></div>
-      <ul><li>Cheque com data futura pode ser <b>pago antes</b>, se for apresentado.</li><li>Apresentar antes da data combinada gera <b>dano moral</b> (Súmula 370 do STJ).</li><li><b>Contraordem:</b> só vale <b>depois</b> do prazo de apresentação.</li><li><b>Sustação:</b> pode ser feita <b>durante</b> o prazo, com razão relevante.</li></ul>` },
+      <div class="ce-fx"><div><b>Mesmo lugar</b><span>Apresentar em <b>30 dias</b></span></div></div>
+      <div class="ce-fx"><div><b>Outro lugar</b><span>Apresentar em <b>60 dias</b></span></div></div>
+      <p><b>Executar:</b> <b>6 meses</b> do fim do prazo de apresentação.</p>
+      <div class="ce-cp"><div><b>Contraordem</b>Só vale <b>depois</b> do prazo de apresentação</div><div><b>Sustação</b>Pode ser feita <b>durante</b> o prazo, com razão relevante</div></div>`,
+      av: ['Cheque com data futura pode ser <b>pago antes</b>, se for apresentado.', 'Mas apresentar antes da data combinada gera <b>dano moral</b> (Súmula 370 do STJ).', 'Os <b>6 meses</b> contam do <b>fim da apresentação</b>, e não da emissão.'] },
     { t: '📦 Duplicata', ini: 'o vendedor emite o título e manda para o comprador. Este só pode recusar por motivo previsto em lei.', h: `
-      <p><b>O comprador pode recusar o aceite por:</b></p>
-      <ul><li><b>avaria</b> ou não recebimento da mercadoria;</li><li><b>defeito</b> ou diferença na qualidade ou na quantidade;</li><li><b>divergência</b> no prazo ou no preço.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Duplicata</th><th>Para executar</th></tr></thead><tbody>
-      <tr><td><b>Aceita</b></td><td>Protestada <b>ou não</b></td></tr>
-      <tr><td><b>Não aceita</b></td><td><b>Protesto</b> + prova da <b>entrega</b>, sem recusa justificada</td></tr></tbody></table></div>
-      <ul><li>Protesto em <b>30 dias</b> do vencimento, para poder cobrar dos <b>endossantes</b>.</li><li>Prescrição contra o comprador: <b>3 anos</b> do vencimento.</li><li>Uma duplicata <b>não pode</b> corresponder a mais de uma fatura.</li><li>Pode ser <b>eletrônica</b> (escritural).</li></ul>` }
+      <div class="ce-cx ce-az"><b>O comprador pode recusar o aceite por</b><ul><li><b>Avaria</b> ou não recebimento da mercadoria</li><li><b>Defeito</b> ou diferença na qualidade ou na quantidade</li><li><b>Divergência</b> no prazo ou no preço</li></ul></div>
+      <h4>Para executar</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Aceita</b>Protestada <b>ou não</b></div><div class="ce-am"><b>Não aceita</b><b>Protesto</b> + prova da <b>entrega</b>, sem recusa justificada</div></div>
+      <ul><li>Prescrição contra o comprador: <b>3 anos</b> do vencimento.</li><li>Pode ser <b>eletrônica</b> (escritural).</li></ul>`,
+      av: ['Duplicata <b>sem aceite</b> pode ser executada, com protesto e prova da entrega.', 'Protesto em <b>30 dias</b> do vencimento, para poder cobrar dos <b>endossantes</b>.', 'Uma duplicata <b>não pode</b> corresponder a mais de uma fatura.'] }
   ],
   bizus: ['Tem o papel, vale o escrito, cada um por si.', 'Nota promete; as outras mandam.', 'Endosso no verso, aval na frente.', 'Mesma praça, 30; outra, 60; depois, 6 meses.', 'Sem venda ou serviço, sem duplicata.'],
   jogos: [
