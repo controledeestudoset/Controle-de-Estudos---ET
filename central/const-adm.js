@@ -33,7 +33,8 @@ centralAdd({
       <ol><li>sentença judicial <b>transitada em julgado</b>;</li><li><b>processo administrativo</b> com ampla defesa;</li><li><b>avaliação periódica</b> de desempenho, na forma de lei complementar, com ampla defesa.</li></ol>
       <p>Há ainda o <b>excesso de despesa com pessoal</b>, previsto no art. 169.</p>
       <ul><li><b>Demissão invalidada:</b> reintegração. O ocupante estável volta ao cargo de origem, <b>sem indenização</b>.</li>
-      <li><b>Cargo extinto:</b> disponibilidade com remuneração <b>proporcional</b> ao tempo de serviço.</li></ul>` },
+      <li><b>Cargo extinto:</b> disponibilidade com remuneração <b>proporcional</b> ao tempo de serviço.</li></ul>
+      <p><b>Novo (EC 143/2026):</b> todo valor pago a agente público deve ser divulgado, de forma <b>individualizada</b>, no portal do ente e em um portal <b>nacional</b>.</p>` },
     { t: '⚖️ Responsabilidade e improbidade', ini: 'se um agente público causa dano a alguém trabalhando, quem paga à vítima é o Estado. Depois, o Estado cobra do agente, se ele agiu com dolo ou culpa.', h: `
       <ul><li><b>Estado diante da vítima:</b> responde <b>sem prova de culpa</b> (objetiva).</li>
       <li><b>Agente diante do Estado:</b> só com <b>dolo ou culpa</b> (regresso, subjetiva).</li>

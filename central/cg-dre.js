@@ -2,8 +2,8 @@
 (() => {
 const L = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
-  id: 'cg-dre', revisado: '2026-12-26', conferido: '2026-12-26',
-  fontes: 'Lei 6.404/1976, arts. 187 e 189 a 191 · CPC 26, sobre a DRA (resumo nosso)',
+  id: 'cg-dre', revisado: '2026-12-27', conferido: '2026-12-26',
+  fontes: 'Lei 6.404/1976, arts. 187 e 189 a 191 · CPC 26, sobre a DRA e NBC TG 51 (CPC 51), que vale a partir de 2027 (resumo nosso)',
   resumo: [
     { t: '🎬 O que a DRE mostra', ini: 'o balanço é uma foto do patrimônio. A DRE é o filme do ano: mostra quanto a empresa ganhou, quanto gastou e o que sobrou.', h: `
       <p>Apresenta a formação do <b>lucro ou prejuízo</b> do exercício, de forma <b>dedutiva</b> (vertical).</p>
@@ -32,7 +32,8 @@ centralAdd({
       <tr><td>(±) Outras receitas e despesas</td><td>0</td></tr>
       <tr><td>= <b>Resultado antes do IR</b></td><td><b>80.000</b></td></tr></tbody></table></div>
       <p><b>Frete:</b> na <b>compra</b>, entra no custo do estoque. Na <b>venda</b>, é despesa com vendas.</p>
-      <p><b>Cuidado:</b> na Lei 6.404, as despesas financeiras líquidas entram no resultado <b>operacional</b>. O CPC 26 pede que apareça também o resultado <b>antes</b> das receitas e despesas financeiras.</p>` },
+      <p><b>Cuidado:</b> na Lei 6.404, as despesas financeiras líquidas entram no resultado <b>operacional</b>. O CPC 26 pede que apareça também o resultado <b>antes</b> das receitas e despesas financeiras.</p>
+      <p><b>Novo:</b> para exercícios iniciados a partir de <b>1º de janeiro de 2027</b>, o <b>CPC 51</b> substitui o CPC 26. Receitas e despesas passam a ser separadas em <b>operacional</b>, <b>investimento</b>, <b>financiamento</b>, tributos sobre o lucro e operações descontinuadas. O <b>lucro operacional</b> vira linha obrigatória.</p>` },
     { t: '🍰 Participações e lucro líquido', ini: 'depois do imposto, algumas pessoas têm direito a uma fatia do lucro. Cada uma tira a sua parte do que sobrou da anterior.', h: `
       <p><b>Ordem:</b> <b>D</b>ebêntures → <b>E</b>mpregados → <b>A</b>dministradores → <b>P</b>artes beneficiárias → <b>F</b>undos de assistência ou previdência de empregados.</p>
       <p>Antes de qualquer participação, saem os <b>prejuízos acumulados</b> e o <b>IR</b>. O cálculo é <b>sucessivo</b>.</p>
