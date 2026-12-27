@@ -4,7 +4,7 @@
    Usa as funções do index.html (S, save, render, esc, toast…) e guarda o progresso em S.central[<id do assunto>]:
      q: { idQuestao: { ok, n, e, t, d: dificuldade, g: { pegadinha: vezes } } }   c: { idCard: { i (intervalo em dias), d (próxima revisão), n, t, m: 1 = criado pela pessoa, x: 1 = removido } }   j: { idJogo: { ok (de primeira), n, t } } */
 const CENTRAL_DB = {};
-const CE = { pn: '', ia: {}, mat: '', nv: null, nvFim: null, nvErro: '', sub: [], top: '', aba: 'resumo', erro: '', ses: null, jg: null, rl: null, filtro: 'todas' };
+const CE = { pn: '', ia: {}, mat: '', nv: null, nvFim: null, nvErro: '', sm: null, sub: [], top: '', aba: 'resumo', erro: '', ses: null, jg: null, rl: null, filtro: 'todas' };
 const CE_BANCAS = ['Cebraspe', 'FGV', 'FCC'];
 const CE_LOTE_C = 20, CE_TETO_MS = 5 * 60000; /* pausa longa numa questão não vira hora de estudo */
 
@@ -19,7 +19,7 @@ function ceBancaNorm(s) { s = semAcento(s); return /cebraspe|cespe/.test(s) ? 'C
 function ceEditalOn() { return S.fase === 'pos' || !!S.pos.preparando; }
 function ceCfg() { return ((S.central || {}).cfg || {}).banca || 'auto'; }
 function ceBanca() { const c = ceCfg(); if (c !== 'auto') return c; return (ceEditalOn() && S.pos.edital.banca) || 'todas'; }
-function ceSetBanca(v) { if (!S.central) S.central = {}; S.central.cfg = { banca: v }; CE.ses = null; save(); render(); }
+function ceSetBanca(v) { if (!S.central) S.central = {}; S.central.cfg = Object.assign({}, S.central.cfg, { banca: v }); CE.ses = null; save(); render(); }
 /* questões da banca; se ela ainda não tem questões, usa as de mesmo formato da prova */
 function ceQuestoes(db) {
   const b = ceBanca(); if (b === 'todas') return { l: db.questoes, aviso: '' };
@@ -52,7 +52,7 @@ function ceFontes(db, l) { return !l ? '' : `<div class="ce-fts"><b>📜 Fonte</
 
 /* ----- navegação ----- */
 function ceAbrir(id, aba) {
-  if (id) CE.mat = (ceMatDe(id) || {}).id || ''; CE.nv = null; CE.pn = ''; CE.sub = []; CE.top = id; CE.aba = aba || 'resumo'; CE.ses = null; CE.jg = CE.rl = null; CE.erro = '';
+  if (id) CE.mat = (ceMatDe(id) || {}).id || ''; CE.nv = CE.sm = null; CE.pn = ''; CE.sub = []; CE.top = id; CE.aba = aba || 'resumo'; CE.ses = null; CE.jg = CE.rl = null; CE.erro = '';
   const t = ceMeta(id);
   if (id && !CENTRAL_DB[id] && t && t.v) {
     const s = document.createElement('script'); s.src = `central/${id}.js?v=${t.v}`;
@@ -89,21 +89,25 @@ function ceIniciar(tipo) {
   render(); window.scrollTo(0, 0);
 }
 function ceTempo() { const s = CE.ses, n = Date.now(); s.ms += Math.min(n - s.t0, CE_TETO_MS); s.t0 = n; }
+/* guarda a resposta no histórico do assunto; vale para a sessão comum e para o simulado geral */
+function ceGrava(top, q, r) {
+  const ok = r === q.gab, p = ceProg(top), a = p.q[q.id] || { n: 0, e: 0 }, g = Object.assign({}, a.g), pg = ok ? '' : cePeg(q, r), fc = ceVer(top).c[q.k];
+  p.q[q.id] = { ok: ok ? 1 : 0, n: a.n + 1, e: a.e + (ok ? 0 : 1), t: Date.now(), d: q.d || 2 }; if (pg) g[pg] = (g[pg] || 0) + 1; if (Object.keys(g).length) p.q[q.id].g = g;
+  if (!ok && fc) p.c[q.k] = Object.assign({}, fc, { i: 0, d: todayISO(), t: Date.now() }); /* errou e já tinha criado o flashcard: ele volta hoje */
+  return ok;
+}
 function ceResponder(r) {
   const s = CE.ses; if (!s || s.resp !== null) return;
-  const q = CENTRAL_DB[CE.top].questoes.find(x => x.id === s.ids[s.i]), ok = r === q.gab, p = ceProg(CE.top), a = p.q[q.id] || { n: 0, e: 0 };
+  const q = CENTRAL_DB[CE.top].questoes.find(x => x.id === s.ids[s.i]), ok = ceGrava(CE.top, q, r);
   ceTempo(); s.resp = r; s.res[s.i] = ok; s.feitas++; if (ok) s.ok++;
-  p.q[q.id] = { ok: ok ? 1 : 0, n: a.n + 1, e: a.e + (ok ? 0 : 1), t: Date.now(), d: q.d || 2 };
-  const g = Object.assign({}, a.g), pg = ok ? '' : cePeg(q, r); if (pg) g[pg] = (g[pg] || 0) + 1; if (Object.keys(g).length) p.q[q.id].g = g;
-  const fc = ceVer(CE.top).c[q.k]; if (!ok && fc) p.c[q.k] = Object.assign({}, fc, { i: 0, d: todayISO(), t: Date.now() }); /* errou e já tinha criado o flashcard: ele volta hoje */
   save(); simRenderKeepScroll();
 }
 /* marcar não corrige: dá para trocar até confirmar */
 function ceMarcar(v) { const s = CE.ses; if (!s || s.resp !== null) return; s.sel = v; simRenderKeepScroll(); }
 function ceConfirmar() { const s = CE.ses; if (s && s.sel !== null) ceResponder(s.sel); }
 /* cria ou remove o flashcard do ponto; questões do mesmo ponto usam o mesmo card */
-function ceFlash(k) {
-  const top = CE.top, c = ceProg(top).c, tem = ceVer(top).c[k];
+function ceFlash(k, t) {
+  const top = t || CE.top, c = ceProg(top).c, tem = ceVer(top).c[k];
   c[k] = tem ? { x: 1, t: Date.now() } : { i: 0, d: todayISO(), n: 0, m: 1, t: Date.now() };
   save(); simRenderKeepScroll();
   if (tem) toast('Flashcard removido.', 'Desfazer', () => { ceProg(top).c[k] = Object.assign({}, tem, { m: 1, t: Date.now() }); save(); simRenderKeepScroll(); });
@@ -192,12 +196,12 @@ function ceHub() {
   <p class="hint" style="margin-top:18px">Novos assuntos entram aos poucos em todas as matérias.</p></div>`;
 }
 function tsISO(t) { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-function ceMatAbrir(id) { CE.pn = ''; CE.mat = id; CE.top = ''; CE.ses = null; CE.nv = null; CE.nvFim = null; if (id && ceMat(id).niv) ceNivCarrega(id); render(); window.scrollTo(0, 0); }
+function ceMatAbrir(id) { CE.sm = null; CE.pn = ''; CE.mat = id; CE.top = ''; CE.ses = null; CE.nv = null; CE.nvFim = null; if (id && ceMat(id).niv) ceNivCarrega(id); render(); window.scrollTo(0, 0); }
 /* página da matéria: nivelamento, nível e assuntos por grupo */
 function ceMateria(m) {
   const q = ceVer('niv-' + m.id).q, n = ceNivel(m.id), dd = ceDados(m), gs = [...new Set(m.topicos.map(t => t.g))];
   return `<div class="container"><button type="button" class="btn-sec btn-sm" style="margin-bottom:10px" onclick="ceMatAbrir('')">← Central de Estudos</button>${head(m.ico + ' ' + esc(m.nome), m.niv ? 'Escolha um assunto ou faça o nivelamento para saber por onde começar.' : 'Escolha um assunto para estudar.', ceBancaSel())}
-  ${ceComoCard(dd)}${m.niv ? ceNivCard(m) : ''}
+  ${ceComoCard(dd)}${m.niv ? ceNivCard(m) : ''}${m.topicos.some(t => t.v) ? `<div class="av-bar"><span>📝 <b>Simulado geral desta matéria</b>, nos estilos Cebraspe, FGV e FCC.</span><button class="btn-sec btn-sm" onclick="ceSimMenu('${m.id}')">Abrir em Simulados →</button></div>` : ''}
   <div class="card"><h3>Seu nível nesta matéria</h3><p class="mu" style="margin-top:6px">Nenhum nível esconde matéria: muda o jeito de explicar e a ordem das questões. Troque quando quiser.</p><div class="ce-esc ce-escn">${[1, 2, 3].map(v => `<button type="button" class="${v === n ? 'on' : ''}" aria-pressed="${v === n}" onclick="ceSetNivel('${m.id}',${v})"><span>${CE_NIVEIS[v][0]}</span><span><b>${CE_NIVEIS[v][1]}</b><small>${CE_NIVEIS[v][2]}</small><small>📖 ${CE_NIVEIS[v][3]}</small><small>📝 ${CE_NIVEIS[v][4]}</small></span></button>`).join('')}</div>${ceSobeCard(m.id)}</div>
   ${gs.map(g => `<div class="card"><h3>${esc(g)}</h3>${m.topicos.filter(t => t.g === g).map(t => {
     const a = q[t.id], dt = dd.tops.find(x => x.id === t.id), fx = dt && dt.est !== null && dt.alem ? CE_FAIXA[ceFaixa(dt.est)] : a ? CE_RES[a.r] : null, p = t.v && Object.values(ceVer(t.id).q), v = t.v ? ceVencidos(t.id) : 0;
@@ -308,7 +312,14 @@ function ceJogo(g, ultimo) {
 /* teclado: número (ou letra, nas questões) escolhe a resposta; Enter confirma ou segue */
 document.addEventListener('keydown', ev => {
   if (UI.page === 'central' && CE.nv && !ev.ctrlKey && !ev.altKey && !ev.metaKey && !ev.repeat) { const i = 'c1e2n3'.indexOf(ev.key.toLowerCase()); if (ev.key.length === 1 && i >= 0) ceNivResp(['C', 'E', ''][i >> 1]); return; }
-  if (UI.page !== 'central' || ev.ctrlKey || ev.altKey || ev.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName) || document.querySelector('.modal.active,.modal-overlay.active')) return;
+  if (ev.ctrlKey || ev.altKey || ev.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName) || document.querySelector('.modal.active,.modal-overlay.active')) return;
+  if (UI.page === 'simulados' && CE.sm) {
+    const s = CE.sm, a = s.fase === 'prova' ? ceSimAnd(s.m, s.b) : s.fase === 'corrige' ? ceVer('sim-' + s.m).q[s.k] : null, x = a && ceSimQ(a.ids[s.i]); if (!a) return;
+    const ce = x && x.q.tipo === 'CE', k = !x || ev.key.length !== 1 ? -1 : /^[1-9]$/.test(ev.key) ? +ev.key - 1 : (ce ? 'ce' : 'abcde').indexOf(ev.key.toLowerCase()), ir = ev.key === 'ArrowRight' || (ev.key === 'Enter' && !/^(BUTTON|SUMMARY|A)$/.test(ev.target.tagName)) ? 1 : ev.key === 'ArrowLeft' ? -1 : 0;
+    if (ir) { if (a.ids[s.i + ir]) ceSimIr(s.i + ir); } else if (s.fase === 'prova' && !ev.repeat && k >= 0 && k < (ce ? 2 : x.q.alt.length)) ceSimMarcar(ce ? 'CE'[k] : k);
+    return;
+  }
+  if (UI.page !== 'central') return;
   const d = /^[1-9]$/.test(ev.key) ? +ev.key - 1 : -1, j = CE.jg, r = CE.rl, seg = ev.key === 'Enter' && !/^(BUTTON|SUMMARY|A)$/.test(ev.target.tagName);
   const s = CE.ses, q = s && s.tipo === 'q' && CENTRAL_DB[CE.top].questoes.find(x => x.id === s.ids[s.i]);
   if (q) {
@@ -357,18 +368,26 @@ function ceQPainel(db) {
 }
 /* trilha da sessão: um traço por questão, verde ou vermelho conforme a resposta */
 function ceTrilha(s) { return `<div class="ce-pts">${(s.ant || []).map(ok => `<i class="${ok ? 'ok' : 'bad'} ja"></i>`).join('')}${s.ids.map((_, k) => `<i class="${k in s.res ? (s.res[k] ? 'ok' : 'bad') : k === s.i ? 'on' : ''}"></i>`).join('')}</div>`; }
-/* tela da questão: marca, confirma e só então aparecem gabarito, motivo de cada alternativa e o erro riscado (q.x = [trecho errado, correção]) */
+/* partes comuns da questão: enunciado (com o erro riscado: q.x = [trecho errado, correção]), alternativas e correção */
+function ceEnun(q, foi) { return foi && q.x ? q.q.replace(q.x[0], () => `<s>${q.x[0]}</s> <b class="ce-cor">${q.x[1]}</b>`) : q.q; }
+function ceOps(q, foi, resp, sel, fn) {
+  const ce = q.tipo === 'CE', certo = resp === q.gab, ops = ce ? [['C', 'Certo'], ['E', 'Errado']] : q.alt.map((a, i) => [i, a]);
+  return `<div class="ce-ops ${ce ? 'duas' : ''}">${ops.map(([v, l]) => {
+    const c = !foi ? (v === sel ? 'sel' : '') : v === q.gab ? 'ok' : v === resp ? 'bad' : 'off', tag = !foi ? '' : v === q.gab ? (certo ? 'Sua resposta · certa' : 'Gabarito') : v === resp ? 'Sua resposta' : '';
+    return `<button type="button" class="ce-op ${c}" ${foi ? 'disabled' : `aria-pressed="${v === sel}"`} onclick="${fn}(${ce ? `'${v}'` : v})"><i>${foi && v === q.gab ? '✓' : foi && v === resp ? '✕' : ce ? v : 'ABCDE'[v]}</i><span>${l}${tag ? ` <em>${tag}</em>` : ''}${foi && !ce && q.ex[v] ? `<small>${q.ex[v]}</small>` : ''}</span></button>`;
+  }).join('')}</div>`;
+}
+function ceVered(db, q, resp) {
+  const certo = resp === q.gab, pg = resp !== null && CE_PEG[cePeg(q, resp)];
+  return `<div class="ce-pq ${certo ? 'ok' : 'bad'}" aria-live="polite"><b>${certo ? 'Você acertou' : resp === null ? 'Você deixou em branco' : 'Não foi dessa vez'} · Gabarito: ${q.tipo === 'CE' ? (q.gab === 'C' ? 'Certo' : 'Errado') : 'ABCDE'[q.gab]}</b><p>${q.com}</p>${pg ? `<p class="ce-pg">🪤 <b>Pegadinha: ${pg[0].toLowerCase()}.</b> ${pg[1]}</p>` : ''}</div>${ceFontes(db, q.l)}`;
+}
+/* tela da questão: marca, confirma e só então aparecem gabarito e motivo de cada alternativa */
 function ceQuestao(db) {
-  const s = CE.ses, n = s.ids.length, q = db.questoes.find(x => x.id === s.ids[s.i]), foi = s.resp !== null, ce = q.tipo === 'CE', pg = foi && CE_PEG[cePeg(q, s.resp)], certo = foi && s.resp === q.gab, erros = s.feitas - s.ok;
-  const ops = ce ? [['C', 'Certo'], ['E', 'Errado']] : q.alt.map((a, i) => [i, a]), let_ = v => ce ? v : 'ABCDE'[v], enun = foi && q.x ? q.q.replace(q.x[0], () => `<s>${q.x[0]}</s> <b class="ce-cor">${q.x[1]}</b>`) : q.q;
-  const op = ([v, l]) => {
-    const c = !foi ? (v === s.sel ? 'sel' : '') : v === q.gab ? 'ok' : v === s.resp ? 'bad' : 'off', tag = !foi ? '' : v === q.gab ? (certo ? 'Sua resposta · certa' : 'Gabarito') : v === s.resp ? 'Sua resposta' : '';
-    return `<button type="button" class="ce-op ${c}" ${foi ? 'disabled' : `aria-pressed="${v === s.sel}"`} onclick="ceMarcar(${ce ? `'${v}'` : v})"><i>${foi && v === q.gab ? '✓' : foi && v === s.resp ? '✕' : let_(v)}</i><span>${l}${tag ? ` <em>${tag}</em>` : ''}${foi && !ce && q.ex[v] ? `<small>${q.ex[v]}</small>` : ''}</span></button>`;
-  };
+  const s = CE.ses, n = s.ids.length, q = db.questoes.find(x => x.id === s.ids[s.i]), foi = s.resp !== null, ce = q.tipo === 'CE', erros = s.feitas - s.ok;
   return `<div class="ce-q">${ceTrilha(s)}<div class="card">
   <div class="ce-qh"><strong>${(s.ant || []).length + s.i + 1}<sub>de ${(s.ant || []).length + n}</sub></strong><span><b>Estilo ${q.b}</b><small>Questão inédita · ${ce ? 'Certo ou Errado' : 'Múltipla escolha'}${q.d ? ' · ' + CE_DIF[q.d] : ''}</small></span><span class="ce-pl"><span title="Acertos">✅ ${s.ok}</span><span title="Erros">❌ ${erros}</span><button type="button" class="ce-link" onclick="ceEncerrar()">Encerrar</button></span></div>
-  <div class="ce-enun">${enun}</div><div class="ce-ops ${ce ? 'duas' : ''}">${ops.map(op).join('')}</div>
-  ${foi ? `<div class="ce-pq ${certo ? 'ok' : 'bad'}" aria-live="polite"><b>${certo ? 'Você acertou' : 'Não foi dessa vez'} · Gabarito: ${ce ? (q.gab === 'C' ? 'Certo' : 'Errado') : let_(q.gab)}</b><p>${q.com}</p>${pg ? `<p class="ce-pg">🪤 <b>Pegadinha: ${pg[0].toLowerCase()}.</b> ${pg[1]}</p>` : ''}</div>${ceFontes(db, q.l)}` : ''}
+  <div class="ce-enun">${ceEnun(q, foi)}</div>${ceOps(q, foi, s.resp, s.sel, 'ceMarcar')}
+  ${foi ? ceVered(db, q, s.resp) : ''}
   <div class="ce-qf">${foi ? `${q.k ? `<button class="btn-sec" onclick="ceFlash('${q.k}')">${ceVer(CE.top).c[q.k] ? '✅ Nos seus Flashcards (remover)' : '🃏 Flashcards'}</button>` : '<span></span>'}<button class="btn-primary" onclick="ceProx()">${s.i + 1 < n ? 'Próxima →' : 'Ver resultado'}</button>` : `<small class="mu">${s.sel === null ? 'Marque sua resposta' : 'Pode trocar antes de confirmar'}</small><button class="btn-primary" ${s.sel === null ? 'disabled' : ''} onclick="ceConfirmar()">Responder</button>`}</div></div></div>`;
 }
 function ceSessao(db, t) {
@@ -380,9 +399,130 @@ function ceSessao(db, t) {
   return `${topo}<div class="card ce-card"><div class="ce-f">${c.f}</div>${s.virou ? `<hr><div class="ce-v">${c.v}</div>` : ''}</div>${s.virou ? `<div class="ce-notas">${[['Errei', 'btn-danger'], ['Difícil', 'btn-sec'], ['Bom', 'btn-primary'], ['Fácil', 'btn-sec']].map(([l, k], i) => `<button class="${k}" onclick="ceNota(${i})">${l}<small>${d(i)}</small></button>`).join('')}</div>` : '<button class="btn-primary" style="width:100%;justify-content:center" onclick="ceVirar()">Mostrar resposta</button>'}`;
 }
 
+/* ================= SIMULADO GERAL =================
+   Aparece no menu Simulados. Uma prova por matéria e por estilo de banca: questões de todos os assuntos, misturadas. O gabarito só aparece depois de entregar.
+   Trocar o estilo troca as questões: cada estilo tem a sua prova em andamento e as suas notas.
+   S.central['sim-<id da matéria>']: j['and-<banca>'] = prova em andamento { ids: ['assunto|questão'], r: [respostas], bc, ms, ini, t } (fim: 1 = nenhuma)
+     q[<início>] = provas entregues { ids, r, o: '1' certa '0' errada '-' em branco, a: acertos, n, bc, ce: só Certo/Errado, ms, t, l: 1 = já lançada no Diário }
+   Ao entregar, cada resposta entra no histórico do assunto, como numa sessão comum: é assim que ela conta no desempenho, sem somar duas vezes. */
+const CE_SIM = { porAssunto: 2, min: 20, max: 40 };
+function ceSimTam(m) { return Math.max(CE_SIM.min, Math.min(CE_SIM.max, m.topicos.filter(t => t.v).length * CE_SIM.porAssunto)); }
+const CE_EST = { Cebraspe: 'Certo ou Errado. A nota líquida mostra o efeito de um erro anular um acerto.', FGV: 'Cinco alternativas, com casos práticos para resolver.', FCC: 'Cinco alternativas, com cobrança mais direta da regra.' };
+/* estilo escolhido no menu Simulados; sem escolha, o da banca do edital ou o de mesmo formato */
+function ceSimEst() { const e = ((S.central || {}).cfg || {}).sim, b = ceBanca(); return CE_EST[e] ? e : CE_EST[b] ? b : b !== 'todas' && S.pos.edital.tipoProva !== 'CE' ? 'FGV' : 'Cebraspe'; }
+function ceSimSetEst(b) { if (!S.central) S.central = {}; S.central.cfg = Object.assign({}, S.central.cfg, { sim: b }); save(); simRenderKeepScroll(); }
+function ceSimEstBts(on, fn) { return `<div class="ds-tabs" role="group" aria-label="Estilo da banca">${CE_BANCAS.map(b => `<button type="button" class="${b === on ? 'on' : ''}" aria-pressed="${b === on}" onclick="${fn(b)}">${b}</button>`).join('')}</div>`; }
+function ceSimAnd(id, b) { const a = ceVer('sim-' + id).j['and-' + b]; return a && !a.fim && a.ids && a.ids.length ? a : null; }
+function ceSimFeitos(id, b) { const q = ceVer('sim-' + id).q; return Object.keys(q).map(k => Object.assign({ k }, q[k])).filter(x => !b || x.bc === b).sort((x, y) => +x.k - +y.k); }
+function ceSimQ(x) { const [top, id] = x.split('|'), db = CENTRAL_DB[top], q = db && db.questoes.find(y => y.id === id); return q ? { top, db, q } : null; }
+function ceCarregar(id) {
+  return new Promise((ok, falha) => {
+    if (CENTRAL_DB[id]) return ok(); const s = document.createElement('script'); s.src = `central/${id}.js?v=${ceMeta(id).v}`;
+    s.onload = () => CENTRAL_DB[id] ? ok() : falha(); s.onerror = () => { s.remove(); falha(); }; document.head.appendChild(s);
+  });
+}
+/* sorteio: divide por igual entre os assuntos; em cada um, primeiro as nunca respondidas, depois as mais antigas, sem repetir o mesmo ponto */
+function ceSimMonta(m, b) {
+  const n = ceSimTam(m), pontos = new Set(), ids = [];
+  const filas = ceEmbaralha(m.topicos.filter(t => t.v)).map(t => { const p = ceVer(t.id).q, tm = q => (p[q.id] || {}).t || 0; return ceEmbaralha(CENTRAL_DB[t.id].questoes.filter(q => q.b === b)).sort((a, b) => tm(a) - tm(b)).map(q => [t.id + '|' + q.id, q.k]); });
+  for (let antes = -1; ids.length < n && ids.length !== antes;) {
+    antes = ids.length;
+    filas.forEach(f => { if (ids.length >= n || !f.length) return; const j = Math.max(0, f.findIndex(x => !x[1] || !pontos.has(x[1]))), x = f.splice(j, 1)[0]; pontos.add(x[1]); ids.push(x[0]); });
+  }
+  return ceEmbaralha(ids);
+}
+/* k vazio: começa ou continua a prova do estilo escolhido; k preenchido: abre uma prova já entregue */
+async function ceSimAbrir(id, k) {
+  const b = ceSimEst();
+  const m = ceMat(id), d = k ? ceVer('sim-' + id).q[k] : ceSimAnd(id, b), tops = d ? [...new Set(d.ids.map(x => x.split('|')[0]))].filter(t => (ceMeta(t) || {}).v) : m.topicos.filter(t => t.v).map(t => t.id);
+  const s = { m: id, b, k: k || '', fase: 'carrega', i: 0, t0: 0 }; CE.sm = s; UI.page = 'simulados'; UI.simAba = 'mat'; SIM_UI.activeId = null; render(); window.scrollTo(0, 0);
+  try { await Promise.all(tops.map(ceCarregar)); } catch (e) { s.fase = 'erro'; if (CE.sm === s && UI.page === 'simulados') render(); return; }
+  if (CE.sm !== s) return;
+  if (!k) {
+    const j = ceProg('sim-' + id).j; let a = ceSimAnd(id, b);
+    if (a) { const v = a.ids.map((x, i) => ceSimQ(x) ? i : -1).filter(i => i >= 0); if (v.length < a.ids.length) { a.r = v.map(i => a.r[i]); a.ids = v.map(i => a.ids[i]); a = ceSimAnd(id, b); } } /* questão que saiu do site */
+    if (!a) { const ids = ceSimMonta(m, b), t = Date.now(); a = j['and-' + b] = { ids, r: ids.map(() => null), bc: b, ms: 0, ini: t, t }; save(); }
+    s.i = Math.max(0, a.r.indexOf(null)); s.t0 = Date.now();
+  }
+  s.fase = k ? 'fim' : 'prova'; if (UI.page === 'simulados') { render(); window.scrollTo(0, 0); }
+}
+function ceSimTempo(a) { const s = CE.sm, n = Date.now(); a.ms += Math.min(n - s.t0, CE_TETO_MS); s.t0 = n; a.t = n; }
+function ceSimMarcar(v) { const s = CE.sm, a = s && s.fase === 'prova' && ceSimAnd(s.m, s.b); if (!a) return; ceSimTempo(a); a.r[s.i] = a.r[s.i] === v ? null : v; save(); simRenderKeepScroll(); }
+function ceSimIr(i) { const s = CE.sm, a = s && s.fase === 'prova' && ceSimAnd(s.m, s.b); if (!s) return; if (a) { ceSimTempo(a); save(); } s.i = i; render(); window.scrollTo(0, 0); }
+/* sai da prova guardando o tempo; ao trocar de menu também */
+function ceSimSolta() { const s = CE.sm, a = s && ceSimAnd(s.m, s.b); if (a && s.fase === 'prova') { ceSimTempo(a); save(); } CE.sm = null; }
+function ceSimPausar() { ceSimSolta(); render(); window.scrollTo(0, 0); }
+function ceSimFase(f, i) { CE.sm.fase = f; CE.sm.i = i || 0; render(); window.scrollTo(0, 0); }
+function ceSimEntregar() {
+  const s = CE.sm, a = s && s.fase === 'prova' && ceSimAnd(s.m, s.b); if (!a) return; const br = a.r.filter(x => x === null).length;
+  if (br === a.r.length) { toast('Responda pelo menos uma questão antes de entregar.'); return; }
+  confirmar(`${br ? `Você deixou <b>${br} ${br === 1 ? 'questão' : 'questões'} em branco</b>. Em branco não vale ponto na nota.<br><br>` : ''}Depois de entregar, não dá para mudar as respostas.`, ceSimFechar, 'Entregar', 'Entregar o simulado?');
+}
+function ceSimFechar() {
+  const s = CE.sm, a = s && s.fase === 'prova' && ceSimAnd(s.m, s.b); if (!a) return; ceSimTempo(a);
+  const l = a.ids.map(ceSimQ), o = l.map((x, i) => !x || a.r[i] === null ? '-' : ceGrava(x.top, x.q, a.r[i]) ? '1' : '0').join(''), p = ceProg('sim-' + s.m), t = Date.now();
+  p.q[a.ini] = { ids: a.ids, r: a.r, o, a: o.split('1').length - 1, n: o.length, bc: a.bc, ce: l.every(x => x && x.q.tipo === 'CE') ? 1 : 0, ms: a.ms, t }; p.j['and-' + s.b] = { fim: 1, t };
+  s.k = String(a.ini); save(); ceSimFase('fim');
+}
+function ceSimDescartar(id) { confirmar('As respostas desta prova serão apagadas e não contam no desempenho.', () => { ceProg('sim-' + id).j['and-' + ceSimEst()] = { fim: 1, t: Date.now() }; save(); simRenderKeepScroll(); }, 'Descartar', 'Descartar o simulado?'); }
+function ceSimLancar() {
+  const s = CE.sm, d = s && ceProg('sim-' + s.m).q[s.k]; if (!d || d.l) return; const crono = DR.t.run, min = crono ? 0 : Math.max(.1, Math.round(d.ms / 6000) / 10), materia = canonMateria(ceMat(s.m).nome); ensureMateria(materia);
+  S.diario.push({ materia, aula: '', assunto: 'Simulado geral', forma: 'Avulso', pi: '', pf: '', vi: '', vf: '', vmin: '', data: todayISO(), min, q: d.n - (d.o.split('-').length - 1), a: d.a, obs: 'Central de Estudos · simulado geral', taskId: null, fim: false, ts: Date.now(), id: uid() });
+  d.l = 1; d.t = Date.now(); syncStatus(); save(); simRenderKeepScroll(); toast('✅ Simulado lançado no Diário.');
+}
+function ceSimNotas(l) { return l.slice(-5).map(x => `<b>${cePct(x.a, x.n)}%</b> <small class="mu">(${fmtDate(tsISO(+x.k))})</small>`).join(' → '); }
+/* troca de estilo durante a prova: a atual fica salva e abre a do outro estilo */
+function ceSimTroca(b) { const s = CE.sm, a = s && ceSimAnd(s.m, s.b); if (!s || s.b === b) return; if (a) ceSimTempo(a); ceSimSetEst(b); ceSimAbrir(s.m); }
+/* do resultado para o assunto, na Central */
+function ceSimAssunto(id) { CE.sm = null; nav('central'); ceAbrir(id); }
+/* da página da matéria para o cartão dela no menu Simulados */
+function ceSimMenu(id) { CE.sm = null; SIM_UI.activeId = null; UI.simAba = 'mat'; nav('simulados'); const el = document.getElementById('ceSm-' + id); if (el) el.scrollIntoView({ block: 'center' }); }
+/* aba "Por matéria" do menu Simulados */
+function ceSimHub() {
+  const b = ceSimEst(), meus = new Set(minhasMaterias().map(semAcento)), mats = CENTRAL_INDICE.filter(m => m.topicos.some(t => t.v)).sort((x, y) => meus.has(semAcento(y.nome)) - meus.has(semAcento(x.nome)));
+  return `<div class="card"><div class="ce-est"><b>Estilo da prova</b>${ceSimEstBts(b, x => `ceSimSetEst('${x}')`)}</div><p style="margin-top:12px"><b>${b}:</b> ${CE_EST[b]}</p><p class="hint" style="margin:6px 0 0">Trocar o estilo troca as questões. Cada estilo guarda a sua prova em andamento e as suas notas. O gabarito só aparece no fim, e o resultado conta em Meu desempenho, na Central de Estudos.</p></div>
+  <div class="sim-grid">${mats.map(m => {
+    const a = ceSimAnd(m.id, b), r = a ? a.r.filter(x => x !== null).length : 0, l = ceSimFeitos(m.id, b), u = l[l.length - 1], n = r ? a.ids.length : ceSimTam(m);
+    return `<div class="sim-hub-card" id="ceSm-${m.id}" style="cursor:default"><div class="sim-hub-top"><h3 class="sim-hub-title">${m.ico} ${esc(m.nome)}</h3>${meus.has(semAcento(m.nome)) ? '<span class="pill b">no seu plano</span>' : ''}</div><p class="sim-hub-sub">${n} questões · ${m.topicos.filter(t => t.v).length} assuntos · estilo ${b}</p>
+    ${r ? `<div class="sim-prog"><div style="width:${Math.round(r / n * 100)}%"></div></div><p class="mu" style="margin:0">Em andamento: <b>${r} de ${n}</b> respondidas</p>` : ''}<p style="margin:0">${l.length ? `${l.length === 1 ? 'Sua nota' : 'Suas notas'}: ${ceSimNotas(l)}` : r ? '' : '<span class="mu">Ainda não feito neste estilo</span>'}</p>
+    <div class="head-actions" style="flex-wrap:wrap;margin-top:auto"><button class="btn-primary btn-sm" onclick="ceSimAbrir('${m.id}')">${r ? 'Continuar' : u ? 'Fazer outro' : 'Começar'} →</button>${r ? `<button class="btn-sec btn-sm" onclick="ceSimDescartar('${m.id}')">Descartar</button>` : ''}${u ? `<button class="btn-sec btn-sm" onclick="ceSimAbrir('${m.id}','${u.k}')">Último resultado</button>` : ''}</div></div>`;
+  }).join('')}</div>`;
+}
+function ceSimTela() {
+  const s = CE.sm, m = ceMat(s.m), a = s.k ? ceVer('sim-' + s.m).q[s.k] : ceSimAnd(s.m, s.b), topo = `<button type="button" class="btn-sec btn-sm" style="margin-bottom:10px" onclick="ceSimPausar()">← Simulados</button>`;
+  if (s.fase === 'erro') return `<div class="container">${topo}<div class="empty">Não foi possível carregar o simulado. Verifique a internet.<br><br><button class="btn-primary" onclick="ceSimAbrir('${s.m}','${s.k}')">Tentar de novo</button></div></div>`;
+  if (s.fase === 'carrega') return `<div class="container">${topo}<div class="empty">Preparando o simulado…</div></div>`;
+  if (!a) { CE.sm = null; return pageSimulados(); } /* entregue ou descartado em outro aparelho */
+  return `<div class="container">${s.fase === 'fim' ? topo + ceSimFim(m, a) : ceSimQuestao(m, a, s.fase === 'corrige')}</div>`;
+}
+/* a mesma tela serve para a prova e para a correção */
+function ceSimQuestao(m, a, cor) {
+  const s = CE.sm, n = a.ids.length, x = ceSimQ(a.ids[s.i]), r = a.r[s.i], ult = s.i + 1 === n, feitas = a.r.filter(v => v !== null).length, tp = ceMeta(a.ids[s.i].split('|')[0]);
+  const num = a.ids.map((_, i) => { const st = cor ? { 1: 'ok', 0: 'bad' }[a.o[i]] || '' : a.r[i] !== null ? 'feita' : ''; return `<button type="button" class="${st}${i === s.i ? ' on' : ''}" ${i === s.i ? 'aria-current="true"' : ''} aria-label="Questão ${i + 1}: ${cor ? { 1: 'certa', 0: 'errada' }[a.o[i]] || 'em branco' : a.r[i] !== null ? 'respondida' : 'sem resposta'}" onclick="ceSimIr(${i})">${i + 1}</button>`; }).join('');
+  const meio = !x ? '<div class="ce-enun">Esta questão foi retirada do site depois do seu simulado.</div>' : `<div class="ce-enun">${ceEnun(x.q, cor)}</div>${ceOps(x.q, cor, r, r, 'ceSimMarcar')}${cor ? ceVered(x.db, x.q, r) : ''}`;
+  const ant = `<button class="btn-sec" ${s.i ? '' : 'disabled'} onclick="ceSimIr(${s.i - 1})">← Anterior</button>`, fc = cor && x && x.q.k ? `<button class="btn-sec" onclick="ceFlash('${x.q.k}','${x.top}')">${ceVer(x.top).c[x.q.k] ? '✅ Nos seus Flashcards (remover)' : '🃏 Flashcards'}</button>` : '';
+  return `<div class="ce-q">${cor ? '' : `<div class="ce-est">${ceSimEstBts(s.b, x => `ceSimTroca('${x}')`)}<small class="mu">Trocar o estilo abre outra prova. Esta fica salva.</small></div>`}<div class="ce-num">${num}</div><div class="card">
+  <div class="ce-qh"><strong>${s.i + 1}<sub>de ${n}</sub></strong><span><b>${cor ? esc(tp ? tp.titulo : '') : 'Simulado geral · ' + esc(m.nome)}</b><small>${x ? `Questão inédita · Estilo ${x.q.b} · ${x.q.tipo === 'CE' ? 'Certo ou Errado' : 'Múltipla escolha'}` : ''}</small></span><span class="ce-pl">${cor ? '<button type="button" class="ce-link" onclick="ceSimFase(\'fim\')">Ver resultado</button>' : `<span>${feitas}/${n} respondidas</span><button type="button" class="ce-link" onclick="ceSimPausar()">Pausar</button>`}</span></div>
+  ${meio}
+  <div class="ce-qf">${ant}${fc}${cor ? (ult ? '<button class="btn-primary" onclick="ceSimFase(\'fim\')">Ver resultado</button>' : `<button class="btn-primary" onclick="ceSimIr(${s.i + 1})">Próxima →</button>`) : `${ult ? '' : '<button type="button" class="ce-link" onclick="ceSimEntregar()">Entregar agora</button>'}${ult ? '<button class="btn-primary" onclick="ceSimEntregar()">Entregar simulado</button>' : `<button class="btn-primary" onclick="ceSimIr(${s.i + 1})">Próxima →</button>`}`}</div></div>
+  ${cor ? '' : '<p class="hint" style="text-align:center">Para deixar em branco, toque de novo na opção marcada. Dá para trocar qualquer resposta até entregar.</p>'}</div>`;
+}
+function ceSimFim(m, d) {
+  const p = cePct(d.a, d.n), f = ceFaixa(p), br = d.o.split('-').length - 1, er = d.n - d.a - br, l = ceSimFeitos(m.id, d.bc), g = {}, err = d.o.search(/[0-]/);
+  d.ids.forEach((x, i) => { const t = x.split('|')[0], y = g[t] || (g[t] = { t, a: 0, n: 0 }); y.n++; if (d.o[i] === '1') y.a++; });
+  const ts = m.topicos.filter(t => g[t.id]), cx = [['Rever primeiro', 'bad', x => !x.a], ['Acertou uma parte', 'warn', x => x.a && x.a < x.n], ['Acertou tudo', 'ok', x => x.a === x.n]];
+  return `<div class="card ce-nvc"><div class="ce-dl1"><h3>🏁 Resultado: ${esc(m.nome)}</h3><em class="sim-chip ${CE_FAIXA[f][1]}">${CE_FAIXA[f][0]}</em></div>
+  <div class="ce-nota"><strong>${p}%</strong><span><b>${d.a} de ${d.n} acertos</b><small>${er} ${er === 1 ? 'errada' : 'erradas'} · ${br} em branco · ${fmt(d.ms / 60000, 0)} min · estilo ${esc(d.bc)}</small>${d.ce ? `<small>Nota líquida, com um erro anulando um acerto: <b>${d.a - er} de ${d.n}</b></small>` : ''}</span></div>
+  ${l.length > 1 ? `<p>Suas notas no estilo ${esc(d.bc)}: ${ceSimNotas(l)}</p>` : ''}
+  <div class="ce-nvr">${cx.map(([nome, c, fn]) => { const y = ts.filter(t => fn(g[t.id])); return y.length ? `<div class="${c}"><b>${nome} <span>${y.length}</span></b><ul>${y.map(t => `<li><button type="button" onclick="ceSimAssunto('${t.id}')">${esc(t.titulo)} (${g[t.id].a}/${g[t.id].n}) →</button></li>`).join('')}</ul></div>` : ''; }).join('')}</div>
+  <div class="head-actions" style="flex-wrap:wrap"><button class="btn-primary" onclick="ceSimFase('corrige',${Math.max(0, err)})">Ver a correção →</button>${d.l ? '' : '<button class="btn-sec" onclick="ceSimLancar()">✅ Lançar no Diário</button>'}</div>
+  <p class="hint">São poucas questões por assunto: a nota geral diz mais do que cada assunto sozinho. O que você respondeu já entrou em Meu desempenho.</p></div>`;
+}
+
 /* ================= MEU DESEMPENHO =================
-   Junta o que a pessoa já fez no site: questões da Central, nivelamento, simulados, Diário e a estatística do TEC importada no Raio X.
-   As fontes aparecem separadas. O Diário só entra na estimativa quando não há TEC nem simulado, porque a pessoa costuma lançar lá as mesmas questões. */
+   Junta o que a pessoa já fez no site: questões da Central, nivelamento, Diário e a estatística do TEC importada no Raio X.
+   Os simulados específicos do menu Simulados ficam de fora: cada um cobre só um recorte (jurisprudência, um concurso), não a matéria inteira.
+   As fontes aparecem separadas. O Diário só entra na estimativa quando não há TEC, porque a pessoa costuma lançar lá as mesmas questões. */
 const CE_FAIXA = [['Dar mais atenção', 'bad'], ['Reforçar', 'warn'], ['Vai bem', 'ok'], ['Sem dados', '']];
 const CE_COR = ['var(--danger)', 'var(--warning)', 'var(--ok)', 'var(--border)'];
 const CE_NIVPCT = [25, 50, 75, 95];
@@ -396,12 +536,6 @@ function ceNomes(m, nomes) {
   const sigla = (m.nome.match(/\(([^)]+)\)/) || [])[1]; if (sigla) nomes.forEach(n => { if (rxNorm(n) === rxNorm(sigla)) l.add(n); });
   return [...l].filter(n => { const k = rxNorm(n); return !(k in CE_GENERICAS) || CE_GENERICAS[k] === m.id; }).filter(n => m.id !== 'const' || !/reforma/i.test(n)).filter(n => m.id !== 'cp' || /publica/.test(rxNorm(n))).filter(n => m.id !== 'cc' || /custo/i.test(n)).filter(n => m.id === 'cc' || m.id === 'cg' || !/custos/i.test(n) || !/^contabilidade/i.test(n));
 }
-/* simulados do site que têm matéria correspondente na Central */
-function ceSim(id) {
-  const s = ['const', 'adm', 'trib', 'ti'].includes(id) && SIM_CATALOG.find(x => x.id === id && !x.arquivado); if (!s) return { q: 0, a: 0 };
-  const u = {}; simLoadRounds(s).forEach(r => { if (r && r.ans) Object.keys(r.ans).forEach(k => { if (r.ans[k]) u[k] = r.ans[k]; }); });
-  const l = s.data.filter(d => u[d.id]); return { q: l.length, a: l.filter(d => u[d.id] === d.gab).length };
-}
 /* cada assunto do TEC ou do Diário conta para um só assunto da Central: o que divide com ele as palavras mais raras da matéria */
 function ceDono(m, C) {
   const l = m.topicos.filter(t => t.v).map(t => ({ id: t.id, a: C.prepText(t.titulo), b: C.prepText(t.sub) })), n = {}; l.forEach(x => new Set([...x.a.toksSet, ...x.b.toksSet]).forEach(w => { n[w] = (n[w] || 0) + 1; }));
@@ -412,12 +546,13 @@ function ceDono(m, C) {
   };
 }
 function ceDados(m) {
+  const sg = ceSimFeitos(m.id).pop() || null;
   const C = rxEnsureCache(), nv = ceVer('niv-' + m.id).q, tecs = (S.raiox && S.raiox.tec && S.raiox.tec.materias) || [], custom = ((S.raiox || {}).tecMap || {})[rxNorm(m.nome)];
   const tn = Array.isArray(custom) && custom.length ? custom : ceNomes(m, tecs.map(x => x.nome)), tm = tecs.filter(x => tn.includes(x.nome));
   const dia = DIA(), dn = new Set(ceNomes(m, [...new Set(dia.map(e => e.materia).filter(Boolean))])), meu = dia.filter(e => dn.has(e.materia)), ag = {};
   const fora = meu.filter(e => !/^Central de Estudos/.test(e.obs || '') && num(e.q) > 0);
   fora.forEach(e => { const k = String(e.assunto || e.aula || '').trim(); if (k) { const x = ag[k] || (ag[k] = { q: 0, a: 0 }); x.q += num(e.q); x.a += num(e.a); } });
-  const d = { m, tec: { q: 0, a: 0 }, dia: { q: 0, a: 0, h: meu.reduce((s, e) => s + num(e.min), 0) / 60, l: meu }, cen: { q: 0, a: 0 }, sim: ceSim(m.id), dif: [0, 1, 2, 3].map(() => ({ q: 0, a: 0 })), peg: {} };
+  const d = { m, tec: { q: 0, a: 0 }, dia: { q: 0, a: 0, h: meu.reduce((s, e) => s + num(e.min), 0) / 60, l: meu }, cen: { q: 0, a: 0 }, sg, dif: [0, 1, 2, 3].map(() => ({ q: 0, a: 0 })), peg: {} };
   tm.forEach(x => { d.tec.q += num(x.q); d.tec.a += num(x.a); }); fora.forEach(e => { d.dia.q += num(e.q); d.dia.a += num(e.a); });
   const dono = ceDono(m, C), casT = {}, casD = {};
   tm.forEach(x => (x.topics || []).forEach(k => { const id = num(k.q) > 0 && dono(k.n); if (id) (casT[id] = casT[id] || []).push(Object.assign({ mat: x.nome }, k)); }));
@@ -433,8 +568,8 @@ function ceDados(m) {
     x.est = ceEstima([[cePct(x.a, x.q), Math.min(x.q, 24)], [x.nv === null ? null : CE_NIVPCT[x.nv], 6], [te ? cePct(x.tec.a, x.tec.q) : null, te ? Math.min(x.tec.q, 60) : 0], [di ? cePct(x.dia.a, x.dia.q) : null, Math.min(x.dia.q, 40)]]);
     return x;
   });
-  const nl = d.tops.filter(x => x.nv !== null), soDia = !d.tec.q && !d.sim.q;
-  d.ext = ceEstima([[cePct(d.tec.a, d.tec.q), Math.min(d.tec.q, 100)], [cePct(d.sim.a, d.sim.q), Math.min(d.sim.q, 40)], [soDia ? cePct(d.dia.a, d.dia.q) : null, Math.min(d.dia.q, 60)]]); d.extq = d.tec.q + d.sim.q + (soDia ? d.dia.q : 0);
+  const nl = d.tops.filter(x => x.nv !== null), soDia = !d.tec.q;
+  d.ext = ceEstima([[cePct(d.tec.a, d.tec.q), Math.min(d.tec.q, 100)], [soDia ? cePct(d.dia.a, d.dia.q) : null, Math.min(d.dia.q, 60)]]); d.extq = d.tec.q + (soDia ? d.dia.q : 0);
   d.est = ceEstima([[cePct(d.cen.a, d.cen.q), Math.min(d.cen.q, 60)], [d.ext, d.ext === null ? 0 : Math.min(d.extq, 100)], [nl.length ? nl.reduce((s, x) => s + CE_NIVPCT[x.nv], 0) / nl.length : null, Math.min(nl.length * 2, 30)]]);
   d.tem = d.est !== null || d.dia.h > 0 || d.cen.q > 0 || d.extq > 0; return d;
 }
@@ -444,12 +579,12 @@ function ceBase(x) {
   if (x.tec) l.push(`TEC: ${cePct(x.tec.a, x.tec.q)}% em ${fmt(x.tec.q, 0)}${x.tec.q < 10 ? ' (pouco para contar)' : ''}`); if (x.dia.q) l.push(`Diário: ${cePct(x.dia.a, x.dia.q)}% em ${fmt(x.dia.q, 0)}`); return l.join(' · ');
 }
 function ceBaseM(d) {
-  const l = []; if (d.cen.q) l.push(`Central: ${cePct(d.cen.a, d.cen.q)}% em ${d.cen.q}`); if (d.sim.q) l.push(`Simulado: ${cePct(d.sim.a, d.sim.q)}% em ${d.sim.q}`); if (d.tec.q) l.push(`TEC: ${cePct(d.tec.a, d.tec.q)}% em ${fmt(d.tec.q, 0)}`);
-  if (d.dia.q) l.push(`Diário: ${cePct(d.dia.a, d.dia.q)}% em ${fmt(d.dia.q, 0)}`); if (d.dia.h) l.push(`${fmt(d.dia.h, 1)} h estudadas`); return l.join(' · ') || 'Nada registrado ainda';
+  const l = []; if (d.cen.q) l.push(`Central: ${cePct(d.cen.a, d.cen.q)}% em ${d.cen.q}`); if (d.tec.q) l.push(`TEC: ${cePct(d.tec.a, d.tec.q)}% em ${fmt(d.tec.q, 0)}`);
+  if (d.dia.q) l.push(`Diário: ${cePct(d.dia.a, d.dia.q)}% em ${fmt(d.dia.q, 0)}`); if (d.dia.h) l.push(`${fmt(d.dia.h, 1)} h estudadas`); if (d.sg) l.push(`Último simulado geral (${d.sg.bc}): ${cePct(d.sg.a, d.sg.n)}%`); return l.join(' · ') || 'Nada registrado ainda';
 }
 function ceLinha(nome, est, sub, fn) { const f = ceFaixa(est); return `<button type="button" class="ce-dl" onclick="${fn}"><span class="ce-dl1"><b>${esc(nome)}</b><em class="sim-chip ${CE_FAIXA[f][1]}">${CE_FAIXA[f][0]}${est === null ? '' : ` · ${est}%`}</em></span><span class="sim-bi-track"><span class="sim-bi-fill" style="display:block;width:${est || 0}%;background:${CE_COR[f]}"></span></span><small>${sub}</small></button>`; }
-function ceHubAbas() { return `<div class="ds-toolbar"><div class="ds-tabs"><button class="${CE.pn ? '' : 'on'}" onclick="ceMatAbrir('')">📚 Matérias</button><button class="${CE.pn ? 'on' : ''}" onclick="cePnAbrir('all')">📊 Meu desempenho</button></div></div>`; }
-function cePnAbrir(k) { CE.pn = k; CE.top = ''; CE.ses = null; CE.nv = null; render(); window.scrollTo(0, 0); }
+function ceHubAbas() { return `<div class="ds-toolbar"><div class="ds-tabs"><button class="${CE.pn ? '' : 'on'}" onclick="ceMatAbrir('')">📚 Matérias</button><button class="${CE.pn && !CE.pv ? 'on' : ''}" onclick="cePnAbrir('all')">📊 Meu desempenho</button><button class="${CE.pn && CE.pv ? 'on' : ''}" onclick="cePnAbrir('all',1)">🤖 Análise com IA</button></div></div>`; }
+function cePnAbrir(k, ia) { CE.pn = k; CE.pv = ia ? 1 : 0; CE.sm = null; CE.top = ''; CE.ses = null; CE.nv = null; render(); window.scrollTo(0, 0); }
 /* resumo na página da matéria; sem nenhum registro, não aparece */
 function ceComoCard(d) {
   if (!d.tem) return ''; const f = ceFaixa(d.est), sug = d.ext !== null && d.extq >= 30 && !ceNivFeito(d.m) ? (d.ext < 60 ? 1 : d.ext < 80 ? 2 : 3) : 0;
@@ -459,28 +594,29 @@ function ceComoCard(d) {
 }
 function cePainel() {
   const tec = S.raiox && S.raiox.tec && S.raiox.tec.totalQ > 0, dicaTec = tec ? `<p class="hint">TEC: estatística importada em ${fmtDate(S.raiox.tec.updatedAt)}. Para atualizar, importe a planilha de novo no Raio X.</p>` : `<div class="av-bar"><span>Importe sua estatística do TEC para ela contar aqui.</span><button class="btn-sec btn-sm" onclick="nav('raiox')">Abrir o Raio X</button></div>`;
-  const como = '<p class="hint">A estimativa junta questões da Central, nivelamento, simulados e TEC. Quanto mais questões, maior o peso. O Diário só entra quando não há TEC nem simulado, para não contar a mesma questão duas vezes.</p>';
+  const como = '<p class="hint">A estimativa junta questões da Central, nivelamento e TEC. Quanto mais questões, maior o peso. O Diário só entra quando não há TEC, para não contar a mesma questão duas vezes. As respostas dos simulados por matéria contam como questões da Central. Os simulados específicos não entram, porque cada um cobre só uma parte da matéria.</p>';
   if (CE.pn !== 'all') return cePainelMat(ceMat(CE.pn), dicaTec, como);
   const ds = CENTRAL_INDICE.map(ceDados), l = ds.filter(d => d.tem), meus = new Set(minhasMaterias()), noPlano = d => ceNomes(d.m, [...meus]).length > 0;
-  const topo = `<div class="container">${head('📚 Central de Estudos', 'Como você está em cada matéria e onde vale estudar primeiro.')}${ceHubAbas()}`;
+  const topo = `<div class="container">${head('📚 Central de Estudos', CE.pv ? 'O que priorizar, a partir dos seus números.' : 'Como você está em cada matéria e onde vale estudar primeiro.')}${ceHubAbas()}`;
+  if (CE.pv) return `${topo}${ceIaCard('all')}</div>`;
   if (!l.length) return `${topo}<div class="card" style="text-align:center"><div class="ce-gic">📊</div><h3>Ainda não há o que mostrar</h3><p style="margin:10px auto 16px;max-width:540px;line-height:1.6">Resolva questões da Central, faça um nivelamento, registre seus estudos ou importe a estatística do TEC. O painel se monta sozinho.</p><button class="btn-primary" onclick="ceMatAbrir('')">Escolher uma matéria</button></div>${tec ? '' : dicaTec}</div>`;
   const s = k => l.reduce((a, d) => a + d.cen[k], 0), h = [...new Set(l.flatMap(d => d.dia.l))].reduce((a, e) => a + num(e.min), 0) / 60, plano = l.filter(noPlano), base = plano.some(d => d.tops.some(t => t.est !== null && t.est < 80)) ? plano : l;
   const at = ceFracos(base).slice(0, 6), or = l.slice().sort((a, b) => (a.est === null) - (b.est === null) || a.est - b.est);
   return `${topo}<div class="kpi-grid">${kpi('Questões na Central', s('q'), s('q') ? `${cePct(s('a'), s('q'))}% de acerto` : 'Nenhuma ainda')}${kpi('Tempo registrado', fmt(h, 1) + ' h', 'Nas matérias da Central')}${kpi('Questões no TEC', tec ? fmt(S.raiox.tec.totalQ, 0) : '—', tec ? `${cePct(S.raiox.tec.totalA, S.raiox.tec.totalQ)}% de acerto` : 'Não importado')}${kpi('Matérias com dados', `${l.length} de ${ds.length}`)}</div>
   ${at.length ? `<div class="card"><h3>🎯 Onde dar mais atenção</h3><p class="mu" style="margin:4px 0 8px">${base === plano ? 'Assuntos mais fracos das matérias do seu plano.' : 'Assuntos mais fracos entre os que têm registro.'}</p>${at.map(x => ceLinha(x.t, x.est, `${esc(x.mat)} · ${ceBase(x)}`, `ceAbrir('${x.id}')`)).join('')}</div>` : ''}
   <div class="card"><h3>📚 Por matéria</h3>${or.map(d => ceLinha(d.m.ico + ' ' + d.m.nome, d.est, ceBaseM(d), `cePnAbrir('${d.m.id}')`)).join('')}</div>
-  ${ceIaCard('all')}${dicaTec}${como}</div>`;
+  ${dicaTec}${como}</div>`;
 }
 function ceFracos(ds) { return ds.flatMap(d => d.tops.filter(t => t.est !== null && t.est < 80).map(t => Object.assign({ mat: d.m.nome }, t))).sort((a, b) => a.est - b.est || (b.tec ? b.tec.q : 0) - (a.tec ? a.tec.q : 0)); }
 function cePainelMat(m, dicaTec, como) {
   const d = ceDados(m), pg = Object.entries(d.peg).sort((a, b) => b[1] - a[1]).slice(0, 4), f = ceFaixa(d.est), or = d.tops.slice().sort((a, b) => (a.est === null) - (b.est === null) || a.est - b.est), com = or.filter(t => t.est !== null), sem = or.filter(t => t.est === null);
-  return `<div class="container"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="btn-sec btn-sm" onclick="cePnAbrir('all')">← Meu desempenho</button><button type="button" class="btn-sec btn-sm" onclick="ceMatAbrir('${m.id}')">Estudar esta matéria →</button></div>${head(m.ico + ' ' + esc(m.nome), 'Seu desempenho nesta matéria')}
-  <div class="kpi-grid">${kpi('Estimativa geral', d.est === null ? '—' : d.est + '%', CE_FAIXA[f][0])}${kpi('Questões na Central', `${d.cen.q} de ${d.tops.reduce((s, t) => s + t.tot, 0)}`, d.cen.q ? cePct(d.cen.a, d.cen.q) + '% de acerto' : 'Nenhuma ainda')}${kpi('Tempo registrado', fmt(d.dia.h, 1) + ' h', d.dia.q ? `Diário: ${cePct(d.dia.a, d.dia.q)}% em ${fmt(d.dia.q, 0)} questões` : 'No Diário')}${kpi('Questões no TEC', d.tec.q ? fmt(d.tec.q, 0) : '—', d.tec.q ? cePct(d.tec.a, d.tec.q) + '% de acerto' : 'Sem dados')}${d.sim.q ? kpi('Simulado', cePct(d.sim.a, d.sim.q) + '%', `${d.sim.q} questões`) : ''}</div>
+  return `<div class="container"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="btn-sec btn-sm" onclick="cePnAbrir('all')">← Meu desempenho</button><button type="button" class="btn-sec btn-sm" onclick="ceMatAbrir('${m.id}')">Estudar esta matéria →</button></div>${head(m.ico + ' ' + esc(m.nome), CE.pv ? 'O que priorizar nesta matéria' : 'Seu desempenho nesta matéria')}<div class="ds-toolbar"><div class="ds-tabs"><button class="${CE.pv ? '' : 'on'}" onclick="cePnAbrir('${m.id}')">📊 Desempenho</button><button class="${CE.pv ? 'on' : ''}" onclick="cePnAbrir('${m.id}',1)">🤖 Análise com IA</button></div></div>${CE.pv ? ceIaCard(m.id) + '</div>' : `
+  <div class="kpi-grid">${kpi('Estimativa geral', d.est === null ? '—' : d.est + '%', CE_FAIXA[f][0])}${kpi('Questões na Central', `${d.cen.q} de ${d.tops.reduce((s, t) => s + t.tot, 0)}`, d.cen.q ? cePct(d.cen.a, d.cen.q) + '% de acerto' : 'Nenhuma ainda')}${kpi('Tempo registrado', fmt(d.dia.h, 1) + ' h', d.dia.q ? `Diário: ${cePct(d.dia.a, d.dia.q)}% em ${fmt(d.dia.q, 0)} questões` : 'No Diário')}${kpi('Questões no TEC', d.tec.q ? fmt(d.tec.q, 0) : '—', d.tec.q ? cePct(d.tec.a, d.tec.q) + '% de acerto' : 'Sem dados')}${d.sg ? kpi('Último simulado geral', cePct(d.sg.a, d.sg.n) + '%', `${d.sg.a} de ${d.sg.n} em ${fmtDate(tsISO(+d.sg.k))}`) : ''}</div>
   ${d.cen.q ? `<div class="ce-dg"><div class="card"><h3>📝 Acerto por dificuldade</h3>${[1, 2, 3].map(k => { const x = d.dif[k], p = cePct(x.a, x.q); return `<div class="sim-bi-bar" style="margin-top:12px"><div class="sim-bi-bar-top"><b>${CE_DIF[k]}</b><span>${x.q ? `${p}% · ${x.a} de ${x.q}` : 'Nenhuma ainda'}</span></div><div class="sim-bi-track"><div class="sim-bi-fill" style="width:${p || 0}%;background:${CE_COR[ceFaixa(p)]}"></div></div></div>`; }).join('')}</div>
   <div class="card"><h3>🪤 Onde você mais cai</h3>${pg.length ? pg.map(([k, v]) => `<div class="ce-pt"><span><b>${CE_PEG[k][0]}</b><small>${CE_PEG[k][1]}</small></span><strong>${v} ${v === 1 ? 'vez' : 'vezes'}</strong></div>`).join('') : '<p class="mu" style="margin-top:10px">Nenhuma pegadinha registrada até agora.</p>'}</div></div>` : ''}
   <div class="card"><h3>📌 Por assunto</h3>${com.length ? com.map(t => ceLinha(t.t, t.est, ceBase(t), `ceAbrir('${t.id}')`)).join('') : '<p class="mu" style="margin-top:10px">Ainda não há questões suficientes para avaliar os assuntos. O nivelamento é o jeito mais rápido de começar.</p>'}
   ${sem.length ? `<details class="ce-lei"><summary><b>Ainda sem dados</b> <small>${sem.length} ${sem.length === 1 ? 'assunto' : 'assuntos'}</small></summary>${sem.map(t => `<p><button type="button" class="ce-link" onclick="ceAbrir('${t.id}')">${esc(t.t)} →</button></p>`).join('')}</details>` : ''}</div>
-  ${ceIaCard(m.id)}${dicaTec}${como}</div>`;
+  ${dicaTec}${como}</div>`}`;
 }
 /* ----- análise por IA: usa a ação "mentor" do servidor. Só vão números, nomes de matérias e de assuntos ----- */
 const CE_IA_KEY = 'et_ia_central_v1';
@@ -489,7 +625,7 @@ function ceIaSnap(k) {
   const pt = (o) => o.q ? { questoes: Math.round(o.q), acertoPct: cePct(o.a, o.q) } : null, ds = (k === 'all' ? CENTRAL_INDICE : [ceMat(k)]).map(ceDados), meus = minhasMaterias(), peg = {};
   ds.forEach(d => Object.entries(d.peg).forEach(([x, n]) => { peg[x] = (peg[x] || 0) + n; }));
   return { origem: 'Central de Estudos', pedido: 'Avalie o desempenho usando só estes números e cite-os. Em "materia", escreva a matéria e o assunto. Dê prioridade ao que está no plano e tem estimativa baixa com muitas questões. Quando houver poucas questões, diga que a amostra é pequena. Não invente dados.', dataHoje: todayISO(),
-    materias: ds.filter(d => d.tem).map(d => ({ materia: d.m.nome, noPlano: ceNomes(d.m, meus).length > 0, nivel: CE_NIVEIS[ceNivel(d.m.id)][1], estimativaPct: d.est, horas: Math.round(d.dia.h * 10) / 10, central: pt(d.cen), simulado: pt(d.sim), tec: pt(d.tec), diario: pt(d.dia) })),
+    materias: ds.filter(d => d.tem).map(d => ({ materia: d.m.nome, noPlano: ceNomes(d.m, meus).length > 0, nivel: CE_NIVEIS[ceNivel(d.m.id)][1], estimativaPct: d.est, horas: Math.round(d.dia.h * 10) / 10, central: pt(d.cen), ultimoSimuladoGeral: d.sg ? { questoes: d.sg.n, acertoPct: cePct(d.sg.a, d.sg.n), estilo: d.sg.bc, data: tsISO(+d.sg.k) } : null, tec: pt(d.tec), diario: pt(d.dia) })),
     assuntosFracos: ceFracos(ds).slice(0, k === 'all' ? 15 : 20).map(t => ({ materia: t.mat, assunto: t.t, estimativaPct: t.est, base: ceBase(t) })),
     assuntosFortes: ds.flatMap(d => d.tops.filter(t => t.est >= 80).map(t => t.t)).slice(0, 10), pegadinhasMaisFrequentes: Object.entries(peg).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([x, n]) => ({ tipo: CE_PEG[x][0], vezes: n })) };
 }
@@ -497,9 +633,9 @@ function ceIaSig(o) { const s = JSON.stringify(Object.assign({}, o, { dataHoje: 
 function ceIaCard(k) {
   const c = ceIaLe()[k], st = CE.ia[k] || {}, sn = ceIaSnap(k), tem = sn.materias.some(m => m.estimativaPct !== null), velha = c && c.sig !== ceIaSig(sn);
   return `<div class="card"><div class="ce-dl1"><h3>🤖 Análise com IA</h3>${tem ? `<button type="button" class="btn-primary btn-sm" ${st.on ? 'disabled' : ''} onclick="ceIaRun('${k}')">${st.on ? '⏳ Analisando…' : c ? '🔄 Atualizar análise' : '✨ Analisar meu desempenho'}</button>` : ''}</div>
-  <p class="mu" style="margin:8px 0 12px">${tem ? 'A IA lê os números deste painel e sugere o que priorizar nos próximos dias. Só vão os números e os nomes das matérias e dos assuntos.' : 'Responda pelo menos 5 questões ou faça o nivelamento para liberar a análise.'}</p>${tem ? IA_DISCLAIMER : ''}
+  <p class="mu" style="margin:8px 0 12px">${tem ? 'A IA lê os números da aba de desempenho e sugere o que priorizar nos próximos dias. Só vão os números e os nomes das matérias e dos assuntos.' : 'Responda pelo menos 5 questões ou faça o nivelamento para liberar a análise.'}</p>${tem ? IA_DISCLAIMER : ''}
   ${st.on ? '<div class="ia-load"><div class="ia-spin"></div><span>Analisando seu desempenho…</span></div>' : st.err ? `<div class="ia-warn" style="border-color:var(--danger)"><span>❌</span><div>${esc(st.err)}</div></div>` : ''}
-  ${c && c.data && !st.on ? `${velha ? '<p class="hint">Você estudou depois desta análise. Toque em Atualizar análise para refazer.</p>' : ''}${iaMentorRenderHtml(c.data, 0)}<small class="mu">Análise de ${fmtDate(tsISO(c.ts))}</small>` : ''}</div>`;
+  ${c && c.data && !st.on ? `${velha ? '<p class="hint">Seus números mudaram depois desta análise. Toque em Atualizar análise para refazer.</p>' : ''}${iaMentorRenderHtml(c.data, 0)}<small class="mu">Análise de ${fmtDate(tsISO(c.ts))}</small>` : ''}</div>`;
 }
 async function ceIaRun(k) {
   if ((CE.ia[k] || {}).on) return; CE.ia[k] = { on: true }; simRenderKeepScroll(); const sn = ceIaSnap(k);
@@ -587,6 +723,9 @@ function ceRaio() {
 .ce-rever{text-align:left;margin:14px 0;padding:12px 16px;border-radius:12px;background:var(--bg-input)}.ce-rever small{display:block;color:var(--text-muted)}.ce-pes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
 .ce-palco .ce-fr{display:block;line-height:2}.ce-fr button{background:none;border:0;border-radius:6px;color:inherit;font:inherit;padding:1px 3px;cursor:pointer}.ce-fr button:hover{background:color-mix(in srgb,var(--primary) 28%,transparent)}.ce-fr s{color:var(--danger)}.ce-fr u{text-decoration-color:var(--danger)}.ce-fr b{color:var(--ok)}@media(max-width:560px){.ce-tile{flex:1 1 42%}}
 .ce-gic{font-size:2.2rem;line-height:1.2}
+.ce-num{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.ce-num button{width:36px;height:34px;padding:0;border:1.5px solid var(--border);border-radius:9px;background:var(--bg-input);color:var(--text-muted);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}.ce-num .feita{background:color-mix(in srgb,var(--primary) 26%,var(--bg-card));color:var(--text-main)}.ce-num .ok{background:color-mix(in srgb,var(--ok) 26%,var(--bg-card));color:var(--text-main)}.ce-num .bad{background:color-mix(in srgb,var(--danger) 26%,var(--bg-card));color:var(--text-main)}.ce-num .on{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 45%,transparent);color:var(--text-main)}
+.ce-est{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}.ce-q>.ce-est{margin-bottom:12px}
+.ce-nota{display:flex;align-items:center;gap:20px;margin:16px 0 18px}.ce-nota strong{font-size:2.9rem;line-height:1}.ce-nota small{display:block;margin-top:4px;color:var(--text-muted);font-size:.88rem;line-height:1.5}
 .ce-rl{text-align:center;max-width:680px;margin:0 auto}.ce-rq{font-size:1.25rem;font-weight:600;line-height:1.5;margin:10px 0 20px}.ce-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.ce-r2 .ce-op{justify-content:center;padding:18px 8px;font-size:1.05rem;font-weight:700}
 .ce-esc{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 16px}.ce-esc button{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid var(--border);border-radius:14px;background:var(--bg-input);color:var(--text-main);font:inherit;text-align:left;cursor:pointer}.ce-esc button:hover,.ce-esc .on{border-color:var(--primary)}.ce-esc .on{background:color-mix(in srgb,var(--primary) 12%,var(--bg-card))}.ce-esc span:nth-child(1){font-size:1.3rem}.ce-esc span:nth-child(2){flex:1;min-width:0}.ce-esc small{display:block;color:var(--text-muted);font-size:.78rem;line-height:1.35}.ce-esc strong{font-size:1.35rem}
 .ce-q{max-width:860px;margin:0 auto}.ce-q .ce-pts{margin:4px 0 14px}.ce-pts i.on{background:var(--primary)}.ce-q .ce-pts i{flex:1;max-width:60px}.ce-q>.card{padding:0;overflow:hidden}
@@ -604,7 +743,7 @@ function ceRaio() {
 .ce-nvc{border-color:color-mix(in srgb,var(--primary) 55%,var(--border))}.ce-nvc>p{margin:8px 0 14px;line-height:1.6;max-width:760px}.ce-nvc>.hint{margin:10px 0 0}.ce-nvr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}.ce-nvr>div{padding:12px 14px;border-radius:12px;border-top:3px solid var(--accent);background:var(--bg-input);font-size:.88rem;line-height:1.55}.ce-nvr>.ok{border-color:var(--ok)}.ce-nvr>.warn{border-color:var(--warning)}.ce-nvr>.bad{border-color:var(--danger)}.ce-nvr b span{color:var(--text-muted)}.ce-nvr ul{list-style:none;margin:6px 0 0;padding:0}.ce-nvr li{padding:3px 0}.ce-nvr button{border:0;padding:0;background:none;color:var(--accent);font:inherit;text-align:left;cursor:pointer}
 .ce-nvq{text-align:center;font-size:1.2rem;font-weight:600;min-height:9.5em;display:flex;align-items:center;justify-content:center}.ce-nvb{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px}.ce-nvb .ce-tile{min-height:68px;font-size:1.05rem}.ce-nvn{display:block;margin:12px auto 18px;font-size:.92rem;padding:8px 18px}
 .ce-lei{margin:12px 0;padding:10px 16px;border:1px solid var(--border);border-radius:10px}.ce-lei summary small{color:var(--text-muted);margin-left:4px}.ce-pt{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}.ce-pt:first-of-type{margin-top:8px}.ce-pt span{flex:1}.ce-pt small{display:block;color:var(--text-muted);font-size:.82rem}.ce-pt strong{white-space:nowrap}
-@media(max-width:640px){.ce-tp{flex-wrap:wrap;gap:6px 10px}.ce-tp>span{flex:1 1 100%}.ce-nvb{padding:0 16px}.ce-nvq{font-size:1.08rem}.ce-fts{margin:0 16px 16px}.ce-esc{grid-template-columns:1fr}.ce-qh{padding:12px 16px;gap:10px;flex-wrap:wrap}.ce-enun{padding:18px 16px 14px;font-size:1rem}.ce-ops{padding:0 6px 14px}.ce-ops.duas{padding:0 16px 18px}.ce-pq{margin:0 16px 16px}.ce-qf{padding:12px 16px}}`;
+@media(max-width:640px){.ce-tp{flex-wrap:wrap;gap:6px 10px}.ce-tp>span{flex:1 1 100%}.ce-nvb{padding:0 16px}.ce-nvq{font-size:1.08rem}.ce-fts{margin:0 16px 16px}.ce-esc{grid-template-columns:1fr}.ce-qh{padding:12px 16px;gap:10px;flex-wrap:wrap}.ce-enun{padding:18px 16px 14px;font-size:1rem}.ce-ops{padding:0 6px 14px}.ce-ops.duas{padding:0 16px 18px}.ce-pq{margin:0 16px 16px}.ce-qf{padding:12px 16px}.ce-qf>:nth-child(2):not(:last-child){order:3;flex:1 1 100%;justify-content:center}}`;
   document.head.appendChild(st);
   PAGES.central = pageCentral;
 })();
