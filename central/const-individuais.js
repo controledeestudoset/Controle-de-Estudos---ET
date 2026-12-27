@@ -34,6 +34,7 @@ centralAdd({
       <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Inafiançável</th><th>E também</th></tr></thead><tbody>
       <tr><td>Racismo; ação de grupos armados contra a ordem constitucional</td><td>✅</td><td><b>Imprescritível</b></td></tr>
       <tr><td>Tortura, tráfico, terrorismo e hediondos</td><td>✅</td><td><b>Insuscetível de graça ou anistia</b></td></tr></tbody></table></div>
+      <p><b>Novo (EC 142/2026):</b> a lei deve prever punição mais dura para membros de <b>facções e milícias</b>. A <b>vítima</b> tem direito a proteção, informação e participação no processo.</p>
       <ul><li><b>Lei penal</b> só retroage para <b>beneficiar</b> o réu.</li>
       <li><b>Pena</b> não passa do condenado; a reparação do dano alcança os sucessores <b>até o valor da herança</b>.</li>
       <li><b>Extradição:</b> brasileiro nato, nunca; naturalizado, por crime comum <b>antes</b> da naturalização ou por tráfico, em qualquer época.</li>

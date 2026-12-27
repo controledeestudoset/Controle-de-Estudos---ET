@@ -8,12 +8,12 @@ centralAdd({
   resumo: [
     { t: '🗺️ Mapa rápido: qual remédio usar?', ini: 'remédio constitucional é uma ação para proteger um direito que o poder público violou ou ameaça violar. Cada remédio serve para um tipo de problema, e o segredo é reconhecer qual direito está em jogo.', h: `
       <p>Comece sempre pela pergunta: <b>o que está sendo violado?</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Remédio</th><th>Protege</th><th>Quem propõe</th><th>É gratuito?</th></tr></thead><tbody>
-      <tr><td><b>Habeas corpus</b></td><td>Liberdade de locomoção</td><td>Qualquer pessoa, até sem advogado</td><td>✅ Sim</td></tr>
-      <tr><td><b>Habeas data</b></td><td>Informação <b>da pessoa do impetrante</b> em banco de dados governamental ou de caráter público</td><td>Pessoa física ou jurídica, brasileira ou estrangeira</td><td>✅ Sim</td></tr>
-      <tr><td><b>Mandado de segurança</b></td><td>Direito líquido e certo <b>não amparado por HC ou HD</b></td><td>Pessoa física ou jurídica</td><td>❌ Não</td></tr>
-      <tr><td><b>Mandado de injunção</b></td><td>Direito constitucional travado por <b>falta de norma regulamentadora</b></td><td>Quem tem o exercício do direito impedido</td><td>❌ Não</td></tr>
-      <tr><td><b>Ação popular</b></td><td>Patrimônio público, moralidade administrativa, meio ambiente e patrimônio histórico e cultural</td><td><b>Só o cidadão</b></td><td>⚠️ Isenta o autor, salvo comprovada má-fé</td></tr>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ação</th><th>Protege</th><th>Quem propõe</th><th>Grátis?</th></tr></thead><tbody>
+      <tr><td><b>Habeas corpus</b></td><td>Liberdade de loco&shy;moção</td><td>Qualquer pessoa, até sem advogado</td><td>✅ Sim</td></tr>
+      <tr><td><b>Habeas data</b></td><td>Infor&shy;mação <b>da pessoa do impe&shy;trante</b> em banco de dados governa&shy;mental ou de caráter público</td><td>Pessoa física ou jurídica, brasi&shy;leira ou estran&shy;geira</td><td>✅ Sim</td></tr>
+      <tr><td><b>Mandado de segu&shy;rança</b></td><td>Direito líquido e certo <b>não amparado por HC ou HD</b></td><td>Pessoa física ou jurídica</td><td>❌ Não</td></tr>
+      <tr><td><b>Mandado de injun&shy;ção</b></td><td>Direito consti&shy;tucional travado por <b>falta de norma regula&shy;menta&shy;dora</b></td><td>Quem tem o exer&shy;cício do direito impedido</td><td>❌ Não</td></tr>
+      <tr><td><b>Ação popular</b></td><td>Patri&shy;mônio público, morali&shy;dade adminis&shy;trativa, meio ambiente e patri&shy;mônio histórico e cultural</td><td><b>Só o cidadão</b></td><td>⚠️ Isenta o autor, salvo compro&shy;vada má-fé</td></tr>
       </tbody></table></div>` },
     { t: '🔓 Habeas corpus (HC)', ini: 'é a ação de quem foi preso, ou pode ser preso, de forma ilegal. Protege o direito de ir, vir e ficar. Exemplo: alguém preso sem ordem do juiz e sem flagrante. “Paciente” é a pessoa protegida; “impetrante” é quem faz o pedido.', h: `
       <ul><li><b>Cabe</b> quando alguém sofre, ou está ameaçado de sofrer, violência ou coação na locomoção, por ilegalidade ou abuso de poder. Pode ser preventivo ou repressivo.</li>
