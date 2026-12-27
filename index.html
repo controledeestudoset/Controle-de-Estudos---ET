@@ -2318,6 +2318,11 @@ function openHelpKey(key) {
       <h4>🎯 Diretrizes recomendadas</h4>
       <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana e sem colocar matérias parecidas (“primos”) coladas no mesmo dia.</p>`],
     simulados: ['📝 Como funcionam os Simulados', `
+      <h4>📚 Por matéria</h4>
+      <p>Uma prova com questões de todos os assuntos da matéria, misturadas. Escolha o estilo: <b>Cebraspe</b>, <b>FGV</b> ou <b>FCC</b>. Trocar o estilo troca as questões, e cada estilo guarda a sua prova e as suas notas. O gabarito só aparece depois de entregar. As respostas contam em <b>Meu desempenho</b>, na Central de Estudos.</p>
+      <p>As questões são inéditas, criadas com apoio de IA no estilo de cada banca. Não são questões de provas anteriores. Na dúvida, confira a fonte indicada na correção.</p>
+      <h4>🎯 Específicos</h4>
+      <p>Treinos de um recorte, como jurisprudência ou TI. Eles não entram no desempenho da Central. As ferramentas abaixo são deles.</p>
       <h4>🎯 Rodadas em Funil</h4>
       <p>Na <b>Rodada 1</b> você resolve todas as questões. Ao concluir, crie a <b>Rodada 2</b> filtrando apenas as questões que <b>errou</b>, as <b>favoritas (★)</b> ou ambas. As rodadas anteriores ficam salvas para consulta com o histórico de acertos em cada card (<code>R1 ✓</code>, <code>R2 ✗</code>).</p>
       <h4>📊 Analytics &amp; IA (Data Science)</h4>
@@ -5654,7 +5659,7 @@ function doSoft() {
   window.scrollTo(0, sy);
 }
 function animPage() { const m = document.querySelector('main'); if (!m) return; m.classList.remove('page-enter'); void m.offsetWidth; m.classList.add('page-enter'); clearTimeout(UI._animT); UI._animT = setTimeout(() => m.classList.remove('page-enter'), 260); }
-function nav(p, sub) { if (p === 'importar' || p === 'exportar') { UI.ie = p; p = 'impexp'; } if (p === 'sync' && SYNC_BLOQ) { toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.'); return; } if (p !== 'plano') UI.tab.plano = 'hoje'; UI.page = p; if (p !== 'controle') UI.ctlOpen = false; if (p !== 'pos' && p !== 'finpos') { UI.posOpen = false; UI.edSel = -1; } if (p !== 'plano') UI.planOpen = false; UI.impOpen = p === 'impexp'; UI.cfgOpen = ['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(p); if (sub) UI.impKind = sub; document.body.classList.remove('menu-open'); render(); animPage(); window.scrollTo(0, 0); }
+function nav(p, sub) { if (typeof CE !== 'undefined' && CE.sm) ceSimSolta(); if (p === 'importar' || p === 'exportar') { UI.ie = p; p = 'impexp'; } if (p === 'sync' && SYNC_BLOQ) { toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.'); return; } if (p !== 'plano') UI.tab.plano = 'hoje'; UI.page = p; if (p !== 'controle') UI.ctlOpen = false; if (p !== 'pos' && p !== 'finpos') { UI.posOpen = false; UI.edSel = -1; } if (p !== 'plano') UI.planOpen = false; UI.impOpen = p === 'impexp'; UI.cfgOpen = ['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(p); if (sub) UI.impKind = sub; document.body.classList.remove('menu-open'); render(); animPage(); window.scrollTo(0, 0); }
 function goCtl(t) { UI.tab.controle = t; UI.ctlOpen = true; nav('controle'); }
 const GRP = { controle: 'ctlOpen', plano: 'planOpen', pos: 'posOpen' };
 const POS_TABS = [['edital', '1. Edital'], ['estimativa', '2. Estimativa de Tempo'], ['visao', '3. Dossiê & Visão Geral']];
@@ -13606,16 +13611,18 @@ function simRenderSummary(sim) {
 }
 
 function pageSimulados() {
-  const sim = simGet();
+  const ger = typeof ceSimHub === 'function', sim = simGet(); if (ger && CE.sm) return ceSimTela(); if (sim) UI.simAba = 'esp';
   if (!sim) {
+    const mat = ger && UI.simAba !== 'esp';
     return `
       <div class="page-head">
         <div>
           <h2>📝 Simulados <span class="qm" onclick="openHelpKey('simulados')" title="Ajuda sobre Simulados">?</span></h2>
-          <p class="sub">Questões comentadas padrão Cebraspe (Certo/Errado) com rodadas em funil, favoritos, BI Analytics e verificação jurisprudencial por IA.</p>
+          <p class="sub">${mat ? 'Uma prova por matéria, com questões de todos os assuntos, no estilo da banca que você escolher.' : 'Questões comentadas padrão Cebraspe (Certo/Errado) com rodadas em funil, favoritos, BI Analytics e verificação jurisprudencial por IA.'}</p>
         </div>
       </div>
-      <div class="sim-grid">
+      ${ger ? `<div class="ds-toolbar"><div class="ds-tabs"><button type="button" class="${mat ? 'on' : ''}" onclick="UI.simAba='mat';render()">📚 Por matéria</button><button type="button" class="${mat ? '' : 'on'}" onclick="UI.simAba='esp';render()">🎯 Específicos</button></div></div>` : ''}
+      ${mat ? ceSimHub() : `<div class="sim-grid">
         ${SIM_CATALOG.filter(s => !s.arquivado || UI.simArq).map(s => {
           const R = simLoadRounds(s), fav = simLoadFav(s), lastR = R[R.length - 1];
           const ks = simRoundStats(s, lastR);
@@ -13647,7 +13654,7 @@ function pageSimulados() {
           </div>`;
         }).join('')}
       </div>
-      <button type="button" class="btn-sec btn-sm" style="margin-top:14px" onclick="UI.simArq=!UI.simArq;render()">${UI.simArq ? 'Ocultar arquivados' : 'Mostrar arquivados (' + SIM_CATALOG.filter(s => s.arquivado).length + ')'}</button>`;
+      <button type="button" class="btn-sec btn-sm" style="margin-top:14px" onclick="UI.simArq=!UI.simArq;render()">${UI.simArq ? 'Ocultar arquivados' : 'Mostrar arquivados (' + SIM_CATALOG.filter(s => s.arquivado).length + ')'}</button>`}`;
   }
 
   const R = simLoadRounds(sim), fav = simLoadFav(sim);
@@ -13937,4 +13944,4 @@ if (typeof checkAcessoLiberado === 'function' && checkAcessoLiberado()) {
 }
 </script>
 <script src="central/indice.js?v=82"></script>
-<script src="central/central.js?v=15"></script></body></html>
+<script src="central/central.js?v=18"></script></body></html>
