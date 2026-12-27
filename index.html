@@ -1318,6 +1318,13 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
   <div class="modal-header"><h2 id="iaTitulo">✨ Assistente IA</h2><button class="btn-close" onclick="iaClose()">&times;</button></div>
   <div id="iaBody"></div>
 </div></div>
+<!-- Confirmação de idade antes do primeiro uso da IA (depois do iaModal, para abrir por cima dele) -->
+<div class="modal-overlay" id="iaIdadeModal"><div class="modal-content" style="max-width:460px" role="dialog" aria-modal="true" aria-labelledby="iaIdadeT">
+  <div class="modal-header"><h2 id="iaIdadeT">🔞 IA só para maiores de 18 anos</h2><button class="btn-close" aria-label="Fechar" onclick="closeModal('iaIdadeModal')">&times;</button></div>
+  <p style="line-height:1.5;margin-bottom:10px">Os termos do Gemini, a IA do Google usada aqui, exigem <b>18 anos ou mais</b>. O resto do site funciona normalmente sem a IA.</p>
+  <p style="line-height:1.5;margin-bottom:16px">Ao continuar, parte dos seus registros de estudo e o que você escrever serão enviados ao Google, que pode usar esse conteúdo para melhorar os produtos dele. <b>Não envie dados pessoais.</b> Veja a <a href="politica-de-privacidade.html" target="_blank" rel="noopener" style="color:var(--accent)">política de privacidade</a>.</p>
+  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn-sec" onclick="closeModal('iaIdadeModal')">Não usar a IA</button><button type="button" class="btn-primary" id="iaIdadeOk" onclick="iaIdadeConfirma()">Tenho 18 anos ou mais</button></div>
+</div></div>
 <button type="button" id="guiaFab" class="guia-fab" title="Guia — dúvidas sobre a plataforma" aria-label="Abrir assistente Guia" onclick="guiaBotToggle()">💬</button>
 <div id="guiaPanel" class="guia-panel" role="dialog" aria-label="Guia — Assistente da plataforma">
   <div class="guia-head">
@@ -1327,7 +1334,7 @@ html[data-mode=light] .sim-bi-card{background:var(--bg-card);border-color:color-
       <button type="button" class="btn-sec btn-sm" style="padding:3px 8px;font-size:.82rem" title="Fechar" onclick="guiaBotClose()">×</button>
     </div>
   </div>
-  <div class="guia-note">Respostas geradas por IA — podem conter imprecisões.</div>
+  <div class="guia-note">Respostas geradas por IA — podem conter imprecisões. Só para maiores de 18 anos. Não envie dados pessoais.</div>
   <div id="guiaMsgs" class="guia-msgs"></div>
   <div class="guia-foot">
     <input id="guiaIn" type="text" class="guia-in" maxlength="500" placeholder="Ex: onde está meu último registro?" onkeydown="guiaBotKey(event)">
@@ -2345,7 +2352,7 @@ function openHelpKey(key) {
       <ul>
         <li><b>Sem internet?</b> Tudo fica salvo no aparelho e sobe quando a conexão voltar.</li>
         <li><b>Estudou nos dois aparelhos?</b> Os registros do Diário são somados sem duplicar; no resto vale a edição mais recente (e uma cópia de segurança é guardada antes de juntar).</li>
-        <li><b>Privacidade:</b> seus dados ficam só na sua conta Google. Veja a <a href="politica-de-privacidade.html" target="_blank" rel="noopener" style="color:var(--accent)">política de privacidade</a>.</li>
+        <li><b>Privacidade:</b> a sincronização guarda seus dados só na sua conta Google. Já os recursos de <b>IA</b>, se você usar, enviam parte deles para fora do aparelho. Veja a <a href="politica-de-privacidade.html" target="_blank" rel="noopener" style="color:var(--accent)">política de privacidade</a>.</li>
       </ul>
       <h4>🔐 Renovação de 1h e Pop-ups bloqueados</h4>
       <p>Por segurança do Google, o acesso dura <b>1 hora</b>. Quando vence, no seu próximo clique o app renova sozinho (uma janelinha abre e fecha rápido). Se aparecer <b>“Precisa reconectar”</b>, o navegador bloqueou o pop-up: clique no ícone de pop-up na barra de endereço, escolha <b>Permitir sempre pop-ups</b> e clique em Reconectar.</p>
@@ -5728,7 +5735,7 @@ function confirmar(msg, fn, ok, titulo) {
   $('confOk').style.display = fn === null ? 'none' : '';
   confFn = fn; $('confOk').onclick = () => { closeModal('confModal'); const f = confFn; confFn = null; if (f) f(); }; $('confModal').classList.add('active');
 }
-function closeModal(id) { $(id).classList.remove('active'); }
+function closeModal(id) { $(id).classList.remove('active'); if (id === 'iaIdadeModal') iaIdadeFecha(); }
 
 /* ----- Diário ----- */
 function setAcErr(i, k, v) {
@@ -8162,13 +8169,14 @@ function pageAviso() {
   <p class="hint-p">O arquivo do <b>Backup (.json)</b> é o único que guarda <b>tudo</b> (incluindo simulados, configurações, planejamento e metas). As planilhas exportadas levam apenas os dados tabulares.</p></div>
 
   <div class="card av-card"><h3>4. Sincronização e salvamento na nuvem (opcional)</h3>
-  <p>Você pode ligar a sincronização em <b>Sincronizar</b> (menu lateral) com <b>Entrar com Google</b>. Ela salva uma cópia dos seus dados num arquivo escondido, <b>na sua própria conta do Google Drive</b>, e mantém o mesmo plano no computador, no tablet e no celular. O autor do programa <b>não recebe nem vê</b> os seus dados.</p>
+  <p>Você pode ligar a sincronização em <b>Sincronizar</b> (menu lateral) com <b>Entrar com Google</b>. Ela salva uma cópia dos seus dados num arquivo escondido, <b>na sua própria conta do Google Drive</b>, e mantém o mesmo plano no computador, no tablet e no celular. O autor do programa <b>não tem acesso</b> a esse arquivo.</p>
   <p><b>É opcional:</b> fica a critério de cada pessoa usar ou não. Ela também <b>não dispensa o backup</b>: se você apagar um dado, ou usar <b>Zerar tudo</b>, ele some também na nuvem e nos outros aparelhos. O <b>Backup (.json)</b> continua sendo a sua proteção contra erros.</p></div>
 
   <div class="card av-card"><h3>5. Outros cuidados</h3>
   <ul><li><b>Sem garantias.</b> A ferramenta é oferecida <b>"como está"</b>. Pode ter erros. Confira os números importantes (horas, metas, ciclo) com atenção.</li>
   <li><b>Sugestões são só sugestões.</b> Os avisos, metas e análises (inclusive por IA) do programa não são ordens. A decisão sobre como estudar é <b>sua</b>.</li>
-  <li><b>Privacidade.</b> O autor do programa não recebe os seus dados. Eles ficam no seu aparelho (e, se você ligar a sincronização, na sua própria conta Google).</li>
+  <li><b>Privacidade.</b> Seus registros ficam no seu aparelho e, se você ligar a sincronização, na sua própria conta Google.</li>
+  <li><b>Inteligência artificial.</b> Os recursos de IA são opcionais e <b>só para maiores de 18 anos</b>. Quando você usa um deles, parte dos seus registros passa pelo servidor do site e vai para o <b>Gemini, do Google</b>. Não envie dados pessoais, sigilosos ou de outras pessoas. Veja a <a href="politica-de-privacidade.html" target="_blank" rel="noopener" style="color:var(--accent)">política de privacidade</a>.</li>
   <li><b>Não compartilhe o seu backup</b> com desconhecidos: ele contém todo o seu histórico de estudo.</li>
   <li><b>Comece pelo "Comece Aqui".</b> Ele leva você pelos passos na ordem certa.</li></ul></div>
 
@@ -12071,7 +12079,7 @@ function rxRelMatCard(m) {
 const IA_WORKER_URL_DEF = 'https://controledeestudosia.rj-gabrielprates.workers.dev';
 const IA_URL_KEY = 'et_ia_url_v1';
 const IA_KEY_KEY = 'et_ia_key_v1';
-const IA_DISCLAIMER = `<div class="ia-warn"><span>⚠️</span><div><b>Sugestão gerada por IA:</b> pode conter erros, omissões ou imprecisões. Você é quem personaliza seu estudo — <b>confira sempre os dados antes de aplicar</b>.</div></div>`;
+const IA_DISCLAIMER = `<div class="ia-warn"><span>⚠️</span><div><b>Sugestão gerada por IA:</b> pode conter erros, omissões ou imprecisões. Você é quem personaliza seu estudo — <b>confira sempre os dados antes de aplicar</b>. Só para maiores de 18 anos. Não envie dados pessoais.</div></div>`;
 let IA_CTX = { imp: null, corr: null };
 
 function iaGetConfig() {
@@ -12170,7 +12178,18 @@ function iaDirectBuild(action, payload) {
   const sys = 'Tutor estratégico de concursos. Suas dicas são apenas sugestões; o aluno personaliza livremente. Responda SOMENTE JSON: { "resumo": "string", "prioridades": [ { "materia": "string", "acao": "string", "porque": "string" } ], "alertas": ["string"], "semana": ["string"] }.';
   return { sys, parts: [{ text: JSON.stringify((payload && payload.snapshot) || {}) }], temp: 0.35 };
 }
+/* Alerta de 18 anos: aparece antes do primeiro envio à IA em cada navegador. Nada é enviado sem a confirmação. */
+const IA_IDADE_KEY = 'et_ia_idade_v1';
+let IA_IDADE_OK = false, IA_IDADE_ESPERA = [];
+function iaIdadeOk() { if (IA_IDADE_OK) return true; try { return localStorage.getItem(IA_IDADE_KEY) === '1'; } catch (e) { return false; } }
+function iaIdadeConfirma() { IA_IDADE_OK = true; try { localStorage.setItem(IA_IDADE_KEY, '1'); } catch (e) { } closeModal('iaIdadeModal'); }
+function iaIdadeFecha() { const l = IA_IDADE_ESPERA, ok = iaIdadeOk(); IA_IDADE_ESPERA = []; l.forEach(f => f(ok)); }
+function iaIdadePede() {
+  if (iaIdadeOk()) return Promise.resolve(true);
+  return new Promise(res => { IA_IDADE_ESPERA.push(res); $('iaIdadeModal').classList.add('active'); $('iaIdadeOk').focus(); });
+}
 const iaCallAsync = async (action, payload) => {
+  if (action !== 'ping' && !(await iaIdadePede())) throw new Error('Nada foi enviado. A IA só pode ser usada por maiores de 18 anos, depois da confirmação.');
   const cfg = iaGetConfig();
   if (cfg.url) {
     let etKey = '';
@@ -13917,5 +13936,5 @@ if (typeof checkAcessoLiberado === 'function' && checkAcessoLiberado()) {
   try { guiaBotLoad(); guiaBotSyncVis(true); } catch (e) { }
 }
 </script>
-<script src="central/indice.js?v=19"></script>
+<script src="central/indice.js?v=81"></script>
 <script src="central/central.js?v=14"></script></body></html>
