@@ -5,44 +5,33 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp214.htm';
 centralAdd({
   id: 'trib-reforma', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 149-B, 156-A e 156-B, ADCT, arts. 125 a 129, e LC 214/2025, conferidos no Planalto; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🔀 O que muda', ini: 'cinco tributos sobre o consumo dão lugar a dois, mais o Imposto Seletivo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sai</th><th>Entra</th><th>De quem</th></tr></thead><tbody>
-      <tr><td>PIS e Cofins</td><td><b>CBS</b></td><td><b>União</b></td></tr>
-      <tr><td>ICMS e ISS</td><td><b>IBS</b></td><td>Estados, DF e <b>Municí&shy;pios</b></td></tr>
-      <tr><td>IPI, em regra a zero</td><td><b>Imposto Seletivo</b></td><td>União</td></tr></tbody></table></div>
-      <p><b>IBS e CBS são gêmeos:</b> têm as mesmas regras de fato gerador, base, imunidade e crédito.</p>
-      <p><b>Alcançam quase tudo:</b> bens, <b>direitos</b> e serviços, inclusive na <b>importação</b>. Não alcançam a <b>exportação</b>.</p>` },
+      <div class="ce-fx"><div><b>PIS e Cofins</b></div><div class="ce-az"><b>CBS</b><span>União</span></div></div>
+      <div class="ce-fx"><div><b>ICMS e ISS</b></div><div class="ce-vd"><b>IBS</b><span>Estados, DF e <b>Municípios</b></span></div></div>
+      <div class="ce-fx"><div><b>IPI, em regra a zero</b></div><div class="ce-vm"><b>Imposto Seletivo</b><span>União</span></div></div>
+      <div class="ce-cx ce-am"><b>👯 IBS e CBS são gêmeos</b>Têm as mesmas regras de fato gerador, base, imunidade e crédito.</div>
+      <p><b>Alcançam quase tudo:</b> bens, <b>direitos</b> e serviços, inclusive na <b>importação</b>. Não alcançam a <b>exportação</b>.</p>`,
+      av: ['<b>CBS</b> é da União. <b>IBS</b> é dos Estados, do DF e dos Municípios.', 'O IBS junta um imposto <b>estadual</b> e um <b>municipal</b>.', 'Incidem também sobre <b>direitos</b>, e não só sobre bens e serviços.'] },
     { t: '⚙️ Como o IBS funciona', ini: 'a ideia é cobrar só sobre o que cada um acrescenta.', h: `
-      <ul><li><b>Não cumulativo:</b> o imposto das compras vira crédito. Fica fora o que é de uso <b>pessoal</b>.</li>
-      <li><b>Por fora:</b> não entra na própria base.</li>
-      <li><b>Destino:</b> o imposto vai para o lugar do <b>consumo</b>.</li>
-      <li><b>Lei única</b> no país, mas cada ente fixa a <b>sua alíquota</b>.</li></ul>
-      <p><b>Exemplo:</b> a loja deve R$ 200 pela venda e tem R$ 120 de crédito das compras. Ela paga <b>R$ 80</b>.</p>
-      <p><b>A alíquota do ente é a mesma</b> para todos os bens e serviços, salvo exceções da Constituição.</p>
-      <p><b>Total cobrado:</b> a soma da alíquota do Estado com a do Município de destino.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Não cumulativo</b>O imposto das compras vira crédito. Fica fora o uso <b>pessoal</b>.</div><div class="ce-az"><b>Por fora</b>Não entra na própria base</div><div class="ce-az"><b>Destino</b>O imposto vai para o lugar do <b>consumo</b></div><div class="ce-az"><b>Lei única</b>Mas cada ente fixa a <b>sua alíquota</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: R$ 200 pela venda e R$ 120 de crédito das compras</b>A loja paga <b>R$ 80</b>.</div>
+      <p><b>Total cobrado:</b> a soma da alíquota do Estado com a do Município de destino.</p>`,
+      av: ['O dinheiro fica no <b>destino</b>, e não na origem.', 'A lei é única, mas a <b>alíquota</b> é de cada ente.', 'A alíquota do ente é a <b>mesma</b> para todos os bens e serviços, salvo exceções da Constituição.'] },
     { t: '🏛️ Comitê Gestor', ini: 'é ele que administra o IBS em nome de Estados, DF e Municípios.', h: `
-      <p><b>Faz três coisas:</b></p>
-      <ul><li>edita o <b>regulamento</b> único;</li><li><b>arrecada</b>, compensa e <b>distribui</b>;</li><li>decide as disputas <b>administrativas</b>.</li></ul>
+      <h4>O que ele faz</h4>
+      <ul><li>Edita o <b>regulamento</b> único.</li><li><b>Arrecada</b>, compensa e <b>distribui</b>.</li><li>Decide as disputas <b>administrativas</b>.</li></ul>
       <p><b>Estados e Municípios têm peso igual</b> na instância máxima. A presidência se <b>alterna</b>.</p>
-      <p><b>A União não participa.</b> A CBS fica com a Receita Federal.</p>
-      <p><b>Quem fiscaliza e cobra o IBS?</b> Os próprios Estados, o DF e os Municípios. O Comitê <b>coordena</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Fiscaliza e cobra o IBS</b>Os próprios Estados, o DF e os Municípios</div><div><b>Coordena</b>O Comitê</div></div>`,
+      av: ['A <b>União não participa</b>. A CBS fica com a Receita Federal.', 'O Comitê <b>coordena</b>, mas não substitui os fiscais dos entes.', 'Ele cuida do <b>IBS</b>, e não da CBS.'] },
     { t: '🧺 Alíquotas menores e devolução', ini: 'a regra é tributar tudo igual. As exceções estão na lei.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Redução</th></tr></thead><tbody>
-      <tr><td><b>Cesta básica</b> nacional</td><td><b>100%</b>: alíquota zero</td></tr>
-      <tr><td><b>Saúde</b>, educação e outros</td><td><b>60%</b></td></tr>
-      <tr><td><b>Profissões</b> com conselho, como advogado</td><td><b>30%</b></td></tr></tbody></table></div>
-      <p><b>Devolução a famílias de baixa renda</b> (<i>cashback</i>): exige CadÚnico e renda de até <b>meio salário mínimo</b> por pessoa.</p>
-      <p><b>Recolhimento no pagamento</b> (<i>split payment</i>): quem processa o pagamento separa o imposto e o envia direto ao Fisco.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>100%</b><b>Cesta básica</b> nacional: alíquota zero</div><div class="ce-az"><b>60%</b><b>Saúde</b>, educação e outros</div><div class="ce-am"><b>30%</b><b>Profissões</b> com conselho, como advogado</div></div>
+      <div class="ce-cp"><div><b>Cashback</b>Devolução a famílias de baixa renda. Exige CadÚnico e renda de até <b>meio salário mínimo</b> por pessoa.</div><div><b>Split payment</b>Quem processa o pagamento separa o imposto e o envia direto ao Fisco.</div></div>`,
+      av: ['Os percentuais são a <b>redução</b>, e não a alíquota que sobra.', 'Saúde e educação têm redução de <b>60%</b>, e não alíquota zero.', '<b>Cashback</b> devolve dinheiro. <b>Split payment</b> separa o imposto no pagamento.'] },
     { t: '🗓️ Calendário', ini: 'a troca é aos poucos. Estas datas são muito cobradas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ano</th><th>O que ocorre</th></tr></thead><tbody>
-      <tr><td><b>2026</b></td><td>Teste: CBS 0,9% e IBS 0,1%</td></tr>
-      <tr><td><b>2027</b></td><td>CBS plena. <b>Fim</b> do PIS e da Cofins. IPI a zero, em regra</td></tr>
-      <tr><td><b>2027 e 2028</b></td><td>IBS ainda em <b>0,1%</b></td></tr>
-      <tr><td><b>2029 a 2032</b></td><td>ICMS e ISS <b>caem</b>: 90%, 80%, 70% e 60%</td></tr>
-      <tr><td><b>2033</b></td><td><b>Fim</b> do ICMS e do ISS</td></tr></tbody></table></div>
-      <p><b>Atenção:</b> os percentuais de 2029 a 2032 são o que <b>resta</b> da alíquota antiga.</p>
-      <p><b>Em 2027 e 2028</b>, o 0,1% do IBS se divide: 0,05% estadual e 0,05% municipal.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ano</th><th>O que ocorre</th></tr></thead><tbody><tr><td><b>2026</b></td><td>Teste: CBS 0,9% e IBS 0,1%</td></tr><tr><td><b>2027</b></td><td>CBS plena. <b>Fim</b> do PIS e da Cofins. IPI a zero, em regra</td></tr><tr><td><b>2027 e 2028</b></td><td>IBS ainda em <b>0,1%</b></td></tr><tr><td><b>2029 a 2032</b></td><td>ICMS e ISS <b>caem</b>: 90%, 80%, 70% e 60%</td></tr><tr><td><b>2033</b></td><td><b>Fim</b> do ICMS e do ISS</td></tr></tbody></table></div>`,
+      av: ['Os percentuais de 2029 a 2032 são o que <b>resta</b> da alíquota antiga, e não o que foi cortado.', 'A CBS fica plena em <b>2027</b>. O IBS ainda fica em <b>0,1%</b> em 2027 e 2028: 0,05% estadual e 0,05% municipal.', 'ICMS e ISS só acabam em <b>2033</b>.'] }
   ],
   bizus: ['CBS da União; IBS dos outros três.', 'Crédito do que comprou, imposto só no que acrescentou.', 'Comitê: a União fica fora da mesa.', 'Cesta zero, saúde 60, advogado 30.', '26 testa, 27 a CBS vale, 33 acaba o ICMS.'],
   jogos: [

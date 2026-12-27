@@ -2,39 +2,29 @@
 centralAdd({
   id: 'rl-aritmetica', revisado: '2026-12-27',
   fontes: 'Regras consagradas da aritmética e das unidades de medida; problemas próprios',
+  novo: 1,
   resumo: [
     { t: '🧮 Ordem das operações', ini: 'em uma conta com vários sinais, a ordem muda o resultado. Existe uma ordem fixa.', h: `
-      <ul><li><b>1.</b> Parênteses, depois colchetes.</li><li><b>2.</b> Potências e raízes.</li><li><b>3.</b> Vezes e dividir, <b>da esquerda para a direita</b>.</li><li><b>4.</b> Mais e menos, da esquerda para a direita.</li></ul>
-      <p><b>Ex.:</b> 20 − 12 ÷ 3 × 2 = 20 − 4 × 2 = 20 − 8 = <b>12</b>.</p>
-      <p><b>Fração do restante:</b> gastou 1/4 e, depois, metade do <b>restante</b>. Sobraram 3/4; metade disso é <b>3/8</b> do total.</p>` },
+      <div class="ce-pa"><div>Parênteses, depois colchetes</div><div>Potências e raízes</div><div>Vezes e dividir, <b>da esquerda para a direita</b></div><div>Mais e menos, da esquerda para a direita</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>20 − 12 ÷ 3 × 2 = 20 − 4 × 2 = 20 − 8 = <b>12</b>.</div>
+      <div class="ce-cx ce-am"><b>🧮 Fração do restante</b>Gastou 1/4 e, depois, metade do <b>restante</b>. Sobraram 3/4; metade disso é <b>3/8</b> do total.</div>`,
+      av: ['Vezes <b>não vem antes</b> de dividir: vale a ordem da esquerda para a direita.', '“Do <b>restante</b>” não é “do total”.', '20 − 12 <b>não</b> se faz primeiro no exemplo.'] },
     { t: '🔎 Divisores e primos', ini: 'um número divide outro quando não sobra resto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Divisível por</th><th>Quando</th></tr></thead><tbody>
-      <tr><td><b>2</b></td><td>É par</td></tr>
-      <tr><td><b>3</b></td><td>A soma dos algarismos divide por 3</td></tr>
-      <tr><td><b>4</b></td><td>Os dois últimos algarismos dividem por 4</td></tr>
-      <tr><td><b>5</b></td><td>Termina em 0 ou 5</td></tr>
-      <tr><td><b>9</b></td><td>A soma dos algarismos divide por 9</td></tr></tbody></table></div>
-      <p><b>Primo:</b> tem só <b>dois</b> divisores, o 1 e ele mesmo. O <b>1 não é primo</b>. O 2 é o único primo par.</p>
-      <p><b>Quantos divisores?</b> Fatore, some 1 a cada expoente e multiplique. Ex.: 12 = 2² × 3¹ → 3 × 2 = <b>6</b>.</p>
-      <p><b>Resto:</b> é sempre <b>menor</b> que o divisor.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Divisível por</th><th>Quando</th></tr></thead><tbody><tr><td><b>2</b></td><td>É par</td></tr><tr><td><b>3</b></td><td>A soma dos algarismos divide por 3</td></tr><tr><td><b>4</b></td><td>Os dois últimos algarismos dividem por 4</td></tr><tr><td><b>5</b></td><td>Termina em 0 ou 5</td></tr><tr><td><b>9</b></td><td>A soma dos algarismos divide por 9</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Quantos divisores?</b>Fatore, some 1 a cada expoente e multiplique. 12 = 2² × 3¹ → 3 × 2 = <b>6</b>.</div>`,
+      av: ['O <b>1 não é primo</b>.', 'O <b>2</b> é o único primo par.', 'O resto é sempre <b>menor</b> que o divisor.'] },
     { t: '🔁 MMC', ini: 'é o menor número que está na tabuada de todos os números dados.', h: `
-      <p><b>Quando usar:</b> coisas que se <b>repetem</b> e voltam a <b>coincidir</b>.</p>
-      <p><b>Conta:</b> fatore e pegue <b>todos</b> os primos, com o <b>maior</b> expoente.</p>
-      <p><b>Ex.:</b> um remédio a cada 6 horas e outro a cada 8. 6 = 2 × 3 e 8 = 2³. MMC = 2³ × 3 = <b>24</b> horas.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Quando usar</b>Coisas que se <b>repetem</b> e voltam a <b>coincidir</b></div><div class="ce-vd"><b>Conta</b>Pegue <b>todos</b> os primos, com o <b>maior</b> expoente</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Um remédio a cada 6 horas e outro a cada 8</b>6 = 2 × 3 e 8 = 2³. MMC = 2³ × 3 = <b>24</b> horas.</div>`,
+      av: ['“<b>De quanto em quanto tempo coincidem?</b>” pede MMC.', 'Multiplicar 6 × 8 dá 48, que <b>não é o menor</b>.', 'O MMC nunca é <b>menor</b> que o maior dos números.'] },
     { t: '✂️ MDC', ini: 'é o maior número que divide todos os números dados.', h: `
-      <p><b>Quando usar:</b> <b>cortar</b> ou <b>repartir</b> em partes iguais, do <b>maior</b> tamanho, sem sobra.</p>
-      <p><b>Conta:</b> fatore e pegue só os primos <b>comuns</b>, com o <b>menor</b> expoente.</p>
-      <p><b>Ex.:</b> cortar fitas de 18 m e 30 m em pedaços iguais. 18 = 2 × 3² e 30 = 2 × 3 × 5. MDC = 2 × 3 = <b>6</b> m.</p>
-      <p><b>Para dois números:</b> MMC × MDC = <b>produto</b> deles.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Quando usar</b><b>Cortar</b> ou <b>repartir</b> em partes iguais, do <b>maior</b> tamanho, sem sobra</div><div class="ce-vd"><b>Conta</b>Só os primos <b>comuns</b>, com o <b>menor</b> expoente</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Fitas de 18 m e 30 m em pedaços iguais</b>18 = 2 × 3² e 30 = 2 × 3 × 5. MDC = 2 × 3 = <b>6</b> m.</div>`,
+      av: ['Para dois números: MMC × MDC = <b>produto</b> deles.', 'O MDC dá o <b>tamanho</b> do pedaço, e não a quantidade.', '“<b>Maior tamanho possível</b>” pede MDC.'] },
     { t: '📐 Unidades de medida', ini: 'antes de fazer a conta, deixe tudo na mesma unidade.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>De</th><th>Para</th></tr></thead><tbody>
-      <tr><td>1 km</td><td>1.000 m</td></tr>
-      <tr><td>1 m²</td><td>10.000 cm²</td></tr>
-      <tr><td><b>1 m³</b></td><td><b>1.000 litros</b></td></tr>
-      <tr><td>1 litro</td><td>1.000 mL</td></tr>
-      <tr><td>1 hora</td><td>60 minutos</td></tr></tbody></table></div>
-      <p><b>Hora com vírgula:</b> multiplique a parte decimal por <b>60</b>. Ex.: 1,75 h = 1 h e 0,75 × 60 = <b>1h45</b>.</p>
-      <p><b>Somar horários:</b> passou de 60 minutos? Tire 60 e some <b>1 hora</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>De</th><th>Para</th></tr></thead><tbody><tr><td>1 km</td><td>1.000 m</td></tr><tr><td>1 m²</td><td>10.000 cm²</td></tr><tr><td><b>1 m³</b></td><td><b>1.000 litros</b></td></tr><tr><td>1 litro</td><td>1.000 mL</td></tr><tr><td>1 hora</td><td>60 minutos</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Hora com vírgula</b>Multiplique a parte decimal por <b>60</b>. 1,75 h = 1 h e 0,75 × 60 = <b>1h45</b>.</div>`,
+      av: ['1 m² são <b>10.000</b> cm², e não 100.', '1,75 h <b>não é</b> 1h75.', 'Somou horários e passou de 60 minutos? Tire 60 e some <b>1 hora</b>.'] }
   ],
   bizus: ['Vezes e dividir antes de mais e menos.', 'O 1 não é primo.', 'Coincidir pede MMC.', 'Cortar pede MDC.', 'Um metro cúbico, mil litros.'],
   jogos: [

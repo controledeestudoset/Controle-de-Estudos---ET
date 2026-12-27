@@ -4,37 +4,29 @@ const P = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.ht
 centralAdd({
   id: 'penal-licitacoes', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Penal, arts. 337-E a 337-P, conferidos no Planalto; Súmula 645 e entendimento do STJ sobre a contratação direta conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🚪 Contratação direta ilegal', ini: 'a lei permite comprar sem licitação só em alguns casos. Fora deles, contratar direto é crime.', h: `
       <p><b>Conduta:</b> admitir, possibilitar ou dar causa à contratação direta <b>fora das hipóteses da lei</b>.</p>
       <p><b>Pena:</b> reclusão de <b>4 a 8 anos</b> e multa.</p>
-      <p><b>Só faltou uma formalidade?</b> O STJ decidiu, em 2026, que isso <b>não é mais crime</b>. O artigo atual não repetiu essa parte da lei antiga.</p>
-      <p><b>Dolo e prejuízo:</b> para o STJ, exige-se a <b>intenção de causar dano</b> ao erário e o <b>prejuízo efetivo</b>. A doutrina diverge.</p>` },
+      <div class="ce-cx ce-am"><b>Só faltou uma formalidade?</b>O STJ decidiu, em 2026, que isso <b>não é mais crime</b>. O artigo atual não repetiu essa parte da lei antiga.</div>`,
+      av: ['Para o STJ, exige-se a <b>intenção de causar dano</b> ao erário e o <b>prejuízo efetivo</b>. A doutrina diverge.', 'Deixar de observar <b>formalidade</b> da dispensa não é mais crime.', 'Quem <b>possibilita</b> a contratação também responde.'] },
     { t: '🎲 Fraude à disputa', ini: 'o crime está em estragar a competição, para ganhar ou para atrapalhar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>O que marca</th></tr></thead><tbody>
-      <tr><td><b>Frustração do caráter competitivo</b></td><td>Quer <b>vantagem com a adjudicação</b></td></tr>
-      <tr><td><b>Perturbação do processo</b></td><td>Impede, perturba ou frauda <b>um ato</b> da licitação</td></tr>
-      <tr><td><b>Violação de sigilo</b></td><td>Devassa a <b>proposta</b> ou deixa outro devassar</td></tr>
-      <tr><td><b>Afastamento de licitante</b></td><td>Usa <b>violência, ameaça, fraude ou vantagem</b></td></tr></tbody></table></div>
-      <p><b>Frustração do caráter competitivo:</b> é crime <b>formal</b>. Não exige prejuízo nem vantagem obtida (Súmula 645 do STJ).</p>
-      <p><b>Afastamento:</b> <b>tentar</b> afastar já basta. Quem <b>desiste</b> em troca de vantagem recebe a mesma pena.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Frustração do caráter competitivo</b>Quer <b>vantagem com a adjudicação</b></div><div class="ce-am"><b>Perturbação do processo</b>Impede, perturba ou frauda <b>um ato</b> da licitação</div><div><b>Violação de sigilo</b>Devassa a <b>proposta</b> ou deixa outro devassar</div><div><b>Afastamento de licitante</b>Usa <b>violência, ameaça, fraude ou vantagem</b></div></div>`,
+      av: ['Frustração do caráter competitivo é crime <b>formal</b>: não exige prejuízo nem vantagem obtida (Súmula 645 do STJ).', 'Afastamento: <b>tentar</b> afastar já basta.', 'Quem <b>desiste</b> em troca de vantagem recebe a mesma pena.'] },
     { t: '📦 Fraude na entrega', ini: 'a empresa ganhou o contrato, mas entrega coisa pior, menor ou diferente.', h: `
-      <p>É a <b>fraude em licitação ou contrato</b>, cometida <b>em prejuízo da Administração</b>. Exemplos:</p>
-      <ul><li>qualidade ou quantidade <b>diferente</b> da combinada;</li><li>mercadoria <b>falsificada, deteriorada ou vencida</b>, como se fosse boa;</li><li>uma mercadoria <b>por outra</b>;</li><li>qualquer fraude que deixe o contrato <b>injustamente mais caro</b>.</li></ul>
-      <p><b>Pena:</b> reclusão de <b>4 a 8 anos</b> e multa.</p>` },
+      <p>É a <b>fraude em licitação ou contrato</b>, cometida <b>em prejuízo da Administração</b>.</p>
+      <ul><li>Qualidade ou quantidade <b>diferente</b> da combinada.</li><li>Mercadoria <b>falsificada, deteriorada ou vencida</b>, como se fosse boa.</li><li>Uma mercadoria <b>por outra</b>.</li><li>Qualquer fraude que deixe o contrato <b>injustamente mais caro</b>.</li></ul>
+      <p><b>Pena:</b> reclusão de <b>4 a 8 anos</b> e multa.</p>`,
+      av: ['Aqui a fraude é na <b>entrega</b> ou no <b>preço</b>, e não na disputa.', 'O prejuízo é da <b>Administração</b>, e não dos outros licitantes.', 'Entregar produto <b>vencido</b> como bom é crime, além de infração contratual.'] },
     { t: '✍️ Crimes durante o contrato e patrocínio', ini: 'o problema também pode vir depois da licitação, quando alguém favorece o contratado.', h: `
-      <p><b>Modificação ou pagamento irregular:</b></p>
-      <ul><li>dar vantagem ou <b>prorrogação sem autorização</b> em lei, edital ou contrato;</li><li>pagar fatura <b>fora da ordem cronológica</b>.</li></ul>
-      <p><b>Patrocínio de contratação indevida:</b> defender interesse privado perante a Administração e causar licitação ou contrato que o <b>Judiciário venha a invalidar</b>.</p>
-      <p><b>Não confunda:</b> na <b>advocacia administrativa</b>, não se exige licitação nem invalidação.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>Modificação ou pagamento irregular</b><ul><li>Dar vantagem ou <b>prorrogação sem autorização</b> em lei, edital ou contrato</li><li>Pagar fatura <b>fora da ordem cronológica</b></li></ul></div><div class="ce-vm"><b>Patrocínio de contratação indevida</b>Defender interesse privado perante a Administração e causar licitação ou contrato que o <b>Judiciário venha a invalidar</b></div></div>`,
+      av: ['Pagar fora da <b>ordem cronológica</b> pode ser crime, mesmo que a dívida exista.', 'O patrocínio exige que o <b>Judiciário invalide</b> a licitação ou o contrato.', 'Na <b>advocacia administrativa</b>, não se exige licitação nem invalidação.'] },
     { t: '🚷 Inidôneo, cadastro e multa', ini: 'inidônea é a empresa punida, que não pode licitar nem ser contratada.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conduta com inidôneo</th><th>Reclusão</th></tr></thead><tbody>
-      <tr><td><b>Admitir</b> na licitação</td><td><b>1 a 3</b> anos</td></tr>
-      <tr><td><b>Celebrar</b> contrato</td><td><b>3 a 6</b> anos</td></tr></tbody></table></div>
-      <p><b>O próprio inidôneo</b> que participa ou contrata recebe a <b>mesma pena</b>.</p>
-      <p><b>Impedimento indevido:</b> dificultar <b>injustamente</b> a inscrição no cadastro, ou mexer nele sem direito.</p>
-      <p><b>Projetista:</b> é crime omitir ou alterar dado <b>relevante</b> do projeto. Se for para <b>obter benefício</b>, a pena dobra.</p>
-      <p><b>Multa:</b> segue o cálculo do Código Penal, mas nunca é menor que <b>2% do contrato</b>.</p>` }
+      <h4>Contratar com empresa inidônea</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Admitir na licitação</b>Reclusão de <b>1 a 3</b> anos</div><div class="ce-vm"><b>Celebrar contrato</b>Reclusão de <b>3 a 6</b> anos</div></div>
+      <ul><li><b>Impedimento indevido:</b> dificultar <b>injustamente</b> a inscrição no cadastro, ou mexer nele sem direito.</li><li><b>Projetista:</b> é crime omitir ou alterar dado <b>relevante</b> do projeto. Se for para <b>obter benefício</b>, a pena dobra.</li></ul>`,
+      av: ['O <b>próprio inidôneo</b> que participa ou contrata recebe a <b>mesma pena</b>.', '<b>Contratar</b> é mais grave que só <b>admitir</b>.', 'Multa: segue o cálculo do Código Penal, mas nunca é menor que <b>2% do contrato</b>.'] }
   ],
   bizus: ['Faltou papel não é crime; faltou hipótese, é.', 'Afastar ou tentar afastar: dá na mesma.', 'Entregou pior, fraudou.', 'Fatura tem fila; furar a fila é crime.', 'Admitir é menos grave que contratar.'],
   jogos: [

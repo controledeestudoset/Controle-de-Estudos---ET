@@ -2,43 +2,26 @@
 centralAdd({
   id: 'port-regencia', revisado: '2026-12-26',
   fontes: 'Regras da norma-padrão, conforme a gramática tradicional; frases e exemplos próprios',
+  novo: 1,
   resumo: [
     { t: '🔗 O que é crase', ini: 'crase é a soma de dois “a”: um que o verbo pede e outro que acompanha a palavra feminina. O acento só mostra que houve essa soma.', h: `
-      <p><b>a (preposição) + a (artigo) = à</b></p>
-      <p><b>Teste do masculino:</b> troque a palavra feminina por uma masculina.</p>
-      <ul><li>Se aparecer <b>“ao”</b>, há crase: “Fui <b>à</b> feira” → “Fui <b>ao</b> mercado”.</li><li>Se aparecer só <b>“o”</b> ou <b>“a”</b>, não há: “Vi <b>a</b> peça” → “Vi <b>o</b> filme”.</li></ul>
-      <p><b>Teste da cidade:</b> “volto <b>da</b>”, crase há; “volto <b>de</b>”, crase para quê?</p>
-      <ul><li>Volto <b>da</b> Bahia → vou <b>à</b> Bahia.</li><li>Volto <b>de</b> Brasília → vou <b>a</b> Brasília.</li></ul>` },
+      <div class="ce-cx ce-az"><b>a (preposição) + a (artigo) = à</b>A crase é a fusão dos dois.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Teste do masculino: apareceu “ao”</b><small>“Fui à feira” → “Fui ao mercado”</small>Há crase</div><div class="ce-vm"><b>Apareceu só “o” ou “a”</b><small>“Vi a peça” → “Vi o filme”</small>Não há</div></div>
+      <h4>Teste da cidade</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Volto <b>da</b> Bahia</b>Vou <b>à</b> Bahia</div><div class="ce-vm"><b>Volto <b>de</b> Brasília</b>Vou <b>a</b> Brasília</div></div>`,
+      av: ['“Volto <b>da</b>”, crase há; “volto <b>de</b>”, crase para quê?', 'Crase precisa dos <b>dois</b>: preposição e artigo.', 'Palavra feminina <b>não basta</b>: “Vi <b>a</b> peça” não tem crase.'] },
     { t: '✅ Quando sempre há crase', ini: 'algumas expressões já vêm prontas com o acento, como as horas e as locuções femininas. Vale decorar o grupo.', h: `
-      <ul><li><b>Horas determinadas:</b> às oito horas, à meia-noite.</li>
-      <li><b>Locuções femininas:</b> à noite, às vezes, às pressas, <b>à medida que</b>, à procura de, à custa de.</li>
-      <li><b>À moda de</b>, mesmo subentendida: bife <b>à</b> milanesa, gol <b>à</b> Pelé.</li>
-      <li><b>Aquele, aquela, aquilo</b>, se o termo anterior pedir “a”: “Refiro-me <b>àquele</b> caso”.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Horas determinadas</b>às oito horas, à meia-noite</div><div class="ce-vd"><b>Locuções femininas</b>à noite, às vezes, às pressas, <b>à medida que</b>, à procura de, à custa de</div><div class="ce-vd"><b>À moda de</b>bife <b>à</b> milanesa, gol <b>à</b> Pelé</div><div class="ce-vd"><b>Aquele, aquela, aquilo</b>“Refiro-me <b>àquele</b> caso”</div></div>`,
+      av: ['“À moda de” vale <b>mesmo subentendida</b> e antes de nome masculino: gol <b>à</b> Pelé.', '<b>Àquele</b> é masculino e pode ter crase, se o termo anterior pedir “a”.', '<b>Às vezes</b> tem crase quando é “de vez em quando”.'] },
     { t: '🚫 Quando não há crase', ini: 'se a palavra seguinte não aceita artigo feminino, não há dois “a” para somar. É o caso de verbo, palavra masculina e a maioria dos pronomes.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Antes de</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Verbo</b></td><td>Começou <b>a</b> chover</td></tr>
-      <tr><td><b>Palavra masculina</b></td><td>Andar <b>a</b> pé; pagar <b>a</b> prazo</td></tr>
-      <tr><td><b>Pronome pessoal ou de tratamento</b> (em regra)</td><td>Disse <b>a</b> ela; <b>a</b> Vossa Senhoria</td></tr>
-      <tr><td><b>Indefinidos e “esta”, “essa”</b></td><td><b>A</b> ninguém; <b>a</b> esta altura</td></tr>
-      <tr><td><b>Palavras repetidas</b></td><td>Cara <b>a</b> cara; gota <b>a</b> gota</td></tr>
-      <tr><td><b>“a” no singular + plural</b></td><td>Refiro-me <b>a</b> pessoas honestas</td></tr></tbody></table></div>
-      <p><b>“Senhora” e “senhorita”</b> aceitam artigo: “Entreguei <b>à</b> senhora”.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Antes de</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Verbo</b></td><td>Começou <b>a</b> chover</td></tr><tr><td><b>Palavra masculina</b></td><td>Andar <b>a</b> pé; pagar <b>a</b> prazo</td></tr><tr><td><b>Pronome pessoal ou de tratamento</b> (em regra)</td><td>Disse <b>a</b> ela; <b>a</b> Vossa Senhoria</td></tr><tr><td><b>Indefinidos e “esta”, “essa”</b></td><td><b>A</b> ninguém; <b>a</b> esta altura</td></tr><tr><td><b>Palavras repetidas</b></td><td>Cara <b>a</b> cara; gota <b>a</b> gota</td></tr><tr><td><b>“a” no singular + plural</b></td><td>Refiro-me <b>a</b> pessoas honestas</td></tr></tbody></table></div>`,
+      av: ['<b>“Senhora” e “senhorita”</b> aceitam artigo: “Entreguei <b>à</b> senhora”.', 'Antes de <b>verbo</b>, nunca: “começou <b>a</b> chover”.', '<b>“a” no singular + plural</b> não tem crase: “refiro-me <b>a</b> pessoas honestas”.'] },
     { t: '🔀 Quando é facultativa', ini: 'em três casos o artigo pode aparecer ou não. Por isso o acento também é opcional.', h: `
-      <ol><li>Antes de <b>pronome possessivo feminino singular</b>: “Pedi <b>a/à</b> minha chefe”.</li>
-      <li>Antes de <b>nome próprio de mulher</b>: “Escrevi <b>a/à</b> Carla”.</li>
-      <li>Depois de <b>até</b>: “Fui <b>até a/à</b> praia”.</li></ol>
-      <p><b>Atenção:</b> com o possessivo no <b>plural</b>, “a minhas amigas” ou “<b>às</b> minhas amigas”; nunca “à minhas”.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Possessivo feminino singular</b>“Pedi <b>a/à</b> minha chefe”</div><div class="ce-az"><b>Nome próprio de mulher</b>“Escrevi <b>a/à</b> Carla”</div><div class="ce-az"><b>Depois de até</b>“Fui <b>até a/à</b> praia”</div></div>`,
+      av: ['Com o possessivo no <b>plural</b>: “a minhas amigas” ou “<b>às</b> minhas amigas”.', 'Nunca “<b>à</b> minhas”.', 'Facultativa quer dizer que as <b>duas</b> formas estão certas.'] },
     { t: '🧲 Regência dos verbos que mais caem', ini: 'regência é saber qual preposição o verbo pede. Muita gente fala de um jeito no dia a dia, mas a prova cobra a regra da norma-padrão.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Verbo</th><th>Norma-padrão</th></tr></thead><tbody>
-      <tr><td><b>Assistir</b> (ver)</td><td>assistir <b>a</b>: “Assisti <b>ao</b> jogo”</td></tr>
-      <tr><td><b>Assistir</b> (ajudar)</td><td>de preferência sem preposição: “O médico assistiu <b>o</b> paciente”</td></tr>
-      <tr><td><b>Aspirar</b> (desejar)</td><td>aspirar <b>a</b>: “Aspira <b>ao</b> cargo”</td></tr>
-      <tr><td><b>Visar</b> (pretender)</td><td>visar <b>a</b>: “Visa <b>ao</b> lucro”</td></tr>
-      <tr><td><b>Obedecer</b></td><td>obedecer <b>a</b>: “Obedeça <b>às</b> regras”</td></tr>
-      <tr><td><b>Preferir</b></td><td>preferir uma coisa <b>a</b> outra, sem “mais” nem “do que”</td></tr>
-      <tr><td><b>Implicar</b> (acarretar)</td><td>sem preposição: “Implica <b>multa</b>”</td></tr>
-      <tr><td><b>Esquecer e lembrar</b></td><td>“Esqueci <b>o</b> prazo” ou “Esqueci-<b>me do</b> prazo”</td></tr></tbody></table></div>
-      <p><b>Com pronome relativo</b>, a preposição vai para a frente: “o cargo <b>a que</b> aspiro”.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Verbo</th><th>Norma-padrão</th></tr></thead><tbody><tr><td><b>Assistir</b> (ver)</td><td>assistir <b>a</b>: “Assisti <b>ao</b> jogo”</td></tr><tr><td><b>Assistir</b> (ajudar)</td><td>de preferência sem preposição: “O médico assistiu <b>o</b> paciente”</td></tr><tr><td><b>Aspirar</b> (desejar)</td><td>aspirar <b>a</b>: “Aspira <b>ao</b> cargo”</td></tr><tr><td><b>Visar</b> (pretender)</td><td>visar <b>a</b>: “Visa <b>ao</b> lucro”</td></tr><tr><td><b>Obedecer</b></td><td>obedecer <b>a</b>: “Obedeça <b>às</b> regras”</td></tr><tr><td><b>Preferir</b></td><td>preferir uma coisa <b>a</b> outra, sem “mais” nem “do que”</td></tr><tr><td><b>Implicar</b> (acarretar)</td><td>sem preposição: “Implica <b>multa</b>”</td></tr><tr><td><b>Esquecer e lembrar</b></td><td>“Esqueci <b>o</b> prazo” ou “Esqueci-<b>me do</b> prazo”</td></tr></tbody></table></div>`,
+      av: ['<b>Preferir</b> uma coisa <b>a</b> outra, sem “mais” nem “do que”.', '<b>Implicar</b> (acarretar) é sem preposição: “Implica <b>multa</b>”.', 'Com pronome <b>relativo</b>, a preposição vai para a frente: “o cargo <b>a que</b> aspiro”.'] }
   ],
   bizus: ['Trocou por masculino e deu AO? Crase.', 'Hora certa, crase certa.', 'Antes de verbo e de “ele”, crase nem pensar.', 'Facultativa em três: minha, Maria e até.', 'Quem prefere, prefere isto A aquilo.'],
   jogos: [

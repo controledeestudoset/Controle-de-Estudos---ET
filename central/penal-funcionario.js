@@ -4,43 +4,31 @@ const CP = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.h
 centralAdd({
   id: 'penal-funcionario', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Penal, arts. 312 a 321, 327 e 333, já com a Lei 13.964/2019',
+  novo: 1,
   resumo: [
     { t: '🪪 Quem é funcionário público', ini: 'para o Direito Penal, funcionário público é um conceito bem largo. Entra até quem trabalha por pouco tempo e sem receber, como o mesário da eleição.', h: `
-      <p>É quem exerce <b>cargo, emprego ou função pública</b>, ainda que <b>transitoriamente</b> ou <b>sem remuneração</b>.</p>
-      <p><b>Equiparados:</b></p>
-      <ul><li>quem atua em entidade <b>paraestatal</b>;</li><li>quem trabalha para empresa contratada ou conveniada para executar <b>atividade típica</b> da Administração.</li></ul>
-      <p><b>Aumento de um terço:</b> para ocupantes de <b>cargo em comissão</b> ou função de <b>direção ou assessoramento</b> nos órgãos e entidades do art. 327, § 2º.</p>` },
+      <div class="ce-cx ce-az"><b>Para o Código Penal</b>É quem exerce <b>cargo, emprego ou função pública</b>, ainda que <b>transitoriamente</b> ou <b>sem remuneração</b>.</div>
+      <h4>Equiparados</h4>
+      <ul><li>Quem atua em entidade <b>paraestatal</b>.</li><li>Quem trabalha para empresa contratada ou conveniada para executar <b>atividade típica</b> da Administração.</li></ul>
+      <p><b>Aumento de um terço:</b> para ocupantes de <b>cargo em comissão</b> ou função de <b>direção ou assessoramento</b> nos órgãos e entidades do art. 327, § 2º.</p>`,
+      av: ['<b>Mesário e jurado</b> são funcionários para fins penais: não importa a falta de salário.', 'O contratado só se equipara se a atividade for <b>típica</b> da Administração.', 'O aumento de 1/3 é para <b>comissão, direção ou assessoramento</b>, e não para todo servidor.'] },
     { t: '💰 Peculato', ini: 'é quando o funcionário fica com um bem que estava com ele por causa do cargo, ou usa a facilidade do cargo para pegá-lo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Como acontece</th></tr></thead><tbody>
-      <tr><td><b>Apropriação</b></td><td>Tem a posse pelo cargo e fica com o bem</td></tr>
-      <tr><td><b>Desvio</b></td><td>Tem a posse e dá outro destino, em proveito próprio ou alheio</td></tr>
-      <tr><td><b>Furto</b></td><td><b>Não</b> tem a posse, mas subtrai valendo-se da facilidade do cargo</td></tr>
-      <tr><td><b>Culposo</b></td><td>Por descuido, contribui para o crime de outra pessoa</td></tr></tbody></table></div>
-      <p>O bem pode ser <b>público ou particular</b>, mas deve ser <b>móvel</b>.</p>
-      <p><b>Reparar o dano, só no peculato culposo:</b></p>
-      <ul><li><b>antes</b> da sentença irrecorrível: <b>extingue</b> a punibilidade;</li><li><b>depois</b>: reduz a pena pela <b>metade</b>.</li></ul>
-      <p><b>Por erro de outrem</b> (art. 313): recebeu por engano, no exercício do cargo, e ficou com o valor.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Apropriação</b><b>Tem a posse</b> pelo cargo e fica com o bem</div><div class="ce-az"><b>Desvio</b><b>Tem a posse</b> e dá outro destino, em proveito próprio ou alheio</div><div class="ce-am"><b>Furto</b><b>Não</b> tem a posse, mas subtrai valendo-se da facilidade do cargo</div><div><b>Culposo</b>Por descuido, contribui para o crime de outra pessoa</div></div>
+      <h4>Reparar o dano: só no culposo</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Antes da sentença irrecorrível</b><b>Extingue</b> a punibilidade</div><div class="ce-am"><b>Depois</b>Reduz a pena pela <b>metade</b></div></div>`,
+      av: ['A reparação que extingue é só do peculato <b>culposo</b>.', 'O bem pode ser <b>particular</b>, mas deve ser <b>móvel</b>.', 'Recebeu por <b>engano de outrem</b>, no cargo, e ficou: é o art. 313.'] },
     { t: '🤝 Concussão × corrupção', ini: 'o que separa os crimes é o verbo. Exigir é impor. Solicitar é pedir. Quem oferece o dinheiro é o particular.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Verbo</th><th>Quem pratica</th></tr></thead><tbody>
-      <tr><td><b>Concussão</b> (316)</td><td><b>Exigir</b></td><td>Funcionário</td></tr>
-      <tr><td><b>Corrupção passiva</b> (317)</td><td><b>Solicitar, receber</b> ou <b>aceitar promessa</b></td><td>Funcionário</td></tr>
-      <tr><td><b>Corrupção ativa</b> (333)</td><td><b>Oferecer</b> ou <b>prometer</b></td><td>Particular</td></tr></tbody></table></div>
-      <ul><li>Vale mesmo <b>fora da função ou antes de assumi-la</b>, desde que <b>em razão dela</b>.</li>
-      <li>Concussão e corrupção passiva têm hoje a <b>mesma pena</b>: reclusão de 2 a 12 anos e multa.</li>
-      <li><b>Corrupção passiva privilegiada:</b> cede a <b>pedido ou influência</b> de outra pessoa, sem vantagem. A pena é menor.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Concussão (316)</b><small>funcionário</small><b>Exigir</b></div><div class="ce-am"><b>Corrupção passiva (317)</b><small>funcionário</small><b>Solicitar, receber</b> ou <b>aceitar promessa</b></div><div class="ce-az"><b>Corrupção ativa (333)</b><small>particular</small><b>Oferecer</b> ou <b>prometer</b></div></div>
+      <ul><li>Vale mesmo <b>fora da função ou antes de assumi-la</b>, desde que <b>em razão dela</b>.</li><li><b>Corrupção passiva privilegiada:</b> cede a <b>pedido ou influência</b> de outra pessoa, sem vantagem. A pena é menor.</li></ul>`,
+      av: ['O <b>verbo</b> decide: <b>exigir</b> é concussão; <b>solicitar</b>, corrupção passiva.', 'Concussão e corrupção passiva têm hoje a <b>mesma pena</b>: reclusão de 2 a 12 anos e multa.', 'Só <b>solicitar</b> já basta: não precisa receber.'] },
     { t: '🐌 Prevaricação e parecidos', ini: 'aqui o funcionário descumpre o dever por um motivo pessoal ou por pena de alguém. Cada motivo leva a um crime diferente.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Palavra-chave</th></tr></thead><tbody>
-      <tr><td><b>Prevaricação</b> (319)</td><td>Interesse ou <b>sentimento pessoal</b></td></tr>
-      <tr><td><b>Condescendência criminosa</b> (320)</td><td><b>Indulgência</b> com o <b>subordinado</b> que errou</td></tr>
-      <tr><td><b>Corrupção passiva privilegiada</b> (317, § 2º)</td><td><b>Pedido ou influência</b> de outrem</td></tr>
-      <tr><td><b>Advocacia administrativa</b> (321)</td><td><b>Patrocinar interesse privado</b> perante a Administração</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Prevaricação (319)</b>Interesse ou <b>sentimento pessoal</b></div><div class="ce-am"><b>Condescendência criminosa (320)</b><b>Indulgência</b> com o <b>subordinado</b> que errou</div><div class="ce-vm"><b>Corrupção passiva privilegiada (317, § 2º)</b><b>Pedido ou influência</b> de outrem</div><div><b>Advocacia administrativa (321)</b><b>Patrocinar interesse privado</b> perante a Administração</div></div>`,
+      av: ['Agiu por <b>sentimento próprio</b>? Prevaricação. A <b>pedido de outro</b>? Corrupção privilegiada.', 'Condescendência é com <b>subordinado</b>, e não com colega ou chefe.', 'Advocacia administrativa <b>não</b> exige ser advogado.'] },
     { t: '🧾 Crimes que tocam o Fisco', ini: 'quem trabalha com tributos precisa de atenção extra. Cobrar imposto que sabe ser indevido, ou cobrar humilhando a pessoa, é crime.', h: `
-      <ul><li><b>Excesso de exação</b> (316, § 1º): exigir tributo que <b>sabe ou deveria saber indevido</b>; ou, sendo devido, usar meio <b>vexatório ou gravoso</b> não autorizado. Reclusão de 3 a 8 anos.</li>
-      <li><b>Facilitação de contrabando ou descaminho</b> (318): facilitar, com infração de <b>dever funcional</b>. Reclusão de 3 a 8 anos.</li>
-      <li><b>Dados falsos em sistema</b> (313-A): funcionário <b>autorizado</b> insere dado falso ou altera dado correto, para obter vantagem ou causar dano.</li>
-      <li><b>Alterar o próprio sistema</b> (313-B): modificar sistema ou programa <b>sem autorização</b>. Não exige aquela finalidade.</li>
-      <li><b>Emprego irregular de verbas</b> (315): aplicar em destino <b>diverso do previsto em lei</b>, ainda que público.</li></ul>
-      <p><b>Lembrete:</b> existem crimes funcionais tributários próprios na Lei 8.137/1990, que são outro assunto.</p>` }
+      <ul><li><b>Excesso de exação</b> (316, § 1º): exigir tributo que <b>sabe ou deveria saber indevido</b>; ou, sendo devido, usar meio <b>vexatório ou gravoso</b> não autorizado. Reclusão de 3 a 8 anos.</li><li><b>Facilitação de contrabando ou descaminho</b> (318): facilitar, com infração de <b>dever funcional</b>. Reclusão de 3 a 8 anos.</li><li><b>Emprego irregular de verbas</b> (315): aplicar em destino <b>diverso do previsto em lei</b>, ainda que público.</li></ul>
+      <h4>Sistemas de informação</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Dados falsos em sistema (313-A)</b>Funcionário <b>autorizado</b> insere dado falso ou altera dado correto, para obter vantagem ou causar dano</div><div class="ce-am"><b>Alterar o próprio sistema (313-B)</b>Modificar sistema ou programa <b>sem autorização</b>. Não exige aquela finalidade.</div></div>`,
+      av: ['Tributo <b>devido</b>, cobrado de forma <b>vexatória</b>, também é excesso de exação.', 'No 313-A, o funcionário é <b>autorizado</b>. No 313-B, falta <b>autorização</b>.', 'A Lei 8.137/1990 tem crimes funcionais <b>próprios</b> de tributo, que são outro assunto.'] }
   ],
   bizus: ['Mesário não recebe, mas é funcionário para o Direito Penal.', 'Reparou antes, apaga; depois, metade. Só no culposo.', 'Concussão EXIGE; passiva PEDE; ativa OFERECE.', 'Prevarica por si; condescende com o subordinado.', 'Exação: cobrou o indevido ou cobrou humilhando.'],
   jogos: [

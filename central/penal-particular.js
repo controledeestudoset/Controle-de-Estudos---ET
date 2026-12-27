@@ -4,47 +4,31 @@ const CP = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.h
 centralAdd({
   id: 'penal-particular', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Penal, arts. 328 a 337-A e 357; teses do STF e do STJ indicadas no texto',
+  novo: 1,
   resumo: [
     { t: '✋ Resistência, desobediência e desacato', ini: 'são três jeitos de enfrentar o agente público. Um usa força ou ameaça. Outro só não obedece. O terceiro humilha.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Palavra-chave</th></tr></thead><tbody>
-      <tr><td><b>Resistência</b> (329)</td><td>Opor-se a ato <b>legal</b> com <b>violência ou ameaça</b></td></tr>
-      <tr><td><b>Desobediência</b> (330)</td><td><b>Não cumprir</b> ordem legal, sem violência</td></tr>
-      <tr><td><b>Desacato</b> (331)</td><td><b>Ofender</b> o funcionário na função ou em razão dela</td></tr></tbody></table></div>
-      <ul><li>Na resistência, a violência atinge o <b>funcionário competente</b> ou quem o <b>auxilia</b>.</li>
-      <li>Se o ato <b>não se executa</b> por causa da resistência, a pena é maior.</li>
-      <li>As penas da resistência somam-se às da <b>violência</b>.</li>
-      <li>O STF decidiu que o desacato <b>foi recepcionado</b> pela Constituição (ADPF 496).</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Resistência (329)</b>Opor-se a ato <b>legal</b> com <b>violência ou ameaça</b></div><div class="ce-am"><b>Desobediência (330)</b><b>Não cumprir</b> ordem legal, sem violência</div><div><b>Desacato (331)</b><b>Ofender</b> o funcionário na função ou em razão dela</div></div>
+      <ul><li>Na resistência, a violência atinge o <b>funcionário competente</b> ou quem o <b>auxilia</b>.</li><li>Se o ato <b>não se executa</b> por causa da resistência, a pena é maior.</li></ul>`,
+      av: ['As penas da resistência <b>somam-se</b> às da <b>violência</b>.', 'Resistir <b>sem</b> violência ou ameaça não é resistência.', 'O STF decidiu que o desacato <b>foi recepcionado</b> pela Constituição (ADPF 496).'] },
     { t: '💵 Corrupção ativa e tráfico de influência', ini: 'na corrupção ativa, alguém oferece dinheiro ao servidor. No tráfico de influência, alguém cobra dizendo que tem poder sobre o servidor.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>O que acontece</th></tr></thead><tbody>
-      <tr><td><b>Corrupção ativa</b> (333)</td><td><b>Oferecer ou prometer</b> vantagem ao funcionário por ato de ofício</td></tr>
-      <tr><td><b>Tráfico de influência</b> (332)</td><td>Pedir vantagem <b>a pretexto de influir</b> em ato de <b>funcionário público</b></td></tr>
-      <tr><td><b>Exploração de prestígio</b> (357)</td><td>O mesmo pretexto, mas com <b>juiz, jurado, MP, perito, testemunha</b> e outros da Justiça</td></tr></tbody></table></div>
-      <ul><li>Corrupção ativa se consuma com a <b>oferta</b>, mesmo recusada.</li>
-      <li>Aumenta <b>1/3</b> se o funcionário retarda, omite ou pratica o ato com infração do dever.</li>
-      <li>No tráfico, aumenta <b>metade</b> se o agente diz que a vantagem também vai para o funcionário.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Corrupção ativa (333)</b><b>Oferecer ou prometer</b> vantagem ao funcionário por ato de ofício</div><div class="ce-am"><b>Tráfico de influência (332)</b>Pedir vantagem <b>a pretexto de influir</b> em ato de <b>funcionário público</b></div><div class="ce-vm"><b>Exploração de prestígio (357)</b>O mesmo pretexto, mas com <b>juiz, jurado, MP, perito, testemunha</b> e outros da Justiça</div></div>
+      <h4>Aumentos de pena</h4>
+      <div class="ce-cp"><div><b>Corrupção ativa: + 1/3</b>Se o funcionário retarda, omite ou pratica o ato com infração do dever</div><div><b>Tráfico: + metade</b>Se o agente diz que a vantagem também vai para o funcionário</div></div>`,
+      av: ['Corrupção ativa se consuma com a <b>oferta</b>, mesmo recusada.', '<b>Justiça</b> é exploração de prestígio. Funcionário <b>em geral</b>, tráfico de influência.', 'No tráfico, a influência pode ser só <b>pretexto</b>.'] },
     { t: '📦 Descaminho × contrabando', ini: 'no descaminho, o produto é permitido, mas a pessoa foge do imposto. No contrabando, o próprio produto é proibido.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Descaminho (334)</th><th>Contrabando (334-A)</th></tr></thead><tbody>
-      <tr><td><b>Produto</b></td><td>Permitido</td><td><b>Proibido</b></td></tr>
-      <tr><td><b>Conduta</b></td><td><b>Iludir o pagamento</b> de tributo</td><td><b>Importar ou exportar</b></td></tr>
-      <tr><td><b>Pena</b></td><td>Reclusão de <b>1 a 4</b> anos</td><td>Reclusão de <b>2 a 5</b> anos</td></tr></tbody></table></div>
-      <ul><li>Nos dois, a pena vai em <b>dobro</b> no transporte <b>aéreo, marítimo ou fluvial</b>.</li>
-      <li>Também é contrabando trazer sem autorização produto que <b>depende de registro ou análise</b> de órgão público.</li></ul>
-      <p><b>Insignificância no STJ:</b></p>
-      <ul><li>descaminho: tributo de até <b>R$ 20 mil</b> (Tema 157);</li><li>contrabando de cigarros: até <b>1.000 maços</b>, salvo reiteração (Tema 1.143).</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Descaminho (334)</b>Produto <b>permitido</b>. <b>Iludir o pagamento</b> de tributo. Reclusão de <b>1 a 4</b> anos.</div><div class="ce-vm"><b>Contrabando (334-A)</b>Produto <b>proibido</b>. <b>Importar ou exportar</b>. Reclusão de <b>2 a 5</b> anos.</div></div>
+      <p>Nos dois, a pena vai em <b>dobro</b> no transporte <b>aéreo, marítimo ou fluvial</b>.</p>
+      <h4>Insignificância no STJ</h4>
+      <ul><li>Descaminho: tributo de até <b>R$ 20 mil</b> (Tema 157).</li><li>Contrabando de cigarros: até <b>1.000 maços</b>, salvo reiteração (Tema 1.143).</li></ul>`,
+      av: ['Produto que <b>depende de registro ou análise</b> e entra sem autorização é <b>contrabando</b>.', 'No descaminho, o problema é o <b>tributo</b>, e não o produto.', 'Contrabando admite insignificância só em caso <b>restrito</b>, como o dos cigarros.'] },
     { t: '🧾 Sonegação previdenciária', ini: 'a empresa esconde dados da folha ou das receitas para pagar menos à previdência. Se confessar antes da fiscalização, pode se livrar da pena.', h: `
       <p><b>Conduta:</b> <b>suprimir ou reduzir</b> contribuição previdenciária por meio de omissões, como deixar o empregado fora da folha.</p>
-      <p><b>Extingue a punibilidade</b> quem, <b>espontaneamente</b>:</p>
-      <ul><li><b>declara e confessa</b> os valores;</li><li>presta as informações devidas;</li><li><b>antes do início da ação fiscal</b>.</li></ul>
-      <p>O texto fala em declarar e confessar. <b>Não</b> menciona pagamento.</p>
-      <p><b>Não vale</b> para o <b>devedor contumaz</b> assim declarado em decisão administrativa definitiva e inscrito no Cadin.</p>
-      <p><b>Primário e de bons antecedentes:</b> o juiz pode deixar de aplicar a pena, ou aplicar só a multa, se o valor não passar do mínimo de ajuizamento das execuções fiscais da previdência.</p>` },
+      <div class="ce-cx ce-vd"><b>Extingue a punibilidade quem, <b>espontaneamente</b></b><ul><li><b>Declara e confessa</b> os valores</li><li>Presta as informações devidas</li><li><b>Antes do início da ação fiscal</b></li></ul></div>
+      <p><b>Primário e de bons antecedentes:</b> o juiz pode deixar de aplicar a pena, ou aplicar só a multa, se o valor não passar do mínimo de ajuizamento das execuções fiscais da previdência.</p>`,
+      av: ['O texto fala em declarar e confessar. <b>Não</b> menciona <b>pagamento</b>.', 'O marco é o início da <b>ação fiscal</b>, e não o da ação penal.', '<b>Não vale</b> para o <b>devedor contumaz</b> assim declarado em decisão administrativa definitiva e inscrito no Cadin.'] },
     { t: '🗂️ Usurpação e documentos', ini: 'fecha o tema com quem finge ter cargo e com quem destrói papéis oficiais.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Conduta</th></tr></thead><tbody>
-      <tr><td><b>Usurpação de função</b> (328)</td><td><b>Exercer</b> função pública sem ter direito. Com <b>vantagem</b>, a pena é maior</td></tr>
-      <tr><td><b>Inutilizar edital ou sinal</b> (336)</td><td>Rasgar edital afixado, violar <b>selo ou lacre</b> oficial</td></tr>
-      <tr><td><b>Subtrair ou inutilizar documento</b> (337)</td><td>Livro oficial, processo ou documento confiado a funcionário</td></tr></tbody></table></div>
-      <p>Romper o lacre da <b>fiscalização</b> pode configurar o art. 336.</p>
-      <p><b>Funcionário que extravia</b> livro ou documento de que tem a guarda em razão do cargo responde por <b>outro crime</b>, o do art. 314.</p>` }
+      <div class="ce-cp"><div><b>Usurpação de função (328)</b><b>Exercer</b> função pública sem ter direito. Com <b>vantagem</b>, a pena é maior.</div><div><b>Inutilizar edital ou sinal (336)</b>Rasgar edital afixado, violar <b>selo ou lacre</b> oficial</div><div><b>Subtrair ou inutilizar documento (337)</b>Livro oficial, processo ou documento confiado a funcionário</div></div>`,
+      av: ['Romper o lacre da <b>fiscalização</b> pode configurar o art. 336.', '<b>Funcionário que extravia</b> livro ou documento de que tem a guarda responde por <b>outro crime</b>, o do art. 314.', 'Usurpação existe <b>mesmo sem</b> vantagem.'] }
   ],
   bizus: ['Força é resistência; não fazer é desobediência; ofender é desacato.', 'Ofereceu? Já consumou, mesmo com recusa.', 'Descaminho engana o Fisco; contrabando traz o proibido.', 'Confessou antes da ação fiscal: extingue.', 'Mandou-se no cargo alheio: usurpação.'],
   jogos: [

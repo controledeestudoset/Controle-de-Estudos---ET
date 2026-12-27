@@ -2,34 +2,29 @@
 centralAdd({
   id: 'rl-equivalencias', revisado: '2026-12-26',
   fontes: 'Leis consagradas da lógica proposicional; frases e exemplos próprios, com equivalências conferidas por tabela-verdade',
+  novo: 1,
   resumo: [
     { t: '🔁 Equivalências do “se… então”', ini: 'duas frases são equivalentes quando dizem a mesma coisa com palavras diferentes. “Se chove, a rua molha” diz o mesmo que “se a rua não molhou, não choveu”.', h: `
-      <p>Para <b>“Se p, então q”</b> existem duas equivalências que resolvem quase tudo:</p>
-      <ol><li><b>Contrapositiva:</b> inverte <b>e</b> nega. “Se <b>não q</b>, então <b>não p</b>”.</li>
-      <li><b>Regra do “ou”:</b> nega a primeira <b>ou</b> mantém a segunda. “<b>Não p</b> ou <b>q</b>”.</li></ol>
-      <p><b>Exemplo:</b> “Se estudo, passo” equivale a “Se não passo, não estudo” e a “Não estudo ou passo”.</p>
-      <p><b>Não são equivalentes:</b> só inverter (“Se passo, estudo”) ou só negar (“Se não estudo, não passo”).</p>` },
+      <p>Para <b>“Se p, então q”</b>, duas equivalências resolvem quase tudo:</p>
+      <div class="ce-cp"><div class="ce-az"><b>Contrapositiva: inverte <b>e</b> nega</b><small>“Se não passo, não estudo”</small>Se <b>não q</b>, então <b>não p</b></div><div class="ce-vd"><b>Regra do “ou”</b><small>“Não estudo ou passo”</small><b>Não p</b> ou <b>q</b></div></div>
+      <p>Os exemplos partem de “Se estudo, passo”.</p>`,
+      av: ['<b>Só inverter</b> não é equivalente: “Se passo, estudo”.', '<b>Só negar</b> também não: “Se não estudo, não passo”.', 'Na regra do “ou”, nega-se só a <b>primeira</b>.'] },
     { t: '🚫 Negação do “e” e do “ou”', ini: 'para desmentir “comi e bebi”, basta que uma das duas não tenha acontecido. Para desmentir “comi ou bebi”, nenhuma pode ter acontecido.', h: `
-      <p><b>Leis de De Morgan:</b> nega as duas partes e <b>troca o conectivo</b>.</p>
-      <ul><li>Negação de <b>p e q</b>: não p <b>ou</b> não q.</li><li>Negação de <b>p ou q</b>: não p <b>e</b> não q.</li></ul>
-      <p><b>Exemplo:</b> a negação de “Ana é alta e Beto é magro” é “Ana não é alta <b>ou</b> Beto não é magro”.</p>` },
+      <div class="ce-cx ce-az"><b>Leis de De Morgan</b>Nega as duas partes e <b>troca o conectivo</b>.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Negação de p <b>e</b> q</b>não p <b>ou</b> não q</div><div class="ce-vd"><b>Negação de p <b>ou</b> q</b>não p <b>e</b> não q</div></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>A negação de “Ana é alta e Beto é magro” é “Ana não é alta <b>ou</b> Beto não é magro”.</div>`,
+      av: ['Não basta negar as partes: <b>troque</b> o conectivo.', 'Negar <b>só uma</b> das partes está errado.', 'Negar o “e” dá <b>ou</b>, e não “e”.'] },
     { t: '⛔ Negação do “se… então”', ini: 'para provar que uma promessa foi quebrada, você mostra que a condição aconteceu e o prometido não. É só isso.', h: `
-      <p>Negação de <b>“Se p, então q”</b>: <b>p e não q</b>.</p>
-      <p><b>Mantém a primeira E nega a segunda.</b> O “se… então” <b>desaparece</b>.</p>
-      <p><b>Exemplo:</b> a negação de “Se chove, a rua alaga” é “Chove <b>e</b> a rua <b>não</b> alaga”.</p>
-      <p>É por isso que a condicional só é <b>falsa</b> num caso: primeira <b>verdadeira</b> e segunda <b>falsa</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Mantém a primeira E nega a segunda</b>A negação de “Se p, então q” é <b>p e não q</b>.</div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>A negação de “Se chove, a rua alaga” é “Chove <b>e</b> a rua <b>não</b> alaga”.</div>`,
+      av: ['O “se… então” <b>desaparece</b> na negação.', '“Se não chove, a rua não alaga” <b>não é</b> a negação.', 'A condicional só é <b>falsa</b> com a primeira verdadeira e a segunda falsa.'] },
     { t: '👥 Negação de todo, algum e nenhum', ini: 'para desmentir “todo gato é preto”, não preciso que todos sejam de outra cor. Basta um gato que não seja preto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Negação</th></tr></thead><tbody>
-      <tr><td><b>Todo</b> A é B</td><td><b>Algum</b> A <b>não</b> é B</td></tr>
-      <tr><td><b>Nenhum</b> A é B</td><td><b>Algum</b> A é B</td></tr>
-      <tr><td><b>Algum</b> A é B</td><td><b>Nenhum</b> A é B</td></tr>
-      <tr><td><b>Algum</b> A <b>não</b> é B</td><td><b>Todo</b> A é B</td></tr></tbody></table></div>
-      <p><b>“Pelo menos um”</b> e <b>“existe”</b> significam o mesmo que “algum”.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b><b>Todo</b> A é B</b><b>Algum</b> A <b>não</b> é B</div><div class="ce-vm"><b><b>Nenhum</b> A é B</b><b>Algum</b> A é B</div><div class="ce-vd"><b><b>Algum</b> A é B</b><b>Nenhum</b> A é B</div><div class="ce-am"><b><b>Algum</b> A <b>não</b> é B</b><b>Todo</b> A é B</div></div>
+      <p>Em cima, a frase. Embaixo, a sua negação.</p>`,
+      av: ['A negação de “todo” <b>não é</b> “nenhum”.', '<b>“Pelo menos um”</b> e <b>“existe”</b> valem como “algum”.', 'Basta <b>um</b> caso contrário para derrubar o “todo”.'] },
     { t: '🔛 “Se e somente se” e “ou… ou”', ini: '“se e somente se” diz que as duas coisas andam sempre juntas. “Ou uma, ou outra” diz que nunca andam juntas. Um é o contrário do outro.', h: `
-      <ul><li><b>Bicondicional</b> (p se e somente se q): verdadeira quando as duas têm o <b>mesmo</b> valor.</li>
-      <li><b>Disjunção exclusiva</b> (ou p, ou q): verdadeira quando têm valores <b>diferentes</b>.</li></ul>
-      <p><b>Uma é a negação da outra.</b></p>
-      <p>A bicondicional também equivale a “Se p, então q” <b>e</b> “Se q, então p”.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Bicondicional (p se e somente se q)</b>Verdadeira com o <b>mesmo</b> valor</div><div class="ce-am"><b>Disjunção exclusiva (ou p, ou q)</b>Verdadeira com valores <b>diferentes</b></div></div>`,
+      av: ['<b>Uma é a negação da outra.</b>', 'A bicondicional também equivale a “Se p, então q” <b>e</b> “Se q, então p”.', 'No “ou… ou”, as duas verdadeiras dão <b>falso</b>.'] }
   ],
   bizus: ['Contrapositiva: volta negando.', 'De Morgan: nega tudo e troca E por OU.', 'MANÉ: MAntém a primeira E NEga a segunda.', 'Nega o TODO com PEA + NÃO: Pelo menos um, Existe ou Algum que NÃO.', '“Se e somente se” nega com “ou… ou”.'],
   jogos: [

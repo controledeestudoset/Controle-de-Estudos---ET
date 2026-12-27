@@ -2,35 +2,28 @@
 centralAdd({
   id: 'mf-inflacao', revisado: '2026-12-26',
   fontes: 'Fórmulas consagradas da matemática financeira; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🎈 As três taxas', ini: 'o banco paga 10%, mas os preços subiram 10%. Você tem mais dinheiro e compra a mesma coisa: não ganhou nada de verdade.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Taxa</th><th>O que mede</th></tr></thead><tbody>
-      <tr><td><b>Aparente</b></td><td>Quanto o <b>dinheiro</b> cresceu</td></tr>
-      <tr><td><b>Inflação</b></td><td>Quanto os <b>preços</b> subiram</td></tr>
-      <tr><td><b>Real</b></td><td>Quanto o <b>poder de compra</b> cresceu</td></tr></tbody></table></div>
-      <p><b>(1 + aparente) = (1 + real) × (1 + inflação)</b></p>
-      <p><b>Exemplo:</b> real de 4% e inflação de 5%. 1,04 × 1,05 = 1,092. Aparente: <b>9,2%</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Aparente</b>Quanto o <b>dinheiro</b> cresceu</div><div class="ce-vm"><b>Inflação</b>Quanto os <b>preços</b> subiram</div><div class="ce-vd"><b>Real</b>Quanto o <b>poder de compra</b> cresceu</div></div>
+      <div class="ce-cx ce-az"><b>🧮 (1 + aparente) = (1 + real) × (1 + inflação)</b>Real de 4% e inflação de 5%. 1,04 × 1,05 = 1,092. Aparente: <b>9,2%</b>.</div>`,
+      av: ['<b>Não some</b> as taxas: 4% + 5% dá 9%, e não 9,2%.', '<b>Aparente</b> é a que aparece no contrato.', '<b>Real</b> é o ganho em poder de compra.'] },
     { t: '🔬 Achar a taxa real', ini: 'não dá para só subtrair. É preciso dividir um fator pelo outro.', h: `
-      <p><b>1 + real = (1 + aparente) ÷ (1 + inflação)</b></p>
-      <p><b>Exemplo:</b> aparente de 21% e inflação de 10%. 1,21 ÷ 1,10 = 1,10. Real: <b>10%</b>, e não 11%.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se a aparente for…</th><th>A real será…</th></tr></thead><tbody>
-      <tr><td><b>Maior</b> que a inflação</td><td><b>Positiva</b></td></tr>
-      <tr><td><b>Igual</b> à inflação</td><td><b>Zero</b></td></tr>
-      <tr><td><b>Menor</b> que a inflação</td><td><b>Negativa</b></td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>🧮 1 + real = (1 + aparente) ÷ (1 + inflação)</b>Aparente de 21% e inflação de 10%. 1,21 ÷ 1,10 = 1,10. Real: <b>10%</b>, e não 11%.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Aparente maior que a inflação</b>Real <b>positiva</b></div><div><b>Aparente igual à inflação</b>Real <b>zero</b></div><div class="ce-vm"><b>Aparente menor que a inflação</b>Real <b>negativa</b></div></div>`,
+      av: ['<b>Não subtraia</b> as taxas: divida os fatores.', 'Taxa real pode ser <b>negativa</b>, mesmo com rendimento.', 'Depois de dividir, <b>tire 1</b>.'] },
     { t: '📚 Inflação acumulada', ini: 'a inflação do segundo mês cai sobre preços que já subiram. Por isso, multiplica-se em vez de somar.', h: `
-      <p><b>Multiplique os fatores</b> e tire 1 no fim.</p>
-      <p><b>Exemplo:</b> 10% e depois 20%. 1,10 × 1,20 = 1,32. Acumulada: <b>32%</b>, e não 30%.</p>
-      <p><b>Queda de preços</b> (deflação) tem fator <b>menor que 1</b>: −20% vira 0,80.</p>
-      <p><b>Cuidado:</b> +25% e depois −20% dá 1,25 × 0,80 = 1. Os preços voltam ao início.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Multiplique os fatores e tire 1 no fim</b>10% e depois 20%. 1,10 × 1,20 = 1,32. Acumulada: <b>32%</b>, e não 30%.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Alta de preços</b>Fator <b>maior que 1</b></div><div class="ce-vd"><b>Queda (deflação)</b>Fator <b>menor que 1</b>: −20% vira 0,80</div></div>`,
+      av: ['+25% e depois −20% dá 1,25 × 0,80 = 1: os preços <b>voltam ao início</b>.', '<b>Somar</b> as taxas é o erro clássico.', 'Esqueceu de <b>tirar 1</b> no fim? 1,32 não é 132% de inflação.'] },
     { t: '🛒 Perda do poder de compra', ini: 'se os preços dobram, o mesmo salário compra metade. A inflação foi de 100%, mas a perda foi de 50%.', h: `
-      <p><b>Perda = 1 − 1 ÷ (1 + inflação)</b></p>
-      <p><b>Exemplo:</b> inflação de 25%. 1 ÷ 1,25 = 0,80. O dinheiro compra 80% do que comprava. Perda: <b>20%</b>.</p>
-      <p><b>Para repor a perda,</b> o reajuste deve ser igual à <b>inflação</b>, e não à perda. Perdeu 20%? Precisa de <b>25%</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Perda = 1 − 1 ÷ (1 + inflação)</b>Inflação de 25%. 1 ÷ 1,25 = 0,80. O dinheiro compra 80% do que comprava. Perda: <b>20%</b>.</div>`,
+      av: ['A perda é <b>menor</b> que a inflação: 20%, e não 25%.', 'Para <b>repor</b> a perda, o reajuste é igual à <b>inflação</b>.', 'Perdeu 20%? Precisa de reajuste de <b>25%</b>.'] },
     { t: '🧾 Valores de datas diferentes', ini: 'para comparar o salário de hoje com o do ano passado, é preciso trazer os dois para os mesmos preços.', h: `
-      <ul><li><b>Corrigir</b> (levar para a frente): <b>multiplique</b> por (1 + inflação).</li>
-      <li><b>Deflacionar</b> (trazer para trás): <b>divida</b> por (1 + inflação).</li></ul>
-      <p><b>Exemplo:</b> R$ 13.200 hoje, com inflação de 10%, valem R$ 13.200 ÷ 1,10 = <b>R$ 12.000</b> a preços de um ano atrás.</p>
-      <p><b>Reajuste com ganho real:</b> multiplique a inflação e o ganho. Inflação de 25% e ganho real de 2%: 1,25 × 1,02 = 1,275. Reajuste: <b>27,5%</b>.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Corrigir (levar para a frente)</b><b>Multiplique</b> por (1 + inflação)</div><div class="ce-am"><b>Deflacionar (trazer para trás)</b><b>Divida</b> por (1 + inflação)</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>R$ 13.200 hoje, com inflação de 10%, valem R$ 13.200 ÷ 1,10 = <b>R$ 12.000</b> a preços de um ano atrás.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Reajuste com ganho real</b>Multiplique a inflação e o ganho. Inflação de 25% e ganho real de 2%: 1,25 × 1,02 = 1,275. Reajuste: <b>27,5%</b>.</div>`,
+      av: ['Para trás, <b>divida</b>: tirar 10% de 13.200 daria outro valor.', 'Reajuste com ganho real é <b>produto</b>, e não soma.', 'Só compare valores a preços da <b>mesma data</b>.'] }
   ],
   bizus: ['Aparente é o dinheiro; real é o que ele compra.', 'Taxa real: divida, não subtraia.', 'Inflação se acumula multiplicando.', 'Perdeu 20%? Precisa de 25%.', 'Para a frente, multiplica; para trás, divide.'],
   jogos: [

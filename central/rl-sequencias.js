@@ -2,31 +2,30 @@
 centralAdd({
   id: 'rl-sequencias', revisado: '2026-12-27',
   fontes: 'Regras consagradas de sequências, progressão aritmética e progressão geométrica; problemas próprios',
+  novo: 1,
   resumo: [
     { t: '🧩 Padrões', ini: 'descubra a regra que leva de um termo ao próximo. Depois, é só continuar.', h: `
-      <ul><li><b>1.</b> Veja as <b>diferenças</b> entre os vizinhos.</li><li><b>2.</b> Não deu? Veja se <b>multiplica</b>.</li><li><b>3.</b> Não deu? Veja se cada termo é a <b>soma dos dois anteriores</b>.</li></ul>
-      <p><b>Ex.:</b> 2, 5, 10, 17. As diferenças são 3, 5, 7. A próxima é 9: <b>26</b>.</p>
-      <p><b>Grupo que se repete:</b> divida a posição pelo <b>tamanho do grupo</b> e olhe o <b>resto</b>. Resto <b>zero</b> é o <b>último</b> do grupo.</p>
-      <p><b>Ex.:</b> ABCABC…, 50ª letra: 50 ÷ 3 dá resto 2 → <b>B</b>.</p>` },
+      <div class="ce-pa"><div>Veja as <b>diferenças</b> entre os vizinhos</div><div>Não deu? Veja se <b>multiplica</b></div><div>Não deu? Veja se cada termo é a <b>soma dos dois anteriores</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>2, 5, 10, 17. As diferenças são 3, 5, 7. A próxima é 9: <b>26</b>.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Grupo que se repete</b>Divida a posição pelo <b>tamanho do grupo</b> e olhe o <b>resto</b>. ABCABC…, 50ª letra: 50 ÷ 3 dá resto 2 → <b>B</b>.</div>`,
+      av: ['Resto <b>zero</b> é o <b>último</b> do grupo, e não o primeiro.', 'As <b>diferenças</b> também podem ter um padrão.', 'Olhe o <b>resto</b>, e não o quociente.'] },
     { t: '➕ PA: termo geral', ini: 'na progressão aritmética, soma-se sempre o mesmo número, que é a razão.', h: `
-      <p><b>Termo de posição n</b> = primeiro + <b>(n − 1)</b> × razão.</p>
-      <p><b>Ex.:</b> 4, 7, 10… O 11º termo é 4 + 10 × 3 = <b>34</b>.</p>
-      <ul><li><b>Razão positiva:</b> cresce. <b>Negativa:</b> decresce.</li><li><b>Termo do meio:</b> é a <b>média</b> dos vizinhos.</li><li><b>Quantos termos?</b> (último − primeiro) ÷ razão <b>+ 1</b>.</li></ul>
-      <p><b>Três termos em PA:</b> o do meio é a <b>soma ÷ 3</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Termo de posição n = primeiro + (n − 1) × razão</b>4, 7, 10… O 11º termo é 4 + 10 × 3 = <b>34</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Razão positiva</b><b>Cresce</b></div><div class="ce-vm"><b>Razão negativa</b><b>Decresce</b></div></div>
+      <p><b>Termo do meio:</b> é a <b>média</b> dos vizinhos. <b>Três termos em PA:</b> o do meio é a <b>soma ÷ 3</b>.</p>`,
+      av: ['Multiplica-se por <b>n − 1</b>, e não por n.', 'Quantos termos? (último − primeiro) ÷ razão <b>+ 1</b>.', 'PA <b>soma</b> a razão. PG <b>multiplica</b>.'] },
     { t: '🧱 Soma da PA', ini: 'junte o primeiro com o último, o segundo com o penúltimo. Todos os pares dão a mesma soma.', h: `
-      <p><b>Soma</b> = (primeiro + último) × quantidade <b>÷ 2</b>.</p>
-      <p><b>Ex.:</b> 1 + 2 + … + 20 = (1 + 20) × 20 ÷ 2 = <b>210</b>.</p>
-      <p><b>Antes de somar</b>, ache o <b>último termo</b> e a <b>quantidade</b> de termos.</p>
-      <p><b>Soma dos n primeiros ímpares:</b> <b>n²</b>. Ex.: 1 + 3 + 5 + 7 = 4² = <b>16</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Soma = (primeiro + último) × quantidade ÷ 2</b>1 + 2 + … + 20 = (1 + 20) × 20 ÷ 2 = <b>210</b>.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Soma dos n primeiros ímpares: n²</b>1 + 3 + 5 + 7 = 4² = <b>16</b>.</div>`,
+      av: ['Antes de somar, ache o <b>último termo</b> e a <b>quantidade</b>.', 'Não esqueça de dividir por <b>2</b>.', 'Em n², n é a <b>quantidade</b> de ímpares, e não o último deles.'] },
     { t: '✖️ PG: termo geral', ini: 'na progressão geométrica, multiplica-se sempre pelo mesmo número, que é a razão.', h: `
-      <p><b>Termo de posição n</b> = primeiro × razão elevada a <b>(n − 1)</b>.</p>
-      <p><b>Ex.:</b> 5, 10, 20… O 5º termo é 5 × 2⁴ = <b>80</b>.</p>
-      <ul><li><b>Achar a razão:</b> divida um termo pelo <b>anterior</b>.</li><li><b>Do 2º ao 5º termo</b> há <b>3</b> multiplicações: 5 − 2.</li><li><b>Razão entre 0 e 1</b>, com termos positivos: <b>decresce</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>🧮 Termo de posição n = primeiro × razão elevada a (n − 1)</b>5, 10, 20… O 5º termo é 5 × 2⁴ = <b>80</b>.</div>
+      <p><b>Achar a razão:</b> divida um termo pelo <b>anterior</b>.</p>`,
+      av: ['O expoente é <b>n − 1</b>, e não n.', 'Do 2º ao 5º termo há <b>3</b> multiplicações: 5 − 2.', 'Razão <b>entre 0 e 1</b>, com termos positivos: a PG <b>decresce</b>.'] },
     { t: '♾️ Soma da PG', ini: 'também há uma conta pronta para somar os termos da PG. E, às vezes, dá para somar infinitos termos.', h: `
-      <p><b>Soma de n termos</b> = primeiro × (razão elevada a n <b>− 1</b>) ÷ (razão <b>− 1</b>).</p>
-      <p><b>Ex.:</b> 2 + 6 + 18 + 54 = 2 × (3⁴ − 1) ÷ 2 = <b>80</b>.</p>
-      <p><b>Infinitos termos</b>, com razão entre −1 e 1: primeiro ÷ <b>(1 − razão)</b>.</p>
-      <p><b>Ex.:</b> 6 + 3 + 1,5 + … = 6 ÷ (1 − 0,5) = <b>12</b>.</p>` }
+      <div class="ce-cx ce-az"><b>🧮 Soma de n termos = primeiro × (razão elevada a n − 1) ÷ (razão − 1)</b>Primeiro se eleva a razão; depois se tira 1. 2 + 6 + 18 + 54 = 2 × (3⁴ − 1) ÷ 2 = <b>80</b>.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Infinitos termos = primeiro ÷ (1 − razão)</b>Só com razão entre −1 e 1. 6 + 3 + 1,5 + … = 6 ÷ (1 − 0,5) = <b>12</b>.</div>`,
+      av: ['Na soma, o expoente é <b>n</b>. No termo geral, é n − 1.', 'A soma infinita só existe com razão <b>entre −1 e 1</b>.', 'Infinitos termos podem ter soma <b>finita</b>.'] }
   ],
   bizus: ['Primeiro, olhe as diferenças.', 'Do primeiro ao décimo, nove passos.', 'Primeiro mais último, vezes metade.', 'PA soma; PG multiplica.', 'Soma infinita só com razão pequena.'],
   jogos: [

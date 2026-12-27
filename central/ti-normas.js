@@ -4,47 +4,29 @@ const L = 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.h
 centralAdd({
   id: 'ti-normas', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'LGPD (Lei 13.709/2018), arts. 3º a 7º, 11, 14, 18, 41, 42, 48, 52 e 55-A, conferidos no Planalto, com a mudança da Lei 15.352/2026; ISO 27001 e 27002, versões de 2022, conferidas em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🪪 O que a LGPD protege', ini: 'a LGPD é a lei que diz como empresas e governos podem usar os dados das pessoas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dado</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Pessoal</b></td><td>Identifica ou <b>pode identificar</b> uma pessoa natural</td></tr>
-      <tr><td><b>Sensível</b></td><td>Raça, religião, opinião política, sindicato, <b>saúde</b>, vida sexual, genética, <b>biometria</b></td></tr>
-      <tr><td><b>Anonimizado</b></td><td>Não permite mais <b>identificar</b> a pessoa</td></tr></tbody></table></div>
-      <p><b>Vale também para dado em papel</b>, e não só para o digital.</p>
-      <p><b>A LGPD não se aplica a:</b></p>
-      <ul><li>uso <b>particular</b> e sem fim econômico, por pessoa natural;</li><li>fim só <b>jornalístico</b> ou artístico;</li><li>só <b>segurança pública</b>, defesa nacional ou investigação de crimes.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Pessoal</b>Identifica ou <b>pode identificar</b> uma pessoa natural</div><div class="ce-vm"><b>Sensível</b>Raça, religião, opinião política, sindicato, <b>saúde</b>, vida sexual, genética, <b>biometria</b></div><div><b>Anonimizado</b>Não permite mais <b>identificar</b> a pessoa</div></div>
+      <div class="ce-cx ce-am"><b>A LGPD não se aplica a</b><ul><li>Uso <b>particular</b> e sem fim econômico, por pessoa natural</li><li>Fim só <b>jornalístico</b> ou artístico</li><li>Só <b>segurança pública</b>, defesa nacional ou investigação de crimes</li></ul></div>`,
+      av: ['Vale também para dado em <b>papel</b>.', '<b>Renda e endereço</b> são dados pessoais, mas não sensíveis.', 'Protege pessoa <b>natural</b>, e não empresa.'] },
     { t: '👥 Quem é quem', ini: 'a lei dá nome a cada participante. Um decide, outro executa e outro atende as pessoas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Papel</th></tr></thead><tbody>
-      <tr><td><b>Titular</b></td><td>Pessoa natural <b>dona</b> dos dados</td></tr>
-      <tr><td><b>Controlador</b></td><td><b>Decide</b> sobre o tratamento</td></tr>
-      <tr><td><b>Operador</b></td><td>Trata os dados <b>em nome</b> do controlador</td></tr>
-      <tr><td><b>Encarregado</b></td><td><b>Canal</b> entre controlador, titulares e ANPD</td></tr></tbody></table></div>
-      <p><b>Agentes de tratamento:</b> só o <b>controlador</b> e o <b>operador</b>.</p>
-      <p><b>ANPD:</b> fiscaliza a lei. Em 2026, a Lei 15.352 passou a chamá-la de <b>Agência</b> Nacional de Proteção de Dados, <b>autarquia</b> de natureza especial.</p>
-      <p><b>Vazou, com risco ou dano relevante?</b> O controlador avisa a <b>ANPD</b> e o <b>titular</b>.</p>` },
+      <div class="ce-cp"><div><b>Titular</b>Pessoa natural <b>dona</b> dos dados</div><div class="ce-az"><b>Controlador</b><b>Decide</b> sobre o tratamento</div><div class="ce-vd"><b>Operador</b>Trata os dados <b>em nome</b> do controlador</div><div class="ce-am"><b>Encarregado</b><b>Canal</b> entre controlador, titulares e ANPD</div></div>
+      <div class="ce-cx ce-am"><b>🆕 ANPD</b>Fiscaliza a lei. Em 2026, a Lei 15.352 passou a chamá-la de <b>Agência</b> Nacional de Proteção de Dados, <b>autarquia</b> de natureza especial.</div>`,
+      av: ['<b>Agentes de tratamento</b> são só o <b>controlador</b> e o <b>operador</b>.', 'O <b>encarregado</b> não é agente de tratamento.', 'Vazou, com risco ou dano relevante? O controlador avisa a <b>ANPD</b> e o <b>titular</b>.'] },
     { t: '🧭 Princípios', ini: 'princípios são as regras gerais que valem para todo uso de dados.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Princípio</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Finalidade</b></td><td>Propósito <b>específico</b> e informado</td></tr>
-      <tr><td><b>Adequação</b></td><td>O uso <b>combina</b> com o que foi informado</td></tr>
-      <tr><td><b>Necessidade</b></td><td>Só o <b>mínimo</b> de dados</td></tr>
-      <tr><td><b>Livre acesso</b></td><td>Consulta <b>fácil e gratuita</b></td></tr>
-      <tr><td><b>Qualidade</b></td><td>Dados <b>exatos</b> e atualizados</td></tr>
-      <tr><td><b>Segurança</b></td><td><b>Proteger</b> de acesso indevido</td></tr>
-      <tr><td><b>Prevenção</b></td><td>Evitar o dano <b>antes</b></td></tr></tbody></table></div>
-      <p><b>Também são princípios:</b> transparência, não discriminação e prestação de contas.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Princípio</th><th>Ideia</th></tr></thead><tbody><tr><td><b>Finalidade</b></td><td>Propósito <b>específico</b> e informado</td></tr><tr><td><b>Adequação</b></td><td>O uso <b>combina</b> com o que foi informado</td></tr><tr><td><b>Necessidade</b></td><td>Só o <b>mínimo</b> de dados</td></tr><tr><td><b>Livre acesso</b></td><td>Consulta <b>fácil e gratuita</b></td></tr><tr><td><b>Qualidade</b></td><td>Dados <b>exatos</b> e atualizados</td></tr><tr><td><b>Segurança</b></td><td><b>Proteger</b> de acesso indevido</td></tr><tr><td><b>Prevenção</b></td><td>Evitar o dano <b>antes</b></td></tr></tbody></table></div>
+      <p><b>Também são princípios:</b> transparência, não discriminação e prestação de contas.</p>`,
+      av: ['<b>Finalidade</b> é o propósito. <b>Adequação</b> é o uso combinar com ele. <b>Necessidade</b> é o mínimo.', '<b>Segurança</b> protege de acesso indevido. <b>Prevenção</b> evita o dano antes.', 'Pedir dado <b>a mais</b> fere a necessidade.'] },
     { t: '✅ Quando pode e quais direitos', ini: 'para usar dados pessoais, é preciso ter um motivo aceito pela lei. O consentimento é só um deles.', h: `
-      <p><b>São 10 hipóteses para o dado comum.</b> Entre elas:</p>
-      <ul><li><b>consentimento</b> do titular;</li><li>cumprir <b>obrigação legal</b>;</li><li>executar <b>políticas públicas</b>;</li><li>executar <b>contrato</b>;</li><li>proteger a <b>vida</b>;</li><li><b>interesse legítimo</b>;</li><li>proteger o <b>crédito</b>.</li></ul>
-      <p><b>Dado sensível:</b> a lista é menor. <b>Não</b> traz interesse legítimo nem proteção do crédito. O consentimento é <b>específico e destacado</b>.</p>
-      <p><b>Criança:</b> em regra, consentimento de <b>um dos pais</b> ou do responsável.</p>
-      <p><b>Direitos do titular:</b> confirmar o tratamento, acessar, corrigir, levar a outro fornecedor (<b>portabilidade</b>) e <b>revogar</b> o consentimento.</p>` },
+      <div class="ce-cx ce-az"><b>São 10 hipóteses para o dado comum. Entre elas</b><ul><li><b>Consentimento</b> do titular</li><li>Cumprir <b>obrigação legal</b></li><li>Executar <b>políticas públicas</b></li><li>Executar <b>contrato</b></li><li>Proteger a <b>vida</b></li><li><b>Interesse legítimo</b></li><li>Proteger o <b>crédito</b></li></ul></div>
+      <div class="ce-cx ce-vm"><b>Dado sensível</b>A lista é menor. <b>Não</b> traz interesse legítimo nem proteção do crédito. O consentimento é <b>específico e destacado</b>.</div>
+      <p><b>Direitos do titular:</b> confirmar o tratamento, acessar, corrigir, levar a outro fornecedor (<b>portabilidade</b>) e <b>revogar</b> o consentimento.</p>`,
+      av: ['Consentimento <b>não é a única</b> hipótese.', 'Criança: em regra, consentimento de <b>um dos pais</b> ou do responsável.', 'Interesse legítimo <b>não serve</b> para dado sensível.'] },
     { t: '🛡️ Sanções e normas ISO', ini: 'quem descumpre a lei pode ser punido. As normas ISO ajudam a organizar a segurança.', h: `
-      <p><b>Sanções da ANPD:</b></p>
-      <ul><li>advertência;</li><li><b>multa</b> de até <b>2%</b> do faturamento, limitada a <b>R$ 50 milhões</b> por infração;</li><li>divulgação da infração;</li><li>bloqueio ou eliminação dos dados;</li><li>suspensão ou proibição da atividade.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Norma</th><th>Traz</th></tr></thead><tbody>
-      <tr><td><b>ISO 27001</b></td><td><b>Requisitos</b> do sistema de gestão (SGSI); dá <b>certificação</b></td></tr>
-      <tr><td><b>ISO 27002</b></td><td><b>Orientações</b> sobre os controles</td></tr></tbody></table></div>
-      <p><b>Versão 2022:</b> <b>93 controles</b>, em <b>4 temas</b>: organizacionais, de pessoas, físicos e tecnológicos.</p>` }
+      <div class="ce-cx ce-vm"><b>Sanções da ANPD</b><ul><li>Advertência</li><li><b>Multa</b> de até <b>2%</b> do faturamento, limitada a <b>R$ 50 milhões</b> por infração</li><li>Divulgação da infração</li><li>Bloqueio ou eliminação dos dados</li><li>Suspensão ou proibição da atividade</li></ul></div>
+      <div class="ce-cp"><div class="ce-az"><b>ISO 27001</b><small>dá certificação</small><b>Requisitos</b> do sistema de gestão (SGSI)</div><div class="ce-vd"><b>ISO 27002</b><b>Orientações</b> sobre os controles</div></div>`,
+      av: ['A <b>27001</b> certifica. A <b>27002</b> orienta.', 'Versão 2022: <b>93 controles</b>, em <b>4 temas</b>: organizacionais, de pessoas, físicos e tecnológicos.', 'O limite de R$ 50 milhões é <b>por infração</b>.'] }
   ],
   bizus: ['Saúde e biometria: dado sensível.', 'Controlador decide; operador executa.', 'Necessidade é o mínimo.', 'Consentimento não é o único caminho.', '27001 exige; 27002 orienta.'],
   jogos: [

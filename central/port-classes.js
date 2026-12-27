@@ -2,58 +2,31 @@
 centralAdd({
   id: 'port-classes', revisado: '2026-12-27',
   fontes: 'Classes de palavras em resumo nosso, conferidas em material de estudo; frases e questões próprias',
+  novo: 1,
   resumo: [
     { t: '🏷️ Substantivo e adjetivo', ini: 'o substantivo dá nome. O adjetivo diz como é.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Substantivo</th><th>Adjetivo</th></tr></thead><tbody>
-      <tr><td><b>Faz o quê</b></td><td>Dá <b>nome</b></td><td><b>Caracteriza</b> o nome</td></tr>
-      <tr><td><b>Exemplo</b></td><td>casa, amor</td><td>casa <b>azul</b></td></tr></tbody></table></div>
-      <p><b>O artigo transforma em substantivo:</b> “<b>O jovem</b> chegou.” “<b>O viver</b> é bom.”</p>
-      <p><b>A ordem pode mudar o sentido:</b></p>
-      <ul><li>homem <b>grande</b>: alto; <b>grande</b> homem: notável.</li><li>amigo <b>velho</b>: idoso; <b>velho</b> amigo: de muitos anos.</li></ul>
-      <p><b>A ordem pode mudar a classe:</b> em “um <b>brasileiro</b> escritor” e “um <b>escritor</b> brasileiro”, a primeira palavra é o substantivo.</p>
-      <p><b>Locução adjetiva:</b> duas ou mais palavras com valor de adjetivo. Amor <b>de mãe</b> = amor <b>materno</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Substantivo</b><small>casa, amor</small>Dá <b>nome</b></div><div class="ce-am"><b>Adjetivo</b><small>casa <b>azul</b></small><b>Caracteriza</b> o nome</div></div>
+      <h4>A ordem pode mudar o sentido</h4>
+      <div class="ce-cp"><div><b>homem <b>grande</b> × <b>grande</b> homem</b>alto × notável</div><div><b>amigo <b>velho</b> × <b>velho</b> amigo</b>idoso × de muitos anos</div></div>
+      <p><b>Locução adjetiva:</b> duas ou mais palavras com valor de adjetivo. Amor <b>de mãe</b> = amor <b>materno</b>.</p>`,
+      av: ['O <b>artigo</b> transforma em substantivo: “<b>O jovem</b> chegou”, “<b>O viver</b> é bom”.', 'Em “um <b>brasileiro</b> escritor” e “um <b>escritor</b> brasileiro”, a <b>primeira</b> palavra é o substantivo.', 'A classe depende da <b>frase</b>, e não da palavra isolada.'] },
     { t: '🧮 Plural dos compostos', ini: 'para o plural de couve-flor, veja a classe de cada parte.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Formação</th><th>Varia</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td>Nome + nome ou adjetivo</td><td><b>As duas</b></td><td>couves-flores, guardas-civis</td></tr>
-      <tr><td>Número + nome</td><td><b>As duas</b></td><td>quartas-feiras</td></tr>
-      <tr><td><b>Verbo</b> + nome</td><td><b>A segunda</b></td><td>beija-flores, guarda-roupas</td></tr>
-      <tr><td>Nome + <b>de</b> + nome</td><td><b>A primeira</b></td><td>pés de moleque</td></tr></tbody></table></div>
-      <p><b>“Guarda”</b> pode ser verbo ou pessoa. O <b>guarda-roupa</b> guarda roupas: é verbo. O <b>guarda-civil</b> é uma pessoa: varia.</p>
-      <p><b>Se o segundo nome limita o primeiro,</b> as duas formas valem: <b>pombos-correio</b> ou pombos-correios.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Formação</th><th>Varia</th><th>Exemplo</th></tr></thead><tbody><tr><td>Nome + nome ou adjetivo</td><td><b>As duas</b></td><td>couves-flores, guardas-civis</td></tr><tr><td>Número + nome</td><td><b>As duas</b></td><td>quartas-feiras</td></tr><tr><td><b>Verbo</b> + nome</td><td><b>A segunda</b></td><td>beija-flores, guarda-roupas</td></tr><tr><td>Nome + <b>de</b> + nome</td><td><b>A primeira</b></td><td>pés de moleque</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>guarda-roupa</b>Guarda roupas: é <b>verbo</b>, não varia</div><div class="ce-am"><b>guarda-civil</b>É uma <b>pessoa</b>: varia</div></div>`,
+      av: ['Verbo + nome: só a <b>segunda</b> varia: beija-flores, guarda-roupas.', 'Nome + <b>de</b> + nome: só a <b>primeira</b>: pés de moleque.', 'Segundo nome que limita o primeiro aceita duas formas: <b>pombos-correio</b> ou pombos-correios.'] },
     { t: '⏱️ Advérbio', ini: 'o advérbio diz como, quando, onde ou quanto. Ele não vai para o plural.', h: `
-      <p><b>Modifica três coisas:</b></p>
-      <ul><li><b>verbo:</b> correu <b>muito</b>;</li><li><b>adjetivo:</b> <b>muito</b> bonita;</li><li><b>outro advérbio:</b> <b>muito</b> bem.</li></ul>
-      <p><b>Também pode modificar a frase toda:</b> “<b>Felizmente</b>, deu certo.”</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Classe</th></tr></thead><tbody>
-      <tr><td>Ela fala <b>alto</b>.</td><td><b>Advérbio</b>: modifica “fala”</td></tr>
-      <tr><td>O muro <b>alto</b> caiu.</td><td><b>Adjetivo</b>: caracteriza “muro”</td></tr></tbody></table></div>
-      <p><b>Teste do plural:</b> “Elas falam <b>alto</b>.” Não mudou: é advérbio. “Os muros <b>altos</b>.” Mudou: é adjetivo.</p>
-      <p><b>Por isso:</b> ela está <b>meio</b> cansada, e não “meia”. “Meio”, aqui, é “um pouco”.</p>
-      <p><b>Locução adverbial:</b> às pressas, de repente, à noite.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Modifica verbo</b>correu <b>muito</b></div><div class="ce-az"><b>Modifica adjetivo</b><b>muito</b> bonita</div><div class="ce-az"><b>Modifica outro advérbio</b><b>muito</b> bem</div><div class="ce-az"><b>Modifica a frase toda</b><b>Felizmente</b>, deu certo.</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Classe</th></tr></thead><tbody><tr><td>Ela fala <b>alto</b>.</td><td><b>Advérbio</b>: modifica “fala”</td></tr><tr><td>O muro <b>alto</b> caiu.</td><td><b>Adjetivo</b>: caracteriza “muro”</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vd"><b>Teste do plural</b>“Elas falam <b>alto</b>.” Não mudou: é advérbio. “Os muros <b>altos</b>.” Mudou: é adjetivo.</div>`,
+      av: ['Ela está <b>meio</b> cansada, e não “meia”: aqui é “um pouco”.', 'Advérbio <b>não varia</b>.', 'Locução adverbial: <b>às pressas, de repente, à noite</b>.'] },
     { t: '🧷 Preposição', ini: 'a preposição é pequena, mas liga palavras e pode mudar o sentido.', h: `
       <p><b>Principais:</b> a, ante, até, com, contra, de, desde, em, entre, para, por, sem, sob, sobre.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Exemplo</th><th>Sentido</th></tr></thead><tbody>
-      <tr><td>Mesa <b>de</b> madeira</td><td><b>Matéria</b></td></tr>
-      <tr><td>Livro <b>de</b> Ana</td><td><b>Posse</b></td></tr>
-      <tr><td>Tremer <b>de</b> frio</td><td><b>Causa</b></td></tr>
-      <tr><td>Cortar <b>com</b> a faca</td><td><b>Instru&shy;mento</b></td></tr>
-      <tr><td>Sair <b>com</b> Rui</td><td><b>Companhia</b></td></tr>
-      <tr><td>Estudar <b>para</b> passar</td><td><b>Finalidade</b></td></tr>
-      <tr><td>Falar <b>sobre</b> futebol</td><td><b>Assunto</b></td></tr></tbody></table></div>
-      <p><b>Preposição × conjunção:</b> em geral, a preposição liga <b>palavras</b>, e a conjunção liga <b>orações</b>.</p>
-      <p><b>Sob</b> é embaixo; <b>sobre</b> é em cima, ou assunto.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Exemplo</th><th>Sentido</th></tr></thead><tbody><tr><td>Mesa <b>de</b> madeira</td><td><b>Matéria</b></td></tr><tr><td>Livro <b>de</b> Ana</td><td><b>Posse</b></td></tr><tr><td>Tremer <b>de</b> frio</td><td><b>Causa</b></td></tr><tr><td>Cortar <b>com</b> a faca</td><td><b>Instru&shy;mento</b></td></tr><tr><td>Sair <b>com</b> Rui</td><td><b>Companhia</b></td></tr><tr><td>Estudar <b>para</b> passar</td><td><b>Finalidade</b></td></tr><tr><td>Falar <b>sobre</b> futebol</td><td><b>Assunto</b></td></tr></tbody></table></div>`,
+      av: ['A mesma preposição tem <b>vários sentidos</b>: “de” pode ser matéria, posse ou causa.', 'Em geral, a preposição liga <b>palavras</b>, e a conjunção liga <b>orações</b>.', '<b>Sob</b> é embaixo. <b>Sobre</b> é em cima, ou assunto.'] },
     { t: '🦎 A mesma palavra, outra classe', ini: 'a palavra não tem classe fixa. Ela depende do que faz na frase.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Classe</th></tr></thead><tbody>
-      <tr><td><b>A</b> menina saiu.</td><td><b>Artigo</b></td></tr>
-      <tr><td>Fui <b>a</b> Recife.</td><td><b>Preposição</b></td></tr>
-      <tr><td>Eu <b>a</b> vi.</td><td><b>Pronome</b>: ela</td></tr>
-      <tr><td>Há <b>bastantes</b> vagas.</td><td><b>Pronome</b>: muitas; varia</td></tr>
-      <tr><td>São <b>bastante</b> boas.</td><td><b>Advérbio</b>: muito; não varia</td></tr>
-      <tr><td>O livro <b>que</b> li</td><td><b>Pronome</b>: o qual</td></tr>
-      <tr><td>Disse <b>que</b> vem.</td><td><b>Conjunção</b>: isso</td></tr></tbody></table></div>
-      <p><b>Troca que resolve o “que”:</b></p>
-      <ul><li>cabe <b>o qual</b>: pronome relativo;</li><li>a oração cabe em <b>isso</b>: conjunção. “Disse <b>isso</b>.”</li></ul>
-      <p><b>Um:</b> artigo quando é “um qualquer”; <b>numeral</b> quando conta. “Só <b>um</b> aluno faltou.”</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Classe</th></tr></thead><tbody><tr><td><b>A</b> menina saiu.</td><td><b>Artigo</b></td></tr><tr><td>Fui <b>a</b> Recife.</td><td><b>Preposição</b></td></tr><tr><td>Eu <b>a</b> vi.</td><td><b>Pronome</b>: ela</td></tr><tr><td>Há <b>bastantes</b> vagas.</td><td><b>Pronome</b>: muitas; varia</td></tr><tr><td>São <b>bastante</b> boas.</td><td><b>Advérbio</b>: muito; não varia</td></tr><tr><td>O livro <b>que</b> li</td><td><b>Pronome</b>: o qual</td></tr><tr><td>Disse <b>que</b> vem.</td><td><b>Conjunção</b>: isso</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vd"><b>Troca que resolve o “que”</b><ul><li>Cabe <b>o qual</b>: pronome relativo</li><li>A oração cabe em <b>isso</b>: conjunção. “Disse <b>isso</b>.”</li></ul></div>`,
+      av: ['<b>Bastantes</b> = muitas, varia. <b>Bastante</b> = muito, não varia.', '<b>Um</b> é artigo quando é “um qualquer”; <b>numeral</b> quando conta: “Só <b>um</b> aluno faltou”.', 'O <b>“a”</b> pode ser artigo, preposição ou pronome.'] }
   ],
   bizus: ['O artigo faz virar substantivo.', 'Verbo no composto não varia.', 'Foi para o plural e não mudou: advérbio.', 'Causa, posse ou matéria: o “de” muda de sentido.', 'Cabe “o qual”: pronome. Cabe “isso”: conjunção.'],
   jogos: [

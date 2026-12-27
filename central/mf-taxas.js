@@ -2,31 +2,27 @@
 centralAdd({
   id: 'mf-taxas', revisado: '2026-12-26',
   fontes: 'Fórmulas consagradas da matemática financeira; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '📏 Taxas proporcionais', ini: 'é a regra de três das taxas. Se são 12% em 12 meses, dá 1% por mês. Só dividir ou multiplicar.', h: `
-      <p>Duas taxas são proporcionais quando a razão entre elas é a <b>mesma razão entre os prazos</b>.</p>
-      <p><b>Exemplo:</b> 24% ao ano → 12% ao semestre → 6% ao trimestre → <b>2% ao mês</b>.</p>
-      <ul><li>Nos juros <b>simples</b>, taxas proporcionais são também <b>equivalentes</b>.</li>
-      <li>Nos juros <b>compostos</b>, <b>não</b> são.</li></ul>` },
+      <p>A razão entre as taxas é a <b>mesma razão entre os prazos</b>.</p>
+      <div class="ce-fx"><div class="ce-az"><b>24% ao ano</b></div><div><b>12% ao semestre</b></div><div><b>6% ao trimestre</b></div><div class="ce-vd"><b>2% ao mês</b></div></div>`,
+      av: ['Nos juros <b>simples</b>, proporcionais são também <b>equivalentes</b>.', 'Nos <b>compostos</b>, não são.', 'Proporcional se acha <b>dividindo ou multiplicando</b>.'] },
     { t: '⚖️ Taxas equivalentes', ini: 'são taxas de prazos diferentes que, no fim, deixam o mesmo dinheiro na conta. Nos juros compostos, é preciso contar os juros sobre juros.', h: `
-      <p>Equivalentes: <b>mesmo capital e mesmo prazo dão o mesmo montante</b>.</p>
-      <p>Nos juros compostos: <b>1 + i maior = (1 + i menor)<sup>n</sup></b>, em que n é quantas vezes o prazo menor cabe no maior.</p>
-      <ul><li><b>Do menor para o maior:</b> eleve à potência. 10% ao mês → 1,1² = 1,21 → <b>21% ao bimestre</b>.</li>
-      <li><b>Do maior para o menor:</b> tire a raiz. 44% ao bimestre → √1,44 = 1,2 → <b>20% ao mês</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>Equivalentes</b><b>Mesmo capital e mesmo prazo dão o mesmo montante</b>. Nos compostos: <b>1 + i maior = (1 + i menor)<sup>n</sup></b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Do menor para o maior</b><b>Eleve</b> à potência. 10% ao mês → 1,1² = 1,21 → <b>21% ao bimestre</b>.</div><div class="ce-am"><b>Do maior para o menor</b>Tire a <b>raiz</b>. 44% ao bimestre → √1,44 = 1,2 → <b>20% ao mês</b>.</div></div>`,
+      av: ['44% ao bimestre <b>não é</b> 22% ao mês nos compostos.', 'Opere com <b>1 + i</b>, e não só com a taxa.', 'n é quantas vezes o prazo <b>menor</b> cabe no maior.'] },
     { t: '🏷️ Taxa nominal', ini: 'é a taxa “de vitrine”. O banco anuncia 24% ao ano, mas cobra juros todo mês. O número anunciado não é o que você paga no fim.', h: `
-      <p>Na taxa <b>nominal</b>, a unidade da taxa é <b>diferente</b> do período de capitalização.</p>
-      <p><b>Exemplo:</b> “24% <b>ao ano</b>, com capitalização <b>mensal</b>”.</p>
-      <p>Na <b>efetiva</b>, as duas unidades são <b>iguais</b>: “2% ao mês, com capitalização mensal”, ou só “2% ao mês”.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>Nominal</b><small>24% ao ano, com capitalização mensal</small>Unidade da taxa <b>diferente</b> do período de capitalização</div><div class="ce-vd"><b>Efetiva</b><small>2% ao mês, com capitalização mensal</small>As duas unidades são <b>iguais</b></div></div>`,
+      av: ['“2% ao mês”, sem mais nada, é <b>efetiva</b>.', 'Compare as <b>duas unidades</b>: diferentes, é nominal.', 'A nominal <b>não entra direto</b> na fórmula.'] },
     { t: '🔄 Da nominal para a efetiva', ini: 'são dois passos: primeiro divide para achar a taxa de cada período; depois eleva para juntar todos os períodos.', h: `
-      <ol><li><b>Divida</b> a nominal pelo número de capitalizações. 20% ao ano, capitalização semestral → 20% ÷ 2 = <b>10% ao semestre</b>.</li>
-      <li><b>Eleve</b> para chegar ao prazo pedido. 1,1² = 1,21 → <b>21% ao ano</b>.</li></ol>
-      <p><b>O erro clássico</b> é parar na divisão ou usar a nominal direto na fórmula.</p>
-      <p><b>Potências úteis:</b> 1,01<sup>12</sup> ≈ 1,1268 · 1,03<sup>3</sup> ≈ 1,0927 · 1,05² = 1,1025.</p>` },
+      <div class="ce-pa"><div><b>Divida</b> a nominal pelo número de capitalizações. 20% ao ano, capitalização semestral → 20% ÷ 2 = <b>10% ao semestre</b></div><div><b>Eleve</b> para chegar ao prazo pedido. 1,1² = 1,21 → <b>21% ao ano</b></div></div>
+      <p><b>Potências úteis:</b> 1,01<sup>12</sup> ≈ 1,1268 · 1,03<sup>3</sup> ≈ 1,0927 · 1,05² = 1,1025.</p>`,
+      av: ['O erro clássico é <b>parar na divisão</b>.', 'Outro erro é usar a <b>nominal direto</b> na fórmula.', 'Primeiro <b>divide</b>, depois <b>eleva</b>.'] },
     { t: '⏱️ Frequência da capitalização', ini: 'quanto mais vezes por ano os juros entram na conta, mais juros sobre juros você tem. No limite, eles entram a todo instante.', h: `
-      <ul><li>Mesma taxa nominal: <b>mais capitalizações, maior</b> a taxa efetiva.</li>
-      <li>Com <b>uma</b> capitalização por ano, nominal e efetiva anuais são <b>iguais</b>.</li></ul>
-      <p><b>Capitalização contínua:</b> juros a todo instante. <b>M = C × e<sup>i × n</sup></b>, com e ≈ 2,718.</p>
-      <p><b>Exemplo:</b> R$ 1.000 a 10% ao ano por 1 ano, com e<sup>0,1</sup> ≈ 1,1052: M ≈ <b>R$ 1.105,20</b>.</p>` }
+      <div class="ce-cx ce-az"><b>Mesma taxa nominal</b><b>Mais capitalizações, maior</b> a taxa efetiva.</div>
+      <div class="ce-cx ce-az"><b>🧮 Capitalização contínua: M = C × e<sup>i × n</sup></b>Juros a todo instante, com e ≈ 2,718. R$ 1.000 a 10% ao ano por 1 ano, com e<sup>0,1</sup> ≈ 1,1052: M ≈ <b>R$ 1.105,20</b>.</div>`,
+      av: ['Com <b>uma</b> capitalização por ano, nominal e efetiva anuais são <b>iguais</b>.', 'Com mais de uma, a <b>efetiva</b> é maior que a nominal.', 'Na contínua, o <b>e</b> substitui o (1 + i).'] }
   ],
   bizus: ['Proporcional: só divide ou multiplica.', 'Equivalente: do menor para o maior, eleve; do maior para o menor, tire a raiz.', 'Unidades diferentes na mesma frase? É nominal.', 'Nominal: primeiro divide, depois eleva.', 'Capitaliza mais vezes, rende mais.'],
   jogos: [

@@ -2,44 +2,30 @@
 centralAdd({
   id: 'mf-vpl', revisado: '2026-12-26',
   fontes: 'Critérios consagrados de análise de investimentos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🧭 A ideia: vale a pena?', ini: 'você põe dinheiro hoje e recebe depois. Para saber se compensa, traga tudo para hoje e compare.', h: `
-      <p><b>Taxa mínima de atratividade (TMA):</b> o menor rendimento que o investidor aceita. É com ela que se trazem os valores para hoje.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Pergunta que responde</th></tr></thead><tbody>
-      <tr><td><b>VPL</b></td><td>Quanto <b>dinheiro</b> ganho, em valor de hoje?</td></tr>
-      <tr><td><b>TIR</b></td><td>Qual a <b>taxa</b> de rendimento do projeto?</td></tr>
-      <tr><td><b>Payback</b></td><td>Em quanto <b>tempo</b> recupero o dinheiro?</td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>Taxa mínima de atratividade (TMA)</b>O menor rendimento que o investidor aceita. É com ela que se trazem os valores para hoje.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>VPL</b>Quanto <b>dinheiro</b> ganho, em valor de hoje?</div><div class="ce-az"><b>TIR</b>Qual a <b>taxa</b> de rendimento do projeto?</div><div class="ce-am"><b>Payback</b>Em quanto <b>tempo</b> recupero o dinheiro?</div></div>`,
+      av: ['VPL é em <b>reais</b>. TIR é em <b>%</b>. Payback é em <b>tempo</b>.', 'A TMA é escolhida pelo <b>investidor</b>. A TIR sai do <b>projeto</b>.', 'Payback <b>não mede</b> o ganho.'] },
     { t: '💰 VPL: valor presente líquido', ini: 'some o que vai entrar, em valores de hoje, e tire o que você investiu.', h: `
-      <p><b>VPL = entradas trazidas para hoje − investimento</b></p>
-      <p><b>Exemplo:</b> investe R$ 10.000 e recebe R$ 5.500 em 1 ano e R$ 7.260 em 2 anos. TMA de 10%.</p>
-      <p>5.500 ÷ 1,10 + 7.260 ÷ 1,21 = 5.000 + 6.000 = 11.000. VPL = <b>R$ 1.000</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>VPL</th><th>Decisão</th></tr></thead><tbody>
-      <tr><td><b>Positivo</b></td><td>Aceitar: rende <b>mais</b> que a TMA</td></tr>
-      <tr><td><b>Zero</b></td><td>Tanto faz: rende <b>exatamente</b> a TMA</td></tr>
-      <tr><td><b>Negativo</b></td><td>Rejeitar: rende <b>menos</b> que a TMA</td></tr></tbody></table></div>
-      <p>No projeto comum, quanto <b>maior a taxa</b>, <b>menor o VPL</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 VPL = entradas trazidas para hoje − investimento</b>Investe R$ 10.000 e recebe R$ 5.500 em 1 ano e R$ 7.260 em 2 anos. TMA de 10%. 5.500 ÷ 1,10 + 7.260 ÷ 1,21 = 5.000 + 6.000 = 11.000. VPL = <b>R$ 1.000</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Positivo</b>Aceitar: rende <b>mais</b> que a TMA</div><div><b>Zero</b>Tanto faz: rende <b>exatamente</b> a TMA</div><div class="ce-vm"><b>Negativo</b>Rejeitar: rende <b>menos</b> que a TMA</div></div>`,
+      av: ['VPL <b>zero</b> não é prejuízo: rende a TMA.', 'No projeto comum, quanto <b>maior a taxa</b>, <b>menor o VPL</b>.', 'Não some 5.500 + 7.260 direto: traga <b>cada um</b> para hoje.'] },
     { t: '🎯 TIR: taxa interna de retorno', ini: 'é a taxa que faz o projeto empatar: o que entra vale, hoje, o mesmo que o que saiu.', h: `
-      <p><b>TIR</b> = a taxa que torna o <b>VPL igual a zero</b>.</p>
-      <p><b>Exemplo:</b> investe R$ 10.000 e recebe só R$ 14.400, em 2 anos. 14.400 ÷ 10.000 = 1,44 = 1,20². TIR: <b>20% ao ano</b>.</p>
-      <ul><li><b>TIR > TMA:</b> aceitar.</li><li><b>TIR < TMA:</b> rejeitar.</li></ul>
-      <p><b>Na prova:</b> com várias entradas, <b>teste as alternativas</b>. A certa zera o VPL.</p>
-      <p><b>Cuidado:</b> se o sinal do fluxo muda <b>mais de uma vez</b> (sai, entra, sai), pode haver <b>mais de uma TIR</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 TIR: a taxa que torna o VPL igual a zero</b>Investe R$ 10.000 e recebe só R$ 14.400, em 2 anos. 14.400 ÷ 10.000 = 1,44 = 1,20². TIR: <b>20% ao ano</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>TIR maior que a TMA</b><b>Aceitar</b></div><div class="ce-vm"><b>TIR menor que a TMA</b><b>Rejeitar</b></div></div>`,
+      av: ['Com várias entradas, <b>teste as alternativas</b>: a certa zera o VPL.', 'Se o sinal do fluxo muda <b>mais de uma vez</b>, pode haver <b>mais de uma TIR</b>.', '44% em 2 anos não são 22% ao ano: tire a <b>raiz</b>.'] },
     { t: '⏳ Payback', ini: 'vá somando o que entra, até recuperar o que gastou. O tempo que levou é o payback.', h: `
-      <p><b>Exemplo:</b> investe R$ 30.000 e recebe R$ 12.000, R$ 10.000 e R$ 16.000. Após 2 anos, voltaram 22.000. Faltam 8.000 dos 16.000 do 3º ano: <b>2,5 anos</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Payback</th><th>Usa</th></tr></thead><tbody>
-      <tr><td><b>Simples</b></td><td>Valores <b>sem</b> desconto</td></tr>
-      <tr><td><b>Descontado</b></td><td>Valores <b>trazidos para hoje</b></td></tr></tbody></table></div>
-      <p>O <b>descontado</b> demora <b>mais</b>, pois as entradas valem menos hoje.</p>
-      <p><b>Limite:</b> o payback <b>ignora</b> o que entra <b>depois</b> da recuperação.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Investe R$ 30.000 e recebe R$ 12.000, R$ 10.000 e R$ 16.000. Após 2 anos, voltaram 22.000. Faltam 8.000 dos 16.000 do 3º ano: <b>2,5 anos</b>.</div>
+      <div class="ce-cp"><div><b>Simples</b>Valores <b>sem</b> desconto</div><div class="ce-am"><b>Descontado</b>Valores <b>trazidos para hoje</b></div></div>`,
+      av: ['O <b>descontado</b> demora <b>mais</b>, pois as entradas valem menos hoje.', 'O payback <b>ignora</b> o que entra <b>depois</b> da recuperação.', 'Payback menor <b>não garante</b> VPL maior.'] },
     { t: '⚖️ Escolher entre projetos', ini: 'se só dá para fazer um, escolha o que deixa mais dinheiro, e não o que tem a maior porcentagem.', h: `
-      <ul><li><b>Independentes</b>, sem limite de dinheiro: aceite <b>todos</b> os de VPL positivo.</li>
-      <li><b>Excludentes</b> (só cabe um): escolha o de <b>maior VPL</b>.</li></ul>
-      <p><b>VPL e TIR podem discordar.</b> TMA de 10%, tudo recebido em 1 ano:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Projeto</th><th>Investe</th><th>Recebe</th><th>TIR</th><th>VPL</th></tr></thead><tbody>
-      <tr><td>P</td><td>2.000</td><td>2.640</td><td><b>32%</b></td><td>400</td></tr>
-      <tr><td>G</td><td>20.000</td><td>24.200</td><td>21%</td><td><b>2.000</b></td></tr></tbody></table></div>
-      <p>Só cabe um? Fique com o <b>G</b>.</p>
-      <p><b>Índice de lucratividade</b> = entradas trazidas para hoje ÷ investimento. <b>Maior que 1</b>: aceitar.</p>` }
+      <div class="ce-cp"><div class="ce-vd"><b>Independentes, sem limite de dinheiro</b>Aceite <b>todos</b> os de VPL positivo</div><div class="ce-am"><b>Excludentes (só cabe um)</b>Escolha o de <b>maior VPL</b></div></div>
+      <h4>🧮 VPL e TIR podem discordar. TMA de 10%, tudo recebido em 1 ano:</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Projeto</th><th>Investe</th><th>Recebe</th><th>TIR</th><th>VPL</th></tr></thead><tbody><tr><td>P</td><td>2.000</td><td>2.640</td><td><b>32%</b></td><td>400</td></tr><tr><td>G</td><td>20.000</td><td>24.200</td><td>21%</td><td><b>2.000</b></td></tr></tbody></table></div>
+      <p><b>Índice de lucratividade</b> = entradas trazidas para hoje ÷ investimento. <b>Maior que 1</b>: aceitar.</p>`,
+      av: ['Só cabe um? Fique com o <b>G</b>: maior VPL, mesmo com TIR menor.', '<b>TIR maior</b> não decide entre excludentes.', 'Índice <b>maior que 1</b> equivale a VPL positivo.'] }
   ],
   bizus: ['VPL é dinheiro, TIR é taxa, payback é tempo.', 'VPL zero não é ganho zero: é empate com a TMA.', 'TIR é a taxa que zera o VPL.', 'Payback não olha o que vem depois.', 'Só cabe um? Maior VPL.'],
   jogos: [

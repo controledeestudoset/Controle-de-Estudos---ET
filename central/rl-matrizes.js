@@ -2,46 +2,31 @@
 centralAdd({
   id: 'rl-matrizes', revisado: '2026-12-27',
   fontes: 'Regras consagradas de matrizes, determinantes, geometria e trigonometria; problemas próprios',
+  novo: 1,
   resumo: [
     { t: '🔢 Matrizes', ini: 'matriz é uma tabela de números. Primeiro se contam as linhas, depois as colunas.', h: `
       <p><b>2 × 3</b> quer dizer 2 <b>linhas</b> e 3 <b>colunas</b>.</p>
-      <p><b>Multiplicar:</b> só dá se as <b>colunas da primeira</b> forem iguais às <b>linhas da segunda</b>.</p>
-      <p><b>Tamanho do resultado:</b> 2 × <b>3</b> com <b>3</b> × 5 dá <b>2 × 5</b>.</p>
-      <p><b>Como se faz:</b> linha vezes coluna. Linha (1, 2) com coluna (5, 6): 1 × 5 + 2 × 6 = <b>17</b>.</p>
-      <ul><li><b>A ordem importa:</b> A × B pode ser diferente de B × A.</li><li><b>Transposta:</b> as linhas viram colunas.</li></ul>` },
+      <div class="ce-cx ce-am"><b>Multiplicar</b>Só dá se as <b>colunas da primeira</b> forem iguais às <b>linhas da segunda</b>. 2 × <b>3</b> com <b>3</b> × 5 dá <b>2 × 5</b>.</div>
+      <div class="ce-cx ce-az"><b>🧮 Linha vezes coluna</b>Linha (1, 2) com coluna (5, 6): 1 × 5 + 2 × 6 = <b>17</b>.</div>`,
+      av: ['<b>A ordem importa</b>: A × B pode ser diferente de B × A.', 'O tamanho do resultado são os números das <b>pontas</b>.', '<b>Transposta</b>: as linhas viram colunas.'] },
     { t: '🧮 Determinante', ini: 'é um número que se tira de uma matriz quadrada, com tantas linhas quantas colunas.', h: `
       <p><b>2 × 2:</b> multiplique em <b>cruz</b> e subtraia.</p>
-      <div class="ce-tw"><table class="tbl"><tbody>
-      <tr><td><b>5</b></td><td>3</td></tr>
-      <tr><td>2</td><td><b>4</b></td></tr></tbody></table></div>
-      <p>5 × 4 − 3 × 2 = 20 − 6 = <b>14</b>.</p>
-      <p><b>Dá zero quando:</b></p>
-      <ul><li>há uma linha ou coluna só de <b>zeros</b>;</li><li>há duas linhas ou colunas <b>iguais</b> ou <b>proporcionais</b>.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><tbody><tr><td><b>5</b></td><td>3</td></tr><tr><td>2</td><td><b>4</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Conta</b>5 × 4 − 3 × 2 = 20 − 6 = <b>14</b>.</div>
+      <div class="ce-cx ce-vm"><b>Dá zero quando</b><ul><li>Há uma linha ou coluna só de <b>zeros</b></li><li>Há duas linhas ou colunas <b>iguais</b> ou <b>proporcionais</b></li></ul></div>`,
+      av: ['Começa pela diagonal <b>principal</b>: a do 5 e do 4.', 'É <b>subtração</b>, e não soma.', 'Linhas <b>proporcionais</b>, como (1, 2) e (3, 6), dão zero.'] },
     { t: '🟦 Áreas', ini: 'área é o espaço que a figura ocupa no plano. Perímetro é a volta completa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Figura</th><th>Área</th></tr></thead><tbody>
-      <tr><td><b>Retângulo</b></td><td>base × altura</td></tr>
-      <tr><td><b>Triângulo</b></td><td>base × altura <b>÷ 2</b></td></tr>
-      <tr><td><b>Trapézio</b></td><td>soma das bases × altura <b>÷ 2</b></td></tr>
-      <tr><td><b>Quadrado</b>, pela diagonal</td><td>diagonal² <b>÷ 2</b></td></tr>
-      <tr><td><b>Círculo</b></td><td>π × raio²</td></tr></tbody></table></div>
-      <p><b>Volta do círculo:</b> 2 × π × raio.</p>
-      <p><b>Dobrou os lados?</b> A área fica <b>4 vezes</b> maior.</p>
-      <p><b>Moldura ou calçada:</b> área de fora − área de dentro.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Figura</th><th>Área</th></tr></thead><tbody><tr><td><b>Retângulo</b></td><td>base × altura</td></tr><tr><td><b>Triângulo</b></td><td>base × altura <b>÷ 2</b></td></tr><tr><td><b>Trapézio</b></td><td>soma das bases × altura <b>÷ 2</b></td></tr><tr><td><b>Quadrado</b>, pela diagonal</td><td>diagonal² <b>÷ 2</b></td></tr><tr><td><b>Círculo</b></td><td>π × raio²</td></tr></tbody></table></div>
+      <p><b>Volta do círculo:</b> 2 × π × raio.</p>`,
+      av: ['Dobrou os lados? A área fica <b>4 vezes</b> maior.', 'No círculo, use o <b>raio</b>. Deram o diâmetro? Divida por 2.', 'Moldura ou calçada: área de <b>fora</b> − área de <b>dentro</b>.'] },
     { t: '📦 Volumes', ini: 'volume é o espaço que cabe dentro do objeto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sólido</th><th>Volume</th></tr></thead><tbody>
-      <tr><td><b>Caixa</b></td><td>comprimento × largura × altura</td></tr>
-      <tr><td><b>Cubo</b></td><td>aresta³</td></tr>
-      <tr><td><b>Cilindro</b></td><td>π × raio² × altura</td></tr>
-      <tr><td><b>Cone e pirâmide</b></td><td>área da base × altura <b>÷ 3</b></td></tr></tbody></table></div>
-      <p><b>Dobrou todas as medidas?</b> O volume fica <b>8 vezes</b> maior.</p>
-      <p><b>Lembre:</b> 1 m³ = 1.000 litros.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sólido</th><th>Volume</th></tr></thead><tbody><tr><td><b>Caixa</b></td><td>comprimento × largura × altura</td></tr><tr><td><b>Cubo</b></td><td>aresta³</td></tr><tr><td><b>Cilindro</b></td><td>π × raio² × altura</td></tr><tr><td><b>Cone e pirâmide</b></td><td>área da base × altura <b>÷ 3</b></td></tr></tbody></table></div>`,
+      av: ['Dobrou todas as medidas? O volume fica <b>8 vezes</b> maior.', '<b>Cone e pirâmide</b> dividem por <b>3</b>.', 'Pediu litros? 1 m³ = <b>1.000 litros</b>.'] },
     { t: '📐 Triângulo retângulo', ini: 'é o triângulo que tem um canto reto. O lado maior fica em frente a esse canto e se chama hipotenusa.', h: `
-      <p><b>Pitágoras:</b> hipotenusa² = cateto² + cateto². Ex.: 3² + 4² = 25 = <b>5²</b>.</p>
-      <p><b>Trios que caem muito:</b> 3-4-5, 5-12-13 e seus múltiplos.</p>
-      <ul><li><b>Seno</b> = cateto <b>oposto</b> ÷ hipotenusa</li><li><b>Cosseno</b> = cateto <b>adjacente</b> ÷ hipotenusa</li><li><b>Tangente</b> = <b>oposto</b> ÷ <b>adjacente</b></li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>30°</th><th>45°</th><th>60°</th></tr></thead><tbody>
-      <tr><td><b>Seno</b></td><td>1/2</td><td>√2/2</td><td>√3/2</td></tr>
-      <tr><td><b>Cosseno</b></td><td>√3/2</td><td>√2/2</td><td>1/2</td></tr></tbody></table></div>` }
+      <div class="ce-cx ce-az"><b>🧮 Pitágoras: hipotenusa² = cateto² + cateto²</b>3² + 4² = 25 = <b>5²</b>. Trios que caem muito: 3-4-5, 5-12-13 e seus múltiplos.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Seno</b>Cateto <b>oposto</b> ÷ hipotenusa</div><div class="ce-vd"><b>Cosseno</b>Cateto <b>adjacente</b> ÷ hipotenusa</div><div class="ce-am"><b>Tangente</b><b>Oposto</b> ÷ <b>adjacente</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>30°</th><th>45°</th><th>60°</th></tr></thead><tbody><tr><td><b>Seno</b></td><td>1/2</td><td>√2/2</td><td>√3/2</td></tr><tr><td><b>Cosseno</b></td><td>√3/2</td><td>√2/2</td><td>1/2</td></tr></tbody></table></div>`,
+      av: ['<b>Hipotenusa</b> é o lado maior, em frente ao ângulo reto.', 'Seno de 30° é <b>1/2</b>. Cosseno de 60°, também.', 'Procurou um <b>cateto</b>? Subtraia os quadrados.'] }
   ],
   bizus: ['Linha vezes coluna.', 'Cruz e menos.', 'Triângulo é metade do retângulo.', 'Dobrou tudo: área 4, volume 8.', 'Seno é oposto sobre hipotenusa.'],
   jogos: [

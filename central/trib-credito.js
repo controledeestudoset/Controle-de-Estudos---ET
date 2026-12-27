@@ -4,39 +4,32 @@ const CTN = 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm';
 centralAdd({
   id: 'trib-credito', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CTN, arts. 139 a 150 e 173, já com a LC 236/2026',
+  novo: 1,
   resumo: [
     { t: '🔗 Da obrigação ao crédito', ini: 'quando você compra um carro, nasce o dever de pagar IPVA. Só que o Estado precisa calcular e dizer quanto é. Quando faz isso, nasce o crédito, que é a dívida pronta para cobrar.', h: `
-      <p><b>Caminho:</b> lei → fato gerador → <b>obrigação</b> → lançamento → <b>crédito</b>.</p>
-      <ul><li>O crédito <b>decorre da obrigação principal</b> e tem a <b>mesma natureza</b> dela.</li>
-      <li>Se algo atinge o <b>crédito</b>, a <b>obrigação não é afetada</b>. Lançamento anulado por erro de forma, por exemplo, pode ser refeito dentro do prazo.</li>
-      <li>O crédito constituído só se modifica, se extingue, é suspenso ou excluído nos <b>casos do CTN</b>.</li></ul>` },
+      <div class="ce-fx"><div><b>Lei</b></div><div><b>Fato gerador</b></div><div class="ce-az"><b>Obrigação</b></div><div><b>Lançamento</b></div><div class="ce-vd"><b>Crédito</b></div></div>
+      <ul><li>O crédito <b>decorre da obrigação principal</b> e tem a <b>mesma natureza</b> dela.</li><li>O crédito constituído só se modifica, se extingue, é suspenso ou excluído nos <b>casos do CTN</b>.</li></ul>
+      <div class="ce-cx ce-am"><b>Atingiu o crédito?</b>A <b>obrigação não é afetada</b>. Lançamento anulado por erro de forma, por exemplo, pode ser refeito dentro do prazo.</div>`,
+      av: ['A obrigação nasce no <b>fato gerador</b>. O crédito, no <b>lançamento</b>.', 'Anular o lançamento <b>não apaga</b> a obrigação.', 'O crédito vem da obrigação <b>principal</b>, e não da acessória.'] },
     { t: '🖊️ O que é o lançamento', ini: 'lançar é a autoridade fazer a conta oficial: o que aconteceu, quanto é, quem paga e se há multa.', h: `
       <p>Compete <b>privativamente à autoridade administrativa</b>. É um <b>procedimento</b> para:</p>
-      <ol><li>verificar o <b>fato gerador</b>;</li><li>determinar a <b>matéria tributável</b>;</li><li><b>calcular</b> o tributo;</li><li>identificar o <b>sujeito passivo</b>;</li><li>propor a <b>penalidade</b>, se for o caso.</li></ol>
-      <p>É atividade <b>vinculada e obrigatória</b>: a autoridade não escolhe se lança.</p>
-      <p><b>Exceção na jurisprudência:</b> a declaração em que o contribuinte reconhece o débito já constitui o crédito, sem outra providência do Fisco (<b>Súmula 436 do STJ</b>).</p>` },
+      <div class="ce-pa"><div>Verificar o <b>fato gerador</b></div><div>Determinar a <b>matéria tributável</b></div><div><b>Calcular</b> o tributo</div><div>Identificar o <b>sujeito passivo</b></div><div>Propor a <b>penalidade</b>, se for o caso</div></div>
+      <div class="ce-cx ce-vm"><b>Vinculada e obrigatória</b>A autoridade não escolhe se lança.</div>`,
+      av: ['Exceção na jurisprudência: a <b>declaração</b> do contribuinte que reconhece o débito já constitui o crédito (<b>Súmula 436 do STJ</b>).', 'O lançamento é <b>privativo</b> da autoridade administrativa, e não do juiz.', 'A autoridade <b>propõe</b> a penalidade, quando for o caso.'] },
     { t: '📅 Qual lei se aplica', ini: 'vale a lei do dia em que o fato aconteceu, mesmo que ela já tenha mudado quando o Fisco for lançar.', h: `
-      <ul><li><b>Regra:</b> lei vigente na data do <b>fato gerador</b>, ainda que depois modificada ou revogada.</li>
-      <li><b>Lei nova se aplica</b> quando cria critérios de <b>apuração ou fiscalização</b>, amplia poderes de investigação ou dá mais <b>garantias</b> ao crédito.</li>
-      <li><b>Limite:</b> garantia nova não serve para atribuir responsabilidade a <b>terceiros</b>.</li>
-      <li><b>Moeda estrangeira:</b> câmbio do dia do <b>fato gerador</b>, salvo lei em contrário.</li></ul>
-      <p><b>Mudou a interpretação do Fisco?</b> O novo critério jurídico só vale, para o mesmo contribuinte, em <b>fatos geradores posteriores</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Regra</b>Lei vigente na data do <b>fato gerador</b>, ainda que depois modificada ou revogada.</div>
+      <div class="ce-cx ce-vd"><b>A lei nova se aplica quando</b><ul><li>Cria critérios de <b>apuração ou fiscalização</b></li><li>Amplia poderes de investigação</li><li>Dá mais <b>garantias</b> ao crédito</li></ul></div>
+      <p><b>Moeda estrangeira:</b> câmbio do dia do <b>fato gerador</b>, salvo lei em contrário.</p>
+      <p><b>Mudou a interpretação do Fisco?</b> O novo critério jurídico só vale, para o mesmo contribuinte, em <b>fatos geradores posteriores</b>.</p>`,
+      av: ['Garantia nova <b>não</b> serve para atribuir responsabilidade a <b>terceiros</b>.', 'O câmbio é do <b>fato gerador</b>, e não do lançamento.', 'Critério jurídico novo <b>não</b> alcança o passado do mesmo contribuinte.'] },
     { t: '🧮 Modalidades de lançamento', ini: 'a diferença é quanto o contribuinte participa: em um, o Fisco faz tudo; em outro, os dois; no último, o contribuinte calcula e paga, e o Fisco confere depois.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Modalidade</th><th>Quem faz</th><th>Exemplos</th></tr></thead><tbody>
-      <tr><td><b>De ofício</b></td><td>O Fisco</td><td>IPVA, IPTU, auto de infração</td></tr>
-      <tr><td><b>Por declaração</b></td><td>Contribuinte informa; Fisco calcula</td><td>ITBI e ITCMD, em muitos entes</td></tr>
-      <tr><td><b>Por homologação</b></td><td>Contribuinte calcula e paga antes</td><td>ICMS, IPI, IR</td></tr></tbody></table></div>
-      <ul><li><b>Arbitramento</b> (art. 148) <b>não é</b> modalidade: é técnica para achar a base quando os documentos faltam ou não merecem fé.</li>
-      <li><b>Retificar a declaração</b> para reduzir tributo: só com <b>prova do erro</b> e <b>antes da notificação</b>.</li>
-      <li><b>Qualquer tributo</b> pode acabar em lançamento de ofício, nos casos do art. 149.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Modalidade</th><th>Quem faz</th><th>Exemplos</th></tr></thead><tbody><tr><td><b>De ofício</b></td><td>O Fisco</td><td>IPVA, IPTU, auto de infração</td></tr><tr><td><b>Por declaração</b></td><td>Contribuinte informa; Fisco calcula</td><td>ITBI e ITCMD, em muitos entes</td></tr><tr><td><b>Por homologação</b></td><td>Contribuinte calcula e paga antes</td><td>ICMS, IPI, IR</td></tr></tbody></table></div>`,
+      av: ['<b>Arbitramento</b> (art. 148) <b>não é</b> modalidade: é técnica para achar a base quando os documentos faltam ou não merecem fé.', '<b>Retificar a declaração</b> para reduzir tributo: só com <b>prova do erro</b> e <b>antes da notificação</b>.', 'Qualquer tributo pode acabar em lançamento <b>de ofício</b>, nos casos do art. 149.'] },
     { t: '⏳ Alteração e prazos', ini: 'depois que o contribuinte é avisado, o lançamento só muda em três situações. E o Fisco tem cinco anos para lançar; o que muda é o dia em que a conta começa.', h: `
       <p><b>Depois da notificação, só muda por:</b> impugnação do sujeito passivo, recurso de ofício ou iniciativa de ofício nos casos do <b>art. 149</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Os 5 anos começam</th></tr></thead><tbody>
-      <tr><td>Regra geral</td><td><b>1º dia do exercício seguinte</b></td></tr>
-      <tr><td>Homologação <b>com pagamento</b>, ainda que parcial</td><td><b>Fato gerador</b></td></tr>
-      <tr><td>Dolo, fraude ou simulação</td><td><b>1º dia do exercício seguinte</b></td></tr>
-      <tr><td>Anulado por <b>vício formal</b></td><td><b>Decisão definitiva</b></td></tr></tbody></table></div>
-      <p><b>Novidade:</b> as linhas do pagamento parcial e do dolo já vinham da jurisprudência. A <b>LC 236/2026</b> as colocou no texto do CTN (art. 150, §§ 5º e 6º).</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Os 5 anos começam</th></tr></thead><tbody><tr><td>Regra geral</td><td><b>1º dia do exercício seguinte</b></td></tr><tr><td>Homologação <b>com pagamento</b>, ainda que parcial</td><td><b>Fato gerador</b></td></tr><tr><td>Dolo, fraude ou simulação</td><td><b>1º dia do exercício seguinte</b></td></tr><tr><td>Anulado por <b>vício formal</b></td><td><b>Decisão definitiva</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🆕 LC 236/2026</b>As linhas do pagamento parcial e do dolo já vinham da jurisprudência. Agora estão no texto do CTN (art. 150, §§ 5º e 6º).</div>`,
+      av: ['Houve <b>algum</b> pagamento? Conta do <b>fato gerador</b>. Não houve? Vai para o <b>ano seguinte</b>.', '<b>Dolo, fraude ou simulação</b> tira o contribuinte da regra do fato gerador.', 'Vício <b>formal</b> reabre o prazo a partir da <b>decisão definitiva</b>.'] }
   ],
   bizus: ['O crédito cai, a obrigação fica.', 'Lançar não é escolha: é vinculado e obrigatório.', 'O lançamento olha para trás: vale a lei do fato gerador.', 'Ofício: o Fisco faz. Declaração: os dois. Homologação: você paga, ele confere.', 'Pagou algo sem fraude? Conta do fato. Senão, 1º de janeiro seguinte.'],
   jogos: [

@@ -6,45 +6,32 @@ const J = 'https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.js
 centralAdd({
   id: 'trib-uniao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, art. 153, ADCT, arts. 126 e 126-A, e CTN, arts. 19, 29, 43, 46 e 63, conferidos no Planalto; Tema 174 do STJ, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🎛️ Os que regulam a economia', ini: 'quatro impostos servem também para frear ou estimular o mercado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imposto</th><th>Sobre o quê</th></tr></thead><tbody>
-      <tr><td><b>II</b></td><td>Produto que <b>entra</b> no país</td></tr>
-      <tr><td><b>IE</b></td><td>Produto que <b>sai</b> do país</td></tr>
-      <tr><td><b>IPI</b></td><td>Produto <b>industria&shy;lizado</b></td></tr>
-      <tr><td><b>IOF</b></td><td>Crédito, câmbio, seguro e títulos</td></tr></tbody></table></div>
-      <p><b>Regra especial:</b> o <b>Poder Executivo</b> pode mudar a <b>alíquota</b> desses quatro, dentro dos limites da <b>lei</b>.</p>
-      <p><b>Ouro:</b> quando é ativo financeiro, paga <b>só IOF</b>. Como joia, segue as regras de mercadoria.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imposto</th><th>Sobre o quê</th></tr></thead><tbody><tr><td><b>II</b></td><td>Produto que <b>entra</b> no país</td></tr><tr><td><b>IE</b></td><td>Produto que <b>sai</b> do país</td></tr><tr><td><b>IPI</b></td><td>Produto <b>industria&shy;lizado</b></td></tr><tr><td><b>IOF</b></td><td>Crédito, câmbio, seguro e títulos</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Regra especial</b>O <b>Poder Executivo</b> pode mudar a <b>alíquota</b> desses quatro, dentro dos limites da <b>lei</b>.</div>`,
+      av: ['<b>Ouro</b> como ativo financeiro paga <b>só IOF</b>. Como joia, segue as regras de mercadoria.', 'O Executivo muda <b>alíquota</b>, e não base de cálculo.', 'A mudança respeita os <b>limites da lei</b>: não é livre.'] },
     { t: '💰 Imposto de renda', ini: 'alcança o que aumenta o patrimônio da pessoa.', h: `
-      <p><b>Nasce</b> quando a pessoa <b>adquire a disponibilidade</b> da renda. O nome dado ao rendimento não importa.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Genera&shy;lidade</b></td><td>Todas as <b>pessoas</b></td></tr>
-      <tr><td><b>Universa&shy;lidade</b></td><td>Todas as <b>rendas</b></td></tr>
-      <tr><td><b>Progressi&shy;vidade</b></td><td>Maior renda, maior <b>alíquota</b></td></tr></tbody></table></div>
-      <p><b>A fonte pagadora</b> pode ser responsável por reter e recolher o imposto.</p>
-      <p><b>Mudar a alíquota</b> do IR exige <b>lei</b>. Decreto não basta.</p>` },
+      <div class="ce-cx ce-az"><b>Nasce quando</b>A pessoa <b>adquire a disponibilidade</b> da renda. O nome dado ao rendimento não importa.</div>
+      <div class="ce-cp"><div><b>Generalidade</b>Todas as <b>pessoas</b></div><div><b>Universalidade</b>Todas as <b>rendas</b></div><div><b>Progressividade</b>Maior renda, maior <b>alíquota</b></div></div>
+      <p><b>A fonte pagadora</b> pode ser responsável por reter e recolher o imposto.</p>`,
+      av: ['<b>Generalidade</b> é de pessoas; <b>universalidade</b>, de rendas. A banca inverte.', 'Mudar a alíquota do IR exige <b>lei</b>. Decreto não basta.', 'Basta a <b>disponibilidade</b>: não importa como o rendimento se chama.'] },
     { t: '🏭 IPI', ini: 'recai sobre o produto que passou por industrialização.', h: `
-      <p><b>Nasce</b> em três momentos:</p>
-      <ul><li>na <b>saída</b> do estabelecimento;</li><li>no <b>desembaraço</b> do produto importado;</li><li>na <b>arrematação</b> em leilão.</li></ul>
-      <p><b>É obrigatório que ele seja:</b></p>
-      <ul><li><b>seletivo:</b> quanto mais essencial o produto, menor o peso;</li><li><b>não cumulativo:</b> desconta-se o que foi cobrado antes.</li></ul>
-      <p><b>Exportação:</b> não paga IPI.</p>
-      <p><b>A partir de 2027</b>, as alíquotas vão a <b>zero</b>. Ficam fora os produtos com incentivo na <b>Zona Franca de Manaus</b> e, até o Imposto Seletivo ser cobrado, os produtos nocivos.</p>` },
+      <h4>Nasce em três momentos</h4>
+      <ul><li>Na <b>saída</b> do estabelecimento.</li><li>No <b>desembaraço</b> do produto importado.</li><li>Na <b>arrematação</b> em leilão.</li></ul>
+      <div class="ce-cp"><div class="ce-az"><b>Seletivo</b>Quanto mais essencial o produto, menor o peso</div><div class="ce-az"><b>Não cumulativo</b>Desconta-se o que foi cobrado antes</div></div>
+      <div class="ce-cx ce-am"><b>🆕 A partir de 2027</b>As alíquotas vão a <b>zero</b>. Ficam fora os produtos com incentivo na <b>Zona Franca de Manaus</b> e, até o Imposto Seletivo ser cobrado, os produtos nocivos.</div>`,
+      av: ['No IPI, a seletividade é <b>obrigatória</b>.', '<b>Exportação</b> não paga IPI.', 'As alíquotas vão a zero, mas o imposto <b>não acaba</b> para todos os produtos.'] },
     { t: '🌾 ITR', ini: 'é o imposto sobre a terra rural.', h: `
       <p><b>Incide</b> sobre a propriedade, o domínio útil ou a <b>posse</b> de imóvel <b>fora da zona urbana</b>.</p>
-      <p><b>É progressivo</b> para desestimular a terra <b>improdutiva</b>.</p>
-      <p><b>Não paga:</b> a <b>pequena gleba</b> explorada pelo dono que não tem outro imóvel.</p>
-      <p><b>Município pode fiscalizar e cobrar</b>, se quiser, sem reduzir o imposto. O ITR continua <b>federal</b>.</p>
-      <p><b>Imóvel na cidade, usado para plantio?</b> Provado o uso rural, paga <b>ITR</b>, e não IPTU. É a posição do STJ.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>É progressivo</b>Para desestimular a terra <b>improdutiva</b></div><div class="ce-vd"><b>Não paga</b>A <b>pequena gleba</b> explorada pelo dono que não tem outro imóvel</div></div>
+      <div class="ce-cx ce-az"><b>Município pode fiscalizar e cobrar</b>Se quiser, sem reduzir o imposto. O ITR continua <b>federal</b>.</div>`,
+      av: ['Imóvel na cidade com <b>uso rural</b> provado paga <b>ITR</b>, e não IPTU. É a posição do STJ.', 'O Município que cobra <b>não pode</b> reduzir o imposto.', 'Cobrar não transfere a <b>competência</b>.'] },
     { t: '🚬 Imposto Seletivo', ini: 'é novo e mira o que faz mal à saúde ou ao meio ambiente.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Incide</b></td><td><b>Uma única vez</b></td></tr>
-      <tr><td><b>Não incide</b></td><td><b>Exporta&shy;ção</b>, energia elétrica e telecomu&shy;nicações</td></tr>
-      <tr><td><b>Quais bens</b></td><td>Lei <b>comple&shy;mentar</b></td></tr>
-      <tr><td><b>Alíquotas</b></td><td>Lei <b>ordinária</b></td></tr>
-      <tr><td><b>Extração</b></td><td>Até <b>1%</b> do valor de mercado</td></tr></tbody></table></div>
-      <p><b>Por fora:</b> ele não entra na própria base. Mas <b>entra</b> na base do ICMS, do ISS, do IBS e da CBS.</p>
-      <p><b>Cuidado com o nome:</b> IPI <b>seletivo</b> é uma característica. Imposto Seletivo é <b>outro imposto</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody><tr><td><b>Incide</b></td><td><b>Uma única vez</b></td></tr><tr><td><b>Não incide</b></td><td><b>Exporta&shy;ção</b>, energia elétrica e telecomu&shy;nicações</td></tr><tr><td><b>Quais bens</b></td><td>Lei <b>comple&shy;mentar</b></td></tr><tr><td><b>Alíquotas</b></td><td>Lei <b>ordinária</b></td></tr><tr><td><b>Extração</b></td><td>Até <b>1%</b> do valor de mercado</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Fica fora</b>Da <b>própria</b> base</div><div class="ce-vm"><b>Entra</b>Na base do ICMS, do ISS, do IBS e da CBS</div></div>`,
+      av: ['IPI <b>seletivo</b> é uma característica. <b>Imposto Seletivo</b> é outro imposto.', 'Os <b>bens</b> vêm por lei complementar; as <b>alíquotas</b>, por lei ordinária.', 'Não incide sobre <b>energia elétrica</b> e telecomunicações.'] }
   ],
   bizus: ['II, IE, IPI e IOF: o Executivo gira o botão da alíquota.', 'Generalidade são pessoas; universalidade são rendas.', 'IPI deve ser seletivo; é obrigação, não escolha.', 'ITR castiga a terra parada.', 'Seletivo cobra uma vez só e não vai na exportação.'],
   jogos: [

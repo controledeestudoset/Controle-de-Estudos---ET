@@ -4,9 +4,9 @@
    Usa as funções do index.html (S, save, render, esc, toast…) e guarda o progresso em S.central[<id do assunto>]:
      q: { idQuestao: { ok, n, e, t, d: dificuldade, g: { pegadinha: vezes } } }   c: { idCard: { i (intervalo em dias), d (próxima revisão), n, t, m: 1 = criado pela pessoa, x: 1 = removido } }   j: { idJogo: { ok (de primeira), n, t } } */
 const CENTRAL_DB = {};
-const CE = { mat: '', nv: null, nvFim: null, nvErro: '', sub: [], top: '', aba: 'resumo', erro: '', ses: null, jg: null, rl: null, filtro: 'todas' };
+const CE = { pn: '', ia: {}, mat: '', nv: null, nvFim: null, nvErro: '', sub: [], top: '', aba: 'resumo', erro: '', ses: null, jg: null, rl: null, filtro: 'todas' };
 const CE_BANCAS = ['Cebraspe', 'FGV', 'FCC'];
-const CE_LOTE_Q = 10, CE_LOTE_C = 20, CE_TETO_MS = 5 * 60000; /* pausa longa numa questão não vira hora de estudo */
+const CE_LOTE_C = 20, CE_TETO_MS = 5 * 60000; /* pausa longa numa questão não vira hora de estudo */
 
 function centralAdd(o) { CENTRAL_DB[o.id] = o; }
 function ceMeta(id) { for (const m of CENTRAL_INDICE) { const t = m.topicos.find(x => x.id === id); if (t) return Object.assign({ materia: m.nome }, t); } return null; }
@@ -52,7 +52,7 @@ function ceFontes(db, l) { return !l ? '' : `<div class="ce-fts"><b>📜 Fonte</
 
 /* ----- navegação ----- */
 function ceAbrir(id, aba) {
-  if (id) CE.mat = (ceMatDe(id) || {}).id || ''; CE.nv = null; CE.sub = []; CE.top = id; CE.aba = aba || 'resumo'; CE.ses = null; CE.jg = CE.rl = null; CE.erro = '';
+  if (id) CE.mat = (ceMatDe(id) || {}).id || ''; CE.nv = null; CE.pn = ''; CE.sub = []; CE.top = id; CE.aba = aba || 'resumo'; CE.ses = null; CE.jg = CE.rl = null; CE.erro = '';
   const t = ceMeta(id);
   if (id && !CENTRAL_DB[id] && t && t.v) {
     const s = document.createElement('script'); s.src = `central/${id}.js?v=${t.v}`;
@@ -72,18 +72,20 @@ function ceFiltro(f) { CE.filtro = f; render(); }
 
 /* ----- sessões ----- */
 function ceIniciar(tipo) {
-  const db = CENTRAL_DB[CE.top], p = ceVer(CE.top); let ids;
+  const db = CENTRAL_DB[CE.top], p = ceVer(CE.top); let ids, ant = [];
   if (tipo === 'q') {
     let l = ceLista(db).l; const st = q => p.q[q.id], nv = ceNivel(ceMatDe(CE.top).id), ds = q => Math.abs((q.d || 2) - nv);
     if (CE.filtro === 'novas') l = l.filter(q => !st(q)); else if (CE.filtro === 'erradas') l = l.filter(q => st(q) && !st(q).ok);
+    /* em "Todas", quem parou no meio continua só com as que faltam; com tudo respondido, recomeça */
+    const falta = l.filter(q => !st(q)); if (CE.filtro === 'todas' && falta.length && falta.length < l.length) { ant = l.filter(st).map(q => !!st(q).ok); l = falta; }
     const pr = q => !st(q) ? 0 : !st(q).ok ? 1 : 2; /* novas, depois erradas, depois as mais antigas; em cada grupo, primeiro as do nível da pessoa */
-    ids = l.slice().sort((a, b) => pr(a) - pr(b) || ds(a) - ds(b) || ((st(a) || {}).t || 0) - ((st(b) || {}).t || 0)).slice(0, CE_LOTE_Q).map(q => q.id);
+    ids = l.slice().sort((a, b) => pr(a) - pr(b) || ds(a) - ds(b) || ((st(a) || {}).t || 0) - ((st(b) || {}).t || 0)).map(q => q.id);
   } else {
     const h = todayISO();
     ids = db.cards.filter(c => p.c[c.id] && p.c[c.id].d <= h).slice(0, CE_LOTE_C).map(c => c.id);
   }
   if (!ids.length) { toast('Nada a estudar com esse filtro agora.'); return; }
-  CE.ses = { tipo, ids, i: 0, resp: null, sel: null, res: {}, virou: false, ok: 0, feitas: 0, ms: 0, t0: Date.now(), banca: ceBanca() };
+  CE.ses = { tipo, ids, ant, i: 0, resp: null, sel: null, res: {}, virou: false, ok: 0, feitas: 0, ms: 0, t0: Date.now(), banca: ceBanca() };
   render(); window.scrollTo(0, 0);
 }
 function ceTempo() { const s = CE.ses, n = Date.now(); s.ms += Math.min(n - s.t0, CE_TETO_MS); s.t0 = n; }
@@ -137,16 +139,22 @@ function ceBancaSel() {
 function ceBancaDica() { return ceCfg() === 'auto' && !(ceEditalOn() && S.pos.edital.banca) ? '<p class="hint">Sem banca definida no Pós-edital: mostrando todas. Você pode escolher uma acima ou informar a banca em Pós-edital › 1. Edital.</p>' : ''; }
 function pageCentral() {
   if (CE.nv) return ceNivTela();
+  if (CE.pn) return cePainel();
   const t = CE.top && ceMeta(CE.top), mt = ceMat(CE.mat); if (!t) return mt ? ceMateria(mt) : ceHub();
   const db = CENTRAL_DB[CE.top], topo = `<button type="button" class="btn-sec btn-sm" style="margin-bottom:10px" onclick="ceVoltar()">← ${esc(t.materia)}</button>`;
   if (!db) return `<div class="container">${topo}<div class="empty">${CE.erro ? `Não foi possível carregar este conteúdo. Verifique a internet.<br><br><button class="btn-primary" onclick="ceAbrir('${CE.top}')">Tentar de novo</button>` : 'Carregando conteúdo…'}</div></div>`;
   const abas = [['resumo', '📖 Resumo'], ['questoes', '📝 Questões'], ['cards', '🃏 Flashcards'], ['jogos', '⚡ Relâmpago']];
   const corpo = CE.ses ? ceSessao(db, t) : { resumo: ceResumo, cards: ceCards, jogos: ceJogos, questoes: ceQPainel }[CE.aba](db);
-  return `<div class="container">${topo}${head(esc(t.titulo), esc(t.materia) + ' · conteúdo revisado em ' + fmtDate(db.revisado), `<div class="ce-sels">${ceNivelSel(mt.id)}${ceBancaSel()}</div>`)}
+  return `<div class="container">${topo}${head(esc(t.titulo), esc(t.materia) + ' · conteúdo revisado em ' + fmtDate(db.revisado), ceBancaSel())}${CE.ses ? '' : ceNivelBar(mt.id, db)}
   <div class="ds-toolbar"><div class="ds-tabs">${abas.map(([k, l]) => `<button class="${k === CE.aba ? 'on' : ''}" onclick="ceAba('${k}')">${l}</button>`).join('')}</div></div>${corpo}</div>`;
 }
 /* ----- níveis: mudam a ordem das questões e a forma do resumo, sem esconder conteúdo. Guardados por matéria em S.central['niv-<id>'].j.nivel ----- */
-const CE_NIVEIS = [null, ['🌱', 'Iniciante', 'Explicação simples antes de cada bloco e questões fáceis primeiro'], ['📘', 'Intermediário', 'Resumo direto e questões médias primeiro'], ['🎯', 'Experiente', 'Bizu e lei seca à vista, resumo recolhido e questões difíceis primeiro']];
+/* ícone, nome, para quem é, o que muda no resumo, o que muda nas questões */
+const CE_NIVEIS = [null,
+  ['🌱', 'Iniciante', 'Para quem está vendo o assunto pela primeira vez.', 'Cada bloco começa com uma explicação em palavras simples.', 'As fáceis vêm primeiro.'],
+  ['📘', 'Intermediário', 'Para quem já estudou o assunto e quer fixar.', 'Vai direto ao resumo, sem a explicação inicial.', 'As médias vêm primeiro.'],
+  ['🎯', 'Experiente', 'Para quem já domina a base e está treinando para a prova.', 'O resumo vem com a lei seca aberta.', 'As difíceis vêm primeiro.']];
+function ceNivelTxt(v, db) { return `<b>${CE_NIVEIS[v][2]}</b><ul><li><b>Resumo:</b> ${v === 3 && db && db.novo ? 'Cada bloco traz também o que mais derruba na prova, com a lei seca aberta.' : CE_NIVEIS[v][3]}</li><li><b>Questões:</b> ${CE_NIVEIS[v][4]}</li></ul>`; }
 const CE_DIF = ['', 'Fácil', 'Média', 'Difícil'];
 /* resultado do nivelamento por assunto (r): 0 errou médio e fácil · 1 só acertou o fácil · 2 acertou o médio · 3 acertou médio e difícil */
 const CE_RES = [['Estudar do começo', 'bad'], ['Reforçar', 'warn'], ['Vai bem', 'hi'], ['Ponto forte', 'ok']];
@@ -171,11 +179,11 @@ function ceSobeCard(id) {
   if (s.pode) return `<div class="ce-sb ok"><p>🎉 <b>Você está pronto para o nível ${px}.</b> Acertou ${s.ok} das últimas ${s.n} questões do seu nível.</p><button type="button" class="btn-primary" onclick="ceSubir('${id}')">Subir para ${px} →</button></div>`;
   return `<div class="ce-sb"><p><b>Para subir ao ${px}:</b> acerte ${CE_SOBE.min} das últimas ${CE_SOBE.n} questões do seu nível, em pelo menos ${CE_SOBE.a} assuntos.</p><div class="sim-prog"><div style="width:${Math.min(100, Math.round(s.ok / CE_SOBE.min * 100))}%"></div></div><small class="mu">Respondidas: <b>${s.n}/${CE_SOBE.n}</b> · Acertos: <b>${s.ok}</b> · Assuntos: <b>${s.as}/${CE_SOBE.a}</b>${s.prontos < CE_SOBE.a ? ` · Só ${s.prontos === 1 ? '1 assunto está pronto' : s.prontos + ' assuntos estão prontos'}; a subida libera quando houver ${CE_SOBE.a}.` : s.n >= CE_SOBE.n && s.as < CE_SOBE.a ? ` · Suas últimas ${CE_SOBE.n} respostas vieram de ${s.as === 1 ? '1 assunto' : s.as + ' assuntos'}. Responda também questões de outro.` : ''}</small></div>`;
 }
-function ceNivelSel(m) { const n = ceNivel(m); return `<label class="ce-banca">Nível <select class="cell" onchange="ceSetNivel('${m}',this.value)">${[1, 2, 3].map(v => `<option value="${v}"${v === n ? ' selected' : ''}>${CE_NIVEIS[v][0]} ${CE_NIVEIS[v][1]}</option>`).join('')}</select></label>`; }
+function ceNivelBar(m, db) { const n = ceNivel(m); return `<div class="ce-nbar"><div class="ce-nbs" role="group" aria-label="Nível de estudo">${[1, 2, 3].map(v => `<button type="button" class="${v === n ? 'on' : ''}" aria-pressed="${v === n}" onclick="ceSetNivel('${m}',${v})"><span>${CE_NIVEIS[v][0]}</span>${CE_NIVEIS[v][1]}</button>`).join('')}</div><div class="ce-nbx" aria-live="polite">${ceNivelTxt(n, db)}</div></div>`; }
 
 function ceHub() {
   const venc = ceHoje(), meus = new Set(minhasMaterias().map(semAcento)), tem = m => m.topicos.some(t => t.v), mats = CENTRAL_INDICE.slice().sort((a, b) => tem(b) - tem(a) || meus.has(semAcento(b.nome)) - meus.has(semAcento(a.nome)));
-  return `<div class="container">${head('📚 Central de Estudos', 'Escolha a matéria, descubra seu nível e estude assunto por assunto.', ceBancaSel())}${ceBancaDica()}
+  return `<div class="container">${head('📚 Central de Estudos', 'Escolha a matéria, descubra seu nível e estude assunto por assunto.', ceBancaSel())}${ceHubAbas()}${ceBancaDica()}
   ${venc ? `<div class="av-bar"><span>🃏 <b>${venc} flashcard(s) para revisar hoje.</b></span></div>` : ''}
   <div class="sim-grid">${mats.map(m => {
     const pr = m.topicos.filter(t => t.v), nq = pr.reduce((a, t) => a + t.nq, 0), r = pr.reduce((a, t) => a + Object.keys(ceVer(t.id).q).length, 0), v = pr.reduce((a, t) => a + ceVencidos(t.id), 0), fez = ceNivFeito(m);
@@ -184,16 +192,16 @@ function ceHub() {
   <p class="hint" style="margin-top:18px">Novos assuntos entram aos poucos em todas as matérias.</p></div>`;
 }
 function tsISO(t) { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-function ceMatAbrir(id) { CE.mat = id; CE.top = ''; CE.ses = null; CE.nv = null; CE.nvFim = null; if (id && ceMat(id).niv) ceNivCarrega(id); render(); window.scrollTo(0, 0); }
+function ceMatAbrir(id) { CE.pn = ''; CE.mat = id; CE.top = ''; CE.ses = null; CE.nv = null; CE.nvFim = null; if (id && ceMat(id).niv) ceNivCarrega(id); render(); window.scrollTo(0, 0); }
 /* página da matéria: nivelamento, nível e assuntos por grupo */
 function ceMateria(m) {
-  const q = ceVer('niv-' + m.id).q, n = ceNivel(m.id), gs = [...new Set(m.topicos.map(t => t.g))];
+  const q = ceVer('niv-' + m.id).q, n = ceNivel(m.id), dd = ceDados(m), gs = [...new Set(m.topicos.map(t => t.g))];
   return `<div class="container"><button type="button" class="btn-sec btn-sm" style="margin-bottom:10px" onclick="ceMatAbrir('')">← Central de Estudos</button>${head(m.ico + ' ' + esc(m.nome), m.niv ? 'Escolha um assunto ou faça o nivelamento para saber por onde começar.' : 'Escolha um assunto para estudar.', ceBancaSel())}
-  ${m.niv ? ceNivCard(m) : ''}
-  <div class="card"><h3>Seu nível nesta matéria</h3><div class="ce-esc">${[1, 2, 3].map(v => `<button type="button" class="${v === n ? 'on' : ''}" aria-pressed="${v === n}" onclick="ceSetNivel('${m.id}',${v})"><span>${CE_NIVEIS[v][0]}</span><span><b>${CE_NIVEIS[v][1]}</b><small>${CE_NIVEIS[v][2]}</small></span></button>`).join('')}</div>${ceSobeCard(m.id)}</div>
+  ${ceComoCard(dd)}${m.niv ? ceNivCard(m) : ''}
+  <div class="card"><h3>Seu nível nesta matéria</h3><p class="mu" style="margin-top:6px">Nenhum nível esconde matéria: muda o jeito de explicar e a ordem das questões. Troque quando quiser.</p><div class="ce-esc ce-escn">${[1, 2, 3].map(v => `<button type="button" class="${v === n ? 'on' : ''}" aria-pressed="${v === n}" onclick="ceSetNivel('${m.id}',${v})"><span>${CE_NIVEIS[v][0]}</span><span><b>${CE_NIVEIS[v][1]}</b><small>${CE_NIVEIS[v][2]}</small><small>📖 ${CE_NIVEIS[v][3]}</small><small>📝 ${CE_NIVEIS[v][4]}</small></span></button>`).join('')}</div>${ceSobeCard(m.id)}</div>
   ${gs.map(g => `<div class="card"><h3>${esc(g)}</h3>${m.topicos.filter(t => t.g === g).map(t => {
-    const a = q[t.id], p = t.v && Object.values(ceVer(t.id).q), v = t.v ? ceVencidos(t.id) : 0;
-    return `<${t.v ? `button type="button" onclick="ceAbrir('${t.id}')"` : 'div'} class="ce-tp"><span><b>${esc(t.titulo)}</b><small>${esc(t.sub)}</small></span>${v ? `<em class="sim-chip warn">🃏 ${v} hoje</em>` : ''}${a ? `<em class="sim-chip ${CE_RES[a.r][1]}">${CE_RES[a.r][0]}</em>` : ''}<i>${t.v ? `${p.length}/${t.nq} questões →` : 'Em preparo'}</i></${t.v ? 'button' : 'div'}>`;
+    const a = q[t.id], dt = dd.tops.find(x => x.id === t.id), fx = dt && dt.est !== null && dt.alem ? CE_FAIXA[ceFaixa(dt.est)] : a ? CE_RES[a.r] : null, p = t.v && Object.values(ceVer(t.id).q), v = t.v ? ceVencidos(t.id) : 0;
+    return `<${t.v ? `button type="button" onclick="ceAbrir('${t.id}')"` : 'div'} class="ce-tp"><span><b>${esc(t.titulo)}</b><small>${esc(t.sub)}</small></span>${v ? `<em class="sim-chip warn">🃏 ${v} hoje</em>` : ''}${fx ? `<em class="sim-chip ${fx[1]}">${fx[0]}</em>` : ''}<i>${t.v ? `${p.length}/${t.nq} questões →` : 'Em preparo'}</i></${t.v ? 'button' : 'div'}>`;
   }).join('')}</div>`).join('')}</div>`;
 }
 
@@ -312,9 +320,19 @@ document.addEventListener('keydown', ev => {
 });
 function ceResumo(db) {
   const p = ceVer(CE.top).j, jg = db.jogos || [], feitos = jg.filter(g => p[g.id]).length, nv = ceNivel(ceMatDe(CE.top).id);
+  if (db.novo) return ceResumoNovo(db, p, jg, feitos, nv);
   return `${jg.length ? `<div class="card"><p>🧠 Leia um bloco e toque em <b>Fixar agora</b>: o texto se esconde e você responde de memória, um toque por pergunta.</p><div class="sim-prog" style="margin:10px 0"><div style="width:${Math.round(feitos / jg.length * 100)}%"></div></div><small class="mu">Blocos fixados: <b>${feitos} de ${jg.length}</b></small></div>` : ''}
   ${db.resumo.map((s, i) => { const g = jg[i], r = g && p[g.id], b = (db.bizus || [])[i], on = g && CE.jg && CE.jg.i === i;
-    return `<div class="card ce-txt" id="ceBl${i}"><h3>${s.t}${r ? ` <span class="sim-chip ${r.ok === r.n ? 'ok' : 'warn'}">${r.ok === r.n ? '🏆' : '🧠'} ${r.ok}/${r.n}</span>` : ''}</h3>${on ? ceJogo(g, i === db.resumo.length - 1) : `${nv === 1 && s.ini ? `<div class="ce-ini">🌱 <b>Em palavras simples:</b> ${s.ini}</div>` : ''}${nv === 3 ? `<details class="ce-lei"><summary>📖 <b>Ver o resumo do bloco</b></summary>${s.h}</details>` : s.h}${b ? `<div class="ce-bizu">💡 <b>Bizu:</b> ${b}</div>` : ''}${ceLei(db, i, nv === 3)}${g ? `<button type="button" class="ce-fixar" onclick="ceJogar(${i})"><span>🧠</span><span><b>${r ? 'Fixar de novo' : 'Fixar agora'}</b><small>${g.itens.length} perguntas de um toque, sem olhar o texto</small></span><span>→</span></button>` : ''}`}</div>`; }).join('')}
+    return `<div class="card ce-txt" id="ceBl${i}"><h3>${s.t}${r ? ` <span class="sim-chip ${r.ok === r.n ? 'ok' : 'warn'}">${r.ok === r.n ? '🏆' : '🧠'} ${r.ok}/${r.n}</span>` : ''}</h3>${on ? ceJogo(g, i === db.resumo.length - 1) : `${nv === 1 && s.ini ? `<div class="ce-ini">🌱 <b>Em palavras simples:</b> ${s.ini}</div>` : ''}${s.h}${b ? `<div class="ce-bizu">💡 <b>Bizu:</b> ${b}</div>` : ''}${ceLei(db, i, nv === 3)}${g ? `<button type="button" class="ce-fixar" onclick="ceJogar(${i})"><span>🧠</span><span><b>${r ? 'Fixar de novo' : 'Fixar agora'}</b><small>${g.itens.length} perguntas de um toque, sem olhar o texto</small></span><span>→</span></button>` : ''}`}</div>`; }).join('')}
+  <p class="hint">Fontes: ${esc(db.fontes)}. Confira sempre a lei e a jurisprudência atualizadas antes da prova.</p><button class="btn-primary" onclick="ceAba('questoes')">📝 Testar com questões</button>`;
+}
+/* resumo esquematizado (db.novo): visão geral, blocos numerados e, em cada bloco, av = [o que mais derruba na prova] */
+function ceResumoNovo(db, p, jg, feitos, nv) {
+  const tit = s => s.t.replace(/^\S+\s/, ''), ico = s => s.t.split(' ')[0];
+  return `<div class="card ce-geral"><h3>⚡ O essencial em 1 minuto</h3>${db.resumo.map((s, i) => `<button type="button" onclick="ceJVai(${i})"><i>${i + 1}</i><span><b>${tit(s)}</b><small>${(db.bizus || [])[i] || ''}</small></span><em>${jg[i] && p[jg[i].id] ? '🧠' : '↓'}</em></button>`).join('')}
+  ${jg.length ? `<div class="sim-prog" style="margin:14px 0 8px"><div style="width:${Math.round(feitos / jg.length * 100)}%"></div></div><small class="mu">Blocos fixados: <b>${feitos} de ${jg.length}</b>. Leia o bloco e toque em Fixar agora para responder de memória.</small>` : ''}</div>
+  ${db.resumo.map((s, i) => { const g = jg[i], r = g && p[g.id], b = (db.bizus || [])[i], on = g && CE.jg && CE.jg.i === i;
+    return `<div class="card ce-txt ce-nb" id="ceBl${i}"><h3><i>${i + 1}</i><span>${tit(s)}</span><em>${ico(s)}</em></h3><div class="ce-nbc">${r ? `<p><span class="sim-chip ${r.ok === r.n ? 'ok' : 'warn'}">${r.ok === r.n ? '🏆' : '🧠'} Fixado: ${r.ok}/${r.n}</span></p>` : ''}${on ? ceJogo(g, i === db.resumo.length - 1) : `${nv === 1 && s.ini ? `<div class="ce-ini">🌱 <b>Em palavras simples:</b> ${s.ini}</div>` : ''}${s.h}${s.av ? (nv === 3 ? `<div class="ce-av"><b>🎯 O que mais derruba na prova</b><ul>${s.av.map(x => `<li>${x}</li>`).join('')}</ul></div>` : `<details class="ce-av"><summary><b>🎯 O que mais derruba na prova</b></summary><ul>${s.av.map(x => `<li>${x}</li>`).join('')}</ul></details>`) : ''}${b ? `<div class="ce-bizu">💡 <b>Bizu:</b> ${b}</div>` : ''}${ceLei(db, i, nv === 3)}${g ? `<button type="button" class="ce-fixar" onclick="ceJogar(${i})"><span>🧠</span><span><b>${r ? 'Fixar de novo' : 'Fixar agora'}</b><small>${g.itens.length} perguntas de um toque, sem olhar o texto</small></span><span>→</span></button>` : ''}`}</div></div>`; }).join('')}
   <p class="hint">Fontes: ${esc(db.fontes)}. Confira sempre a lei e a jurisprudência atualizadas antes da prova.</p><button class="btn-primary" onclick="ceAba('questoes')">📝 Testar com questões</button>`;
 }
 /* lei seca do bloco, para abrir só quando quiser */
@@ -328,17 +346,17 @@ function ceCards(db) {
 }
 function ceQPainel(db) {
   const { l, aviso } = ceLista(db), p = ceVer(CE.top), r = l.filter(q => p.q[q.id]), ok = r.filter(q => p.q[q.id].ok).length, b = ceBanca();
-  const f = [['todas', '📚', 'Todas', l.length, 'As novas vêm primeiro'], ['novas', '✨', 'Ainda não fiz', l.length - r.length, 'Só as inéditas para você'], ['erradas', '🎯', 'Caderno de erros', r.length - ok, 'Sai daqui quando você acertar']];
-  const pt = cePegTot(CE.top).slice(0, 3), tec = db.tec.filter(x => b === 'todas' || x.b === b), n = Math.min(CE_LOTE_Q, (f.find(x => x[0] === CE.filtro) || f[0])[3]);
+  const f = [['todas', '📚', 'Todas', l.length, r.length && r.length < l.length ? `Você já fez ${r.length}` : r.length ? 'Todas feitas' : 'Pare e continue quando quiser'], ['erradas', '🎯', 'Caderno de erros', r.length - ok, 'Sai daqui quando você acertar']];
+  const pt = cePegTot(CE.top).slice(0, 3), tec = db.tec.filter(x => b === 'todas' || x.b === b), n = (f.find(x => x[0] === CE.filtro) || f[0])[3], bt = CE.filtro === 'erradas' ? 'Refazer as que errei →' : !r.length ? 'Começar →' : r.length < l.length ? `Continuar da questão ${r.length + 1} →` : 'Fazer de novo →';
   return `${aviso ? `<div class="av-bar"><span>${esc(aviso)}</span></div>` : ceBancaDica()}
-  <div class="card"><h3>Escolha o treino</h3>${db.subs ? `<div class="ce-subs"><button type="button" class="filter-btn ${CE.sub.length ? '' : 'active'}" onclick="ceSub('')">Todos os pontos</button>${db.subs.map(([k, n]) => `<button type="button" class="filter-btn ${CE.sub.includes(k) ? 'active' : ''}" aria-pressed="${CE.sub.includes(k)}" onclick="ceSub('${k}')">${n}</button>`).join('')}</div>` : ''}<div class="ce-esc">${f.map(([k, i, t, q, d]) => `<button type="button" class="${CE.filtro === k ? 'on' : ''}" aria-pressed="${CE.filtro === k}" onclick="ceFiltro('${k}')"><span>${i}</span><span><b>${t}</b><small>${d}</small></span><strong>${q}</strong></button>`).join('')}</div>
-  <button class="btn-primary" ${n ? '' : 'disabled'} onclick="ceIniciar('q')">${n ? `Resolver ${n} ${n === 1 ? 'questão' : 'questões'} →` : 'Nada por aqui agora'}</button>
-  <div class="sim-prog" style="margin:18px 0 8px"><div style="width:${l.length ? Math.round(r.length / l.length * 100) : 0}%"></div></div><small class="mu">Respondidas: <b>${r.length} de ${l.length}</b>${r.length ? ` · Acerto na última resposta: <b>${Math.round(ok / r.length * 100)}%</b>` : ''}</small></div>
+  <div class="card"><h3>Escolha o treino</h3>${db.subs ? `<div class="ce-subs"><button type="button" class="filter-btn ${CE.sub.length ? '' : 'active'}" onclick="ceSub('')">Todos os pontos</button>${db.subs.map(([k, n]) => `<button type="button" class="filter-btn ${CE.sub.includes(k) ? 'active' : ''}" aria-pressed="${CE.sub.includes(k)}" onclick="ceSub('${k}')">${n}</button>`).join('')}</div>` : ''}<div class="ce-esc duas">${f.map(([k, i, t, q, d]) => `<button type="button" class="${CE.filtro === k ? 'on' : ''}" aria-pressed="${CE.filtro === k}" onclick="ceFiltro('${k}')"><span>${i}</span><span><b>${t}</b><small>${d}</small></span><strong>${q}</strong></button>`).join('')}</div>
+  <button class="btn-primary" ${n ? '' : 'disabled'} onclick="ceIniciar('q')">${n ? bt : 'Nada por aqui agora'}</button>
+  <div class="sim-prog" style="margin:18px 0 8px"><div style="width:${l.length ? Math.round(r.length / l.length * 100) : 0}%"></div></div><small class="mu"><b>${r.length} de ${l.length}</b> questões feitas${r.length ? ` · Acerto na última resposta: <b>${Math.round(ok / r.length * 100)}%</b>` : ''}</small></div>
   ${pt.length ? `<div class="card"><h3>🪤 Onde você mais cai</h3>${pt.map(([k, v]) => `<div class="ce-pt"><span><b>${CE_PEG[k][0]}</b><small>${CE_PEG[k][1]}</small></span><strong>${v} ${v === 1 ? 'vez' : 'vezes'}</strong></div>`).join('')}</div>` : ''}
   ${tec.length ? `<div class="card"><h3>🔗 Treine também no TEC Concursos</h3><p class="hint">Cadernos com questões reais. Abrem no site do TEC, que pode exigir assinatura.</p>${tec.map(x => `<div style="margin-top:6px"><a href="${esc(x.u)}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(x.n)} ↗</a></div>`).join('')}</div>` : ''}`;
 }
 /* trilha da sessão: um traço por questão, verde ou vermelho conforme a resposta */
-function ceTrilha(s) { return `<div class="ce-pts">${s.ids.map((_, k) => `<i class="${k in s.res ? (s.res[k] ? 'ok' : 'bad') : k === s.i ? 'on' : ''}"></i>`).join('')}</div>`; }
+function ceTrilha(s) { return `<div class="ce-pts">${(s.ant || []).map(ok => `<i class="${ok ? 'ok' : 'bad'} ja"></i>`).join('')}${s.ids.map((_, k) => `<i class="${k in s.res ? (s.res[k] ? 'ok' : 'bad') : k === s.i ? 'on' : ''}"></i>`).join('')}</div>`; }
 /* tela da questão: marca, confirma e só então aparecem gabarito, motivo de cada alternativa e o erro riscado (q.x = [trecho errado, correção]) */
 function ceQuestao(db) {
   const s = CE.ses, n = s.ids.length, q = db.questoes.find(x => x.id === s.ids[s.i]), foi = s.resp !== null, ce = q.tipo === 'CE', pg = foi && CE_PEG[cePeg(q, s.resp)], certo = foi && s.resp === q.gab, erros = s.feitas - s.ok;
@@ -348,7 +366,7 @@ function ceQuestao(db) {
     return `<button type="button" class="ce-op ${c}" ${foi ? 'disabled' : `aria-pressed="${v === s.sel}"`} onclick="ceMarcar(${ce ? `'${v}'` : v})"><i>${foi && v === q.gab ? '✓' : foi && v === s.resp ? '✕' : let_(v)}</i><span>${l}${tag ? ` <em>${tag}</em>` : ''}${foi && !ce && q.ex[v] ? `<small>${q.ex[v]}</small>` : ''}</span></button>`;
   };
   return `<div class="ce-q">${ceTrilha(s)}<div class="card">
-  <div class="ce-qh"><strong>${s.i + 1}</strong><span><b>Estilo ${q.b}</b><small>Questão inédita · ${ce ? 'Certo ou Errado' : 'Múltipla escolha'}${q.d ? ' · ' + CE_DIF[q.d] : ''}</small></span><span class="ce-pl"><span title="Acertos">✅ ${s.ok}</span><span title="Erros">❌ ${erros}</span><button type="button" class="ce-link" onclick="ceEncerrar()">Encerrar</button></span></div>
+  <div class="ce-qh"><strong>${(s.ant || []).length + s.i + 1}<sub>de ${(s.ant || []).length + n}</sub></strong><span><b>Estilo ${q.b}</b><small>Questão inédita · ${ce ? 'Certo ou Errado' : 'Múltipla escolha'}${q.d ? ' · ' + CE_DIF[q.d] : ''}</small></span><span class="ce-pl"><span title="Acertos">✅ ${s.ok}</span><span title="Erros">❌ ${erros}</span><button type="button" class="ce-link" onclick="ceEncerrar()">Encerrar</button></span></div>
   <div class="ce-enun">${enun}</div><div class="ce-ops ${ce ? 'duas' : ''}">${ops.map(op).join('')}</div>
   ${foi ? `<div class="ce-pq ${certo ? 'ok' : 'bad'}" aria-live="polite"><b>${certo ? 'Você acertou' : 'Não foi dessa vez'} · Gabarito: ${ce ? (q.gab === 'C' ? 'Certo' : 'Errado') : let_(q.gab)}</b><p>${q.com}</p>${pg ? `<p class="ce-pg">🪤 <b>Pegadinha: ${pg[0].toLowerCase()}.</b> ${pg[1]}</p>` : ''}</div>${ceFontes(db, q.l)}` : ''}
   <div class="ce-qf">${foi ? `${q.k ? `<button class="btn-sec" onclick="ceFlash('${q.k}')">${ceVer(CE.top).c[q.k] ? '✅ Nos seus Flashcards (remover)' : '🃏 Flashcards'}</button>` : '<span></span>'}<button class="btn-primary" onclick="ceProx()">${s.i + 1 < n ? 'Próxima →' : 'Ver resultado'}</button>` : `<small class="mu">${s.sel === null ? 'Marque sua resposta' : 'Pode trocar antes de confirmar'}</small><button class="btn-primary" ${s.sel === null ? 'disabled' : ''} onclick="ceConfirmar()">Responder</button>`}</div></div></div>`;
@@ -360,6 +378,134 @@ function ceSessao(db, t) {
   const topo = `<div class="ce-sesh"><span>Card <b>${s.i + 1}</b> de ${n}</span><button class="btn-sec btn-sm" onclick="ceEncerrar()">Encerrar sessão</button></div><div class="sim-prog"><div style="width:${Math.round(s.i / n * 100)}%"></div></div>`;
   const c = db.cards.find(x => x.id === s.ids[s.i]), a = ceVer(CE.top).c[c.id] || { i: 0 }, d = k => { const x = ceIntervalo(a.i, k); return x ? x + (x === 1 ? ' dia' : ' dias') : 'hoje'; };
   return `${topo}<div class="card ce-card"><div class="ce-f">${c.f}</div>${s.virou ? `<hr><div class="ce-v">${c.v}</div>` : ''}</div>${s.virou ? `<div class="ce-notas">${[['Errei', 'btn-danger'], ['Difícil', 'btn-sec'], ['Bom', 'btn-primary'], ['Fácil', 'btn-sec']].map(([l, k], i) => `<button class="${k}" onclick="ceNota(${i})">${l}<small>${d(i)}</small></button>`).join('')}</div>` : '<button class="btn-primary" style="width:100%;justify-content:center" onclick="ceVirar()">Mostrar resposta</button>'}`;
+}
+
+/* ================= MEU DESEMPENHO =================
+   Junta o que a pessoa já fez no site: questões da Central, nivelamento, simulados, Diário e a estatística do TEC importada no Raio X.
+   As fontes aparecem separadas. O Diário só entra na estimativa quando não há TEC nem simulado, porque a pessoa costuma lançar lá as mesmas questões. */
+const CE_FAIXA = [['Dar mais atenção', 'bad'], ['Reforçar', 'warn'], ['Vai bem', 'ok'], ['Sem dados', '']];
+const CE_COR = ['var(--danger)', 'var(--warning)', 'var(--ok)', 'var(--border)'];
+const CE_NIVPCT = [25, 50, 75, 95];
+const CE_GENERICAS = { contabilidade: 'cg', administracao: '', direito: '', legislacao: '', matematica: '' }; /* nome solto demais para valer em várias matérias */
+function ceFaixa(p) { return p === null ? 3 : p < 60 ? 0 : p < 80 ? 1 : 2; }
+function cePct(a, q) { return q ? Math.round(Math.min(1, a / q) * 100) : null; }
+/* média ponderada: cada fonte pesa pelo número de questões, até um teto; abaixo de 5 não dá para dizer nada */
+function ceEstima(l) { l = l.filter(x => x[0] !== null && x[1] > 0); const w = l.reduce((s, x) => s + x[1], 0); return w < 5 ? null : Math.round(l.reduce((s, x) => s + x[0] * x[1], 0) / w); }
+function ceNomes(m, nomes) {
+  const l = new Set(rxMatsRelacionadas(m.nome, nomes)); nomes.forEach(n => { if (rxMatsRelacionadas(n, [m.nome]).length) l.add(n); });
+  const sigla = (m.nome.match(/\(([^)]+)\)/) || [])[1]; if (sigla) nomes.forEach(n => { if (rxNorm(n) === rxNorm(sigla)) l.add(n); });
+  return [...l].filter(n => { const k = rxNorm(n); return !(k in CE_GENERICAS) || CE_GENERICAS[k] === m.id; }).filter(n => m.id !== 'const' || !/reforma/i.test(n)).filter(n => m.id !== 'cp' || /publica/.test(rxNorm(n))).filter(n => m.id !== 'cc' || /custo/i.test(n)).filter(n => m.id === 'cc' || m.id === 'cg' || !/custos/i.test(n) || !/^contabilidade/i.test(n));
+}
+/* simulados do site que têm matéria correspondente na Central */
+function ceSim(id) {
+  const s = ['const', 'adm', 'trib', 'ti'].includes(id) && SIM_CATALOG.find(x => x.id === id && !x.arquivado); if (!s) return { q: 0, a: 0 };
+  const u = {}; simLoadRounds(s).forEach(r => { if (r && r.ans) Object.keys(r.ans).forEach(k => { if (r.ans[k]) u[k] = r.ans[k]; }); });
+  const l = s.data.filter(d => u[d.id]); return { q: l.length, a: l.filter(d => u[d.id] === d.gab).length };
+}
+/* cada assunto do TEC ou do Diário conta para um só assunto da Central: o que divide com ele as palavras mais raras da matéria */
+function ceDono(m, C) {
+  const l = m.topicos.filter(t => t.v).map(t => ({ id: t.id, a: C.prepText(t.titulo), b: C.prepText(t.sub) })), n = {}; l.forEach(x => new Set([...x.a.toksSet, ...x.b.toksSet]).forEach(w => { n[w] = (n[w] || 0) + 1; }));
+  return txt => {
+    const p = C.prepText(txt); let id = '', mx = 0;
+    l.forEach(x => { const sa = rxScorePrepped(x.a, p), sb = rxScorePrepped(x.b, p); let ig = 0; p.toksSet.forEach(w => { if (x.a.toksSet.has(w)) ig++; }); if (sa < (ig > 1 ? .5 : .6) && sb < .7) return; let s = 0; p.toksSet.forEach(w => { const r = Math.log(1 + l.length / (n[w] || 1)); if (x.a.toksSet.has(w)) s += r; else if (x.b.toksSet.has(w)) s += r * .6; }); if (s && sa >= .96) s += 9; if (s > mx) { mx = s; id = x.id; } });
+    return id;
+  };
+}
+function ceDados(m) {
+  const C = rxEnsureCache(), nv = ceVer('niv-' + m.id).q, tecs = (S.raiox && S.raiox.tec && S.raiox.tec.materias) || [], custom = ((S.raiox || {}).tecMap || {})[rxNorm(m.nome)];
+  const tn = Array.isArray(custom) && custom.length ? custom : ceNomes(m, tecs.map(x => x.nome)), tm = tecs.filter(x => tn.includes(x.nome));
+  const dia = DIA(), dn = new Set(ceNomes(m, [...new Set(dia.map(e => e.materia).filter(Boolean))])), meu = dia.filter(e => dn.has(e.materia)), ag = {};
+  const fora = meu.filter(e => !/^Central de Estudos/.test(e.obs || '') && num(e.q) > 0);
+  fora.forEach(e => { const k = String(e.assunto || e.aula || '').trim(); if (k) { const x = ag[k] || (ag[k] = { q: 0, a: 0 }); x.q += num(e.q); x.a += num(e.a); } });
+  const d = { m, tec: { q: 0, a: 0 }, dia: { q: 0, a: 0, h: meu.reduce((s, e) => s + num(e.min), 0) / 60, l: meu }, cen: { q: 0, a: 0 }, sim: ceSim(m.id), dif: [0, 1, 2, 3].map(() => ({ q: 0, a: 0 })), peg: {} };
+  tm.forEach(x => { d.tec.q += num(x.q); d.tec.a += num(x.a); }); fora.forEach(e => { d.dia.q += num(e.q); d.dia.a += num(e.a); });
+  const dono = ceDono(m, C), casT = {}, casD = {};
+  tm.forEach(x => (x.topics || []).forEach(k => { const id = num(k.q) > 0 && dono(k.n); if (id) (casT[id] = casT[id] || []).push(Object.assign({ mat: x.nome }, k)); }));
+  /* no TEC o assunto-pai já soma os filhos: fica só o de cima */
+  Object.keys(casT).forEach(id => { casT[id] = casT[id].filter(k => !casT[id].some(p => p !== k && p.mat === k.mat && String(k.h).startsWith(p.h + '.'))); });
+  Object.keys(ag).forEach(k => { const id = dono(k); if (id) (casD[id] = casD[id] || []).push(k); });
+  d.tops = m.topicos.filter(t => t.v).map(t => {
+    const r = Object.values(ceVer(t.id).q), x = { id: t.id, t: t.titulo, q: r.length, a: r.filter(v => v.ok).length, tot: t.nq, nv: nv[t.id] ? nv[t.id].r : null, tec: null, dia: { q: 0, a: 0 } };
+    r.forEach(v => { const f = d.dif[v.d || 2]; f.q++; if (v.ok) f.a++; }); cePegTot(t.id).forEach(([k, n]) => { d.peg[k] = (d.peg[k] || 0) + n; }); d.cen.q += x.q; d.cen.a += x.a;
+    const ts = casT[t.id]; if (ts) x.tec = { n: ts.map(k => k.n).join(', '), q: ts.reduce((s, k) => s + num(k.q), 0), a: ts.reduce((s, k) => s + num(k.a), 0) };
+    (casD[t.id] || []).forEach(k => { x.dia.q += ag[k].q; x.dia.a += ag[k].a; });
+    const te = x.tec && x.tec.q >= 10, di = !te && x.dia.q >= 10; x.alem = x.q >= 5 || te || di;
+    x.est = ceEstima([[cePct(x.a, x.q), Math.min(x.q, 24)], [x.nv === null ? null : CE_NIVPCT[x.nv], 6], [te ? cePct(x.tec.a, x.tec.q) : null, te ? Math.min(x.tec.q, 60) : 0], [di ? cePct(x.dia.a, x.dia.q) : null, Math.min(x.dia.q, 40)]]);
+    return x;
+  });
+  const nl = d.tops.filter(x => x.nv !== null), soDia = !d.tec.q && !d.sim.q;
+  d.ext = ceEstima([[cePct(d.tec.a, d.tec.q), Math.min(d.tec.q, 100)], [cePct(d.sim.a, d.sim.q), Math.min(d.sim.q, 40)], [soDia ? cePct(d.dia.a, d.dia.q) : null, Math.min(d.dia.q, 60)]]); d.extq = d.tec.q + d.sim.q + (soDia ? d.dia.q : 0);
+  d.est = ceEstima([[cePct(d.cen.a, d.cen.q), Math.min(d.cen.q, 60)], [d.ext, d.ext === null ? 0 : Math.min(d.extq, 100)], [nl.length ? nl.reduce((s, x) => s + CE_NIVPCT[x.nv], 0) / nl.length : null, Math.min(nl.length * 2, 30)]]);
+  d.tem = d.est !== null || d.dia.h > 0 || d.cen.q > 0 || d.extq > 0; return d;
+}
+/* de onde saiu o número, em uma linha */
+function ceBase(x) {
+  const l = []; if (x.q) l.push(`Central: ${x.a} de ${x.q}`); if (x.nv !== null) l.push(`Nivelamento: ${CE_RES[x.nv][0].toLowerCase()}`);
+  if (x.tec) l.push(`TEC: ${cePct(x.tec.a, x.tec.q)}% em ${fmt(x.tec.q, 0)}${x.tec.q < 10 ? ' (pouco para contar)' : ''}`); if (x.dia.q) l.push(`Diário: ${cePct(x.dia.a, x.dia.q)}% em ${fmt(x.dia.q, 0)}`); return l.join(' · ');
+}
+function ceBaseM(d) {
+  const l = []; if (d.cen.q) l.push(`Central: ${cePct(d.cen.a, d.cen.q)}% em ${d.cen.q}`); if (d.sim.q) l.push(`Simulado: ${cePct(d.sim.a, d.sim.q)}% em ${d.sim.q}`); if (d.tec.q) l.push(`TEC: ${cePct(d.tec.a, d.tec.q)}% em ${fmt(d.tec.q, 0)}`);
+  if (d.dia.q) l.push(`Diário: ${cePct(d.dia.a, d.dia.q)}% em ${fmt(d.dia.q, 0)}`); if (d.dia.h) l.push(`${fmt(d.dia.h, 1)} h estudadas`); return l.join(' · ') || 'Nada registrado ainda';
+}
+function ceLinha(nome, est, sub, fn) { const f = ceFaixa(est); return `<button type="button" class="ce-dl" onclick="${fn}"><span class="ce-dl1"><b>${esc(nome)}</b><em class="sim-chip ${CE_FAIXA[f][1]}">${CE_FAIXA[f][0]}${est === null ? '' : ` · ${est}%`}</em></span><span class="sim-bi-track"><span class="sim-bi-fill" style="display:block;width:${est || 0}%;background:${CE_COR[f]}"></span></span><small>${sub}</small></button>`; }
+function ceHubAbas() { return `<div class="ds-toolbar"><div class="ds-tabs"><button class="${CE.pn ? '' : 'on'}" onclick="ceMatAbrir('')">📚 Matérias</button><button class="${CE.pn ? 'on' : ''}" onclick="cePnAbrir('all')">📊 Meu desempenho</button></div></div>`; }
+function cePnAbrir(k) { CE.pn = k; CE.top = ''; CE.ses = null; CE.nv = null; render(); window.scrollTo(0, 0); }
+/* resumo na página da matéria; sem nenhum registro, não aparece */
+function ceComoCard(d) {
+  if (!d.tem) return ''; const f = ceFaixa(d.est), sug = d.ext !== null && d.extq >= 30 && !ceNivFeito(d.m) ? (d.ext < 60 ? 1 : d.ext < 80 ? 2 : 3) : 0;
+  return `<div class="card"><div class="ce-dl1"><h3>📊 Como você está</h3><em class="sim-chip ${CE_FAIXA[f][1]}">${CE_FAIXA[f][0]}${d.est === null ? '' : ` · ${d.est}%`}</em></div><p style="margin:8px 0 12px">${ceBaseM(d)}</p>
+  ${sug && sug !== ceNivel(d.m.id) ? `<p style="margin-bottom:12px">Pelas questões que você já registrou, o nível indicado é <b>${CE_NIVEIS[sug][0]} ${CE_NIVEIS[sug][1]}</b>. O nivelamento confirma assunto por assunto.</p>` : ''}
+  <div class="head-actions" style="flex-wrap:wrap"><button class="btn-sec" onclick="cePnAbrir('${d.m.id}')">Ver meu desempenho →</button>${sug && sug !== ceNivel(d.m.id) ? `<button class="btn-sec" onclick="ceSetNivel('${d.m.id}',${sug})">Usar o nível ${CE_NIVEIS[sug][1]}</button>` : ''}</div></div>`;
+}
+function cePainel() {
+  const tec = S.raiox && S.raiox.tec && S.raiox.tec.totalQ > 0, dicaTec = tec ? `<p class="hint">TEC: estatística importada em ${fmtDate(S.raiox.tec.updatedAt)}. Para atualizar, importe a planilha de novo no Raio X.</p>` : `<div class="av-bar"><span>Importe sua estatística do TEC para ela contar aqui.</span><button class="btn-sec btn-sm" onclick="nav('raiox')">Abrir o Raio X</button></div>`;
+  const como = '<p class="hint">A estimativa junta questões da Central, nivelamento, simulados e TEC. Quanto mais questões, maior o peso. O Diário só entra quando não há TEC nem simulado, para não contar a mesma questão duas vezes.</p>';
+  if (CE.pn !== 'all') return cePainelMat(ceMat(CE.pn), dicaTec, como);
+  const ds = CENTRAL_INDICE.map(ceDados), l = ds.filter(d => d.tem), meus = new Set(minhasMaterias()), noPlano = d => ceNomes(d.m, [...meus]).length > 0;
+  const topo = `<div class="container">${head('📚 Central de Estudos', 'Como você está em cada matéria e onde vale estudar primeiro.')}${ceHubAbas()}`;
+  if (!l.length) return `${topo}<div class="card" style="text-align:center"><div class="ce-gic">📊</div><h3>Ainda não há o que mostrar</h3><p style="margin:10px auto 16px;max-width:540px;line-height:1.6">Resolva questões da Central, faça um nivelamento, registre seus estudos ou importe a estatística do TEC. O painel se monta sozinho.</p><button class="btn-primary" onclick="ceMatAbrir('')">Escolher uma matéria</button></div>${tec ? '' : dicaTec}</div>`;
+  const s = k => l.reduce((a, d) => a + d.cen[k], 0), h = [...new Set(l.flatMap(d => d.dia.l))].reduce((a, e) => a + num(e.min), 0) / 60, plano = l.filter(noPlano), base = plano.some(d => d.tops.some(t => t.est !== null && t.est < 80)) ? plano : l;
+  const at = ceFracos(base).slice(0, 6), or = l.slice().sort((a, b) => (a.est === null) - (b.est === null) || a.est - b.est);
+  return `${topo}<div class="kpi-grid">${kpi('Questões na Central', s('q'), s('q') ? `${cePct(s('a'), s('q'))}% de acerto` : 'Nenhuma ainda')}${kpi('Tempo registrado', fmt(h, 1) + ' h', 'Nas matérias da Central')}${kpi('Questões no TEC', tec ? fmt(S.raiox.tec.totalQ, 0) : '—', tec ? `${cePct(S.raiox.tec.totalA, S.raiox.tec.totalQ)}% de acerto` : 'Não importado')}${kpi('Matérias com dados', `${l.length} de ${ds.length}`)}</div>
+  ${at.length ? `<div class="card"><h3>🎯 Onde dar mais atenção</h3><p class="mu" style="margin:4px 0 8px">${base === plano ? 'Assuntos mais fracos das matérias do seu plano.' : 'Assuntos mais fracos entre os que têm registro.'}</p>${at.map(x => ceLinha(x.t, x.est, `${esc(x.mat)} · ${ceBase(x)}`, `ceAbrir('${x.id}')`)).join('')}</div>` : ''}
+  <div class="card"><h3>📚 Por matéria</h3>${or.map(d => ceLinha(d.m.ico + ' ' + d.m.nome, d.est, ceBaseM(d), `cePnAbrir('${d.m.id}')`)).join('')}</div>
+  ${ceIaCard('all')}${dicaTec}${como}</div>`;
+}
+function ceFracos(ds) { return ds.flatMap(d => d.tops.filter(t => t.est !== null && t.est < 80).map(t => Object.assign({ mat: d.m.nome }, t))).sort((a, b) => a.est - b.est || (b.tec ? b.tec.q : 0) - (a.tec ? a.tec.q : 0)); }
+function cePainelMat(m, dicaTec, como) {
+  const d = ceDados(m), pg = Object.entries(d.peg).sort((a, b) => b[1] - a[1]).slice(0, 4), f = ceFaixa(d.est), or = d.tops.slice().sort((a, b) => (a.est === null) - (b.est === null) || a.est - b.est), com = or.filter(t => t.est !== null), sem = or.filter(t => t.est === null);
+  return `<div class="container"><div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"><button type="button" class="btn-sec btn-sm" onclick="cePnAbrir('all')">← Meu desempenho</button><button type="button" class="btn-sec btn-sm" onclick="ceMatAbrir('${m.id}')">Estudar esta matéria →</button></div>${head(m.ico + ' ' + esc(m.nome), 'Seu desempenho nesta matéria')}
+  <div class="kpi-grid">${kpi('Estimativa geral', d.est === null ? '—' : d.est + '%', CE_FAIXA[f][0])}${kpi('Questões na Central', `${d.cen.q} de ${d.tops.reduce((s, t) => s + t.tot, 0)}`, d.cen.q ? cePct(d.cen.a, d.cen.q) + '% de acerto' : 'Nenhuma ainda')}${kpi('Tempo registrado', fmt(d.dia.h, 1) + ' h', d.dia.q ? `Diário: ${cePct(d.dia.a, d.dia.q)}% em ${fmt(d.dia.q, 0)} questões` : 'No Diário')}${kpi('Questões no TEC', d.tec.q ? fmt(d.tec.q, 0) : '—', d.tec.q ? cePct(d.tec.a, d.tec.q) + '% de acerto' : 'Sem dados')}${d.sim.q ? kpi('Simulado', cePct(d.sim.a, d.sim.q) + '%', `${d.sim.q} questões`) : ''}</div>
+  ${d.cen.q ? `<div class="ce-dg"><div class="card"><h3>📝 Acerto por dificuldade</h3>${[1, 2, 3].map(k => { const x = d.dif[k], p = cePct(x.a, x.q); return `<div class="sim-bi-bar" style="margin-top:12px"><div class="sim-bi-bar-top"><b>${CE_DIF[k]}</b><span>${x.q ? `${p}% · ${x.a} de ${x.q}` : 'Nenhuma ainda'}</span></div><div class="sim-bi-track"><div class="sim-bi-fill" style="width:${p || 0}%;background:${CE_COR[ceFaixa(p)]}"></div></div></div>`; }).join('')}</div>
+  <div class="card"><h3>🪤 Onde você mais cai</h3>${pg.length ? pg.map(([k, v]) => `<div class="ce-pt"><span><b>${CE_PEG[k][0]}</b><small>${CE_PEG[k][1]}</small></span><strong>${v} ${v === 1 ? 'vez' : 'vezes'}</strong></div>`).join('') : '<p class="mu" style="margin-top:10px">Nenhuma pegadinha registrada até agora.</p>'}</div></div>` : ''}
+  <div class="card"><h3>📌 Por assunto</h3>${com.length ? com.map(t => ceLinha(t.t, t.est, ceBase(t), `ceAbrir('${t.id}')`)).join('') : '<p class="mu" style="margin-top:10px">Ainda não há questões suficientes para avaliar os assuntos. O nivelamento é o jeito mais rápido de começar.</p>'}
+  ${sem.length ? `<details class="ce-lei"><summary><b>Ainda sem dados</b> <small>${sem.length} ${sem.length === 1 ? 'assunto' : 'assuntos'}</small></summary>${sem.map(t => `<p><button type="button" class="ce-link" onclick="ceAbrir('${t.id}')">${esc(t.t)} →</button></p>`).join('')}</details>` : ''}</div>
+  ${ceIaCard(m.id)}${dicaTec}${como}</div>`;
+}
+/* ----- análise por IA: usa a ação "mentor" do servidor. Só vão números, nomes de matérias e de assuntos ----- */
+const CE_IA_KEY = 'et_ia_central_v1';
+function ceIaLe() { try { const o = JSON.parse(localStorage.getItem(CE_IA_KEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+function ceIaSnap(k) {
+  const pt = (o) => o.q ? { questoes: Math.round(o.q), acertoPct: cePct(o.a, o.q) } : null, ds = (k === 'all' ? CENTRAL_INDICE : [ceMat(k)]).map(ceDados), meus = minhasMaterias(), peg = {};
+  ds.forEach(d => Object.entries(d.peg).forEach(([x, n]) => { peg[x] = (peg[x] || 0) + n; }));
+  return { origem: 'Central de Estudos', pedido: 'Avalie o desempenho usando só estes números e cite-os. Em "materia", escreva a matéria e o assunto. Dê prioridade ao que está no plano e tem estimativa baixa com muitas questões. Quando houver poucas questões, diga que a amostra é pequena. Não invente dados.', dataHoje: todayISO(),
+    materias: ds.filter(d => d.tem).map(d => ({ materia: d.m.nome, noPlano: ceNomes(d.m, meus).length > 0, nivel: CE_NIVEIS[ceNivel(d.m.id)][1], estimativaPct: d.est, horas: Math.round(d.dia.h * 10) / 10, central: pt(d.cen), simulado: pt(d.sim), tec: pt(d.tec), diario: pt(d.dia) })),
+    assuntosFracos: ceFracos(ds).slice(0, k === 'all' ? 15 : 20).map(t => ({ materia: t.mat, assunto: t.t, estimativaPct: t.est, base: ceBase(t) })),
+    assuntosFortes: ds.flatMap(d => d.tops.filter(t => t.est >= 80).map(t => t.t)).slice(0, 10), pegadinhasMaisFrequentes: Object.entries(peg).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([x, n]) => ({ tipo: CE_PEG[x][0], vezes: n })) };
+}
+function ceIaSig(o) { const s = JSON.stringify(Object.assign({}, o, { dataHoje: '' })); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return s.length + '.' + h; }
+function ceIaCard(k) {
+  const c = ceIaLe()[k], st = CE.ia[k] || {}, sn = ceIaSnap(k), tem = sn.materias.some(m => m.estimativaPct !== null), velha = c && c.sig !== ceIaSig(sn);
+  return `<div class="card"><div class="ce-dl1"><h3>🤖 Análise com IA</h3>${tem ? `<button type="button" class="btn-primary btn-sm" ${st.on ? 'disabled' : ''} onclick="ceIaRun('${k}')">${st.on ? '⏳ Analisando…' : c ? '🔄 Atualizar análise' : '✨ Analisar meu desempenho'}</button>` : ''}</div>
+  <p class="mu" style="margin:8px 0 12px">${tem ? 'A IA lê os números deste painel e sugere o que priorizar nos próximos dias. Só vão os números e os nomes das matérias e dos assuntos.' : 'Responda pelo menos 5 questões ou faça o nivelamento para liberar a análise.'}</p>${tem ? IA_DISCLAIMER : ''}
+  ${st.on ? '<div class="ia-load"><div class="ia-spin"></div><span>Analisando seu desempenho…</span></div>' : st.err ? `<div class="ia-warn" style="border-color:var(--danger)"><span>❌</span><div>${esc(st.err)}</div></div>` : ''}
+  ${c && c.data && !st.on ? `${velha ? '<p class="hint">Você estudou depois desta análise. Toque em Atualizar análise para refazer.</p>' : ''}${iaMentorRenderHtml(c.data, 0)}<small class="mu">Análise de ${fmtDate(tsISO(c.ts))}</small>` : ''}</div>`;
+}
+async function ceIaRun(k) {
+  if ((CE.ia[k] || {}).on) return; CE.ia[k] = { on: true }; simRenderKeepScroll(); const sn = ceIaSnap(k);
+  try { const data = await iaCallAsync('mentor', { snapshot: sn }); if (!data || typeof data !== 'object') throw new Error('A IA não respondeu. Tente de novo.'); const o = ceIaLe(); o[k] = { data, ts: Date.now(), sig: ceIaSig(sn) }; try { localStorage.setItem(CE_IA_KEY, JSON.stringify(o)); } catch (e) { } CE.ia[k] = {}; }
+  catch (e) { CE.ia[k] = { err: (e && e.message) || 'Não foi possível gerar a análise.' }; }
+  if (UI.page === 'central') simRenderKeepScroll();
 }
 
 /* ================= ABA RELÂMPAGO ================= */
@@ -416,6 +562,18 @@ function ceRaio() {
   const st = document.createElement('style');
   st.textContent = `.ce-banca{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;white-space:nowrap}.ce-banca select{width:auto;min-width:170px}
 .ce-txt{line-height:1.6;font-size:.92rem}.ce-txt h3{margin-bottom:10px}.ce-txt ul,.ce-txt ol{padding-left:22px;margin:6px 0 10px}.ce-txt li{margin-bottom:6px}.ce-txt p{margin:6px 0}.ce-tw{overflow-x:auto;margin:8px 0}.ce-tw th{white-space:normal}@media(max-width:700px){.ce-tw table{font-size:.78rem}.ce-tw th,.ce-tw td{padding:8px 4px;hyphens:auto}.ce-tw th{letter-spacing:0;font-size:.64rem}}.ce-tw td{vertical-align:top;white-space:normal}
+.ce-nbar{margin:0 0 18px;padding:14px 18px 16px;border:1px solid var(--border);border-radius:16px;background:var(--bg-card)}.ce-nbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:13px;background:var(--bg-input)}.ce-nbs button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:11px 6px;border:0;border-radius:9px;background:none;color:var(--text-muted);font:inherit;font-size:.94rem;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}.ce-nbs button:hover{color:var(--text-main)}.ce-nbs .on,.ce-nbs .on:hover{background:var(--primary);color:var(--on-primary)}.ce-nbx{margin-top:12px;padding:0 4px;font-size:.9rem;line-height:1.55}.ce-nbx ul{display:flex;flex-wrap:wrap;gap:2px 28px;margin:4px 0 0;padding:0;list-style:none;color:var(--text-muted)}.ce-nbx li b{color:var(--text-main)}
+.ce-esc.duas{grid-template-columns:repeat(2,1fr)}.ce-esc.ce-escn button{align-items:flex-start}.ce-escn small+small{margin-top:6px}.ce-qh>strong sub{display:block;margin-top:3px;font-size:.68rem;font-weight:600;color:var(--text-muted);vertical-align:0;white-space:nowrap}.ce-pts i.ja{opacity:.4}
+.ce-dl{display:block;width:100%;padding:13px 4px;border:0;border-top:1px solid var(--border);background:none;color:var(--text-main);font:inherit;text-align:left;cursor:pointer}.ce-dl:hover b{color:var(--accent)}.ce-dl1{display:flex;align-items:center;justify-content:space-between;gap:12px}.ce-dl1 em{font-style:normal;white-space:nowrap}.ce-dl .sim-bi-track{display:block;margin:8px 0 6px}.ce-dl small{display:block;color:var(--text-muted);font-size:.82rem;line-height:1.45}h3+.ce-dl{margin-top:10px}.ce-dg{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.ce-dg{grid-template-columns:1fr;gap:0}}
+.ce-geral button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 4px;border:0;border-top:1px solid var(--border);background:none;color:var(--text-main);font:inherit;text-align:left;cursor:pointer}.ce-geral h3{margin-bottom:12px}.ce-geral button:hover b{color:var(--accent)}.ce-geral button span{flex:1;min-width:0}.ce-geral button small{display:block;color:var(--text-muted);font-size:.86rem;line-height:1.45}.ce-geral em{font-style:normal;color:var(--text-muted)}.ce-geral i,.ce-nb h3 i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--primary);color:var(--on-primary);font-style:normal;font-size:.9rem;font-weight:700}
+.ce-nb.card{padding:0;overflow:hidden}.ce-nb>h3{display:flex;align-items:center;gap:14px;margin:0;padding:15px 22px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--primary) 13%,var(--bg-card));font-size:1.12rem}.ce-nb>h3 span{flex:1}.ce-nb>h3 em{font-style:normal}.ce-nbc{padding:18px 22px 22px;font-size:.96rem}.ce-nbc h4{margin:22px 0 10px;font-size:.98rem}.ce-nbc h4:first-child{margin-top:0}
+.ce-cp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:break-word;gap:12px;margin:10px 0 16px}.ce-cp>div{border:1px solid var(--border);border-top:4px solid var(--c,var(--primary));border-radius:12px;padding:14px 16px;background:var(--bg-input)}.ce-cp>div>b:first-child{display:block;font-size:1.02rem}.ce-cp>div>small{display:block;margin-bottom:8px;color:var(--text-muted)}.ce-txt .ce-cp ul{margin:0;padding-left:18px}.ce-cp li:last-child{margin-bottom:0}
+.ce-az{--c:#4a90d9}.ce-vd{--c:var(--ok)}.ce-vm{--c:var(--danger)}.ce-am{--c:var(--warning)}
+.ce-fx{display:flex;align-items:stretch;overflow-wrap:break-word;gap:30px;margin:10px 0}.ce-fx>div{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--c,var(--text-main)) 40%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c,var(--text-main)) 9%,var(--bg-card));text-align:center;line-height:1.45}.ce-fx>div+div::before{content:'→';position:absolute;left:-30px;top:50%;width:28px;transform:translateY(-50%);color:var(--text-muted);font-size:1.15rem;text-align:center}.ce-fx small{display:block;color:var(--text-muted);font-size:.8rem}
+.ce-pa{counter-reset:p;margin:10px 0 14px}.ce-pa>div{position:relative;padding:0 0 14px 46px;line-height:1.55}.ce-pa>div::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:-3px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--primary);font-size:.86rem;font-weight:700}.ce-pa>div:not(:last-child)::after{content:'';position:absolute;left:15px;top:31px;bottom:5px;border-left:1.5px solid var(--border)}.ce-pa>div:last-child{padding-bottom:0}
+.ce-cx{margin:14px 0;padding:12px 16px;border-left:4px solid var(--c,var(--accent));border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--c,var(--accent)) 9%,var(--bg-card))}.ce-cx>b:first-child{display:block;margin-bottom:4px}.ce-cx p:last-child,.ce-txt .ce-cx ul:last-child{margin-bottom:0}.ce-nbc .tbl td:first-child{background:color-mix(in srgb,var(--text-main) 5%,transparent)}
+.ce-av{margin:14px 0;padding:12px 16px;border:1px solid color-mix(in srgb,var(--danger) 40%,transparent);border-radius:12px;background:color-mix(in srgb,var(--danger) 7%,var(--bg-card))}.ce-av summary{cursor:pointer}.ce-txt .ce-av ul{margin:8px 0 0;padding-left:20px}.ce-av li:last-child{margin-bottom:0}.ce-nbc .ce-lei{margin-bottom:0}
+@media(max-width:700px){.ce-fx+.ce-fx{margin-top:26px}.ce-nbar{padding:10px 12px 14px}.ce-nbs button{flex-direction:column;gap:2px;padding:9px 2px;font-size:.8rem}.ce-nbx ul{display:block}.ce-esc.duas{grid-template-columns:1fr}.ce-nb>h3{padding:13px 16px}.ce-nbc{padding:16px}.ce-cp{grid-template-columns:minmax(0,1fr)}.ce-fx{flex-direction:column;gap:26px}.ce-fx>div+div::before{content:'↓';left:50%;top:-14px;transform:translate(-50%,-50%)}}
 .ce-meu{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border);font-size:.9rem;line-height:1.55}.ce-meu details{flex:1;min-width:0}.ce-meu summary{cursor:pointer}.ce-meu details>div{margin-top:8px;padding:8px 12px;border-left:3px solid var(--accent)}.ce-meu small{white-space:nowrap;color:var(--text-muted)}
 .ce-sesh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ce-card{padding:34px 22px;text-align:center;font-size:1.08rem;line-height:1.65}.ce-f,.ce-v{display:table;margin:0 auto;text-align:left}.ce-sesh+.sim-prog{margin-bottom:14px}.container>.hint{margin:0 0 14px}.ce-card hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 .ce-notas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ce-notas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px}.ce-notas small{font-weight:400;opacity:.8}

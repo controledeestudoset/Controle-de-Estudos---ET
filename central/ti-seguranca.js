@@ -4,51 +4,29 @@ const MP = 'https://www.planalto.gov.br/ccivil_03/mpv/antigas_2001/2200-2.htm', 
 centralAdd({
   id: 'ti-seguranca', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'MP 2.200-2/2001 (ICP-Brasil) · Cartilha de Segurança para Internet, do CERT.br · Conceitos consagrados de criptografia e backup',
+  novo: 1,
   resumo: [
     { t: '🛡️ Princípios da segurança', ini: 'segurança é garantir que só a pessoa certa veja, que ninguém altere escondido, que o sistema esteja no ar quando preciso e que dê para saber quem fez o quê.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Princípio</th><th>Garante que</th></tr></thead><tbody>
-      <tr><td><b>Confidencialidade</b></td><td>só <b>autorizados</b> acessem</td></tr>
-      <tr><td><b>Integridade</b></td><td>a informação <b>não foi alterada</b> indevidamente</td></tr>
-      <tr><td><b>Disponibilidade</b></td><td>esteja <b>acessível</b> quando necessária</td></tr>
-      <tr><td><b>Autenticidade</b></td><td>o <b>autor</b> é quem diz ser</td></tr>
-      <tr><td><b>Não repúdio</b></td><td>o autor <b>não possa negar</b> o que fez</td></tr></tbody></table></div>
-      <p>A <b>tríade clássica</b> é formada pelos três primeiros: <b>CID</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Confidencialidade</b>Só <b>autorizados</b> acessam</div><div class="ce-az"><b>Integridade</b>A informação <b>não foi alterada</b> indevidamente</div><div class="ce-az"><b>Disponibilidade</b>Está <b>acessível</b> quando necessária</div><div><b>Autenticidade</b>O <b>autor</b> é quem diz ser</div><div><b>Não repúdio</b>O autor <b>não pode negar</b> o que fez</div></div>`,
+      av: ['A <b>tríade clássica</b> são os três primeiros: <b>CID</b>.', '<b>Sigilo</b> é confidencialidade, e não integridade.', 'Serviço <b>fora do ar</b> atinge a disponibilidade.'] },
     { t: '🦠 Códigos maliciosos', ini: 'malware é o nome de família para programas feitos para causar dano. Vírus é só um deles. Cada tipo se define pelo que faz ou por como se espalha.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Marca registrada</th></tr></thead><tbody>
-      <tr><td><b>Vírus</b></td><td>Insere cópias em <b>outros arquivos</b>; depende da execução do hospedeiro</td></tr>
-      <tr><td><b>Worm</b></td><td>Espalha-se <b>sozinho</b> pela rede, sem hospedeiro</td></tr>
-      <tr><td><b>Cavalo de troia</b></td><td><b>Parece útil</b>, mas também age escondido</td></tr>
-      <tr><td><b>Ransomware</b></td><td>Torna dados inacessíveis e pede <b>resgate</b></td></tr>
-      <tr><td><b>Spyware</b></td><td><b>Monitora</b> e envia a terceiros. Keylogger captura <b>teclas</b></td></tr>
-      <tr><td><b>Bot</b></td><td>Permite <b>controle remoto</b>; a máquina vira “zumbi”</td></tr>
-      <tr><td><b>Backdoor</b></td><td>Abre uma <b>porta para o retorno</b> do invasor</td></tr>
-      <tr><td><b>Rootkit</b></td><td><b>Esconde</b> a invasão</td></tr></tbody></table></div>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Marca registrada</th></tr></thead><tbody><tr><td><b>Vírus</b></td><td>Insere cópias em <b>outros arquivos</b>; depende da execução do hospedeiro</td></tr><tr><td><b>Worm</b></td><td>Espalha-se <b>sozinho</b> pela rede, sem hospedeiro</td></tr><tr><td><b>Cavalo de troia</b></td><td><b>Parece útil</b>, mas também age escondido</td></tr><tr><td><b>Ransomware</b></td><td>Torna dados inacessíveis e pede <b>resgate</b></td></tr><tr><td><b>Spyware</b></td><td><b>Monitora</b> e envia a terceiros. Keylogger captura <b>teclas</b></td></tr><tr><td><b>Bot</b></td><td>Permite <b>controle remoto</b>; a máquina vira “zumbi”</td></tr><tr><td><b>Backdoor</b></td><td>Abre uma <b>porta para o retorno</b> do invasor</td></tr><tr><td><b>Rootkit</b></td><td><b>Esconde</b> a invasão</td></tr></tbody></table></div>`,
+      av: ['<b>Vírus</b> precisa de hospedeiro. <b>Worm</b> se espalha <b>sozinho</b>.', '<b>Ransomware</b> pede resgate. <b>Rootkit</b> esconde a invasão.', 'Keylogger captura <b>teclas</b>: é um tipo de spyware.'] },
     { t: '🎣 Golpes e proteção', ini: 'muitos ataques enganam a pessoa, e não a máquina: uma mensagem falsa pede sua senha. Por isso a defesa mistura ferramenta e cuidado.', h: `
-      <ul><li><b>Phishing:</b> mensagem ou página <b>falsa</b> para obter dados da vítima.</li>
-      <li><b>Pharming:</b> <b>redireciona</b> para site falso, mesmo com o endereço certo digitado.</li>
-      <li><b>Negação de serviço (DDoS):</b> sobrecarrega o serviço. Atinge a <b>disponibilidade</b>.</li></ul>
-      <p><b>Defesas:</b></p>
-      <ul><li><b>Firewall:</b> filtra o <b>tráfego</b> de rede. <b>Não substitui</b> o antivírus.</li>
-      <li><b>Antivírus (antimalware):</b> detecta, previne ou remove, e precisa de <b>atualização contínua</b>.</li>
-      <li><b>Verificação em duas etapas:</b> dificulta o acesso mesmo com a senha vazada.</li>
-      <li><b>Privilégio mínimo:</b> usar conta de administrador só quando preciso.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Phishing</b>Mensagem ou página <b>falsa</b> para obter dados</div><div class="ce-vm"><b>Pharming</b><b>Redireciona</b> para site falso, mesmo com o endereço certo</div><div class="ce-vm"><b>Negação de serviço (DDoS)</b><b>Sobrecarrega</b> o serviço</div></div>
+      <h4>Defesas</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Firewall</b>Filtra o <b>tráfego</b> de rede</div><div class="ce-vd"><b>Antivírus (antimalware)</b>Detecta, previne ou remove; precisa de <b>atualização contínua</b></div><div class="ce-vd"><b>Verificação em duas etapas</b>Dificulta o acesso mesmo com a <b>senha vazada</b></div><div class="ce-vd"><b>Privilégio mínimo</b>Conta de administrador só <b>quando preciso</b></div></div>`,
+      av: ['Firewall <b>não substitui</b> o antivírus.', 'DDoS atinge a <b>disponibilidade</b>, e não o sigilo.', 'No <b>pharming</b>, a vítima digitou o endereço <b>certo</b>.'] },
     { t: '🔐 Criptografia e assinatura digital', ini: 'criptografar é embaralhar a mensagem para só quem tem a chave ler. Às vezes a chave é uma só. Às vezes são duas: uma pública, que todos conhecem, e uma privada, só sua.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Simétrica</th><th>Assimétrica</th></tr></thead><tbody>
-      <tr><td><b>Chaves</b></td><td><b>Uma</b>, a mesma nos dois lados</td><td><b>Par</b>: pública e privada</td></tr>
-      <tr><td><b>Velocidade</b></td><td>Mais rápida</td><td>Mais lenta</td></tr>
-      <tr><td><b>Exemplos</b></td><td>AES, DES</td><td>RSA</td></tr></tbody></table></div>
-      <p><b>Qual chave usar?</b></p>
-      <ul><li><b>Sigilo:</b> cifra com a <b>pública do destinatário</b>; ele abre com a privada dele.</li>
-      <li><b>Assinatura:</b> assina com a <b>privada do remetente</b>; todos conferem com a pública dele.</li></ul>
-      <p><b>Assinatura digital</b> garante <b>autenticidade, integridade e não repúdio</b>. <b>Não</b> garante sigilo.</p>
-      <p><b>Hash:</b> resumo de tamanho fixo, de mão única. Serve para conferir a <b>integridade</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Simétrica</th><th>Assimétrica</th></tr></thead><tbody><tr><td><b>Chaves</b></td><td><b>Uma</b>, a mesma nos dois lados</td><td><b>Par</b>: pública e privada</td></tr><tr><td><b>Velocidade</b></td><td>Mais rápida</td><td>Mais lenta</td></tr><tr><td><b>Exemplos</b></td><td>AES, DES</td><td>RSA</td></tr></tbody></table></div>
+      <h4>Qual chave usar?</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Sigilo</b>Cifra com a <b>pública do destinatário</b>; ele abre com a privada dele</div><div class="ce-vd"><b>Assinatura</b>Assina com a <b>privada do remetente</b>; todos conferem com a pública dele</div></div>
+      <p><b>Hash:</b> resumo de tamanho fixo, de mão única. Serve para conferir a <b>integridade</b>.</p>`,
+      av: ['Assinatura digital garante <b>autenticidade, integridade e não repúdio</b>. <b>Não</b> garante sigilo.', 'A chave <b>privada</b> nunca é compartilhada.', 'Hash <b>não se desfaz</b>: é de mão única.'] },
     { t: '💾 Backup', ini: 'backup é a cópia que salva você quando algo se perde. A diferença entre os tipos está em quanto copiam a cada vez e no trabalho para restaurar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Copia</th><th>Para restaurar</th></tr></thead><tbody>
-      <tr><td><b>Completo</b></td><td>Tudo</td><td>Só ele</td></tr>
-      <tr><td><b>Incremental</b></td><td>O que mudou desde o <b>último backup</b>, completo ou incremental</td><td>Completo + <b>todos</b> os incrementais</td></tr>
-      <tr><td><b>Diferencial</b></td><td>O que mudou desde o <b>último completo</b></td><td>Completo + <b>último</b> diferencial</td></tr></tbody></table></div>
-      <p><b>Troca:</b> o incremental copia mais rápido; o diferencial restaura com menos passos.</p>
-      <p>Guarde cópia em <b>local separado</b>: o ransomware pode atingir também o disco conectado.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Copia</th><th>Para restaurar</th></tr></thead><tbody><tr><td><b>Completo</b></td><td>Tudo</td><td>Só ele</td></tr><tr><td><b>Incremental</b></td><td>O que mudou desde o <b>último backup</b>, completo ou incremental</td><td>Completo + <b>todos</b> os incrementais</td></tr><tr><td><b>Diferencial</b></td><td>O que mudou desde o <b>último completo</b></td><td>Completo + <b>último</b> diferencial</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Incremental</b><b>Copia</b> mais rápido</div><div class="ce-vd"><b>Diferencial</b><b>Restaura</b> com menos passos</div></div>`,
+      av: ['Restaurar o incremental exige o completo + <b>todos</b> os incrementais.', 'O diferencial exige o completo + o <b>último</b> diferencial.', 'Guarde cópia em <b>local separado</b>: o ransomware pode atingir também o disco conectado.'] }
   ],
   bizus: ['CID: Confidencialidade, Integridade e Disponibilidade.', 'Vírus pega carona; worm vai sozinho.', 'Firewall é porteiro; antivírus é médico.', 'Sigilo: PÚBLICA de quem recebe. Assinatura: PRIVADA de quem envia.', 'Diferencial: só o último. Incremental: todos.'],
   jogos: [

@@ -4,40 +4,30 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'trib-principios', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, arts. 145, 148, 150 a 153, 177 e 195, já com a EC 132/2023 · Súmula Vinculante 50',
+  novo: 1,
   resumo: [
     { t: '📜 Legalidade', ini: 'ninguém pode cobrar ou aumentar tributo por decisão do chefe do Executivo. É preciso lei, aprovada por quem representa o povo. Há poucas exceções, só para mudar alíquota.', h: `
-      <p><b>Regra:</b> exigir ou <b>aumentar</b> tributo depende de <b>lei</b>.</p>
-      <p><b>O Executivo pode alterar alíquotas</b>, dentro dos limites da lei:</p>
-      <ul><li><b>II, IE, IPI e IOF</b> (art. 153, § 1º);</li><li><b>CIDE-combustíveis:</b> pode <b>reduzir e restabelecer</b> (art. 177, § 4º, I, b).</li></ul>
-      <p><b>Benefícios fiscais</b> também exigem lei <b>específica</b> (art. 150, § 6º).</p>
-      <p><b>Prazo de pagamento</b> não é aumento: mudar a data de recolhimento não se sujeita à anterioridade (Súmula Vinculante 50).</p>` },
+      <div class="ce-cx ce-az"><b>Regra</b>Exigir ou <b>aumentar</b> tributo depende de <b>lei</b>.</div>
+      <h4>O Executivo pode mexer nas alíquotas, dentro dos limites da lei</h4>
+      <div class="ce-cp"><div class="ce-am"><b>II, IE, IPI e IOF</b><small>art. 153, § 1º</small>Pode <b>alterar</b></div><div class="ce-am"><b>CIDE-combustíveis</b><small>art. 177, § 4º, I, b</small>Pode <b>reduzir e restabelecer</b></div></div>
+      <p><b>Benefícios fiscais</b> também exigem lei <b>específica</b> (art. 150, § 6º).</p>`,
+      av: ['O Executivo altera a <b>alíquota</b>, e nunca a base de cálculo, com esse fundamento.', 'Mudar a <b>data de pagamento</b> não é aumento: não se sujeita à anterioridade (Súmula Vinculante 50).', 'Reduzir tributo por benefício também precisa de <b>lei específica</b>.'] },
     { t: '📅 As duas anterioridades', ini: 'é a regra contra surpresa. A lei que cria ou aumenta tributo precisa esperar duas coisas: virar o ano e passar 90 dias. Conta a que terminar por último.', h: `
-      <ul><li><b>Anual:</b> não cobrar no <b>mesmo exercício</b> em que a lei foi publicada.</li>
-      <li><b>Nonagesimal:</b> não cobrar antes de <b>90 dias</b> da publicação.</li></ul>
-      <p>As duas são <b>cumulativas</b>. Exemplo: lei publicada em 1º de dezembro só permite cobrar em <b>março</b>, porque os 90 dias terminam depois da virada do ano.</p>
-      <p><b>Contribuições da seguridade social:</b> só os <b>90 dias</b> (art. 195, § 6º).</p>
-      <p>Contam da <b>publicação</b> da lei e só protegem contra <b>criação ou aumento</b>. Redução pode valer na hora.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Anual</b>Não cobrar no <b>mesmo exercício</b> em que a lei foi publicada</div><div class="ce-az"><b>Nonagesimal</b>Não cobrar antes de <b>90 dias</b> da publicação</div></div>
+      <p>As duas são <b>cumulativas</b>.</p>
+      <div class="ce-fx"><div><b>1º de dezembro</b><span>Lei publicada</span></div><div><b>Virada do ano</b><span>Cumpriu a anual</span></div><div class="ce-vd"><b>Março</b><span>Fim dos 90 dias: <b>pode cobrar</b></span></div></div>
+      <div class="ce-cx ce-am"><b>Contribuições da seguridade social</b>Só os <b>90 dias</b> (art. 195, § 6º).</div>`,
+      av: ['Os prazos contam da <b>publicação</b> da lei, e não da vigência.', 'Só protegem contra <b>criação ou aumento</b>. Redução pode valer na hora.', 'Lei publicada em dezembro não permite cobrar em <b>1º de janeiro</b>, em regra.'] },
     { t: '🚪 Exceções à anterioridade', ini: 'alguns tributos servem para agir rápido na economia ou em emergências. Por isso não precisam esperar um dos prazos, ou nenhum deles.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tributo</th><th>Espera o ano?</th><th>Espera 90 dias?</th></tr></thead><tbody>
-      <tr><td><b>II, IE e IOF</b></td><td>❌</td><td>❌</td></tr>
-      <tr><td><b>Imposto extraordinário de guerra</b> e empréstimo compulsório de <b>calamidade ou guerra</b></td><td>❌</td><td>❌</td></tr>
-      <tr><td><b>IPI</b></td><td>❌</td><td>✅</td></tr>
-      <tr><td><b>Contribuições da seguridade social</b></td><td>❌</td><td>✅</td></tr>
-      <tr><td><b>CIDE-combustíveis</b> (restabelecer alíquota)</td><td>❌</td><td>✅</td></tr>
-      <tr><td><b>IR</b></td><td>✅</td><td>❌</td></tr>
-      <tr><td><b>Base de cálculo do IPVA e do IPTU</b></td><td>✅</td><td>❌</td></tr></tbody></table></div>
-      <p><b>Empréstimo compulsório para investimento público</b> espera os dois prazos. O <b>Imposto Seletivo</b> (art. 153, VIII) não está entre as exceções.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tributo</th><th>Espera o ano?</th><th>Espera 90 dias?</th></tr></thead><tbody><tr><td><b>II, IE e IOF</b></td><td>❌</td><td>❌</td></tr><tr><td><b>Imposto extraordinário de guerra</b> e empréstimo compulsório de <b>calamidade ou guerra</b></td><td>❌</td><td>❌</td></tr><tr><td><b>IPI</b></td><td>❌</td><td>✅</td></tr><tr><td><b>Contribuições da seguridade social</b></td><td>❌</td><td>✅</td></tr><tr><td><b>CIDE-combustíveis</b> (restabelecer alíquota)</td><td>❌</td><td>✅</td></tr><tr><td><b>IR</b></td><td>✅</td><td>❌</td></tr><tr><td><b>Base de cálculo do IPVA e do IPTU</b></td><td>✅</td><td>❌</td></tr></tbody></table></div>`,
+      av: ['<b>IR</b> espera o ano, mas não os 90 dias. O <b>IPI</b> é o contrário.', 'Do IPVA e do IPTU, só a <b>base de cálculo</b> escapa dos 90 dias. A alíquota não.', 'Empréstimo compulsório para <b>investimento</b> espera os dois prazos. O <b>Imposto Seletivo</b> (art. 153, VIII) não está entre as exceções.'] },
     { t: '⚖️ Irretroatividade, igualdade e confisco', ini: 'a lei nova não alcança o que já aconteceu, trata igual quem está na mesma situação e não pode tomar o patrimônio da pessoa por meio do tributo.', h: `
-      <ul><li><b>Irretroatividade:</b> não alcança fato gerador <b>anterior ao início da vigência</b> da lei que criou ou aumentou.</li>
-      <li><b>Isonomia:</b> proibida distinção por <b>ocupação profissional ou função</b>.</li>
-      <li><b>Capacidade contributiva:</b> <b>sempre que possível</b>, os <b>impostos</b> terão caráter pessoal.</li>
-      <li><b>Não confisco:</b> vale para <b>todo tributo</b>.</li></ul>
-      <p><b>Novidade da EC 132/2023:</b> o Sistema Tributário deve observar <b>simplicidade, transparência, justiça tributária, cooperação e defesa do meio ambiente</b> (art. 145, § 3º).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Irretroatividade</b>Não alcança fato gerador <b>anterior ao início da vigência</b> da lei que criou ou aumentou</div><div class="ce-az"><b>Isonomia</b>Proibida distinção por <b>ocupação profissional ou função</b></div><div class="ce-az"><b>Capacidade contributiva</b><b>Sempre que possível</b>, os <b>impostos</b> terão caráter pessoal</div><div class="ce-az"><b>Não confisco</b>Vale para <b>todo tributo</b></div></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 132/2023</b>O Sistema Tributário deve observar <b>simplicidade, transparência, justiça tributária, cooperação e defesa do meio ambiente</b> (art. 145, § 3º).</div>`,
+      av: ['O caráter pessoal é <b>sempre que possível</b>, e não sempre.', 'O texto da capacidade contributiva fala em <b>impostos</b>; o não confisco, em <b>tributo</b>.', 'Irretroatividade olha a <b>vigência</b> da lei. Anterioridade olha a <b>publicação</b>.'] },
     { t: '🗺️ Limites entre os entes', ini: 'como o Brasil é uma federação, um ente não pode usar tributo para prejudicar outro nem para dificultar a circulação de pessoas e mercadorias pelo país.', h: `
-      <ul><li><b>Tráfego:</b> tributo interestadual ou intermunicipal não pode limitar a circulação. <b>Pedágio</b> pode ser cobrado.</li>
-      <li><b>Uniformidade geográfica:</b> tributo da União é igual em todo o país. Cabe <b>incentivo regional</b> para equilibrar o desenvolvimento.</li>
-      <li><b>Isenção heterônoma:</b> a União <b>não pode isentar</b> tributo dos Estados, do DF ou dos Municípios.</li>
-      <li><b>Procedência ou destino:</b> Estados, DF e Municípios não podem diferenciar bens e serviços por esse critério.</li></ul>` }
+      <div class="ce-cp"><div><b>Tráfego</b>Tributo interestadual ou intermunicipal não pode limitar a circulação. <b>Pedágio</b> pode ser cobrado.</div><div><b>Uniformidade geográfica</b>Tributo da União é igual em todo o país. Cabe <b>incentivo regional</b>.</div><div class="ce-vm"><b>Isenção heterônoma</b>A União <b>não pode isentar</b> tributo dos Estados, do DF ou dos Municípios.</div><div><b>Procedência ou destino</b>Estados, DF e Municípios não podem diferenciar bens e serviços por esse critério.</div></div>`,
+      av: ['A uniformidade admite exceção: <b>incentivo</b> para equilibrar o desenvolvimento entre as regiões.', '<b>Pedágio</b> não viola a liberdade de tráfego.', 'Isentar tributo <b>alheio</b> é proibido à União, mesmo por lei.'] }
   ],
   bizus: ['O Executivo mexe na alíquota do quarteto II, IE, IPI e IOF.', 'Virou o ano E passaram 90 dias: vale o que terminar por último.', 'IPI espera 90; IR espera o ano. Um é o contrário do outro.', 'Capacidade contributiva fala em IMPOSTOS; confisco fala em TRIBUTO.', 'Cada um isenta o que é seu.'],
   jogos: [

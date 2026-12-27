@@ -2,57 +2,32 @@
 centralAdd({
   id: 'port-periodo', revisado: '2026-12-27',
   fontes: 'Coordenação e subordinação em resumo nosso, conferidas em material de estudo; frases e questões próprias',
+  novo: 1,
   resumo: [
     { t: '🚃 Coordenação', ini: 'cada verbo costuma formar uma oração. Quando elas são independentes, há coordenação.', h: `
       <p><b>Período simples:</b> uma oração. <b>Período composto:</b> duas ou mais.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Coordenada</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Aditiva:</b> soma</td><td>Estuda <b>e</b> trabalha. Não come <b>nem</b> dorme.</td></tr>
-      <tr><td><b>Adver&shy;sativa:</b> opõe</td><td>Tentou, <b>mas</b> falhou.</td></tr>
-      <tr><td><b>Alternativa:</b> escolhe</td><td><b>Ora</b> ri, <b>ora</b> chora.</td></tr>
-      <tr><td><b>Conclusiva:</b> conclui</td><td>Pagou; <b>logo</b>, está em dia.</td></tr>
-      <tr><td><b>Explicativa:</b> justifica</td><td>Entre, <b>que</b> está frio.</td></tr></tbody></table></div>
-      <p><b>Sem conjunção:</b> oração <b>assindética</b>. “Cheguei, sentei, dormi.”</p>
-      <p><b>O “e” pode opor:</b> “Estudou muito <b>e</b> não passou.” Vale “mas”.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Coordenada</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Aditiva:</b> soma</td><td>Estuda <b>e</b> trabalha. Não come <b>nem</b> dorme.</td></tr><tr><td><b>Adver&shy;sativa:</b> opõe</td><td>Tentou, <b>mas</b> falhou.</td></tr><tr><td><b>Alternativa:</b> escolhe</td><td><b>Ora</b> ri, <b>ora</b> chora.</td></tr><tr><td><b>Conclusiva:</b> conclui</td><td>Pagou; <b>logo</b>, está em dia.</td></tr><tr><td><b>Explicativa:</b> justifica</td><td>Entre, <b>que</b> está frio.</td></tr></tbody></table></div>`,
+      av: ['O <b>“e”</b> pode opor: “Estudou muito <b>e</b> não passou” vale “mas”.', 'Sem conjunção, a oração é <b>assindética</b>: “Cheguei, sentei, dormi.”', '<b>“Que”</b> também pode ser explicativo: “Entre, <b>que</b> está frio.”'] },
     { t: '🧩 Orações substantivas', ini: 'são orações que ocupam o lugar de um nome. Dá para trocar por “isso”.', h: `
-      <p><b>Teste:</b> troque a oração por <b>isso</b>. “Sei <b>que ele vem</b>”: “Sei <b>isso</b>.”</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Função</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Subjetiva:</b> sujeito</td><td>É certo <b>que ele vem</b>.</td></tr>
-      <tr><td><b>Objetiva direta</b></td><td>Disse <b>que vem</b>.</td></tr>
-      <tr><td><b>Objetiva indireta</b></td><td>Preciso <b>de que venha</b>.</td></tr>
-      <tr><td><b>Completiva nominal</b></td><td>Tenho medo <b>de que caia</b>.</td></tr>
-      <tr><td><b>Predicativa</b></td><td>A verdade é <b>que caiu</b>.</td></tr>
-      <tr><td><b>Apositiva</b></td><td>Só peço isto: <b>que venha</b>.</td></tr></tbody></table></div>
-      <p><b>O “que” e o “se”, aqui, são conjunções integrantes:</b> “Não sei <b>se</b> ele vem.”</p>
-      <p><b>Subjetiva × predicativa:</b> “É certo <b>que</b>”: não há sujeito antes. “<b>A verdade</b> é que”: o sujeito é “a verdade”.</p>` },
+      <div class="ce-cx ce-vd"><b>Teste</b>Troque a oração por <b>isso</b>. “Sei <b>que ele vem</b>”: “Sei <b>isso</b>.”</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Função</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Subjetiva:</b> sujeito</td><td>É certo <b>que ele vem</b>.</td></tr><tr><td><b>Objetiva direta</b></td><td>Disse <b>que vem</b>.</td></tr><tr><td><b>Objetiva indireta</b></td><td>Preciso <b>de que venha</b>.</td></tr><tr><td><b>Completiva nominal</b></td><td>Tenho medo <b>de que caia</b>.</td></tr><tr><td><b>Predicativa</b></td><td>A verdade é <b>que caiu</b>.</td></tr><tr><td><b>Apositiva</b></td><td>Só peço isto: <b>que venha</b>.</td></tr></tbody></table></div>`,
+      av: ['“É certo <b>que</b>”: subjetiva, sem sujeito antes. “<b>A verdade</b> é que”: <b>predicativa</b>.', 'O “que” e o <b>“se”</b>, aqui, são conjunções integrantes: “Não sei <b>se</b> ele vem.”', 'Nome que pede preposição: completiva <b>nominal</b>. Verbo que pede: objetiva <b>indireta</b>.'] },
     { t: '🎨 Orações adjetivas', ini: 'são orações que caracterizam um nome. Começam com um pronome relativo.', h: `
-      <p><b>Teste:</b> o “que” vale <b>o qual</b> ou <b>a qual</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Restritiva</th><th>Explicativa</th></tr></thead><tbody>
-      <tr><td><b>Vírgula</b></td><td><b>Não</b></td><td><b>Sim</b></td></tr>
-      <tr><td><b>Alcança</b></td><td>Só <b>uma parte</b></td><td><b>Todos</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Os carros <b>que são velhos</b> poluem.</td><td>O Sol, <b>que é uma estrela</b>, brilha.</td></tr></tbody></table></div>
-      <p><b>Tirar ou pôr a vírgula muda o sentido,</b> mesmo que a gramática continue certa.</p>
-      <p><b>O relativo tem função na oração dele:</b></p>
-      <ul><li>“O aluno <b>que</b> saiu”: o aluno saiu. É <b>sujeito</b>.</li><li>“O livro <b>que</b> li”: li o livro. É <b>objeto direto</b>.</li></ul>` },
+      <div class="ce-cx ce-vd"><b>Teste</b>O “que” vale <b>o qual</b> ou <b>a qual</b>.</div>
+      <div class="ce-cp"><div class="ce-am"><b>Restritiva: sem vírgula</b><small>Os carros <b>que são velhos</b> poluem.</small>Alcança só <b>uma parte</b></div><div class="ce-az"><b>Explicativa: com vírgula</b><small>O Sol, <b>que é uma estrela</b>, brilha.</small>Alcança <b>todos</b></div></div>
+      <h4>O relativo tem função na oração dele</h4>
+      <div class="ce-cp"><div><b>“O aluno <b>que</b> saiu”</b>O aluno saiu: <b>sujeito</b></div><div><b>“O livro <b>que</b> li”</b>Li o livro: <b>objeto direto</b></div></div>`,
+      av: ['Tirar ou pôr a vírgula <b>muda o sentido</b>, mesmo com a gramática certa.', 'Vale <b>o qual</b>? Adjetiva. Vale <b>isso</b>? Substantiva.', 'A função do “que” se vê na oração <b>dele</b>, e não na principal.'] },
     { t: '⏳ Orações adverbiais', ini: 'são orações que dizem quando, por que, para que ou em que condição.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Causal</b></td><td><b>Como</b> choveu, fiquei.</td></tr>
-      <tr><td><b>Consecutiva</b></td><td>Falou <b>tanto que</b> ficou rouco.</td></tr>
-      <tr><td><b>Concessiva</b></td><td><b>Mesmo que</b> chova, irei.</td></tr>
-      <tr><td><b>Condicional</b></td><td><b>Contanto que</b> pague, pode ficar.</td></tr>
-      <tr><td><b>Conformativa</b></td><td>Fiz <b>conforme</b> pediram.</td></tr>
-      <tr><td><b>Comparativa</b></td><td>Corre <b>mais do que</b> eu.</td></tr>
-      <tr><td><b>Final</b></td><td>Estudo <b>para que</b> eu passe.</td></tr>
-      <tr><td><b>Proporcional</b></td><td><b>Quanto mais</b> lê, mais aprende.</td></tr>
-      <tr><td><b>Temporal</b></td><td><b>Assim que</b> chegar, ligue.</td></tr></tbody></table></div>
-      <p><b>Causa × consequência:</b> em “Falou tanto que ficou rouco”, falar é a <b>causa</b>, e ficar rouco é a <b>consequência</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Causal</b></td><td><b>Como</b> choveu, fiquei.</td></tr><tr><td><b>Consecutiva</b></td><td>Falou <b>tanto que</b> ficou rouco.</td></tr><tr><td><b>Concessiva</b></td><td><b>Mesmo que</b> chova, irei.</td></tr><tr><td><b>Condicional</b></td><td><b>Contanto que</b> pague, pode ficar.</td></tr><tr><td><b>Conformativa</b></td><td>Fiz <b>conforme</b> pediram.</td></tr><tr><td><b>Comparativa</b></td><td>Corre <b>mais do que</b> eu.</td></tr><tr><td><b>Final</b></td><td>Estudo <b>para que</b> eu passe.</td></tr><tr><td><b>Proporcional</b></td><td><b>Quanto mais</b> lê, mais aprende.</td></tr><tr><td><b>Temporal</b></td><td><b>Assim que</b> chegar, ligue.</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Causa × consequência</b>“Falou tanto que ficou rouco”: falar é a <b>causa</b>, e ficar rouco é a <b>consequência</b>.</div>`,
+      av: ['<b>“Tanto que”</b> marca a consequência.', '<b>Concessiva</b> não impede: “<b>Mesmo que</b> chova, irei”.', '<b>Contanto que</b> é condição, e não tempo.'] },
     { t: '✂️ Reduzidas e palavras de vários usos', ini: 'a oração pode perder a conjunção. O verbo fica em uma forma sem tempo definido.', h: `
       <p><b>Reduzida:</b> sem conjunção, com o verbo no <b>infinitivo, gerúndio ou particípio</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Reduzida</th><th>Desenvolvida</th></tr></thead><tbody>
-      <tr><td><b>Ao chegar</b>, ligue.</td><td><b>Quando chegar</b>, ligue.</td></tr>
-      <tr><td><b>Estudando</b>, passará.</td><td><b>Se estudar</b>, passará.</td></tr>
-      <tr><td><b>Terminada</b> a aula, saiu.</td><td><b>Quando terminou</b> a aula, saiu.</td></tr></tbody></table></div>
-      <p><b>A mesma palavra, sentidos diferentes:</b></p>
-      <ul><li><b>Como:</b> causa, no começo (“Como choveu, fiquei”); comparação (“Forte como um touro”); conformidade (“Fiz como pediu”).</li><li><b>Desde que:</b> tempo (“desde que nasceu”); condição (“desde que pague”).</li><li><b>Se:</b> condição (“Se chover, fico”); integrante (“Não sei se chove”).</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Reduzida</th><th>Desenvolvida</th></tr></thead><tbody><tr><td><b>Ao chegar</b>, ligue.</td><td><b>Quando chegar</b>, ligue.</td></tr><tr><td><b>Estudando</b>, passará.</td><td><b>Se estudar</b>, passará.</td></tr><tr><td><b>Terminada</b> a aula, saiu.</td><td><b>Quando terminou</b> a aula, saiu.</td></tr></tbody></table></div>
+      <h4>A mesma palavra, sentidos diferentes</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Como</b><ul><li>Causa, no começo: “Como choveu, fiquei”</li><li>Comparação: “Forte como um touro”</li><li>Conformidade: “Fiz como pediu”</li></ul></div><div class="ce-am"><b>Desde que</b><ul><li>Tempo: “desde que nasceu”</li><li>Condição: “desde que pague”</li></ul></div><div class="ce-vd"><b>Se</b><ul><li>Condição: “Se chover, fico”</li><li>Integrante: “Não sei se chove”</li></ul></div></div>`,
+      av: ['<b>Estudando</b>, passará = <b>se estudar</b>: é condição, e não só tempo.', 'O <b>“se”</b> integrante cabe em “isso”.', 'Olhe o <b>sentido</b>, e não a palavra decorada.'] }
   ],
   bizus: ['Coordenada anda sozinha.', 'Cabe “isso”: substantiva.', 'Com vírgula, todos; sem vírgula, parte.', 'Tanto que: consequência.', 'Sem conjunção e com -ndo: reduzida.'],
   jogos: [

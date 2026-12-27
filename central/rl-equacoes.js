@@ -2,37 +2,33 @@
 centralAdd({
   id: 'rl-equacoes', revisado: '2026-12-27',
   fontes: 'Regras consagradas de equações, funções, exponencial e logaritmo; problemas próprios',
+  novo: 1,
   resumo: [
     { t: '🟰 Primeiro grau e sistemas', ini: 'equação é uma balança com um número escondido. O que você faz de um lado, faz do outro.', h: `
-      <ul><li><b>1.</b> Ponha os <b>x</b> de um lado e os números do outro.</li><li><b>2.</b> Quem muda de lado <b>troca de sinal</b>.</li><li><b>3.</b> Divida pelo número que está com o x.</li></ul>
-      <p><b>Ex.:</b> 4x − 3 = x + 9 → 3x = 12 → <b>x = 4</b>.</p>
-      <p><b>Sistema:</b> são duas equações com duas letras. <b>Some ou subtraia</b> uma da outra para uma letra sumir.</p>
-      <p><b>Ex.:</b> x + y = 10 e x − y = 4. Somando: 2x = 14, x = <b>7</b> e y = <b>3</b>.</p>` },
+      <div class="ce-pa"><div>Ponha os <b>x</b> de um lado e os números do outro</div><div>Quem muda de lado <b>troca de sinal</b></div><div>Divida pelo número que está com o x</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Primeiro grau</b>4x − 3 = x + 9 → 3x = 12 → <b>x = 4</b>.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Sistema: some ou subtraia para uma letra sumir</b>x + y = 10 e x − y = 4. Somando: 2x = 14, x = <b>7</b> e y = <b>3</b>.</div>`,
+      av: ['Mudou de lado? <b>Troque o sinal</b>.', 'Confira o que a questão pede: <b>x, y</b> ou a soma.', 'Teste o resultado nas <b>duas</b> equações.'] },
     { t: '✖️ Segundo grau', ini: 'aparece um x ao quadrado. Por isso, pode haver duas respostas.', h: `
-      <p><b>Forma:</b> ax² + bx + c = 0. Calcule <b>Δ = b² − 4ac</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Δ</th><th>Raízes reais</th></tr></thead><tbody>
-      <tr><td>Positivo</td><td><b>Duas</b> diferentes</td></tr>
-      <tr><td>Zero</td><td><b>Duas iguais</b></td></tr>
-      <tr><td>Negativo</td><td><b>Nenhuma</b></td></tr></tbody></table></div>
-      <p><b>Raízes:</b> x = (−b ± √Δ) ÷ 2a.</p>
-      <p><b>Atalho:</b> soma = <b>−b/a</b> e produto = <b>c/a</b>. Ex.: x² − 7x + 10 = 0. Soma 7 e produto 10: <b>2 e 5</b>.</p>` },
+      <p><b>Forma:</b> ax² + bx + c = 0. <b>Δ = b² − 4ac</b>. <b>Raízes:</b> x = (−b ± √Δ) ÷ 2a.</p>
+      <div class="ce-cp"><div class="ce-vd"><b>Δ positivo</b><b>Duas</b> raízes diferentes</div><div><b>Δ zero</b><b>Duas iguais</b></div><div class="ce-vm"><b>Δ negativo</b><b>Nenhuma</b> raiz real</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Atalho: soma = −b/a e produto = c/a</b>x² − 7x + 10 = 0. Soma 7 e produto 10: <b>2 e 5</b>.</div>`,
+      av: ['A soma é <b>menos</b> b sobre a: atenção ao sinal.', 'Δ negativo: não há raiz <b>real</b>.', 'Antes de usar, deixe a equação <b>igual a zero</b>.'] },
     { t: '📈 Função do primeiro grau', ini: 'função é uma máquina: entra um número e sai outro. No primeiro grau, o desenho é uma reta.', h: `
-      <p><b>f(x) = ax + b</b>, em que <b>a</b> é quanto muda a cada unidade e <b>b</b> é o valor fixo.</p>
-      <ul><li><b>a positivo:</b> crescente.</li><li><b>a negativo:</b> decrescente.</li><li><b>Raiz:</b> onde f(x) = 0.</li></ul>
-      <p><b>Ex.:</b> encanador cobra R$ 50,00 de visita e R$ 30,00 por hora. f(x) = 30x + 50. Em 2 horas: <b>R$ 110,00</b>.</p>
-      <p><b>Com dois pontos:</b> a = variação de y ÷ variação de x.</p>` },
+      <p><b>f(x) = ax + b</b>: <b>a</b> é quanto muda a cada unidade, e <b>b</b> é o valor fixo.</p>
+      <div class="ce-cp"><div class="ce-vd"><b>a positivo</b><b>Crescente</b></div><div class="ce-vm"><b>a negativo</b><b>Decrescente</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Encanador: R$ 50,00 de visita e R$ 30,00 por hora</b>f(x) = 30x + 50. Em 2 horas: <b>R$ 110,00</b>.</div>`,
+      av: ['O valor <b>fixo</b> é o b. O que se <b>multiplica</b> é o a.', 'Com dois pontos: a = variação de <b>y</b> ÷ variação de <b>x</b>.', '<b>Raiz</b> é onde f(x) = 0, e não onde x = 0.'] },
     { t: '🎢 Função do segundo grau', ini: 'o desenho é uma curva em forma de U, que pode estar de cabeça para baixo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>f(x) = ax² + bx + c</th><th>Abre para</th><th>Tem</th></tr></thead><tbody>
-      <tr><td><b>a positivo</b></td><td>cima</td><td>ponto de <b>mínimo</b></td></tr>
-      <tr><td><b>a negativo</b></td><td>baixo</td><td>ponto de <b>máximo</b></td></tr></tbody></table></div>
-      <p><b>Onde está:</b> x = <b>−b ÷ 2a</b>. Para achar o valor máximo ou mínimo, <b>ponha esse x na função</b>.</p>
-      <p><b>Ex.:</b> f(x) = −x² + 6x. x = −6 ÷ −2 = 3. Máximo: −9 + 18 = <b>9</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>a positivo</b>Abre para <b>cima</b> e tem ponto de <b>mínimo</b></div><div class="ce-vm"><b>a negativo</b>Abre para <b>baixo</b> e tem ponto de <b>máximo</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 x = −b ÷ 2a. Depois, ponha esse x na função</b>f(x) = −x² + 6x. x = −6 ÷ −2 = 3. Máximo: −9 + 18 = <b>9</b>.</div>`,
+      av: ['−b ÷ 2a dá <b>onde</b> está o máximo (3), e não o valor máximo (9).', 'Leia o que se pede: a <b>quantidade</b> ou o <b>lucro</b> máximo.', 'a <b>negativo</b> tem máximo.'] },
     { t: '🚀 Exponencial e logaritmo', ini: 'na exponencial, o número escondido está no expoente. O logaritmo é justamente esse expoente.', h: `
-      <p><b>Exponencial:</b> deixe as <b>bases iguais</b>. Ex.: 5ˣ = 125 = 5³ → <b>x = 3</b>.</p>
-      <p><b>Logaritmo:</b> log₂ 8 = <b>3</b>, porque 2³ = 8.</p>
-      <p><b>Na mesma base:</b></p>
-      <ul><li>log do <b>produto</b> = <b>soma</b> dos logs;</li><li>log da <b>divisão</b> = <b>diferença</b> dos logs;</li><li>log da <b>potência</b>: o expoente desce <b>multiplicando</b>.</li></ul>
-      <p><b>Crescimento que dobra:</b> valor inicial × 2 elevado ao <b>número de dobras</b>.</p>` }
+      <div class="ce-cx ce-az"><b>🧮 Exponencial: deixe as bases iguais</b>5ˣ = 125 = 5³ → <b>x = 3</b>.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Logaritmo</b>log₂ 8 = <b>3</b>, porque 2³ = 8.</div>
+      <h4>Na mesma base</h4>
+      <div class="ce-cp"><div><b>Produto</b><b>Soma</b> dos logs</div><div><b>Divisão</b><b>Diferença</b> dos logs</div><div><b>Potência</b>O expoente desce <b>multiplicando</b></div></div>`,
+      av: ['O log é o <b>expoente</b>.', 'Log do produto é <b>soma</b>, e não produto dos logs.', 'Crescimento que dobra: valor inicial × 2 elevado ao <b>número de dobras</b>.'] }
   ],
   bizus: ['Mudou de lado, trocou de sinal.', 'Delta negativo, nenhuma raiz real.', 'O fixo é b; o que varia é a.', 'a negativo, curva triste, ponto máximo.', 'Logaritmo é expoente.'],
   jogos: [

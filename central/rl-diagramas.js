@@ -2,37 +2,25 @@
 centralAdd({
   id: 'rl-diagramas', revisado: '2026-12-26',
   fontes: 'Regras consagradas da lógica de quantificadores e dos diagramas; frases e exemplos próprios',
+  novo: 1,
   resumo: [
     { t: '⭕ Todo A é B', ini: 'desenhe um círculo pequeno dentro de um grande. Todo gato é animal: o círculo dos gatos fica dentro do círculo dos animais.', h: `
-      <p>O conjunto <b>A</b> fica <b>dentro</b> de <b>B</b>.</p>
-      <ul><li><b>Não vale a volta:</b> “todo B é A” não se conclui.</li>
-      <li><b>Vale a contrapositiva:</b> quem <b>não</b> é B <b>não</b> é A.</li></ul>
-      <p><b>Exemplo:</b> todo auditor é concursado. Lia não é concursada → Lia <b>não</b> é auditora. Rui é concursado → <b>nada se conclui</b> sobre ele ser auditor.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>A</b><span>fica <b>dentro</b> de</span></div><div class="ce-vd"><b>B</b></div></div>
+      <div class="ce-cx ce-az"><b>Exemplo: todo auditor é concursado</b><ul><li>Lia não é concursada → Lia <b>não</b> é auditora</li><li>Rui é concursado → <b>nada se conclui</b> sobre ele ser auditor</li></ul></div>`,
+      av: ['<b>Não vale a volta</b>: “todo B é A” não se conclui.', '<b>Vale a contrapositiva</b>: quem não é B não é A.', 'Ser B <b>não garante</b> ser A.'] },
     { t: '↔️ Nenhum A é B', ini: 'são dois círculos separados, que não se encostam. Se nenhum gato é cão, também nenhum cão é gato.', h: `
-      <p>Os conjuntos <b>não têm elemento em comum</b>.</p>
-      <ul><li><b>Vale a volta:</b> “nenhum B é A” diz a mesma coisa.</li>
-      <li>Também equivale a “<b>todo A não é B</b>”: quem está em A está fora de B.</li></ul>
-      <p><b>Exemplo:</b> nenhum atleta é fumante → quem é fumante não é atleta.</p>` },
+      <div class="ce-cx ce-az"><b>Nenhum A é B</b>Os conjuntos <b>não têm elemento em comum</b>. Ex.: nenhum atleta é fumante → quem é fumante não é atleta.</div>`,
+      av: ['<b>Vale a volta</b>: “nenhum B é A” diz a mesma coisa.', 'Equivale a “<b>todo A não é B</b>”.', 'Pode haver quem esteja <b>fora dos dois</b>.'] },
     { t: '🔀 Algum A é B', ini: 'os dois círculos se cruzam, e há pelo menos um elemento no meio. “Algum” quer dizer “no mínimo um”, podendo ser todos.', h: `
-      <p>Existe <b>pelo menos um</b> elemento em comum.</p>
-      <ul><li><b>Vale a volta:</b> algum B é A.</li>
-      <li><b>Não garante</b> que “algum A <b>não</b> é B”. Pode ser que todos sejam.</li></ul>
-      <p><b>“Existe”, “há” e “pelo menos um”</b> significam o mesmo que “algum”.</p>` },
+      <div class="ce-cx ce-az"><b>Algum A é B</b>Existe <b>pelo menos um</b> elemento em comum.</div>`,
+      av: ['<b>Vale a volta</b>: algum B é A.', '<b>Não garante</b> que “algum A não é B”: pode ser que todos sejam.', '<b>“Existe”, “há” e “pelo menos um”</b> valem como “algum”.'] },
     { t: '🧠 O que dá para concluir', ini: 'junte as frases em um só desenho. A conclusão só vale se for verdadeira em todos os desenhos possíveis.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sabendo que</th><th>Conclui-se</th></tr></thead><tbody>
-      <tr><td><b>Todo</b> A é B e <b>todo</b> B é C</td><td><b>Todo</b> A é C</td></tr>
-      <tr><td><b>Todo</b> A é B e <b>nenhum</b> B é C</td><td><b>Nenhum</b> A é C</td></tr>
-      <tr><td><b>Algum</b> A é B e <b>todo</b> B é C</td><td><b>Algum</b> A é C</td></tr>
-      <tr><td><b>Algum</b> A é B e <b>nenhum</b> B é C</td><td><b>Algum</b> A <b>não</b> é C</td></tr>
-      <tr><td><b>Todo</b> A é B e <b>algum</b> B é C</td><td><b>Nada</b> sobre A e C</td></tr></tbody></table></div>
-      <p><b>Cuidado com a última linha:</b> o “algum” pode estar na parte de B que fica fora de A.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sabendo que</th><th>Conclui-se</th></tr></thead><tbody><tr><td><b>Todo</b> A é B e <b>todo</b> B é C</td><td><b>Todo</b> A é C</td></tr><tr><td><b>Todo</b> A é B e <b>nenhum</b> B é C</td><td><b>Nenhum</b> A é C</td></tr><tr><td><b>Algum</b> A é B e <b>todo</b> B é C</td><td><b>Algum</b> A é C</td></tr><tr><td><b>Algum</b> A é B e <b>nenhum</b> B é C</td><td><b>Algum</b> A <b>não</b> é C</td></tr><tr><td><b>Todo</b> A é B e <b>algum</b> B é C</td><td><b>Nada</b> sobre A e C</td></tr></tbody></table></div>`,
+      av: ['<b>Todo</b> A é B e <b>algum</b> B é C: <b>nada</b> sobre A e C.', 'O “algum” pode estar na parte de B que fica <b>fora de A</b>.', 'Com um “algum” nas premissas, a conclusão nunca é <b>“todo”</b>.'] },
     { t: '🔣 Em símbolos', ini: 'são só abreviações. O A de cabeça para baixo é “para todo”; o E virado é “existe”.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Símbolo</th></tr></thead><tbody>
-      <tr><td><b>Todo</b> A é B</td><td>∀x (A(x) <b>→</b> B(x))</td></tr>
-      <tr><td><b>Nenhum</b> A é B</td><td>∀x (A(x) <b>→ ¬</b>B(x))</td></tr>
-      <tr><td><b>Algum</b> A é B</td><td>∃x (A(x) <b>∧</b> B(x))</td></tr>
-      <tr><td><b>Algum</b> A <b>não</b> é B</td><td>∃x (A(x) <b>∧ ¬</b>B(x))</td></tr></tbody></table></div>
-      <p><b>Padrão:</b> “todo” anda com <b>→</b>; “algum” anda com <b>∧</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Símbolo</th></tr></thead><tbody><tr><td><b>Todo</b> A é B</td><td>∀x (A(x) <b>→</b> B(x))</td></tr><tr><td><b>Nenhum</b> A é B</td><td>∀x (A(x) <b>→ ¬</b>B(x))</td></tr><tr><td><b>Algum</b> A é B</td><td>∃x (A(x) <b>∧</b> B(x))</td></tr><tr><td><b>Algum</b> A <b>não</b> é B</td><td>∃x (A(x) <b>∧ ¬</b>B(x))</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Todo</b>Anda com <b>→</b></div><div class="ce-am"><b>Algum</b>Anda com <b>∧</b></div></div>`,
+      av: ['<b>“Todo” com ∧</b> está errado: diria que tudo é A e B.', '“Nenhum” usa <b>∀</b> com a negação em B.', '∀ é <b>para todo</b>. ∃ é <b>existe</b>.'] }
   ],
   bizus: ['TODO tem só passagem de ida.', 'NENHUM e ALGUM têm ida e volta.', 'ALGUM é “pelo menos um”, e pode ser todos.', 'Se um desenho possível derruba a conclusão, ela não vale.', 'Para todo, seta. Para existe, “e”.'],
   jogos: [

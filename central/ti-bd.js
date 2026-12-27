@@ -2,42 +2,32 @@
 centralAdd({
   id: 'ti-bd', revisado: '2026-12-26',
   fontes: 'Conceitos consagrados de banco de dados, modelo entidade-relacionamento, modelo relacional e formas normais; exemplos próprios',
+  novo: 1,
   resumo: [
     { t: '🗄️ Banco de dados e SGBD', ini: 'banco de dados é o conjunto de informações organizadas. O SGBD é o programa que cuida delas, como um bibliotecário que guarda, acha e controla quem entra.', h: `
-      <ul><li><b>Banco de dados:</b> dados <b>relacionados</b> e organizados.</li><li><b>SGBD:</b> o <b>software</b> que cria, consulta e protege o banco, como PostgreSQL, MySQL e Oracle.</li></ul>
-      <p><b>O SGBD ajuda a:</b> reduzir <b>redundância</b>, controlar o <b>acesso</b>, permitir uso <b>simultâneo</b> e recuperar falhas.</p>
-      <p><b>Transação: propriedades ACID</b></p>
-      <ul><li><b>Atomicidade:</b> tudo ou nada.</li><li><b>Consistência:</b> respeita as regras do banco.</li><li><b>Isolamento:</b> uma não atrapalha a outra.</li><li><b>Durabilidade:</b> o confirmado permanece.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Banco de dados</b>Dados <b>relacionados</b> e organizados</div><div class="ce-vd"><b>SGBD</b><small>PostgreSQL, MySQL, Oracle</small>O <b>software</b> que cria, consulta e protege o banco</div></div>
+      <p><b>O SGBD ajuda a</b> reduzir <b>redundância</b>, controlar o <b>acesso</b>, permitir uso <b>simultâneo</b> e recuperar falhas.</p>
+      <h4>Transação: propriedades ACID</h4>
+      <div class="ce-cp"><div><b>Atomicidade</b><b>Tudo ou nada</b></div><div><b>Consistência</b>Respeita as <b>regras</b> do banco</div><div><b>Isolamento</b>Uma <b>não atrapalha</b> a outra</div><div><b>Durabilidade</b>O confirmado <b>permanece</b></div></div>`,
+      av: ['MySQL é <b>SGBD</b>, e não banco de dados.', '<b>Tudo ou nada</b> é atomicidade.', 'Transações <b>ao mesmo tempo</b> é assunto do isolamento.'] },
     { t: '🧭 Três níveis de modelagem', ini: 'antes de construir, faz-se o desenho. Primeiro a ideia geral, depois as tabelas e, por fim, como tudo fica gravado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Modelo</th><th>Mostra</th><th>Depende de</th></tr></thead><tbody>
-      <tr><td><b>Conceitual</b></td><td>Entidades e relacionamentos</td><td><b>Nada</b> de tecnologia</td></tr>
-      <tr><td><b>Lógico</b></td><td>Tabelas, colunas e chaves</td><td><b>Tipo</b> de SGBD</td></tr>
-      <tr><td><b>Físico</b></td><td>Tipos de dados, índices e armazenamento</td><td>SGBD <b>específico</b></td></tr></tbody></table></div>
-      <p><b>Ordem:</b> conceitual → lógico → físico.</p>
-      <p><b>Independência lógica:</b> mudar o nível lógico sem afetar as aplicações.<br><b>Independência física:</b> mudar o armazenamento sem afetar o nível lógico.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Conceitual</b><span>Entidades e relacionamentos</span><small>nada de tecnologia</small></div><div class="ce-am"><b>Lógico</b><span>Tabelas, colunas e chaves</span><small>tipo de SGBD</small></div><div class="ce-vd"><b>Físico</b><span>Tipos de dados, índices e armazenamento</span><small>SGBD específico</small></div></div>
+      <div class="ce-cp"><div><b>Independência lógica</b>Mudar o nível lógico <b>sem afetar as aplicações</b></div><div><b>Independência física</b>Mudar o armazenamento <b>sem afetar o nível lógico</b></div></div>`,
+      av: ['O <b>conceitual</b> não depende de tecnologia.', '<b>Índice</b> é do modelo físico.', '<b>Chave e tabela</b> já são do modelo lógico.'] },
     { t: '🔷 Entidade e relacionamento', ini: 'entidade é a coisa de que se guarda informação, como cliente. Atributo é a característica, como nome. Relacionamento é a ligação, como “cliente faz pedido”.', h: `
       <p><b>No desenho clássico:</b> entidade é <b>retângulo</b>, relacionamento é <b>losango</b> e atributo é <b>elipse</b>.</p>
-      <p><b>Cardinalidade:</b></p>
-      <ul><li><b>1:1</b> – um servidor tem um crachá, e cada crachá é de um servidor.</li><li><b>1:N</b> – um setor tem vários servidores, e cada servidor é de um setor.</li><li><b>N:N</b> – um aluno faz vários cursos, e cada curso tem vários alunos.</li></ul>
-      <p><b>Ao virar tabela:</b></p>
-      <ul><li><b>1:N:</b> a chave estrangeira fica no lado <b>N</b>.</li><li><b>N:N:</b> cria-se uma <b>tabela associativa</b>.</li></ul>
-      <p><b>Entidade fraca:</b> depende de outra para ser identificada, como o dependente de um servidor.</p>` },
+      <div class="ce-cp"><div><b>1:1</b>Um servidor tem um crachá, e cada crachá é de um servidor</div><div class="ce-az"><b>1:N</b><small>chave estrangeira no lado <b>N</b></small>Um setor tem vários servidores, e cada servidor é de um setor</div><div class="ce-am"><b>N:N</b><small>cria-se <b>tabela associativa</b></small>Um aluno faz vários cursos, e cada curso tem vários alunos</div></div>`,
+      av: ['No 1:N, a chave estrangeira fica no lado <b>N</b>, e não no 1.', '<b>N:N</b> sempre pede uma tabela a mais.', '<b>Entidade fraca</b> depende de outra para ser identificada, como o dependente de um servidor.'] },
     { t: '🔑 Modelo relacional e chaves', ini: 'os dados ficam em tabelas. A chave é o campo que evita confusão, como o número de matrícula de cada pessoa.', h: `
       <p><b>Relação</b> é a tabela; <b>tupla</b>, a linha; <b>atributo</b>, a coluna; <b>domínio</b>, os valores permitidos.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Chave</th><th>Função</th></tr></thead><tbody>
-      <tr><td><b>Primária</b></td><td>Identifica a linha: <b>única</b> e <b>não nula</b></td></tr>
-      <tr><td><b>Candidata</b></td><td><b>Poderia</b> ser a primária</td></tr>
-      <tr><td><b>Estrangeira</b></td><td><b>Aponta</b> para chave de outra tabela ou da própria</td></tr>
-      <tr><td><b>Composta</b></td><td>Formada por <b>mais de um</b> atributo</td></tr></tbody></table></div>
-      <ul><li><b>Integridade de entidade:</b> chave primária não pode ser nula.</li><li><b>Integridade referencial:</b> a estrangeira aponta para valor <b>existente</b> ou é <b>nula</b>, se permitido.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Chave</th><th>Função</th></tr></thead><tbody><tr><td><b>Primária</b></td><td>Identifica a linha: <b>única</b> e <b>não nula</b></td></tr><tr><td><b>Candidata</b></td><td><b>Poderia</b> ser a primária</td></tr><tr><td><b>Estrangeira</b></td><td><b>Aponta</b> para chave de outra tabela ou da própria</td></tr><tr><td><b>Composta</b></td><td>Formada por <b>mais de um</b> atributo</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Integridade de entidade</b>Chave primária <b>não pode ser nula</b></div><div class="ce-am"><b>Integridade referencial</b>A estrangeira aponta para valor <b>existente</b> ou é <b>nula</b>, se permitido</div></div>`,
+      av: ['<b>Relação</b> é a tabela, e não o relacionamento.', 'Chave estrangeira <b>pode</b> ser nula, se permitido. A primária, <b>nunca</b>.', 'A estrangeira pode apontar para a <b>própria</b> tabela.'] },
     { t: '🧹 Normalização', ini: 'é arrumar as tabelas para não repetir informação. Se o endereço do cliente está em dez linhas, na hora de mudar alguém esquece uma.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Exige</th></tr></thead><tbody>
-      <tr><td><b>1FN</b></td><td>Valores <b>atômicos</b>, sem lista na célula</td></tr>
-      <tr><td><b>2FN</b></td><td>1FN + sem dependência <b>parcial</b> da chave</td></tr>
-      <tr><td><b>3FN</b></td><td>2FN + sem dependência <b>transitiva</b></td></tr></tbody></table></div>
-      <ul><li><b>Parcial:</b> o atributo depende só de <b>parte</b> da chave composta.</li><li><b>Transitiva:</b> o atributo depende de outro que <b>não é chave</b>.</li></ul>
-      <p><b>Exemplo de transitiva:</b> matrícula → setor → chefe do setor. O chefe vai para a tabela de setores.</p>
-      <p><b>Ganho:</b> menos redundância e menos erro ao incluir, alterar e excluir. <b>Custo:</b> mais junções nas consultas.</p>` }
+      <div class="ce-fx"><div class="ce-az"><b>1FN</b><span>Valores <b>atômicos</b>, sem lista na célula</span></div><div class="ce-am"><b>2FN</b><span>1FN + sem dependência <b>parcial</b> da chave</span></div><div class="ce-vd"><b>3FN</b><span>2FN + sem dependência <b>transitiva</b></span></div></div>
+      <div class="ce-cp"><div><b>Parcial</b>O atributo depende só de <b>parte</b> da chave composta</div><div><b>Transitiva</b>O atributo depende de outro que <b>não é chave</b></div></div>
+      <div class="ce-cx ce-az"><b>Exemplo de transitiva</b>matrícula → setor → chefe do setor. O chefe vai para a tabela de setores.</div>`,
+      av: ['<b>Parcial</b> é 2FN. <b>Transitiva</b> é 3FN.', 'Sem chave <b>composta</b>, não há dependência parcial.', 'Ganho: menos redundância e menos erro. Custo: <b>mais junções</b> nas consultas.'] }
   ],
   bizus: ['ACID: tudo ou nada, regra, separação e permanência.', 'Conceitual é a ideia; lógico é a tabela; físico é o disco.', 'N:N pede tabela no meio.', 'Primária identifica; estrangeira aponta.', '1 atômico, 2 sem parcial, 3 sem transitiva.'],
   jogos: [

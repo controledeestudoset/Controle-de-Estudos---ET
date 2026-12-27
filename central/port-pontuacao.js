@@ -2,40 +2,28 @@
 centralAdd({
   id: 'port-pontuacao', revisado: '2026-12-26',
   fontes: 'Regras da gramática normativa cobradas em concursos; frases e exemplos próprios',
+  novo: 1,
   resumo: [
     { t: '🚫 Onde a vírgula é proibida', ini: 'a frase na ordem normal é: quem faz, o que faz e com o quê. Esses pedaços se completam. Por isso, não se põe vírgula entre eles.', h: `
       <p>Na ordem direta, <b>não</b> se separa por vírgula:</p>
-      <ul><li><b>Sujeito e verbo:</b> “Os fiscais do setor <b>concluíram</b> o trabalho.”</li>
-      <li><b>Verbo e complemento:</b> “O chefe informou <b>que o prazo acabou</b>.”</li>
-      <li><b>Nome e complemento:</b> “A conclusão <b>da auditoria</b> foi adiada.”</li></ul>
-      <p><b>Sujeito longo não muda a regra.</b> Só cabem vírgulas ali <b>em par</b>, para isolar algo no meio: “Os fiscais, <b>porém</b>, concluíram o trabalho.”</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Sujeito e verbo</b>“Os fiscais do setor <b>concluíram</b> o trabalho.”</div><div class="ce-vm"><b>Verbo e complemento</b>“O chefe informou <b>que o prazo acabou</b>.”</div><div class="ce-vm"><b>Nome e complemento</b>“A conclusão <b>da auditoria</b> foi adiada.”</div></div>`,
+      av: ['<b>Sujeito longo</b> não muda a regra.', 'Só cabem vírgulas ali <b>em par</b>: “Os fiscais, <b>porém</b>, concluíram o trabalho.”', '<b>Uma vírgula só</b> entre sujeito e verbo é erro.'] },
     { t: '↩️ Termo fora do lugar', ini: 'tempo, lugar e modo costumam vir no fim da frase. Se você traz esse pedaço para o começo ou para o meio, a vírgula avisa a mudança.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>O que veio antes</th><th>Vírgula</th></tr></thead><tbody>
-      <tr><td><b>Expressão longa</b></td><td><b>Obrigatória</b></td></tr>
-      <tr><td><b>Oração</b> (quando, se, embora…)</td><td><b>Obrigatória</b></td></tr>
-      <tr><td><b>Advérbio curto</b></td><td><b>Facultativa</b></td></tr></tbody></table></div>
-      <p><b>Exemplos:</b> “Depois de três meses de obras<b>,</b> o prédio reabriu.” “Se o prazo vencer<b>,</b> haverá multa.” “Ontem(<b>,</b>) o prédio reabriu.”</p>
-      <p>Na prática das bancas, “longa” costuma ser a expressão de <b>três ou mais palavras</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Expressão longa antes</b><small>“Depois de três meses de obras, o prédio reabriu.”</small><b>Obrigatória</b></div><div class="ce-vm"><b>Oração antes (quando, se, embora…)</b><small>“Se o prazo vencer, haverá multa.”</small><b>Obrigatória</b></div><div class="ce-vd"><b>Advérbio curto antes</b><small>“Ontem(,) o prédio reabriu.”</small><b>Facultativa</b></div></div>`,
+      av: ['Na prática das bancas, “longa” costuma ser a expressão de <b>três ou mais palavras</b>.', 'A oração vem <b>antes</b>? A vírgula é obrigatória.', '<b>Advérbio curto</b> aceita os dois jeitos.'] },
     { t: '🔎 Explicar × restringir', ini: '“os alunos que estudaram passaram”: só uma parte passou. Com vírgulas, “os alunos, que estudaram, passaram”: todos estudaram e todos passaram.', h: `
-      <ul><li><b>Com vírgulas:</b> <b>explica</b>. Vale para <b>todos</b> de quem se fala.</li>
-      <li><b>Sem vírgulas:</b> <b>restringe</b>. Vale só para <b>uma parte</b>.</li></ul>
-      <p>Tirar ou pôr as duas vírgulas mantém a frase correta, mas <b>muda o sentido</b>.</p>
-      <p><b>Também ficam isolados:</b></p>
-      <ul><li><b>Aposto explicativo:</b> “Brasília, <b>capital do país</b>, sediou o evento.”</li>
-      <li><b>Vocativo</b> (chamamento): “<b>Senhores</b>, a sessão vai começar.”</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Com vírgulas</b><b>Explica</b>. Vale para <b>todos</b> de quem se fala.</div><div class="ce-am"><b>Sem vírgulas</b><b>Restringe</b>. Vale só para <b>uma parte</b>.</div></div>
+      <h4>Também ficam isolados</h4>
+      <ul><li><b>Aposto explicativo:</b> “Brasília, <b>capital do país</b>, sediou o evento.”</li><li><b>Vocativo</b> (chamamento): “<b>Senhores</b>, a sessão vai começar.”</li></ul>`,
+      av: ['Tirar ou pôr as <b>duas</b> vírgulas mantém a frase correta, mas <b>muda o sentido</b>.', 'Tirar só <b>uma</b> das duas é erro.', 'O vocativo é <b>sempre</b> isolado.'] },
     { t: '🔗 Vírgula e conectivos', ini: 'antes de “mas”, a vírgula aparece quase sempre. Antes de “e”, ela só é comum quando muda quem faz a ação.', h: `
-      <ul><li><b>Mas, porém, portanto:</b> vírgula <b>antes</b> da oração. “Estudou<b>, mas</b> faltou à prova.”</li>
-      <li><b>Porém e portanto no meio da oração:</b> entre <b>duas</b> vírgulas. “O sistema<b>, porém,</b> continuou aberto.”</li>
-      <li><b>“E” com sujeitos diferentes:</b> a vírgula é <b>aceita</b>. “O chefe assinou<b>, e</b> a secretária enviou.”</li>
-      <li><b>“E” com o mesmo sujeito:</b> em regra, <b>sem</b> vírgula. “O fiscal analisou <b>e</b> arquivou o processo.”</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Mas, porém, portanto</b><small>“Estudou, mas faltou à prova.”</small>Vírgula <b>antes</b> da oração</div><div class="ce-am"><b>Porém e portanto no meio</b><small>“O sistema, porém, continuou aberto.”</small>Entre <b>duas</b> vírgulas</div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>“E” com sujeitos diferentes</b><small>“O chefe assinou, e a secretária enviou.”</small>A vírgula é <b>aceita</b></div><div><b>“E” com o mesmo sujeito</b><small>“O fiscal analisou e arquivou o processo.”</small>Em regra, <b>sem</b> vírgula</div></div>`,
+      av: ['Vírgula antes de <b>“e”</b> pode estar certa: veja se os sujeitos são <b>diferentes</b>.', 'No meio da oração, o “porém” pede as <b>duas</b> vírgulas.', 'O <b>“mas”</b> não vai para o meio, como o “porém”.'] },
     { t: '✒️ Dois-pontos, travessão e outros', ini: 'cada sinal dá um aviso. Dois-pontos dizem “lá vem”. Travessões e parênteses dizem “isto é um comentário”.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sinal</th><th>Para que serve</th></tr></thead><tbody>
-      <tr><td><b>Dois-pontos</b></td><td>Anunciar lista, explicação ou fala</td></tr>
-      <tr><td><b>Dois travessões</b></td><td>Isolar um trecho intercalado</td></tr>
-      <tr><td><b>Parênteses</b></td><td>Isolar um comentário</td></tr>
-      <tr><td><b>Ponto e vírgula</b></td><td>Separar partes que já têm vírgula ou orações longas</td></tr></tbody></table></div>
-      <p>Num trecho intercalado, <b>vírgulas, travessões e parênteses</b> costumam ser trocáveis, sempre <b>em par</b>.</p>
-      <p><b>Exemplo:</b> “O relatório – concluído em março – apontou falhas.”</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sinal</th><th>Para que serve</th></tr></thead><tbody><tr><td><b>Dois-pontos</b></td><td>Anunciar lista, explicação ou fala</td></tr><tr><td><b>Dois travessões</b></td><td>Isolar um trecho intercalado</td></tr><tr><td><b>Parênteses</b></td><td>Isolar um comentário</td></tr><tr><td><b>Ponto e vírgula</b></td><td>Separar partes que já têm vírgula ou orações longas</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>“O relatório – concluído em março – apontou falhas.”</div>`,
+      av: ['Num trecho intercalado, <b>vírgulas, travessões e parênteses</b> costumam ser trocáveis.', 'A troca é sempre <b>em par</b>: não misture um travessão com uma vírgula.', '<b>Ponto e vírgula</b> separa partes que já têm vírgula.'] }
   ],
   bizus: ['Entre sujeito e verbo, ou nenhuma vírgula ou duas.', 'Começou com “quando” ou “se”? Procure a vírgula.', 'Com vírgula, todos. Sem vírgula, só alguns.', 'PORÉM no meio da frase anda com duas vírgulas.', 'Dois-pontos anunciam; travessões isolam.'],
   jogos: [

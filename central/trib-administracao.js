@@ -5,41 +5,32 @@ const J = 'https://processo.stj.jus.br/SCON/sumstj/toc.jsp?tipo=(SUMULA+OU+SU)&l
 centralAdd({
   id: 'trib-administracao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CTN, arts. 194 a 208-H e 211-B, já com a LC 236/2026, conferidos no Planalto; Súmula 446, conferida no portal do STJ; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🔎 Fiscalização', ini: 'todos podem ser fiscalizados, até quem não paga tributo.', h: `
       <p><b>Alcança</b> pessoas e empresas, contribuintes ou não, <b>inclusive</b> imunes e isentos.</p>
-      <p><b>Novidade da LC 236/2026:</b> a fiscalização começa com um <b>documento</b>. Ele traz:</p>
-      <ul><li><b>quem</b> fiscaliza e quem é fiscalizado;</li><li>o que será visto e o <b>período</b>;</li><li>como <b>confirmar</b> que ele é verdadeiro;</li><li>o <b>prazo</b> do procedimento.</li></ul>
-      <p><b>Terceiros também informam</b>, se receberem intimação <b>escrita</b>: cartórios, <b>bancos</b>, corretores, inventariantes. Ficam fora os fatos cobertos por <b>segredo</b> profissional.</p>
-      <p><b>Impediram o trabalho?</b> O fiscal pode requisitar a <b>força pública</b>, mesmo sem crime.</p>` },
+      <div class="ce-cx ce-az"><b>🆕 LC 236/2026: começa com um documento</b><ul><li><b>Quem</b> fiscaliza e quem é fiscalizado</li><li>O que será visto e o <b>período</b></li><li>Como <b>confirmar</b> que ele é verdadeiro</li><li>O <b>prazo</b> do procedimento</li></ul></div>
+      <p><b>Terceiros também informam</b>, se receberem intimação <b>escrita</b>: cartórios, <b>bancos</b>, corretores, inventariantes.</p>`,
+      av: ['Ficam fora os fatos cobertos por <b>segredo</b> profissional.', 'Impediram o trabalho? O fiscal pode requisitar a <b>força pública</b>, mesmo sem crime.', '<b>Imune</b> e <b>isento</b> também são fiscalizados.'] },
     { t: '🤐 Sigilo fiscal', ini: 'o servidor não pode divulgar o que descobriu sobre a vida financeira de alguém.', h: `
-      <p><b>O sigilo cede</b> a pedido do <b>juiz</b> e a pedido de autoridade que tenha <b>processo aberto</b> para investigar aquela pessoa.</p>
-      <p><b>Podem ser divulgados:</b></p>
-      <ul><li>inscrição em <b>dívida ativa</b>;</li><li><b>parcelamento</b> ou moratória;</li><li>representação fiscal para fins <b>penais</b>;</li><li>benefício ou <b>imunidade</b> de <b>empresa</b>.</li></ul>
-      <p><b>Entre os Fiscos:</b> União, Estados, DF e Municípios trocam informações, por <b>lei ou convênio</b>.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>O sigilo cede</b><ul><li>A pedido do <b>juiz</b></li><li>A pedido de autoridade com <b>processo aberto</b> para investigar aquela pessoa</li></ul></div><div class="ce-vd"><b>Pode ser divulgado</b><ul><li>Inscrição em <b>dívida ativa</b></li><li><b>Parcelamento</b> ou moratória</li><li>Representação fiscal para fins <b>penais</b></li><li>Benefício ou <b>imunidade</b> de <b>empresa</b></li></ul></div></div>
+      <p><b>Entre os Fiscos:</b> União, Estados, DF e Municípios trocam informações, por <b>lei ou convênio</b>.</p>`,
+      av: ['<b>Dívida ativa</b> não é sigilosa.', 'A autoridade que pede precisa ter <b>processo aberto</b> sobre aquela pessoa.', 'Benefício fiscal divulgável é o de <b>empresa</b>, e não o de pessoa física.'] },
     { t: '📕 Dívida ativa', ini: 'é a lista oficial de quem não pagou no prazo. Dela sai o título para executar.', h: `
-      <p><b>Caminho:</b> acaba o prazo para pagar → <b>inscrição</b> → certidão → execução fiscal.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Presunção</b></td><td>Certeza e liquidez, mas <b>relativa</b></td></tr>
-      <tr><td><b>Quem prova</b> o contrário</td><td>O <b>devedor</b> ou o terceiro interes&shy;sado</td></tr>
-      <tr><td><b>Falta</b> de requisito</td><td><b>Nulidade</b>, que se corrige até a decisão de <b>1ª instância</b></td></tr></tbody></table></div>
-      <p><b>Corrigiu a certidão?</b> O devedor ganha novo prazo para se defender, só sobre a parte <b>mudada</b>.</p>
-      <p><b>Novidade de 2026:</b> em regra, o crédito vai para inscrição em até <b>90 dias úteis</b>. Podem ser 120 para o bom pagador e 60 para quem costuma não pagar.</p>` },
+      <div class="ce-fx"><div><b>Acaba o prazo para pagar</b></div><div class="ce-az"><b>Inscrição</b></div><div><b>Certidão</b></div><div class="ce-vm"><b>Execução fiscal</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody><tr><td><b>Presunção</b></td><td>Certeza e liquidez, mas <b>relativa</b></td></tr><tr><td><b>Quem prova</b> o contrário</td><td>O <b>devedor</b> ou o terceiro interes&shy;sado</td></tr><tr><td><b>Falta</b> de requisito</td><td><b>Nulidade</b>, que se corrige até a decisão de <b>1ª instância</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🆕 Em 2026</b>Em regra, o crédito vai para inscrição em até <b>90 dias úteis</b>. Podem ser 120 para o bom pagador e 60 para quem costuma não pagar.</div>`,
+      av: ['A presunção é <b>relativa</b>: admite prova em contrário.', 'A nulidade se corrige até a decisão de <b>1ª instância</b>.', 'Corrigiu a certidão? O novo prazo de defesa vale só para a parte <b>mudada</b>.'] },
     { t: '📄 Certidões', ini: 'servem para provar que os tributos estão em dia.', h: `
       <p><b>Prazo:</b> a certidão sai em até <b>10 dias</b> do pedido.</p>
-      <p><b>Há dívida, mas a certidão vale como negativa</b> quando o crédito:</p>
-      <ul><li>ainda <b>não venceu</b>;</li><li>está em execução com <b>penhora</b> feita;</li><li>está com a exigibilidade <b>suspensa</b>.</li></ul>
-      <p><b>Declarou e não pagou?</b> O Fisco pode <b>negar</b> a certidão (Súmula 446 do STJ).</p>
-      <p><b>Funcionário que agiu com dolo ou fraude</b> ao expedir certidão errada responde <b>pessoalmente</b> pelo crédito e pelos juros.</p>` },
+      <div class="ce-cx ce-vd"><b>Há dívida, mas vale como negativa quando o crédito</b><ul><li>Ainda <b>não venceu</b></li><li>Está em execução com <b>penhora</b> feita</li><li>Está com a exigibilidade <b>suspensa</b></li></ul></div>
+      <p><b>Funcionário que agiu com dolo ou fraude</b> ao expedir certidão errada responde <b>pessoalmente</b> pelo crédito e pelos juros.</p>`,
+      av: ['<b>Declarou e não pagou?</b> O Fisco pode <b>negar</b> a certidão (Súmula 446 do STJ).', 'Execução só ajuizada não basta: precisa de <b>penhora</b>.', 'A certidão positiva com efeito de negativa mostra a dívida, mas <b>vale</b> como negativa.'] },
     { t: '⚖️ Processo novo', ini: 'em setembro de 2026, o CTN ganhou regras gerais para a discussão dentro do Fisco.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Impugnar</b> ou <b>recorrer</b></td><td><b>20 dias</b> úteis</td></tr>
-      <tr><td><b>Embargos</b> de declaração</td><td><b>5 dias</b> úteis</td></tr>
-      <tr><td><b>Pausa</b> nos prazos</td><td>De 20/12 a 20/01</td></tr></tbody></table></div>
-      <p><b>Foi à Justiça com o mesmo pedido?</b> Desistiu da via administrativa.</p>
-      <p><b>O contribuinte ganhou em definitivo?</b> O Fisco não pode recorrer ao secretário nem ao ministro.</p>
-      <p><b>Duas instâncias:</b> são obrigatórias nos entes com mais de <b>100 mil</b> habitantes.</p>
-      <p><b>Cuidado:</b> os entes têm <b>dois anos</b> para adaptar as suas leis. Confira a regra que o seu edital cobra.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Impugnar ou recorrer</b><b>20 dias</b> úteis</div><div class="ce-az"><b>Embargos de declaração</b><b>5 dias</b> úteis</div><div><b>Pausa nos prazos</b>De 20/12 a 20/01</div></div>
+      <ul><li>Foi à Justiça com o mesmo pedido? <b>Desistiu</b> da via administrativa.</li><li>O contribuinte ganhou em definitivo? O Fisco <b>não pode</b> recorrer ao secretário nem ao ministro.</li><li><b>Duas instâncias</b> são obrigatórias nos entes com mais de <b>100 mil</b> habitantes.</li></ul>
+      <div class="ce-cx ce-am"><b>📖 Cuidado</b>Os entes têm <b>dois anos</b> para adaptar as suas leis. Confira a regra que o seu edital cobra.</div>`,
+      av: ['Os prazos são em dias <b>úteis</b>.', 'Ação judicial com o <b>mesmo pedido</b> encerra a discussão administrativa.', 'Nem todo ente precisa de duas instâncias: só acima de <b>100 mil</b> habitantes.'] }
   ],
   bizus: ['Imune não paga, mas é fiscalizado.', 'Devedor inscrito pode aparecer na lista; a renda dele, não.', 'Dívida ativa: certeza que admite prova em contrário.', 'Não vencida, penhorada ou suspensa: certidão que salva.', 'Vinte dias úteis para impugnar e para recorrer.'],
   jogos: [

@@ -2,36 +2,29 @@
 centralAdd({
   id: 'rl-conjuntos', revisado: '2026-12-27',
   fontes: 'Regras consagradas da teoria dos conjuntos; problemas próprios',
+  novo: 1,
   resumo: [
     { t: '🔤 Símbolos e subconjuntos', ini: 'conjunto é um grupo de coisas. Cada coisa do grupo é um elemento.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Símbolo</th><th>Lê-se</th><th>Liga</th></tr></thead><tbody>
-      <tr><td><b>∈</b></td><td>pertence</td><td><b>elemento</b> e conjunto</td></tr>
-      <tr><td><b>⊂</b></td><td>está contido</td><td><b>conjunto</b> e conjunto</td></tr>
-      <tr><td><b>∅</b></td><td>vazio</td><td>não tem elementos</td></tr></tbody></table></div>
-      <p><b>O vazio</b> está contido em <b>qualquer</b> conjunto.</p>
-      <p><b>Quantos subconjuntos?</b> São <b>2ⁿ</b>, contando o vazio e o próprio conjunto. Ex.: 3 elementos → 2³ = <b>8</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>∈</b><b>Pertence</b>: liga <b>elemento</b> a conjunto</div><div class="ce-vd"><b>⊂</b><b>Está contido</b>: liga <b>conjunto</b> a conjunto</div><div><b>∅</b><b>Vazio</b>: não tem elementos</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Quantos subconjuntos?</b>São <b>2ⁿ</b>, contando o vazio e o próprio conjunto. 3 elementos → 2³ = <b>8</b>.</div>`,
+      av: ['O vazio está contido em <b>qualquer</b> conjunto.', 'Elemento <b>pertence</b>. Conjunto <b>está contido</b>.', 'Os 2ⁿ já incluem o <b>vazio</b> e o <b>próprio</b> conjunto.'] },
     { t: '🔗 Operações', ini: 'é possível juntar dois grupos, ver o que têm em comum ou tirar um do outro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Operação</th><th>Quem entra</th></tr></thead><tbody>
-      <tr><td><b>União</b> (A ∪ B)</td><td>Está em A <b>ou</b> em B</td></tr>
-      <tr><td><b>Interseção</b> (A ∩ B)</td><td>Está em A <b>e</b> em B</td></tr>
-      <tr><td><b>Diferença</b> (A − B)</td><td>Está em A e <b>não</b> está em B</td></tr>
-      <tr><td><b>Complementar</b></td><td>Está <b>fora</b> do conjunto</td></tr></tbody></table></div>
-      <p><b>A ordem importa</b> na diferença: A − B não é B − A.</p>
-      <p><b>A contido em B?</b> Então A ∩ B = <b>A</b>, e A ∪ B = <b>B</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>União (A ∪ B)</b>Está em A <b>ou</b> em B</div><div class="ce-vd"><b>Interseção (A ∩ B)</b>Está em A <b>e</b> em B</div><div class="ce-am"><b>Diferença (A − B)</b>Está em A e <b>não</b> está em B</div><div><b>Complementar</b>Está <b>fora</b> do conjunto</div></div>`,
+      av: ['<b>A ordem importa</b> na diferença: A − B não é B − A.', 'A contido em B? Então A ∩ B = <b>A</b>, e A ∪ B = <b>B</b>.', 'Na união, quem está nos dois entra <b>uma vez só</b>.'] },
     { t: '⭕ Dois conjuntos', ini: 'quem está nos dois grupos foi contado duas vezes. Tire uma delas.', h: `
-      <p><b>União</b> = A + B − <b>os dois</b>.</p>
-      <ul><li><b>Nenhum</b> = total − união</li><li><b>Só A</b> = A − os dois</li><li><b>Só um deles</b> = A + B − 2 × os dois</li></ul>
-      <p><b>Ex.:</b> de 50 pessoas, 30 têm cão, 20 têm gato e 8 têm os dois.</p>
-      <ul><li>União: 30 + 20 − 8 = <b>42</b></li><li>Nenhum: 50 − 42 = <b>8</b></li><li>Só cão: 30 − 8 = <b>22</b></li></ul>` },
+      <div class="ce-cx ce-az"><b>União = A + B − os dois</b>Quem está nos dois foi contado <b>duas vezes</b>.</div>
+      <div class="ce-cp"><div><b>Nenhum</b>total − união</div><div><b>Só A</b>A − os dois</div><div><b>Só um deles</b>A + B − 2 × os dois</div></div>
+      <div class="ce-cx ce-az"><b>🧮 De 50 pessoas, 30 têm cão, 20 têm gato e 8 têm os dois</b><ul><li>União: 30 + 20 − 8 = <b>42</b></li><li>Nenhum: 50 − 42 = <b>8</b></li><li>Só cão: 30 − 8 = <b>22</b></li></ul></div>`,
+      av: ['“Têm cão” (30) inclui quem <b>também</b> tem gato. “<b>Só</b> cão” são 22.', 'Para <b>só um deles</b>, tire a interseção <b>duas</b> vezes.', '<b>Nenhum</b> se acha pelo total, e não pela soma.'] },
     { t: '🔺 Três conjuntos', ini: 'desenhe três círculos que se cruzam e preencha do meio para fora.', h: `
-      <p><b>União</b> = soma dos três − soma das duplas + <b>os três</b>.</p>
-      <p><b>Pelo desenho:</b></p>
-      <ul><li><b>1.</b> Comece pelo <b>centro</b>, que são os três.</li><li><b>2.</b> Em cada dupla, <b>tire o centro</b>.</li><li><b>3.</b> Em cada círculo, tire o que já foi escrito.</li></ul>
-      <p><b>Cuidado:</b> “12 fazem A e B” <b>inclui</b> quem faz os três. “12 fazem <b>só</b> A e B” não inclui.</p>` },
+      <div class="ce-cx ce-az"><b>União</b>Soma dos três − soma das duplas + <b>os três</b>.</div>
+      <h4>Pelo desenho</h4>
+      <div class="ce-pa"><div>Comece pelo <b>centro</b>, que são os três</div><div>Em cada dupla, <b>tire o centro</b></div><div>Em cada círculo, tire o que já foi escrito</div></div>`,
+      av: ['“12 fazem A e B” <b>inclui</b> quem faz os três.', '“12 fazem <b>só</b> A e B” não inclui.', 'Na fórmula, o centro volta <b>somando</b>.'] },
     { t: '↕️ Mínimo e máximo em comum', ini: 'às vezes, o problema não diz quantos estão nos dois grupos. Dá para achar os limites.', h: `
-      <ul><li><b>Mínimo nos dois:</b> A + B − <b>total</b>. Se der negativo, o mínimo é zero.</li><li><b>Máximo nos dois:</b> o <b>menor</b> dos dois conjuntos.</li></ul>
-      <p><b>Ex.:</b> de 20 pessoas, 15 falam inglês e 12 falam francês.</p>
-      <ul><li>Mínimo: 15 + 12 − 20 = <b>7</b></li><li>Máximo: <b>12</b></li></ul>` }
+      <div class="ce-cp"><div class="ce-vm"><b>Mínimo nos dois</b>A + B − <b>total</b>. Deu negativo? É zero.</div><div class="ce-vd"><b>Máximo nos dois</b>O <b>menor</b> dos dois conjuntos</div></div>
+      <div class="ce-cx ce-az"><b>🧮 De 20 pessoas, 15 falam inglês e 12 falam francês</b><ul><li>Mínimo: 15 + 12 − 20 = <b>7</b></li><li>Máximo: <b>12</b></li></ul></div>`,
+      av: ['Mínimo <b>nunca é negativo</b>.', 'O máximo é o <b>menor</b> conjunto, e não o maior.', 'O enunciado não diz quantos falam os dois: por isso há <b>mínimo e máximo</b>.'] }
   ],
   bizus: ['Elemento pertence; conjunto está contido.', '“Ou” junta; “e” cruza.', 'Contou duas vezes, tire uma.', 'Comece pelo centro.', 'Passou do total? O excesso se repete.'],
   jogos: [

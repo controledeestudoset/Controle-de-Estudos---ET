@@ -2,54 +2,38 @@
 centralAdd({
   id: 'ti-governanca', revisado: '2026-12-27',
   fontes: 'Conceitos do COBIT 2019, da ITIL 4, do PMBOK 7 e de BPM em resumo nosso, conferidos em material de estudo; existência de versões mais novas conferida em páginas da ISACA, da PeopleCert e do PMI; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🧭 Governança e gestão', ini: 'a governança decide para onde ir. A gestão faz o caminho acontecer.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Governança</th><th>Gestão</th></tr></thead><tbody>
-      <tr><td><b>Papel</b></td><td><b>Avalia, dirige e monitora</b></td><td><b>Planeja, constrói, executa e monitora</b></td></tr>
-      <tr><td><b>Quem</b></td><td>Em geral, a <b>alta administração</b></td><td>Os <b>gestores</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Governança</b><small>em geral, a alta administração</small><b>Avalia, dirige e monitora</b></div><div class="ce-vd"><b>Gestão</b><small>os gestores</small><b>Planeja, constrói, executa e monitora</b></div></div>
       <p><b>PDTI:</b> Plano Diretor de TI. Liga as ações de TI aos <b>objetivos da organização</b>.</p>
-      <p><b>Atenção à versão pedida no edital.</b> Há versões mais novas dos três guias:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Guia</th><th>Aqui</th><th>Mais nova</th></tr></thead><tbody>
-      <tr><td><b>COBIT</b></td><td>2019</td><td>7</td></tr>
-      <tr><td><b>ITIL</b></td><td>4</td><td>Versão 5</td></tr>
-      <tr><td><b>PMBOK</b></td><td>7ª edição</td><td>8ª edição</td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-am"><b>Atenção à versão pedida no edital</b>Há versões mais novas dos três guias.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Guia</th><th>Aqui</th><th>Mais nova</th></tr></thead><tbody><tr><td><b>COBIT</b></td><td>2019</td><td>7</td></tr><tr><td><b>ITIL</b></td><td>4</td><td>Versão 5</td></tr><tr><td><b>PMBOK</b></td><td>7ª edição</td><td>8ª edição</td></tr></tbody></table></div>`,
+      av: ['<b>Monitorar</b> aparece nos dois. <b>Dirigir</b> é da governança.', '<b>Executar</b> é da gestão.', 'Confira no edital <b>qual versão</b> do guia é cobrada.'] },
     { t: '🏛️ COBIT 2019', ini: 'é um guia para governar a informação e a tecnologia de toda a organização.', h: `
       <p>São <b>40 objetivos</b>, em <b>5 domínios</b>:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sigla</th><th>Domínio</th><th>Tipo</th></tr></thead><tbody>
-      <tr><td><b>EDM</b></td><td>Avaliar, Dirigir e Monitorar</td><td><b>Governança</b></td></tr>
-      <tr><td><b>APO</b></td><td>Alinhar, Planejar e Organizar</td><td>Gestão</td></tr>
-      <tr><td><b>BAI</b></td><td>Construir, Adquirir e Implementar</td><td>Gestão</td></tr>
-      <tr><td><b>DSS</b></td><td>Entregar, Servir e Suportar</td><td>Gestão</td></tr>
-      <tr><td><b>MEA</b></td><td>Monitorar, Avaliar e Analisar</td><td>Gestão</td></tr></tbody></table></div>
-      <ul><li>Governança: <b>1</b> domínio e <b>5</b> objetivos.</li><li>Gestão: <b>4</b> domínios e <b>35</b> objetivos.</li></ul>
-      <p><b>Não é receita única:</b> cada organização <b>adapta</b> o sistema à sua realidade.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sigla</th><th>Domínio</th><th>Tipo</th></tr></thead><tbody><tr><td><b>EDM</b></td><td>Avaliar, Dirigir e Monitorar</td><td><b>Governança</b></td></tr><tr><td><b>APO</b></td><td>Alinhar, Planejar e Organizar</td><td>Gestão</td></tr><tr><td><b>BAI</b></td><td>Construir, Adquirir e Implementar</td><td>Gestão</td></tr><tr><td><b>DSS</b></td><td>Entregar, Servir e Suportar</td><td>Gestão</td></tr><tr><td><b>MEA</b></td><td>Monitorar, Avaliar e Analisar</td><td>Gestão</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Governança</b><b>1</b> domínio e <b>5</b> objetivos</div><div class="ce-vd"><b>Gestão</b><b>4</b> domínios e <b>35</b> objetivos</div></div>`,
+      av: ['Só o <b>EDM</b> é de governança.', 'O <b>MEA</b> também monitora, mas é de <b>gestão</b>.', 'Não é receita única: cada organização <b>adapta</b> o sistema à sua realidade.'] },
     { t: '🛎️ ITIL 4', ini: 'é um guia de boas práticas para cuidar dos serviços de TI, como o atendimento ao usuário.', h: `
-      <p><b>Serviço:</b> ajuda o cliente a obter o <b>resultado</b> que deseja, <b>sem</b> que ele cuide de custos e riscos específicos.</p>
+      <div class="ce-cx ce-az"><b>Serviço</b>Ajuda o cliente a obter o <b>resultado</b> que deseja, <b>sem</b> que ele cuide de custos e riscos específicos.</div>
       <p><b>Sistema de valor (SVS):</b> princípios orientadores, governança, cadeia de valor, práticas e melhoria contínua.</p>
-      <p><b>As 4 dimensões:</b></p>
-      <ul><li>organizações e <b>pessoas</b>;</li><li>informação e <b>tecnologia</b>;</li><li><b>parceiros</b> e fornecedores;</li><li>fluxos de valor e <b>processos</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Termo</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Incidente</b></td><td>Interrupção não planejada ou <b>queda de qualidade</b></td></tr>
-      <tr><td><b>Problema</b></td><td><b>Causa</b> de um ou mais incidentes</td></tr></tbody></table></div>
-      <p>São <b>34 práticas</b>.</p>` },
+      <h4>As 4 dimensões</h4>
+      <div class="ce-cp"><div><b>Pessoas</b>E organizações</div><div><b>Tecnologia</b>E informação</div><div><b>Parceiros</b>E fornecedores</div><div><b>Processos</b>E fluxos de valor</div></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Incidente</b>Interrupção não planejada ou <b>queda de qualidade</b></div><div class="ce-am"><b>Problema</b><b>Causa</b> de um ou mais incidentes</div></div>`,
+      av: ['<b>Incidente</b> é o efeito. <b>Problema</b> é a causa.', 'São <b>34 práticas</b>.', '<b>Queda de qualidade</b> já é incidente, mesmo sem parar tudo.'] },
     { t: '📋 Projetos e PMBOK 7', ini: 'projeto tem começo, fim e um resultado próprio. A rotina, não.', h: `
-      <p><b>Projeto:</b> esforço <b>temporário</b> para criar algo <b>único</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conjunto</th><th>Reúne</th></tr></thead><tbody>
-      <tr><td><b>Programa</b></td><td>Projetos <b>relacionados</b>, para ganhar benefícios juntos</td></tr>
-      <tr><td><b>Portfólio</b></td><td>Projetos, programas e operações ligados à <b>estratégia</b></td></tr></tbody></table></div>
+      <div class="ce-fx"><div><b>Projeto</b><span>Esforço <b>temporário</b> para criar algo <b>único</b></span></div><div class="ce-am"><b>Programa</b><span>Projetos <b>relacionados</b>, para ganhar benefícios juntos</span></div><div class="ce-az"><b>Portfólio</b><span>Projetos, programas e operações ligados à <b>estratégia</b></span></div></div>
       <p><b>PMBOK 7:</b> <b>12 princípios</b> e <b>8 domínios de desempenho</b>. O foco é a <b>entrega de valor</b>.</p>
-      <p><b>Abordagem:</b></p>
-      <ul><li><b>Preditiva:</b> escopo definido <b>no início</b>.</li><li><b>Adaptativa:</b> escopo ajustado <b>ao longo</b> do trabalho.</li><li><b>Híbrida:</b> mistura as duas.</li></ul>
-      <p><b>Tailoring:</b> <b>adaptar</b> o método a cada projeto.</p>` },
+      <div class="ce-cp"><div><b>Preditiva</b>Escopo definido <b>no início</b></div><div><b>Adaptativa</b>Escopo ajustado <b>ao longo</b> do trabalho</div><div><b>Híbrida</b><b>Mistura</b> as duas</div></div>`,
+      av: ['<b>Portfólio</b> se liga à estratégia; os projetos nele não precisam ser relacionados entre si.', 'Projeto é <b>temporário</b>. Operação é contínua.', '<b>Tailoring</b> é <b>adaptar</b> o método a cada projeto.'] },
     { t: '🔄 Processos: BPM e BPMN', ini: 'processo é o passo a passo que transforma uma entrada em um resultado. Ao contrário do projeto, ele se repete.', h: `
-      <p><b>BPM:</b> disciplina para <b>gerir processos</b>. <b>BPMN:</b> os <b>símbolos</b> para desenhá-los.</p>
-      <p><b>AS-IS:</b> o processo <b>como é</b>. <b>TO-BE:</b> como <b>deverá ser</b>.</p>
-      <ul><li><b>Primário:</b> entrega valor <b>direto</b> ao cliente.</li><li><b>De suporte:</b> <b>apoia</b> outros processos.</li><li><b>De gestão:</b> mede, controla e <b>administra</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Símbolo</th><th>Significa</th></tr></thead><tbody>
-      <tr><td><b>Retângulo</b> de cantos arredondados</td><td>Atividade</td></tr>
-      <tr><td><b>Círculo</b></td><td>Evento, como início e fim</td></tr>
-      <tr><td><b>Losango</b> (gateway)</td><td>Ponto em que o caminho se divide ou se une</td></tr>
-      <tr><td><b>Raia</b></td><td>Quem executa</td></tr></tbody></table></div>` }
+      <div class="ce-cp"><div class="ce-az"><b>BPM</b>Disciplina para <b>gerir processos</b></div><div class="ce-am"><b>BPMN</b>Os <b>símbolos</b> para desenhá-los</div></div>
+      <div class="ce-fx"><div><b>AS-IS</b><span>O processo <b>como é</b></span></div><div class="ce-vd"><b>TO-BE</b><span>Como <b>deverá ser</b></span></div></div>
+      <h4>Tipos de processo</h4>
+      <div class="ce-cp"><div><b>Primário</b>Entrega valor <b>direto</b> ao cliente</div><div><b>De suporte</b><b>Apoia</b> outros processos</div><div><b>De gestão</b>Mede, controla e <b>administra</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Símbolo</th><th>Significa</th></tr></thead><tbody><tr><td><b>Retângulo</b> de cantos arredondados</td><td>Atividade</td></tr><tr><td><b>Círculo</b></td><td>Evento, como início e fim</td></tr><tr><td><b>Losango</b> (gateway)</td><td>Ponto em que o caminho se divide ou se une</td></tr><tr><td><b>Raia</b></td><td>Quem executa</td></tr></tbody></table></div>`,
+      av: ['<b>BPM</b> gere. <b>BPMN</b> desenha.', '<b>Losango</b> divide ou une caminhos. <b>Círculo</b> é evento.', 'Processo de <b>suporte</b> não entrega valor direto ao cliente.'] }
   ],
   bizus: ['Governança dirige; gestão executa.', 'EDM é o único de governança.', 'Incidente é o efeito; problema é a causa.', 'Projeto acaba; processo se repete.', 'AS-IS é hoje; TO-BE é o futuro.'],
   jogos: [

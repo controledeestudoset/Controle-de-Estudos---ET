@@ -10,46 +10,37 @@ const N = 'https://portal.stf.jus.br/noticias/verNoticiaDetalhe.asp?idConteudo=4
 centralAdd({
   id: 'trib-crimes', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 8.137/1990, Lei 9.430/1996, art. 83, Lei 10.684/2003, art. 9º, LC 225/2026 e Código Penal, conferidos no Planalto; Súmula Vinculante 24, conferida no portal do STF; julgamento do STF sobre ICMS declarado, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '💥 Crimes com resultado', ini: 'o artigo 1º pune quem engana o Fisco e, com isso, paga menos.', h: `
-      <p><b>Dois elementos juntos:</b> a <b>fraude</b> e o tributo <b>reduzido</b> ou suprimido.</p>
-      <p><b>As condutas:</b></p>
-      <ul><li>omitir ou mentir ao Fisco;</li><li>fraudar <b>livro</b> ou documento fiscal;</li><li><b>falsificar</b> nota;</li><li>usar documento falso;</li><li><b>negar</b> nota obrigatória.</li></ul>
+      <div class="ce-cx ce-az"><b>Dois elementos juntos</b>A <b>fraude</b> e o tributo <b>reduzido</b> ou suprimido</div>
+      <h4>As condutas</h4>
+      <ul><li>Omitir ou mentir ao Fisco.</li><li>Fraudar <b>livro</b> ou documento fiscal.</li><li><b>Falsificar</b> nota.</li><li>Usar documento falso.</li><li><b>Negar</b> nota obrigatória.</li></ul>
       <p><b>Pena:</b> reclusão de <b>2 a 5 anos</b> e multa.</p>
-      <p><b>Só dever não é crime.</b> Quem declara tudo certo e não paga, em regra, é apenas <b>devedor</b>.</p>
-      <p><b>Súmula Vinculante 24:</b> nas quatro primeiras condutas, não há crime <b>antes do lançamento definitivo</b>.</p>` },
+      <div class="ce-cx ce-am"><b>Súmula Vinculante 24</b>Nas quatro primeiras condutas, não há crime <b>antes do lançamento definitivo</b>.</div>`,
+      av: ['<b>Só dever não é crime.</b> Quem declara tudo certo e não paga, em regra, é apenas <b>devedor</b>.', 'Sem tributo <b>reduzido</b>, não há crime do artigo 1º.', 'A súmula vale para as <b>quatro primeiras</b>. Negar nota fica fora.'] },
     { t: '📝 Crimes do artigo 2º', ini: 'aqui, a pena é menor, e nem sempre é preciso ter havido prejuízo.', h: `
-      <p><b>Os mais cobrados:</b></p>
-      <ul><li><b>mentir</b> ou usar outra fraude <b>para</b> não pagar;</li><li><b>não repassar</b> tributo descontado ou cobrado de outra pessoa;</li><li>usar <b>programa</b> que gera contabilidade paralela.</li></ul>
+      <h4>Os mais cobrados</h4>
+      <ul><li><b>Mentir</b> ou usar outra fraude <b>para</b> não pagar.</li><li><b>Não repassar</b> tributo descontado ou cobrado de outra pessoa.</li><li>Usar <b>programa</b> que gera contabilidade paralela.</li></ul>
       <p><b>Pena:</b> <b>detenção</b> de 6 meses a 2 anos e multa.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Artigo 1º</th><th>Artigo 2º, I</th></tr></thead><tbody>
-      <tr><td>Exige o tributo <b>reduzido</b></td><td>Basta a fraude <b>com esse fim</b></td></tr></tbody></table></div>
-      <p><b>ICMS declarado e não pago:</b> para o STF, é crime se houver <b>repetição constante</b> e <b>intenção</b> de ficar com o dinheiro. Um atraso isolado não basta.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Artigo 1º</b>Exige o tributo <b>reduzido</b></div><div class="ce-am"><b>Artigo 2º, I</b>Basta a fraude <b>com esse fim</b></div></div>`,
+      av: ['<b>ICMS declarado e não pago:</b> para o STF, é crime se houver <b>repetição constante</b> e <b>intenção</b> de ficar com o dinheiro. Um atraso isolado não basta.', 'No artigo 2º, I, <b>não</b> é preciso conseguir pagar menos.', 'Artigo 1º é <b>reclusão</b>. Artigo 2º é <b>detenção</b>.'] },
     { t: '👮 Crimes do servidor', ini: 'o artigo 3º pune o funcionário que trai a função.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conduta</th><th>Pena</th></tr></thead><tbody>
-      <tr><td><b>Sumir</b> com livro ou processo, com pagamento indevido ou inexato</td><td><b>3 a 8</b> anos</td></tr>
-      <tr><td>Pedir ou aceitar <b>vantagem</b> para não cobrar</td><td><b>3 a 8</b> anos</td></tr>
-      <tr><td><b>Defender</b> interesse privado no Fisco, usando o cargo</td><td><b>1 a 4</b> anos</td></tr></tbody></table></div>
-      <p><b>Todas</b> são de reclusão e multa.</p>
-      <p><b>Só o pedido já basta.</b> Não é preciso receber a vantagem.</p>
-      <p><b>Parece corrupção, mas é outro crime:</b> se o objetivo é deixar de <b>lançar ou cobrar</b> tributo, vale esta lei, que é especial.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conduta</th><th>Pena</th></tr></thead><tbody><tr><td><b>Sumir</b> com livro ou processo, com pagamento indevido ou inexato</td><td><b>3 a 8</b> anos</td></tr><tr><td>Pedir ou aceitar <b>vantagem</b> para não cobrar</td><td><b>3 a 8</b> anos</td></tr><tr><td><b>Defender</b> interesse privado no Fisco, usando o cargo</td><td><b>1 a 4</b> anos</td></tr></tbody></table></div>
+      <p><b>Todas</b> são de reclusão e multa.</p>`,
+      av: ['<b>Só o pedido já basta.</b> Não é preciso receber a vantagem.', 'Parece corrupção, mas, para deixar de <b>lançar ou cobrar</b> tributo, vale esta lei, que é <b>especial</b>.', '<b>Defender</b> interesse privado no Fisco tem a pena <b>menor</b>: 1 a 4 anos.'] },
     { t: '💳 Pagar ou parcelar', ini: 'o acerto com o Fisco muda o destino do processo penal.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Atitude</th><th>Efeito</th></tr></thead><tbody>
-      <tr><td><b>Parcelar</b></td><td><b>Suspende</b> a punição e a prescri&shy;ção criminal</td></tr>
-      <tr><td><b>Pagar tudo</b></td><td><b>Extingue</b> a punibi&shy;lidade</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-am"><b>Parcelar</b><b>Suspende</b> a punição e a prescrição criminal</div><div class="ce-vd"><b>Pagar tudo</b><b>Extingue</b> a punibilidade</div></div>
       <p><b>O parcelamento</b> deve ser pedido <b>antes</b> de o juiz receber a denúncia.</p>
-      <p><b>Vale para</b> os artigos 1º e 2º e os crimes contra a Previdência. <b>Não vale</b> para os crimes do servidor.</p>
-      <p><b>Mudou em 2026 (LC 225):</b> o <b>devedor contumaz</b>, assim declarado em decisão definitiva e inscrito no Cadin, <b>perdeu</b> esses benefícios.</p>
-      <p><b>Contumaz</b> é quem deixa de pagar de forma <b>substancial, reiterada e injustificada</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Vale para</b>Os artigos 1º e 2º e os crimes contra a Previdência</div><div class="ce-vm"><b>Não vale para</b>Os crimes do <b>servidor</b></div></div>
+      <div class="ce-cx ce-am"><b>🆕 LC 225, de 2026</b>O <b>devedor contumaz</b>, assim declarado em decisão definitiva e inscrito no Cadin, <b>perdeu</b> esses benefícios. É quem deixa de pagar de forma <b>substancial, reiterada e injustificada</b>.</div>`,
+      av: ['Parcelar <b>suspende</b>. Só <b>pagar tudo</b> extingue.', 'O marco do parcelamento é o <b>recebimento</b> da denúncia, e não o oferecimento.', 'O contumaz precisa ter sido <b>declarado</b> em decisão definitiva e estar no Cadin.'] },
     { t: '📨 Aviso ao Ministério Público', ini: 'o Fisco não denuncia. Ele envia os fatos a quem pode denunciar.', h: `
-      <p><b>Quando enviar:</b> depois da <b>decisão final</b> no processo administrativo. Se houve parcelamento, só depois da <b>exclusão</b> dele.</p>
+      <div class="ce-cx ce-az"><b>Quando enviar</b>Depois da <b>decisão final</b> no processo administrativo. Se houve parcelamento, só depois da <b>exclusão</b> dele.</div>
       <p><b>A ação penal é pública.</b> Qualquer pessoa pode levar informações, por escrito, ao Ministério Público.</p>
-      <p><b>Quem ajudou também responde</b>, na medida da sua culpa, mesmo por meio de empresa.</p>
-      <p><b>Crimes parecidos, no Código Penal:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Conduta</th></tr></thead><tbody>
-      <tr><td>Apropriação previden&shy;ciária</td><td><b>Descontou</b> e não repassou</td></tr>
-      <tr><td>Sonegação previden&shy;ciária</td><td><b>Omitiu</b> para reduzir a contribui&shy;ção</td></tr>
-      <tr><td>Descaminho</td><td>Iludiu imposto de <b>importação ou exporta&shy;ção</b></td></tr></tbody></table></div>` }
+      <h4>Crimes parecidos, no Código Penal</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Conduta</th></tr></thead><tbody><tr><td>Apropriação previden&shy;ciária</td><td><b>Descontou</b> e não repassou</td></tr><tr><td>Sonegação previden&shy;ciária</td><td><b>Omitiu</b> para reduzir a contribui&shy;ção</td></tr><tr><td>Descaminho</td><td>Iludiu imposto de <b>importação ou exporta&shy;ção</b></td></tr></tbody></table></div>`,
+      av: ['<b>Apropriação</b>: descontou e não repassou. <b>Sonegação</b>: omitiu para reduzir.', '<b>Descaminho</b> é iludir imposto de importação ou exportação.', '<b>Quem ajudou também responde</b>, na medida da sua culpa, mesmo por meio de empresa.'] }
   ],
   bizus: ['Artigo 1º: fraude mais tributo menor.', 'Descontou e não repassou: artigo 2º.', 'Fiscal que pede para não lançar: 3 a 8 anos.', 'Parcelou, suspende; quitou, extingue; contumaz, nada.', 'Primeiro o fim do processo, depois o Ministério Público.'],
   jogos: [

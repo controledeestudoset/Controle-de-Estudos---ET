@@ -2,52 +2,30 @@
 centralAdd({
   id: 'port-pronomes', revisado: '2026-12-27',
   fontes: 'Emprego e colocação dos pronomes em resumo nosso, conferidos em material de estudo; frases e questões próprias',
+  novo: 1,
   resumo: [
     { t: '🙋 Eu ou mim', ini: 'a dúvida some quando você vê se a pessoa faz a ação.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Retos</th><th>Oblíquos</th></tr></thead><tbody>
-      <tr><td><b>Quais</b></td><td>eu, tu, ele, nós, vós, eles</td><td>me, mim, te, ti, se, o, a, lhe, nos, vos</td></tr>
-      <tr><td><b>Uso</b></td><td><b>Sujeito</b></td><td><b>Comple&shy;mento</b></td></tr></tbody></table></div>
-      <ul><li>“O livro é para <b>eu ler</b>.” Eu leio: sujeito.</li><li>“O livro é para <b>mim</b>.” Não há verbo depois.</li><li>“Entre <b>mim</b> e <b>ti</b>”, e não “entre eu e tu”.</li></ul>
-      <p><b>Cuidado com a ordem:</b> “É difícil <b>para mim</b> ler isso.” Está certo: ler isso é difícil <b>para mim</b>.</p>
-      <p><b>Tratamento:</b> Vossa Excelência pede verbo e pronome na <b>3ª pessoa</b>. “Vossa Excelência <b>esqueceu seu</b> livro.”</p>
-      <ul><li><b>Vossa:</b> falo <b>com</b> a pessoa.</li><li><b>Sua:</b> falo <b>da</b> pessoa.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Retos</b><small><b>sujeito</b></small>eu, tu, ele, nós, vós, eles</div><div class="ce-am"><b>Oblíquos</b><small><b>complemento</b></small>me, mim, te, ti, se, o, a, lhe, nos, vos</div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>“O livro é para <b>eu ler</b>.”</b>Eu leio: <b>sujeito</b></div><div class="ce-am"><b>“O livro é para <b>mim</b>.”</b>Não há verbo depois</div></div>
+      <div class="ce-cx ce-az"><b>Tratamento</b><ul><li><b>Vossa</b>: falo <b>com</b> a pessoa</li><li><b>Sua</b>: falo <b>da</b> pessoa</li><li>Verbo e pronome na <b>3ª pessoa</b>: “Vossa Excelência <b>esqueceu seu</b> livro.”</li></ul></div>`,
+      av: ['“Entre <b>mim</b> e <b>ti</b>”, e não “entre eu e tu”.', '“É difícil <b>para mim</b> ler isso” está <b>certo</b>: ler isso é difícil para mim.', 'Vossa Excelência <b>não</b> leva “vosso”.'] },
     { t: '🎯 O, a ou lhe', ini: 'para trocar o complemento por pronome, veja se o verbo pede preposição.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pronome</th><th>Substitui</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>o, a, os, as</b></td><td>Complemento <b>sem</b> preposição</td><td>Vi Ana: vi-<b>a</b></td></tr>
-      <tr><td><b>lhe, lhes</b></td><td>Complemento com <b>a</b></td><td>Obedeço ao pai: obedeço-<b>lhe</b></td></tr></tbody></table></div>
-      <p><b>O pronome muda de forma:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>O verbo termina em</th><th>Fica</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>r, s, z</b></td><td><b>lo, la</b></td><td>comprar + o: comprá-<b>lo</b></td></tr>
-      <tr><td><b>Som nasal</b> (m, ão, õe)</td><td><b>no, na</b></td><td>viram + a: viram-<b>na</b></td></tr></tbody></table></div>
-      <p><b>“Lhe” também indica posse:</b> “Beijou-<b>lhe</b> a mão” é “beijou a mão <b>dele</b>”.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>o, a, os, as</b><small>Vi Ana: vi-<b>a</b></small>Complemento <b>sem</b> preposição</div><div class="ce-am"><b>lhe, lhes</b><small>Obedeço ao pai: obedeço-<b>lhe</b></small>Complemento com <b>a</b></div></div>
+      <h4>O pronome muda de forma</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>O verbo termina em</th><th>Fica</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>r, s, z</b></td><td><b>lo, la</b></td><td>comprar + o: comprá-<b>lo</b></td></tr><tr><td><b>Som nasal</b> (m, ão, õe)</td><td><b>no, na</b></td><td>viram + a: viram-<b>na</b></td></tr></tbody></table></div>`,
+      av: ['“Vi-<b>lhe</b>” no lugar de “vi-<b>a</b>” é erro.', '“Lhe” também indica <b>posse</b>: “Beijou-<b>lhe</b> a mão” é “beijou a mão <b>dele</b>”.', 'Verbo em r, s, z: <b>cai a letra</b> e entra lo, la: comprá-<b>lo</b>.'] },
     { t: '👈 Este, esse e aquele', ini: 'o pronome mostra se a coisa está perto de quem fala, de quem ouve ou longe dos dois.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pronome</th><th>Lugar</th><th>Tempo</th></tr></thead><tbody>
-      <tr><td><b>este</b></td><td>Perto de quem <b>fala</b></td><td><b>Presente</b></td></tr>
-      <tr><td><b>esse</b></td><td>Perto de quem <b>ouve</b></td><td>Passado <b>próximo</b></td></tr>
-      <tr><td><b>aquele</b></td><td><b>Longe</b> dos dois</td><td>Passado <b>distante</b></td></tr></tbody></table></div>
-      <p><b>“O” também pode ser demonstrativo,</b> quando vale “aquilo”: “Não entendi <b>o</b> que você disse.”</p>
-      <p><b>Possessivo “seu”:</b> pode causar dúvida. “Rui falou com Léo sobre <b>seu</b> carro.” Use <b>dele</b> ou repita o nome.</p>
-      <p><b>Todo × todo o:</b> “<b>todo</b> país” é qualquer país. “<b>Todo o</b> país” é o país inteiro.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>este</b><small>presente</small>Perto de quem <b>fala</b></div><div class="ce-am"><b>esse</b><small>passado próximo</small>Perto de quem <b>ouve</b></div><div><b>aquele</b><small>passado distante</small><b>Longe</b> dos dois</div></div>`,
+      av: ['<b>Todo</b> país é qualquer país. <b>Todo o</b> país é o país inteiro.', '<b>“O”</b> também pode ser demonstrativo: “Não entendi <b>o</b> que você disse” vale “aquilo”.', '<b>“Seu”</b> pode causar dúvida: use <b>dele</b> ou repita o nome.'] },
     { t: '🔗 Pronomes relativos', ini: 'o relativo retoma a palavra anterior e junta duas frases em uma.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pronome</th><th>Uso</th></tr></thead><tbody>
-      <tr><td><b>que</b></td><td>Pessoa ou coisa</td></tr>
-      <tr><td><b>quem</b></td><td>Só <b>pessoa</b>, com preposição</td></tr>
-      <tr><td><b>onde</b></td><td>Só <b>lugar</b></td></tr>
-      <tr><td><b>cujo</b></td><td><b>Posse</b>; concorda com o que vem <b>depois</b></td></tr>
-      <tr><td><b>o qual</b></td><td>Pessoa ou coisa; evita dúvida</td></tr></tbody></table></div>
-      <p><b>A preposição do verbo vai para antes do pronome:</b></p>
-      <ul><li>Gosto <b>de</b> um livro: o livro <b>de que</b> gosto.</li><li>Refiro-me <b>a</b> um caso: o caso <b>a que</b> me refiro.</li></ul>
-      <p><b>“Onde” sem lugar é erro:</b> “a reunião <b>onde</b> discutimos” deve ser “a reunião <b>em que</b> discutimos”.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pronome</th><th>Uso</th></tr></thead><tbody><tr><td><b>que</b></td><td>Pessoa ou coisa</td></tr><tr><td><b>quem</b></td><td>Só <b>pessoa</b>, com preposição</td></tr><tr><td><b>onde</b></td><td>Só <b>lugar</b></td></tr><tr><td><b>cujo</b></td><td><b>Posse</b>; concorda com o que vem <b>depois</b></td></tr><tr><td><b>o qual</b></td><td>Pessoa ou coisa; evita dúvida</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>A preposição do verbo vai para antes do pronome</b><ul><li>Gosto <b>de</b> um livro: o livro <b>de que</b> gosto</li><li>Refiro-me <b>a</b> um caso: o caso <b>a que</b> me refiro</li></ul></div>`,
+      av: ['“A reunião <b>onde</b> discutimos” está errado: não é lugar. Use <b>em que</b>.', '<b>Cujo</b> concorda com o que vem <b>depois</b>.', '<b>Quem</b> só para <b>pessoa</b>, com preposição.'] },
     { t: '📍 Colocação do pronome', ini: 'me, te, se, o e lhe podem ficar antes, no meio ou depois do verbo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Lugar</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Próclise</b></td><td><b>Antes</b></td><td>Não <b>me</b> viu.</td></tr>
-      <tr><td><b>Mesóclise</b></td><td>No <b>meio</b></td><td>Dir-<b>lhe</b>-ei.</td></tr>
-      <tr><td><b>Ênclise</b></td><td><b>Depois</b></td><td>Disse-<b>me</b>.</td></tr></tbody></table></div>
-      <p><b>Puxam o pronome para antes:</b></p>
-      <ul><li><b>negação:</b> não, nunca, ninguém;</li><li><b>que, se, quando, embora</b> e outras que ligam orações;</li><li><b>advérbio sem vírgula:</b> aqui, já, sempre;</li><li><b>quem, qual, tudo, alguém.</b></li></ul>
-      <p><b>Três proibições:</b></p>
-      <ul><li><b>começar</b> a frase com o pronome: “Me disse”;</li><li>pôr <b>depois do futuro</b>: “direi-lhe”;</li><li>pôr <b>depois do particípio</b>: “tinha dito-me”.</li></ul>
-      <p><b>Infinitivo:</b> mesmo com negação, vale antes ou depois. “Para não <b>o</b> ferir” ou “para não feri-<b>lo</b>”.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Próclise</b><small>Não <b>me</b> viu.</small><b>Antes</b></div><div class="ce-am"><b>Mesóclise</b><small>Dir-<b>lhe</b>-ei.</small>No <b>meio</b></div><div class="ce-vd"><b>Ênclise</b><small>Disse-<b>me</b>.</small><b>Depois</b></div></div>
+      <div class="ce-cx ce-az"><b>Puxam o pronome para antes</b><ul><li><b>Negação</b>: não, nunca, ninguém</li><li><b>que, se, quando, embora</b> e outras que ligam orações</li><li><b>Advérbio sem vírgula</b>: aqui, já, sempre</li><li><b>quem, qual, tudo, alguém</b></li></ul></div>
+      <div class="ce-cx ce-vm"><b>Três proibições</b><ul><li><b>Começar</b> a frase com o pronome: “Me disse”</li><li>Pôr <b>depois do futuro</b>: “direi-lhe”</li><li>Pôr <b>depois do particípio</b>: “tinha dito-me”</li></ul></div>`,
+      av: ['Advérbio <b>com vírgula</b> não puxa.', '<b>Infinitivo</b>: mesmo com negação, vale antes ou depois: “para não <b>o</b> ferir” ou “para não feri-<b>lo</b>”.', '<b>Mesóclise</b> só com verbo no futuro.'] }
   ],
   bizus: ['Tem verbo depois e eu faço: eu. Senão: mim.', 'Sem preposição, o; com a, lhe.', 'Este é meu; esse é seu; aquele está longe.', 'Onde, só lugar.', 'Não, nunca, que e quando puxam o pronome.'],
   jogos: [

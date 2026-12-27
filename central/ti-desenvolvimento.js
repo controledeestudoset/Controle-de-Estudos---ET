@@ -4,51 +4,34 @@ const N = 'https://www.confaz.fazenda.gov.br/legislacao/ajustes/2005/AJ007_05', 
 centralAdd({
   id: 'ti-desenvolvimento', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Ajuste SINIEF 7/2005 (NF-e), conferido no site do CONFAZ; Decreto 6.022/2007 (Sped), conferido no Planalto; métodos ágeis e blocos da EFD em resumo nosso, conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🏗️ Cascata e ágil', ini: 'para criar um programa, dá para planejar tudo antes ou ir entregando aos poucos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Cascata</th><th>Ágil</th></tr></thead><tbody>
-      <tr><td><b>Etapas</b></td><td>Uma <b>depois</b> da outra</td><td>Ciclos <b>curtos</b></td></tr>
-      <tr><td><b>Mudança</b></td><td>Difícil e cara</td><td><b>Esperada</b></td></tr>
-      <tr><td><b>Entrega</b></td><td>No <b>fim</b></td><td><b>Aos poucos</b></td></tr></tbody></table></div>
-      <p><b>O Manifesto Ágil valoriza mais:</b></p>
-      <ul><li><b>pessoas</b> do que processos e ferramentas;</li><li><b>software funcionando</b> do que documentação extensa;</li><li><b>colaboração com o cliente</b> do que negociação de contrato;</li><li><b>responder a mudanças</b> do que seguir um plano.</li></ul>
-      <p><b>Cuidado:</b> isso <b>não</b> elimina a documentação nem o plano.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Cascata</th><th>Ágil</th></tr></thead><tbody><tr><td><b>Etapas</b></td><td>Uma <b>depois</b> da outra</td><td>Ciclos <b>curtos</b></td></tr><tr><td><b>Mudança</b></td><td>Difícil e cara</td><td><b>Esperada</b></td></tr><tr><td><b>Entrega</b></td><td>No <b>fim</b></td><td><b>Aos poucos</b></td></tr></tbody></table></div>
+      <h4>O Manifesto Ágil valoriza mais</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Pessoas</b>do que processos e ferramentas</div><div class="ce-az"><b>Software funcionando</b>do que documentação extensa</div><div class="ce-az"><b>Colaboração com o cliente</b>do que negociação de contrato</div><div class="ce-az"><b>Responder a mudanças</b>do que seguir um plano</div></div>`,
+      av: ['Isso <b>não</b> elimina a documentação nem o plano.', 'No ágil, a mudança é <b>esperada</b>.', 'Cascata entrega no <b>fim</b>. Ágil, <b>aos poucos</b>.'] },
     { t: '🏉 Scrum', ini: 'no Scrum, o time trabalha em ciclos curtos, chamados Sprints. Ao fim de cada um, há algo pronto para usar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Cuida</th></tr></thead><tbody>
-      <tr><td><b>Product Owner</b></td><td>Do <b>valor</b> e da ordem do Product Backlog</td></tr>
-      <tr><td><b>Scrum Master</b></td><td>De o Scrum ser <b>entendido e usado</b></td></tr>
-      <tr><td><b>Developers</b></td><td>De <b>criar</b> o incremento</td></tr></tbody></table></div>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Evento</th><th>Para quê</th></tr></thead><tbody>
-      <tr><td><b>Sprint</b></td><td>O ciclo, de <b>até um mês</b></td></tr>
-      <tr><td><b>Planning</b></td><td><b>Planejar</b> a Sprint</td></tr>
-      <tr><td><b>Daily</b></td><td>Ajustar o trabalho; <b>15 minutos</b> por dia</td></tr>
-      <tr><td><b>Review</b></td><td>Avaliar o <b>produto</b></td></tr>
-      <tr><td><b>Retrospective</b></td><td>Melhorar o <b>modo de trabalhar</b></td></tr></tbody></table></div>
-      <p><b>Artefatos:</b> Product Backlog, Sprint Backlog e Incremento.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Product Owner</b>Cuida do <b>valor</b> e da ordem do Product Backlog</div><div class="ce-am"><b>Scrum Master</b>Cuida de o Scrum ser <b>entendido e usado</b></div><div class="ce-vd"><b>Developers</b><b>Criam</b> o incremento</div></div>
+      <h4>Os eventos</h4>
+      <div class="ce-fx"><div class="ce-az"><b>Planning</b><span><b>Planejar</b> a Sprint</span></div><div><b>Daily</b><span>Ajustar o trabalho; <b>15 minutos</b> por dia</span></div><div class="ce-am"><b>Review</b><span>Avaliar o <b>produto</b></span></div><div class="ce-vd"><b>Retrospective</b><span>Melhorar o <b>modo de trabalhar</b></span></div></div>
+      <p><b>Sprint:</b> o ciclo que contém os outros, de <b>até um mês</b>. <b>Artefatos:</b> Product Backlog, Sprint Backlog e Incremento.</p>`,
+      av: ['<b>Review</b> olha o produto. <b>Retrospective</b> olha o modo de trabalhar.', 'O <b>Scrum Master</b> não é chefe: cuida do uso do Scrum.', 'Quem ordena o Product Backlog é o <b>Product Owner</b>.'] },
     { t: '📌 Kanban, XP e DevOps', ini: 'há outras formas de organizar o trabalho. Cada uma destaca um ponto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Método</th><th>Marca principal</th></tr></thead><tbody>
-      <tr><td><b>Kanban</b></td><td>Quadro visual e <b>limite de tarefas em andamento</b> (WIP)</td></tr>
-      <tr><td><b>XP</b></td><td>Práticas técnicas: <b>programação em par</b> e testes</td></tr>
-      <tr><td><b>DevOps</b></td><td>Une <b>desenvolvimento e operação</b>, com automação</td></tr></tbody></table></div>
-      <p><b>Programação em par:</b> duas pessoas, <b>um só computador</b>.</p>
-      <p><b>TDD:</b> escreve-se o <b>teste antes</b> do código.</p>
-      <p><b>Integração contínua:</b> juntar o código <b>com frequência</b>, com testes automáticos.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Kanban</b>Quadro visual e <b>limite de tarefas em andamento</b> (WIP)</div><div class="ce-am"><b>XP</b>Práticas técnicas: <b>programação em par</b> e testes</div><div class="ce-vd"><b>DevOps</b>Une <b>desenvolvimento e operação</b>, com automação</div></div>
+      <h4>Práticas</h4>
+      <div class="ce-cp"><div><b>Programação em par</b>Duas pessoas, <b>um só computador</b></div><div><b>TDD</b>Escreve-se o <b>teste antes</b> do código</div><div><b>Integração contínua</b>Juntar o código <b>com frequência</b>, com testes automáticos</div></div>`,
+      av: ['No TDD, o <b>teste</b> vem primeiro.', '<b>WIP</b> é do Kanban. <b>Par</b> é do XP.', 'DevOps <b>não é só ferramenta</b>: une duas equipes.'] },
     { t: '🧾 Nota fiscal eletrônica', ini: 'a nota fiscal deixou de ser papel. O documento é um arquivo; o papel só acompanha a mercadoria.', h: `
-      <p><b>NF-e (modelo 55):</b> arquivo digital em <b>XML</b>. Vale com a <b>assinatura eletrônica</b> e a <b>autorização de uso</b> do fisco.</p>
-      <p><b>DANFE:</b> documento <b>auxiliar</b>. Acompanha a mercadoria, mas <b>não é</b> a nota.</p>
-      <p><b>NFC-e (modelo 65):</b> para a venda ao <b>consumidor</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Solução</th></tr></thead><tbody>
-      <tr><td>Desistiu, e a mercadoria <b>não circulou</b></td><td><b>Cancelar</b>, em até <b>24 horas</b></td></tr>
-      <tr><td>Errou campo que pode ser corrigido</td><td><b>Carta de correção</b> (CC-e)</td></tr>
-      <tr><td>Falha técnica</td><td>Emitir em <b>contingência</b></td></tr></tbody></table></div>
-      <p><b>A CC-e não corrige:</b> valor do imposto, troca de remetente ou destinatário e data de emissão ou saída.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>NF-e (modelo 55)</b>Arquivo digital em <b>XML</b>. Vale com a <b>assinatura eletrônica</b> e a <b>autorização de uso</b> do fisco.</div><div class="ce-vd"><b>NFC-e (modelo 65)</b>Para a venda ao <b>consumidor</b></div><div><b>DANFE</b>Documento <b>auxiliar</b>. Acompanha a mercadoria.</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Solução</th></tr></thead><tbody><tr><td>Desistiu, e a mercadoria <b>não circulou</b></td><td><b>Cancelar</b>, em até <b>24 horas</b></td></tr><tr><td>Errou campo que pode ser corrigido</td><td><b>Carta de correção</b> (CC-e)</td></tr><tr><td>Falha técnica</td><td>Emitir em <b>contingência</b></td></tr></tbody></table></div>`,
+      av: ['O DANFE <b>não é</b> a nota: a nota é o arquivo.', 'Cancelar exige que a mercadoria <b>não tenha circulado</b>.', 'A CC-e <b>não corrige</b> valor do imposto, troca de remetente ou destinatário nem data de emissão ou saída.'] },
     { t: '🗃️ Sped e EFD', ini: 'os livros contábeis e fiscais também viraram arquivos. O Sped é o sistema que os recebe.', h: `
-      <p><b>Sped:</b> unifica a <b>recepção, validação, armazenamento e autenticação</b> de livros e documentos. O contribuinte continua obrigado a <b>guardá-los</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sigla</th><th>Escrituração</th><th>Período</th></tr></thead><tbody>
-      <tr><td><b>ECD</b></td><td><b>Contábil</b></td><td>Anual</td></tr>
-      <tr><td><b>EFD ICMS/IPI</b></td><td><b>Fiscal</b> desses impostos</td><td><b>Mensal</b></td></tr></tbody></table></div>
-      <p><b>Blocos da EFD ICMS/IPI:</b></p>
-      <ul><li><b>0:</b> abertura e identificação;</li><li><b>C:</b> documentos de <b>mercadorias</b>;</li><li><b>D:</b> documentos de <b>serviços</b>, como transporte;</li><li><b>E:</b> <b>apuração</b> do imposto;</li><li><b>H:</b> <b>inventário</b>;</li><li><b>K:</b> <b>produção e estoque</b>.</li></ul>` }
+      <p><b>Sped:</b> unifica a <b>recepção, validação, armazenamento e autenticação</b> de livros e documentos.</p>
+      <div class="ce-cp"><div class="ce-az"><b>ECD</b><small>anual</small>Escrituração <b>contábil</b></div><div class="ce-am"><b>EFD ICMS/IPI</b><small>mensal</small>Escrituração <b>fiscal</b> desses impostos</div></div>
+      <h4>Blocos da EFD ICMS/IPI</h4>
+      <div class="ce-cp"><div><b>0</b>Abertura e identificação</div><div><b>C</b>Documentos de <b>mercadorias</b></div><div><b>D</b>Documentos de <b>serviços</b>, como transporte</div><div><b>E</b><b>Apuração</b> do imposto</div><div><b>H</b><b>Inventário</b></div><div><b>K</b><b>Produção e estoque</b></div></div>`,
+      av: ['O contribuinte continua obrigado a <b>guardar</b> os livros e documentos.', '<b>Apuração</b> é o bloco E. <b>Inventário</b>, o H.', 'ECD é <b>anual</b>. EFD ICMS/IPI é <b>mensal</b>.'] }
   ],
   bizus: ['Cascata entrega no fim; ágil entrega aos poucos.', 'Review vê o produto; Retrospective vê o time.', 'Kanban limita o que está em andamento.', 'DANFE acompanha; NF-e é o documento.', 'H de inventário; K de produção.'],
   jogos: [

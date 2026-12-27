@@ -2,36 +2,28 @@
 centralAdd({
   id: 'rl-argumentos', revisado: '2026-12-27',
   fontes: 'Regras consagradas da lógica de argumentação; frases e exemplos próprios',
+  novo: 1,
   resumo: [
     { t: '⚖️ Argumento válido', ini: 'argumento é um grupo de frases em que as primeiras servem para provar a última.', h: `
-      <p><b>Premissas</b> são os pontos de partida. A <b>conclusão</b> é o que se quer provar.</p>
-      <p><b>Válido:</b> se as premissas forem verdadeiras, a conclusão <b>tem de</b> ser verdadeira.</p>
-      <p><b>Inválido:</b> as premissas podem ser verdadeiras com a conclusão <b>falsa</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fala-se de</th><th>É</th></tr></thead><tbody>
-      <tr><td><b>Proposição</b></td><td>Verdadeira ou falsa</td></tr>
-      <tr><td><b>Argumento</b></td><td>Válido ou inválido</td></tr></tbody></table></div>
-      <p><b>Válido não quer dizer verdadeiro.</b> Ex.: todo peixe voa; o gato é peixe; logo, o gato voa. A forma é válida, mas as premissas são falsas.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Premissas</b><span>Os pontos de partida</span></div><div class="ce-vd"><b>Conclusão</b><span>O que se quer provar</span></div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Válido</b>Se as premissas forem verdadeiras, a conclusão <b>tem de</b> ser verdadeira</div><div class="ce-vm"><b>Inválido</b>As premissas podem ser verdadeiras com a conclusão <b>falsa</b></div></div>`,
+      av: ['<b>Proposição</b> é verdadeira ou falsa. <b>Argumento</b> é válido ou inválido.', '<b>Válido não quer dizer verdadeiro.</b>', 'Todo peixe voa; o gato é peixe; logo, o gato voa: <b>válido</b>, com premissas falsas.'] },
     { t: '✅ Quatro formas válidas', ini: 'decore quatro modelos. Eles resolvem a maior parte das questões.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sabendo que</th><th>Conclui-se</th></tr></thead><tbody>
-      <tr><td>Se <b>p</b>, então <b>q</b>. Ocorreu <b>p</b></td><td><b>q</b></td></tr>
-      <tr><td>Se <b>p</b>, então <b>q</b>. <b>Não</b> ocorreu <b>q</b></td><td><b>Não p</b></td></tr>
-      <tr><td>Se <b>p</b>, então <b>q</b>. Se <b>q</b>, então <b>r</b></td><td>Se <b>p</b>, então <b>r</b></td></tr>
-      <tr><td><b>p</b> ou <b>q</b>. <b>Não p</b></td><td><b>q</b></td></tr></tbody></table></div>
-      <p><b>Nomes que caem:</b> a primeira é <b>modus ponens</b>, e a segunda é <b>modus tollens</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Modus ponens</b>Se <b>p</b>, então <b>q</b>. Ocorreu <b>p</b> → <b>q</b></div><div class="ce-vd"><b>Modus tollens</b>Se <b>p</b>, então <b>q</b>. <b>Não</b> ocorreu <b>q</b> → <b>não p</b></div><div class="ce-am"><b>Encadeamento</b>Se <b>p</b>, então <b>q</b>. Se <b>q</b>, então <b>r</b> → se <b>p</b>, então <b>r</b></div><div><b>Eliminação</b><b>p</b> ou <b>q</b>. <b>Não p</b> → <b>q</b></div></div>`,
+      av: ['<b>Ponens</b> afirma a primeira. <b>Tollens</b> nega a segunda.', 'No “ou”, negar uma parte <b>obriga</b> a outra.', 'No encadeamento, o <b>q</b> do meio some.'] },
     { t: '🚫 Duas armadilhas do “se… então”', ini: 'parecem certas, mas não provam nada. Chover molha a rua, só que a rua também molha com um balde de água.', h: `
       <p>Sabendo que <b>se chove, a rua molha</b>:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fato</th><th>Conclusão errada</th><th>Nome do erro</th></tr></thead><tbody>
-      <tr><td>A rua molhou</td><td>“Choveu”</td><td>Afirmar o <b>consequente</b></td></tr>
-      <tr><td>Não choveu</td><td>“A rua não molhou”</td><td>Negar o <b>antecedente</b></td></tr></tbody></table></div>
-      <p>Nos dois casos, <b>nada se conclui</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>A rua molhou. “Choveu”?</b><small>afirmar o consequente</small><b>Não se conclui</b></div><div class="ce-vm"><b>Não choveu. “A rua não molhou”?</b><small>negar o antecedente</small><b>Não se conclui</b></div></div>`,
+      av: ['Nos dois casos, <b>nada se conclui</b>.', 'A rua pode ter molhado por <b>outro motivo</b>.', 'O que vale: a rua <b>não</b> molhou → <b>não</b> choveu.'] },
     { t: '🧭 Como resolver', ini: 'comece pela frase que dá certeza e vá descobrindo as outras, uma por uma.', h: `
-      <ul><li><b>1.</b> Suponha <b>todas</b> as premissas verdadeiras.</li><li><b>2.</b> Comece pela frase <b>simples</b> ou pela que tem “<b>e</b>”.</li><li><b>3.</b> Leve esse valor às outras frases.</li><li><b>4.</b> No “<b>se… então</b>”, não pode dar <b>V → F</b>.</li></ul>
-      <p><b>Ex.:</b> Rui viajou. Se Rui viajou, Lia ficou. Se Téo saiu, Lia não ficou.</p>
-      <ul><li>Rui viajou → Lia <b>ficou</b>.</li><li>Lia ficou → Téo <b>não saiu</b>.</li></ul>` },
+      <div class="ce-pa"><div>Suponha <b>todas</b> as premissas verdadeiras</div><div>Comece pela frase <b>simples</b> ou pela que tem “<b>e</b>”</div><div>Leve esse valor às outras frases</div><div>No “<b>se… então</b>”, não pode dar <b>V → F</b></div></div>
+      <div class="ce-cx ce-az"><b>Rui viajou. Se Rui viajou, Lia ficou. Se Téo saiu, Lia não ficou.</b><ul><li>Rui viajou → Lia <b>ficou</b></li><li>Lia ficou → Téo <b>não saiu</b></li></ul></div>`,
+      av: ['Não comece pelo <b>“se… então”</b>: ele tem vários casos verdadeiros.', 'O “<b>e</b>” ajuda porque obriga as <b>duas</b> partes.', 'Segunda parte falsa? A <b>primeira</b> também tem de ser falsa.'] },
     { t: '🗣️ Indução e falácias', ini: 'nem todo argumento dá certeza. E alguns só parecem bons.', h: `
-      <ul><li><b>Dedutivo:</b> a conclusão é <b>certa</b>, se as premissas forem verdadeiras.</li><li><b>Indutivo:</b> a conclusão é só <b>provável</b>. Parte de casos para uma regra geral.</li></ul>
-      <p><b>Falácias comuns:</b></p>
-      <ul><li><b>Ataque à pessoa:</b> critica quem fala, e não a ideia.</li><li><b>Apelo à multidão:</b> “todos pensam assim”.</li><li><b>Generalização apressada:</b> poucos casos viram regra.</li><li><b>Falsa causa:</b> veio antes, logo causou.</li><li><b>Círculo vicioso:</b> usa a conclusão como prova dela mesma.</li></ul>` }
+      <div class="ce-cp"><div class="ce-az"><b>Dedutivo</b>A conclusão é <b>certa</b>, se as premissas forem verdadeiras</div><div class="ce-am"><b>Indutivo</b>A conclusão é só <b>provável</b>. Parte de casos para uma regra geral.</div></div>
+      <h4>Falácias comuns</h4>
+      <div class="ce-cp"><div><b>Ataque à pessoa</b>Critica quem fala, e não a ideia</div><div><b>Apelo à multidão</b>“Todos pensam assim”</div><div><b>Generalização apressada</b>Poucos casos viram regra</div><div><b>Falsa causa</b>Veio antes, logo causou</div><div><b>Círculo vicioso</b>Usa a conclusão como prova dela mesma</div></div>`,
+      av: ['<b>Indutivo</b> não dá certeza, mesmo com premissas verdadeiras.', '<b>Vir antes</b> não é causar.', 'Popularidade <b>não prova</b> que a ideia é verdadeira.'] }
   ],
   bizus: ['Argumento é válido; proposição é verdadeira.', 'Afirma o começo ou nega o fim.', 'Rua molhada não prova chuva.', 'Comece pela certeza.', 'Dedução garante; indução sugere.'],
   jogos: [

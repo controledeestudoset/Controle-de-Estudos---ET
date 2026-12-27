@@ -2,52 +2,29 @@
 centralAdd({
   id: 'port-coesao', revisado: '2026-12-27',
   fontes: 'Mecanismos de coesão, conectores e reescrita em resumo nosso, conferidos em material de estudo; frases e questões próprias',
+  novo: 1,
   resumo: [
     { t: '👉 Retomar e anunciar', ini: 'para não repetir a mesma palavra, usamos outra que aponta para ela.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Aponta para</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Anáfora</b></td><td><b>Trás</b></td><td>Vi Ana. <b>Ela</b> sorriu.</td></tr>
-      <tr><td><b>Catáfora</b></td><td><b>Frente</b></td><td>Quero <b>isto</b>: paz.</td></tr>
-      <tr><td><b>Dêixis</b></td><td><b>Fora</b> do texto</td><td>Volte <b>amanhã</b>.</td></tr></tbody></table></div>
-      <p><b>Esse × este, no texto:</b></p>
-      <ul><li><b>Esse, isso:</b> retoma o que <b>já foi dito</b>.</li><li><b>Este, isto:</b> anuncia o que <b>vai ser dito</b>.</li></ul>
-      <p><b>Dois termos:</b> “Rui e Léo vieram. <b>Este</b> de carro, <b>aquele</b> a pé.” Este é o <b>mais próximo</b> (Léo); aquele, o mais distante (Rui).</p>
-      <p><b>“Cujo”:</b> liga o dono à coisa. “A casa <b>cujo</b> telhado caiu.” Não leva artigo depois.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Anáfora</b><small>Vi Ana. <b>Ela</b> sorriu.</small>Aponta para <b>trás</b></div><div class="ce-am"><b>Catáfora</b><small>Quero <b>isto</b>: paz.</small>Aponta para a <b>frente</b></div><div><b>Dêixis</b><small>Volte <b>amanhã</b>.</small>Aponta para <b>fora</b> do texto</div></div>
+      <h4>Esse × este, no texto</h4>
+      <div class="ce-cp"><div><b>Esse, isso</b>Retoma o que <b>já foi dito</b></div><div><b>Este, isto</b>Anuncia o que <b>vai ser dito</b></div></div>`,
+      av: ['“Rui e Léo vieram. <b>Este</b> de carro, <b>aquele</b> a pé.” Este é o <b>mais próximo</b> (Léo); aquele, Rui.', '<b>“Cujo”</b> liga o dono à coisa e não leva <b>artigo</b> depois.', '<b>Aná</b>fora volta. <b>Catá</b>fora avança.'] },
     { t: '🔄 Outras formas de não repetir', ini: 'além do pronome, dá para trocar a palavra por outra ou até sumir com ela.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Recurso</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Sinônimo</b></td><td>O <b>médico</b> chegou. O <b>doutor</b> sorriu.</td></tr>
-      <tr><td><b>Hiperônimo</b> (mais amplo)</td><td>Comprei um <b>gato</b>. O <b>animal</b> é manso.</td></tr>
-      <tr><td><b>Nome da ação</b></td><td>Eles <b>recusaram</b>. A <b>recusa</b> surpreendeu.</td></tr>
-      <tr><td><b>Elipse</b></td><td>Léo saiu. <b>Voltou</b> tarde.</td></tr></tbody></table></div>
-      <p><b>Elipse:</b> o termo <b>some</b>, mas dá para saber qual é. Quem voltou? Léo.</p>
-      <p><b>Cuidado com a ordem:</b> o normal é ir do específico para o amplo. Primeiro “gato”, depois “animal”.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Sinônimo</b>O <b>médico</b> chegou. O <b>doutor</b> sorriu.</div><div class="ce-az"><b>Hiperônimo (mais amplo)</b>Comprei um <b>gato</b>. O <b>animal</b> é manso.</div><div class="ce-az"><b>Nome da ação</b>Eles <b>recusaram</b>. A <b>recusa</b> surpreendeu.</div><div class="ce-az"><b>Elipse</b>Léo saiu. <b>Voltou</b> tarde.</div></div>`,
+      av: ['<b>Elipse</b>: o termo some, mas dá para saber qual é. Quem voltou? Léo.', 'O normal é ir do <b>específico</b> para o <b>amplo</b>: primeiro “gato”, depois “animal”.', 'Trocar a palavra <b>também</b> é coesão, e não só o pronome.'] },
     { t: '🔗 Conectores', ini: 'conector é a palavra que liga as ideias e mostra a relação entre elas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Relação</th><th>Conectores</th></tr></thead><tbody>
-      <tr><td><b>Oposição</b></td><td>mas, porém, contudo, no entanto</td></tr>
-      <tr><td><b>Concessão</b></td><td>embora, ainda que, apesar de</td></tr>
-      <tr><td><b>Causa</b></td><td>porque, já que, visto que</td></tr>
-      <tr><td><b>Conclusão</b></td><td>portanto, logo, por isso</td></tr>
-      <tr><td><b>Condição</b></td><td>se, caso, desde que</td></tr>
-      <tr><td><b>Finalidade</b></td><td>para que, a fim de que</td></tr>
-      <tr><td><b>Proporção</b></td><td>à medida que, quanto mais</td></tr></tbody></table></div>
-      <p><b>Mas × embora:</b> o sentido é próximo, mas a construção muda. “Choveu, <b>mas saí</b>.” “<b>Embora chovesse</b>, saí.” Com “embora”, o verbo vai para o <b>subjuntivo</b>.</p>
-      <p><b>À medida que × na medida em que:</b> proporção × <b>causa</b>.</p>
-      <p><b>“Pois”:</b> antes do verbo, explica; <b>depois</b> do verbo, conclui.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Relação</th><th>Conectores</th></tr></thead><tbody><tr><td><b>Oposição</b></td><td>mas, porém, contudo, no entanto</td></tr><tr><td><b>Concessão</b></td><td>embora, ainda que, apesar de</td></tr><tr><td><b>Causa</b></td><td>porque, já que, visto que</td></tr><tr><td><b>Conclusão</b></td><td>portanto, logo, por isso</td></tr><tr><td><b>Condição</b></td><td>se, caso, desde que</td></tr><tr><td><b>Finalidade</b></td><td>para que, a fim de que</td></tr><tr><td><b>Proporção</b></td><td>à medida que, quanto mais</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Mas × embora</b>O sentido é próximo, mas a construção muda. “Choveu, <b>mas saí</b>.” “<b>Embora chovesse</b>, saí.”</div>`,
+      av: ['Com “embora”, o verbo vai para o <b>subjuntivo</b>.', '<b>À medida que</b> é proporção. <b>Na medida em que</b> é <b>causa</b>.', '<b>“Pois”</b> antes do verbo explica; <b>depois</b> do verbo, conclui.'] },
     { t: '🧠 Coesão × coerência', ini: 'um texto pode ter frases bem ligadas e, mesmo assim, não fazer sentido.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Coesão</th><th>Coerência</th></tr></thead><tbody>
-      <tr><td><b>Cuida de</b></td><td>Ligar as <b>partes</b></td><td>Fazer <b>sentido</b></td></tr>
-      <tr><td><b>Falha</b></td><td>Conector ou pronome errado</td><td><b>Contradição</b></td></tr></tbody></table></div>
-      <p><b>Exemplo sem coerência:</b> “Ele não come carne. Por isso, pediu um bife.” O conector existe, mas a ideia <b>se contradiz</b>.</p>
-      <p><b>Exemplo sem conector, mas coerente:</b> “Choveu. A rua alagou.”</p>
-      <p><b>Conclusão:</b> uma pode existir <b>sem a outra</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Coesão</b><small>falha: conector ou pronome errado</small>Liga as <b>partes</b></div><div class="ce-am"><b>Coerência</b><small>falha: contradição</small>Faz <b>sentido</b></div></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Tem conector, mas não tem coerência</b>“Ele não come carne. <b>Por isso</b>, pediu um bife.”</div><div class="ce-vd"><b>Não tem conector, mas é coerente</b>“Choveu. A rua alagou.”</div></div>`,
+      av: ['Uma pode existir <b>sem a outra</b>.', '<b>Contradição</b> é falha de coerência.', 'Ter conector <b>não garante</b> sentido.'] },
     { t: '✍️ Reescrita', ini: 'a prova troca palavras de uma frase e pergunta se ela continua certa e com o mesmo sentido.', h: `
-      <p><b>São duas perguntas diferentes:</b></p>
-      <ul><li>A <b>gramática</b> continua certa?</li><li>O <b>sentido</b> continua o mesmo?</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mudança</th><th>Gramática</th><th>Sentido</th></tr></thead><tbody>
-      <tr><td>“Vi <b>só</b> Ana” → “<b>Só</b> eu vi Ana”</td><td>Certa</td><td><b>Muda</b></td></tr>
-      <tr><td>“O juiz leu a carta” → “A carta foi lida pelo juiz”</td><td>Certa</td><td><b>Igual</b></td></tr>
-      <tr><td>“Haviam muitos erros”, por “Havia muitos erros”</td><td><b>Errada</b></td><td>Igual</td></tr></tbody></table></div>
-      <p><b>Onde o sentido costuma mudar:</b></p>
-      <ul><li>lugar de <b>só, até, também</b>;</li><li>tempo do verbo, como <b>fez</b> e <b>faria</b>;</li><li>troca do <b>conector</b>;</li><li>vírgula antes de <b>“que”</b>;</li><li>“<b>alguns</b>” por “todos”.</li></ul>` }
+      <p><b>São duas perguntas diferentes:</b> a <b>gramática</b> continua certa? O <b>sentido</b> continua o mesmo?</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mudança</th><th>Gramática</th><th>Sentido</th></tr></thead><tbody><tr><td>“Vi <b>só</b> Ana” → “<b>Só</b> eu vi Ana”</td><td>Certa</td><td><b>Muda</b></td></tr><tr><td>“O juiz leu a carta” → “A carta foi lida pelo juiz”</td><td>Certa</td><td><b>Igual</b></td></tr><tr><td>“Haviam muitos erros”, por “Havia muitos erros”</td><td><b>Errada</b></td><td>Igual</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Onde o sentido costuma mudar</b><ul><li>Lugar de <b>só, até, também</b></li><li>Tempo do verbo, como <b>fez</b> e <b>faria</b></li><li>Troca do <b>conector</b></li><li>Vírgula antes de <b>“que”</b></li><li>“<b>Alguns</b>” por “todos”</li></ul></div>`,
+      av: ['“Vi <b>só</b> Ana” e “<b>Só</b> eu vi Ana”: as duas certas, sentidos <b>diferentes</b>.', 'Leia se a questão pede <b>correção</b>, <b>sentido</b> ou os dois.', 'Voz ativa para passiva, em regra, <b>mantém</b> o sentido.'] }
   ],
   bizus: ['Esse retoma; este anuncia.', 'Primeiro o gato, depois o animal.', 'Embora pede subjuntivo.', 'Coesão liga; coerência faz sentido.', 'Reescrita: veja a gramática e o sentido.'],
   jogos: [

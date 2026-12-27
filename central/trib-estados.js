@@ -10,47 +10,33 @@ const J = 'https://processo.stj.jus.br/SCON/sumstj/toc.jsp?tipo=(SUMULA+OU+SU)&l
 centralAdd({
   id: 'trib-estados', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 150, § 7º, e 155, LC 87/1996 e LC 227/2026, conferidas no Planalto; Súmula Vinculante 48 e Súmula 585 do STJ, conferidas nos portais; ADC 49 e Tema 201 do STF, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📦 ICMS: onde incide', ini: 'é o imposto da mercadoria que muda de dono, e de dois serviços.', h: `
-      <p><b>Incide sobre:</b></p>
-      <ul><li><b>circulação</b> de mercadorias;</li><li>transporte <b>entre Municípios</b> ou entre Estados;</li><li><b>comunicação</b> paga;</li><li><b>importação</b>, mesmo por quem não é comerciante.</li></ul>
-      <p><b>Não incide sobre:</b></p>
-      <ul><li><b>exportação</b>. O crédito das compras é mantido;</li><li>rádio e TV <b>abertos</b>;</li><li>envio entre lojas do <b>mesmo dono</b>, pois não há venda.</li></ul>
-      <p><b>Transporte dentro da mesma cidade</b> é serviço do <b>ISS</b>, municipal.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Incide</b><ul><li><b>Circulação</b> de mercadorias</li><li>Transporte <b>entre Municípios</b> ou entre Estados</li><li><b>Comunicação</b> paga</li><li><b>Importação</b>, mesmo por quem não é comerciante</li></ul></div><div class="ce-vm"><b>Não incide</b><ul><li><b>Exportação</b>, e o crédito das compras é mantido</li><li>Rádio e TV <b>abertos</b></li><li>Envio entre lojas do <b>mesmo dono</b>, pois não há venda</li></ul></div></div>`,
+      av: ['Transporte <b>dentro da mesma cidade</b> é serviço do <b>ISS</b>, municipal.', 'Pessoa comum que <b>importa</b> também paga ICMS.', 'Na exportação, o crédito das compras é <b>mantido</b>.'] },
     { t: '🔢 ICMS: crédito e alíquota', ini: 'desconta-se o que já foi cobrado antes. As alíquotas têm limites do Senado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Seletivi&shy;dade</b></td><td><b>Poderá</b> ser. No IPI, deve</td></tr>
-      <tr><td><b>Isenção</b> no meio</td><td>Em regra, <b>não gera</b> crédito e <b>anula</b> o anterior</td></tr>
-      <tr><td><b>Alíquota</b> entre Estados</td><td>Resolução do <b>Senado</b></td></tr></tbody></table></div>
-      <p><b>Venda a consumidor final de outro Estado:</b> aplica-se a alíquota interestadual. A <b>diferença</b> até a alíquota interna fica com o Estado de <b>destino</b>.</p>
-      <p><b>Quem recolhe a diferença?</b></p>
-      <ul><li>Comprador é contribuinte: <b>o comprador</b>.</li><li>Comprador não é contribuinte: <b>o vendedor</b>.</li></ul>
-      <p><b>Exemplo:</b> interna 18%, interestadual 12%, preço R$ 1.000. O destino recebe 6%, ou <b>R$ 60</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody><tr><td><b>Seletivi&shy;dade</b></td><td><b>Poderá</b> ser. No IPI, deve</td></tr><tr><td><b>Isenção</b> no meio</td><td>Em regra, <b>não gera</b> crédito e <b>anula</b> o anterior</td></tr><tr><td><b>Alíquota</b> entre Estados</td><td>Resolução do <b>Senado</b></td></tr></tbody></table></div>
+      <h4>Venda a consumidor final de outro Estado</h4>
+      <p>Aplica-se a alíquota interestadual. A <b>diferença</b> até a interna fica com o Estado de <b>destino</b>.</p>
+      <div class="ce-cp"><div><b>Comprador é contribuinte</b><b>O comprador</b> recolhe a diferença</div><div><b>Comprador não é contribuinte</b><b>O vendedor</b> recolhe</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: interna 18%, interestadual 12%, preço R$ 1.000</b>O destino recebe 6%, ou <b>R$ 60</b>.</div>`,
+      av: ['No ICMS, a seletividade <b>poderá</b> existir. No IPI, <b>deve</b>.', 'Isenção no meio da cadeia, em regra, <b>não gera</b> crédito e <b>anula</b> o anterior.', 'A diferença vai sempre para o <b>destino</b>. O que muda é <b>quem recolhe</b>.'] },
     { t: '⏩ Substituição tributária', ini: 'um só recolhe o imposto no lugar dos outros.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>De qual venda</th></tr></thead><tbody>
-      <tr><td><b>Para trás</b></td><td>Das que <b>já</b> ocorreram</td></tr>
-      <tr><td><b>Para a frente</b></td><td>Das que <b>ainda vão</b> ocorrer</td></tr></tbody></table></div>
-      <p><b>Para a frente</b>, a fábrica paga o seu ICMS e o das vendas seguintes. A base é <b>presumida</b>.</p>
-      <p><b>Exemplo:</b> a fábrica de bebidas recolhe também o imposto que seria do bar.</p>
-      <p><b>Há direito a devolução</b> se:</p>
-      <ul><li>a venda futura <b>não ocorreu</b>;</li><li>ela ocorreu por preço <b>menor</b> que o presumido. É a posição do STF.</li></ul>` },
+      <div class="ce-fx"><div class="ce-am"><b>Para trás</b><span>Vendas que <b>já</b> ocorreram</span></div></div>
+      <div class="ce-fx"><div class="ce-az"><b>Para a frente</b><span>Vendas que <b>ainda vão</b> ocorrer</span></div></div>
+      <p><b>Para a frente</b>, a fábrica paga o seu ICMS e o das vendas seguintes. A base é <b>presumida</b>. <b>Exemplo:</b> a fábrica de bebidas recolhe também o imposto que seria do bar.</p>
+      <div class="ce-cx ce-vd"><b>Há direito a devolução se</b><ul><li>A venda futura <b>não ocorreu</b></li><li>Ela ocorreu por preço <b>menor</b> que o presumido. É a posição do STF.</li></ul></div>`,
+      av: ['Preço <b>menor</b> que o presumido também dá devolução, e não só a venda que não ocorreu.', '“Para trás” e “para a frente” olham as <b>vendas</b>, e não o tempo do pagamento.', 'Na substituição para a frente, paga-se <b>antes</b> do fato gerador.'] },
     { t: '🚗 IPVA', ini: 'desde 2023, alcança também o que anda na água e no ar.', h: `
-      <p><b>Alíquota mínima:</b> fixada pelo <b>Senado</b>.</p>
-      <p><b>Pode variar</b> conforme tipo, <b>valor</b>, utilização e <b>impacto ambiental</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Paga</th><th>Não paga</th></tr></thead><tbody>
-      <tr><td><b>Jatinho</b> particular</td><td>Avião <b>agrícola</b> ou de empresa aérea</td></tr>
-      <tr><td><b>Lancha</b> de passeio</td><td>Barco de <b>pesca</b></td></tr>
-      <tr><td>Carro novo</td><td>Carro com <b>20 anos</b> ou mais</td></tr>
-      <tr><td>Ônibus, de qualquer idade</td><td><b>Trator</b></td></tr></tbody></table></div>
-      <p><b>Vendeu o carro?</b> O antigo dono não responde pelo IPVA de período <b>posterior</b> à venda (Súmula 585 do STJ).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Alíquota mínima</b>Fixada pelo <b>Senado</b></div><div><b>Pode variar por</b>Tipo, <b>valor</b>, utilização e <b>impacto ambiental</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Paga</th><th>Não paga</th></tr></thead><tbody><tr><td><b>Jatinho</b> particular</td><td>Avião <b>agrícola</b> ou de empresa aérea</td></tr><tr><td><b>Lancha</b> de passeio</td><td>Barco de <b>pesca</b></td></tr><tr><td>Carro novo</td><td>Carro com <b>20 anos</b> ou mais</td></tr><tr><td>Ônibus, de qualquer idade</td><td><b>Trator</b></td></tr></tbody></table></div>`,
+      av: ['<b>Jatinho</b> e <b>lancha</b> de passeio pagam IPVA. <b>Trator</b> e barco de pesca, não.', 'O Senado fixa a <b>mínima</b> no IPVA. No ITCMD, a <b>máxima</b>.', 'Vendeu o carro? O antigo dono não responde pelo IPVA de período <b>posterior</b> à venda (Súmula 585 do STJ).'] },
     { t: '🎁 ITCMD', ini: 'recai sobre o que se recebe de graça: herança e doação.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Qual Estado cobra</th></tr></thead><tbody>
-      <tr><td><b>Imóvel</b></td><td>Onde ele <b>fica</b></td></tr>
-      <tr><td><b>Móvel</b>, na herança</td><td>Domicílio do <b>falecido</b></td></tr>
-      <tr><td><b>Móvel</b>, na doação</td><td>Domicílio do <b>doador</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Qual Estado cobra</th></tr></thead><tbody><tr><td><b>Imóvel</b></td><td>Onde ele <b>fica</b></td></tr><tr><td><b>Móvel</b>, na herança</td><td>Domicílio do <b>falecido</b></td></tr><tr><td><b>Móvel</b>, na doação</td><td>Domicílio do <b>doador</b></td></tr></tbody></table></div>
       <p><b>É progressivo</b>, por obrigação. A alíquota <b>máxima</b> vem do Senado.</p>
-      <p><b>A LC 227/2026 trouxe regras gerais:</b></p>
-      <ul><li>base: <b>valor de mercado</b>;</li><li>paga quem <b>recebe</b>: o sucessor ou o donatário;</li><li>na herança, vale a alíquota da data da <b>morte</b>;</li><li>quem <b>renuncia</b> à herança a favor de todos, sem ter aceitado, não gera imposto.</li></ul>` }
+      <div class="ce-cx ce-am"><b>🆕 LC 227/2026</b><ul><li>Base: <b>valor de mercado</b></li><li>Paga quem <b>recebe</b>: o sucessor ou o donatário</li><li>Na herança, vale a alíquota da data da <b>morte</b></li><li>Quem <b>renuncia</b> a favor de todos, sem ter aceitado, não gera imposto</li></ul></div>`,
+      av: ['<b>Imóvel</b> segue o lugar onde fica, na herança e na doação.', 'Bem móvel: domicílio do <b>falecido</b> ou do <b>doador</b>, e não de quem recebe.', 'A progressividade é <b>obrigatória</b>.'] }
   ],
   bizus: ['Mudou de dono, ICMS; só mudou de galpão, não.', 'Comprador contribuinte paga a diferença; se não é, paga o vendedor.', 'Vendeu por menos que o presumido? Peça de volta.', 'IPVA tem piso do Senado; ITCMD tem teto.', 'Imóvel, onde está; móvel, onde morava quem deu.'],
   jogos: [

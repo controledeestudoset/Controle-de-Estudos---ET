@@ -2,45 +2,32 @@
 centralAdd({
   id: 'ti-redes', revisado: '2026-12-26',
   fontes: 'Conceitos consagrados de redes e protocolos da internet · modelo de nuvem do NIST (SP 800-145), em resumo nosso',
+  novo: 1,
   resumo: [
     { t: '🔌 Tipos de rede e equipamentos', ini: 'rede é um grupo de aparelhos que conversam. O tamanho dá o nome da rede, e cada equipamento tem um papel, como um carteiro que sabe a rua certa.', h: `
-      <ul><li><b>LAN:</b> casa, prédio ou escola. Sem fio, é <b>WLAN</b>.</li><li><b>MAN:</b> cidade.</li><li><b>WAN:</b> países e continentes.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Equipamento</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>Hub</b></td><td>Repete o sinal para <b>todos</b></td></tr>
-      <tr><td><b>Switch</b></td><td>Envia ao <b>destino</b>, na mesma rede, pelo endereço <b>MAC</b></td></tr>
-      <tr><td><b>Roteador</b></td><td>Liga redes <b>diferentes</b>, pelo endereço <b>IP</b></td></tr>
-      <tr><td><b>Access point</b></td><td>Distribui o sinal <b>Wi-Fi</b></td></tr></tbody></table></div>
-      <p><b>Topologia estrela:</b> todos ligados a um ponto central. Um cabo rompido isola só aquele aparelho; se o <b>centro</b> falha, a rede para.</p>` },
+      <div class="ce-fx"><div class="ce-vd"><b>LAN</b><span>Casa, prédio ou escola. Sem fio, é <b>WLAN</b>.</span></div><div class="ce-am"><b>MAN</b><span><b>Cidade</b></span></div><div class="ce-az"><b>WAN</b><span><b>Países e continentes</b></span></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Equipamento</th><th>O que faz</th></tr></thead><tbody><tr><td><b>Hub</b></td><td>Repete o sinal para <b>todos</b></td></tr><tr><td><b>Switch</b></td><td>Envia ao <b>destino</b>, na mesma rede, pelo endereço <b>MAC</b></td></tr><tr><td><b>Roteador</b></td><td>Liga redes <b>diferentes</b>, pelo endereço <b>IP</b></td></tr><tr><td><b>Access point</b></td><td>Distribui o sinal <b>Wi-Fi</b></td></tr></tbody></table></div>`,
+      av: ['<b>Switch</b> usa o <b>MAC</b>, na mesma rede. <b>Roteador</b> usa o <b>IP</b>, entre redes.', '<b>Hub</b> repete para <b>todos</b>. O switch envia só ao destino.', 'Topologia <b>estrela</b>: um cabo rompido isola só aquele aparelho; se o <b>centro</b> falha, a rede para.'] },
     { t: '📮 Endereços', ini: 'para a mensagem chegar, cada aparelho precisa de um endereço. Como ninguém decora números, existe um serviço que troca nomes por números.', h: `
-      <ul><li><b>MAC:</b> endereço <b>físico</b> da placa de rede, com 48 bits.</li>
-      <li><b>IPv4:</b> 32 bits, em 4 números de <b>0 a 255</b>.</li>
-      <li><b>IPv6:</b> <b>128 bits</b>, em hexadecimal.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Serviço</th><th>Função</th></tr></thead><tbody>
-      <tr><td><b>DNS</b></td><td>Converte <b>nome</b> de site em <b>IP</b></td></tr>
-      <tr><td><b>DHCP</b></td><td><b>Distribui IP</b> automaticamente</td></tr>
-      <tr><td><b>NAT</b></td><td>Traduz IP <b>privado</b> em <b>público</b></td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>MAC</b><small>48 bits</small>Endereço <b>físico</b> da placa de rede</div><div class="ce-am"><b>IPv4</b><small>32 bits</small>4 números de <b>0 a 255</b></div><div class="ce-vd"><b>IPv6</b><small>128 bits</small>Em <b>hexadecimal</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Serviço</th><th>Função</th></tr></thead><tbody><tr><td><b>DNS</b></td><td>Converte <b>nome</b> de site em <b>IP</b></td></tr><tr><td><b>DHCP</b></td><td><b>Distribui IP</b> automaticamente</td></tr><tr><td><b>NAT</b></td><td>Traduz IP <b>privado</b> em <b>público</b></td></tr></tbody></table></div>`,
+      av: ['<b>DNS</b> traduz nome. <b>DHCP</b> distribui IP.', 'Número acima de <b>255</b> não existe em IPv4.', '<b>NAT</b> traduz IP <b>privado</b> em <b>público</b>.'] },
     { t: '🌐 Protocolos', ini: 'protocolo é a língua combinada entre os computadores. Há um para abrir páginas, outro para enviar e-mail e assim por diante.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Protocolo</th><th>Uso</th><th>Porta</th></tr></thead><tbody>
-      <tr><td><b>HTTP</b></td><td>Páginas</td><td>80</td></tr><tr><td><b>HTTPS</b></td><td>Páginas com criptografia</td><td>443</td></tr>
-      <tr><td><b>FTP</b></td><td>Arquivos</td><td>21</td></tr><tr><td><b>SSH</b></td><td>Acesso remoto seguro</td><td>22</td></tr></tbody></table></div>
-      <p><b>E-mail:</b></p>
-      <ul><li><b>SMTP:</b> <b>envia</b>.</li><li><b>POP3:</b> recebe e, em regra, <b>baixa</b> as mensagens para o aparelho.</li><li><b>IMAP:</b> recebe e <b>sincroniza</b>: a mensagem fica no servidor e aparece em todos os aparelhos.</li></ul>
-      <p><b>TCP × UDP:</b> o TCP <b>confirma</b> a entrega e a ordem; o UDP é mais simples e <b>não garante</b> a entrega, bom para voz e vídeo ao vivo.</p>
-      <p><b>Cuidado:</b> o cadeado do HTTPS indica conexão cifrada, e <b>não</b> que o site é honesto.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Protocolo</th><th>Uso</th><th>Porta</th></tr></thead><tbody><tr><td><b>HTTP</b></td><td>Páginas</td><td>80</td></tr><tr><td><b>HTTPS</b></td><td>Páginas com criptografia</td><td>443</td></tr><tr><td><b>FTP</b></td><td>Arquivos</td><td>21</td></tr><tr><td><b>SSH</b></td><td>Acesso remoto seguro</td><td>22</td></tr></tbody></table></div>
+      <h4>E-mail</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>SMTP</b><b>Envia</b></div><div><b>POP3</b>Recebe e, em regra, <b>baixa</b> para o aparelho</div><div class="ce-vd"><b>IMAP</b>Recebe e <b>sincroniza</b>: aparece em todos os aparelhos</div></div>
+      <div class="ce-cp"><div class="ce-az"><b>TCP</b><b>Confirma</b> a entrega e a ordem</div><div class="ce-am"><b>UDP</b><small>voz e vídeo ao vivo</small>Mais simples; <b>não garante</b> a entrega</div></div>`,
+      av: ['O <b>cadeado</b> do HTTPS indica conexão cifrada, e <b>não</b> que o site é honesto.', '<b>SMTP</b> envia. <b>POP3 e IMAP</b> recebem.', 'HTTP é <b>80</b>. HTTPS é <b>443</b>.'] },
     { t: '🧭 Internet, intranet e navegação', ini: 'a internet é aberta a todos. A intranet usa a mesma tecnologia, mas só para o pessoal da organização.', h: `
-      <ul><li><b>Internet:</b> rede mundial e <b>pública</b>.</li><li><b>Intranet:</b> rede <b>interna</b>, com os <b>mesmos protocolos</b>.</li>
-      <li><b>Extranet:</b> parte da rede interna aberta a <b>parceiros</b> autorizados.</li><li><b>VPN:</b> “túnel” <b>cifrado</b> que passa por rede pública.</li></ul>
-      <p><b>Navegador:</b></p>
-      <ul><li><b>Cookie:</b> pequeno arquivo com <b>preferências</b> e dados da visita.</li><li><b>Cache:</b> cópia local para a página abrir <b>mais rápido</b>.</li>
-      <li><b>Navegação anônima:</b> não guarda o histórico no aparelho, mas <b>não esconde</b> você do provedor, do empregador ou do site.</li></ul>
-      <p><b>E-mail:</b> destinatários em <b>Cco</b> não aparecem para os demais.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Internet</b>Rede mundial e <b>pública</b></div><div class="ce-vd"><b>Intranet</b>Rede <b>interna</b>, com os <b>mesmos protocolos</b></div><div class="ce-am"><b>Extranet</b>Parte da rede interna aberta a <b>parceiros</b> autorizados</div><div><b>VPN</b>“Túnel” <b>cifrado</b> que passa por rede pública</div></div>
+      <h4>Navegador</h4>
+      <div class="ce-cp"><div><b>Cookie</b>Pequeno arquivo com <b>preferências</b> e dados da visita</div><div><b>Cache</b>Cópia local para abrir <b>mais rápido</b></div></div>`,
+      av: ['<b>Navegação anônima</b> não guarda o histórico no aparelho, mas <b>não esconde</b> você do provedor, do empregador ou do site.', 'Intranet usa os <b>mesmos protocolos</b> da internet.', 'Destinatários em <b>Cco</b> não aparecem para os demais.'] },
     { t: '☁️ Computação em nuvem', ini: 'em vez de comprar o computador, você aluga pela internet só o que usar, como faz com a conta de luz.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Serviço</th><th>Você recebe</th></tr></thead><tbody>
-      <tr><td><b>IaaS</b></td><td><b>Infraestrutura</b>: máquina virtual, rede, armazenamento</td></tr>
-      <tr><td><b>PaaS</b></td><td><b>Plataforma</b> para criar e publicar aplicações</td></tr>
-      <tr><td><b>SaaS</b></td><td><b>Software pronto</b>, como e-mail na web</td></tr></tbody></table></div>
-      <p><b>Tipos de nuvem:</b> <b>pública</b> (aberta ao público em geral), <b>privada</b> (uma organização), <b>comunitária</b> (organizações com interesses comuns) e <b>híbrida</b> (combina duas ou mais).</p>
-      <p><b>Características essenciais:</b> autoatendimento sob demanda, amplo acesso pela rede, recursos compartilhados, <b>elasticidade rápida</b> e <b>serviço medido</b>.</p>` }
+      <div class="ce-cp"><div><b>IaaS</b><b>Infraestrutura</b>: máquina virtual, rede, armazenamento</div><div class="ce-am"><b>PaaS</b><b>Plataforma</b> para criar e publicar aplicações</div><div class="ce-vd"><b>SaaS</b><b>Software pronto</b>, como e-mail na web</div></div>
+      <h4>Tipos de nuvem</h4>
+      <div class="ce-cp"><div><b>Pública</b>Aberta ao <b>público em geral</b></div><div><b>Privada</b><b>Uma</b> organização</div><div><b>Comunitária</b>Organizações com <b>interesses comuns</b></div><div><b>Híbrida</b><b>Combina</b> duas ou mais</div></div>`,
+      av: ['E-mail na web é <b>SaaS</b>, e não PaaS.', 'Características: autoatendimento sob demanda, amplo acesso pela rede, recursos compartilhados, <b>elasticidade rápida</b> e <b>serviço medido</b>.', '<b>Comunitária</b> não é o mesmo que pública.'] }
   ],
   bizus: ['Switch: mesma rede. Roteador: redes diferentes.', 'DNS é a agenda: nome vira número.', 'SMTP: S de sai. É ele que envia.', 'INTRAnet é INTERNA.', 'I-P-S: do mais cru (IaaS) ao pronto (SaaS).'],
   jogos: [

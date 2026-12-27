@@ -4,40 +4,29 @@ const P = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.ht
 centralAdd({
   id: 'penal-concursos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Penal, arts. 29 a 31 e 69 a 72, conferidos no Planalto; doutrina conferida em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '👥 Quando há concurso de pessoas', ini: 'duas ou mais pessoas se unem, por vontade, para o mesmo crime.', h: `
-      <p><b>Requisitos principais:</b></p>
-      <ul><li><b>mais de um</b> agente;</li><li>condutas <b>relevantes</b> para o resultado;</li><li><b>vínculo subjetivo</b>: um adere à vontade do outro;</li><li><b>mesma infração</b> para todos.</li></ul>
-      <p><b>Não precisa de acordo prévio.</b> Basta aderir, de forma consciente, antes da consumação.</p>
-      <p><b>Teoria monista:</b> em regra, todos respondem pelo <b>mesmo crime</b>, cada um na medida da sua <b>culpabilidade</b>.</p>
-      <p><b>Sem vínculo entre eles:</b> é <b>autoria colateral</b>. Cada um responde pelo que fez.</p>` },
+      <h4>Requisitos principais</h4>
+      <div class="ce-pa"><div><b>Mais de um</b> agente</div><div>Condutas <b>relevantes</b> para o resultado</div><div><b>Vínculo subjetivo</b>: um adere à vontade do outro</div><div><b>Mesma infração</b> para todos</div></div>
+      <div class="ce-cx ce-az"><b>Teoria monista</b>Em regra, todos respondem pelo <b>mesmo crime</b>, cada um na medida da sua <b>culpabilidade</b>.</div>`,
+      av: ['<b>Não precisa de acordo prévio</b>: basta aderir, de forma consciente, antes da consumação.', 'Sem vínculo entre eles, é <b>autoria colateral</b>: cada um responde pelo que fez.', 'Mesmo crime <b>não</b> quer dizer mesma pena.'] },
     { t: '🎬 Autor e partícipe', ini: 'o autor pratica o crime. O partícipe ajuda ou incentiva.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Figura</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>Coautor</b></td><td>Executa o crime <b>junto</b> com outro</td></tr>
-      <tr><td><b>Partícipe</b></td><td><b>Induz, instiga ou auxilia</b></td></tr>
-      <tr><td><b>Autor mediato</b></td><td>Usa <b>outra pessoa como instrumento</b></td></tr></tbody></table></div>
-      <p><b>Participação de menor importância:</b> a pena pode cair de <b>1/6 a 1/3</b>.</p>
-      <p><b>Quis crime menos grave:</b> recebe a pena <b>deste</b>. Se o resultado mais grave era <b>previsível</b>, ela aumenta <b>até metade</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Coautor</b>Executa o crime <b>junto</b> com outro</div><div class="ce-am"><b>Partícipe</b><b>Induz, instiga ou auxilia</b></div><div class="ce-vm"><b>Autor mediato</b>Usa <b>outra pessoa como instrumento</b></div></div>
+      <ul><li><b>Participação de menor importância:</b> a pena pode cair de <b>1/6 a 1/3</b>.</li><li><b>Quis crime menos grave:</b> recebe a pena <b>deste</b>. Se o resultado mais grave era <b>previsível</b>, ela aumenta <b>até metade</b>.</li></ul>`,
+      av: ['A redução de 1/6 a 1/3 é da <b>participação</b>, e só se for de <b>menor importância</b>.', 'Previsível o crime mais grave, o agente ainda responde pelo <b>menos grave</b>, com aumento.', 'Quem usa um <b>inimputável</b> para o crime é autor <b>mediato</b>.'] },
     { t: '🔗 O que passa de um para o outro', ini: 'algumas características valem só para quem as tem. Outras fazem parte do crime e alcançam todos.', h: `
-      <p><b>Circunstância ou condição pessoal:</b> <b>não</b> se comunica. Exceção: quando é <b>elementar</b> do crime.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Exemplo</th><th>Passa ao comparsa?</th></tr></thead><tbody>
-      <tr><td><b>Reincidência</b> de um deles</td><td><b>Não</b></td></tr>
-      <tr><td>Ser <b>funcionário público</b>, no peculato</td><td><b>Sim</b>, se ele conhecia essa condição</td></tr></tbody></table></div>
-      <p><b>Ajuste, instigação e auxílio:</b> em regra, não são puníveis se o crime não chega <b>nem a ser tentado</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Regra</b>Circunstância ou condição pessoal <b>não</b> se comunica. Exceção: quando é <b>elementar</b> do crime.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Reincidência de um deles</b><b>Não</b> passa ao comparsa</div><div class="ce-vd"><b>Ser funcionário público, no peculato</b><b>Passa</b>, se o comparsa conhecia essa condição</div></div>`,
+      av: ['O particular pode responder por <b>peculato</b>, junto com o funcionário.', 'Mas precisa <b>conhecer</b> a condição do outro.', 'Ajuste, instigação e auxílio, em regra, não são puníveis se o crime não chega <b>nem a ser tentado</b>.'] },
     { t: '➕ Concurso material e formal', ini: 'para saber qual é, conte as ações: foram várias ou uma só?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Concurso</th><th>Ações</th><th>Pena</th></tr></thead><tbody>
-      <tr><td><b>Material</b></td><td><b>Mais de uma</b></td><td><b>Soma</b></td></tr>
-      <tr><td><b>Formal próprio</b></td><td><b>Uma só</b></td><td>A mais grave, mais <b>1/6 até metade</b></td></tr>
-      <tr><td><b>Formal impróprio</b></td><td><b>Uma só</b>, dolosa, com <b>desígnios autônomos</b></td><td><b>Soma</b></td></tr></tbody></table></div>
-      <p><b>Desígnios autônomos:</b> o agente quer <b>cada um</b> dos resultados.</p>
-      <p><b>Teto do formal:</b> a pena com aumento não pode passar da <b>soma</b> das penas.</p>
-      <p><b>Multas:</b> pela lei, aplicam-se de forma <b>distinta e integral</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Material</b><b>Mais de uma</b> ação. As penas se <b>somam</b>.</div><div class="ce-vd"><b>Formal próprio</b><b>Uma só</b> ação. A mais grave, mais <b>1/6 até metade</b>.</div><div class="ce-vm"><b>Formal impróprio</b><b>Uma só</b> ação, dolosa, com <b>desígnios autônomos</b>. As penas se <b>somam</b>.</div></div>
+      <p><b>Desígnios autônomos:</b> o agente quer <b>cada um</b> dos resultados.</p>`,
+      av: ['Uma ação só também pode <b>somar</b> penas: é o formal <b>impróprio</b>.', 'No formal, a pena com aumento não pode passar da <b>soma</b> das penas.', 'Multas: pela lei, aplicam-se de forma <b>distinta e integral</b>.'] },
     { t: '🔁 Crime continuado', ini: 'são vários crimes parecidos, em sequência. A lei trata os seguintes como continuação do primeiro.', h: `
-      <p><b>Exige:</b> mais de uma ação, crimes da <b>mesma espécie</b> e semelhança de <b>tempo, lugar e modo</b> de execução.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Pena</th></tr></thead><tbody>
-      <tr><td><b>Comum</b></td><td>Uma só, ou a mais grave, mais <b>1/6 a 2/3</b></td></tr>
-      <tr><td><b>Doloso</b>, com violência ou grave ameaça à pessoa, contra <b>vítimas diferentes</b></td><td>Pode ir até o <b>triplo</b></td></tr></tbody></table></div>
-      <p><b>Diferença para o formal:</b> no continuado há <b>várias</b> ações. No formal, <b>uma só</b>.</p>` }
+      <div class="ce-cx ce-az"><b>Exige</b>Mais de uma ação, crimes da <b>mesma espécie</b> e semelhança de <b>tempo, lugar e modo</b> de execução.</div>
+      <div class="ce-cp"><div><b>Comum</b>Uma só pena, ou a mais grave, mais <b>1/6 a 2/3</b></div><div class="ce-vm"><b>Doloso, com violência ou grave ameaça à pessoa, contra vítimas diferentes</b>Pode ir até o <b>triplo</b></div></div>`,
+      av: ['Formal: <b>1/6 até metade</b>. Continuado: <b>1/6 a 2/3</b>.', 'No continuado há <b>várias</b> ações. No formal, <b>uma só</b>.', 'O <b>triplo</b> exige dolo, violência ou grave ameaça e vítimas <b>diferentes</b>.'] }
   ],
   bizus: ['Sem vínculo, sem concurso.', 'Coautor faz junto; partícipe dá força.', 'Pessoal fica; elementar passa.', 'Várias ações, soma. Uma ação, aumenta.', 'Continuado vai a 2/3; formal para na metade.'],
   jogos: [

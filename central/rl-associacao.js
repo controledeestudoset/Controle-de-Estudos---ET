@@ -2,36 +2,30 @@
 centralAdd({
   id: 'rl-associacao', revisado: '2026-12-27',
   fontes: 'Técnicas consagradas de associação lógica, verdades e mentiras, ordenação, calendário e casa dos pombos; problemas próprios',
+  novo: 1,
   resumo: [
     { t: '🗂️ Tabela de associação', ini: 'o problema dá pistas para ligar pessoas a coisas. Uma tabela evita que você se perca.', h: `
-      <ul><li><b>1.</b> Monte uma tabela com as pessoas e as opções.</li><li><b>2.</b> Marque <b>sim</b> nas pistas certas.</li><li><b>3.</b> A cada “sim”, marque <b>não</b> no resto da linha e da coluna.</li><li><b>4.</b> Sobrou <b>uma casa vazia</b>? Ela é “sim”.</li></ul>
-      <p><b>Ex.:</b> Ana, Bia e Caio são médico, juiz e auditor. Ana não é juíza nem auditora. Bia não é auditora.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Médico</th><th>Juiz</th><th>Auditor</th></tr></thead><tbody>
-      <tr><td><b>Ana</b></td><td><b>Sim</b></td><td>não</td><td>não</td></tr>
-      <tr><td><b>Bia</b></td><td>não</td><td><b>Sim</b></td><td>não</td></tr>
-      <tr><td><b>Caio</b></td><td>não</td><td>não</td><td><b>Sim</b></td></tr></tbody></table></div>` },
+      <div class="ce-pa"><div>Monte uma tabela com as pessoas e as opções</div><div>Marque <b>sim</b> nas pistas certas</div><div>A cada “sim”, marque <b>não</b> no resto da linha e da coluna</div><div>Sobrou <b>uma casa vazia</b>? Ela é “sim”</div></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>Ana, Bia e Caio são médico, juiz e auditor. Ana não é juíza nem auditora. Bia não é auditora.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Médico</th><th>Juiz</th><th>Auditor</th></tr></thead><tbody><tr><td><b>Ana</b></td><td><b>Sim</b></td><td>não</td><td>não</td></tr><tr><td><b>Bia</b></td><td>não</td><td><b>Sim</b></td><td>não</td></tr><tr><td><b>Caio</b></td><td>não</td><td>não</td><td><b>Sim</b></td></tr></tbody></table></div>`,
+      av: ['O “sim” elimina a <b>linha</b> e a <b>coluna</b>.', 'Pista <b>negativa</b> também resolve: marque o “não”.', 'O <b>gênero</b> da palavra pode ser pista ou engano: siga o enunciado.'] },
     { t: '🤥 Verdades e mentiras', ini: 'algumas pessoas mentem, e você precisa descobrir quem.', h: `
-      <p><b>Primeiro:</b> procure duas falas que se <b>contradizem</b>. Uma é verdadeira, e a outra é falsa.</p>
-      <p><b>Depois:</b> use o número de mentirosos que o problema dá.</p>
-      <p><b>Não achou contradição?</b> <b>Suponha</b> um caso e teste. Se der absurdo, passe ao próximo.</p>
-      <p><b>Ex.:</b> só um mente. Lia diz “choveu”. Rui diz “não choveu”. Téo diz “fez frio”.</p>
-      <ul><li>Lia e Rui se contradizem: o mentiroso é <b>um deles</b>.</li><li>Logo, Téo <b>diz a verdade</b>: fez frio.</li></ul>` },
+      <div class="ce-pa"><div>Procure duas falas que se <b>contradizem</b>: uma é verdadeira, e a outra é falsa</div><div>Use o número de <b>mentirosos</b> que o problema dá</div><div>Não achou contradição? <b>Suponha</b> um caso e teste. Deu absurdo? Passe ao próximo</div></div>
+      <div class="ce-cx ce-az"><b>Só um mente. Lia diz “choveu”. Rui diz “não choveu”. Téo diz “fez frio”.</b><ul><li>Lia e Rui se contradizem: o mentiroso é <b>um deles</b></li><li>Logo, Téo <b>diz a verdade</b>: fez frio</li></ul></div>`,
+      av: ['Na contradição, <b>exatamente uma</b> fala é verdadeira.', 'Às vezes não se descobre <b>quem</b> mentiu, mas se responde à pergunta.', 'Falas só <b>diferentes</b> não são contradição.'] },
     { t: '📏 Ordem e filas', ini: 'desenhe a fila ou uma linha. Coloque primeiro quem tem lugar certo.', h: `
-      <ul><li>Comece pelas posições <b>fixas</b>: primeiro, último, meio.</li><li>Junte quem está <b>colado</b>: “logo depois de”.</li><li>Só então use “antes” e “depois”.</li></ul>
-      <p><b>Total da fila:</b> some a posição pela frente e a posição por trás, e <b>tire 1</b>. A pessoa foi contada duas vezes.</p>
-      <p><b>Ex.:</b> 8º pela frente e 12º por trás: 8 + 12 − 1 = <b>19</b> pessoas.</p>` },
+      <div class="ce-pa"><div>Comece pelas posições <b>fixas</b>: primeiro, último, meio</div><div>Junte quem está <b>colado</b>: “logo depois de”</div><div>Só então use “antes” e “depois”</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Total da fila = frente + trás − 1</b>8º pela frente e 12º por trás: 8 + 12 − 1 = <b>19</b> pessoas.</div>`,
+      av: ['<b>Tire 1</b>: a pessoa foi contada duas vezes.', '“Antes” <b>não quer dizer</b> “logo antes”.', 'Desenhe a fila e marque qual lado é a <b>frente</b>.'] },
     { t: '📅 Calendário', ini: 'os dias da semana se repetem de 7 em 7.', h: `
-      <p><b>Método:</b> divida o número de dias por <b>7</b> e ande só o <b>resto</b>.</p>
-      <p><b>Ex.:</b> hoje é quarta. Daqui a 100 dias? 100 ÷ 7 dá 14 e <b>resto 2</b>. Quarta + 2 = <b>sexta</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Passou</th><th>O dia da semana anda</th></tr></thead><tbody>
-      <tr><td>Mês de 28 dias</td><td>0</td></tr>
-      <tr><td>Mês de 30 dias</td><td>2</td></tr>
-      <tr><td>Mês de 31 dias</td><td>3</td></tr>
-      <tr><td>Ano comum, de 365 dias</td><td>1</td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>🧮 Divida os dias por 7 e ande só o resto</b>Hoje é quarta. Daqui a 100 dias? 100 ÷ 7 dá 14 e <b>resto 2</b>. Quarta + 2 = <b>sexta</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Passou</th><th>O dia da semana anda</th></tr></thead><tbody><tr><td>Mês de 28 dias</td><td>0</td></tr><tr><td>Mês de 30 dias</td><td>2</td></tr><tr><td>Mês de 31 dias</td><td>3</td></tr><tr><td>Ano comum, de 365 dias</td><td>1</td></tr></tbody></table></div>`,
+      av: ['Conta-se o <b>resto</b>, e não o quociente.', '<b>Resto zero</b>: é o mesmo dia da semana.', 'Ano <b>comum</b> anda 1 dia. Com 29 de fevereiro no meio, anda 2.'] },
     { t: '🕊️ Casa dos pombos', ini: 'se há mais pombos do que casas, alguma casa terá pelo menos dois.', h: `
       <p><b>Palavra-chave:</b> “<b>garantir</b>” ou “<b>ter certeza</b>”.</p>
-      <p><b>Método:</b> imagine o <b>maior azar</b> possível e <b>some 1</b>.</p>
-      <ul><li><b>Duas meias da mesma cor</b>, entre 3 cores: no azar, vem uma de cada. 3 + 1 = <b>4</b>.</li><li><b>Uma bola vermelha</b>, com 5 azuis e 4 verdes na urna: no azar, saem todas as outras. 9 + 1 = <b>10</b>.</li><li><b>3 pessoas do mesmo mês:</b> no azar, há 2 em cada mês. 24 + 1 = <b>25</b>.</li></ul>` }
+      <div class="ce-cx ce-vm"><b>Método</b>Imagine o <b>maior azar</b> possível e <b>some 1</b>.</div>
+      <div class="ce-cp"><div class="ce-az"><b>🧮 Duas meias da mesma cor, entre 3 cores</b>Uma de cada: 3 + 1 = <b>4</b></div><div class="ce-vd"><b>🧮 Uma bola vermelha, com 5 azuis e 4 verdes na urna</b>Saem todas as outras: 9 + 1 = <b>10</b></div><div class="ce-am"><b>🧮 3 pessoas do mesmo mês</b>2 em cada mês: 24 + 1 = <b>25</b></div></div>`,
+      av: ['Não é sorte: é o <b>pior caso</b>.', 'Par da mesma cor <b>qualquer</b>: conta o número de <b>cores</b>.', 'Cor <b>específica</b>: conta quantas são as <b>outras</b>.'] }
   ],
   bizus: ['Um sim traz vários nãos.', 'Falas contrárias: uma é mentira.', 'Frente mais trás, menos um.', 'Dividiu por 7, ande o resto.', 'Pense no azar e some 1.'],
   jogos: [

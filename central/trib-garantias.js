@@ -6,45 +6,30 @@ const V = 'https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=30&s
 centralAdd({
   id: 'trib-garantias', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CTN, arts. 183 a 193, e Lei 11.101/2005, art. 83, conferidos no Planalto; ADPF 357 do STF, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏦 Que bens respondem', ini: 'em regra, tudo o que o devedor tem pode pagar o tributo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Responde?</th></tr></thead><tbody>
-      <tr><td>Imóvel com <b>hipoteca</b></td><td><b>Sim</b></td></tr>
-      <tr><td>Bem que o dono declarou <b>impenho&shy;rável</b></td><td><b>Sim</b></td></tr>
-      <tr><td>Bem que a <b>lei</b> declara absoluta&shy;mente impenho&shy;rável</td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>A data não importa:</b> a hipoteca feita antes do tributo também não protege o bem.</p>
-      <p><b>A lista do CTN não é fechada.</b> Outra lei pode criar mais garantias.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Responde?</th></tr></thead><tbody><tr><td>Imóvel com <b>hipoteca</b></td><td><b>Sim</b></td></tr><tr><td>Bem que o dono declarou <b>impenho&shy;rável</b></td><td><b>Sim</b></td></tr><tr><td>Bem que a <b>lei</b> declara absoluta&shy;mente impenho&shy;rável</td><td><b>Não</b></td></tr></tbody></table></div>
+      <p><b>A lista do CTN não é fechada.</b> Outra lei pode criar mais garantias.</p>`,
+      av: ['Quem protege o bem é a <b>lei</b>, e não a vontade do dono.', 'A <b>data não importa</b>: hipoteca feita antes do tributo também não protege.', 'Bem com <b>hipoteca</b> responde, sim.'] },
     { t: '🕵️ Fraude e bloqueio', ini: 'o devedor não pode esvaziar o patrimônio para não pagar.', h: `
-      <p><b>Presume-se fraude</b> quando ele vende ou dá bens em garantia depois de o crédito ser <b>inscrito em dívida ativa</b>.</p>
+      <div class="ce-cx ce-vm"><b>Presume-se fraude</b>Quando ele vende ou dá bens em garantia depois de o crédito ser <b>inscrito em dívida ativa</b>.</div>
       <p><b>Não há presunção</b> se ele <b>reservou</b> bens ou rendas suficientes para pagar toda a dívida inscrita.</p>
-      <p><b>Bloqueio de bens pelo juiz.</b> Precisa de tudo isto:</p>
-      <ul><li>o devedor foi <b>citado</b>;</li><li>não pagou <b>nem</b> apresentou bens;</li><li>não foram <b>encontrados</b> bens penhoráveis.</li></ul>
-      <p><b>Limite:</b> o <b>valor da dívida</b>. O que passar é liberado na hora.</p>` },
+      <h4>Bloqueio de bens pelo juiz: precisa de tudo isto</h4>
+      <div class="ce-pa"><div>O devedor foi <b>citado</b></div><div>Não pagou <b>nem</b> apresentou bens</div><div>Não foram <b>encontrados</b> bens penhoráveis</div></div>`,
+      av: ['O marco da fraude é a <b>inscrição</b> em dívida ativa, e não a citação na execução.', 'O bloqueio exige os <b>três</b> requisitos juntos.', 'O limite é o <b>valor da dívida</b>. O que passar é liberado na hora.'] },
     { t: '🥇 Quem recebe antes', ini: 'fora da falência, o tributo só perde para dois créditos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ordem</th><th>Crédito</th></tr></thead><tbody>
-      <tr><td><b>1º</b></td><td><b>Trabalho</b> e acidente de trabalho</td></tr>
-      <tr><td><b>2º</b></td><td><b>Tributo</b></td></tr>
-      <tr><td><b>3º</b></td><td>Os demais</td></tr></tbody></table></div>
+      <div class="ce-fx"><div class="ce-vd"><b>1º</b><span><b>Trabalho</b> e acidente de trabalho</span></div><div class="ce-az"><b>2º</b><span><b>Tributo</b></span></div><div><b>3º</b><span>Os demais</span></div></div>
       <p><b>Sem fila de credores:</b> a cobrança judicial não depende de habilitação em falência, recuperação judicial ou inventário.</p>
-      <p><b>União antes dos Estados?</b> <b>Não.</b> O CTN ainda traz essa ordem, mas o STF decidiu, na ADPF 357, que ela não vale diante da Constituição. Os entes estão em pé de <b>igualdade</b>.</p>
-      <p><b>Na prova:</b> veja se a questão pede a letra do CTN ou a posição do STF.</p>` },
+      <div class="ce-cx ce-am"><b>União antes dos Estados?</b><b>Não.</b> O CTN ainda traz essa ordem, mas o STF decidiu, na ADPF 357, que ela não vale diante da Constituição.</div>`,
+      av: ['Veja se a questão pede a <b>letra do CTN</b> ou a posição do <b>STF</b>.', 'O tributo perde para o <b>trabalho</b>, mas ganha dos demais, fora da falência.', 'O Fisco <b>não</b> precisa se habilitar no inventário.'] },
     { t: '📉 Na falência', ini: 'a fila muda, e o tributo desce.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ordem</th><th>Crédito</th></tr></thead><tbody>
-      <tr><td><b>Antes</b></td><td><b>Extracon&shy;cursais</b></td></tr>
-      <tr><td><b>1º</b></td><td>Trabalho, até <b>150 salários</b> mínimos por pessoa, e acidente</td></tr>
-      <tr><td><b>2º</b></td><td><b>Garantia real</b>, até o valor do bem</td></tr>
-      <tr><td><b>3º</b></td><td><b>Tributo</b>, sem a multa</td></tr>
-      <tr><td><b>Depois</b></td><td>Comuns, <b>multas</b> e subor&shy;dinados</td></tr></tbody></table></div>
-      <p><b>A multa tributária</b> só passa à frente dos <b>subordinados</b>.</p>
-      <p><b>Fato gerador durante a falência?</b> O tributo é <b>extraconcursal</b> e fica fora dessa fila.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ordem</th><th>Crédito</th></tr></thead><tbody><tr><td><b>Antes</b></td><td><b>Extracon&shy;cursais</b></td></tr><tr><td><b>1º</b></td><td>Trabalho, até <b>150 salários</b> mínimos por pessoa, e acidente</td></tr><tr><td><b>2º</b></td><td><b>Garantia real</b>, até o valor do bem</td></tr><tr><td><b>3º</b></td><td><b>Tributo</b>, sem a multa</td></tr><tr><td><b>Depois</b></td><td>Comuns, <b>multas</b> e subor&shy;dinados</td></tr></tbody></table></div>`,
+      av: ['Na falência, a <b>garantia real</b> passa à frente do tributo. Fora dela, não.', 'A <b>multa tributária</b> só passa à frente dos <b>subordinados</b>.', 'Fato gerador <b>durante</b> a falência: o tributo é <b>extraconcursal</b> e fica fora dessa fila.'] },
     { t: '🧾 Prova de quitação', ini: 'em alguns atos, é preciso mostrar que os tributos estão em dia.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ato</th><th>Quais tributos</th></tr></thead><tbody>
-      <tr><td>Obter <b>recupe&shy;ração judicial</b></td><td>Todos</td></tr>
-      <tr><td><b>Extinguir</b> as obrigações do falido</td><td>Todos</td></tr>
-      <tr><td>Sentença de <b>partilha</b></td><td>Dos bens e rendas do <b>espólio</b></td></tr>
-      <tr><td><b>Contratar</b> com o governo</td><td>Da Fazenda <b>interes&shy;sada</b>, sobre a atividade</td></tr></tbody></table></div>
-      <p><b>Dívida parcelada ou suspensa</b> não impede a recuperação judicial: serve a certidão <b>positiva com efeitos de negativa</b>.</p>
-      <p><b>No contrato com o governo</b>, uma lei pode dispensar a prova.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ato</th><th>Quais tributos</th></tr></thead><tbody><tr><td>Obter <b>recupe&shy;ração judicial</b></td><td>Todos</td></tr><tr><td><b>Extinguir</b> as obrigações do falido</td><td>Todos</td></tr><tr><td>Sentença de <b>partilha</b></td><td>Dos bens e rendas do <b>espólio</b></td></tr><tr><td><b>Contratar</b> com o governo</td><td>Da Fazenda <b>interes&shy;sada</b>, sobre a atividade</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vd"><b>Dívida parcelada ou suspensa</b>Não impede a recuperação judicial: serve a certidão <b>positiva com efeitos de negativa</b>.</div>`,
+      av: ['Para <b>contratar</b> com o governo, a prova é só da Fazenda <b>interessada</b>. Não é de todos os tributos.', 'Uma lei pode <b>dispensar</b> a prova no contrato com o governo.', 'Na <b>partilha</b>, os tributos são os dos bens e rendas do <b>espólio</b>.'] }
   ],
   bizus: ['Só a lei salva o bem; hipoteca, não.', 'Inscreveu e vendeu tudo? Presume-se fraude.', 'Trabalhador na frente; tributo logo atrás.', 'Na falência, garantia real passa; multa vai para o fim.', 'Recuperação, partilha e contrato pedem certidão.'],
   jogos: [

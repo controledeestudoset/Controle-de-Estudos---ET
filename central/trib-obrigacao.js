@@ -4,49 +4,38 @@ const CTN = 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm';
 centralAdd({
   id: 'trib-obrigacao', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CTN, arts. 113 a 127-A, com a LC 236/2026',
+  novo: 1,
   resumo: [
     { t: '📌 Principal e acessória', ini: 'a obrigação principal é pagar. A acessória é fazer ou deixar de fazer algo que ajude o Fisco, como emitir nota fiscal ou entregar declaração.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Principal</th><th>Acessória</th></tr></thead><tbody>
-      <tr><td><b>O que é</b></td><td>Pagar <b>tributo</b> ou <b>multa</b></td><td>Fazer, não fazer ou tolerar</td></tr>
-      <tr><td><b>De onde vem</b></td><td><b>Lei</b></td><td><b>Legislação tributária</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Pagar ICMS</td><td>Emitir nota fiscal</td></tr></tbody></table></div>
-      <p><b>Multa é principal?</b> Sim. Multa não é tributo, mas pagar a multa é obrigação <b>principal</b>.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Principal</b><ul><li>Pagar <b>tributo</b> ou <b>multa</b></li><li>Vem da <b>lei</b></li><li>Ex.: pagar ICMS</li></ul></div><div><b>Acessória</b><ul><li>Fazer, não fazer ou tolerar</li><li>Vem da <b>legislação tributária</b></li><li>Ex.: emitir nota fiscal</li></ul></div></div>
       <p><b>Descumpriu a acessória?</b> Ela se converte em principal <b>quanto à penalidade pecuniária</b>.</p>
-      <p><b>Novidade da LC 236/2026:</b> as multas ligadas ao valor do tributo têm teto. São <b>75%</b> na regra geral, <b>100%</b> com fraude, sonegação ou conluio dolosos e <b>150%</b> na reincidência.</p>` },
+      <div class="ce-cx ce-am"><b>🆕 LC 236/2026: teto das multas ligadas ao valor do tributo</b><ul><li><b>75%</b>, na regra geral</li><li><b>100%</b>, com fraude, sonegação ou conluio dolosos</li><li><b>150%</b>, na reincidência</li></ul></div>`,
+      av: ['Multa <b>não é tributo</b>, mas pagar a multa é obrigação <b>principal</b>.', 'A acessória pode vir da <b>legislação</b>, e não só de lei.', 'Ela vira principal só quanto à <b>penalidade</b>, e não some.'] },
     { t: '⚡ Fato gerador', ini: 'é o acontecimento que faz nascer a obrigação. Vendeu a mercadoria, nasce o ICMS. A lei diz qual é o acontecimento.', h: `
-      <ul><li><b>Da principal:</b> situação definida em <b>lei</b> como <b>necessária e suficiente</b>.</li>
-      <li><b>Da acessória:</b> situação que, na forma da <b>legislação aplicável</b>, impõe fazer ou não fazer algo.</li></ul>
-      <p><b>Quando se considera ocorrido?</b></p>
-      <ul><li><b>Situação de fato:</b> quando se verificam as <b>circunstâncias materiais</b>.</li>
-      <li><b>Situação jurídica:</b> quando está <b>definitivamente constituída</b>.</li></ul>
-      <p><b>Negócio com condição:</b></p>
-      <ul><li><b>Suspensiva</b> (“doarei se você se formar”): ocorre no <b>implemento</b> da condição.</li>
-      <li><b>Resolutória</b> (“é seu, mas perde se parar de estudar”): ocorre <b>já na celebração</b>.</li></ul>
-      <p><b>Dinheiro não tem cheiro:</b> não importa se o ato é válido ou lícito. A renda obtida com atividade ilegal também é tributada.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Da principal</b>Situação definida em <b>lei</b> como <b>necessária e suficiente</b></div><div><b>Da acessória</b>Situação que, na forma da <b>legislação aplicável</b>, impõe fazer ou não fazer algo</div></div>
+      <h4>Quando ocorre</h4>
+      <div class="ce-cp"><div><b>Situação de fato</b>Quando se verificam as <b>circunstâncias materiais</b></div><div><b>Situação jurídica</b>Quando está <b>definitivamente constituída</b></div></div>
+      <h4>Negócio com condição</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Suspensiva</b>“Doarei se você se formar”: ocorre no <b>implemento</b> da condição</div><div class="ce-vd"><b>Resolutória</b>“É seu, mas perde se parar de estudar”: ocorre <b>já na celebração</b></div></div>`,
+      av: ['Suspensiva <b>espera</b> a condição. Resolutória <b>não espera</b>.', 'Não importa se o ato é válido ou <b>lícito</b>: a renda de atividade ilegal também é tributada.', 'O fato gerador da <b>principal</b> só pode ser definido em <b>lei</b>.'] },
     { t: '👥 Quem cobra e quem paga', ini: 'quem cobra é um ente público. Quem paga pode ser quem praticou o ato (contribuinte) ou alguém que a lei escolheu (responsável).', h: `
-      <ul><li><b>Sujeito ativo:</b> pessoa jurídica de <b>direito público</b> com competência para <b>exigir</b> a obrigação.</li>
-      <li><b>Contribuinte:</b> tem <b>relação pessoal e direta</b> com o fato gerador.</li>
-      <li><b>Responsável:</b> não é contribuinte, mas a <b>lei</b>, de forma <b>expressa</b>, manda pagar.</li></ul>
-      <p><b>Contrato muda isso?</b> Não. O contrato em que o inquilino assume o IPTU vale <b>entre as partes</b>, mas <b>não pode ser oposto à Fazenda</b>, salvo disposição de lei em contrário.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Sujeito ativo</b>Pessoa jurídica de <b>direito público</b> com competência para <b>exigir</b></div><div class="ce-az"><b>Contribuinte</b>Tem <b>relação pessoal e direta</b> com o fato gerador</div><div class="ce-am"><b>Responsável</b>Não é contribuinte, mas a <b>lei</b>, de forma <b>expressa</b>, manda pagar</div></div>
+      <div class="ce-cx ce-az"><b>Contrato muda isso?</b><b>Não.</b> O inquilino que assume o IPTU no contrato vale <b>entre as partes</b>, mas <b>não pode ser oposto à Fazenda</b>, salvo disposição de lei em contrário.</div>`,
+      av: ['O contrato não é nulo: só <b>não vale contra a Fazenda</b>.', 'A regra admite exceção, se houver <b>lei</b> em contrário.', 'Responsável precisa de lei <b>expressa</b>.'] },
     { t: '🤝 Solidariedade', ini: 'duas pessoas devem a mesma dívida. O Fisco pode cobrar tudo de qualquer uma delas, sem precisar escolher uma primeiro.', h: `
-      <p><b>Quem é solidário?</b> Quem tem <b>interesse comum</b> no fato gerador (dois donos do mesmo imóvel) e quem a <b>lei</b> indicar expressamente.</p>
-      <p><b>Não há benefício de ordem.</b> Nenhum devedor pode dizer “cobre o outro primeiro”.</p>
-      <p><b>Efeitos</b>, salvo lei em contrário:</p>
-      <ul><li><b>Pagamento</b> de um aproveita a todos.</li>
-      <li><b>Isenção ou remissão</b> exonera todos. Se for <b>pessoal</b> a um deles, os demais continuam devendo <b>o saldo</b>.</li>
-      <li><b>Interrupção da prescrição</b> a favor ou contra um vale para todos.</li></ul>
-      <p><b>Conta:</b> três irmãos devem R$ 900 de IPTU em partes iguais. Um recebe isenção pessoal. Os outros dois respondem, solidariamente, por <b>R$ 600</b>.</p>` },
+      <p><b>Quem é solidário?</b> Quem tem <b>interesse comum</b> no fato gerador, como dois donos do mesmo imóvel, e quem a <b>lei</b> indicar expressamente.</p>
+      <div class="ce-cx ce-vm"><b>Não há benefício de ordem</b>Nenhum devedor pode dizer “cobre o outro primeiro”.</div>
+      <h4>Efeitos, salvo lei em contrário</h4>
+      <ul><li><b>Pagamento</b> de um aproveita a todos.</li><li><b>Isenção ou remissão</b> exonera todos. Se for <b>pessoal</b>, os demais devem <b>o saldo</b>.</li><li><b>Interrupção da prescrição</b> a favor ou contra um vale para todos.</li></ul>
+      <div class="ce-cx ce-az"><b>🧮 Três irmãos devem R$ 900 de IPTU em partes iguais; um recebe isenção pessoal</b>Os outros dois respondem, solidariamente, por <b>R$ 600</b>.</div>`,
+      av: ['Isenção <b>pessoal</b> não livra os outros: eles devem o <b>saldo</b>.', 'A interrupção da prescrição <b>contra</b> um prejudica todos.', 'Solidariedade tributária <b>nunca</b> tem benefício de ordem.'] },
     { t: '🏠 Capacidade e domicílio', ini: 'até um bebê pode dever tributo. E o domicílio é o endereço onde o Fisco encontra o devedor. Em regra, a própria pessoa escolhe.', h: `
-      <p><b>Capacidade tributária passiva</b> não depende de:</p>
-      <ul><li>capacidade <b>civil</b> (a criança que tem imóvel é contribuinte do IPTU);</li>
-      <li>limitações para exercer atividade ou administrar bens;</li>
-      <li><b>regularidade</b> da empresa: basta ser unidade econômica ou profissional.</li></ul>
-      <p><b>Domicílio: primeiro, vale a eleição.</b> Sem ela:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Onde</th></tr></thead><tbody>
-      <tr><td>Pessoa natural</td><td><b>Residência</b> habitual; se incerta, centro da atividade</td></tr>
-      <tr><td>PJ de direito privado</td><td><b>Sede</b> ou cada estabelecimento</td></tr>
-      <tr><td>PJ de direito público</td><td>Qualquer <b>repartição</b> no território</td></tr></tbody></table></div>
-      <p>Se nada disso couber, vale o <b>lugar dos bens ou dos fatos</b>. O Fisco pode <b>recusar</b> o domicílio eleito que <b>impossibilite ou dificulte</b> a cobrança ou a fiscalização.</p>` }
+      <h4>A capacidade tributária não depende de</h4>
+      <ul><li>Capacidade <b>civil</b>: a criança que tem imóvel é contribuinte do IPTU.</li><li>Limitações para exercer atividade ou administrar bens.</li><li><b>Regularidade</b> da empresa: basta ser unidade econômica ou profissional.</li></ul>
+      <h4>Domicílio: primeiro, vale a eleição. Sem ela</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Onde</th></tr></thead><tbody><tr><td>Pessoa natural</td><td><b>Residência</b> habitual; se incerta, centro da atividade</td></tr><tr><td>PJ de direito privado</td><td><b>Sede</b> ou cada estabelecimento</td></tr><tr><td>PJ de direito público</td><td>Qualquer <b>repartição</b> no território</td></tr></tbody></table></div>
+      <p>Se nada disso couber, vale o <b>lugar dos bens ou dos fatos</b>.</p>`,
+      av: ['O Fisco pode <b>recusar</b> o domicílio eleito que <b>impossibilite ou dificulte</b> a cobrança ou a fiscalização.', 'Empresa <b>irregular</b> também é sujeito passivo.', 'O lugar dos bens ou dos fatos é o <b>último</b> critério, e não o primeiro.'] }
   ],
   bizus: ['Multa não é tributo, mas pagar multa é obrigação PRINCIPAL.', 'SUSpensiva SUSpende: só nasce quando a condição acontece.', 'Contribuinte tem RELAÇÃO; responsável tem LEI.', 'Contrato entre particulares não assusta o Fisco.', 'Bebê, interditado e camelô: todos podem dever tributo.'],
   jogos: [

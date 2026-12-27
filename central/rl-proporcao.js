@@ -2,33 +2,29 @@
 centralAdd({
   id: 'rl-proporcao', revisado: '2026-12-27',
   fontes: 'Regras consagradas de proporção, regra de três e porcentagem; problemas próprios',
+  novo: 1,
   resumo: [
     { t: '➗ Razão e divisão proporcional', ini: 'razão é uma divisão que compara dois números. Se há 2 gatos para 3 cães, a razão é 2/3.', h: `
-      <p><b>Divisão direta:</b> some os números, divida o total pela soma e multiplique cada um.</p>
-      <p><b>Ex.:</b> R$ 500,00 em partes proporcionais a 2 e 3. Soma 5; cada parte vale 100. Dá <b>R$ 200,00</b> e <b>R$ 300,00</b>.</p>
-      <p><b>Divisão inversa:</b> troque cada número pelo <b>inverso</b> e siga igual. Quem tem o <b>menor</b> número recebe <b>mais</b>.</p>
-      <p><b>Ex.:</b> R$ 500,00 inversamente a 2 e 3. Os pesos 1/2 e 1/3 viram <b>3 e 2</b>. Dá R$ 300,00 e R$ 200,00.</p>
-      <p><b>Escala 1:1.000:</b> 1 cm no mapa são 1.000 cm no terreno.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Divisão direta</b><small>R$ 500,00 a 2 e 3: soma 5, parte 100. Dá R$ 200,00 e R$ 300,00.</small>Some os números, divida o total pela soma e multiplique cada um</div><div class="ce-am"><b>Divisão inversa</b><small>R$ 500,00 a 2 e 3: 1/2 e 1/3 viram 3 e 2. Dá R$ 300,00 e R$ 200,00.</small>Troque cada número pelo <b>inverso</b> e siga igual</div></div>
+      <p><b>Escala 1:1.000:</b> 1 cm no mapa são 1.000 cm no terreno.</p>`,
+      av: ['Na inversa, quem tem o <b>menor</b> número recebe <b>mais</b>.', 'Divida pela <b>soma</b> das partes, e não pela quantidade de pessoas.', 'Na escala, as duas medidas estão na <b>mesma unidade</b>.'] },
     { t: '⚖️ Regra de três simples', ini: 'você sabe três números e quer achar o quarto. Antes, pergunte se as duas coisas crescem juntas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Uma dobra, e a outra…</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>Direta</b></td><td>dobra</td><td>Multiplica <b>em cruz</b></td></tr>
-      <tr><td><b>Inversa</b></td><td>cai pela metade</td><td>Multiplica <b>na linha</b></td></tr></tbody></table></div>
-      <p><b>Inversa:</b> 4 máquinas levam 6 dias. Com 8 máquinas: 4 × 6 = 8 × ? → <b>3 dias</b>.</p>
-      <p><b>Torneiras juntas:</b> some o que cada uma enche em <b>1 hora</b>. Uma enche em 4 h (1/4) e a outra em 12 h (1/12). Juntas: 1/3 por hora → <b>3 horas</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Direta</b><small>multiplica em cruz</small>Uma dobra, a outra <b>dobra</b></div><div class="ce-am"><b>Inversa</b><small>multiplica na linha</small>Uma dobra, a outra <b>cai pela metade</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Inversa</b>4 máquinas levam 6 dias. Com 8 máquinas: 4 × 6 = 8 × ? → <b>3 dias</b>.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Torneiras juntas</b>Some o que cada uma enche em <b>1 hora</b>. Uma enche em 4 h (1/4) e a outra em 12 h (1/12). Juntas: 1/3 por hora → <b>3 horas</b>.</div>`,
+      av: ['<b>Mais máquinas, menos dias</b>: é inversa.', 'Nas torneiras, <b>não some os tempos</b>: some as partes por hora.', 'Antes da conta, pergunte se as grandezas sobem <b>juntas</b>.'] },
     { t: '🏗️ Regra de três composta', ini: 'é a regra de três com três ou mais informações. O truque é contar o trabalho.', h: `
-      <p><b>Método:</b> calcule o <b>trabalho total</b>: pessoas × horas por dia × dias.</p>
-      <p><b>Mesma obra:</b> 6 pessoas, 8 h por dia, 5 dias = <b>240</b> horas de trabalho. Com 10 pessoas e 6 h por dia: 240 ÷ 60 = <b>4 dias</b>.</p>
-      <p><b>Obra maior?</b> Ache quanto <b>uma</b> pessoa faz em uma hora e multiplique.</p>` },
+      <div class="ce-cx ce-az"><b>Método</b>Calcule o <b>trabalho total</b>: pessoas × horas por dia × dias.</div>
+      <div class="ce-cx ce-az"><b>🧮 Mesma obra</b>6 pessoas, 8 h por dia, 5 dias = <b>240</b> horas de trabalho. Com 10 pessoas e 6 h por dia: 240 ÷ 60 = <b>4 dias</b>.</div>`,
+      av: ['<b>Obra maior?</b> Ache quanto <b>uma</b> pessoa faz em uma hora e multiplique.', 'Mudaram pessoas <b>e</b> horas? Use as duas na conta.', 'Não confunda <b>dias</b> com horas de trabalho.'] },
     { t: '💯 Porcentagem', ini: 'por cento quer dizer “de cada cem”. 20% é o mesmo que 20/100, ou 0,20.', h: `
-      <ul><li><b>De fração para %:</b> divida e multiplique por 100. Ex.: 1/8 = 0,125 = <b>12,5%</b>.</li><li><b>% de %:</b> <b>multiplique</b>. Ex.: 20% de 50% = 0,2 × 0,5 = <b>10%</b>.</li><li><b>Achar o todo:</b> <b>divida</b>. Ex.: 20% de um valor são 60. O valor é 60 ÷ 0,2 = <b>300</b>.</li></ul>
-      <p><b>Cuidado com a base:</b> “dos presentes” não é o mesmo que “do total”.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>De fração para %</b><small>1/8 = 0,125 = 12,5%</small><b>Divida</b> e multiplique por 100</div><div class="ce-vd"><b>% de %</b><small>20% de 50% = 0,2 × 0,5 = 10%</small><b>Multiplique</b></div><div class="ce-am"><b>Achar o todo</b><small>20% de um valor são 60: 60 ÷ 0,2 = 300</small><b>Divida</b></div></div>`,
+      av: ['Cuidado com a <b>base</b>: “dos presentes” não é “do total”.', '20% de 50% <b>não é</b> 70% nem 30%.', 'Para achar o <b>todo</b>, divida, e não multiplique.'] },
     { t: '📈 Aumentos e descontos', ini: 'cada aumento ou desconto vira um número que multiplica o preço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>O que houve</th><th>Multiplique por</th></tr></thead><tbody>
-      <tr><td>Aumento de 30%</td><td><b>1,30</b></td></tr>
-      <tr><td>Desconto de 30%</td><td><b>0,70</b></td></tr></tbody></table></div>
-      <p><b>Dois seguidos:</b> multiplique os fatores; <b>não some</b> as taxas. Ex.: dois aumentos de 10% → 1,1 × 1,1 = 1,21 → <b>21%</b>.</p>
-      <p><b>Preço antes do desconto:</b> <b>divida</b> pelo fator. Ex.: pagou R$ 70,00 com 30% de desconto. Era 70 ÷ 0,7 = <b>R$ 100,00</b>.</p>
-      <p><b>Variação:</b> diferença ÷ valor <b>inicial</b>.</p>` }
+      <div class="ce-cp"><div class="ce-vm"><b>Aumento de 30%</b>× <b>1,30</b></div><div class="ce-vd"><b>Desconto de 30%</b>× <b>0,70</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Dois seguidos</b>Multiplique os fatores. Dois aumentos de 10%: 1,1 × 1,1 = 1,21 → <b>21%</b>.</div>
+      <div class="ce-cx ce-az"><b>🧮 Preço antes do desconto</b><b>Divida</b> pelo fator. Pagou R$ 70,00 com 30% de desconto: 70 ÷ 0,7 = <b>R$ 100,00</b>.</div>`,
+      av: ['<b>Não some</b> as taxas seguidas.', 'Para voltar ao preço antigo, <b>divida</b>: somar 30% a 70 não dá 100.', 'Variação é a diferença ÷ valor <b>inicial</b>.'] }
   ],
   bizus: ['Inversa: menor número, maior parte.', 'Mais gente, menos dias.', 'Conte o trabalho total.', 'Por cento de por cento, multiplique.', 'Aumentos seguidos não se somam.'],
   jogos: [

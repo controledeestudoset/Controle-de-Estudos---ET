@@ -2,59 +2,32 @@
 centralAdd({
   id: 'ti-escritorio', revisado: '2026-12-27',
   fontes: 'Comandos do Windows, do Linux e do Excel em português, em resumo nosso, conferidos em material de estudo; exemplos e contas próprios',
+  novo: 1,
   resumo: [
     { t: '🪟 Windows', ini: 'o sistema operacional é o programa que comanda o computador e permite usar os outros programas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Atalho</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>Win + E</b></td><td>Abre o Explorador de Arquivos</td></tr>
-      <tr><td><b>Win + L</b></td><td>Bloqueia a tela</td></tr>
-      <tr><td><b>Win + D</b></td><td>Mostra a área de trabalho</td></tr>
-      <tr><td><b>Alt + Tab</b></td><td>Troca de janela</td></tr>
-      <tr><td><b>Ctrl + Shift + Esc</b></td><td>Abre o Gerenciador de Tarefas</td></tr></tbody></table></div>
-      <p><b>Apagar arquivo do disco do computador:</b></p>
-      <ul><li><b>Delete:</b> vai para a Lixeira.</li><li><b>Shift + Delete:</b> <b>não</b> passa pela Lixeira.</li></ul>
-      <p><b>Arrastar um arquivo:</b> no <b>mesmo</b> disco, <b>move</b>. Para <b>outro</b> disco, <b>copia</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Atalho</th><th>O que faz</th></tr></thead><tbody><tr><td><b>Win + E</b></td><td>Abre o Explorador de Arquivos</td></tr><tr><td><b>Win + L</b></td><td>Bloqueia a tela</td></tr><tr><td><b>Win + D</b></td><td>Mostra a área de trabalho</td></tr><tr><td><b>Alt + Tab</b></td><td>Troca de janela</td></tr><tr><td><b>Ctrl + Shift + Esc</b></td><td>Abre o Gerenciador de Tarefas</td></tr></tbody></table></div>
+      <h4>Apagar arquivo do disco do computador</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Delete</b>Vai para a <b>Lixeira</b></div><div class="ce-vm"><b>Shift + Delete</b><b>Não</b> passa pela Lixeira</div></div>`,
+      av: ['Arrastar no <b>mesmo</b> disco <b>move</b>. Para <b>outro</b> disco, <b>copia</b>.', '<b>Win + L</b> bloqueia. <b>Win + D</b> mostra a área de trabalho.', '<b>Ctrl + Shift + Esc</b> abre o Gerenciador de Tarefas.'] },
     { t: '🐧 Linux', ini: 'é um sistema de código aberto: qualquer pessoa pode ver e mudar o programa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Comando</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>ls</b></td><td>Lista arquivos</td></tr>
-      <tr><td><b>cd</b></td><td>Muda de pasta</td></tr>
-      <tr><td><b>pwd</b></td><td>Mostra a pasta atual</td></tr>
-      <tr><td><b>cp</b></td><td>Copia</td></tr>
-      <tr><td><b>mv</b></td><td>Move ou <b>renomeia</b></td></tr>
-      <tr><td><b>rm</b></td><td>Apaga</td></tr>
-      <tr><td><b>chmod</b></td><td>Muda permissões</td></tr></tbody></table></div>
-      <p><b>Maiúsculas contam:</b> <b>Nota.txt</b> e <b>nota.txt</b> são arquivos diferentes.</p>
-      <p><b>root:</b> é o usuário com <b>todos os poderes</b>.</p>
-      <p><b>Permissões em número:</b> ler vale <b>4</b>, escrever <b>2</b>, executar <b>1</b>. Some: 4 + 2 = <b>6</b>, ler e escrever. A ordem é <b>dono, grupo, outros</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Comando</th><th>O que faz</th></tr></thead><tbody><tr><td><b>ls</b></td><td>Lista arquivos</td></tr><tr><td><b>cd</b></td><td>Muda de pasta</td></tr><tr><td><b>pwd</b></td><td>Mostra a pasta atual</td></tr><tr><td><b>cp</b></td><td>Copia</td></tr><tr><td><b>mv</b></td><td>Move ou <b>renomeia</b></td></tr><tr><td><b>rm</b></td><td>Apaga</td></tr><tr><td><b>chmod</b></td><td>Muda permissões</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Permissões em número</b>Ler vale <b>4</b>, escrever <b>2</b>, executar <b>1</b>. Some: 4 + 2 = <b>6</b>, ler e escrever. A ordem é <b>dono, grupo, outros</b>.</div>`,
+      av: ['<b>Maiúsculas contam</b>: Nota.txt e nota.txt são arquivos diferentes.', '<b>mv</b> também serve para <b>renomear</b>.', '<b>root</b> é o usuário com todos os poderes.'] },
     { t: '📍 Células e referências', ini: 'no Excel, cada quadrinho é uma célula. O nome dela junta a coluna e a linha, como B3.', h: `
-      <p><b>Intervalo:</b> <b>A1:A4</b> vai de A1 <b>até</b> A4. Já <b>A1;A4</b> são <b>só as duas</b>.</p>
-      <p><b>Ao copiar a fórmula, o que muda?</b> O <b>$</b> trava o que vem <b>depois dele</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Referência</th><th>Tipo</th><th>Trava</th></tr></thead><tbody>
-      <tr><td><b>A1</b></td><td>Relativa</td><td>Nada</td></tr>
-      <tr><td><b>$A$1</b></td><td>Absoluta</td><td>Coluna e linha</td></tr>
-      <tr><td><b>$A1</b></td><td>Mista</td><td>Só a coluna</td></tr>
-      <tr><td><b>A$1</b></td><td>Mista</td><td>Só a linha</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> em D1 há <b>=A1+$B$1</b>. Copiada para D2, vira <b>=A2+$B$1</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>A1:A4</b>De A1 <b>até</b> A4</div><div class="ce-am"><b>A1;A4</b><b>Só as duas</b></div></div>
+      <p><b>Ao copiar a fórmula,</b> o <b>$</b> trava o que vem <b>depois dele</b>.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Referência</th><th>Tipo</th><th>Trava</th></tr></thead><tbody><tr><td><b>A1</b></td><td>Relativa</td><td>Nada</td></tr><tr><td><b>$A$1</b></td><td>Absoluta</td><td>Coluna e linha</td></tr><tr><td><b>$A1</b></td><td>Mista</td><td>Só a coluna</td></tr><tr><td><b>A$1</b></td><td>Mista</td><td>Só a linha</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Em D1 há <b>=A1+$B$1</b>. Copiada para D2, vira <b>=A2+$B$1</b>.</div>`,
+      av: ['<b>Dois-pontos</b> é intervalo. <b>Ponto e vírgula</b> são células separadas.', '<b>$A1</b> trava a coluna. <b>A$1</b> trava a linha.', 'Copiou para <b>baixo</b>? Muda a linha, se não estiver travada.'] },
     { t: '🧮 Fórmulas e funções', ini: 'toda fórmula começa com o sinal de igual. Uma função é uma conta que já vem pronta.', h: `
-      <p><b>Ordem da conta:</b> parênteses, potência (^), multiplicação e divisão, soma e subtração.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Função</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>SOMA</b></td><td>Soma</td></tr>
-      <tr><td><b>MÉDIA</b></td><td>Calcula a média; <b>ignora célula vazia</b></td></tr>
-      <tr><td><b>CONT.NÚM</b></td><td>Conta só <b>números</b></td></tr>
-      <tr><td><b>CONT.VALORES</b></td><td>Conta o que <b>não está vazio</b></td></tr>
-      <tr><td><b>CONT.SE</b></td><td><b>Conta</b> o que atende à condição</td></tr>
-      <tr><td><b>SOMASE</b></td><td><b>Soma</b> o que atende à condição</td></tr>
-      <tr><td><b>SE</b></td><td>Escolhe entre duas respostas</td></tr></tbody></table></div>
-      <p><b>SE:</b> <b>=SE(condição; se verdadeira; se falsa)</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Função</th><th>O que faz</th></tr></thead><tbody><tr><td><b>SOMA</b></td><td>Soma</td></tr><tr><td><b>MÉDIA</b></td><td>Calcula a média; <b>ignora célula vazia</b></td></tr><tr><td><b>CONT.NÚM</b></td><td>Conta só <b>números</b></td></tr><tr><td><b>CONT.VALORES</b></td><td>Conta o que <b>não está vazio</b></td></tr><tr><td><b>CONT.SE</b></td><td><b>Conta</b> o que atende à condição</td></tr><tr><td><b>SOMASE</b></td><td><b>Soma</b> o que atende à condição</td></tr><tr><td><b>SE</b></td><td>Escolhe entre duas respostas</td></tr></tbody></table></div>
+      <p><b>SE:</b> <b>=SE(condição; se verdadeira; se falsa)</b>.</p>`,
+      av: ['<b>MÉDIA</b> ignora célula vazia.', '<b>CONT.SE</b> conta. <b>SOMASE</b> soma.', 'Ordem da conta: parênteses, potência (^), multiplicação e divisão, soma e subtração.'] },
     { t: '🔎 Procurar, resumir e entender erros', ini: 'com muitos dados, é preciso achar um valor, resumir a tabela e saber ler os avisos de erro.', h: `
-      <p><b>PROCV:</b> procura na <b>primeira coluna</b> da tabela e devolve o valor de outra coluna, <b>à direita</b>.</p>
-      <p><b>=PROCV(valor; tabela; número da coluna; FALSO)</b>. O <b>FALSO</b> pede valor <b>exato</b>.</p>
-      <p><b>PROCX:</b> é mais nova. Procura também <b>à esquerda</b>.</p>
-      <p><b>Tabela dinâmica:</b> <b>resume e agrupa</b> dados, sem mudar os originais. <b>Filtro:</b> só <b>esconde</b> linhas.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Erro</th><th>Motivo</th></tr></thead><tbody>
-      <tr><td><b>#DIV/0!</b></td><td>Divisão por zero</td></tr>
-      <tr><td><b>#N/D</b></td><td>Valor não encontrado</td></tr>
-      <tr><td><b>#REF!</b></td><td>Célula que não existe mais</td></tr>
-      <tr><td><b>#NOME?</b></td><td>Nome não reconhecido</td></tr></tbody></table></div>` }
+      <div class="ce-cp"><div class="ce-az"><b>PROCV</b>Procura na <b>primeira coluna</b> e devolve o valor de outra coluna, <b>à direita</b></div><div class="ce-vd"><b>PROCX</b>Mais nova. Procura também <b>à esquerda</b>.</div><div><b>Tabela dinâmica</b><b>Resume e agrupa</b>, sem mudar os originais</div><div><b>Filtro</b>Só <b>esconde</b> linhas</div></div>
+      <p><b>=PROCV(valor; tabela; número da coluna; FALSO)</b></p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Erro</th><th>Motivo</th></tr></thead><tbody><tr><td><b>#DIV/0!</b></td><td>Divisão por zero</td></tr><tr><td><b>#N/D</b></td><td>Valor não encontrado</td></tr><tr><td><b>#REF!</b></td><td>Célula que não existe mais</td></tr><tr><td><b>#NOME?</b></td><td>Nome não reconhecido</td></tr></tbody></table></div>`,
+      av: ['O <b>FALSO</b> pede valor <b>exato</b>.', '<b>#N/D</b> é valor não encontrado. <b>#REF!</b> é célula que não existe mais.', 'Filtrar <b>não apaga</b> os dados.'] }
   ],
   bizus: ['Mesmo disco move; outro disco copia.', 'Ler 4, escrever 2, executar 1.', 'O cifrão trava o que vem depois.', 'CONT.SE conta; SOMASE soma.', 'PROCV só olha para a direita.'],
   jogos: [

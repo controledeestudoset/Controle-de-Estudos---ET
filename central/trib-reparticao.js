@@ -4,45 +4,36 @@ const F = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompil
 centralAdd({
   id: 'trib-reparticao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 153, § 5º, e 157 a 162, conferidos no Planalto; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '⬇️ A ideia', ini: 'o dinheiro desce: do ente maior para o menor. Nunca sobe.', h: `
-      <p><b>A União</b> reparte com Estados, DF e Municípios. <b>Os Estados</b> repartem com os seus Municípios. <b>O Município</b> não reparte com ninguém.</p>
-      <p><b>Repartir a receita não muda a competência.</b> Quem recebe parte do IPVA não passa a poder legislar sobre ele.</p>
-      <p><b>Imposto de renda na fonte:</b> o valor retido dos pagamentos que o Estado ou o Município faz <b>fica com ele</b>. O mesmo vale para as suas <b>autarquias e fundações</b>.</p>
-      <p><b>Exemplo:</b> a prefeitura paga o salário de Rui e retém R$ 300 de imposto de renda. Os R$ 300 são <b>da prefeitura</b>.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>União</b></div><div><b>Estados e DF</b></div><div class="ce-vd"><b>Municípios</b></div></div>
+      <p>Quem está acima reparte com quem está abaixo. <b>O Município</b> não reparte com ninguém.</p>
+      <div class="ce-cx ce-az"><b>🧮 Imposto de renda na fonte</b>A prefeitura paga o salário de Rui e retém R$ 300. Os R$ 300 são <b>da prefeitura</b>. Vale também para o Estado e para as <b>autarquias e fundações</b>.</div>`,
+      av: ['<b>Repartir a receita não muda a competência.</b> Quem recebe parte do IPVA não legisla sobre ele.', 'O IR retido fica <b>todo</b> com quem pagou o salário.', 'O <b>Município</b> recebe, mas não reparte.'] },
     { t: '🏘️ O que vai ao Município', ini: 'decore estes percentuais. Eles aparecem em quase toda prova.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imposto</th><th>Parte do Município</th></tr></thead><tbody>
-      <tr><td><b>ITR</b>, da União</td><td><b>50%</b>, ou <b>100%</b> se ele fiscaliza e cobra</td></tr>
-      <tr><td><b>IPVA</b>, do Estado</td><td><b>50%</b></td></tr>
-      <tr><td><b>ICMS</b>, do Estado</td><td><b>25%</b></td></tr>
-      <tr><td><b>IBS</b> do Estado</td><td><b>25%</b></td></tr></tbody></table></div>
-      <p><b>IPVA:</b> conta o lugar do <b>licenciamento</b>. Para barco e avião, conta o <b>domicílio</b> do dono.</p>
-      <p><b>ITCMD não é repartido.</b> Fica todo com o Estado.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imposto</th><th>Parte do Município</th></tr></thead><tbody><tr><td><b>ITR</b>, da União</td><td><b>50%</b>, ou <b>100%</b> se ele fiscaliza e cobra</td></tr><tr><td><b>IPVA</b>, do Estado</td><td><b>50%</b></td></tr><tr><td><b>ICMS</b>, do Estado</td><td><b>25%</b></td></tr><tr><td><b>IBS</b> do Estado</td><td><b>25%</b></td></tr></tbody></table></div>
+      <p><b>IPVA:</b> conta o lugar do <b>licenciamento</b>. Para barco e avião, conta o <b>domicílio</b> do dono.</p>`,
+      av: ['<b>ITCMD não é repartido.</b> Fica todo com o Estado.', 'ITR: <b>50%</b>, ou <b>100%</b> se o Município fiscaliza e cobra.', 'IPVA é <b>50%</b>; ICMS é <b>25%</b>. A banca troca.'] },
     { t: '📐 Divisão entre os Municípios', ini: 'os 25% são divididos entre as cidades por critérios diferentes.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>ICMS</th><th>IBS</th></tr></thead><tbody>
-      <tr><td>Mínimo de <b>65%</b> pelo valor adicio&shy;nado</td><td><b>80%</b> pela <b>popu&shy;lação</b></td></tr>
-      <tr><td>Até 35% por lei estadual. Nela, ao menos <b>10 pontos</b> pela educação</td><td><b>10%</b> pela <b>educação</b></td></tr>
-      <tr><td></td><td><b>5%</b> pelo <b>meio ambiente</b></td></tr>
-      <tr><td></td><td><b>5%</b> em partes <b>iguais</b></td></tr></tbody></table></div>
-      <p><b>Mudança de lógica:</b> no ICMS, ganha mais a cidade que <b>produz</b>. No IBS, a cidade com mais <b>gente</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>ICMS</th><th>IBS</th></tr></thead><tbody><tr><td>Mínimo de <b>65%</b> pelo valor adicio&shy;nado</td><td><b>80%</b> pela <b>popu&shy;lação</b></td></tr><tr><td>Até 35% por lei estadual. Nela, ao menos <b>10 pontos</b> pela educação</td><td><b>10%</b> pela <b>educação</b></td></tr><tr><td></td><td><b>5%</b> pelo <b>meio ambiente</b></td></tr><tr><td></td><td><b>5%</b> em partes <b>iguais</b></td></tr></tbody></table></div>
+      <h4>A lógica mudou</h4>
+      <div class="ce-cp"><div><b>ICMS</b>Ganha mais a cidade que <b>produz</b></div><div class="ce-vd"><b>IBS</b>Ganha mais a cidade com mais <b>gente</b></div></div>`,
+      av: ['No ICMS, <b>65%</b> é o <b>mínimo</b> pelo valor adicionado.', 'No IBS, o peso maior é o da <b>população</b>: 80%.', 'Meio ambiente e partes iguais só aparecem no <b>IBS</b>: <b>5%</b> cada.'] },
     { t: '🧮 Os fundos', ini: 'a União entrega metade do imposto de renda, do IPI e do Imposto Seletivo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Destino</th><th>Parte</th></tr></thead><tbody>
-      <tr><td>Fundo dos <b>Estados</b> e do DF</td><td><b>21,5%</b></td></tr>
-      <tr><td>Fundo dos <b>Municípios</b></td><td><b>25,5%</b></td></tr>
-      <tr><td><b>Norte, Nordeste e Centro-Oeste</b></td><td><b>3%</b></td></tr>
-      <tr><td><b>Total</b></td><td><b>50%</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Destino</th><th>Parte</th></tr></thead><tbody><tr><td>Fundo dos <b>Estados</b> e do DF</td><td><b>21,5%</b></td></tr><tr><td>Fundo dos <b>Municípios</b></td><td><b>25,5%</b></td></tr><tr><td><b>Norte, Nordeste e Centro-Oeste</b></td><td><b>3%</b></td></tr><tr><td><b>Total</b></td><td><b>50%</b></td></tr></tbody></table></div>
       <p><b>De onde vêm os 25,5%?</b> São 22,5% mais três parcelas de 1%, entregues em <b>julho, setembro e dezembro</b>.</p>
-      <p><b>Além dos fundos:</b></p>
-      <ul><li><b>10%</b> do IPI e do Seletivo vão aos Estados, pelas <b>exportações</b>;</li><li><b>29%</b> da Cide-combustíveis vão aos Estados.</li></ul>
-      <p><b>O Estado repassa 25%</b> do que recebe nesses dois casos.</p>` },
+      <h4>Além dos fundos</h4>
+      <div class="ce-cp"><div><b>IPI e Seletivo</b><b>10%</b> vão aos Estados, pelas <b>exportações</b></div><div><b>Cide-combustíveis</b><b>29%</b> vão aos Estados</div></div>
+      <p><b>O Estado repassa 25%</b> do que recebe nesses dois casos.</p>`,
+      av: ['O fundo dos <b>Municípios</b> é maior que o dos <b>Estados</b>.', 'Os 10% das exportações vão aos <b>Estados</b>, que repassam 25% aos Municípios.', 'O total dos fundos é <b>50%</b>, já com os 3% das regiões.'] },
     { t: '🔒 Garantias da entrega', ini: 'quem arrecada não pode segurar a parte do outro.', h: `
-      <p><b>Regra:</b> é <b>proibido</b> reter ou restringir a entrega.</p>
-      <p><b>A União e os Estados podem condicionar</b> a entrega:</p>
-      <ul><li>ao pagamento de <b>créditos</b> deles e das suas autarquias;</li><li>à aplicação do mínimo em <b>saúde</b>.</li></ul>
-      <p><b>Quem calcula as cotas dos fundos?</b> O <b>Tribunal de Contas da União</b>.</p>
-      <p><b>Quem fixa os critérios de rateio?</b> A <b>lei complementar</b>.</p>
-      <p><b>Transparência:</b> os entes divulgam os valores até o <b>último dia do mês seguinte</b> ao da arrecadação.</p>
-      <p><b>Ouro como ativo financeiro:</b> o IOF vai <b>30%</b> para o Estado e <b>70%</b> para o Município de origem.</p>` }
+      <div class="ce-cx ce-vm"><b>Regra</b>É <b>proibido</b> reter ou restringir a entrega.</div>
+      <h4>Mas a União e os Estados podem condicionar</h4>
+      <ul><li>Ao pagamento de <b>créditos</b> deles e das suas autarquias.</li><li>À aplicação do mínimo em <b>saúde</b>.</li></ul>
+      <div class="ce-cp"><div><b>Quem calcula as cotas</b>O <b>Tribunal de Contas da União</b></div><div><b>Quem fixa os critérios</b>A <b>lei complementar</b></div></div>
+      <p><b>Ouro como ativo financeiro:</b> o IOF vai <b>30%</b> para o Estado e <b>70%</b> para o Município de origem.</p>`,
+      av: ['Condicionar a entrega é <b>permitido</b> nesses dois casos.', 'O <b>TCU</b> calcula; a <b>lei complementar</b> fixa os critérios.', 'Os entes divulgam os valores até o <b>último dia do mês seguinte</b> ao da arrecadação.'] }
   ],
   bizus: ['O dinheiro desce; nunca sobe.', 'IPVA metade, ICMS um quarto, ITR metade ou tudo.', 'ICMS segue a produção; IBS segue a população.', 'Metade do IR vai embora: 21,5 e 25,5 e 3.', 'Não pode segurar, salvo dívida e saúde.'],
   jogos: [

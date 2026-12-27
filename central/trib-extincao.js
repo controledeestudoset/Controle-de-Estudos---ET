@@ -5,48 +5,36 @@ const J = 'https://processo.stj.jus.br/SCON/sumstj/toc.jsp?tipo=(SUMULA+OU+SU)&l
 centralAdd({
   id: 'trib-extincao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CTN, arts. 156 a 174, já com a LC 236/2026, conferidos no Planalto; Súmula 622, conferida no portal do STJ; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏁 O que apaga a dívida', ini: 'são treze casos no CTN. Agrupe para lembrar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Casos</th></tr></thead><tbody>
-      <tr><td><b>Pagou</b> ou deu algo</td><td>Pagamento, conversão de depósito, consig&shy;nação, homolo&shy;gação, <b>imóvel</b></td></tr>
-      <tr><td><b>Acertou</b></td><td>Compen&shy;sação, transação, <b>mediação</b> cumprida</td></tr>
-      <tr><td><b>Perdoado</b></td><td>Remissão</td></tr>
-      <tr><td><b>Perdeu o prazo</b></td><td>Decadência e prescrição</td></tr>
-      <tr><td><b>Decisão</b> final</td><td>Adminis&shy;trativa, judicial ou <b>arbitral</b></td></tr></tbody></table></div>
-      <p><b>Novidades da LC 236/2026:</b> a sentença <b>arbitral</b> a favor do contribuinte, transitada em julgado, e o acordo de <b>mediação</b> cumprido.</p>
-      <p><b>Não misture:</b> isenção e anistia <b>excluem</b>. Moratória e parcelamento <b>suspendem</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Casos</th></tr></thead><tbody><tr><td><b>Pagou</b> ou deu algo</td><td>Pagamento, conversão de depósito, consig&shy;nação, homolo&shy;gação, <b>imóvel</b></td></tr><tr><td><b>Acertou</b></td><td>Compen&shy;sação, transação, <b>mediação</b> cumprida</td></tr><tr><td><b>Perdoado</b></td><td>Remissão</td></tr><tr><td><b>Perdeu o prazo</b></td><td>Decadência e prescrição</td></tr><tr><td><b>Decisão</b> final</td><td>Adminis&shy;trativa, judicial ou <b>arbitral</b></td></tr></tbody></table></div>
+      <h4>Não misture</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Extinguem</b><b>Remissão</b>, compensação, transação…</div><div class="ce-am"><b>Suspendem</b><b>Moratória</b> e <b>parcelamento</b></div><div class="ce-az"><b>Excluem</b><b>Isenção</b> e <b>anistia</b></div></div>
+      <div class="ce-cx ce-am"><b>🆕 LC 236/2026</b>A sentença <b>arbitral</b> a favor do contribuinte, transitada em julgado, e o acordo de <b>mediação</b> cumprido.</div>`,
+      av: ['<b>Remissão</b> extingue. <b>Isenção</b> e <b>anistia</b> excluem.', 'Mediação só extingue depois de <b>cumprida</b>.', 'Sentença arbitral: a favor do <b>contribuinte</b> e transitada em julgado.'] },
     { t: '💵 Pagamento', ini: 'é o caso mais comum, e tem regras próprias.', h: `
-      <ul><li>Pagar a <b>multa</b> não quita o <b>tributo</b>.</li><li>Pagar uma <b>parcela</b> não prova que as outras foram pagas.</li></ul>
-      <p><b>Se a lei nada disser:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Vencimento</b></td><td><b>30 dias</b> depois da noti&shy;ficação</td></tr>
-      <tr><td><b>Juros</b> de mora</td><td><b>1%</b> ao mês</td></tr></tbody></table></div>
-      <p><b>Várias dívidas vencidas com o mesmo ente?</b> Quita primeiro as <b>próprias</b>, depois as de responsável. Entre elas: <b>melhoria</b>, <b>taxa</b>, <b>imposto</b>.</p>
-      <p><b>Consignação judicial:</b> o contribuinte quer pagar e não consegue. Serve quando o Fisco <b>recusa</b>, faz exigência indevida ou quando <b>dois entes</b> cobram o mesmo.</p>` },
+      <h4>Se a lei nada disser</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Vencimento</b><b>30 dias</b> depois da notificação</div><div class="ce-vm"><b>Juros de mora</b><b>1%</b> ao mês</div></div>
+      <h4>Várias dívidas vencidas com o mesmo ente: o que se quita primeiro</h4>
+      <div class="ce-pa"><div>As <b>próprias</b>, depois as de responsável</div><div>Entre elas: <b>melhoria</b>, depois <b>taxa</b>, depois <b>imposto</b></div></div>
+      <div class="ce-cx ce-am"><b>Consignação judicial</b>O contribuinte quer pagar e não consegue. Serve quando o Fisco <b>recusa</b>, faz exigência indevida ou quando <b>dois entes</b> cobram o mesmo.</div>`,
+      av: ['Pagar a <b>multa</b> não quita o <b>tributo</b>.', 'Pagar uma <b>parcela</b> não prova que as outras foram pagas.', 'Na ordem, a <b>melhoria</b> vem primeiro, e o <b>imposto</b>, por último.'] },
     { t: '↩️ Pagou sem dever', ini: 'o contribuinte pode pedir de volta, sem precisar de protesto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pedido</th><th>Prazo</th></tr></thead><tbody>
-      <tr><td><b>Restituição</b> do que pagou a mais</td><td><b>5 anos</b> da extinção do crédito</td></tr>
-      <tr><td>Anular a decisão que <b>negou</b></td><td><b>2 anos</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Restituição do que pagou a mais</b><b>5 anos</b> da extinção do crédito</div><div class="ce-vm"><b>Anular a decisão que negou</b><b>2 anos</b></div></div>
       <p><b>Tributo embutido no preço:</b> só recebe quem prova que <b>arcou</b> com o valor, ou quem tem <b>autorização</b> de quem arcou.</p>
-      <p><b>Juros e multas</b> voltam na mesma proporção.</p>
-      <p><b>Novidade:</b> o valor a devolver é corrigido pelo <b>mesmo índice</b> que corrige as dívidas do contribuinte (LC 236/2026).</p>` },
+      <div class="ce-cx ce-am"><b>🆕 LC 236/2026</b>O valor a devolver é corrigido pelo <b>mesmo índice</b> que corrige as dívidas do contribuinte.</div>`,
+      av: ['São <b>5 anos</b> para pedir e <b>2 anos</b> para anular a decisão que negou.', '<b>Juros e multas</b> também voltam, na mesma proporção.', 'Quem repassou o tributo no preço precisa de <b>autorização</b> de quem pagou.'] },
     { t: '🤝 Acertos e perdão', ini: 'todos dependem de lei.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Compen&shy;sação</b></td><td>Um deve ao outro, e as contas se <b>encontram</b></td></tr>
-      <tr><td><b>Transação</b></td><td>Os dois <b>cedem</b> um pouco</td></tr>
-      <tr><td><b>Remissão</b></td><td><b>Perdão</b> da dívida</td></tr>
-      <tr><td><b>Dação</b></td><td>Entrega de <b>imóvel</b></td></tr></tbody></table></div>
-      <p><b>Na compensação</b>, o crédito do contribuinte deve ser <b>líquido e certo</b>. Pode estar vencido ou <b>por vencer</b>.</p>
-      <p><b>Discute o tributo na Justiça?</b> Só compensa depois do <b>trânsito em julgado</b>.</p>
-      <p><b>Remissão</b> pode olhar a situação econômica, o erro desculpável ou o <b>valor pequeno</b> da dívida.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>O que é</th></tr></thead><tbody><tr><td><b>Compen&shy;sação</b></td><td>Um deve ao outro, e as contas se <b>encontram</b></td></tr><tr><td><b>Transação</b></td><td>Os dois <b>cedem</b> um pouco</td></tr><tr><td><b>Remissão</b></td><td><b>Perdão</b> da dívida</td></tr><tr><td><b>Dação</b></td><td>Entrega de <b>imóvel</b></td></tr></tbody></table></div>
+      <p><b>Na compensação</b>, o crédito do contribuinte deve ser <b>líquido e certo</b>. Pode estar vencido ou <b>por vencer</b>.</p>`,
+      av: ['Tributo discutido na Justiça só se compensa depois do <b>trânsito em julgado</b>.', 'Na <b>transação</b>, os dois cedem. Na <b>remissão</b>, só o Fisco.', 'Dação extingue o crédito com <b>imóvel</b>, e não com qualquer bem.'] },
     { t: '⌛ Decadência × prescrição', ini: 'as duas levam cinco anos. O que muda é o que o Fisco deixou de fazer.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Deca&shy;dência</th><th>Pres&shy;crição</th></tr></thead><tbody>
-      <tr><td><b>Perde o prazo de</b></td><td><b>Lançar</b></td><td><b>Cobrar</b></td></tr>
-      <tr><td><b>Conta de</b></td><td>Em regra, 1º dia do <b>ano seguinte</b></td><td>Consti&shy;tuição <b>definitiva</b></td></tr></tbody></table></div>
-      <p><b>A prescrição recomeça do zero</b>, por exemplo, com:</p>
-      <ul><li><b>despacho</b> do juiz que manda citar na execução fiscal;</li><li><b>protesto</b> da certidão de dívida ativa, até em cartório;</li><li>ato em que o devedor <b>reconhece</b> a dívida.</li></ul>
-      <p><b>Desde 2026</b>, também com o início da <b>mediação</b>, da <b>arbitragem</b> e da execução fiscal <b>extrajudicial</b>.</p>
-      <p><b>No tributo</b>, a prescrição apaga o próprio <b>crédito</b>, e não só a ação.</p>` }
+      <div class="ce-cp"><div class="ce-am"><b>Decadência</b><small>conta, em regra, do 1º dia do ano seguinte</small>Perde o prazo de <b>lançar</b></div><div class="ce-vm"><b>Prescrição</b><small>conta da constituição definitiva</small>Perde o prazo de <b>cobrar</b></div></div>
+      <h4>A prescrição recomeça do zero, por exemplo, com</h4>
+      <ul><li><b>Despacho</b> do juiz que manda citar na execução fiscal.</li><li><b>Protesto</b> da certidão de dívida ativa, até em cartório.</li><li>Ato em que o devedor <b>reconhece</b> a dívida.</li></ul>
+      <div class="ce-cx ce-az"><b>🆕 Desde 2026</b>Também com o início da <b>mediação</b>, da <b>arbitragem</b> e da execução fiscal <b>extrajudicial</b>.</div>`,
+      av: ['<b>Lançamento</b> separa as duas: antes, decadência; depois, prescrição.', 'É o <b>despacho</b> que manda citar que interrompe, e não a citação.', 'No tributo, a prescrição apaga o próprio <b>crédito</b>, e não só a ação.'] }
   ],
   bizus: ['Pagou, acertou, perdoou, perdeu o prazo ou decidiu: acabou.', 'Multa paga não quita tributo.', 'Pedir de volta: 5 anos. Negaram: 2 anos.', 'Transação, os dois cedem; remissão, só o Fisco.', 'Decadência é de lançar; prescrição é de cobrar.'],
   jogos: [

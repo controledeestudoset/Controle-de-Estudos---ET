@@ -4,48 +4,33 @@ const P = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.ht
 centralAdd({
   id: 'penal-crime', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Penal, arts. 13 a 18 e 22 a 28, e Lei de Introdução ao Código Penal, art. 1º, conferidos no Planalto; doutrina conferida em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🧱 Crime e fato típico', ini: 'para haver crime, o fato precisa estar na lei, ser proibido naquele caso e ser reprovável.', h: `
-      <p><b>Crime = fato típico + ilícito + culpável.</b> É a posição que predomina.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Infração</th><th>Pena</th></tr></thead><tbody>
-      <tr><td><b>Crime</b></td><td><b>Reclusão</b> ou <b>detenção</b>, com ou sem multa</td></tr>
-      <tr><td><b>Contravenção</b></td><td><b>Prisão simples</b> ou <b>multa</b>, ou ambas</td></tr></tbody></table></div>
-      <p><b>Fato típico:</b> conduta, resultado, nexo causal e tipicidade.</p>
-      <p><b>Causa superveniente relativamente independente:</b> se <b>sozinha</b> produziu o resultado, o agente responde só pelo que já fez.</p>
-      <p><b>Quem deve impedir o resultado:</b> quem tem o dever por <b>lei</b>, quem <b>assumiu</b> a responsabilidade e quem <b>criou o risco</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Crime</b>fato <b>típico</b> + <b>ilícito</b> + <b>culpável</b>. É a posição que predomina.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Crime</b><b>Reclusão</b> ou <b>detenção</b>, com ou sem multa</div><div><b>Contravenção</b><b>Prisão simples</b> ou <b>multa</b>, ou ambas</div></div>
+      <h4>Fato típico</h4>
+      <div class="ce-fx"><div><b>Conduta</b></div><div><b>Nexo causal</b></div><div><b>Resultado</b></div><div class="ce-az"><b>Tipicidade</b></div></div>
+      <div class="ce-cx ce-am"><b>Quem deve impedir o resultado</b><ul><li>Quem tem o dever por <b>lei</b></li><li>Quem <b>assumiu</b> a responsabilidade</li><li>Quem <b>criou o risco</b></li></ul></div>`,
+      av: ['Causa superveniente que <b>sozinha</b> produziu o resultado: o agente responde só pelo que já fez.', 'Quem <b>criou o risco</b> também tem o dever de agir.', 'A contravenção pode ter só <b>multa</b>. O crime, não.'] },
     { t: '🎯 Dolo e culpa', ini: 'no dolo, a pessoa quer ou aceita o resultado. Na culpa, ela foi descuidada.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>O agente</th></tr></thead><tbody>
-      <tr><td><b>Dolo direto</b></td><td><b>Quer</b> o resultado</td></tr>
-      <tr><td><b>Dolo eventual</b></td><td>Prevê e <b>assume o risco</b></td></tr>
-      <tr><td><b>Culpa consciente</b></td><td>Prevê, mas <b>acredita</b> que não ocorrerá</td></tr>
-      <tr><td><b>Culpa inconsciente</b></td><td><b>Não prevê</b> o que era previsível</td></tr></tbody></table></div>
-      <ul><li><b>Imprudência:</b> faz o que não devia.</li><li><b>Negligência:</b> deixa de fazer o que devia.</li><li><b>Imperícia:</b> falta conhecimento técnico.</li></ul>
-      <p><b>Só há crime culposo se a lei disser.</b> O dolo é a regra.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Dolo direto</b><b>Quer</b> o resultado</div><div class="ce-vm"><b>Dolo eventual</b>Prevê e <b>assume o risco</b></div><div class="ce-am"><b>Culpa consciente</b>Prevê, mas <b>acredita</b> que não ocorrerá</div><div class="ce-am"><b>Culpa inconsciente</b><b>Não prevê</b> o que era previsível</div></div>
+      <h4>Três formas de culpa</h4>
+      <div class="ce-cp"><div><b>Imprudência</b>Faz o que não devia</div><div><b>Negligência</b><b>Deixa</b> de fazer o que devia</div><div><b>Imperícia</b>Falta <b>conhecimento técnico</b></div></div>`,
+      av: ['<b>Só há crime culposo se a lei disser.</b> O dolo é a regra.', 'Dolo eventual e culpa consciente: nos dois, o agente <b>prevê</b>. Só no dolo ele <b>assume o risco</b>.', '<b>Imprudência</b> é fazer. <b>Negligência</b> é deixar de fazer.'] },
     { t: '⛔ Tentativa e figuras próximas', ini: 'o que importa é saber por que o crime não chegou ao fim: foi impedido ou o agente mudou de ideia?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Figura</th><th>Consequência</th></tr></thead><tbody>
-      <tr><td><b>Tentativa</b><br>Impedida por fator alheio</td><td>Pena reduzida de <b>1/3 a 2/3</b></td></tr>
-      <tr><td><b>Desistência voluntária</b><br>Parou de executar</td><td>Só os <b>atos já praticados</b></td></tr>
-      <tr><td><b>Arrependimento eficaz</b><br>Evitou o resultado</td><td>Só os <b>atos já praticados</b></td></tr>
-      <tr><td><b>Arrependimento posterior</b><br>Reparou o dano</td><td>Pena reduzida de <b>1/3 a 2/3</b></td></tr>
-      <tr><td><b>Crime impossível</b><br>Meio ou objeto absolutamente impróprio</td><td><b>Não se pune</b></td></tr></tbody></table></div>
-      <p><b>Arrependimento posterior exige:</b> crime <b>sem violência</b> ou grave ameaça à pessoa, ato <b>voluntário</b> e reparação até o <b>recebimento da denúncia ou queixa</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Figura</th><th>Consequência</th></tr></thead><tbody><tr><td><b>Tentativa</b><br>Impedida por fator alheio</td><td>Pena reduzida de <b>1/3 a 2/3</b></td></tr><tr><td><b>Desistência voluntária</b><br>Parou de executar</td><td>Só os <b>atos já praticados</b></td></tr><tr><td><b>Arrependimento eficaz</b><br>Evitou o resultado</td><td>Só os <b>atos já praticados</b></td></tr><tr><td><b>Arrependimento posterior</b><br>Reparou o dano</td><td>Pena reduzida de <b>1/3 a 2/3</b></td></tr><tr><td><b>Crime impossível</b><br>Meio ou objeto absolutamente impróprio</td><td><b>Não se pune</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Arrependimento posterior exige</b><ul><li>Crime <b>sem violência</b> ou grave ameaça à pessoa</li><li>Ato <b>voluntário</b></li><li>Reparação até o <b>recebimento da denúncia ou queixa</b></li></ul></div>`,
+      av: ['<b>Desistência</b> para no meio. <b>Arrependimento eficaz</b> termina e evita o resultado.', 'O limite é o <b>recebimento</b> da denúncia, e não o oferecimento.', '<b>Tentativa</b> é quando o fator que impede é <b>alheio</b> à vontade.'] },
     { t: '🛡️ Exclusão da ilicitude', ini: 'às vezes, o fato está na lei como crime, mas o direito o autoriza naquela situação.', h: `
-      <p><b>Não há crime em:</b> estado de necessidade, legítima defesa, estrito cumprimento do dever legal e exercício regular de direito.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Legítima defesa</th><th>Estado de necessidade</th></tr></thead><tbody>
-      <tr><td><b>Reage a</b></td><td><b>Agressão injusta</b></td><td><b>Perigo</b></td></tr>
-      <tr><td><b>Quando</b></td><td>Atual ou <b>iminente</b></td><td><b>Atual</b></td></tr>
-      <tr><td><b>Exige</b></td><td>Meios necessários e <b>moderação</b></td><td>Não haver <b>outro modo</b> de evitar</td></tr></tbody></table></div>
-      <p><b>Dever legal de enfrentar o perigo:</b> impede alegar estado de necessidade. Ex.: bombeiro.</p>
-      <p><b>Excesso:</b> o agente responde, por <b>dolo</b> ou <b>culpa</b>.</p>` },
+      <div class="ce-cx ce-vd"><b>Não há crime em</b>Estado de necessidade, legítima defesa, estrito cumprimento do dever legal e exercício regular de direito.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Legítima defesa</th><th>Estado de necessidade</th></tr></thead><tbody><tr><td><b>Reage a</b></td><td><b>Agressão injusta</b></td><td><b>Perigo</b></td></tr><tr><td><b>Quando</b></td><td>Atual ou <b>iminente</b></td><td><b>Atual</b></td></tr><tr><td><b>Exige</b></td><td>Meios necessários e <b>moderação</b></td><td>Não haver <b>outro modo</b> de evitar</td></tr></tbody></table></div>`,
+      av: ['Legítima defesa: agressão atual ou <b>iminente</b>. Estado de necessidade: perigo <b>atual</b>.', 'Quem tem o <b>dever legal</b> de enfrentar o perigo não alega estado de necessidade. Ex.: bombeiro.', 'No <b>excesso</b>, o agente responde, por <b>dolo</b> ou <b>culpa</b>.'] },
     { t: '🧠 Culpabilidade', ini: 'aqui se pergunta se dava para exigir daquela pessoa outra atitude naquele momento.', h: `
-      <p><b>Três elementos:</b> imputabilidade, potencial consciência da ilicitude e exigibilidade de conduta diversa.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Consequência</th></tr></thead><tbody>
-      <tr><td><b>Menor de 18 anos</b></td><td><b>Inimputável</b></td></tr>
-      <tr><td>Doente mental <b>inteiramente</b> incapaz de entender</td><td><b>Isento</b> de pena</td></tr>
-      <tr><td>Perturbação mental, <b>não inteiramente</b> capaz</td><td>Pena reduzida de <b>1/3 a 2/3</b></td></tr>
-      <tr><td>Embriaguez <b>voluntária ou culposa</b></td><td><b>Não exclui</b> a imputabilidade</td></tr>
-      <tr><td><b>Emoção ou paixão</b></td><td><b>Não excluem</b> a imputabilidade</td></tr></tbody></table></div>
-      <p><b>Coação moral irresistível</b> e <b>ordem não manifestamente ilegal</b> do superior: só responde quem coagiu ou deu a ordem.</p>` }
+      <div class="ce-pa"><div><b>Imputabilidade</b></div><div><b>Potencial consciência</b> da ilicitude</div><div><b>Exigibilidade</b> de conduta diversa</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Consequência</th></tr></thead><tbody><tr><td><b>Menor de 18 anos</b></td><td><b>Inimputável</b></td></tr><tr><td>Doente mental <b>inteiramente</b> incapaz de entender</td><td><b>Isento</b> de pena</td></tr><tr><td>Perturbação mental, <b>não inteiramente</b> capaz</td><td>Pena reduzida de <b>1/3 a 2/3</b></td></tr><tr><td>Embriaguez <b>voluntária ou culposa</b></td><td><b>Não exclui</b> a imputabilidade</td></tr><tr><td><b>Emoção ou paixão</b></td><td><b>Não excluem</b> a imputabilidade</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Coação moral irresistível e ordem não manifestamente ilegal</b>Só responde quem <b>coagiu</b> ou <b>deu a ordem</b>.</div>`,
+      av: ['<b>Emoção e paixão</b> não excluem a imputabilidade.', 'Quem é <b>inteiramente</b> incapaz é isento. <b>Não inteiramente</b> capaz tem pena reduzida.', 'Embriaguez <b>voluntária</b> não livra ninguém.'] }
   ],
   bizus: ['Crime é TIC: típico, ilícito, culpável.', 'Dolo eventual: “dane-se”. Culpa consciente: “vai dar certo”.', 'Parou porque quis? Só o que já fez.', 'Agressão, defesa. Perigo, necessidade.', 'Bebeu porque quis, responde.'],
   jogos: [

@@ -4,39 +4,33 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm';
 centralAdd({
   id: 'trib-exclusao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CTN, arts. 111 e 175 a 182, conferidos no Planalto; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🚪 O que é excluir', ini: 'a lei impede que a cobrança chegue a existir. São só dois casos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Dispensa</th></tr></thead><tbody>
-      <tr><td><b>Isenção</b></td><td>O <b>tributo</b></td></tr>
-      <tr><td><b>Anistia</b></td><td>A <b>infração</b> e a sua multa</td></tr></tbody></table></div>
-      <p><b>Obrigação acessória continua.</b> Quem é isento ainda pode ter de declarar.</p>
-      <p><b>As duas dependem de lei</b>, e essa lei se lê <b>ao pé da letra</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Isenção</b>Dispensa o <b>tributo</b></div><div class="ce-am"><b>Anistia</b>Dispensa a <b>infração</b> e a sua multa</div></div>
+      <div class="ce-cx"><b>O que não muda</b>A obrigação <b>acessória</b> continua. Quem é isento ainda pode ter de declarar.</div>
+      <p><b>As duas dependem de lei</b>, e essa lei se lê <b>ao pé da letra</b>.</p>`,
+      av: ['São só <b>duas</b>: isenção e anistia. Remissão e moratória não excluem.', 'Isento <b>não</b> fica livre de declarar.', 'A lei de isenção <b>não</b> se amplia por analogia.'] },
     { t: '🎁 Isenção', ini: 'vem sempre de lei, mesmo quando um contrato fala nela.', h: `
       <p><b>A lei deve dizer:</b> condições, <b>tributos</b> alcançados e, se houver, o <b>prazo</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Geral</th><th>Indivi&shy;dual</th></tr></thead><tbody>
-      <tr><td>Vale para todos, <b>sem pedido</b></td><td>Depende de <b>pedido</b>, prova e <b>despacho</b></td></tr></tbody></table></div>
-      <p><b>O despacho não dá direito adquirido.</b> Se o tributo é lançado por período, é preciso <b>renovar</b> antes de cada período acabar.</p>
-      <p><b>Pode valer só em uma região</b> do território, por causa das condições dela.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Geral</b>Vale para todos, <b>sem pedido</b></div><div class="ce-am"><b>Individual</b>Depende de <b>pedido</b>, prova e <b>despacho</b></div></div>
+      <p><b>Pode valer só em uma região</b> do território, por causa das condições dela.</p>`,
+      av: ['O despacho <b>não dá direito adquirido</b>.', 'Tributo lançado por período? É preciso <b>renovar</b> antes de cada período acabar.', 'Isenção <b>regional</b> é permitida, conforme as condições do lugar.'] },
     { t: '🔄 Alcance e fim', ini: 'a regra é a lei poder acabar com a isenção. Há uma proteção.', h: `
-      <p><b>Se a lei nada disser, a isenção não alcança:</b></p>
-      <ul><li><b>taxas</b> e contribuições de <b>melhoria</b>;</li><li>tributos criados <b>depois</b> dela.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo de isenção</th><th>Pode revogar?</th></tr></thead><tbody>
-      <tr><td><b>Sem</b> prazo ou sem condição</td><td><b>Sim</b>, por lei</td></tr>
-      <tr><td><b>Prazo certo e</b> condições</td><td><b>Não</b>, para quem já cumpre</td></tr></tbody></table></div>
-      <p><b>Repare no “e”:</b> só o prazo, ou só a condição, não basta para proteger.</p>` },
+      <div class="ce-cx ce-vm"><b>Se a lei nada disser, a isenção não alcança</b><ul><li><b>Taxas</b> e contribuições de <b>melhoria</b></li><li>Tributos criados <b>depois</b> dela</li></ul></div>
+      <h4>Pode revogar?</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Sem prazo ou sem condição</b><b>Sim</b>, por lei</div><div class="ce-vm"><b>Com prazo certo e condições</b><b>Não</b>, para quem já cumpre</div></div>`,
+      av: ['Repare no <b>“e”</b>: só o prazo, ou só a condição, não basta para proteger.', 'Isenção de IPTU <b>não</b> vale para a taxa de lixo, se a lei nada disser.', 'Tributo criado <b>depois</b> fica de fora, em regra.'] },
     { t: '🕊️ Anistia', ini: 'é o perdão da infração. Olha só para trás.', h: `
-      <p><b>Alcança</b> infrações cometidas <b>antes</b> de a lei entrar em vigor.</p>
-      <p><b>Não alcança:</b></p>
-      <ul><li><b>crimes</b> e contravenções;</li><li>atos com <b>dolo, fraude ou simulação</b>;</li><li>em regra, infrações por <b>conluio</b>, que é o acerto entre duas ou mais pessoas. Aqui, a lei pode dizer o contrário.</li></ul>
-      <p><b>Pode ser geral ou limitada:</b> a um tributo, a multas até certo valor, a uma <b>região</b> ou a quem <b>pagar o tributo</b> no prazo.</p>` },
+      <div class="ce-cx ce-az"><b>Alcança</b>Infrações cometidas <b>antes</b> de a lei entrar em vigor.</div>
+      <div class="ce-cx ce-vm"><b>Não alcança</b><ul><li><b>Crimes</b> e contravenções</li><li>Atos com <b>dolo, fraude ou simulação</b></li><li>Em regra, infrações por <b>conluio</b>, que é o acerto entre duas ou mais pessoas</li></ul></div>
+      <p><b>Pode ser geral ou limitada:</b> a um tributo, a multas até certo valor, a uma <b>região</b> ou a quem <b>pagar o tributo</b> no prazo.</p>`,
+      av: ['A anistia olha para <b>trás</b>, e não para o futuro.', 'No <b>conluio</b>, a lei pode dizer o contrário. Nos crimes, não.', 'Anistia perdoa a <b>infração</b>. O tributo continua devido.'] },
     { t: '🧩 Não confunda', ini: 'quatro nomes parecidos caem na mesma questão.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Marca</th></tr></thead><tbody>
-      <tr><td><b>Imunidade</b></td><td>Está na <b>Consti&shy;tuição</b></td></tr>
-      <tr><td><b>Isenção</b></td><td><b>Lei</b> dispensa o tributo</td></tr>
-      <tr><td><b>Anistia</b></td><td>Lei perdoa a <b>infração</b></td></tr>
-      <tr><td><b>Remissão</b></td><td>Perdão da <b>dívida</b> que já existe</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> a prefeitura já lançou o IPTU de 2025, e uma lei perdoa essa dívida. É <b>remissão</b>, e ela <b>extingue</b> o crédito.</p>
-      <p><b>Outro:</b> uma lei diz que aposentados não pagarão o IPTU dos próximos anos. É <b>isenção</b>.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Imunidade</b>Está na <b>Constituição</b></div><div class="ce-vd"><b>Isenção</b><b>Lei</b> dispensa o tributo</div><div class="ce-am"><b>Anistia</b>Lei perdoa a <b>infração</b></div><div class="ce-vm"><b>Remissão</b>Perdão da <b>dívida</b> que já existe</div></div>
+      <h4>Dois exemplos com o IPTU</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Já lançou o de 2025, e uma lei perdoa a dívida</b>É <b>remissão</b>, e ela <b>extingue</b> o crédito</div><div class="ce-vd"><b>Aposentados não pagarão os próximos anos</b>É <b>isenção</b></div></div>`,
+      av: ['Dívida que <b>já existe</b>: remissão. Dívida que <b>não vai nascer</b> para cobrança: isenção.', 'Só a remissão <b>extingue</b>. Isenção e anistia <b>excluem</b>.', 'Está na <b>Constituição</b>? É imunidade, mesmo que o texto diga “isento”.'] }
   ],
   bizus: ['Isenção é do tributo; anistia é da multa.', 'Contrato promete, mas só a lei isenta.', 'Prazo certo E condição: aí a isenção fica firme.', 'Anistia olha para trás e não perdoa fraude.', 'Perdoou dívida lançada? Remissão.'],
   jogos: [

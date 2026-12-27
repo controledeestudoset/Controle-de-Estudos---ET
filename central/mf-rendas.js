@@ -2,41 +2,32 @@
 centralAdd({
   id: 'mf-rendas', revisado: '2026-12-26',
   fontes: 'Fórmulas consagradas da matemática financeira; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🗓️ Capitais equivalentes', ini: 'R$ 100 hoje e R$ 100 daqui a um ano não valem o mesmo. Para comparar, leve os dois para a mesma data.', h: `
-      <p><b>Nunca some</b> valores de datas diferentes. Primeiro, leve todos à <b>mesma data</b>, chamada <b>data focal</b>.</p>
-      <ul><li>Para a <b>frente</b>: multiplique por (1 + i)<sup>n</sup>.</li><li>Para <b>trás</b>: divida por (1 + i)<sup>n</sup>.</li></ul>
-      <p><b>Exemplo:</b> a 10% ao ano, R$ 5.000 hoje equivalem a 5.000 × 1,21 = <b>R$ 6.050</b> em 2 anos.</p>
-      <p><b>A data focal importa?</b></p>
-      <ul><li>Juros <b>compostos</b>: <b>não</b>. Equivale em uma data, equivale em todas.</li><li>Juros <b>simples</b>: <b>sim</b>. A resposta muda com a data.</li></ul>` },
+      <div class="ce-cx ce-vm"><b>Nunca some valores de datas diferentes</b>Primeiro, leve todos à <b>mesma data</b>, chamada <b>data focal</b>.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Para a frente</b><b>Multiplique</b> por (1 + i)<sup>n</sup></div><div class="ce-am"><b>Para trás</b><b>Divida</b> por (1 + i)<sup>n</sup></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>A 10% ao ano, R$ 5.000 hoje equivalem a 5.000 × 1,21 = <b>R$ 6.050</b> em 2 anos.</div>`,
+      av: ['Juros <b>compostos</b>: a data focal <b>não</b> importa.', 'Juros <b>simples</b>: a resposta <b>muda</b> com a data.', 'Escolha a data que dá <b>menos conta</b>, nos compostos.'] },
     { t: '📆 Renda postecipada', ini: 'é uma fila de parcelas iguais. Na postecipada, a primeira só vem no fim do primeiro mês.', h: `
       <p><b>Valor atual</b> = soma das parcelas, cada uma trazida para <b>hoje</b>.</p>
-      <p><b>Exemplo:</b> 2 parcelas de R$ 1.210, a 10%.</p>
-      <p>1.210 ÷ 1,10 + 1.210 ÷ 1,21 = 1.100 + 1.000 = <b>R$ 2.100</b>.</p>
-      <p><b>Com muitas parcelas:</b> valor atual = parcela × <b>fator</b>.</p>
-      <p>Fator = (1 − (1 + i)<sup>−n</sup>) ÷ i. A prova costuma <b>dar</b> esse número.</p>
-      <p><b>Para achar a parcela:</b> valor financiado <b>÷</b> fator.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 2 parcelas de R$ 1.210, a 10%</b>1.210 ÷ 1,10 + 1.210 ÷ 1,21 = 1.100 + 1.000 = <b>R$ 2.100</b>.</div>
+      <div class="ce-cx ce-vd"><b>Com muitas parcelas</b>Valor atual = parcela × <b>fator</b>, em que fator = (1 − (1 + i)<sup>−n</sup>) ÷ i. A prova costuma <b>dar</b> esse número.</div>`,
+      av: ['Para achar a <b>parcela</b>, divida o valor financiado pelo fator.', 'Cada parcela é trazida pelo <b>seu</b> prazo.', 'Na postecipada, a 1ª parcela vem no <b>fim</b> do 1º período.'] },
     { t: '⏩ Antecipada e diferida', ini: 'antecipada: a primeira parcela é no ato. Diferida: há uma folga antes de começar a pagar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Renda</th><th>1ª parcela</th><th>Valor atual</th></tr></thead><tbody>
-      <tr><td><b>Postecipada</b></td><td>Fim do 1º período</td><td>Base da comparação</td></tr>
-      <tr><td><b>Antecipada</b></td><td>No <b>ato</b></td><td>Postecipada <b>× (1 + i)</b></td></tr>
-      <tr><td><b>Diferida</b></td><td>Após a <b>carência</b></td><td>Postecipada <b>÷ (1 + i)<sup>c</sup></b></td></tr></tbody></table></div>
-      <p><b>c</b> = períodos de carência. Com 2 parcelas de R$ 1.210, a 10%:</p>
-      <ul><li>antecipada: 2.100 × 1,10 = <b>2.310</b>;</li><li>diferida em 1 mês: 2.100 ÷ 1,10 ≈ <b>1.909</b>.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Renda</th><th>1ª parcela</th><th>Valor atual</th></tr></thead><tbody><tr><td><b>Postecipada</b></td><td>Fim do 1º período</td><td>Base da comparação</td></tr><tr><td><b>Antecipada</b></td><td>No <b>ato</b></td><td>Postecipada <b>× (1 + i)</b></td></tr><tr><td><b>Diferida</b></td><td>Após a <b>carência</b></td><td>Postecipada <b>÷ (1 + i)<sup>c</sup></b></td></tr></tbody></table></div>
+      <p><b>c</b> = períodos de carência.</p>
+      <div class="ce-cx ce-az"><b>🧮 Com 2 parcelas de R$ 1.210, a 10%</b><ul><li>Antecipada: 2.100 × 1,10 = <b>2.310</b></li><li>Diferida em 1 mês: 2.100 ÷ 1,10 ≈ <b>1.909</b></li></ul></div>`,
+      av: ['<b>Antecipada</b> vale <b>mais</b> hoje. <b>Diferida</b> vale <b>menos</b>.', 'Entrada igual às parcelas, paga no <b>ato</b>, é renda antecipada.', 'A carência <b>divide</b> o valor atual.'] },
     { t: '🐷 Valor futuro dos depósitos', ini: 'você guarda o mesmo valor todo mês. O primeiro depósito rende mais tempo; o último não rende nada.', h: `
-      <p><b>Exemplo:</b> 3 depósitos de R$ 1.000, no fim de cada ano, a 10%. Saldo logo após o último:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Depósito</th><th>Rende</th><th>Vira</th></tr></thead><tbody>
-      <tr><td>1º</td><td>2 anos</td><td>1.210</td></tr><tr><td>2º</td><td>1 ano</td><td>1.100</td></tr>
-      <tr><td>3º</td><td>0</td><td>1.000</td></tr><tr><td><b>Total</b></td><td></td><td><b>3.310</b></td></tr></tbody></table></div>
-      <p><b>Fórmula:</b> parcela × ((1 + i)<sup>n</sup> − 1) ÷ i.</p>
-      <p><b>Um ano depois do último depósito:</b> multiplique mais uma vez por (1 + i).</p>` },
+      <div class="ce-cx ce-az"><b>🧮 3 depósitos de R$ 1.000, no fim de cada ano, a 10%</b>Saldo logo após o último depósito:</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Depósito</th><th>Rende</th><th>Vira</th></tr></thead><tbody><tr><td>1º</td><td>2 anos</td><td>1.210</td></tr><tr><td>2º</td><td>1 ano</td><td>1.100</td></tr><tr><td>3º</td><td>0</td><td>1.000</td></tr><tr><td><b>Total</b></td><td></td><td><b>3.310</b></td></tr></tbody></table></div>
+      <p><b>Fórmula:</b> parcela × ((1 + i)<sup>n</sup> − 1) ÷ i.</p>`,
+      av: ['O <b>último</b> depósito não rende nada até ali.', 'Saldo <b>um ano depois</b> do último? Multiplique mais uma vez por (1 + i).', 'O 1º de 3 depósitos rende <b>2</b> períodos, e não 3.'] },
     { t: '♾️ Renda perpétua', ini: 'é a renda que nunca acaba. Basta ter um capital cujo juro de cada mês pague a parcela.', h: `
-      <p><b>Valor atual = parcela ÷ taxa</b></p>
-      <p><b>Exemplo:</b> R$ 500 por mês, para sempre, a 2% ao mês: 500 ÷ 0,02 = <b>R$ 25.000</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Variação</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>Antecipada</b> (1ª no ato)</td><td>Parcela ÷ taxa <b>+ parcela</b></td></tr>
-      <tr><td><b>Crescente</b> (cresce g por período)</td><td>1ª parcela ÷ <b>(taxa − g)</b></td></tr></tbody></table></div>
-      <p>A crescente só funciona se a <b>taxa for maior que g</b>.</p>` }
+      <div class="ce-cx ce-az"><b>🧮 Valor atual = parcela ÷ taxa</b>R$ 500 por mês, para sempre, a 2% ao mês: 500 ÷ 0,02 = <b>R$ 25.000</b>.</div>
+      <div class="ce-cp"><div class="ce-am"><b>Antecipada (1ª no ato)</b>Parcela ÷ taxa <b>+ parcela</b></div><div class="ce-vd"><b>Crescente (cresce g por período)</b>1ª parcela ÷ <b>(taxa − g)</b></div></div>`,
+      av: ['A crescente só funciona se a <b>taxa for maior que g</b>.', 'Parcela e taxa na <b>mesma unidade</b> de tempo.', 'Se a 1ª é no <b>ato</b>, some mais uma parcela.'] }
   ],
   bizus: ['Mesma data antes de somar.', 'Parcela = financiado ÷ fator.', 'No ato, multiplica; com carência, divide.', 'O último depósito não rende.', 'Para sempre? Parcela dividida pela taxa.'],
   jogos: [

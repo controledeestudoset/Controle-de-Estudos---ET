@@ -5,46 +5,34 @@ const F = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompil
 centralAdd({
   id: 'trib-competencia', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 146, 146-A, 147 e 153 a 156-A, e CTN, arts. 6º a 8º, conferidos no Planalto; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🗝️ O que é competência', ini: 'é o poder de criar o tributo por lei própria. A Constituição reparte esse poder.', h: `
-      <p><b>A Constituição não cria tributo.</b> Ela diz quem pode criar. Quem cria é a <b>lei</b> do ente.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Marca</th><th>Quer dizer</th></tr></thead><tbody>
-      <tr><td><b>Indele&shy;gável</b></td><td>Não passa a outro ente</td></tr>
-      <tr><td><b>Irrenun&shy;ciável</b></td><td>O ente não abre mão dela</td></tr>
-      <tr><td><b>Não caduca</b></td><td>Não usar não faz perder</td></tr>
-      <tr><td><b>Faculta&shy;tiva</b></td><td>Em regra, o ente decide se cria</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> a União nunca criou o imposto sobre grandes fortunas. Nem por isso um Estado pode criá-lo.</p>
-      <p><b>Dividir o dinheiro não divide o poder.</b> O tributo com receita repartida continua sob a lei de quem recebeu a competência.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Constituição</b><span>Diz <b>quem pode</b> criar</span></div><div class="ce-vd"><b>Lei do ente</b><span><b>Cria</b> o tributo</span></div></div>
+      <h4>As marcas da competência</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Marca</th><th>Quer dizer</th></tr></thead><tbody><tr><td><b>Indele&shy;gável</b></td><td>Não passa a outro ente</td></tr><tr><td><b>Irrenun&shy;ciável</b></td><td>O ente não abre mão dela</td></tr><tr><td><b>Não caduca</b></td><td>Não usar não faz perder</td></tr><tr><td><b>Faculta&shy;tiva</b></td><td>Em regra, o ente decide se cria</td></tr></tbody></table></div>`,
+      av: ['<b>Não usar não faz perder.</b> A União nunca criou o imposto sobre grandes fortunas, e nem por isso um Estado pode criá-lo.', 'A <b>Constituição não cria</b> tributo.', 'Tributo com receita repartida continua sob a lei de quem tem a <b>competência</b>.'] },
     { t: '🤲 Criar × cobrar', ini: 'criar o tributo não se passa a ninguém. Cobrar pode ser passado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tarefa</th><th>Pode passar?</th></tr></thead><tbody>
-      <tr><td><b>Criar</b> o tributo</td><td><b>Não</b></td></tr>
-      <tr><td><b>Arrecadar</b>, fiscalizar, executar leis</td><td><b>Sim</b>, a outra pessoa de direito <b>público</b></td></tr></tbody></table></div>
-      <p><b>Quem recebe a tarefa</b> leva junto as <b>garantias</b> e os privilégios processuais.</p>
-      <p><b>Quem passou pode tomar de volta</b> quando quiser, sozinho.</p>
-      <p><b>Banco particular</b> que só recebe o pagamento não ganhou competência. Isso <b>não é delegação</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Não pode passar</b><b>Criar</b> o tributo</div><div class="ce-vd"><b>Pode passar</b><b>Arrecadar</b>, fiscalizar e executar leis, a outra pessoa de direito <b>público</b></div></div>
+      <ul><li>Quem recebe a tarefa leva junto as <b>garantias</b> e os privilégios processuais.</li><li>Quem passou pode tomar de volta <b>quando quiser</b>, sozinho.</li></ul>`,
+      av: ['Delega-se a <b>tarefa</b>, e não a competência.', 'Banco que só recebe o pagamento <b>não</b> é caso de delegação.', 'Pode retomar por ato <b>unilateral</b>, sem acordo.'] },
     { t: '🗺️ Imposto de cada um', ini: 'decore os três de Estados e os três de Municípios. O resto é, em regra, da União.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ente</th><th>Impostos</th></tr></thead><tbody>
-      <tr><td><b>União</b></td><td>II, IE, IR, IPI, IOF, ITR, grandes fortunas e <b>Seletivo</b></td></tr>
-      <tr><td><b>Estados</b></td><td>ITCMD, ICMS, IPVA</td></tr>
-      <tr><td><b>Muni&shy;cípios</b></td><td>IPTU, ITBI, ISS</td></tr>
-      <tr><td><b>DF</b></td><td>Os dos Estados <b>e</b> os dos Municípios</td></tr></tbody></table></div>
-      <p><b>Imóvel mudou de dono?</b> De graça ou por herança, imposto do <b>Estado</b>. Por venda, do <b>Município</b>.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ente</th><th>Impostos</th></tr></thead><tbody><tr><td><b>União</b></td><td>II, IE, IR, IPI, IOF, ITR, grandes fortunas e <b>Seletivo</b></td></tr><tr><td><b>Estados</b></td><td>ITCMD, ICMS, IPVA</td></tr><tr><td><b>Muni&shy;cípios</b></td><td>IPTU, ITBI, ISS</td></tr><tr><td><b>DF</b></td><td>Os dos Estados <b>e</b> os dos Municípios</td></tr></tbody></table></div>
+      <h4>Imóvel mudou de dono</h4>
+      <div class="ce-cp"><div class="ce-az"><b>De graça ou por herança</b>Imposto do <b>Estado</b></div><div class="ce-vd"><b>Por venda</b>Imposto do <b>Município</b></div></div>
       <p><b>Território Federal:</b> os estaduais são da <b>União</b>. Os municipais também, se ele <b>não</b> for dividido em Municípios.</p>
-      <p><b>Reforma:</b> o <b>IBS</b> tem competência <b>compartilhada</b> entre Estados, DF e Municípios. Ele vai ocupar o lugar do ICMS e do ISS.</p>` },
+      <div class="ce-cx ce-am"><b>🆕 Reforma</b>O <b>IBS</b> tem competência <b>compartilhada</b> entre Estados, DF e Municípios. Vai ocupar o lugar do ICMS e do ISS.</div>`,
+      av: ['O <b>ITR</b> é da União, mesmo quando o Município fiscaliza.', 'O DF soma os impostos <b>estaduais e municipais</b>.', 'O imposto <b>Seletivo</b> é da União, e o IBS, não.'] },
     { t: '⚔️ Poderes extras da União', ini: 'só a União pode criar impostos além da lista.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Residual</th><th>De guerra</th></tr></thead><tbody>
-      <tr><td><b>Quando</b></td><td>A qual&shy;quer tempo</td><td>Guerra <b>externa</b> ou iminência</td></tr>
-      <tr><td><b>Lei</b></td><td><b>Comple&shy;mentar</b></td><td>Não exige comple&shy;mentar</td></tr>
-      <tr><td><b>Fato</b></td><td>Tem de ser <b>novo</b></td><td>Pode ser de <b>outro ente</b></td></tr></tbody></table></div>
-      <p><b>Residual:</b> deve ser <b>não cumulativo</b> e não usar fato gerador <b>nem</b> base de cálculo próprios dos impostos já previstos.</p>
-      <p><b>De guerra:</b> acabada a causa, ele sai <b>aos poucos</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Residual</th><th>De guerra</th></tr></thead><tbody><tr><td><b>Quando</b></td><td>A qual&shy;quer tempo</td><td>Guerra <b>externa</b> ou iminência</td></tr><tr><td><b>Lei</b></td><td><b>Comple&shy;mentar</b></td><td>Não exige comple&shy;mentar</td></tr><tr><td><b>Fato</b></td><td>Tem de ser <b>novo</b></td><td>Pode ser de <b>outro ente</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>O imposto residual deve ser</b><b>Não cumulativo</b> e sem fato gerador <b>nem</b> base de cálculo próprios dos impostos já previstos</div>
+      <p><b>De guerra:</b> acabada a causa, ele sai <b>aos poucos</b>.</p>`,
+      av: ['Imposto residual exige lei <b>complementar</b>. O de guerra, não.', 'O de guerra pode usar fato gerador de <b>outro ente</b>.', 'As duas competências são só da <b>União</b>.'] },
     { t: '⚖️ Conflitos', ini: 'às vezes, dois entes querem cobrar pelo mesmo fato.', h: `
-      <p><b>Quem resolve:</b> a <b>lei complementar</b>. Ela também traz as <b>normas gerais</b>, como o fato gerador, a base e o contribuinte de cada imposto.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Bitribu&shy;tação</b></td><td><b>Dois entes</b> cobram pelo mesmo fato</td></tr>
-      <tr><td><b>Bis in idem</b></td><td>O <b>mesmo ente</b> cobra duas vezes pelo mesmo fato</td></tr></tbody></table></div>
-      <p><b>Bitributação</b> é, em regra, <b>proibida</b>. O imposto de guerra é uma exceção.</p>
-      <p><b>Exemplo:</b> um Município cobra IPTU e a União cobra ITR pela mesma área. Só um dos dois está certo.</p>` }
+      <div class="ce-cx ce-az"><b>Quem resolve</b>A <b>lei complementar</b>. Ela também traz as <b>normas gerais</b>: fato gerador, base e contribuinte de cada imposto.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Bitributação</b><b>Dois entes</b> cobram pelo mesmo fato</div><div class="ce-am"><b>Bis in idem</b>O <b>mesmo ente</b> cobra duas vezes pelo mesmo fato</div></div>
+      <p><b>Exemplo:</b> um Município cobra IPTU e a União cobra ITR pela mesma área. Só um dos dois está certo.</p>`,
+      av: ['A banca troca os nomes: na <b>bitributação</b> são <b>dois</b> entes.', 'Bitributação é, em regra, <b>proibida</b>. O imposto de <b>guerra</b> é uma exceção.', 'O conflito se resolve por lei <b>complementar</b>, e não por decreto.'] }
   ],
   bizus: ['A Constituição reparte; a lei cria.', 'Criar não se passa; cobrar, sim.', 'Doou, Estado; vendeu, Município.', 'Residual é novo; guerra pode repetir.', 'Bi: dois entes. Bis: de novo, o mesmo.'],
   jogos: [

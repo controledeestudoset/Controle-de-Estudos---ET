@@ -2,52 +2,29 @@
 centralAdd({
   id: 'port-oracao', revisado: '2026-12-27',
   fontes: 'Termos da oração em resumo nosso, conferidos em material de estudo; frases e questões próprias',
+  novo: 1,
   resumo: [
     { t: '👤 Sujeito', ini: 'ache o verbo e pergunte: quem faz ou quem é? A resposta é o sujeito.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sujeito</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Simples:</b> um núcleo</td><td>Os <b>alunos</b> saíram.</td></tr>
-      <tr><td><b>Composto:</b> dois ou mais</td><td><b>Ana</b> e <b>Léo</b> saíram.</td></tr>
-      <tr><td><b>Oculto:</b> o verbo mostra</td><td>Saímos cedo. (nós)</td></tr>
-      <tr><td><b>Indeter&shy;minado:</b> não se sabe quem</td><td>Roubaram a loja. Precisa-se de garçons.</td></tr>
-      <tr><td><b>Oração sem sujeito</b></td><td>Choveu. Há vagas. Faz dois anos.</td></tr></tbody></table></div>
-      <p><b>O sujeito pode vir depois do verbo:</b> “Chegaram <b>os livros</b>.”</p>
-      <p><b>O núcleo nunca vem com preposição:</b> em “A maioria dos carros parou”, o núcleo é <b>maioria</b>.</p>
-      <p><b>O sujeito pode ser uma oração:</b> “É bom <b>que você venha</b>.” O que é bom? Que você venha.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sujeito</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Simples:</b> um núcleo</td><td>Os <b>alunos</b> saíram.</td></tr><tr><td><b>Composto:</b> dois ou mais</td><td><b>Ana</b> e <b>Léo</b> saíram.</td></tr><tr><td><b>Oculto:</b> o verbo mostra</td><td>Saímos cedo. (nós)</td></tr><tr><td><b>Indeter&shy;minado:</b> não se sabe quem</td><td>Roubaram a loja. Precisa-se de garçons.</td></tr><tr><td><b>Oração sem sujeito</b></td><td>Choveu. Há vagas. Faz dois anos.</td></tr></tbody></table></div>`,
+      av: ['O sujeito pode vir <b>depois</b> do verbo: “Chegaram <b>os livros</b>.”', 'O núcleo <b>nunca vem com preposição</b>: em “A maioria dos carros parou”, é <b>maioria</b>.', 'O sujeito pode ser uma <b>oração</b>: “É bom <b>que você venha</b>.”'] },
     { t: '🧍 Predicado e predicativo', ini: 'tudo o que se diz do sujeito é o predicado.', h: `
       <p><b>Predicativo do sujeito:</b> diz <b>como o sujeito é ou está</b>. “Ela está <b>feliz</b>.”</p>
-      <p><b>Verbos de ligação:</b> ser, estar, ficar, parecer, permanecer, continuar.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Predicado</th><th>Centro</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Verbal</b></td><td>A <b>ação</b></td><td>Ela <b>correu</b>.</td></tr>
-      <tr><td><b>Nominal</b></td><td>O <b>estado</b></td><td>Ela está <b>cansada</b>.</td></tr>
-      <tr><td><b>Verbo-nominal</b></td><td>Os <b>dois</b></td><td>Ela <b>chegou cansada</b>.</td></tr></tbody></table></div>
-      <p><b>O mesmo verbo pode mudar:</b> “Ele <b>está</b> doente” é ligação. “Ele <b>está</b> em casa” indica lugar: não há predicativo.</p>
-      <p><b>Predicativo do objeto:</b> característica dada ao <b>complemento</b>. “O júri julgou o réu <b>culpado</b>.”</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Predicado</th><th>Centro</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Verbal</b></td><td>A <b>ação</b></td><td>Ela <b>correu</b>.</td></tr><tr><td><b>Nominal</b></td><td>O <b>estado</b></td><td>Ela está <b>cansada</b>.</td></tr><tr><td><b>Verbo-nominal</b></td><td>Os <b>dois</b></td><td>Ela <b>chegou cansada</b>.</td></tr></tbody></table></div>
+      <p><b>Verbos de ligação:</b> ser, estar, ficar, parecer, permanecer, continuar.</p>`,
+      av: ['“Ele <b>está</b> em casa” indica lugar: <b>não há</b> predicativo.', 'Verbo-nominal junta <b>ação e estado</b>: “Ela <b>chegou cansada</b>”.', 'Predicativo do <b>objeto</b>: “O júri julgou o réu <b>culpado</b>.”'] },
     { t: '🎒 Complementos do verbo', ini: 'alguns verbos pedem algo a mais para fazer sentido. Quem compra, compra algo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Verbo</th><th>Pede</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Transitivo direto</b></td><td><b>Objeto direto</b>, sem preposição</td><td>Comprei <b>pão</b>.</td></tr>
-      <tr><td><b>Transitivo indireto</b></td><td><b>Objeto indireto</b>, com preposição</td><td>Gosto <b>de pão</b>.</td></tr>
-      <tr><td><b>Direto e indireto</b></td><td>Os dois</td><td>Dei <b>pão ao menino</b>.</td></tr>
-      <tr><td><b>Intran&shy;sitivo</b></td><td>Nada</td><td>O bebê <b>dormiu</b>.</td></tr></tbody></table></div>
-      <p><b>Objeto direto preposicionado:</b> o verbo não pede preposição, mas ela aparece. “Amo <b>a Deus</b>.”</p>
-      <p><b>Verbo existir:</b> o que existe é <b>sujeito</b>. “Existem <b>problemas</b>.” Já com <b>haver</b>, é objeto direto: “Há <b>problemas</b>.”</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Verbo</th><th>Pede</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Transitivo direto</b></td><td><b>Objeto direto</b>, sem preposição</td><td>Comprei <b>pão</b>.</td></tr><tr><td><b>Transitivo indireto</b></td><td><b>Objeto indireto</b>, com preposição</td><td>Gosto <b>de pão</b>.</td></tr><tr><td><b>Direto e indireto</b></td><td>Os dois</td><td>Dei <b>pão ao menino</b>.</td></tr><tr><td><b>Intran&shy;sitivo</b></td><td>Nada</td><td>O bebê <b>dormiu</b>.</td></tr></tbody></table></div>`,
+      av: ['“Existem <b>problemas</b>”: é <b>sujeito</b>. “Há <b>problemas</b>”: é objeto direto.', '<b>Objeto direto preposicionado</b>: “Amo <b>a Deus</b>”, embora o verbo não peça preposição.', 'Pergunte ao <b>verbo</b>: comprei <b>o quê</b>? gosto <b>de quê</b>?'] },
     { t: '🧷 Complemento nominal × adjunto adnominal', ini: 'os dois acompanham um nome. A dúvida aparece quando há preposição.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Comple&shy;mento nominal</th><th>Adjunto adnominal</th></tr></thead><tbody>
-      <tr><td><b>Sentido</b></td><td><b>Recebe</b> a ação</td><td><b>Faz</b> a ação ou é o dono</td></tr>
-      <tr><td><b>Exemplo</b></td><td>a construção <b>da ponte</b></td><td>a resposta <b>do aluno</b></td></tr>
-      <tr><td><b>Liga-se a</b></td><td>Nome abstrato, <b>adjetivo</b> ou <b>advérbio</b></td><td>Só <b>substan&shy;tivo</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Complemento nominal</b><small>a construção <b>da ponte</b></small><b>Recebe</b> a ação</div><div class="ce-am"><b>Adjunto adnominal</b><small>a resposta <b>do aluno</b></small><b>Faz</b> a ação ou é o dono</div></div>
       <p><b>Teste:</b> a ponte foi construída: <b>recebeu</b>. O aluno respondeu: <b>fez</b>.</p>
-      <p><b>Dois atalhos:</b></p>
-      <ul><li>Ligado a <b>adjetivo</b> ou advérbio: complemento nominal. “Útil <b>ao país</b>.”</li><li>Ligado a nome <b>concreto</b>: adjunto adnominal. “Mesa <b>de vidro</b>.”</li></ul>
-      <p><b>Artigos, adjetivos, numerais e possessivos</b> junto do nome também são adjuntos adnominais.</p>` },
+      <h4>Dois atalhos</h4>
+      <ul><li>Ligado a <b>adjetivo</b> ou advérbio: complemento nominal. “Útil <b>ao país</b>.”</li><li>Ligado a nome <b>concreto</b>: adjunto adnominal. “Mesa <b>de vidro</b>.”</li></ul>`,
+      av: ['O adjunto adnominal se liga só a <b>substantivo</b>.', '<b>Artigos, adjetivos, numerais e possessivos</b> junto do nome também são adjuntos adnominais.', '<b>Recebe</b> a ação: complemento. <b>Faz</b>: adjunto.'] },
     { t: '🧭 Adjunto adverbial, aposto e vocativo', ini: 'alguns termos dão detalhes, explicam um nome ou chamam alguém.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Termo</th><th>Faz o quê</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Adjunto adverbial</b></td><td>Diz quando, onde, como, por quê</td><td>Saí <b>às oito</b>.</td></tr>
-      <tr><td><b>Aposto</b></td><td><b>Explica</b> um nome</td><td>Bia, <b>a diretora</b>, saiu.</td></tr>
-      <tr><td><b>Vocativo</b></td><td><b>Chama</b> alguém</td><td><b>Bia</b>, venha aqui.</td></tr>
-      <tr><td><b>Agente da passiva</b></td><td><b>Faz</b> a ação na voz passiva</td><td>Foi visto <b>por todos</b>.</td></tr></tbody></table></div>
-      <p><b>Aposto sem vírgula:</b> dá o nome próprio. “O rio <b>Amazonas</b>”, “a cidade <b>de Recife</b>”.</p>
-      <p><b>Objeto indireto × adjunto adverbial:</b></p>
-      <ul><li>“Confio <b>no médico</b>.” O verbo pede: <b>objeto indireto</b>.</li><li>“Trabalho <b>no hospital</b>.” É o lugar: <b>adjunto adverbial</b>.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Termo</th><th>Faz o quê</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Adjunto adverbial</b></td><td>Diz quando, onde, como, por quê</td><td>Saí <b>às oito</b>.</td></tr><tr><td><b>Aposto</b></td><td><b>Explica</b> um nome</td><td>Bia, <b>a diretora</b>, saiu.</td></tr><tr><td><b>Vocativo</b></td><td><b>Chama</b> alguém</td><td><b>Bia</b>, venha aqui.</td></tr><tr><td><b>Agente da passiva</b></td><td><b>Faz</b> a ação na voz passiva</td><td>Foi visto <b>por todos</b>.</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>“Confio <b>no médico</b>.”</b>O verbo pede: <b>objeto indireto</b></div><div class="ce-am"><b>“Trabalho <b>no hospital</b>.”</b>É o lugar: <b>adjunto adverbial</b></div></div>`,
+      av: ['<b>Aposto</b> explica. <b>Vocativo</b> chama.', 'Aposto <b>sem vírgula</b> dá o nome próprio: “O rio <b>Amazonas</b>”, “a cidade <b>de Recife</b>”.', '<b>Agente da passiva</b> faz a ação, mas não é o sujeito.'] }
   ],
   bizus: ['Preposição antes, núcleo do sujeito não é.', 'Ser e estar com característica: predicativo.', 'Existem problemas: sujeito. Há problemas: objeto.', 'Recebe a ação: complemento. Faz: adjunto.', 'Aposto explica; vocativo chama.'],
   jogos: [

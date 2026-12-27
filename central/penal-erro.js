@@ -4,38 +4,34 @@ const P = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.ht
 centralAdd({
   id: 'penal-erro', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Penal, arts. 20, 21, 65, II, 73 e 74, conferidos no Planalto; doutrina conferida em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🔎 Erro de tipo', ini: 'a pessoa se engana sobre o que está acontecendo. Ex.: leva a mala de outro achando que é a sua.', h: `
       <p>É o engano sobre um <b>elemento do crime</b>. O agente não sabe que faz o que a lei descreve.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Erro de tipo</th><th>Consequência</th></tr></thead><tbody>
-      <tr><td><b>Inevitável</b></td><td>Exclui o <b>dolo e a culpa</b></td></tr>
-      <tr><td><b>Evitável</b></td><td>Exclui o <b>dolo</b>. Pune a <b>culpa</b>, se prevista em lei</td></tr></tbody></table></div>
-      <p><b>Erro provocado por terceiro:</b> responde pelo crime o <b>terceiro</b> que o provocou.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Inevitável</b>Exclui o <b>dolo e a culpa</b></div><div class="ce-am"><b>Evitável</b>Exclui o <b>dolo</b>. Pune a <b>culpa</b>, se prevista em lei.</div></div>`,
+      av: ['O erro de tipo <b>sempre</b> exclui o <b>dolo</b>.', 'No evitável, só há punição se a lei prevê a forma <b>culposa</b>.', 'Erro provocado por <b>terceiro</b>: responde o terceiro que o provocou.'] },
     { t: '🎭 Excludente imaginária', ini: 'a pessoa acha que está sendo atacada e reage, mas não havia ataque nenhum.', h: `
       <p>O nome técnico é <b>descriminante putativa</b>. O agente imagina uma situação que, se fosse real, autorizaria o ato.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Engano sobre a situação</th><th>Consequência</th></tr></thead><tbody>
-      <tr><td><b>Justificado</b> pelas circunstâncias</td><td><b>Isenta</b> de pena</td></tr>
-      <tr><td>Causado por <b>descuido</b></td><td>Responde por <b>culpa</b>, se prevista em lei</td></tr></tbody></table></div>
-      <p><b>Teoria limitada da culpabilidade:</b> é a adotada pelo Código Penal, segundo a posição majoritária. Ela separa dois casos:</p>
-      <ul><li>engano sobre a <b>situação de fato</b>: trata-se como erro de <b>tipo</b>;</li><li>engano sobre a <b>existência ou os limites</b> da excludente: é erro de <b>proibição indireto</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Justificado pelas circunstâncias</b><b>Isenta</b> de pena</div><div class="ce-am"><b>Causado por descuido</b>Responde por <b>culpa</b>, se prevista em lei</div></div>
+      <h4>Teoria limitada da culpabilidade: adotada pelo Código, segundo a posição majoritária</h4>
+      <div class="ce-cp"><div><b>Engano sobre a situação de fato</b>Trata-se como erro de <b>tipo</b></div><div><b>Engano sobre a existência ou os limites da excludente</b>É erro de <b>proibição indireto</b></div></div>`,
+      av: ['Pensar que está sendo <b>atacado</b> é engano de <b>fato</b>. Pensar que a lei <b>permite</b> matar por honra é engano sobre a <b>excludente</b>.', 'A teoria adotada é a <b>limitada</b>, e não a extremada.', 'Descuido leva à <b>culpa</b>, e não ao dolo.'] },
     { t: '🚫 Erro de proibição', ini: 'a pessoa sabe o que faz, mas acha que aquilo é permitido.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Erro de proibição</th><th>Consequência</th></tr></thead><tbody>
-      <tr><td><b>Inevitável</b></td><td><b>Isenta</b> de pena</td></tr>
-      <tr><td><b>Evitável</b></td><td>Pode reduzir a pena de <b>1/6 a 1/3</b></td></tr></tbody></table></div>
-      <p><b>É evitável</b> quando o agente podia, nas circunstâncias, perceber que o ato era proibido.</p>
-      <p><b>Desconhecer a lei:</b> não serve de desculpa, mas é <b>atenuante</b>.</p>
-      <p><b>Como separar:</b> no erro de tipo, o engano é sobre o <b>fato</b>. No de proibição, é sobre a <b>proibição</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Inevitável</b><b>Isenta</b> de pena</div><div class="ce-am"><b>Evitável</b>Pode reduzir a pena de <b>1/6 a 1/3</b></div></div>
+      <h4>Como separar</h4>
+      <div class="ce-cp"><div><b>Erro de tipo</b>O engano é sobre o <b>fato</b></div><div><b>Erro de proibição</b>O engano é sobre a <b>proibição</b></div></div>
+      <p><b>É evitável</b> quando o agente podia, nas circunstâncias, perceber que o ato era proibido.</p>`,
+      av: ['<b>Desconhecer a lei</b> não serve de desculpa, mas é <b>atenuante</b>.', 'O evitável <b>reduz</b> a pena; não transforma o crime em culposo.', 'Erro de proibição atinge a <b>culpabilidade</b>, e não o dolo.'] },
     { t: '👤 Erro sobre a pessoa e sobre o objeto', ini: 'o agente queria cometer o crime, mas confundiu a vítima ou a coisa. Ele responde assim mesmo.', h: `
       <p>São erros <b>acidentais</b>: não excluem o dolo nem isentam de pena.</p>
-      <ul><li><b>Sobre a pessoa:</b> valem as condições da vítima que ele <b>queria</b> atingir.</li><li><b>Sobre o objeto:</b> para a posição majoritária, responde pela coisa que <b>de fato</b> levou.</li></ul>
-      <p><b>Ex.:</b> o filho quer matar o pai e mata um desconhecido, pensando ser o pai. Responde <b>com a agravante</b> do crime contra ascendente.</p>` },
+      <div class="ce-cp"><div><b>Sobre a pessoa</b>Valem as condições da vítima que ele <b>queria</b> atingir</div><div><b>Sobre o objeto</b>Para a posição majoritária, responde pela coisa que <b>de fato</b> levou</div></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>O filho quer matar o pai e mata um desconhecido, pensando ser o pai. Responde <b>com a agravante</b> do crime contra ascendente.</div>`,
+      av: ['Na <b>pessoa</b>, vale a vítima <b>visada</b>. No <b>objeto</b>, a coisa <b>de fato</b> levada.', 'Nenhum dos dois <b>isenta</b> de pena.', 'Matar um desconhecido no lugar do pai <b>mantém</b> a agravante.'] },
     { t: '🎯 Erro na execução', ini: 'o agente mirou na vítima certa, mas errou o alvo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quis atingir</th><th>Atingiu</th><th>Responde</th></tr></thead><tbody>
-      <tr><td>Pessoa</td><td><b>Outra</b> pessoa</td><td>Como se tivesse atingido a <b>visada</b></td></tr>
-      <tr><td>Pessoa</td><td>A visada <b>e</b> outra</td><td>Por <b>concurso formal</b></td></tr>
-      <tr><td>Coisa</td><td><b>Pessoa</b></td><td>Por <b>culpa</b>, se prevista em lei</td></tr></tbody></table></div>
-      <p><b>Diferença para o erro sobre a pessoa:</b></p>
-      <ul><li>erro sobre a pessoa: <b>confunde</b> a vítima;</li><li>erro na execução: <b>erra o golpe</b>.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quis atingir</th><th>Atingiu</th><th>Responde</th></tr></thead><tbody><tr><td>Pessoa</td><td><b>Outra</b> pessoa</td><td>Como se tivesse atingido a <b>visada</b></td></tr><tr><td>Pessoa</td><td>A visada <b>e</b> outra</td><td>Por <b>concurso formal</b></td></tr><tr><td>Coisa</td><td><b>Pessoa</b></td><td>Por <b>culpa</b>, se prevista em lei</td></tr></tbody></table></div>
+      <h4>Compare</h4>
+      <div class="ce-cp"><div><b>Erro sobre a pessoa</b><b>Confunde</b> a vítima</div><div><b>Erro na execução</b><b>Erra o golpe</b></div></div>`,
+      av: ['Atingiu a visada <b>e</b> outra: <b>concurso formal</b>.', 'Quis a coisa e atingiu <b>pessoa</b>: responde por <b>culpa</b>, se prevista em lei.', 'Errou a <b>mira</b>? É execução. Errou <b>quem era</b>? É erro sobre a pessoa.'] }
   ],
   bizus: ['Tipo: não sabe o que faz. Proibição: não sabe que é proibido.', 'Imaginou com razão? Isento. Com descuido? Culpa.', 'Proibição inevitável isenta; evitável, só reduz.', 'Vale quem ele queria, não quem ele acertou.', 'Confundiu, é pessoa. Errou a mira, é execução.'],
   jogos: [

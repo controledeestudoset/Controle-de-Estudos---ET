@@ -6,43 +6,35 @@ const V = 'https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&s
 centralAdd({
   id: 'trib-imunidades', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 150, VI e §§ 2º a 4º, e 195, § 7º, e CTN, arts. 14 e 194, conferidos no Planalto; Súmulas Vinculantes 52 e 57, conferidas no portal do STF; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🛡️ O que é imunidade', ini: 'a Constituição proíbe a cobrança. O tributo nem pode nascer ali.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Imunidade</th><th>Isenção</th></tr></thead><tbody>
-      <tr><td><b>Onde está</b></td><td><b>Consti&shy;tuição</b></td><td><b>Lei</b></td></tr>
-      <tr><td><b>O que faz</b></td><td>Tira o <b>poder</b> de tributar</td><td>Dispensa de <b>pagar</b></td></tr></tbody></table></div>
-      <p><b>As imunidades do artigo 150, VI, só valem para impostos.</b> Taxas e contribuições podem ser cobradas.</p>
-      <p><b>Exceção em outro artigo:</b> a entidade <b>beneficente de assistência social</b> que cumpre a lei não paga contribuição para a <b>seguridade</b>. O texto diz “isentas”, mas é imunidade.</p>
-      <p><b>Imune não é invisível:</b> continua sujeito à <b>fiscalização</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Imunidade</b><ul><li>Está na <b>Constituição</b></li><li>Tira o <b>poder</b> de tributar</li></ul></div><div><b>Isenção</b><ul><li>Está na <b>lei</b></li><li>Dispensa de <b>pagar</b></li></ul></div></div>
+      <div class="ce-cx ce-vm"><b>O limite do artigo 150, VI</b>Só vale para <b>impostos</b>. Taxas e contribuições podem ser cobradas.</div>
+      <p><b>Exceção em outro artigo:</b> a entidade <b>beneficente de assistência social</b> que cumpre a lei não paga contribuição para a <b>seguridade</b>.</p>`,
+      av: ['Essa regra da seguridade diz “isentas”, mas é <b>imunidade</b>, pois está na Constituição.', 'Templo imune paga <b>taxa</b>.', 'Imune não é invisível: continua sujeito à <b>fiscalização</b>.'] },
     { t: '🤝 Recíproca', ini: 'um governo não cobra imposto do outro.', h: `
       <p><b>Protege:</b> patrimônio, renda e serviços da União, dos Estados, do DF e dos Municípios.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Tem?</th></tr></thead><tbody>
-      <tr><td><b>Autarquia</b> e <b>fundação</b> pública</td><td><b>Sim</b>, no que serve às finali&shy;dades essen&shy;ciais</td></tr>
-      <tr><td><b>Correios</b></td><td><b>Sim</b>, do mesmo modo</td></tr>
-      <tr><td>Atividade <b>econô&shy;mica</b> como a privada</td><td><b>Não</b></td></tr>
-      <tr><td>Quem promete <b>comprar</b> imóvel público</td><td><b>Não</b>: paga o imposto</td></tr></tbody></table></div>
-      <p><b>Novidade:</b> a empresa pública de serviço postal entrou no texto com a Reforma Tributária, a <b>EC 132</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Tem</b><ul><li><b>Autarquia</b> e <b>fundação</b> pública, no que serve às finalidades essenciais</li><li><b>Correios</b>, do mesmo modo</li></ul></div><div class="ce-vm"><b>Não tem</b><ul><li>Atividade <b>econômica</b> como a privada</li><li>Quem promete <b>comprar</b> imóvel público</li></ul></div></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 132</b>A empresa pública de serviço postal entrou no texto com a Reforma Tributária.</div>`,
+      av: ['O promitente <b>comprador</b> de imóvel público paga o imposto.', 'A autarquia só é imune no que se liga às <b>finalidades essenciais</b>.', 'Recíproca vale para <b>impostos</b>, e não para taxas entre os entes.'] },
     { t: '⛪ Templos', ini: 'vale para qualquer religião, e não só para o prédio.', h: `
-      <p><b>Quem está protegido:</b></p>
-      <ul><li>entidades <b>religiosas</b>;</li><li>templos de <b>qualquer culto</b>;</li><li>suas organizações <b>assistenciais</b> e <b>beneficentes</b>.</li></ul>
-      <p><b>Limite:</b> só o que se liga às <b>finalidades essenciais</b>.</p>
-      <p><b>Exemplo:</b> o salão das celebrações é imune ao IPTU. A <b>taxa</b> de coleta de lixo do mesmo salão é devida.</p>` },
+      <h4>Quem está protegido</h4>
+      <ul><li>Entidades <b>religiosas</b>.</li><li>Templos de <b>qualquer culto</b>.</li><li>Suas organizações <b>assistenciais</b> e <b>beneficentes</b>.</li></ul>
+      <div class="ce-cx ce-am"><b>Limite</b>Só o que se liga às <b>finalidades essenciais</b>.</div>
+      <h4>Exemplo: o salão das celebrações</h4>
+      <div class="ce-fx"><div class="ce-vd"><b>IPTU</b><span><b>Não</b> paga</span></div><div class="ce-vm"><b>Taxa de lixo</b><span><b>Paga</b></span></div></div>`,
+      av: ['A proteção não é só do prédio do <b>culto</b>: alcança também as organizações assistenciais.', 'Vale para <b>qualquer</b> culto.', '<b>Taxa</b> de coleta de lixo é devida.'] },
     { t: '🏫 Partidos e entidades', ini: 'quatro grupos, todos presos às suas finalidades essenciais.', h: `
-      <ul><li><b>Partidos políticos</b> e suas fundações;</li><li><b>sindicatos</b> dos <b>trabalhadores</b>;</li><li>instituições de <b>educação</b> sem fins lucrativos;</li><li>instituições de <b>assistência social</b> sem fins lucrativos.</li></ul>
-      <p><b>Sindicato de patrão</b> não entra.</p>
-      <p><b>Três requisitos do CTN:</b></p>
-      <ul><li><b>não distribuir</b> patrimônio nem rendas;</li><li>aplicar <b>tudo no País</b>, nos seus objetivos;</li><li>manter <b>escrituração</b> regular.</li></ul>
-      <p><b>Descumpriu?</b> A autoridade pode <b>suspender</b> o benefício.</p>
-      <p><b>Imóvel alugado:</b> continua livre de IPTU se o aluguel for usado nas <b>atividades da entidade</b> (Súmula Vinculante 52).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Partidos políticos</b>E suas fundações</div><div class="ce-az"><b>Sindicatos</b>Dos <b>trabalhadores</b></div><div class="ce-az"><b>Educação</b>Sem fins lucrativos</div><div class="ce-az"><b>Assistência social</b>Sem fins lucrativos</div></div>
+      <h4>Três requisitos do CTN</h4>
+      <div class="ce-pa"><div><b>Não distribuir</b> patrimônio nem rendas</div><div>Aplicar <b>tudo no País</b>, nos seus objetivos</div><div>Manter <b>escrituração</b> regular</div></div>
+      <p><b>Descumpriu?</b> A autoridade pode <b>suspender</b> o benefício.</p>`,
+      av: ['Sindicato de <b>patrão</b> não entra.', 'Imóvel <b>alugado</b> continua livre de IPTU se o aluguel for usado nas <b>atividades da entidade</b> (Súmula Vinculante 52).', 'Sem fins lucrativos não quer dizer sem <b>superávit</b>: o que não pode é <b>distribuir</b>.'] },
     { t: '📚 Livros e música', ini: 'aqui a proteção é do objeto, e não de quem vende.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Imune?</th></tr></thead><tbody>
-      <tr><td><b>Livro</b>, jornal e perió&shy;dico</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Papel</b> para impri&shy;mi-los</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Livro digital</b> e leitor próprio</td><td><b>Sim</b>, mesmo com funções extras</td></tr>
-      <tr><td><b>Música</b> brasi&shy;leira gravada no Brasil</td><td><b>Sim</b></td></tr></tbody></table></div>
-      <p><b>Música:</b> basta obra de <b>autor</b> brasileiro <b>ou</b> interpretada por <b>artista</b> brasileiro. Vale também para o arquivo digital.</p>
-      <p><b>Exceção:</b> a <b>replicação industrial</b> de discos lidos a laser paga imposto.</p>
-      <p><b>A renda da editora</b> não é o livro: sobre o lucro, há imposto de renda.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Imune?</th></tr></thead><tbody><tr><td><b>Livro</b>, jornal e perió&shy;dico</td><td><b>Sim</b></td></tr><tr><td><b>Papel</b> para impri&shy;mi-los</td><td><b>Sim</b></td></tr><tr><td><b>Livro digital</b> e leitor próprio</td><td><b>Sim</b>, mesmo com funções extras</td></tr><tr><td><b>Música</b> brasi&shy;leira gravada no Brasil</td><td><b>Sim</b></td></tr></tbody></table></div>
+      <p><b>Música:</b> basta obra de <b>autor</b> brasileiro <b>ou</b> interpretada por <b>artista</b> brasileiro. Vale também para o arquivo digital.</p>`,
+      av: ['A <b>replicação industrial</b> de discos lidos a laser <b>paga</b> imposto.', '<b>Livro digital</b> e leitor próprio são imunes, mesmo com funções extras.', 'A imunidade é do livro, e não da <b>editora</b>: sobre o lucro, há imposto de renda.'] }
   ],
   bizus: ['Imunidade mora na Constituição; isenção, na lei.', 'Governo não cobra IMPOSTO de governo; taxa, pode.', 'Templo é o culto inteiro, não só o prédio.', 'Sindicato: do trabalhador, sim; do patrão, não.', 'O livro é imune; o lucro da editora, não.'],
   jogos: [

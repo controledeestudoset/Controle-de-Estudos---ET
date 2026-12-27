@@ -2,46 +2,35 @@
 centralAdd({
   id: 'ti-bi', revisado: '2026-12-27',
   fontes: 'Conceitos de BI, Data Warehouse, ETL e OLAP em resumo nosso, conferidos em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '📊 BI e os dois tipos de sistema', ini: 'BI é usar os dados da organização para decidir melhor. Por exemplo, ver onde a arrecadação caiu.', h: `
       <p><b>BI (Business Intelligence):</b> métodos e ferramentas que transformam <b>dados</b> em informação para a <b>decisão</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>OLTP</th><th>OLAP</th></tr></thead><tbody>
-      <tr><td><b>Para quê</b></td><td>Operar o <b>dia a dia</b></td><td><b>Analisar</b></td></tr>
-      <tr><td><b>Dados</b></td><td>Atuais e detalhados</td><td>Históricos e resumidos</td></tr>
-      <tr><td><b>Uso típico</b></td><td>Muitas gravações curtas</td><td>Consultas grandes</td></tr>
-      <tr><td><b>Modelo</b></td><td>Normalizado</td><td>Multidimensional</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> emitir a nota é OLTP. Comparar as vendas de cinco anos é OLAP.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>OLTP</th><th>OLAP</th></tr></thead><tbody><tr><td><b>Para quê</b></td><td>Operar o <b>dia a dia</b></td><td><b>Analisar</b></td></tr><tr><td><b>Dados</b></td><td>Atuais e detalhados</td><td>Históricos e resumidos</td></tr><tr><td><b>Uso típico</b></td><td>Muitas gravações curtas</td><td>Consultas grandes</td></tr><tr><td><b>Modelo</b></td><td>Normalizado</td><td>Multidimensional</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>Emitir a nota é <b>OLTP</b>. Comparar as vendas de cinco anos é <b>OLAP</b>.</div>`,
+      av: ['<b>T</b> de transação: dia a dia. <b>A</b> de análise.', 'OLTP é <b>normalizado</b>. OLAP é <b>multidimensional</b>.', 'OLAP trabalha com dados <b>históricos</b>.'] },
     { t: '🏛️ Data Warehouse e Data Mart', ini: 'o Data Warehouse é um grande depósito de dados, feito só para análise.', h: `
-      <p><b>As quatro características do DW:</b></p>
-      <ul><li><b>Orientado por assunto:</b> clientes, vendas, tributos.</li><li><b>Integrado:</b> fontes diferentes, em um <b>padrão único</b>.</li><li><b>Variável no tempo:</b> guarda o <b>histórico</b>.</li><li><b>Não volátil:</b> carregado, o dado em regra <b>não é alterado nem apagado</b>.</li></ul>
+      <h4>As quatro características do DW</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Orientado por assunto</b>Clientes, vendas, tributos</div><div class="ce-az"><b>Integrado</b>Fontes diferentes, em um <b>padrão único</b></div><div class="ce-az"><b>Variável no tempo</b>Guarda o <b>histórico</b></div><div class="ce-az"><b>Não volátil</b>Carregado, o dado em regra <b>não é alterado nem apagado</b></div></div>
       <p><b>Data Mart:</b> parte menor, voltada a <b>um setor ou assunto</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Autor</th><th>Começa por</th><th>Caminho</th></tr></thead><tbody>
-      <tr><td><b>Inmon</b></td><td>O <b>DW</b> da organização</td><td>De cima para baixo (top-down)</td></tr>
-      <tr><td><b>Kimball</b></td><td>Os <b>Data Marts</b></td><td>De baixo para cima (bottom-up)</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-am"><b>Inmon</b><small>de cima para baixo (top-down)</small>Começa pelo <b>DW</b> da organização</div><div class="ce-vd"><b>Kimball</b><small>de baixo para cima (bottom-up)</small>Começa pelos <b>Data Marts</b></div></div>`,
+      av: ['<b>Variável no tempo</b> não quer dizer que o dado muda: quer dizer que guarda histórico.', '<b>Inmon</b> é de cima para baixo. <b>Kimball</b>, de baixo para cima.', 'Data Mart é <b>menor</b> que o DW.'] },
     { t: '🚚 ETL, ELT e Data Lake', ini: 'os dados saem dos sistemas de origem, são arrumados e só então chegam ao depósito.', h: `
-      <p><b>ETL, na ordem:</b></p>
-      <ul><li><b>Extrair:</b> buscar nas fontes.</li><li><b>Transformar:</b> limpar, padronizar e combinar.</li><li><b>Carregar:</b> gravar no destino.</li></ul>
-      <p><b>ELT:</b> carrega <b>antes</b> e transforma <b>depois</b>, já no destino.</p>
-      <p><b>Staging area:</b> área <b>temporária</b>, entre as fontes e o DW.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>DW</th><th>Data Lake</th></tr></thead><tbody>
-      <tr><td><b>Dado</b></td><td>Já <b>tratado</b></td><td><b>Bruto</b>, de qualquer formato</td></tr>
-      <tr><td><b>Estrutura definida</b></td><td>Ao <b>gravar</b></td><td>Ao <b>ler</b></td></tr></tbody></table></div>` },
+      <div class="ce-fx"><div class="ce-az"><b>Extrair</b><span>Buscar nas fontes</span></div><div class="ce-am"><b>Transformar</b><span>Limpar, padronizar e combinar</span></div><div class="ce-vd"><b>Carregar</b><span>Gravar no destino</span></div></div>
+      <div class="ce-cp"><div><b>ELT</b>Carrega <b>antes</b> e transforma <b>depois</b>, já no destino</div><div><b>Staging area</b>Área <b>temporária</b>, entre as fontes e o DW</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>DW</th><th>Data Lake</th></tr></thead><tbody><tr><td><b>Dado</b></td><td>Já <b>tratado</b></td><td><b>Bruto</b>, de qualquer formato</td></tr><tr><td><b>Estrutura definida</b></td><td>Ao <b>gravar</b></td><td>Ao <b>ler</b></td></tr></tbody></table></div>`,
+      av: ['<b>ETL</b> transforma antes. <b>ELT</b>, depois.', 'Data Lake guarda dado <b>bruto</b>, de qualquer formato.', 'No Data Lake, a estrutura se define ao <b>ler</b>.'] },
     { t: '⭐ Fatos, dimensões e esquemas', ini: 'o fato é o que se mede, como o valor da venda. A dimensão diz quando, onde e de quem foi.', h: `
-      <ul><li><b>Tabela fato:</b> guarda as <b>medidas</b> e as chaves das dimensões. Costuma ter <b>muitas linhas</b>.</li><li><b>Tabela dimensão:</b> guarda as <b>descrições</b>, como produto, loja e data.</li></ul>
-      <p><b>Granularidade:</b> nível de detalhe. Venda por <b>dia</b> é mais detalhada do que por <b>mês</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Esquema</th><th>Dimensões</th><th>Efeito</th></tr></thead><tbody>
-      <tr><td><b>Estrela</b></td><td><b>Não</b> normalizadas</td><td>Menos junções</td></tr>
-      <tr><td><b>Floco de neve</b></td><td><b>Normalizadas</b></td><td>Menos repetição, mais junções</td></tr></tbody></table></div>
-      <p><b>Medida aditiva:</b> pode ser somada em todas as dimensões, como o valor vendido. <b>Semiaditiva:</b> só em algumas. Saldo de conta, por exemplo, não se soma <b>no tempo</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Tabela fato</b><small>muitas linhas</small><b>Medidas</b> e as chaves das dimensões</div><div class="ce-vd"><b>Tabela dimensão</b><b>Descrições</b>, como produto, loja e data</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Esquema</th><th>Dimensões</th><th>Efeito</th></tr></thead><tbody><tr><td><b>Estrela</b></td><td><b>Não</b> normalizadas</td><td>Menos junções</td></tr><tr><td><b>Floco de neve</b></td><td><b>Normalizadas</b></td><td>Menos repetição, mais junções</td></tr></tbody></table></div>
+      <h4>Medidas</h4>
+      <div class="ce-cp"><div><b>Aditiva</b>Pode ser somada em <b>todas</b> as dimensões, como o valor vendido</div><div class="ce-am"><b>Semiaditiva</b>Só em <b>algumas</b>. Saldo de conta não se soma <b>no tempo</b>.</div></div>`,
+      av: ['<b>Estrela</b> não normaliza as dimensões. <b>Floco de neve</b>, sim.', 'Estrela tem <b>menos junções</b>.', '<b>Granularidade</b>: venda por dia é mais detalhada do que por mês.'] },
     { t: '🎲 Operações OLAP', ini: 'imagine um cubo com produto, lugar e tempo. As operações são formas de girar, cortar e aproximar esse cubo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Operação</th><th>O que faz</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Drill down</b></td><td><b>Mais</b> detalhe</td><td>De ano para mês</td></tr>
-      <tr><td><b>Roll up</b> ou drill up</td><td><b>Menos</b> detalhe</td><td>De cidade para Estado</td></tr>
-      <tr><td><b>Slice</b></td><td>Fixa <b>um valor</b> de uma dimensão</td><td>Só 2026</td></tr>
-      <tr><td><b>Dice</b></td><td>Filtra <b>várias</b> dimensões</td><td>2025 e 2026, em duas lojas</td></tr>
-      <tr><td><b>Pivot</b></td><td><b>Gira</b> os eixos</td><td>Troca linha por coluna</td></tr></tbody></table></div>
-      <p><b>Onde ficam os dados?</b></p>
-      <ul><li><b>ROLAP:</b> em banco <b>relacional</b>.</li><li><b>MOLAP:</b> em <b>cubos</b> multidimensionais, com resumos prontos.</li><li><b>HOLAP:</b> <b>mistura</b> os dois.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Operação</th><th>O que faz</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Drill down</b></td><td><b>Mais</b> detalhe</td><td>De ano para mês</td></tr><tr><td><b>Roll up</b> ou drill up</td><td><b>Menos</b> detalhe</td><td>De cidade para Estado</td></tr><tr><td><b>Slice</b></td><td>Fixa <b>um valor</b> de uma dimensão</td><td>Só 2026</td></tr><tr><td><b>Dice</b></td><td>Filtra <b>várias</b> dimensões</td><td>2025 e 2026, em duas lojas</td></tr><tr><td><b>Pivot</b></td><td><b>Gira</b> os eixos</td><td>Troca linha por coluna</td></tr></tbody></table></div>
+      <h4>Onde ficam os dados?</h4>
+      <div class="ce-cp"><div><b>ROLAP</b>Em banco <b>relacional</b></div><div><b>MOLAP</b>Em <b>cubos</b> multidimensionais, com resumos prontos</div><div><b>HOLAP</b><b>Mistura</b> os dois</div></div>`,
+      av: ['<b>Drill down</b> desce: mais detalhe. <b>Roll up</b> sobe: menos detalhe.', '<b>Slice</b> fixa um valor. <b>Dice</b> filtra várias dimensões.', '<b>Pivot</b> só gira: não muda o detalhe.'] }
   ],
   bizus: ['OLTP opera; OLAP analisa.', 'Inmon desce; Kimball sobe.', 'No ETL, arruma antes de guardar.', 'Fato mede; dimensão descreve.', 'Down detalha; up resume.'],
   jogos: [

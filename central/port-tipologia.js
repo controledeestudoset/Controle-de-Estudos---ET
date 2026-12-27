@@ -2,55 +2,29 @@
 centralAdd({
   id: 'port-tipologia', revisado: '2026-12-27',
   fontes: 'Tipos de texto, funções da linguagem, discursos e variação linguística em resumo nosso, conferidos em material de estudo; textos e frases próprios',
+  novo: 1,
   resumo: [
     { t: '📝 Os tipos de texto', ini: 'contar uma história é diferente de ensinar uma receita. Cada tipo de texto tem um objetivo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Objetivo</th><th>Marca</th></tr></thead><tbody>
-      <tr><td><b>Narração</b></td><td>Contar <b>fatos</b></td><td>Verbos de ação, tempo que passa</td></tr>
-      <tr><td><b>Descrição</b></td><td>Mostrar <b>como é</b></td><td>Adjetivos, cena parada</td></tr>
-      <tr><td><b>Exposição</b></td><td><b>Informar</b></td><td>Sem defender opinião</td></tr>
-      <tr><td><b>Argu&shy;mentação</b></td><td><b>Convencer</b></td><td>Tese e razões</td></tr>
-      <tr><td><b>Injunção</b></td><td><b>Orientar</b> o que fazer</td><td>Imperativo ou infinitivo</td></tr></tbody></table></div>
-      <p><b>Um texto pode misturar tipos.</b> A prova pergunta o que <b>predomina</b>.</p>
-      <p><b>Dica:</b> pergunte “<b>para que</b> este texto foi escrito?”.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Objetivo</th><th>Marca</th></tr></thead><tbody><tr><td><b>Narração</b></td><td>Contar <b>fatos</b></td><td>Verbos de ação, tempo que passa</td></tr><tr><td><b>Descrição</b></td><td>Mostrar <b>como é</b></td><td>Adjetivos, cena parada</td></tr><tr><td><b>Exposição</b></td><td><b>Informar</b></td><td>Sem defender opinião</td></tr><tr><td><b>Argu&shy;mentação</b></td><td><b>Convencer</b></td><td>Tese e razões</td></tr><tr><td><b>Injunção</b></td><td><b>Orientar</b> o que fazer</td><td>Imperativo ou infinitivo</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vd"><b>Dica</b>Pergunte “<b>para que</b> este texto foi escrito?”.</div>`,
+      av: ['Um texto pode <b>misturar</b> tipos: a prova pergunta o que <b>predomina</b>.', '<b>Exposição</b> informa. <b>Argumentação</b> defende opinião.', 'Narração tem <b>tempo que passa</b>. Descrição é <b>cena parada</b>.'] },
     { t: '📬 Tipo × gênero', ini: 'o tipo é a forma de escrever. O gênero é o texto que circula na vida, como o bilhete e a notícia.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Tipo</th><th>Gênero</th></tr></thead><tbody>
-      <tr><td><b>Quantos</b></td><td><b>Poucos</b></td><td><b>Muitos</b>, e surgem novos</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Narração</td><td>Conto, fábula, piada</td></tr></tbody></table></div>
-      <p><b>Gêneros e o tipo que costuma predominar:</b></p>
-      <ul><li><b>Receita, manual, bula, lei:</b> injunção.</li><li><b>Conto, romance, fábula:</b> narração.</li><li><b>Editorial, artigo de opinião:</b> argumentação.</li><li><b>Verbete, texto didático:</b> exposição.</li></ul>
-      <p><b>Crônica:</b> parte de um <b>fato do dia a dia</b> e traz a visão do autor.</p>
-      <p><b>Editorial × artigo de opinião:</b> o editorial traz a opinião do <b>jornal</b>; o artigo, a de <b>quem assina</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Tipo</b><small>Narração</small><b>Poucos</b></div><div class="ce-am"><b>Gênero</b><small>Conto, fábula, piada</small><b>Muitos</b>, e surgem novos</div></div>
+      <h4>Tipo que costuma predominar</h4>
+      <div class="ce-cp"><div><b>Receita, manual, bula, lei</b><b>Injunção</b></div><div><b>Conto, romance, fábula</b><b>Narração</b></div><div><b>Editorial, artigo de opinião</b><b>Argumentação</b></div><div><b>Verbete, texto didático</b><b>Exposição</b></div></div>`,
+      av: ['<b>Editorial</b> traz a opinião do <b>jornal</b>. <b>Artigo</b>, a de quem <b>assina</b>.', '<b>Crônica</b> parte de um fato do dia a dia e traz a visão do autor.', '“Carta” e “bula” são <b>gêneros</b>, e não tipos.'] },
     { t: '📡 Funções da linguagem', ini: 'quando alguém fala, o foco pode estar em quem fala, em quem ouve, no assunto ou na própria forma.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Função</th><th>Foco</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Emotiva</b></td><td>Quem <b>fala</b></td><td>Estou tão feliz!</td></tr>
-      <tr><td><b>Apelativa</b></td><td>Quem <b>ouve</b></td><td>Compre já!</td></tr>
-      <tr><td><b>Referencial</b></td><td>O <b>assunto</b></td><td>Choveu 20 mm ontem.</td></tr>
-      <tr><td><b>Fática</b></td><td>O <b>canal</b></td><td>Alô? Está ouvindo?</td></tr>
-      <tr><td><b>Metalin&shy;guística</b></td><td>A <b>língua</b></td><td>“Casa” é substantivo.</td></tr>
-      <tr><td><b>Poética</b></td><td>A <b>forma</b></td><td>Versos, rimas, jogo de palavras</td></tr></tbody></table></div>
-      <p>A apelativa também se chama <b>conativa</b>. A referencial também se chama <b>denotativa</b> ou informativa.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Função</th><th>Foco</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Emotiva</b></td><td>Quem <b>fala</b></td><td>Estou tão feliz!</td></tr><tr><td><b>Apelativa</b></td><td>Quem <b>ouve</b></td><td>Compre já!</td></tr><tr><td><b>Referencial</b></td><td>O <b>assunto</b></td><td>Choveu 20 mm ontem.</td></tr><tr><td><b>Fática</b></td><td>O <b>canal</b></td><td>Alô? Está ouvindo?</td></tr><tr><td><b>Metalin&shy;guística</b></td><td>A <b>língua</b></td><td>“Casa” é substantivo.</td></tr><tr><td><b>Poética</b></td><td>A <b>forma</b></td><td>Versos, rimas, jogo de palavras</td></tr></tbody></table></div>`,
+      av: ['A apelativa também se chama <b>conativa</b>.', 'A referencial também se chama <b>denotativa</b> ou informativa.', 'Foco em <b>quem fala</b> é emotiva. Em <b>quem ouve</b>, apelativa.'] },
     { t: '💬 Discurso direto e indireto', ini: 'você pode repetir a fala de alguém como ela foi, ou contar com as suas palavras.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Discurso</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Direto</b></td><td>Ana disse: — <b>Estou</b> cansada.</td></tr>
-      <tr><td><b>Indireto</b></td><td>Ana disse <b>que estava</b> cansada.</td></tr>
-      <tr><td><b>Indireto livre</b></td><td>Ana parou na porta. <b>Que dia cansativo!</b></td></tr></tbody></table></div>
-      <p><b>No indireto livre,</b> a fala se mistura à do narrador, <b>sem aviso</b>.</p>
-      <p><b>Do direto para o indireto, muda:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Direto</th><th>Indireto</th></tr></thead><tbody>
-      <tr><td>Presente: <b>estou</b></td><td><b>estava</b></td></tr>
-      <tr><td>Passado: <b>fiz</b></td><td><b>fizera</b> ou tinha feito</td></tr>
-      <tr><td>Futuro: <b>irei</b></td><td><b>iria</b></td></tr>
-      <tr><td>Ordem: <b>saia</b></td><td>que <b>saísse</b></td></tr>
-      <tr><td>hoje, amanhã, aqui</td><td>naquele dia, no dia seguinte, ali</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Direto</b>Ana disse: — <b>Estou</b> cansada.</div><div class="ce-vd"><b>Indireto</b>Ana disse <b>que estava</b> cansada.</div><div class="ce-am"><b>Indireto livre</b>Ana parou na porta. <b>Que dia cansativo!</b></div></div>
+      <h4>Do direto para o indireto, muda</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Direto</th><th>Indireto</th></tr></thead><tbody><tr><td>Presente: <b>estou</b></td><td><b>estava</b></td></tr><tr><td>Passado: <b>fiz</b></td><td><b>fizera</b> ou tinha feito</td></tr><tr><td>Futuro: <b>irei</b></td><td><b>iria</b></td></tr><tr><td>Ordem: <b>saia</b></td><td>que <b>saísse</b></td></tr><tr><td>hoje, amanhã, aqui</td><td>naquele dia, no dia seguinte, ali</td></tr></tbody></table></div>`,
+      av: ['No indireto <b>livre</b>, a fala se mistura à do narrador, <b>sem aviso</b>.', '<b>Passado</b> no direto vira passado anterior: “fiz” → <b>fizera</b>.', 'Mudam também <b>hoje, amanhã, aqui</b>.'] },
     { t: '🗺️ Variação linguística', ini: 'ninguém fala igual em todo lugar. A língua muda com a região, a idade e a situação.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Variação</th><th>Muda com</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Regional</b></td><td>O <b>lugar</b></td><td>aipim, macaxeira</td></tr>
-      <tr><td><b>Histórica</b></td><td>O <b>tempo</b></td><td>vossa mercê, você</td></tr>
-      <tr><td><b>Social</b></td><td>O <b>grupo</b></td><td>gíria de surfista</td></tr>
-      <tr><td><b>Situacional</b></td><td>A <b>ocasião</b></td><td>conversa e entrevista</td></tr></tbody></table></div>
-      <p><b>Nenhuma variedade é errada em si.</b> A norma-padrão é a pedida em <b>situações formais</b>, como a redação oficial.</p>
-      <p><b>Preconceito linguístico:</b> julgar alguém <b>inferior</b> pelo jeito de falar.</p>
-      <p><b>Marcas de informalidade:</b> “a gente”, “pra”, “tá”, gírias e “me empresta” no começo da frase.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Regional</b><small>aipim, macaxeira</small>O <b>lugar</b></div><div class="ce-am"><b>Histórica</b><small>vossa mercê, você</small>O <b>tempo</b></div><div class="ce-vd"><b>Social</b><small>gíria de surfista</small>O <b>grupo</b></div><div><b>Situacional</b><small>conversa e entrevista</small>A <b>ocasião</b></div></div>
+      <p><b>Marcas de informalidade:</b> “a gente”, “pra”, “tá”, gírias e “me empresta” no começo da frase.</p>`,
+      av: ['<b>Nenhuma variedade é errada em si.</b>', 'A norma-padrão é a pedida em <b>situações formais</b>, como a redação oficial.', '<b>Preconceito linguístico</b>: julgar alguém inferior pelo jeito de falar.'] }
   ],
   bizus: ['Pergunte: para que o texto foi escrito?', 'Tipos são poucos; gêneros são muitos.', 'Emotiva, eu; apelativa, você; fática, alô.', 'No indireto, o presente vira passado.', 'Lugar, tempo, grupo ou ocasião.'],
   jogos: [

@@ -10,45 +10,39 @@ const T = 'https://portal.stf.jus.br/jurisprudenciaRepercussao/tema.asp?num=1348
 centralAdd({
   id: 'trib-municipios', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 156 e 182, CTN, arts. 32 a 42, e LC 116/2003, conferidos no Planalto; Súmulas 397 e 626 do STJ, Súmula Vinculante 31 e Temas 1.348 e 1.455 do STF, conferidos nos portais; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏠 IPTU: onde incide', ini: 'é o imposto sobre o imóvel da cidade.', h: `
       <p><b>Alcança</b> a propriedade, o domínio útil ou a <b>posse</b> de imóvel na <b>zona urbana</b>.</p>
-      <p><b>Zona urbana</b> é a que a lei <b>municipal</b> define. Ela precisa de pelo menos <b>dois</b> melhoramentos, como calçamento, água, esgoto, iluminação, e escola ou posto a até 3 km.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Regra</th></tr></thead><tbody>
-      <tr><td>Área <b>urbani&shy;zável</b> pela lei local</td><td>IPTU, <b>sem</b> exigir melhora&shy;mentos</td></tr>
-      <tr><td><b>Uso rural</b> provado</td><td><b>ITR</b></td></tr>
-      <tr><td><b>Templo</b> em imóvel alugado</td><td><b>Não</b> incide</td></tr></tbody></table></div>
-      <p><b>Base:</b> o <b>valor venal</b>. Os móveis dentro da casa não contam.</p>
-      <p><b>O envio do carnê</b> já notifica o contribuinte.</p>` },
+      <div class="ce-cx ce-az"><b>Zona urbana</b>É a que a lei <b>municipal</b> define. Precisa de pelo menos <b>dois</b> melhoramentos, como calçamento, água, esgoto, iluminação, e escola ou posto a até 3 km.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Regra</th></tr></thead><tbody><tr><td>Área <b>urbani&shy;zável</b> pela lei local</td><td>IPTU, <b>sem</b> exigir melhora&shy;mentos</td></tr><tr><td><b>Uso rural</b> provado</td><td><b>ITR</b></td></tr><tr><td><b>Templo</b> em imóvel alugado</td><td><b>Não</b> incide</td></tr></tbody></table></div>
+      <p><b>Base:</b> o <b>valor venal</b>. Os móveis dentro da casa não contam.</p>`,
+      av: ['Área <b>urbanizável</b> pela lei local paga IPTU <b>sem</b> os melhoramentos.', 'Bastam <b>dois</b> melhoramentos, e não todos.', 'O <b>envio do carnê</b> já notifica o contribuinte.'] },
     { t: '📈 IPTU: alíquotas', ini: 'há dois tipos de aumento, com motivos diferentes.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Para quê</th></tr></thead><tbody>
-      <tr><td>Pelo <b>valor</b> do imóvel</td><td>Quem tem mais paga mais</td></tr>
-      <tr><td><b>No tempo</b></td><td>Forçar o uso do terreno <b>parado</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Progressividade pelo valor</b>Quem tem mais paga mais</div><div class="ce-am"><b>Progressividade no tempo</b>Forçar o uso do terreno <b>parado</b></div></div>
       <p><b>A alíquota também pode mudar</b> conforme a <b>localização</b> e o <b>uso</b>.</p>
-      <p><b>Não pode mudar pela área.</b> Em 2026, o STF decidiu que o tamanho do imóvel não serve de critério (Tema 1.455).</p>
-      <p><b>A ordem da sanção:</b> primeiro, obrigar a dividir ou construir. Depois, IPTU que <b>sobe no tempo</b>. Por fim, <b>desapropriar</b>.</p>
-      <p><b>Atualizar o valor venal:</b> o Executivo pode, com critérios de <b>lei municipal</b>.</p>` },
+      <h4>A ordem da sanção ao terreno parado</h4>
+      <div class="ce-pa"><div>Obrigar a dividir ou construir</div><div>IPTU que <b>sobe no tempo</b></div><div><b>Desapropriar</b></div></div>
+      <div class="ce-cx ce-vm"><b>🆕 Não pode mudar pela área</b>Em 2026, o STF decidiu que o tamanho do imóvel não serve de critério (Tema 1.455).</div>`,
+      av: ['<b>Localização</b> e <b>uso</b>, sim. <b>Tamanho</b>, não.', 'O IPTU no tempo vem <b>depois</b> da ordem para dividir ou construir.', 'O Executivo pode atualizar o valor venal, mas com critérios de <b>lei municipal</b>.'] },
     { t: '🔑 ITBI', ini: 'é o imposto de quem compra imóvel.', h: `
-      <p><b>Exige três pontos:</b> entre <b>vivos</b>, por ato <b>oneroso</b> e sobre <b>imóvel</b>. Doação e herança pagam ITCMD.</p>
-      <p><b>Fica fora</b> o direito real de <b>garantia</b>, como a hipoteca.</p>
-      <p><b>Base:</b> valor à vista, em condições normais de <b>mercado</b>. O dono pode contestar a estimativa.</p>
-      <p><b>Imóvel usado para formar o capital da empresa:</b> é <b>imune</b>, até o valor do capital.</p>
-      <p><b>Novidade de outubro de 2026:</b> para o STF, essa imunidade vale <b>mesmo</b> se a empresa vende ou aluga imóveis, salvo fraude (Tema 1.348). O CTN ainda traz a restrição antiga.</p>
-      <p><b>Em fusão ou cisão</b>, o texto constitucional ainda nega a imunidade a quem atua, principalmente, com imóveis.</p>` },
+      <h4>Exige três pontos</h4>
+      <div class="ce-pa"><div>Entre <b>vivos</b></div><div>Por ato <b>oneroso</b></div><div>Sobre <b>imóvel</b></div></div>
+      <div class="ce-cp"><div><b>Fica fora</b>O direito real de <b>garantia</b>, como a hipoteca</div><div><b>Base</b>Valor à vista, em condições normais de <b>mercado</b></div></div>
+      <div class="ce-cx ce-vd"><b>Imóvel usado para formar o capital da empresa</b>É <b>imune</b>, até o valor do capital.</div>
+      <div class="ce-cx ce-am"><b>🆕 Outubro de 2026</b>Para o STF, essa imunidade vale <b>mesmo</b> se a empresa vende ou aluga imóveis, salvo fraude (Tema 1.348). O CTN ainda traz a restrição antiga.</div>`,
+      av: ['Doação e herança pagam <b>ITCMD</b>, e não ITBI.', 'A imunidade vai só <b>até o valor do capital</b>.', 'Em <b>fusão ou cisão</b>, o texto constitucional ainda nega a imunidade a quem atua, principalmente, com imóveis.'] },
     { t: '🛠️ ISS: o que paga', ini: 'alcança os serviços da lista da lei complementar.', h: `
       <p><b>Incide</b> mesmo que o serviço <b>não</b> seja a atividade principal de quem o presta. O nome dado a ele não importa.</p>
-      <p><b>Não incide sobre:</b></p>
-      <ul><li><b>emprego</b>: o trabalho do empregado;</li><li><b>exportação</b> de serviço;</li><li><b>aluguel de bem móvel</b> (Súmula Vinculante 31).</li></ul>
-      <p><b>Cuidado com a exportação:</b> se o <b>resultado</b> ocorre no Brasil, há ISS, mesmo que um estrangeiro pague.</p>
-      <p><b>Serviço com peça ou material?</b> Se está na lista, paga <b>só ISS</b>, salvo quando a própria lista ressalva o ICMS.</p>` },
+      <div class="ce-cx ce-vm"><b>Não incide sobre</b><ul><li><b>Emprego</b>: o trabalho do empregado</li><li><b>Exportação</b> de serviço</li><li><b>Aluguel de bem móvel</b> (Súmula Vinculante 31)</li></ul></div>
+      <p><b>Serviço com peça ou material?</b> Se está na lista, paga <b>só ISS</b>, salvo quando a própria lista ressalva o ICMS.</p>`,
+      av: ['Se o <b>resultado</b> ocorre no Brasil, há ISS, mesmo que um estrangeiro pague.', 'Alugar <b>máquina</b> não paga ISS.', 'Serviço <b>secundário</b> da empresa também paga.'] },
     { t: '📍 ISS: onde e quanto', ini: 'em regra, paga-se onde está quem presta o serviço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Município</th></tr></thead><tbody>
-      <tr><td><b>Regra</b></td><td>Do estabele&shy;cimento <b>prestador</b></td></tr>
-      <tr><td><b>Obra</b> e limpeza de vias</td><td>Da <b>execução</b></td></tr>
-      <tr><td>Serviço vindo do <b>exterior</b></td><td>De quem <b>recebe</b></td></tr></tbody></table></div>
-      <p><b>Alíquota:</b> mínima de <b>2%</b> e máxima de <b>5%</b>. Benefício que leve a carga a menos de 2% é proibido, salvo exceções como a construção civil.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Município</th></tr></thead><tbody><tr><td><b>Regra</b></td><td>Do estabele&shy;cimento <b>prestador</b></td></tr><tr><td><b>Obra</b> e limpeza de vias</td><td>Da <b>execução</b></td></tr><tr><td>Serviço vindo do <b>exterior</b></td><td>De quem <b>recebe</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Alíquota mínima</b><b>2%</b></div><div class="ce-vm"><b>Alíquota máxima</b><b>5%</b></div></div>
       <p><b>Base:</b> o <b>preço</b> do serviço.</p>
-      <p><b>Fim do ISS:</b> as alíquotas caem aos poucos de <b>2029 a 2032</b>, por causa do IBS.</p>` }
+      <div class="ce-cx ce-am"><b>🆕 Fim do ISS</b>As alíquotas caem aos poucos de <b>2029 a 2032</b>, por causa do IBS.</div>`,
+      av: ['A regra é o lugar do <b>prestador</b>, e não o do cliente.', '<b>Obra</b> e limpeza de vias: lugar da <b>execução</b>.', 'Benefício que leve a carga a menos de <b>2%</b> é proibido, salvo exceções como a construção civil.'] }
   ],
   bizus: ['Zona urbana: lei municipal e dois melhoramentos.', 'Valor pode, local e uso podem; tamanho não.', 'Vivos, oneroso e imóvel: ITBI.', 'Locar coisa móvel não é serviço.', 'ISS: piso de 2, teto de 5.'],
   jogos: [

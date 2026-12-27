@@ -2,55 +2,35 @@
 centralAdd({
   id: 'ti-sql', revisado: '2026-12-27',
   fontes: 'Comandos e cláusulas do SQL em resumo nosso, conferidos em material de estudo; tabelas, consultas e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🧱 Grupos de comandos', ini: 'SQL é a linguagem usada para conversar com o banco de dados: criar tabelas, gravar e consultar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Serve para</th><th>Comandos</th></tr></thead><tbody>
-      <tr><td><b>DDL</b></td><td>A <b>estrutura</b></td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr>
-      <tr><td><b>DML</b></td><td>Os <b>dados</b></td><td>INSERT, UPDATE, DELETE</td></tr>
-      <tr><td><b>DCL</b></td><td>As <b>permissões</b></td><td>GRANT, REVOKE</td></tr>
-      <tr><td><b>TCL</b></td><td>As <b>transações</b></td><td>COMMIT, ROLLBACK</td></tr></tbody></table></div>
-      <p><b>E o SELECT?</b> Muitas questões o põem na <b>DML</b>. Outras usam um grupo próprio, a <b>DQL</b>. Veja o que o enunciado adota.</p>
-      <p><b>Três jeitos de apagar:</b></p>
-      <ul><li><b>DELETE:</b> apaga <b>linhas</b>; aceita condição.</li><li><b>TRUNCATE:</b> apaga <b>todas as linhas</b>; a tabela continua.</li><li><b>DROP:</b> apaga a <b>própria tabela</b>.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Serve para</th><th>Comandos</th></tr></thead><tbody><tr><td><b>DDL</b></td><td>A <b>estrutura</b></td><td>CREATE, ALTER, DROP, TRUNCATE</td></tr><tr><td><b>DML</b></td><td>Os <b>dados</b></td><td>INSERT, UPDATE, DELETE</td></tr><tr><td><b>DCL</b></td><td>As <b>permissões</b></td><td>GRANT, REVOKE</td></tr><tr><td><b>TCL</b></td><td>As <b>transações</b></td><td>COMMIT, ROLLBACK</td></tr></tbody></table></div>
+      <h4>Três jeitos de apagar</h4>
+      <div class="ce-cp"><div class="ce-az"><b>DELETE</b>Apaga <b>linhas</b>; aceita condição</div><div class="ce-am"><b>TRUNCATE</b>Apaga <b>todas as linhas</b>; a tabela continua</div><div class="ce-vm"><b>DROP</b>Apaga a <b>própria tabela</b></div></div>`,
+      av: ['O <b>SELECT</b>: muitas questões o põem na <b>DML</b>. Outras usam a <b>DQL</b>. Veja o que o enunciado adota.', '<b>TRUNCATE</b> é <b>DDL</b>, embora apague dados.', '<b>GRANT</b> dá permissão: é DCL.'] },
     { t: '🔍 Consultar e filtrar', ini: 'a consulta diz três coisas: o que mostrar, de qual tabela e com qual filtro.', h: `
       <p><b>SELECT</b> colunas <b>FROM</b> tabela <b>WHERE</b> condição <b>ORDER BY</b> coluna.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Recurso</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>DISTINCT</b></td><td>Tira linhas <b>repetidas</b> do resultado</td></tr>
-      <tr><td><b>BETWEEN 5 AND 9</b></td><td>De 5 a 9, <b>com as pontas</b></td></tr>
-      <tr><td><b>IN (2, 4)</b></td><td>Igual a 2 <b>ou</b> a 4</td></tr>
-      <tr><td><b>LIKE</b></td><td>Compara com um <b>modelo de texto</b></td></tr>
-      <tr><td><b>ORDER BY</b></td><td>Ordena; o padrão é <b>crescente</b> (ASC)</td></tr></tbody></table></div>
-      <p><b>No LIKE:</b> <b>%</b> vale por <b>qualquer quantidade</b> de caracteres, até nenhum. <b>_</b> vale por <b>um só</b>.</p>
-      <p><b>Cuidado:</b> UPDATE ou DELETE <b>sem WHERE</b> atinge <b>todas</b> as linhas.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Recurso</th><th>O que faz</th></tr></thead><tbody><tr><td><b>DISTINCT</b></td><td>Tira linhas <b>repetidas</b> do resultado</td></tr><tr><td><b>BETWEEN 5 AND 9</b></td><td>De 5 a 9, <b>com as pontas</b></td></tr><tr><td><b>IN (2, 4)</b></td><td>Igual a 2 <b>ou</b> a 4</td></tr><tr><td><b>LIKE</b></td><td>Compara com um <b>modelo de texto</b></td></tr><tr><td><b>ORDER BY</b></td><td>Ordena; o padrão é <b>crescente</b> (ASC)</td></tr></tbody></table></div>
+      <h4>No LIKE</h4>
+      <div class="ce-cp"><div class="ce-az"><b>%</b><b>Qualquer quantidade</b> de caracteres, até nenhum</div><div class="ce-am"><b>_</b><b>Um só</b> caractere</div></div>`,
+      av: ['UPDATE ou DELETE <b>sem WHERE</b> atinge <b>todas</b> as linhas.', '<b>BETWEEN</b> inclui as duas pontas.', 'Sem indicar, o ORDER BY é <b>crescente</b> (ASC).'] },
     { t: '🧮 Contar, somar e agrupar', ini: 'às vezes não interessa cada linha, e sim o total. Por exemplo, quanto cada cidade vendeu.', h: `
       <p><b>Funções:</b> COUNT (conta), SUM (soma), AVG (média), MIN (menor) e MAX (maior).</p>
-      <ul><li><b>COUNT(*)</b> conta <b>todas as linhas</b>.</li><li><b>COUNT(coluna)</b> deixa de fora os valores <b>nulos</b>.</li><li>SUM e AVG também <b>ignoram</b> nulos.</li></ul>
+      <div class="ce-cp"><div class="ce-az"><b>COUNT(*)</b>Conta <b>todas as linhas</b></div><div class="ce-am"><b>COUNT(coluna)</b>Deixa de fora os valores <b>nulos</b></div></div>
       <p><b>GROUP BY:</b> forma os grupos. Sai <b>uma linha por grupo</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Filtro</th><th>Filtra</th><th>Quando</th></tr></thead><tbody>
-      <tr><td><b>WHERE</b></td><td>Linhas</td><td><b>Antes</b> de agrupar</td></tr>
-      <tr><td><b>HAVING</b></td><td>Grupos</td><td><b>Depois</b> de agrupar</td></tr></tbody></table></div>
-      <p><b>Ordem de escrita:</b> SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>WHERE</b><span>Filtra <b>linhas</b></span></div><div><b>GROUP BY</b><span>Agrupa</span></div><div class="ce-vd"><b>HAVING</b><span>Filtra <b>grupos</b></span></div></div>`,
+      av: ['<b>WHERE</b> é antes de agrupar. <b>HAVING</b>, depois.', 'SUM e AVG também <b>ignoram</b> nulos.', 'Ordem de escrita: SELECT, FROM, WHERE, GROUP BY, HAVING, ORDER BY.'] },
     { t: '🔗 Juntar tabelas', ini: 'os dados ficam em várias tabelas. A junção une as linhas que combinam, como cliente e pedido.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Junção</th><th>Traz</th></tr></thead><tbody>
-      <tr><td><b>INNER JOIN</b></td><td>Só o que <b>combina</b> nas duas</td></tr>
-      <tr><td><b>LEFT JOIN</b></td><td><b>Tudo da esquerda</b>, com ou sem par</td></tr>
-      <tr><td><b>RIGHT JOIN</b></td><td><b>Tudo da direita</b>, com ou sem par</td></tr>
-      <tr><td><b>FULL OUTER JOIN</b></td><td>Tudo <b>das duas</b></td></tr>
-      <tr><td><b>CROSS JOIN</b></td><td><b>Todas as combinações</b></td></tr></tbody></table></div>
-      <p><b>Sem par?</b> As colunas da outra tabela vêm com <b>NULL</b>.</p>
-      <p><b>Qual é a esquerda?</b> A tabela escrita <b>antes</b> do JOIN.</p>
-      <p><b>Exemplo:</b> 2 clientes. Ana tem 3 pedidos; Beto, nenhum. INNER traz <b>3</b> linhas. LEFT, a partir de clientes, traz <b>4</b>.</p>
-      <p><b>CROSS:</b> 4 linhas × 5 linhas = <b>20</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Junção</th><th>Traz</th></tr></thead><tbody><tr><td><b>INNER JOIN</b></td><td>Só o que <b>combina</b> nas duas</td></tr><tr><td><b>LEFT JOIN</b></td><td><b>Tudo da esquerda</b>, com ou sem par</td></tr><tr><td><b>RIGHT JOIN</b></td><td><b>Tudo da direita</b>, com ou sem par</td></tr><tr><td><b>FULL OUTER JOIN</b></td><td>Tudo <b>das duas</b></td></tr><tr><td><b>CROSS JOIN</b></td><td><b>Todas as combinações</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 2 clientes. Ana tem 3 pedidos; Beto, nenhum</b><ul><li>INNER traz <b>3</b> linhas</li><li>LEFT, a partir de clientes, traz <b>4</b></li></ul></div>
+      <div class="ce-cx ce-az"><b>🧮 CROSS</b>4 linhas × 5 linhas = <b>20</b>.</div>`,
+      av: ['Sem par, as colunas da outra tabela vêm com <b>NULL</b>.', 'A esquerda é a tabela escrita <b>antes</b> do JOIN.', 'Só o <b>INNER</b> joga fora quem não tem par.'] },
     { t: '🛡️ Nulo, restrições e visões', ini: 'nulo quer dizer “sem valor informado”. Não é zero nem texto vazio.', h: `
-      <p><b>Para achar nulos:</b> use <b>IS NULL</b>. Com <b>= NULL</b> não funciona, pois a comparação dá “desconhecido”.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Restrição</th><th>Garante</th></tr></thead><tbody>
-      <tr><td><b>PRIMARY KEY</b></td><td>Valor único <b>e</b> não nulo</td></tr>
-      <tr><td><b>FOREIGN KEY</b></td><td>Ligação com outra tabela</td></tr>
-      <tr><td><b>UNIQUE</b></td><td>Valor sem repetição</td></tr>
-      <tr><td><b>NOT NULL</b></td><td>Preenchimento obrigatório</td></tr>
-      <tr><td><b>CHECK</b></td><td>Uma <b>condição</b>, como valor > 0</td></tr>
-      <tr><td><b>DEFAULT</b></td><td>Valor <b>padrão</b>, se nada for informado</td></tr></tbody></table></div>
-      <p><b>Visão (VIEW):</b> consulta <b>salva com nome</b>. Em regra, não guarda os dados: busca nas tabelas quando é usada.</p>` }
+      <div class="ce-cx ce-vm"><b>Para achar nulos</b>Use <b>IS NULL</b>. Com <b>= NULL</b> não funciona, pois a comparação dá “desconhecido”.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Restrição</th><th>Garante</th></tr></thead><tbody><tr><td><b>PRIMARY KEY</b></td><td>Valor único <b>e</b> não nulo</td></tr><tr><td><b>FOREIGN KEY</b></td><td>Ligação com outra tabela</td></tr><tr><td><b>UNIQUE</b></td><td>Valor sem repetição</td></tr><tr><td><b>NOT NULL</b></td><td>Preenchimento obrigatório</td></tr><tr><td><b>CHECK</b></td><td>Uma <b>condição</b>, como valor > 0</td></tr><tr><td><b>DEFAULT</b></td><td>Valor <b>padrão</b>, se nada for informado</td></tr></tbody></table></div>
+      <div class="ce-cx"><b>Visão (VIEW)</b>Consulta <b>salva com nome</b>. Em regra, não guarda os dados: busca nas tabelas quando é usada.</div>`,
+      av: ['<b>PRIMARY KEY</b> é único <b>e</b> não nulo. <b>UNIQUE</b> garante só a não repetição.', 'Nulo <b>não é</b> zero nem texto vazio.', 'Restrição de <b>condição</b> é CHECK. Valor padrão é DEFAULT.'] }
   ],
   bizus: ['DDL na estrutura; DML nos dados.', 'Sem WHERE, vai em todas.', 'WHERE filtra linha; HAVING filtra grupo.', 'LEFT guarda tudo da esquerda.', 'Nulo se procura com IS NULL.'],
   jogos: [

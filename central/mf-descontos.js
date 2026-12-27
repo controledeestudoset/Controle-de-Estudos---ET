@@ -2,35 +2,28 @@
 centralAdd({
   id: 'mf-descontos', revisado: '2026-12-26',
   fontes: 'Fórmulas consagradas da matemática financeira; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🎟️ O que é desconto', ini: 'você tem um título que vale R$ 1.000 daqui a dois meses, mas quer o dinheiro hoje. O banco paga menos. A diferença é o desconto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Valor nominal (N)</b></td><td>O valor no <b>vencimento</b></td></tr>
-      <tr><td><b>Valor atual (A)</b></td><td>O que se recebe <b>hoje</b></td></tr>
-      <tr><td><b>Desconto (D)</b></td><td><b>N − A</b></td></tr></tbody></table></div>
-      <p><b>A pergunta-chave:</b> a taxa incide sobre qual valor?</p>
-      <ul><li>Sobre o <b>nominal</b>: desconto <b>comercial</b>, ou “por fora”.</li><li>Sobre o <b>atual</b>: desconto <b>racional</b>, ou “por dentro”.</li></ul>` },
+      <div class="ce-fx"><div class="ce-vd"><b>Valor atual (A)</b><span>O que se recebe <b>hoje</b></span></div><div class="ce-am"><b>Desconto (D)</b><span><b>N − A</b></span></div><div class="ce-az"><b>Valor nominal (N)</b><span>O valor no <b>vencimento</b></span></div></div>
+      <h4>A pergunta-chave: a taxa incide sobre qual valor?</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Sobre o nominal</b>Desconto <b>comercial</b>, ou “por fora”</div><div class="ce-vd"><b>Sobre o atual</b>Desconto <b>racional</b>, ou “por dentro”</div></div>`,
+      av: ['<b>Comercial</b> é por <b>fora</b> e usa o nominal.', '<b>Racional</b> é por <b>dentro</b> e usa o atual.', 'Desconto é a <b>diferença</b>, e não o que se recebe.'] },
     { t: '🏦 Comercial simples (por fora)', ini: 'é o mais usado pelos bancos. Aplica-se a taxa sobre o valor escrito no título.', h: `
-      <p><b>D = N × taxa × prazo</b></p><p><b>A = N × (1 − taxa × prazo)</b></p>
-      <p><b>Exemplo:</b> N = R$ 10.000, 2% ao mês, 3 meses. D = 10.000 × 0,06 = <b>600</b>. A = <b>9.400</b>.</p>
-      <p><b>Limite:</b> se taxa × prazo chegar a 100%, o valor atual é <b>zero</b>. Por isso, ele só serve para <b>prazo curto</b>.</p>
-      <p><b>Desconto bancário:</b> é o comercial <b>mais as tarifas</b>, em geral cobradas sobre o valor nominal.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 D = N × taxa × prazo · A = N × (1 − taxa × prazo)</b>N = R$ 10.000, 2% ao mês, 3 meses. D = 10.000 × 0,06 = <b>600</b>. A = <b>9.400</b>.</div>
+      <div class="ce-cx"><b>Desconto bancário</b>É o comercial <b>mais as tarifas</b>, em geral cobradas sobre o valor nominal.</div>`,
+      av: ['Se taxa × prazo chegar a <b>100%</b>, o valor atual é <b>zero</b>.', 'Por isso, ele só serve para <b>prazo curto</b>.', 'A tarifa bancária, em geral, também é sobre o <b>nominal</b>.'] },
     { t: '🧠 Racional simples (por dentro)', ini: 'pergunta: quanto eu aplicaria hoje, a juros simples, para chegar ao valor do título?', h: `
-      <p><b>A = N ÷ (1 + taxa × prazo)</b></p><p><b>D = A × taxa × prazo</b></p>
-      <p><b>Exemplo:</b> N = R$ 11.200, 3% ao mês, 4 meses. A = 11.200 ÷ 1,12 = <b>10.000</b>. D = <b>1.200</b>.</p>
-      <p>É o mesmo que <b>juros simples</b> sobre o valor atual.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 A = N ÷ (1 + taxa × prazo) · D = A × taxa × prazo</b>N = R$ 11.200, 3% ao mês, 4 meses. A = 11.200 ÷ 1,12 = <b>10.000</b>. D = <b>1.200</b>.</div>`,
+      av: ['É o mesmo que <b>juros simples</b> sobre o valor atual.', 'Aqui se <b>divide</b>. No comercial, se multiplica por (1 − taxa × prazo).', 'Ache primeiro o <b>A</b>, e só depois o D.'] },
     { t: '⚖️ Comparação e taxa efetiva', ini: 'na mesma taxa, o banco ganha mais no comercial. A taxa que você paga de verdade é maior que a anunciada.', h: `
-      <p>Com a mesma taxa e o mesmo prazo:</p>
-      <ul><li>desconto <b>comercial > racional</b>;</li><li><b>D comercial = D racional × (1 + taxa × prazo)</b>.</li></ul>
-      <p><b>Taxa efetiva do comercial simples, no período:</b> desconto ÷ <b>valor recebido</b>.</p>
-      <p><b>Exemplo:</b> título de R$ 100, 5% ao mês, 4 meses. D = 20. Recebe 80. Efetiva: 20 ÷ 80 = <b>25%</b> no período, e não 20%.</p>
-      <p><b>Por mês, em juros simples:</b> taxa ÷ (1 − taxa × prazo) = 0,05 ÷ 0,80 = <b>6,25%</b>.</p>` },
+      <p>Com a mesma taxa e o mesmo prazo, desconto <b>comercial > racional</b>.</p>
+      <div class="ce-cx"><b>Relação entre eles</b>D comercial = D racional × (1 + taxa × prazo)</div>
+      <div class="ce-cx ce-az"><b>🧮 Taxa efetiva do comercial simples = desconto ÷ valor recebido</b>Título de R$ 100, 5% ao mês, 4 meses. D = 20. Recebe 80. Efetiva: 20 ÷ 80 = <b>25%</b> no período. Por mês, em juros simples: 0,05 ÷ 0,80 = <b>6,25%</b>.</div>`,
+      av: ['A efetiva é <b>maior</b> que a taxa do desconto: 25%, e não 20%.', 'Divide-se pelo que foi <b>recebido</b>, e não pelo nominal.', 'Por mês, em juros simples: taxa ÷ <b>(1 − taxa × prazo)</b>.'] },
     { t: '📈 Descontos compostos', ini: 'a ideia é a mesma, mas a taxa age mês a mês sobre o valor que sobrou.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Valor atual</th><th>N = 12.100, 10%, 2 meses</th></tr></thead><tbody>
-      <tr><td><b>Racional</b></td><td>N ÷ (1 + i)<sup>n</sup></td><td>12.100 ÷ 1,21 = <b>10.000</b></td></tr>
-      <tr><td><b>Comercial</b></td><td>N × (1 − i)<sup>n</sup></td><td>12.100 × 0,81 = <b>9.801</b></td></tr></tbody></table></div>
-      <p>O <b>racional composto</b> é o inverso dos <b>juros compostos</b>.</p>
-      <p>Também aqui, na mesma taxa, o <b>comercial</b> desconta mais.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Valor atual</th><th>N = 12.100, 10%, 2 meses</th></tr></thead><tbody><tr><td><b>Racional</b></td><td>N ÷ (1 + i)<sup>n</sup></td><td>12.100 ÷ 1,21 = <b>10.000</b></td></tr><tr><td><b>Comercial</b></td><td>N × (1 − i)<sup>n</sup></td><td>12.100 × 0,81 = <b>9.801</b></td></tr></tbody></table></div>`,
+      av: ['O racional composto é o inverso dos <b>juros compostos</b>.', 'O comercial <b>multiplica</b> por (1 − i). O racional <b>divide</b> por (1 + i).', 'Também aqui, na mesma taxa, o <b>comercial</b> desconta mais.'] }
   ],
   bizus: ['Nominal é no vencimento; atual é hoje.', 'Por fora: a taxa incide sobre o nominal.', 'Por dentro: a taxa incide sobre o atual.', 'Efetiva: desconto sobre o que você recebeu.', 'Racional divide; comercial multiplica.'],
   jogos: [

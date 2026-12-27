@@ -4,46 +4,39 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm';
 centralAdd({
   id: 'trib-legislacao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CTN, arts. 96 a 112, já com a LC 236/2026, e Decreto-Lei 4.657/1942, art. 1º, conferidos no Planalto; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📜 O que entra', ini: 'legislação tributária é mais do que lei. É todo o conjunto de regras sobre tributos.', h: `
-      <p><b>Entram quatro grupos:</b> leis, <b>tratados</b> internacionais, <b>decretos</b> e <b>normas complementares</b>.</p>
-      <p><b>Normas complementares</b> (não confunda com lei complementar):</p>
-      <ul><li><b>atos normativos</b> da administração, como portarias;</li><li><b>decisões</b> administrativas a que a lei dá eficácia normativa;</li><li><b>práticas reiteradas</b> da administração;</li><li><b>convênios</b> entre os entes.</li></ul>
-      <p><b>Seguiu uma delas e ela estava errada?</b> Paga o <b>tributo</b>, mas sem multa, sem juros de mora e sem correção da base.</p>
-      <p><b>Só a lei</b> cria, extingue e aumenta tributo e fixa penalidade. Atualizar a base pela <b>inflação</b> não é aumento.</p>
-      <p><b>Tratado</b>, pelo CTN, revoga ou modifica a lei tributária interna e é observado pela que vier depois.</p>` },
+      <div class="ce-cx ce-az"><b>Entram quatro grupos</b><ul><li>Leis</li><li><b>Tratados</b> internacionais</li><li><b>Decretos</b></li><li><b>Normas complementares</b></li></ul></div>
+      <h4>O que são normas complementares</h4>
+      <ul><li><b>Atos normativos</b> da administração, como portarias.</li><li><b>Decisões</b> administrativas a que a lei dá eficácia normativa.</li><li><b>Práticas reiteradas</b> da administração.</li><li><b>Convênios</b> entre os entes.</li></ul>
+      <p><b>Só a lei</b> cria, extingue e aumenta tributo e fixa penalidade.</p>
+      <p><b>Tratado</b>, pelo CTN, revoga ou modifica a lei tributária interna e é observado pela que vier depois.</p>`,
+      av: ['<b>Norma complementar</b> não é lei complementar.', 'Seguiu uma norma dessas e ela estava errada? Paga o <b>tributo</b>, sem multa, sem juros de mora e sem correção da base.', 'Atualizar a base pela <b>inflação</b> não é aumento.'] },
     { t: '📅 Vigência', ini: 'é a data em que a regra começa a valer. Primeiro, veja o que ela mesma diz.', h: `
-      <p><b>Se nada disser:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Norma</th><th>Começa</th></tr></thead><tbody>
-      <tr><td><b>Lei</b></td><td><b>45 dias</b> depois de publicada</td></tr>
-      <tr><td><b>Ato</b> adminis&shy;trativo</td><td>Na <b>publi&shy;cação</b></td></tr>
-      <tr><td><b>Decisão</b> normativa</td><td><b>30 dias</b> depois de publicada</td></tr>
-      <tr><td><b>Convênio</b></td><td>Na data <b>prevista nele</b></td></tr></tbody></table></div>
-      <p><b>Fora do território:</b> a regra de um Estado só vale em outro se houver <b>convênio</b> ou lei de <b>normas gerais</b> da União.</p>
-      <p><b>Cuidado:</b> vigência não é tudo. A cobrança ainda respeita a <b>anterioridade</b>.</p>` },
+      <p>Se a norma nada disser:</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Norma</th><th>Começa</th></tr></thead><tbody><tr><td><b>Lei</b></td><td><b>45 dias</b> depois de publicada</td></tr><tr><td><b>Ato</b> adminis&shy;trativo</td><td>Na <b>publi&shy;cação</b></td></tr><tr><td><b>Decisão</b> normativa</td><td><b>30 dias</b> depois de publicada</td></tr><tr><td><b>Convênio</b></td><td>Na data <b>prevista nele</b></td></tr></tbody></table></div>
+      <p><b>Fora do território:</b> a regra de um Estado só vale em outro se houver <b>convênio</b> ou lei de <b>normas gerais</b> da União.</p>`,
+      av: ['<b>Ato</b> administrativo vale na publicação. <b>Decisão</b> normativa, <b>30 dias</b> depois. É a troca mais cobrada.', 'Vigência não é tudo: a cobrança ainda respeita a <b>anterioridade</b>.', 'Para o <b>convênio</b>, vale a data prevista nele.'] },
     { t: '⏩ Aplicação no tempo', ini: 'a regra nova olha para a frente. Só em casos certos ela volta.', h: `
-      <p><b>Regra:</b> fatos geradores <b>futuros</b> e <b>pendentes</b>, isto é, que começaram e não terminaram.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Volta no tempo?</th><th>Condição</th></tr></thead><tbody>
-      <tr><td>Lei <b>interpre&shy;tativa</b></td><td>Sempre, mas <b>sem multa</b> pelo que ela explicou</td></tr>
-      <tr><td><b>Multa menor</b></td><td>Ato <b>ainda não</b> julgado em definitivo</td></tr>
-      <tr><td>Deixou de ser <b>infração</b></td><td>Ato <b>ainda não</b> julgado em definitivo</td></tr>
-      <tr><td><b>Alíquota</b> menor</td><td><b>Não volta</b></td></tr></tbody></table></div>
-      <p><b>Separe as duas contas:</b> o tributo segue a lei do <b>fato gerador</b>. A penalidade pode seguir a lei <b>mais leve</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Regra</b>Fatos geradores <b>futuros</b> e <b>pendentes</b>, isto é, que começaram e não terminaram.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Volta no tempo?</th><th>Condição</th></tr></thead><tbody><tr><td>Lei <b>interpre&shy;tativa</b></td><td>Sempre, mas <b>sem multa</b> pelo que ela explicou</td></tr><tr><td><b>Multa menor</b></td><td>Ato <b>ainda não</b> julgado em definitivo</td></tr><tr><td>Deixou de ser <b>infração</b></td><td>Ato <b>ainda não</b> julgado em definitivo</td></tr><tr><td><b>Alíquota</b> menor</td><td><b>Não volta</b></td></tr></tbody></table></div>
+      <h4>Separe as duas contas</h4>
+      <div class="ce-cp"><div><b>Tributo</b>Segue a lei do <b>fato gerador</b></div><div class="ce-am"><b>Penalidade</b>Pode seguir a lei <b>mais leve</b></div></div>`,
+      av: ['<b>Alíquota menor</b> não volta no tempo. <b>Multa menor</b>, sim.', 'A multa menor só alcança ato <b>não julgado</b> em definitivo.', 'Lei <b>interpretativa</b> volta no tempo, mas sem multa pelo que ela explicou.'] },
     { t: '🔍 Interpretação', ini: 'interpretar é achar o sentido de uma regra que existe.', h: `
-      <p><b>Ao pé da letra</b>, três casos:</p>
-      <ul><li><b>suspensão</b> ou <b>exclusão</b> do crédito;</li><li>concessão de <b>isenção</b>;</li><li>dispensa de obrigação <b>acessória</b>.</li></ul>
-      <p><b>Na dúvida, a favor do acusado:</b> só para <b>infrações</b> e <b>penalidades</b>. Não serve para o valor do tributo.</p>
-      <p><b>Conceitos de direito privado</b> usados pela Constituição para repartir competências: a lei tributária <b>não pode mudá-los</b>. Se pudesse, o ente aumentaria o próprio poder.</p>
-      <p><b>Novidade da LC 236/2026:</b> a <b>solução de consulta</b> só produz efeito para <b>quem consultou</b>. A interpretação dada vincula o <b>órgão</b> que a emitiu.</p>` },
+      <h4>Ao pé da letra, em três casos</h4>
+      <div class="ce-pa"><div><b>Suspensão</b> ou <b>exclusão</b> do crédito</div><div>Concessão de <b>isenção</b></div><div>Dispensa de obrigação <b>acessória</b></div></div>
+      <div class="ce-cx ce-am"><b>Na dúvida, a favor do acusado</b>Só para <b>infrações</b> e <b>penalidades</b>.</div>
+      <p><b>Conceitos de direito privado</b> usados pela Constituição para repartir competências: a lei tributária <b>não pode mudá-los</b>.</p>
+      <div class="ce-cx ce-az"><b>🆕 LC 236/2026</b>A <b>solução de consulta</b> só produz efeito para <b>quem consultou</b>. A interpretação dada vincula o <b>órgão</b> que a emitiu.</div>`,
+      av: ['“Na dúvida, a favor” não serve para o <b>valor do tributo</b>.', '<b>Isenção</b> se lê ao pé da letra: não se amplia.', 'A solução de consulta <b>não</b> beneficia quem não consultou.'] },
     { t: '🧵 Integração', ini: 'aqui falta a regra. A autoridade preenche o vazio, nesta ordem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ordem</th><th>Meio</th></tr></thead><tbody>
-      <tr><td><b>1º</b></td><td><b>Analogia</b></td></tr>
-      <tr><td><b>2º</b></td><td>Princípios gerais de direito <b>tributário</b></td></tr>
-      <tr><td><b>3º</b></td><td>Princípios gerais de direito <b>público</b></td></tr>
-      <tr><td><b>4º</b></td><td><b>Equidade</b></td></tr></tbody></table></div>
-      <p><b>Dois limites:</b></p>
-      <ul><li>a analogia <b>não cria</b> cobrança de tributo sem lei;</li><li>a equidade <b>não dispensa</b> tributo devido.</li></ul>
-      <p><b>Exemplo:</b> o fiscal acha injusto cobrar de uma família pobre. Mesmo assim, só a <b>lei</b> pode dispensar o imposto.</p>` }
+      <p>Quando falta regra, siga a ordem:</p>
+      <div class="ce-pa"><div><b>Analogia</b></div><div>Princípios gerais de direito <b>tributário</b></div><div>Princípios gerais de direito <b>público</b></div><div><b>Equidade</b></div></div>
+      <div class="ce-cp"><div class="ce-vm"><b>A analogia</b><b>Não cria</b> cobrança de tributo sem lei</div><div class="ce-vm"><b>A equidade</b><b>Não dispensa</b> tributo devido</div></div>
+      <p><b>Exemplo:</b> o fiscal acha injusto cobrar de uma família pobre. Mesmo assim, só a <b>lei</b> pode dispensar o imposto.</p>`,
+      av: ['A <b>analogia</b> é a primeira, e a <b>equidade</b>, a última.', 'Princípios de direito <b>tributário</b> vêm antes dos de direito <b>público</b>.', 'Os dois limites são trocados: analogia não <b>cria</b>; equidade não <b>dispensa</b>.'] }
   ],
   bizus: ['Seguiu a portaria errada? Paga só o tributo.', 'Ato, no dia; decisão, 30 dias; lei calada, 45.', 'Multa menor volta; alíquota menor, não.', 'Isenção se lê ao pé da letra.', 'A Tia Pública é Equilibrada: analogia, tributário, público, equidade.'],
   jogos: [

@@ -5,54 +5,38 @@ const F = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompil
 centralAdd({
   id: 'trib-tributos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CTN, arts. 3º a 5º, 16 e 77 a 82, e Constituição, arts. 145 a 149-A, conferidos no Planalto; Súmulas Vinculantes 19, 29 e 41 do STF, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🧩 O que é tributo', ini: 'é um pagamento obrigatório, criado por lei, que não é castigo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pedaço do conceito</th><th>Quer dizer</th></tr></thead><tbody>
-      <tr><td><b>Pecu&shy;niária</b></td><td>Em <b>dinheiro</b></td></tr>
-      <tr><td><b>Compul&shy;sória</b></td><td>Não depende da <b>vontade</b></td></tr>
-      <tr><td><b>Não é sanção</b> de ato ilícito</td><td><b>Multa</b> não é tributo</td></tr>
-      <tr><td><b>Instituída em lei</b></td><td>Contrato não cria</td></tr>
-      <tr><td><b>Cobrança vinculada</b></td><td>O fiscal <b>não escolhe</b> se cobra</td></tr></tbody></table></div>
-      <p><b>Renda de crime é tributada?</b> <b>Sim.</b> O tributo recai sobre o <b>ganho</b>, e não pune o crime.</p>
-      <p><b>Trabalho obrigatório</b>, como o de mesário, <b>não</b> é tributo: não é pago em dinheiro.</p>` },
+      <p>Os cinco pedaços do conceito:</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pedaço do conceito</th><th>Quer dizer</th></tr></thead><tbody><tr><td><b>Pecu&shy;niária</b></td><td>Em <b>dinheiro</b></td></tr><tr><td><b>Compul&shy;sória</b></td><td>Não depende da <b>vontade</b></td></tr><tr><td><b>Não é sanção</b> de ato ilícito</td><td><b>Multa</b> não é tributo</td></tr><tr><td><b>Instituída em lei</b></td><td>Contrato não cria</td></tr><tr><td><b>Cobrança vinculada</b></td><td>O fiscal <b>não escolhe</b> se cobra</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Renda de crime</b><b>É</b> tributada. O tributo recai sobre o <b>ganho</b>, e não pune o crime.</div><div class="ce-vm"><b>Trabalho obrigatório</b>O de mesário <b>não</b> é tributo: não é pago em dinheiro.</div></div>`,
+      av: ['<b>Multa</b> não é tributo: ela pune ato ilícito.', 'O tributo não pune, mas a <b>renda</b> de atividade ilícita paga imposto.', 'Cobrança <b>vinculada</b>: o fiscal não escolhe se cobra.'] },
     { t: '🖐️ As cinco espécies', ini: 'o CTN fala em três. O STF, com base na Constituição, aceita cinco.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Espécie</th><th>Marca</th></tr></thead><tbody>
-      <tr><td><b>Imposto</b></td><td><b>Não depende</b> de ação do Estado para o contri&shy;buinte</td></tr>
-      <tr><td><b>Taxa</b></td><td>Serviço ou <b>fiscali&shy;zação</b></td></tr>
-      <tr><td>Contribuição de <b>melhoria</b></td><td>Obra que <b>valoriza</b> o imóvel</td></tr>
-      <tr><td><b>Empréstimo</b> compulsório</td><td>O dinheiro <b>volta</b></td></tr>
-      <tr><td><b>Contri&shy;buições</b> especiais</td><td>Dinheiro para um <b>fim</b> certo</td></tr></tbody></table></div>
-      <p><b>O nome não importa.</b> Pelo CTN, o que define o tributo é o <b>fato gerador</b>.</p>
-      <p><b>Cuidado:</b> o CTN diz que a <b>destinação</b> do dinheiro também não importa. Isso <b>não</b> serve para separar empréstimos compulsórios e contribuições especiais.</p>
-      <p><b>Imposto:</b> em regra, a receita <b>não</b> pode ser vinculada a um gasto certo.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Espécie</th><th>Marca</th></tr></thead><tbody><tr><td><b>Imposto</b></td><td><b>Não depende</b> de ação do Estado para o contri&shy;buinte</td></tr><tr><td><b>Taxa</b></td><td>Serviço ou <b>fiscali&shy;zação</b></td></tr><tr><td>Contribuição de <b>melhoria</b></td><td>Obra que <b>valoriza</b> o imóvel</td></tr><tr><td><b>Empréstimo</b> compulsório</td><td>O dinheiro <b>volta</b></td></tr><tr><td><b>Contri&shy;buições</b> especiais</td><td>Dinheiro para um <b>fim</b> certo</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>O nome não importa</b>Pelo CTN, o que define o tributo é o <b>fato gerador</b>.</div>
+      <p><b>Imposto:</b> em regra, a receita <b>não</b> pode ser vinculada a um gasto certo.</p>`,
+      av: ['O CTN diz que a <b>destinação</b> também não importa. Isso <b>não</b> serve para separar empréstimos compulsórios e contribuições especiais.', 'Só o <b>imposto</b> não depende de ação do Estado para o contribuinte.', 'Chamar de “taxa” não faz o tributo ser taxa.'] },
     { t: '🚒 Taxa', ini: 'só há taxa quando o Estado faz algo ligado ao contribuinte.', h: `
-      <p><b>Dois motivos:</b></p>
-      <ul><li><b>Poder de polícia:</b> fiscalizar, como dar um alvará. Precisa ser <b>exercido</b>.</li><li><b>Serviço público</b> específico <b>e</b> divisível. Pode ser só <b>posto à disposição</b>, se o uso for obrigatório.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Serviço</th><th>Taxa?</th></tr></thead><tbody>
-      <tr><td>Coleta de <b>lixo</b> das casas</td><td><b>Pode</b></td></tr>
-      <tr><td>Limpeza de <b>ruas</b> e praças</td><td><b>Não</b></td></tr>
-      <tr><td><b>Iluminação</b> pública</td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>Base de cálculo:</b> não pode ser <b>própria de imposto</b>. Mas pode usar <b>um elemento</b> dela, sem ser <b>igual</b>.</p>
-      <p><b>Taxa × tarifa:</b> a taxa é <b>obrigatória</b> e vem de lei. A tarifa vem de <b>contrato</b>.</p>` },
+      <h4>Dois motivos para cobrar</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Poder de polícia</b>Fiscalizar, como dar um alvará. Precisa ser <b>exercido</b>.</div><div class="ce-vd"><b>Serviço público</b>Específico <b>e</b> divisível. Pode ser só <b>posto à disposição</b>, se o uso for obrigatório.</div></div>
+      <h4>Pode cobrar taxa?</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Pode</b>Coleta de <b>lixo</b> das casas</div><div class="ce-vm"><b>Não pode</b><ul><li>Limpeza de <b>ruas</b> e praças</li><li><b>Iluminação</b> pública</li></ul></div></div>
+      <div class="ce-cp"><div><b>Taxa</b><b>Obrigatória</b>, vem de lei</div><div><b>Tarifa</b>Vem de <b>contrato</b></div></div>`,
+      av: ['O serviço deve ser específico <b>e</b> divisível. O item troca por “ou”.', 'A base não pode ser <b>própria de imposto</b>, mas pode usar <b>um elemento</b> dela, sem ser <b>igual</b>.', 'O poder de polícia precisa ser <b>exercido</b>. Já o serviço pode ser só posto à disposição.'] },
     { t: '🏗️ Obra e empréstimo', ini: 'duas espécies com limites bem marcados.', h: `
-      <p><b>Contribuição de melhoria.</b> A obra pública precisa <b>valorizar</b> o imóvel. Obra sem valorização não basta.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Limite</th><th>Quanto</th></tr></thead><tbody>
-      <tr><td><b>Total</b></td><td>O <b>gasto</b> com a obra</td></tr>
-      <tr><td><b>Individual</b></td><td>A <b>valori&shy;zação</b> de cada imóvel</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🏗️ Contribuição de melhoria</b>A obra pública precisa <b>valorizar</b> o imóvel.</div>
+      <div class="ce-cp"><div><b>Limite total</b>O <b>gasto</b> com a obra</div><div><b>Limite individual</b>A <b>valorização</b> de cada imóvel</div></div>
       <p><b>Exemplo:</b> a obra custou 1 milhão, e um terreno subiu 20.000. Do dono dele, cobra-se até <b>20.000</b>.</p>
-      <p><b>Empréstimo compulsório.</b> Só a <b>União</b>, por <b>lei complementar</b>, em dois casos:</p>
-      <ul><li>despesa extraordinária: <b>calamidade</b>, <b>guerra</b> externa ou iminência dela;</li><li><b>investimento</b> público urgente e de relevante interesse nacional. Aqui, espera o <b>ano seguinte</b>.</li></ul>
-      <p><b>O dinheiro só vai</b> para a despesa que justificou o empréstimo.</p>` },
+      <div class="ce-cx ce-am"><b>💰 Empréstimo compulsório</b>Só a <b>União</b>, por <b>lei complementar</b>. O dinheiro só vai para a despesa que o justificou.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Despesa extraordinária</b><b>Calamidade</b>, <b>guerra</b> externa ou iminência dela</div><div><b>Investimento público</b><b>Urgente</b> e de relevante interesse nacional. Espera o <b>ano seguinte</b>.</div></div>`,
+      av: ['Obra <b>sem valorização</b> não gera contribuição de melhoria.', 'Empréstimo compulsório exige lei <b>complementar</b>. Lei ordinária e medida provisória não servem.', 'No caso de <b>investimento</b>, há a espera do ano seguinte; na calamidade e na guerra, não.'] },
     { t: '🎯 Contribuições especiais', ini: 'existem para bancar uma finalidade. Em regra, são da União.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quem cria</th></tr></thead><tbody>
-      <tr><td><b>Sociais</b></td><td>União</td></tr>
-      <tr><td><b>Interven&shy;ção</b> na economia (CIDE)</td><td>União</td></tr>
-      <tr><td><b>Categorias</b> profis&shy;sionais</td><td>União</td></tr>
-      <tr><td><b>Previdência</b> do servidor</td><td><b>Cada ente</b>, dos seus</td></tr>
-      <tr><td><b>Iluminação</b> pública</td><td><b>Municípios</b> e DF</td></tr></tbody></table></div>
-      <p><b>Exportação:</b> sociais e CIDE <b>não</b> incidem sobre essa receita. Na <b>importação</b>, incidem.</p>
-      <p><b>Iluminação:</b> a contribuição também paga <b>câmeras</b> e outros sistemas de monitoramento. Pode vir na conta de <b>luz</b>.</p>
-      <p><b>Novidade:</b> a EC 143, de dezembro de 2026, mandou a União criar uma CIDE para grandes empresas de <b>serviços digitais</b>. Veja se o seu edital já alcança essa regra.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quem cria</th></tr></thead><tbody><tr><td><b>Sociais</b></td><td>União</td></tr><tr><td><b>Interven&shy;ção</b> na economia (CIDE)</td><td>União</td></tr><tr><td><b>Categorias</b> profis&shy;sionais</td><td>União</td></tr><tr><td><b>Previdência</b> do servidor</td><td><b>Cada ente</b>, dos seus</td></tr><tr><td><b>Iluminação</b> pública</td><td><b>Municípios</b> e DF</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Exportação</b>Sociais e CIDE <b>não</b> incidem sobre essa receita.</div><div class="ce-vd"><b>Importação</b>Incidem.</div></div>
+      <p><b>Iluminação:</b> também paga <b>câmeras</b> e outros sistemas de monitoramento. Pode vir na conta de <b>luz</b>.</p>
+      <div class="ce-cx ce-am"><b>🆕 EC 143, de dezembro de 2026</b>Mandou a União criar uma CIDE para grandes empresas de <b>serviços digitais</b>. Veja se o seu edital já alcança essa regra.</div>`,
+      av: ['Estados e Municípios só criam a contribuição de <b>previdência</b> dos seus servidores e, no caso dos Municípios e do DF, a de <b>iluminação</b>.', 'Iluminação pública não admite taxa, mas admite <b>contribuição</b>.', 'A regra da exportação não vale para a <b>importação</b>.'] }
   ],
   bizus: ['Multa é castigo; tributo, não.', 'Imposto não espera nada do Estado; taxa espera.', 'Lixo de casa, taxa; rua e poste, não.', 'Melhoria: gasto total e ganho de cada um.', 'Contribuição é da União, salvo previdência e luz.'],
   jogos: [

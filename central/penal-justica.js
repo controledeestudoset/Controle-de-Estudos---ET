@@ -4,39 +4,32 @@ const P = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.ht
 centralAdd({
   id: 'penal-justica', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Penal, arts. 338-A a 357, conferidos no Planalto; momento da consumação e posições do STJ conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '📣 Acusações falsas', ini: 'são três mentiras contadas à autoridade. Mude quem é acusado e você muda o crime.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>A mentira</th></tr></thead><tbody>
-      <tr><td><b>Denunciação caluniosa</b></td><td>Acusa <b>alguém</b> que sabe ser inocente e <b>causa</b> investigação ou processo</td></tr>
-      <tr><td><b>Comunicação falsa</b></td><td>Informa crime que não houve, <b>sem apontar</b> uma pessoa</td></tr>
-      <tr><td><b>Autoacusação falsa</b></td><td>Acusa <b>a si mesmo</b> de crime inexistente ou de outro</td></tr></tbody></table></div>
-      <p><b>Denunciação caluniosa:</b></p>
-      <ul><li>alcança também <b>processo disciplinar</b>, inquérito civil e ação de improbidade;</li><li><b>anônimo</b> ou com nome falso: pena <b>+1/6</b>;</li><li>acusação de <b>contravenção</b>: pena pela <b>metade</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Denunciação caluniosa</b>Acusa <b>alguém</b> que sabe ser inocente e <b>causa</b> investigação ou processo</div><div class="ce-am"><b>Comunicação falsa</b>Informa crime que não houve, <b>sem apontar</b> uma pessoa</div><div><b>Autoacusação falsa</b>Acusa <b>a si mesmo</b> de crime inexistente ou de outro</div></div>
+      <h4>Na denunciação caluniosa</h4>
+      <ul><li>Alcança também <b>processo disciplinar</b>, inquérito civil e ação de improbidade.</li><li><b>Anônimo</b> ou com nome falso: pena <b>+1/6</b>.</li><li>Acusação de <b>contravenção</b>: pena pela <b>metade</b>.</li></ul>`,
+      av: ['Apontou <b>uma pessoa</b>? Denunciação. Não apontou? Comunicação falsa.', 'É preciso <b>saber</b> que a pessoa é inocente.', 'Acusar falsamente em processo <b>disciplinar</b> também é crime.'] },
     { t: '🗣️ Falso testemunho e falsa perícia', ini: 'comete quem deve ajudar a Justiça com a verdade, mas mente ou se cala.', h: `
       <p><b>Quem pode cometer:</b> testemunha, perito, contador, tradutor ou intérprete.</p>
-      <p><b>Três condutas:</b> afirmar o falso, <b>negar</b> a verdade ou <b>calar</b> a verdade.</p>
+      <h4>Três condutas</h4>
+      <div class="ce-pa"><div>Afirmar o <b>falso</b></div><div><b>Negar</b> a verdade</div><div><b>Calar</b> a verdade</div></div>
       <p><b>Onde:</b> processo judicial ou administrativo, inquérito policial e juízo arbitral.</p>
-      <p><b>Voltar atrás:</b> não há punição se a pessoa se retrata <b>antes da sentença</b> do processo em que mentiu.</p>
-      <p><b>Quem suborna a testemunha</b> comete outro crime, próprio. Basta <b>oferecer ou prometer</b>.</p>` },
+      <div class="ce-cx ce-vd"><b>Voltar atrás</b>Não há punição se a pessoa se retrata <b>antes da sentença</b> do processo em que mentiu.</div>`,
+      av: ['<b>Calar</b> também é falso testemunho.', 'A retratação vale até a sentença do processo em que <b>mentiu</b>, e não do processo por falso testemunho.', 'Quem <b>suborna</b> a testemunha comete outro crime, próprio. Basta <b>oferecer ou prometer</b>.'] },
     { t: '⚖️ Coação, justiça privada e fraude', ini: 'aqui alguém força uma pessoa do processo, resolve sozinho ou mexe nas provas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Conduta</th></tr></thead><tbody>
-      <tr><td><b>Coação no curso do processo</b></td><td><b>Violência ou grave ameaça</b> contra quem atua no processo, para favorecer alguém</td></tr>
-      <tr><td><b>Exercício arbitrário das próprias razões</b></td><td>Fazer justiça <b>pelas próprias mãos</b>, mesmo com razão</td></tr>
-      <tr><td><b>Fraude processual</b></td><td><b>Mudar</b> lugar, coisa ou pessoa para enganar o juiz ou o perito</td></tr></tbody></table></div>
-      <p><b>Exercício arbitrário sem violência:</b> só se procede por <b>queixa</b>.</p>
-      <p><b>Fraude voltada a processo penal:</b> pena em <b>dobro</b>, mesmo que ele ainda não tenha começado.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Coação no curso do processo</b><b>Violência ou grave ameaça</b> contra quem atua no processo, para favorecer alguém</div><div class="ce-am"><b>Exercício arbitrário das próprias razões</b>Fazer justiça <b>pelas próprias mãos</b>, mesmo com razão</div><div><b>Fraude processual</b><b>Mudar</b> lugar, coisa ou pessoa para enganar o juiz ou o perito</div></div>`,
+      av: ['Ter <b>razão</b> não afasta o exercício arbitrário.', 'Exercício arbitrário sem violência: só se procede por <b>queixa</b>.', 'Fraude voltada a processo <b>penal</b>: pena em <b>dobro</b>, mesmo que ele ainda não tenha começado.'] },
     { t: '🏃 Favorecimentos e presídio', ini: 'depois do crime, alguém ajuda o criminoso a fugir ou a guardar o que ganhou.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Favorecimento</th><th>Protege</th><th>Parente próximo</th></tr></thead><tbody>
-      <tr><td><b>Pessoal</b></td><td>A <b>pessoa</b> do criminoso</td><td><b>Isento</b> de pena</td></tr>
-      <tr><td><b>Real</b></td><td>O <b>proveito</b> do crime</td><td>Sem isenção na lei</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Favorecimento pessoal</b>Protege a <b>pessoa</b> do criminoso. Parente próximo é <b>isento</b> de pena.</div><div class="ce-am"><b>Favorecimento real</b>Protege o <b>proveito</b> do crime. Sem isenção na lei.</div></div>
       <p><b>Parentes isentos:</b> ascendente, descendente, cônjuge e irmão.</p>
-      <p><b>Celular em presídio:</b> é crime facilitar a entrada <b>sem autorização legal</b>.</p>
-      <p><b>Fuga de preso:</b> quem facilita comete crime. O funcionário encarregado da guarda responde <b>até por culpa</b>.</p>` },
+      <div class="ce-cx ce-vm"><b>Presídio</b><ul><li><b>Celular</b>: é crime facilitar a entrada <b>sem autorização legal</b></li><li><b>Fuga</b>: quem facilita comete crime</li></ul></div>`,
+      av: ['A isenção do parente é só no favorecimento <b>pessoal</b>.', 'Na fuga, o funcionário encarregado da guarda responde <b>até por culpa</b>.', 'Esconder o <b>criminoso</b> é pessoal. Esconder o <b>dinheiro</b> do crime é real.'] },
     { t: '👔 Advogado, prestígio e medida protetiva', ini: 'fecha o tema com quem trai a confiança do cliente e com quem vende influência na Justiça.', h: `
-      <ul><li><b>Patrocínio infiel:</b> o advogado trai o dever e <b>prejudica</b> o interesse do cliente em juízo.</li><li><b>Patrocínio simultâneo ou tergiversação:</b> defende <b>partes contrárias</b> na mesma causa, ao mesmo tempo ou em seguida.</li></ul>
-      <p><b>Exploração de prestígio:</b> pedir ou receber vantagem a pretexto de influir em <b>juiz, jurado, MP, perito, testemunha</b> e outros da Justiça.</p>
-      <ul><li>Se diz que o dinheiro também vai para eles: pena <b>+1/3</b>.</li><li>No <b>tráfico de influência</b>, a promessa é de influir em <b>funcionário público</b> em geral.</li></ul>
-      <p><b>Descumprir medida protetiva de urgência:</b> é crime, tenha ela vindo de juiz <b>cível ou criminal</b>. No flagrante, só o <b>juiz</b> concede fiança.</p>` }
+      <div class="ce-cp"><div><b>Patrocínio infiel</b>O advogado trai o dever e <b>prejudica</b> o interesse do cliente em juízo</div><div><b>Patrocínio simultâneo ou tergiversação</b>Defende <b>partes contrárias</b> na mesma causa, ao mesmo tempo ou em seguida</div></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Exploração de prestígio</b>Influir em <b>juiz, jurado, MP, perito, testemunha</b> e outros da Justiça. Se diz que o dinheiro também vai para eles: <b>+1/3</b>.</div><div class="ce-am"><b>Tráfico de influência</b>Influir em <b>funcionário público</b> em geral</div></div>`,
+      av: ['Descumprir <b>medida protetiva de urgência</b> é crime, tenha ela vindo de juiz <b>cível ou criminal</b>.', 'No flagrante desse crime, só o <b>juiz</b> concede fiança.', 'Tergiversação também ocorre <b>em seguida</b>, e não só ao mesmo tempo.'] }
   ],
   bizus: ['Acusou alguém, calunia. Só o fato, comunica. A si, autoacusa.', 'Retratou-se antes da sentença? Livrou-se.', 'Ter razão não autoriza fazer justiça sozinho.', 'Pessoal esconde gente; real guarda proveito.', 'Prestígio é na Justiça; influência é no resto.'],
   jogos: [

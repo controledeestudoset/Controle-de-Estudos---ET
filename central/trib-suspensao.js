@@ -5,44 +5,33 @@ const J = 'https://processo.stj.jus.br/SCON/sumstj/toc.jsp?tipo=(SUMULA+OU+SU)&l
 centralAdd({
   id: 'trib-suspensao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CTN, arts. 142, 151 a 155-A e 161, já com a LC 236/2026, conferidos no Planalto; Súmula 112, conferida no portal do STJ; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '⏸️ O que é suspender', ini: 'a dívida continua a existir, mas a cobrança fica parada.', h: `
-      <p><b>Seis casos antigos:</b></p>
-      <ul><li><b>moratória</b>;</li><li><b>parcelamento</b>;</li><li><b>depósito</b> do valor integral;</li><li>impugnação e <b>recurso</b> administrativo;</li><li><b>liminar</b> em mandado de segurança;</li><li>liminar ou <b>tutela provisória</b> em outra ação.</li></ul>
+      <h4>Os seis casos antigos</h4>
+      <ul><li><b>Moratória</b>.</li><li><b>Parcelamento</b>.</li><li><b>Depósito</b> do valor integral.</li><li>Impugnação e <b>recurso</b> administrativo.</li><li><b>Liminar</b> em mandado de segurança.</li><li>Liminar ou <b>tutela provisória</b> em outra ação.</li></ul>
       <p><b>Em 2026</b>, a LC 236 trouxe mais quatro. Eles estão no último bloco.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Com o crédito suspenso</th><th></th></tr></thead><tbody>
-      <tr><td>Fisco pode <b>cobrar</b>?</td><td><b>Não</b></td></tr>
-      <tr><td>Fisco pode <b>lançar</b>?</td><td><b>Sim</b>, para não perder o prazo</td></tr>
-      <tr><td>Obrigação <b>acessória</b> para?</td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>Lançou só para não perder o prazo?</b> Vai sem multa de ofício ou de mora, se o depósito ou a decisão judicial veio <b>antes</b> da fiscalização.</p>` },
+      <h4>Com o crédito suspenso</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>O Fisco não pode</b><b>Cobrar</b></div><div class="ce-vd"><b>O Fisco pode</b><b>Lançar</b>, para não perder o prazo</div><div class="ce-am"><b>O contribuinte continua devendo</b>A obrigação <b>acessória</b></div></div>`,
+      av: ['Suspender impede a <b>cobrança</b>, e não o <b>lançamento</b>.', 'Emitir nota e entregar declaração <b>continuam</b> obrigatórios.', 'Lançou só para não perder o prazo? Vai sem multa de ofício ou de mora, se o depósito ou a decisão veio <b>antes</b> da fiscalização.'] },
     { t: '📆 Moratória', ini: 'é um prazo maior para pagar, dado com base em lei.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Geral</th><th>Indivi&shy;dual</th></tr></thead><tbody>
-      <tr><td><b>Vem de</b></td><td>Lei</td><td><b>Despacho</b>, com lei que autorize</td></tr>
-      <tr><td><b>Alcança</b></td><td>Todos do grupo</td><td>Quem cumpre as condições</td></tr></tbody></table></div>
-      <p><b>Individual não dá direito adquirido.</b> Quem não cumpre as condições perde o favor e paga <b>juros</b>. A <b>multa</b> só vem se houve <b>dolo ou simulação</b>.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Geral</b>Vem da <b>lei</b>. Alcança todos do grupo.</div><div class="ce-am"><b>Individual</b>Vem de <b>despacho</b>, com lei que autorize. Alcança quem cumpre as condições.</div></div>
       <p><b>Alcança, em regra:</b> crédito já constituído ou com lançamento já iniciado e <b>notificado</b>.</p>
-      <p><b>Não aproveita</b> a quem agiu com dolo, fraude ou simulação.</p>
-      <p><b>A União</b> só pode dar moratória de tributo dos outros se fizer o mesmo, na mesma hora, com os <b>federais</b> e com as obrigações de <b>direito privado</b>.</p>` },
+      <p><b>A União</b> só pode dar moratória de tributo dos outros se fizer o mesmo, na mesma hora, com os <b>federais</b> e com as obrigações de <b>direito privado</b>.</p>`,
+      av: ['A individual <b>não dá direito adquirido</b>. Quem não cumpre paga <b>juros</b>; a <b>multa</b> só vem se houve <b>dolo ou simulação</b>.', '<b>Não aproveita</b> a quem agiu com dolo, fraude ou simulação.', 'A União pode dar moratória de tributo <b>alheio</b>, com condições. Isenção de tributo alheio, não.'] },
     { t: '🧾 Parcelamento', ini: 'é pagar em partes, como manda uma lei específica.', h: `
       <ul><li><b>Em regra</b>, não tira juros nem multas.</li><li>O que faltar na regra dele se completa com a da <b>moratória</b>.</li></ul>
-      <p><b>Empresa em recuperação judicial:</b> tem direito a lei própria.</p>
-      <p><b>O Estado não fez essa lei?</b> Usa a sua lei <b>geral</b>, mas com prazo <b>não menor</b> do que o da lei federal específica.</p>` },
+      <div class="ce-cx ce-az"><b>Empresa em recuperação judicial</b>Tem direito a lei própria. Se o Estado não a fez, usa a sua lei <b>geral</b>, com prazo <b>não menor</b> do que o da lei federal específica.</div>`,
+      av: ['Parcelar <b>não</b> perdoa multa e juros, salvo se a lei disser.', 'Parcelamento <b>suspende</b>, e não extingue.', 'Na falta de regra, usa-se a da <b>moratória</b>.'] },
     { t: '🏦 Depósito e recurso', ini: 'são duas formas de discutir a dívida sem ser cobrado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Depósito</th><th>Suspende?</th></tr></thead><tbody>
-      <tr><td><b>Tudo</b>, em <b>dinheiro</b></td><td><b>Sim</b></td></tr>
-      <tr><td>Uma parte</td><td><b>Não</b></td></tr>
-      <tr><td>Tudo, em títulos</td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>Impugnação e recurso</b> no processo administrativo suspendem sozinhos.</p>
-      <p><b>É proibido exigir</b> garantia ou depósito para aceitar a defesa ou o recurso.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Depósito</th><th>Suspende?</th></tr></thead><tbody><tr><td><b>Tudo</b>, em <b>dinheiro</b></td><td><b>Sim</b></td></tr><tr><td>Uma parte</td><td><b>Não</b></td></tr><tr><td>Tudo, em títulos</td><td><b>Não</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Impugnação e recurso</b>No processo administrativo, suspendem <b>sozinhos</b></div><div class="ce-vm"><b>É proibido exigir</b>Garantia ou depósito para aceitar a defesa ou o recurso</div></div>`,
+      av: ['O depósito precisa ser <b>integral</b> e em <b>dinheiro</b>. As duas coisas.', 'Depósito de <b>metade</b> não suspende metade.', 'Recorrer administrativamente <b>não</b> exige depósito.'] },
     { t: '⚖️ Juiz e novidades', ini: 'a decisão provisória do juiz suspende. E há casos novos desde setembro de 2026.', h: `
-      <p><b>Casos novos da LC 236/2026:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Detalhe</th></tr></thead><tbody>
-      <tr><td><b>Arbitra&shy;gem</b> tributária</td><td>A partir da insti&shy;tuição</td></tr>
-      <tr><td><b>Transação</b></td><td>Proposta já <b>aceita</b> pelo Fisco</td></tr>
-      <tr><td><b>Mediação</b></td><td>Até o acordo se desfazer</td></tr>
-      <tr><td><b>Seguro</b> ou <b>fiança</b> bancária</td><td><b>Aceito</b> pelo credor na execução fiscal</td></tr></tbody></table></div>
-      <p><b>Ganhou liminar e depois perdeu?</b> A multa de mora fica parada até <b>30 dias</b> depois de publicada a decisão que disse que o tributo é devido.</p>
-      <p><b>Não confunda:</b> seguro e fiança não são <b>depósito</b>. São um caso à parte.</p>` }
+      <h4>Casos novos da LC 236/2026</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Detalhe</th></tr></thead><tbody><tr><td><b>Arbitra&shy;gem</b> tributária</td><td>A partir da insti&shy;tuição</td></tr><tr><td><b>Transação</b></td><td>Proposta já <b>aceita</b> pelo Fisco</td></tr><tr><td><b>Mediação</b></td><td>Até o acordo se desfazer</td></tr><tr><td><b>Seguro</b> ou <b>fiança</b> bancária</td><td><b>Aceito</b> pelo credor na execução fiscal</td></tr></tbody></table></div>
+      <p><b>Ganhou liminar e depois perdeu?</b> A multa de mora fica parada até <b>30 dias</b> depois de publicada a decisão que disse que o tributo é devido.</p>`,
+      av: ['<b>Seguro e fiança</b> não são depósito. São um caso à parte.', 'A transação suspende com a proposta já <b>aceita</b> pelo Fisco, e não com o simples pedido.', 'Seguro ou fiança precisa ser <b>aceito</b> pelo credor na execução fiscal.'] }
   ],
   bizus: ['Suspender é pausar, não apagar.', 'Moratória é prazo; quem descumpre perde.', 'Parcelar não perdoa: juros e multa ficam.', 'Depósito: tudo e em dinheiro.', 'Liminar, tutela, acordo e garantia aceita: cobrança parada.'],
   jogos: [

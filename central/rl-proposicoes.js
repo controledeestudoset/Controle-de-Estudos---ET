@@ -2,43 +2,26 @@
 centralAdd({
   id: 'rl-proposicoes', revisado: '2026-12-26',
   fontes: 'Leis consagradas da lógica proposicional; frases e exemplos próprios, com resultados conferidos por tabela-verdade',
+  novo: 1,
   resumo: [
     { t: '💬 O que é proposição', ini: 'é uma frase que você pode responder com “verdade” ou “mentira”. Pergunta, ordem e desabafo não entram, porque não afirmam nada.', h: `
-      <p>Proposição é a <b>frase declarativa</b> que pode ser classificada em <b>verdadeira ou falsa</b>, nunca nas duas ao mesmo tempo.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>É proposição?</th></tr></thead><tbody>
-      <tr><td>“Dois mais dois são cinco.”</td><td><b>Sim</b>: é falsa</td></tr>
-      <tr><td>“Que horas são?”</td><td>Não: pergunta</td></tr>
-      <tr><td>“Feche a porta.”</td><td>Não: ordem</td></tr>
-      <tr><td>“Que dia lindo!”</td><td>Não: exclamação</td></tr>
-      <tr><td>“x + 1 = 5”</td><td>Não: <b>sentença aberta</b></td></tr></tbody></table></div>
-      <p>Na sentença aberta, a resposta depende do valor de x.</p>` },
+      <div class="ce-cx ce-az"><b>Proposição</b><b>Frase declarativa</b> que pode ser classificada em <b>verdadeira ou falsa</b>, nunca nas duas ao mesmo tempo.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>É proposição?</th></tr></thead><tbody><tr><td>“Dois mais dois são cinco.”</td><td><b>Sim</b>: é falsa</td></tr><tr><td>“Que horas são?”</td><td>Não: pergunta</td></tr><tr><td>“Feche a porta.”</td><td>Não: ordem</td></tr><tr><td>“Que dia lindo!”</td><td>Não: exclamação</td></tr><tr><td>“x + 1 = 5”</td><td>Não: <b>sentença aberta</b></td></tr></tbody></table></div>`,
+      av: ['Frase <b>falsa</b> também é proposição.', 'Pergunta, ordem e exclamação <b>não</b> são.', 'Na <b>sentença aberta</b>, a resposta depende do valor de x.'] },
     { t: '🔗 Conectivos e símbolos', ini: 'conectivos são as palavras que juntam duas afirmações: “e”, “ou”, “se… então”. Cada uma tem um símbolo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Lê-se</th><th>Símbolo</th></tr></thead><tbody>
-      <tr><td>Negação</td><td>não p</td><td><b>¬p</b> ou ~p</td></tr>
-      <tr><td>Conjunção</td><td>p <b>e</b> q</td><td>p <b>∧</b> q</td></tr>
-      <tr><td>Disjunção</td><td>p <b>ou</b> q</td><td>p <b>∨</b> q</td></tr>
-      <tr><td>Exclusiva</td><td><b>ou</b> p, <b>ou</b> q</td><td>p <b>⊻</b> q</td></tr>
-      <tr><td>Condicional</td><td><b>se</b> p, <b>então</b> q</td><td>p <b>→</b> q</td></tr>
-      <tr><td>Bicondicional</td><td>p <b>se e somente se</b> q</td><td>p <b>↔</b> q</td></tr></tbody></table></div>
-      <p><b>“Mas”, “porém” e “embora”</b> valem como <b>“e”</b> na lógica.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Lê-se</th><th>Símbolo</th></tr></thead><tbody><tr><td>Negação</td><td>não p</td><td><b>¬p</b> ou ~p</td></tr><tr><td>Conjunção</td><td>p <b>e</b> q</td><td>p <b>∧</b> q</td></tr><tr><td>Disjunção</td><td>p <b>ou</b> q</td><td>p <b>∨</b> q</td></tr><tr><td>Exclusiva</td><td><b>ou</b> p, <b>ou</b> q</td><td>p <b>⊻</b> q</td></tr><tr><td>Condicional</td><td><b>se</b> p, <b>então</b> q</td><td>p <b>→</b> q</td></tr><tr><td>Bicondicional</td><td>p <b>se e somente se</b> q</td><td>p <b>↔</b> q</td></tr></tbody></table></div>`,
+      av: ['<b>“Mas”, “porém” e “embora”</b> valem como <b>“e”</b> na lógica.', '“Ou” sozinho é <b>∨</b>. “Ou… ou” é <b>⊻</b>.', '→ é de <b>mão única</b>. ↔ vale nos <b>dois sentidos</b>.'] },
     { t: '✅ Quando cada uma é verdadeira', ini: 'pense numa promessa: “se eu passar, faço festa”. Ela só é quebrada quando passo e não faço a festa. Em todos os outros casos, ninguém pode reclamar.', h: `
-      <ul><li><b>E:</b> verdadeira só quando as <b>duas</b> são verdadeiras.</li>
-      <li><b>Ou:</b> falsa só quando as <b>duas</b> são falsas.</li>
-      <li><b>Ou… ou:</b> verdadeira quando os valores são <b>diferentes</b>.</li>
-      <li><b>Se… então:</b> falsa só em <b>V → F</b>.</li>
-      <li><b>Se e somente se:</b> verdadeira quando os valores são <b>iguais</b>.</li></ul>
-      <p><b>Exemplo:</b> com p falsa, “se p, então q” já é verdadeira, seja qual for q.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>E</b>Verdadeira só quando as <b>duas</b> são verdadeiras</div><div class="ce-vd"><b>Ou</b>Falsa só quando as <b>duas</b> são falsas</div><div class="ce-am"><b>Ou… ou</b>Verdadeira quando os valores são <b>diferentes</b></div><div class="ce-vm"><b>Se… então</b>Falsa só em <b>V → F</b></div><div><b>Se e somente se</b>Verdadeira quando os valores são <b>iguais</b></div></div>`,
+      av: ['Com p <b>falsa</b>, “se p, então q” já é verdadeira, seja qual for q.', 'No “ou” simples, as <b>duas</b> podem ser verdadeiras.', '<b>F → F</b> é verdadeira.'] },
     { t: '➡️ Suficiente e necessária', ini: '“se é gato, então é animal”. Ser gato já basta para ser animal. E, para ser gato, é preciso ser animal.', h: `
-      <p>Em <b>“Se p, então q”</b>:</p>
-      <ul><li><b>p</b> é condição <b>suficiente</b> para q.</li><li><b>q</b> é condição <b>necessária</b> para p.</li></ul>
-      <p><b>Exemplo:</b> “Se é auditor, então é concursado.” Ser auditor é suficiente; ser concursado é necessário.</p>
-      <p>Outros jeitos de escrever “se p, então q”: “<b>p somente se q</b>”, “<b>q, se p</b>” e “<b>quando p, q</b>”.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>p</b><span><b>Suficiente</b> para q</span></div><div class="ce-vd"><b>q</b><span><b>Necessária</b> para p</span></div></div>
+      <div class="ce-cx ce-az"><b>“Se é auditor, então é concursado”</b>Ser auditor é <b>suficiente</b>. Ser concursado é <b>necessário</b>.</div>`,
+      av: ['“<b>p somente se q</b>” é “se p, então q”.', '“<b>q, se p</b>” também é “se p, então q”.', 'Necessária <b>não quer dizer</b> suficiente: nem todo concursado é auditor.'] },
     { t: '🧮 Linhas da tabela e tautologia', ini: 'a tabela-verdade lista todas as combinações de verdadeiro e falso. A cada proposição nova, o número de linhas dobra.', h: `
-      <p>Número de linhas: <b>2<sup>n</sup></b>, em que n é a quantidade de proposições simples <b>diferentes</b>. Repetidas contam <b>uma vez</b>, e a negação não conta como nova.</p>
-      <p><b>Exemplo:</b> (P ∧ Q) → ¬P tem só P e Q: 2² = <b>4 linhas</b>.</p>
-      <ul><li><b>Tautologia:</b> sempre <b>verdadeira</b>. Ex.: P ∨ ¬P.</li>
-      <li><b>Contradição:</b> sempre <b>falsa</b>. Ex.: P ∧ ¬P.</li>
-      <li><b>Contingência:</b> às vezes verdadeira, às vezes falsa.</li></ul>` }
+      <div class="ce-cx ce-az"><b>🧮 Número de linhas: 2<sup>n</sup></b>n é a quantidade de proposições simples <b>diferentes</b>. (P ∧ Q) → ¬P tem só P e Q: 2² = <b>4 linhas</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Tautologia</b><small>P ∨ ¬P</small>Sempre <b>verdadeira</b></div><div class="ce-vm"><b>Contradição</b><small>P ∧ ¬P</small>Sempre <b>falsa</b></div><div><b>Contingência</b>Às vezes verdadeira, às vezes falsa</div></div>`,
+      av: ['Proposição <b>repetida</b> conta uma vez.', 'A <b>negação</b> não conta como nova.', 'Tautologia é sempre verdadeira, <b>em todas</b> as linhas.'] }
   ],
   bizus: ['Pergunta, ordem, exclamação e “x” solto não são proposição.', '“Mas” em lógica é “e”.', 'Só a promessa quebrada é falsa: V → F.', 'A seta sai do suficiente e chega ao necessário.', 'Conte as letras diferentes e faça 2 elevado a elas.'],
   jogos: [

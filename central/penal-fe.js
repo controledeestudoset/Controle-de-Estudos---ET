@@ -4,46 +4,27 @@ const CP = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.h
 centralAdd({
   id: 'penal-fe', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Penal, arts. 289 a 311-A; Súmulas 17, 73, 522 e 546 do STJ',
+  novo: 1,
   resumo: [
     { t: '💴 Moeda falsa', ini: 'é fabricar ou alterar dinheiro. Também responde quem guarda, compra ou passa a nota sabendo que é falsa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conduta</th><th>Pena</th></tr></thead><tbody>
-      <tr><td><b>Falsificar</b> moeda, fabricando ou alterando</td><td>Reclusão de <b>3 a 12</b> anos</td></tr>
-      <tr><td><b>Guardar, adquirir, vender, introduzir</b> na circulação</td><td>A <b>mesma</b></td></tr>
-      <tr><td>Recebeu de <b>boa-fé</b> e, ao descobrir, <b>passou adiante</b></td><td>Detenção de <b>6 meses a 2</b> anos</td></tr></tbody></table></div>
-      <ul><li>Vale para moeda do Brasil <b>ou do estrangeiro</b>, de curso legal.</li>
-      <li><b>Falsificação grosseira:</b> pode ser <b>estelionato</b>, de competência da Justiça <b>Estadual</b> (Súmula 73 do STJ).</li>
-      <li>Ter <b>máquina destinada</b> à falsificação já é crime próprio, o de petrechos.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Falsificar moeda</b>Fabricando ou alterando: reclusão de <b>3 a 12</b> anos</div><div class="ce-vm"><b>Guardar, adquirir, vender, introduzir</b>A <b>mesma</b> pena</div><div class="ce-am"><b>Recebeu de boa-fé e passou adiante</b>Depois de descobrir: detenção de <b>6 meses a 2</b> anos</div></div>`,
+      av: ['<b>Falsificação grosseira</b> pode ser <b>estelionato</b>, da Justiça <b>Estadual</b> (Súmula 73 do STJ).', 'Vale também para moeda <b>estrangeira</b> de curso legal.', 'Ter <b>máquina destinada</b> à falsificação já é crime próprio, o de petrechos.'] },
     { t: '📄 Falsidade material × ideológica', ini: 'na material, o papel é falso. Na ideológica, o papel é verdadeiro, mas o que está escrito nele é mentira.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Material (297 e 298)</th><th>Ideológica (299)</th></tr></thead><tbody>
-      <tr><td><b>O que é falso</b></td><td>A <b>forma</b>: o documento</td><td>O <b>conteúdo</b>: a declaração</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Fabricar uma CNH</td><td>Declarar endereço falso em escritura</td></tr>
-      <tr><td><b>Finalidade</b></td><td>O tipo não exige</td><td><b>Prejudicar direito, criar obrigação</b> ou <b>alterar a verdade</b> sobre fato relevante</td></tr></tbody></table></div>
-      <p><b>Funcionário público</b> que se prevalece do cargo: a pena aumenta de <b>sexta parte</b> no documento público e na falsidade ideológica.</p>
-      <p>Na falsidade ideológica, o mesmo aumento vale para assentamento de <b>registro civil</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Material (297 e 298)</b>Falsa é a <b>forma</b>: o documento. Ex.: fabricar uma CNH.</div><div class="ce-am"><b>Ideológica (299)</b>Falso é o <b>conteúdo</b>: a declaração. Ex.: declarar endereço falso em escritura.</div></div>
+      <div class="ce-cx ce-am"><b>Finalidade na ideológica</b><b>Prejudicar direito, criar obrigação</b> ou <b>alterar a verdade</b> sobre fato relevante. Na material, o tipo não exige.</div>`,
+      av: ['O papel é verdadeiro, mas <b>mente</b>? É <b>ideológica</b>.', '<b>Funcionário público</b> que se prevalece do cargo: aumento de <b>sexta parte</b> no documento público e na ideológica.', 'Na ideológica, o mesmo aumento vale para assentamento de <b>registro civil</b>.'] },
     { t: '🏷️ Público ou particular?', ini: 'a lei trata alguns papéis de particulares como se fossem públicos. Isso aumenta a pena e cai muito em prova.', h: `
-      <p><b>Equiparados a documento público:</b></p>
-      <ul><li>o emanado de <b>entidade paraestatal</b>;</li><li><b>título ao portador</b> ou transmissível por <b>endosso</b>, como o cheque;</li><li><b>ações</b> de sociedade comercial;</li><li><b>livros mercantis</b>;</li><li><b>testamento particular</b>.</li></ul>
-      <p><b>Equiparado a documento particular:</b> cartão de <b>crédito ou débito</b>.</p>
-      <p><b>Previdência:</b> inserir dado falso na <b>folha de pagamento</b>, na <b>carteira de trabalho</b> ou em documento contábil ligado à previdência tem a pena do documento <b>público</b> (art. 297, § 3º).</p>` },
+      <div class="ce-cx ce-az"><b>Equiparados a documento público</b><ul><li>O emanado de <b>entidade paraestatal</b></li><li><b>Título ao portador</b> ou transmissível por <b>endosso</b>, como o cheque</li><li><b>Ações</b> de sociedade comercial</li><li><b>Livros mercantis</b></li><li><b>Testamento particular</b></li></ul></div>
+      <div class="ce-cx"><b>Equiparado a documento particular</b>Cartão de <b>crédito ou débito</b></div>`,
+      av: ['<b>Cheque</b> e <b>testamento particular</b> contam como documento <b>público</b>.', '<b>Cartão</b> de crédito ou débito conta como <b>particular</b>.', 'Dado falso na <b>folha de pagamento</b> ou na <b>carteira de trabalho</b> tem a pena do documento <b>público</b> (art. 297, § 3º).'] },
     { t: '🪪 Uso, identidade e supressão', ini: 'usar papel falso também é crime. Mentir o próprio nome é outro. Destruir documento verdadeiro é um terceiro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Palavra-chave</th></tr></thead><tbody>
-      <tr><td><b>Uso de documento falso</b> (304)</td><td>Apresentar o papel falso. Pena <b>igual à da falsificação</b></td></tr>
-      <tr><td><b>Falsa identidade</b> (307)</td><td><b>Atribuir-se</b> identidade falsa</td></tr>
-      <tr><td><b>Uso de identidade alheia</b> (308)</td><td>Usar documento <b>verdadeiro de outra pessoa</b>, ou ceder o seu</td></tr>
-      <tr><td><b>Supressão de documento</b> (305)</td><td>Destruir ou ocultar documento <b>verdadeiro</b> de que não podia dispor</td></tr></tbody></table></div>
-      <p><b>Súmulas do STJ:</b></p>
-      <ul><li><b>17:</b> o falso que se <b>esgota no estelionato</b>, sem mais potencial lesivo, é absorvido por ele;</li>
-      <li><b>522:</b> dar nome falso à polícia é crime, mesmo como <b>autodefesa</b>;</li>
-      <li><b>546:</b> no uso de documento falso, a competência depende do órgão a que ele foi <b>apresentado</b>, e não de quem o expediu.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Palavra-chave</th></tr></thead><tbody><tr><td><b>Uso de documento falso</b> (304)</td><td>Apresentar o papel falso. Pena <b>igual à da falsificação</b></td></tr><tr><td><b>Falsa identidade</b> (307)</td><td><b>Atribuir-se</b> identidade falsa</td></tr><tr><td><b>Uso de identidade alheia</b> (308)</td><td>Usar documento <b>verdadeiro de outra pessoa</b>, ou ceder o seu</td></tr><tr><td><b>Supressão de documento</b> (305)</td><td>Destruir ou ocultar documento <b>verdadeiro</b> de que não podia dispor</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Súmulas do STJ</b><ul><li><b>17</b>: o falso que se <b>esgota no estelionato</b>, sem mais potencial lesivo, é absorvido por ele</li><li><b>522</b>: dar nome falso à polícia é crime, mesmo como <b>autodefesa</b></li><li><b>546</b>: no uso de documento falso, a competência depende do órgão a que ele foi <b>apresentado</b></li></ul></div>`,
+      av: ['Dizer nome falso é <b>falsa identidade</b>. Mostrar documento <b>falso</b> é uso de documento falso.', 'Usar documento <b>verdadeiro de outro</b> é o art. 308.', 'A competência não depende de quem <b>expediu</b> o documento.'] },
     { t: '🧾 Papéis do Fisco, atestados e concursos', ini: 'fecha o tema com selos e guias de tributo, atestados falsos e fraude em prova de concurso.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Conduta</th></tr></thead><tbody>
-      <tr><td><b>Papéis públicos</b> (293)</td><td>Falsificar <b>selo tributário, guia, talão ou recibo</b> de arrecadação</td></tr>
-      <tr><td><b>Certidão ou atestado falso</b> (301)</td><td>O agente, <b>em razão da função</b>, atesta fato falso para alguém obter cargo, isenção ou vantagem</td></tr>
-      <tr><td><b>Atestado médico falso</b> (302)</td><td>Só o <b>médico</b>, no exercício da profissão</td></tr>
-      <tr><td><b>Sinal de veículo</b> (311)</td><td>Adulterar <b>chassi, placa, motor</b></td></tr>
-      <tr><td><b>Fraude em certame</b> (311-A)</td><td>Usar ou divulgar <b>conteúdo sigiloso</b> de concurso, avaliação ou vestibular</td></tr></tbody></table></div>
-      <p>Vender no comércio produto com <b>selo de controle tributário falso</b>, ou <b>sem o selo obrigatório</b>, tem a pena do art. 293.</p>
-      <p>No certame, a pena aumenta de <b>1/3</b> se o fato é cometido por <b>funcionário público</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crime</th><th>Conduta</th></tr></thead><tbody><tr><td><b>Papéis públicos</b> (293)</td><td>Falsificar <b>selo tributário, guia, talão ou recibo</b> de arrecadação</td></tr><tr><td><b>Certidão ou atestado falso</b> (301)</td><td>O agente, <b>em razão da função</b>, atesta fato falso para alguém obter cargo, isenção ou vantagem</td></tr><tr><td><b>Atestado médico falso</b> (302)</td><td>Só o <b>médico</b>, no exercício da profissão</td></tr><tr><td><b>Sinal de veículo</b> (311)</td><td>Adulterar <b>chassi, placa, motor</b></td></tr><tr><td><b>Fraude em certame</b> (311-A)</td><td>Usar ou divulgar <b>conteúdo sigiloso</b> de concurso, avaliação ou vestibular</td></tr></tbody></table></div>
+      <p>Vender no comércio produto com <b>selo de controle tributário falso</b>, ou <b>sem o selo obrigatório</b>, tem a pena do art. 293.</p>`,
+      av: ['<b>Atestado médico falso</b> é só do <b>médico</b>. O do art. 301 é de quem age <b>em razão da função</b>.', '<b>Vender</b> produto sem o selo obrigatório também é crime.', 'Fraude em certame: <b>+1/3</b> se cometida por <b>funcionário público</b>.'] }
   ],
   bizus: ['Boa-fé na entrada, má-fé na saída: pena menor, mas é crime.', 'Material: papel falso. Ideológica: papel verdadeiro que mente.', 'Cheque é público; cartão é particular.', 'Mentiu o nome: 307. Usou documento alheio: 308.', 'Selo e guia falsos? Papéis públicos, art. 293.'],
   jogos: [

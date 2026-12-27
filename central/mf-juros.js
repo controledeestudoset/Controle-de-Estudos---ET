@@ -2,34 +2,28 @@
 centralAdd({
   id: 'mf-juros', revisado: '2026-12-26',
   fontes: 'Fórmulas consagradas da matemática financeira; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🧾 Juros simples', ini: 'é como um aluguel fixo do dinheiro: todo mês você paga o mesmo valor, calculado sempre sobre o que pegou no começo.', h: `
-      <p><b>J = C × i × n</b> &nbsp; e &nbsp; <b>M = C × (1 + i × n)</b></p>
-      <p>C = capital, i = taxa, n = prazo, J = juros, M = montante.</p>
-      <ul><li>Os juros incidem <b>sempre sobre o capital inicial</b>.</li><li>Crescimento em <b>linha reta</b> (progressão aritmética).</li></ul>
-      <p><b>Exemplo:</b> R$ 1.000 a 2% ao mês por 6 meses: J = 1.000 × 0,02 × 6 = <b>R$ 120</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 J = C × i × n · M = C × (1 + i × n)</b>R$ 1.000 a 2% ao mês por 6 meses: J = 1.000 × 0,02 × 6 = <b>R$ 120</b>.</div>
+      <p>C = capital, i = taxa, n = prazo, J = juros, M = montante.</p>`,
+      av: ['Os juros incidem <b>sempre sobre o capital inicial</b>.', 'O crescimento é em <b>linha reta</b> (progressão aritmética).', 'Pediu <b>montante</b>? Some o capital aos juros.'] },
     { t: '📈 Juros compostos', ini: 'são os juros sobre juros. A cada mês, o que rendeu entra na conta e passa a render também. Por isso cresce cada vez mais rápido.', h: `
-      <p><b>M = C × (1 + i)<sup>n</sup></b> &nbsp; e &nbsp; <b>J = M − C</b></p>
-      <ul><li>Os juros incidem sobre o <b>montante do período anterior</b>.</li><li>Crescimento <b>exponencial</b> (progressão geométrica).</li></ul>
-      <p><b>Exemplo:</b> R$ 1.000 a 10% ao mês por 3 meses: M = 1.000 × 1,1³ = 1.000 × 1,331 = <b>R$ 1.331</b>.</p>
-      <p><b>Potências úteis:</b> 1,1² = 1,21 · 1,1³ = 1,331 · 1,2² = 1,44 · 1,05² = 1,1025 · 1,02² = 1,0404.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 M = C × (1 + i)<sup>n</sup> · J = M − C</b>R$ 1.000 a 10% ao mês por 3 meses: M = 1.000 × 1,1³ = 1.000 × 1,331 = <b>R$ 1.331</b>.</div>
+      <p><b>Potências úteis:</b> 1,1² = 1,21 · 1,1³ = 1,331 · 1,2² = 1,44 · 1,05² = 1,1025 · 1,02² = 1,0404.</p>`,
+      av: ['Os juros incidem sobre o <b>montante do período anterior</b>.', 'O crescimento é <b>exponencial</b> (progressão geométrica).', 'A fórmula dá o <b>montante</b>. Para os juros, tire o capital.'] },
     { t: '🧮 Taxa e prazo na mesma unidade', ini: 'antes de qualquer conta, taxa e tempo precisam falar a mesma língua. Se a taxa é ao mês, o prazo vai em meses.', h: `
-      <ul><li><b>Juros simples:</b> converta a taxa <b>dividindo ou multiplicando</b>. 24% ao ano = 2% ao mês.</li>
-      <li><b>Juros compostos:</b> não divida. Use a <b>equivalência</b>: (1 + i ano) = (1 + i mês)<sup>12</sup>.</li></ul>
-      <p><b>Contagem de dias nos juros simples:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Dias do prazo</th><th>Ano</th></tr></thead><tbody>
-      <tr><td><b>Exatos</b></td><td>Calendário</td><td><b>365</b> ou 366</td></tr>
-      <tr><td><b>Ordinários ou comerciais</b></td><td>Meses de 30</td><td><b>360</b></td></tr>
-      <tr><td><b>Bancários</b></td><td><b>Calendário</b></td><td><b>360</b></td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Juros simples</b><b>Divida ou multiplique</b> a taxa. 24% ao ano = 2% ao mês.</div><div class="ce-am"><b>Juros compostos</b>Não divida. Use a <b>equivalência</b>: (1 + i ano) = (1 + i mês)<sup>12</sup></div></div>
+      <h4>Contagem de dias nos juros simples</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Dias do prazo</th><th>Ano</th></tr></thead><tbody><tr><td><b>Exatos</b></td><td>Calendário</td><td><b>365</b> ou 366</td></tr><tr><td><b>Ordinários ou comerciais</b></td><td>Meses de 30</td><td><b>360</b></td></tr><tr><td><b>Bancários</b></td><td><b>Calendário</b></td><td><b>360</b></td></tr></tbody></table></div>`,
+      av: ['Taxa e prazo na <b>mesma unidade</b>, antes de qualquer conta.', '<b>Bancários</b> misturam: dias do <b>calendário</b> com ano de <b>360</b>.', 'Dividir a taxa nos <b>compostos</b> é o erro clássico.'] },
     { t: '⚖️ Simples × compostos', ini: 'em um período inteiro, os dois dão o mesmo. Antes disso, o simples rende mais. Depois, o composto passa na frente e não para mais.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Montante maior</th></tr></thead><tbody>
-      <tr><td><b>n &lt; 1</b></td><td>Simples</td></tr><tr><td><b>n = 1</b></td><td>Iguais</td></tr><tr><td><b>n &gt; 1</b></td><td>Compostos</td></tr></tbody></table></div>
-      <p>Vale para mesmo capital, mesma taxa e prazo na unidade da taxa.</p>
-      <p><b>Exemplo a 10% ao mês:</b> em meio mês, o simples dá fator 1,05; o composto, √1,1 ≈ 1,0488.</p>` },
+      <div class="ce-fx"><div class="ce-vd"><b>n &lt; 1</b><span><b>Simples</b> é maior</span></div><div><b>n = 1</b><span>Iguais</span></div><div class="ce-am"><b>n &gt; 1</b><span><b>Compostos</b> é maior</span></div></div>
+      <div class="ce-cx ce-az"><b>🧮 A 10% ao mês</b>Em meio mês, o simples dá fator 1,05; o composto, √1,1 ≈ 1,0488.</div>`,
+      av: ['O composto <b>nem sempre</b> rende mais.', 'Em <b>um</b> período exato, os dois são iguais.', 'Vale para mesmo capital, mesma taxa e prazo na <b>unidade da taxa</b>.'] },
     { t: '🔀 Prazo quebrado: linear × exponencial', ini: 'quando o prazo não é inteiro, como 2 meses e meio, há dois jeitos de tratar a sobra: juros simples na parte quebrada ou composto em tudo.', h: `
-      <ul><li><b>Exponencial:</b> juros compostos em <b>todo</b> o prazo. M = C × (1 + i)<sup>2,5</sup>.</li>
-      <li><b>Linear:</b> compostos na parte <b>inteira</b> e <b>simples na fração</b>. M = C × (1 + i)² × (1 + i × 0,5).</li></ul>
-      <p>Na linear o montante é <b>maior</b>, porque em prazo menor que um período o simples rende mais.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Exponencial</b><small>M = C × (1 + i)<sup>2,5</sup></small>Juros compostos em <b>todo</b> o prazo</div><div class="ce-am"><b>Linear</b><small>M = C × (1 + i)² × (1 + i × 0,5)</small>Compostos na parte <b>inteira</b> e <b>simples na fração</b></div></div>`,
+      av: ['Na <b>linear</b>, o montante é <b>maior</b>.', 'O motivo: em prazo menor que um período, o <b>simples</b> rende mais.', 'Na linear, só a <b>fração</b> usa juros simples.'] }
   ],
   bizus: ['Simples: sempre sobre o começo.', 'Se aparecer 1,331, pense em 10% por 3 períodos.', 'Bancário é misto: conta dias reais, mas ano de 360.', 'Menos de um período, o simples ganha.', 'Linear dá mais que exponencial.'],
   jogos: [

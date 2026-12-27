@@ -2,50 +2,31 @@
 centralAdd({
   id: 'ti-python', revisado: '2026-12-27',
   fontes: 'Sintaxe e bibliotecas de Python e de R em resumo nosso, conferidas em material de estudo; códigos e contas próprios',
+  novo: 1,
   resumo: [
     { t: '🐍 Python: o básico', ini: 'Python é uma linguagem para dar ordens ao computador, com escrita próxima da língua comum.', h: `
-      <ul><li><b>Recuo (indentação):</b> é <b>obrigatório</b> e marca o que está dentro de cada bloco.</li><li><b>Tipagem dinâmica:</b> não se declara o tipo; ele vem do <b>valor</b>.</li><li><b>Tipagem forte:</b> somar texto com número, como <b>"2" + 3</b>, dá <b>erro</b>.</li><li><b>#</b> inicia comentário.</li><li><b>=</b> guarda um valor; <b>==</b> compara.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Operador</th><th>Faz</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>/</b></td><td>Divisão</td><td>9 / 2 = 4.5</td></tr>
-      <tr><td><b>//</b></td><td>Divisão <b>arredondada para baixo</b></td><td>9 // 2 = 4</td></tr>
-      <tr><td><b>%</b></td><td><b>Resto</b></td><td>9 % 2 = 1</td></tr>
-      <tr><td><b>**</b></td><td><b>Potência</b></td><td>3 ** 2 = 9</td></tr></tbody></table></div>` },
+      <ul><li><b>Recuo (indentação):</b> é <b>obrigatório</b> e marca o que está dentro de cada bloco.</li><li><b>Tipagem dinâmica:</b> não se declara o tipo; ele vem do <b>valor</b>.</li><li><b>#</b> inicia comentário.</li></ul>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Operador</th><th>Faz</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>/</b></td><td>Divisão</td><td>9 / 2 = 4.5</td></tr><tr><td><b>//</b></td><td>Divisão <b>arredondada para baixo</b></td><td>9 // 2 = 4</td></tr><tr><td><b>%</b></td><td><b>Resto</b></td><td>9 % 2 = 1</td></tr><tr><td><b>**</b></td><td><b>Potência</b></td><td>3 ** 2 = 9</td></tr></tbody></table></div>`,
+      av: ['<b>=</b> guarda um valor. <b>==</b> compara.', 'Tipagem <b>forte</b>: somar texto com número, como <b>"2" + 3</b>, dá <b>erro</b>.', 'Dinâmica e forte <b>não se contradizem</b>: o Python é as duas.'] },
     { t: '🧺 Coleções', ini: 'para guardar vários valores juntos, há quatro tipos principais de coleção.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Coleção</th><th>Escreve-se</th><th>Dá para mudar?</th></tr></thead><tbody>
-      <tr><td><b>Lista</b></td><td>[1, 2, 2]</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Tupla</b></td><td>(1, 2, 2)</td><td><b>Não</b></td></tr>
-      <tr><td><b>Conjunto</b> (set)</td><td>{1, 2}</td><td>Sim, e <b>não repete</b> valores</td></tr>
-      <tr><td><b>Dicionário</b></td><td>{"uf": "SP"}</td><td>Sim; guarda <b>chave e valor</b></td></tr></tbody></table></div>
-      <p><b>Funções e métodos úteis:</b></p>
-      <ul><li><b>len(x)</b> dá a <b>quantidade</b> de itens.</li><li><b>x.append(5)</b> põe o 5 no <b>fim</b> da lista.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Coleção</th><th>Escreve-se</th><th>Dá para mudar?</th></tr></thead><tbody><tr><td><b>Lista</b></td><td>[1, 2, 2]</td><td><b>Sim</b></td></tr><tr><td><b>Tupla</b></td><td>(1, 2, 2)</td><td><b>Não</b></td></tr><tr><td><b>Conjunto</b> (set)</td><td>{1, 2}</td><td>Sim, e <b>não repete</b> valores</td></tr><tr><td><b>Dicionário</b></td><td>{"uf": "SP"}</td><td>Sim; guarda <b>chave e valor</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>len(x)</b>Dá a <b>quantidade</b> de itens</div><div><b>x.append(5)</b>Põe o 5 no <b>fim</b> da lista</div></div>`,
+      av: ['<b>Tupla</b> não muda depois de criada.', '<b>Conjunto</b> não repete valores.', 'Lista usa <b>[ ]</b>, tupla usa <b>( )</b>, conjunto e dicionário usam <b>{ }</b>.'] },
     { t: '🔢 Posições, laços e funções', ini: 'em Python, a contagem das posições começa no zero, e não no um.', h: `
-      <p><b>Seja x = [10, 20, 30, 40]:</b></p>
-      <ul><li><b>x[0]</b> é 10, o <b>primeiro</b>.</li><li><b>x[-1]</b> é 40, o <b>último</b>.</li><li><b>x[1:3]</b> é [20, 30]. O <b>fim não entra</b>.</li></ul>
-      <p><b>range(4)</b> gera 0, 1, 2, 3. O <b>4 não entra</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Serve para</th></tr></thead><tbody>
-      <tr><td><b>if / elif / else</b></td><td>Escolher um caminho</td></tr>
-      <tr><td><b>for</b></td><td>Repetir para <b>cada item</b></td></tr>
-      <tr><td><b>while</b></td><td>Repetir <b>enquanto</b> a condição valer</td></tr>
-      <tr><td><b>break</b></td><td><b>Sair</b> do laço</td></tr>
-      <tr><td><b>continue</b></td><td><b>Pular</b> para a próxima volta</td></tr>
-      <tr><td><b>def</b></td><td>Criar uma <b>função</b></td></tr></tbody></table></div>` },
+      <h4>Seja x = [10, 20, 30, 40]</h4>
+      <div class="ce-cp"><div class="ce-az"><b>x[0]</b>10, o <b>primeiro</b></div><div class="ce-az"><b>x[-1]</b>40, o <b>último</b></div><div class="ce-am"><b>x[1:3]</b>[20, 30]: o <b>fim não entra</b></div><div class="ce-am"><b>range(4)</b>0, 1, 2, 3: o <b>4 não entra</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Serve para</th></tr></thead><tbody><tr><td><b>if / elif / else</b></td><td>Escolher um caminho</td></tr><tr><td><b>for</b></td><td>Repetir para <b>cada item</b></td></tr><tr><td><b>while</b></td><td>Repetir <b>enquanto</b> a condição valer</td></tr><tr><td><b>break</b></td><td><b>Sair</b> do laço</td></tr><tr><td><b>continue</b></td><td><b>Pular</b> para a próxima volta</td></tr><tr><td><b>def</b></td><td>Criar uma <b>função</b></td></tr></tbody></table></div>`,
+      av: ['A contagem começa no <b>0</b>.', 'Em x[1:3], entram as posições 1 e 2.', '<b>break</b> sai do laço. <b>continue</b> só pula para a próxima volta.'] },
     { t: '📚 Bibliotecas do Python', ini: 'biblioteca é um conjunto de ferramentas prontas. Basta importar e usar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Biblioteca</th><th>Para quê</th></tr></thead><tbody>
-      <tr><td><b>pandas</b></td><td>Tabelas de dados (<b>DataFrame</b>)</td></tr>
-      <tr><td><b>NumPy</b></td><td><b>Vetores e matrizes</b> de números</td></tr>
-      <tr><td><b>Matplotlib</b></td><td><b>Gráficos</b></td></tr>
-      <tr><td><b>scikit-learn</b></td><td><b>Aprendizado de máquina</b></td></tr>
-      <tr><td><b>TensorFlow</b></td><td><b>Redes neurais</b></td></tr></tbody></table></div>
-      <p><b>No pandas:</b></p>
-      <ul><li><b>read_csv()</b> <b>lê</b> um arquivo CSV; <b>to_csv()</b> <b>grava</b>.</li><li><b>head()</b> mostra as <b>primeiras</b> linhas; o padrão são 5.</li><li><b>groupby()</b> <b>agrupa</b>.</li></ul>
-      <p><b>DataFrame</b> tem linhas e colunas. <b>Series</b> é <b>uma só</b> coluna.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Biblioteca</th><th>Para quê</th></tr></thead><tbody><tr><td><b>pandas</b></td><td>Tabelas de dados (<b>DataFrame</b>)</td></tr><tr><td><b>NumPy</b></td><td><b>Vetores e matrizes</b> de números</td></tr><tr><td><b>Matplotlib</b></td><td><b>Gráficos</b></td></tr><tr><td><b>scikit-learn</b></td><td><b>Aprendizado de máquina</b></td></tr><tr><td><b>TensorFlow</b></td><td><b>Redes neurais</b></td></tr></tbody></table></div>
+      <h4>No pandas</h4>
+      <div class="ce-cp"><div><b>read_csv() e to_csv()</b><b>Lê</b> e <b>grava</b> um arquivo CSV</div><div><b>head()</b>Mostra as <b>primeiras</b> linhas; o padrão são 5</div><div><b>groupby()</b><b>Agrupa</b></div></div>`,
+      av: ['<b>DataFrame</b> tem linhas e colunas. <b>Series</b> é <b>uma só</b> coluna.', '<b>NumPy</b> é de vetores e matrizes. <b>pandas</b> é de tabelas.', '<b>Matplotlib</b> faz gráfico. <b>scikit-learn</b> faz aprendizado de máquina.'] },
     { t: '📈 Linguagem R', ini: 'R foi criada para estatística e gráficos. Algumas regras são o oposto das do Python.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Python</th><th>R</th></tr></thead><tbody>
-      <tr><td><b>Primeira posição</b></td><td>0</td><td><b>1</b></td></tr>
-      <tr><td><b>Guardar valor</b></td><td>x = 5</td><td>x <b>&lt;-</b> 5</td></tr>
-      <tr><td><b>Bloco</b></td><td>Recuo</td><td><b>Chaves</b> { }</td></tr></tbody></table></div>
-      <ul><li><b>c(4, 7, 9)</b> cria um <b>vetor</b>, com valores do <b>mesmo tipo</b>.</li><li><b>data.frame</b> é a tabela; cada coluna pode ter um tipo.</li><li><b>NA</b> indica valor <b>ausente</b>.</li><li><b>mean(x, na.rm = TRUE)</b> calcula a média <b>sem os ausentes</b>. Sem isso, o resultado é NA.</li></ul>
-      <p><b>Pacotes:</b> <b>ggplot2</b> faz gráficos; <b>dplyr</b> trata dados.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Python</th><th>R</th></tr></thead><tbody><tr><td><b>Primeira posição</b></td><td>0</td><td><b>1</b></td></tr><tr><td><b>Guardar valor</b></td><td>x = 5</td><td>x <b>&lt;-</b> 5</td></tr><tr><td><b>Bloco</b></td><td>Recuo</td><td><b>Chaves</b> { }</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>c(4, 7, 9)</b>Cria um <b>vetor</b>, com valores do <b>mesmo tipo</b></div><div><b>data.frame</b>É a tabela; cada coluna pode ter um tipo</div><div><b>NA</b>Valor <b>ausente</b></div></div>
+      <p><b>Pacotes:</b> <b>ggplot2</b> faz gráficos; <b>dplyr</b> trata dados.</p>`,
+      av: ['No R, a contagem começa no <b>1</b>. No Python, no <b>0</b>.', '<b>mean(x, na.rm = TRUE)</b> calcula a média sem os ausentes. Sem isso, o resultado é <b>NA</b>.', 'No R, o bloco vai entre <b>chaves</b>, e não pelo recuo.'] }
   ],
   bizus: ['O recuo faz parte do código.', 'Tupla é trancada; lista é livre.', 'Começa no zero, e o fim não entra.', 'pandas para tabela; Matplotlib para gráfico.', 'No R, o primeiro é o 1.'],
   jogos: [

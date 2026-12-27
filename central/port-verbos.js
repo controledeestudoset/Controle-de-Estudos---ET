@@ -2,57 +2,32 @@
 centralAdd({
   id: 'port-verbos', revisado: '2026-12-27',
   fontes: 'Tempos, modos, correlação e vozes verbais em resumo nosso, conferidos em material de estudo; frases e questões próprias',
+  novo: 1,
   resumo: [
     { t: '🕰️ Tempos do indicativo', ini: 'o indicativo mostra o que se trata como certo: ontem, hoje ou amanhã.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tempo</th><th>Exemplo</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Presente</b></td><td>estudo</td><td>Hábito ou verdade geral</td></tr>
-      <tr><td><b>Pretérito perfeito</b></td><td>estudei</td><td>Passado <b>acabado</b></td></tr>
-      <tr><td><b>Pretérito imperfeito</b></td><td>estudava</td><td>Passado que <b>se repetia</b> ou durava</td></tr>
-      <tr><td><b>Mais-que-perfeito</b></td><td>estudara, tinha estudado</td><td>Passado <b>antes</b> de outro passado</td></tr>
-      <tr><td><b>Futuro do presente</b></td><td>estudarei</td><td>Futuro</td></tr>
-      <tr><td><b>Futuro do pretérito</b></td><td>estudaria</td><td>Hipótese ou gentileza</td></tr></tbody></table></div>
-      <p><b>O tempo pode enganar:</b></p>
-      <ul><li>“Amanhã <b>viajo</b>”: presente com ideia de <b>futuro</b>.</li><li>“Em 1822, o Brasil <b>se torna</b> independente”: presente que conta o <b>passado</b>.</li><li>“O suspeito <b>teria</b> fugido”: quem fala <b>não garante</b>.</li></ul>
-      <p><b>Tenho estudado:</b> começou antes e <b>continua</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tempo</th><th>Exemplo</th><th>Ideia</th></tr></thead><tbody><tr><td><b>Presente</b></td><td>estudo</td><td>Hábito ou verdade geral</td></tr><tr><td><b>Pretérito perfeito</b></td><td>estudei</td><td>Passado <b>acabado</b></td></tr><tr><td><b>Pretérito imperfeito</b></td><td>estudava</td><td>Passado que <b>se repetia</b> ou durava</td></tr><tr><td><b>Mais-que-perfeito</b></td><td>estudara, tinha estudado</td><td>Passado <b>antes</b> de outro passado</td></tr><tr><td><b>Futuro do presente</b></td><td>estudarei</td><td>Futuro</td></tr><tr><td><b>Futuro do pretérito</b></td><td>estudaria</td><td>Hipótese ou gentileza</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>O tempo pode enganar</b><ul><li>“Amanhã <b>viajo</b>”: presente com ideia de <b>futuro</b></li><li>“Em 1822, o Brasil <b>se torna</b> independente”: presente que conta o <b>passado</b></li><li>“O suspeito <b>teria</b> fugido”: quem fala <b>não garante</b></li></ul></div>`,
+      av: ['<b>Tenho estudado</b> começou antes e <b>continua</b>.', '<b>Estudei</b> acabou. <b>Estudava</b> se repetia ou durava.', '<b>Mais-que-perfeito</b>: passado <b>antes</b> de outro passado.'] },
     { t: '🌫️ Subjuntivo e imperativo', ini: 'o subjuntivo mostra dúvida, desejo ou hipótese. O imperativo pede ou manda.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tempo do subjuntivo</th><th>Palavra que ajuda</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Presente</b></td><td>que eu</td><td>faça, estude</td></tr>
-      <tr><td><b>Imperfeito</b></td><td>se eu</td><td>fizesse, estudasse</td></tr>
-      <tr><td><b>Futuro</b></td><td>quando eu</td><td>fizer, estudar</td></tr></tbody></table></div>
-      <p><b>A troca de modo muda o sentido:</b></p>
-      <ul><li>“Procuro um curso que <b>tem</b> aulas à noite”: o curso <b>existe</b>.</li><li>“Procuro um curso que <b>tenha</b> aulas à noite”: <b>pode não existir</b>.</li></ul>
-      <p><b>Imperativo:</b> “<b>Faça</b> silêncio.” “Não <b>faça</b> barulho.” Com “você”, a forma é a do presente do subjuntivo.</p>
-      <p><b>Com “tu”, no afirmativo,</b> use o presente sem o s: tu falas, <b>fala</b> tu.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tempo do subjuntivo</th><th>Palavra que ajuda</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Presente</b></td><td>que eu</td><td>faça, estude</td></tr><tr><td><b>Imperfeito</b></td><td>se eu</td><td>fizesse, estudasse</td></tr><tr><td><b>Futuro</b></td><td>quando eu</td><td>fizer, estudar</td></tr></tbody></table></div>
+      <h4>A troca de modo muda o sentido</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Um curso que <b>tem</b> aulas à noite</b>O curso <b>existe</b></div><div class="ce-am"><b>Um curso que <b>tenha</b> aulas à noite</b><b>Pode não existir</b></div></div>
+      <p><b>Imperativo:</b> “<b>Faça</b> silêncio.” “Não <b>faça</b> barulho.” Com “você”, a forma é a do presente do subjuntivo.</p>`,
+      av: ['Com “tu”, no afirmativo, use o presente <b>sem o s</b>: tu falas, <b>fala</b> tu.', 'Futuro do subjuntivo: “quando eu <b>fizer</b>”, e não “fazer”.', 'Subjuntivo é <b>hipótese</b>. Indicativo é <b>certeza</b>.'] },
     { t: '⚖️ Correlação verbal', ini: 'os verbos da mesma frase precisam combinar entre si.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se aqui há</th><th>Ali vem</th></tr></thead><tbody>
-      <tr><td>Se eu <b>pudesse</b></td><td>eu <b>iria</b></td></tr>
-      <tr><td>Se eu <b>puder</b></td><td>eu <b>irei</b></td></tr>
-      <tr><td><b>Quero</b> que</td><td>você <b>venha</b></td></tr>
-      <tr><td><b>Queria</b> que</td><td>você <b>viesse</b></td></tr>
-      <tr><td>Se eu <b>tivesse podido</b></td><td>eu <b>teria ido</b></td></tr></tbody></table></div>
-      <p><b>Macete:</b> <b>-sse</b> combina com <b>-ria</b>.</p>
-      <p><b>Diferença de sentido:</b></p>
-      <ul><li><b>Se puder, irei:</b> é possível.</li><li><b>Se pudesse, iria:</b> é pouco provável.</li><li><b>Se tivesse podido, teria ido:</b> já não aconteceu.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se aqui há</th><th>Ali vem</th></tr></thead><tbody><tr><td>Se eu <b>pudesse</b></td><td>eu <b>iria</b></td></tr><tr><td>Se eu <b>puder</b></td><td>eu <b>irei</b></td></tr><tr><td><b>Quero</b> que</td><td>você <b>venha</b></td></tr><tr><td><b>Queria</b> que</td><td>você <b>viesse</b></td></tr><tr><td>Se eu <b>tivesse podido</b></td><td>eu <b>teria ido</b></td></tr></tbody></table></div>
+      <h4>Diferença de sentido</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Se puder, irei</b>É <b>possível</b></div><div class="ce-am"><b>Se pudesse, iria</b>É <b>pouco provável</b></div><div class="ce-vm"><b>Se tivesse podido, teria ido</b><b>Já não aconteceu</b></div></div>`,
+      av: ['<b>-sse</b> combina com <b>-ria</b>.', '“Se eu <b>pudesse</b>, eu <b>irei</b>” está errado.', '“<b>Quero</b> que venha”, mas “<b>queria</b> que <b>viesse</b>”.'] },
     { t: '🔄 Vozes do verbo', ini: 'na voz ativa, o sujeito faz. Na passiva, o sujeito recebe a ação.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Voz</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Ativa</b></td><td>O fiscal <b>analisou</b> as notas.</td></tr>
-      <tr><td><b>Passiva</b> com “ser”</td><td>As notas <b>foram analisadas</b> pelo fiscal.</td></tr>
-      <tr><td><b>Passiva</b> com “se”</td><td><b>Analisaram-se</b> as notas.</td></tr>
-      <tr><td><b>Reflexiva</b></td><td>Ana <b>se penteou</b>.</td></tr></tbody></table></div>
-      <p><b>Para passar à passiva:</b></p>
-      <ol><li>o complemento vira <b>sujeito</b>;</li><li>o verbo “ser” fica no <b>mesmo tempo</b>: analisou, <b>foi</b> analisado;</li><li>quem fazia vem com <b>“por”</b>.</li></ol>
-      <p><b>A passiva tem um verbo a mais:</b> analisa, <b>é analisado</b>; vai analisar, <b>vai ser analisado</b>.</p>
-      <p><b>Só há passiva</b> se o verbo tiver complemento <b>sem preposição</b>. “Precisa-se <b>de</b> médicos” não é passiva.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Voz</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Ativa</b></td><td>O fiscal <b>analisou</b> as notas.</td></tr><tr><td><b>Passiva</b> com “ser”</td><td>As notas <b>foram analisadas</b> pelo fiscal.</td></tr><tr><td><b>Passiva</b> com “se”</td><td><b>Analisaram-se</b> as notas.</td></tr><tr><td><b>Reflexiva</b></td><td>Ana <b>se penteou</b>.</td></tr></tbody></table></div>
+      <h4>Para passar à passiva</h4>
+      <div class="ce-pa"><div>O complemento vira <b>sujeito</b></div><div>O verbo “ser” fica no <b>mesmo tempo</b>: analisou, <b>foi</b> analisado</div><div>Quem fazia vem com <b>“por”</b></div></div>`,
+      av: ['A passiva tem <b>um verbo a mais</b>: vai analisar, <b>vai ser analisado</b>.', 'Só há passiva com complemento <b>sem preposição</b>.', '“Precisa-se <b>de</b> médicos” <b>não</b> é passiva.'] },
     { t: '🧨 Verbos que enganam', ini: 'alguns verbos mudam muito. O segredo é seguir o verbo de origem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Verbo</th><th>Quando eu…</th><th>Seguem igual</th></tr></thead><tbody>
-      <tr><td><b>ver</b></td><td><b>vir</b></td><td>prever, rever</td></tr>
-      <tr><td><b>vir</b></td><td><b>vier</b></td><td>intervir, convir</td></tr>
-      <tr><td><b>pôr</b></td><td><b>puser</b></td><td>propor, repor</td></tr>
-      <tr><td><b>ter</b></td><td><b>tiver</b></td><td>manter, deter</td></tr></tbody></table></div>
-      <p><b>No passado:</b> ele <b>interveio</b>, e não “interviu”. Ele <b>manteve</b>, e não “manteu”.</p>
-      <p><b>Terminados em -iar:</b> são regulares, como copiar: copio. <b>Exceções:</b> mediar, ansiar, remediar, incendiar, intermediar e odiar. Eu <b>medeio</b>, eu <b>odeio</b>.</p>
-      <p><b>Terminados em -ear:</b> passear: eu <b>passeio</b>, nós <b>passeamos</b>.</p>
-      <p><b>Reaver:</b> só tem as formas em que “haver” tem <b>v</b>. Ele <b>reouve</b> o dinheiro.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Verbo</th><th>Quando eu…</th><th>Seguem igual</th></tr></thead><tbody><tr><td><b>ver</b></td><td><b>vir</b></td><td>prever, rever</td></tr><tr><td><b>vir</b></td><td><b>vier</b></td><td>intervir, convir</td></tr><tr><td><b>pôr</b></td><td><b>puser</b></td><td>propor, repor</td></tr><tr><td><b>ter</b></td><td><b>tiver</b></td><td>manter, deter</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-am"><b>Terminados em -iar</b><small>eu medeio, eu odeio</small>Regulares, como copiar: copio. <b>Exceções:</b> mediar, ansiar, remediar, incendiar, intermediar e odiar</div><div><b>Terminados em -ear</b><small>eu passeio, nós passeamos</small>passear</div></div>`,
+      av: ['Ele <b>interveio</b>, e não “interviu”. Ele <b>manteve</b>, e não “manteu”.', 'Quando eu <b>vir</b> (ver). Quando eu <b>vier</b> (vir).', '<b>Reaver</b> só tem as formas em que “haver” tem <b>v</b>: ele <b>reouve</b> o dinheiro.'] }
   ],
   bizus: ['Estudei acabou; estudava se repetia.', 'Que eu faça, se eu fizesse, quando eu fizer.', 'SSE combina com RIA.', 'A passiva tem um verbo a mais.', 'Quando eu o vir: do verbo ver.'],
   jogos: [

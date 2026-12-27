@@ -2,56 +2,29 @@
 centralAdd({
   id: 'port-semantica', revisado: '2026-12-27',
   fontes: 'Significado das palavras e figuras de linguagem em resumo nosso, conferidos em material de estudo; frases e questões próprias',
+  novo: 1,
   resumo: [
     { t: '🎭 Denotação × conotação', ini: 'a mesma palavra pode ter o sentido do dicionário ou um sentido de imagem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Denotação</th><th>Conotação</th></tr></thead><tbody>
-      <tr><td><b>Sentido</b></td><td><b>Real</b></td><td><b>Figurado</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>A <b>chave</b> abriu a porta.</td><td>O estudo é a <b>chave</b> da aprovação.</td></tr>
-      <tr><td><b>Onde</b></td><td>Lei, manual, notícia</td><td>Poema, propaganda</td></tr></tbody></table></div>
-      <p><b>Macete:</b> <b>D</b>enotação é o sentido do <b>D</b>icionário.</p>
-      <p><b>O contexto decide.</b> “Ele tem um coração de pedra” não fala do órgão.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Denotação</b><small>A chave abriu a porta.</small>Sentido <b>real</b></div><div class="ce-am"><b>Conotação</b><small>O estudo é a chave da aprovação.</small>Sentido <b>figurado</b></div></div>
+      <p><b>Onde aparece:</b> denotação, em lei, manual e notícia; conotação, em poema e propaganda.</p>`,
+      av: ['<b>D</b>enotação é o sentido do <b>D</b>icionário.', 'Quem decide é o <b>contexto</b>, e não a palavra sozinha.', '“Coração de pedra” não fala do órgão: é <b>figurado</b>.'] },
     { t: '🔁 Sinônimos, antônimos e hiperônimos', ini: 'as palavras têm parentesco: algumas se parecem no sentido, outras se opõem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Relação</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Sinônimos:</b> sentido próximo</td><td>calmo, tranquilo</td></tr>
-      <tr><td><b>Antônimos:</b> sentido oposto</td><td>claro, escuro</td></tr>
-      <tr><td><b>Hiperônimo:</b> o mais <b>amplo</b></td><td>fruta</td></tr>
-      <tr><td><b>Hipônimo:</b> o mais <b>específico</b></td><td>banana</td></tr></tbody></table></div>
-      <p><b>Sinônimo perfeito quase não existe.</b> Por isso, a prova pergunta se a troca vale <b>naquele contexto</b>.</p>
-      <p><b>Exemplo:</b> “Ele <b>quebrou</b> o acordo” aceita “<b>descumpriu</b>”. “Ele <b>quebrou</b> o copo” não aceita.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Sinônimos</b><small>calmo, tranquilo</small>Sentido <b>próximo</b></div><div class="ce-am"><b>Antônimos</b><small>claro, escuro</small>Sentido <b>oposto</b></div><div class="ce-vd"><b>Hiperônimo</b><small>fruta</small>O mais <b>amplo</b></div><div><b>Hipônimo</b><small>banana</small>O mais <b>específico</b></div></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>“Ele <b>quebrou</b> o acordo” aceita “<b>descumpriu</b>”. “Ele <b>quebrou</b> o copo” não aceita.</div>`,
+      av: ['Sinônimo <b>perfeito</b> quase não existe.', 'A prova pergunta se a troca vale <b>naquele contexto</b>.', '<b>Hiper</b> é o maior grupo. <b>Hipo</b>, o menor.'] },
     { t: '👯 Homônimos e parônimos', ini: 'algumas palavras têm som ou escrita iguais, mas sentidos diferentes. Outras são só parecidas.', h: `
-      <ul><li><b>Homônimos:</b> som ou escrita <b>iguais</b>, com sentidos diferentes.</li><li><b>Parônimos:</b> só <b>parecidos</b>.</li></ul>
-      <p><b>Pares que mais caem:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Sentido</th></tr></thead><tbody>
-      <tr><td><b>sessão</b></td><td>reunião, tempo de um filme</td></tr>
-      <tr><td><b>seção</b></td><td>parte, setor</td></tr>
-      <tr><td><b>cessão</b></td><td>ato de ceder</td></tr>
-      <tr><td><b>ratificar</b></td><td>confirmar</td></tr>
-      <tr><td><b>retificar</b></td><td>corrigir</td></tr>
-      <tr><td><b>infringir</b></td><td>violar</td></tr>
-      <tr><td><b>infligir</b></td><td>aplicar pena</td></tr>
-      <tr><td><b>descri&shy;minar</b></td><td>tirar o crime</td></tr>
-      <tr><td><b>discri&shy;minar</b></td><td>separar, distinguir</td></tr>
-      <tr><td><b>eminente</b></td><td>importante</td></tr>
-      <tr><td><b>iminente</b></td><td>prestes a ocorrer</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Homônimos</b>Som ou escrita <b>iguais</b>, com sentidos diferentes</div><div class="ce-am"><b>Parônimos</b>Só <b>parecidos</b></div></div>
+      <h4>Pares que mais caem</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Sentido</th></tr></thead><tbody><tr><td><b>sessão</b></td><td>reunião, tempo de um filme</td></tr><tr><td><b>seção</b></td><td>parte, setor</td></tr><tr><td><b>cessão</b></td><td>ato de ceder</td></tr><tr><td><b>ratificar</b></td><td>confirmar</td></tr><tr><td><b>retificar</b></td><td>corrigir</td></tr><tr><td><b>infringir</b></td><td>violar</td></tr><tr><td><b>infligir</b></td><td>aplicar pena</td></tr><tr><td><b>descri&shy;minar</b></td><td>tirar o crime</td></tr><tr><td><b>discri&shy;minar</b></td><td>separar, distinguir</td></tr><tr><td><b>eminente</b></td><td>importante</td></tr><tr><td><b>iminente</b></td><td>prestes a ocorrer</td></tr></tbody></table></div>`,
+      av: ['<b>Sessão</b> é reunião. <b>Seção</b> é setor. <b>Cessão</b> é ceder.', '<b>Ratificar</b> confirma. <b>Retificar</b> corrige.', '<b>Infringir</b> é violar. <b>Infligir</b> é aplicar pena.'] },
     { t: '❓ Polissemia e ambiguidade', ini: 'uma frase com dois sentidos pode fazer rir em uma piada, mas atrapalha em um ofício.', h: `
-      <ul><li><b>Polissemia:</b> <b>uma</b> palavra com <b>vários</b> sentidos ligados. “Boca do animal”, “boca do túnel”.</li><li><b>Ambiguidade:</b> a <b>frase</b> permite duas leituras.</li></ul>
-      <p><b>Exemplos de ambiguidade:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Dúvida</th></tr></thead><tbody>
-      <tr><td>Léo viu Rui com <b>seu</b> irmão.</td><td>Irmão de quem?</td></tr>
-      <tr><td>Peguei o táxi <b>correndo</b>.</td><td>Quem corria?</td></tr></tbody></table></div>
-      <p><b>Como corrigir:</b> mude a ordem ou troque a palavra. “<b>Correndo</b>, peguei o táxi.” “Com o irmão <b>dele</b>” ainda pode ser ambíguo: prefira “com o irmão <b>de Rui</b>”.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Polissemia</b><small>boca do animal, boca do túnel</small><b>Uma palavra</b> com <b>vários</b> sentidos ligados</div><div class="ce-vm"><b>Ambiguidade</b>A <b>frase</b> permite duas leituras</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Frase</th><th>Dúvida</th></tr></thead><tbody><tr><td>Léo viu Rui com <b>seu</b> irmão.</td><td>Irmão de quem?</td></tr><tr><td>Peguei o táxi <b>correndo</b>.</td><td>Quem corria?</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vd"><b>Como corrigir</b>Mude a ordem ou troque a palavra: “<b>Correndo</b>, peguei o táxi.”</div>`,
+      av: ['“Com o irmão <b>dele</b>” ainda pode ser ambíguo: prefira “com o irmão <b>de Rui</b>”.', '<b>“Seu”</b> é a causa mais comum de ambiguidade.', 'Polissemia é da <b>palavra</b>. Ambiguidade é da <b>frase</b>.'] },
     { t: '🎨 Figuras de linguagem', ini: 'as figuras dão força ao que se diz. São usadas até na conversa do dia a dia.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Figura</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Comparação:</b> com “como”</td><td>Ela é forte <b>como</b> um touro.</td></tr>
-      <tr><td><b>Metáfora:</b> sem “como”</td><td>Ela <b>é</b> um touro.</td></tr>
-      <tr><td><b>Metonímia:</b> troca por algo ligado</td><td>Li <b>Machado</b>.</td></tr>
-      <tr><td><b>Personi&shy;ficação:</b> coisa vira gente</td><td>O vento <b>cantava</b>.</td></tr>
-      <tr><td><b>Hipérbole:</b> exagero</td><td>Chorei <b>rios</b>.</td></tr>
-      <tr><td><b>Eufemismo:</b> suaviza</td><td>Ele <b>nos deixou</b>.</td></tr>
-      <tr><td><b>Antítese:</b> opostos lado a lado</td><td>O <b>dia</b> e a <b>noite</b>.</td></tr>
-      <tr><td><b>Paradoxo:</b> opostos ao mesmo tempo</td><td>Silêncio que <b>grita</b>.</td></tr>
-      <tr><td><b>Pleonasmo:</b> repete a ideia</td><td>Vi com meus <b>próprios olhos</b>.</td></tr></tbody></table></div>
-      <p>A personificação também se chama <b>prosopopeia</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Figura</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Comparação:</b> com “como”</td><td>Ela é forte <b>como</b> um touro.</td></tr><tr><td><b>Metáfora:</b> sem “como”</td><td>Ela <b>é</b> um touro.</td></tr><tr><td><b>Metonímia:</b> troca por algo ligado</td><td>Li <b>Machado</b>.</td></tr><tr><td><b>Personi&shy;ficação:</b> coisa vira gente</td><td>O vento <b>cantava</b>.</td></tr><tr><td><b>Hipérbole:</b> exagero</td><td>Chorei <b>rios</b>.</td></tr><tr><td><b>Eufemismo:</b> suaviza</td><td>Ele <b>nos deixou</b>.</td></tr><tr><td><b>Antítese:</b> opostos lado a lado</td><td>O <b>dia</b> e a <b>noite</b>.</td></tr><tr><td><b>Paradoxo:</b> opostos ao mesmo tempo</td><td>Silêncio que <b>grita</b>.</td></tr><tr><td><b>Pleonasmo:</b> repete a ideia</td><td>Vi com meus <b>próprios olhos</b>.</td></tr></tbody></table></div>`,
+      av: ['Com <b>“como”</b> é comparação. Sem ele, <b>metáfora</b>.', '<b>Antítese</b>: opostos lado a lado. <b>Paradoxo</b>: opostos ao mesmo tempo.', 'A personificação também se chama <b>prosopopeia</b>.'] }
   ],
   bizus: ['Denotação: dicionário.', 'Fruta é o hiperônimo; banana, o hipônimo.', 'Ratificar confirma; retificar corrige.', 'Polissemia é da palavra; ambiguidade é da frase.', 'Tem “como”: comparação. Não tem: metáfora.'],
   jogos: [

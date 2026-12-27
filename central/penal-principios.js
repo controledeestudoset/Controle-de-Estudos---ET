@@ -4,39 +4,34 @@ const P = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.ht
 centralAdd({
   id: 'penal-principios', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 5º, XXXIX, XL, XLV e LXXXI, e 62, § 1º, com a EC 142/2026, e Código Penal, arts. 1º a 8º, conferidos no Planalto; Súmula 711 do STF, critérios da insignificância e doutrina conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '📜 Legalidade', ini: 'ninguém pode ser punido por algo que ainda não era crime no dia em que fez.', h: `
-      <p><b>Legalidade = reserva legal + anterioridade.</b></p>
-      <ul><li><b>Reserva legal:</b> só <b>lei</b> cria crime e pena.</li><li><b>Anterioridade:</b> a lei vem <b>antes</b> do fato.</li><li><b>Taxatividade:</b> a lei precisa ser <b>clara</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Pode?</th></tr></thead><tbody>
-      <tr><td><b>Medida provisória</b> cria crime</td><td><b>Não</b></td></tr>
-      <tr><td>Analogia <b>contra</b> o réu</td><td><b>Não</b></td></tr>
-      <tr><td>Analogia <b>a favor</b> do réu</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Norma penal em branco</b>, com complemento em portaria</td><td><b>Sim</b></td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>Legalidade</b><b>Reserva legal</b> + <b>anterioridade</b></div>
+      <div class="ce-cp"><div><b>Reserva legal</b>Só <b>lei</b> cria crime e pena</div><div><b>Anterioridade</b>A lei vem <b>antes</b> do fato</div><div><b>Taxatividade</b>A lei precisa ser <b>clara</b></div></div>
+      <h4>Pode?</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Não</b><ul><li><b>Medida provisória</b> criar crime</li><li>Analogia <b>contra</b> o réu</li></ul></div><div class="ce-vd"><b>Sim</b><ul><li>Analogia <b>a favor</b> do réu</li><li><b>Norma penal em branco</b>, com complemento em portaria</li></ul></div></div>`,
+      av: ['Analogia <b>a favor</b> do réu é permitida.', 'Norma penal em branco completada por <b>portaria</b> não fere a legalidade.', 'Medida provisória <b>não cria crime</b>.'] },
     { t: '⚖️ Outros princípios', ini: 'o direito penal é a última saída. Se outro ramo do direito resolve, ele fica de fora.', h: `
-      <ul><li><b>Intervenção mínima:</b> é <b>fragmentário</b> (só o mais grave) e <b>subsidiário</b> (última opção).</li><li><b>Alteridade:</b> não se pune a <b>autolesão</b>.</li><li><b>Intranscendência:</b> a pena não passa do condenado. A <b>reparação do dano</b> alcança os herdeiros, até o valor herdado.</li></ul>
-      <p><b>Insignificância:</b> exclui a <b>tipicidade material</b>. O STF exige:</p>
-      <ul><li><b>mínima</b> ofensividade;</li><li><b>ausência</b> de periculosidade social;</li><li><b>reduzido</b> grau de reprovabilidade;</li><li><b>inexpressiva</b> lesão.</li></ul>
-      <p><b>Novidade de dezembro de 2026:</b> a EC 142 pôs no art. 5º o <b>rigor necessário</b> da pena, para dar justiça à vítima, reparar o dano e proteger a sociedade.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Intervenção mínima</b>É <b>fragmentário</b> (só o mais grave) e <b>subsidiário</b> (última opção)</div><div class="ce-az"><b>Alteridade</b>Não se pune a <b>autolesão</b></div><div class="ce-az"><b>Intranscendência</b>A pena não passa do condenado</div></div>
+      <div class="ce-cx ce-am"><b>Insignificância: exigências do STF</b><ul><li><b>Mínima</b> ofensividade</li><li><b>Ausência</b> de periculosidade social</li><li><b>Reduzido</b> grau de reprovabilidade</li><li><b>Inexpressiva</b> lesão</li></ul></div>
+      <div class="ce-cx ce-az"><b>🆕 EC 142, de dezembro de 2026</b>Pôs no art. 5º o <b>rigor necessário</b> da pena, para dar justiça à vítima, reparar o dano e proteger a sociedade.</div>`,
+      av: ['A insignificância exclui a <b>tipicidade material</b>, e não a culpabilidade.', 'A <b>reparação do dano</b> alcança os herdeiros, até o valor herdado. A pena, nunca.', 'Valor pequeno, sozinho, <b>não basta</b>: são quatro requisitos.'] },
     { t: '⏳ Lei penal no tempo', ini: 'se a lei melhora para o réu, ela volta no tempo. Se piora, vale só para a frente.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lei nova</th><th>Efeito</th></tr></thead><tbody>
-      <tr><td><b>Deixa de ser crime</b> (abolitio criminis)</td><td>Cessam a execução e os efeitos <b>penais</b>. Os <b>civis</b> ficam</td></tr>
-      <tr><td><b>Mais favorável</b></td><td><b>Retroage</b>, mesmo após o trânsito em julgado</td></tr>
-      <tr><td><b>Mais grave</b></td><td><b>Não</b> retroage</td></tr></tbody></table></div>
-      <p><b>Lei temporária ou excepcional:</b> pune o fato praticado na sua vigência, <b>mesmo depois</b> de acabar.</p>
-      <p><b>Crime permanente ou continuado:</b> vale a lei <b>mais grave</b>, se ela entrou em vigor <b>antes de o crime cessar</b> (Súmula 711 do STF).</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Deixa de ser crime</b><b>Abolitio criminis</b>: cessam a execução e os efeitos <b>penais</b>. Os <b>civis</b> ficam.</div><div class="ce-vd"><b>Mais favorável</b><b>Retroage</b>, mesmo após o trânsito em julgado</div><div class="ce-vm"><b>Mais grave</b><b>Não</b> retroage</div></div>
+      <div class="ce-cx ce-am"><b>Lei temporária ou excepcional</b>Pune o fato praticado na sua vigência, <b>mesmo depois</b> de acabar.</div>`,
+      av: ['Crime permanente ou continuado: vale a lei <b>mais grave</b>, se ela entrou em vigor <b>antes de o crime cessar</b> (Súmula 711 do STF).', 'Na abolitio criminis, o dever de <b>indenizar</b> continua.', 'O trânsito em julgado <b>não impede</b> a lei mais favorável.'] },
     { t: '🗺️ Tempo e lugar do crime', ini: 'o tempo é só o da ação. O lugar pode ser o da ação e também o do resultado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Regra</th><th>Teoria</th></tr></thead><tbody>
-      <tr><td><b>Tempo</b></td><td>Momento da <b>ação ou omissão</b></td><td>Atividade</td></tr>
-      <tr><td><b>Lugar</b></td><td>Onde houve a <b>ação ou omissão</b> e onde ocorreu ou deveria ocorrer o <b>resultado</b></td><td>Ubiquidade</td></tr></tbody></table></div>
-      <p><b>Extensão do território brasileiro:</b></p>
-      <ul><li>navio ou avião <b>público</b>, ou a serviço do governo: <b>em qualquer lugar</b>;</li><li>navio <b>privado</b> brasileiro: em <b>alto-mar</b>;</li><li>avião <b>privado</b> brasileiro: no espaço aéreo correspondente ao alto-mar.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Tempo do crime</b><small>teoria da atividade</small>Momento da <b>ação ou omissão</b></div><div class="ce-am"><b>Lugar do crime</b><small>teoria da ubiquidade</small>Onde houve a <b>ação ou omissão</b> e onde ocorreu ou deveria ocorrer o <b>resultado</b></div></div>
+      <h4>Extensão do território brasileiro</h4>
+      <ul><li>Navio ou avião <b>público</b>, ou a serviço do governo: <b>em qualquer lugar</b>.</li><li>Navio <b>privado</b> brasileiro: em <b>alto-mar</b>.</li><li>Avião <b>privado</b> brasileiro: no espaço aéreo correspondente ao alto-mar.</li></ul>`,
+      av: ['<b>Lugar</b> é ubiquidade; <b>tempo</b> é atividade. A banca inverte.', 'Navio <b>privado</b> em porto estrangeiro não é território brasileiro.', 'O tempo do crime é o da <b>ação</b>, mesmo que o resultado venha depois.'] },
     { t: '✈️ Crimes no exterior', ini: 'em alguns casos, a lei brasileira alcança até o crime cometido fora do país.', h: `
-      <p><b>Incondicionada:</b> aplica-se <b>mesmo que</b> o agente já tenha sido julgado lá fora. Crimes contra:</p>
-      <ul><li>a <b>vida ou a liberdade</b> do Presidente da República;</li><li>o <b>patrimônio ou a fé pública</b> dos entes e entidades públicas;</li><li>a <b>administração pública</b>, por quem está a seu serviço.</li></ul>
-      <p>Também o <b>genocídio</b>, se o agente for brasileiro ou domiciliado no Brasil.</p>
-      <p><b>Condicionada:</b> crime <b>praticado por brasileiro</b>, previsto em <b>tratado</b> ou em navio ou avião <b>privado</b> do Brasil, se não julgado lá. Exige, entre outras condições, que o agente <b>entre no país</b> e que o fato seja <b>crime também lá</b>.</p>
-      <p><b>Pena já cumprida fora:</b> se <b>idêntica</b>, desconta. Se <b>diversa</b>, atenua.</p>` }
+      <div class="ce-cx ce-vm"><b>Incondicionada: aplica-se <b>mesmo que</b> já julgado lá fora</b><ul><li>Contra a <b>vida ou a liberdade</b> do Presidente da República</li><li>Contra o <b>patrimônio ou a fé pública</b> dos entes e entidades públicas</li><li>Contra a <b>administração pública</b>, por quem está a seu serviço</li><li><b>Genocídio</b>, se o agente for brasileiro ou domiciliado no Brasil</li></ul></div>
+      <div class="ce-cx ce-am"><b>Condicionada: se não julgado lá</b>Crime <b>praticado por brasileiro</b>, previsto em <b>tratado</b> ou em navio ou avião <b>privado</b> do Brasil. Exige, entre outras condições, que o agente <b>entre no país</b> e que o fato seja <b>crime também lá</b>.</div>
+      <h4>Pena já cumprida fora</h4>
+      <div class="ce-cp"><div><b>Idêntica</b><b>Desconta</b></div><div><b>Diversa</b><b>Atenua</b></div></div>`,
+      av: ['Crime contra o Presidente só entra se for contra a <b>vida</b> ou a <b>liberdade</b>.', 'Crime praticado por <b>brasileiro</b> é hipótese <b>condicionada</b>.', 'Na incondicionada, <b>não importa</b> ter sido absolvido ou condenado lá.'] }
   ],
   bizus: ['Só lei, antes e clara.', 'Insignificância é MARI: mínima, ausência, reduzido, inexpressiva.', 'Melhorou, volta. Piorou, só daqui para a frente.', 'LUTA: lugar, ubiquidade; tempo, atividade.', 'Idêntica desconta; diversa atenua.'],
   jogos: [

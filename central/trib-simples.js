@@ -5,44 +5,33 @@ const F = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicaocompil
 centralAdd({
   id: 'trib-simples', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'LC 123/2006, arts. 3º, 12, 13, 13-A, 16, 17, 18-A, 21, 23, 24, 28 a 30 e 41, e Constituição, art. 146, conferidos no Planalto; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏪 Quem pode ser', ini: 'o tamanho se mede pela receita bruta do ano.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Receita no ano</th></tr></thead><tbody>
-      <tr><td><b>MEI</b></td><td>Até <b>R$ 81 mil</b></td></tr>
-      <tr><td><b>Micro&shy;empresa</b></td><td>Até <b>R$ 360 mil</b></td></tr>
-      <tr><td><b>Pequeno porte</b></td><td>Acima disso, até <b>R$ 4,8 milhões</b></td></tr></tbody></table></div>
-      <p><b>Começou no meio do ano?</b> O limite é <b>proporcional</b> aos meses de atividade.</p>
-      <p><b>Exemplo:</b> aberta em outubro, a empresa tem 3 meses. O limite do pequeno porte, no ano, é 4,8 milhões ÷ 12 × 3, ou <b>R$ 1,2 milhão</b>.</p>
-      <p><b>Não entram na receita</b> as vendas <b>canceladas</b> e os descontos <b>incondicionais</b>.</p>` },
+      <div class="ce-fx"><div class="ce-vd"><b>MEI</b><span>Até <b>R$ 81 mil</b></span></div><div class="ce-az"><b>Microempresa</b><span>Até <b>R$ 360 mil</b></span></div><div class="ce-am"><b>Pequeno porte</b><span>Acima disso, até <b>R$ 4,8 milhões</b></span></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Aberta em outubro: 3 meses de atividade</b>Limite do pequeno porte no ano: 4,8 milhões ÷ 12 × 3 = <b>R$ 1,2 milhão</b>.</div>`,
+      av: ['Começou no meio do ano? O limite é <b>proporcional</b>.', '<b>Não entram na receita</b> as vendas canceladas e os descontos <b>incondicionais</b>.', 'O limite é da receita <b>bruta</b> no ano, e não do lucro.'] },
     { t: '🧾 O que a guia única paga', ini: 'um só documento, por mês, reúne tributos dos três níveis.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dentro da guia</th><th>Fora da guia</th></tr></thead><tbody>
-      <tr><td>IRPJ, CSLL, PIS, Cofins e IPI</td><td><b>IOF</b>, II, IE e <b>ITR</b></td></tr>
-      <tr><td><b>INSS</b> da empresa, em regra</td><td>INSS do <b>empregado</b></td></tr>
-      <tr><td><b>ICMS</b> e <b>ISS</b></td><td><b>FGTS</b></td></tr></tbody></table></div>
-      <p><b>Limite menor para ICMS e ISS:</b> só cabem na guia até <b>R$ 3,6 milhões</b> de receita por ano.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dentro da guia</th><th>Fora da guia</th></tr></thead><tbody><tr><td>IRPJ, CSLL, PIS, Cofins e IPI</td><td><b>IOF</b>, II, IE e <b>ITR</b></td></tr><tr><td><b>INSS</b> da empresa, em regra</td><td>INSS do <b>empregado</b></td></tr><tr><td><b>ICMS</b> e <b>ISS</b></td><td><b>FGTS</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Limite menor para ICMS e ISS</b>Só cabem na guia até <b>R$ 3,6 milhões</b> de receita por ano.</div>
       <p><b>Tem filiais?</b> A <b>matriz</b> recolhe por todas.</p>
-      <p><b>Com a reforma</b>, a empresa do Simples poderá escolher: pagar IBS e CBS na guia única <b>ou</b> por fora, pelo regime comum.</p>` },
+      <p><b>Com a reforma</b>, a empresa do Simples poderá escolher: pagar IBS e CBS na guia única <b>ou</b> por fora, pelo regime comum.</p>`,
+      av: ['A guia única <b>não</b> paga tudo: FGTS, IOF, II, IE e ITR ficam fora.', 'O limite geral é 4,8 milhões, mas ICMS e ISS só cabem até <b>3,6 milhões</b>.', 'O INSS do <b>empregado</b> fica fora. O da empresa, em regra, dentro.'] },
     { t: '✍️ Opção', ini: 'entrar é escolha da empresa. Sair no meio do ano, não.', h: `
-      <p><b>É opcional.</b> Feita a escolha, ela é <b>irretratável</b> para todo o ano.</p>
-      <p><b>Optou?</b> Aceitou também receber <b>avisos eletrônicos</b> do Fisco, inclusive intimações. Se não abrir em <b>45 dias</b>, a consulta se considera feita.</p>
-      <p><b>O MEI</b> paga valores <b>fixos</b> por mês, seja qual for a receita daquele mês.</p>
-      <p><b>Preço da opção:</b></p>
-      <ul><li>a empresa <b>não toma nem passa</b> crédito dos tributos da guia;</li><li>não usa <b>incentivo fiscal</b>.</li></ul>
-      <p><b>Exceção no ICMS:</b> o comprador que <b>não</b> é do Simples pode ter crédito do imposto que incidiu na compra.</p>` },
+      <div class="ce-cx ce-az"><b>É opcional</b>Feita a escolha, ela é <b>irretratável</b> para todo o ano.</div>
+      <p><b>Optou?</b> Aceitou também receber <b>avisos eletrônicos</b> do Fisco. Se não abrir em <b>45 dias</b>, a consulta se considera feita.</p>
+      <div class="ce-cx ce-vm"><b>O preço da opção</b><ul><li><b>Não toma nem passa</b> crédito dos tributos da guia</li><li>Não usa <b>incentivo fiscal</b></li></ul></div>
+      <p><b>O MEI</b> paga valores <b>fixos</b> por mês, seja qual for a receita daquele mês.</p>`,
+      av: ['Exceção no ICMS: o comprador que <b>não</b> é do Simples pode ter crédito do imposto que incidiu na compra.', 'Não dá para sair no meio do ano só por mudar de ideia: a opção é <b>irretratável</b>.', 'Ignorar o aviso eletrônico <b>não</b> evita a intimação.'] },
     { t: '🚫 Quem não pode', ini: 'há barreiras pelo sócio, pela dívida e pela atividade.', h: `
-      <p><b>Fora de qualquer benefício da lei</b>, entre outros casos:</p>
-      <ul><li>tem outra <b>pessoa jurídica</b> como sócia;</li><li>é <b>filial</b> de empresa do exterior.</li></ul>
-      <p><b>Fora do Simples</b>, entre outros casos:</p>
-      <ul><li>tem sócio com domicílio no <b>exterior</b>;</li><li>tem o <b>governo</b> como sócio;</li><li>tem <b>dívida</b> com o INSS ou com o Fisco, sem suspensão;</li><li>gera ou distribui <b>energia</b>;</li><li>fabrica ou importa <b>automóveis</b>.</li></ul>
-      <p><b>Dívida parcelada</b> não impede, porque está <b>suspensa</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Fora de qualquer benefício da lei</b><ul><li>Tem outra <b>pessoa jurídica</b> como sócia</li><li>É <b>filial</b> de empresa do exterior</li></ul></div><div class="ce-am"><b>Fora só do Simples</b><ul><li>Sócio com domicílio no <b>exterior</b></li><li><b>Governo</b> como sócio</li><li><b>Dívida</b> com o INSS ou com o Fisco, sem suspensão</li><li>Gera ou distribui <b>energia</b></li><li>Fabrica ou importa <b>automóveis</b></li></ul></div></div>
+      <p>As duas listas trazem só os casos mais cobrados.</p>`,
+      av: ['<b>Dívida parcelada</b> não impede, porque está <b>suspensa</b>.', 'Sócio <b>no exterior</b> tira do Simples, mas não de todos os benefícios.', 'Ter <b>pessoa jurídica</b> como sócia tira de tudo.'] },
     { t: '🚪 Saída e cobrança', ini: 'a empresa sai porque quer, porque deve ou porque foi retirada.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Quando</th></tr></thead><tbody>
-      <tr><td><b>Por opção</b></td><td>A empresa escolhe sair</td></tr>
-      <tr><td><b>Obriga&shy;tória</b></td><td>Passou do limite ou caiu em proibição</td></tr>
-      <tr><td><b>De ofício</b></td><td>O Fisco retira, por não comunicar, por <b>embaraço</b> ou por sócio de fachada</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Quando</th></tr></thead><tbody><tr><td><b>Por opção</b></td><td>A empresa escolhe sair</td></tr><tr><td><b>Obriga&shy;tória</b></td><td>Passou do limite ou caiu em proibição</td></tr><tr><td><b>De ofício</b></td><td>O Fisco retira, por não comunicar, por <b>embaraço</b> ou por sócio de fachada</td></tr></tbody></table></div>
       <p><b>Nos dois primeiros casos</b>, a própria empresa <b>comunica</b>.</p>
-      <p><b>Cobrança na Justiça:</b> em regra, a dívida é inscrita na dívida ativa da <b>União</b> e cobrada pela <b>Procuradoria-Geral da Fazenda Nacional</b>, mesmo a parte de ICMS e ISS.</p>
-      <p><b>Ações contra o Simples</b> também são movidas, em regra, contra a <b>União</b>.</p>` }
+      <div class="ce-cx ce-az"><b>Cobrança na Justiça</b>Em regra, a dívida é inscrita na dívida ativa da <b>União</b> e cobrada pela <b>Procuradoria-Geral da Fazenda Nacional</b>, mesmo a parte de ICMS e ISS.</div>`,
+      av: ['Quem cobra, em regra, é a <b>PGFN</b>, até a parte estadual e municipal.', 'Ações contra o Simples também são movidas, em regra, contra a <b>União</b>.', 'Exclusão <b>de ofício</b> é feita pelo Fisco. Por opção, pela empresa.'] }
   ],
   bizus: ['81 mil, 360 mil, 4,8 milhões.', 'Guia única tem ICMS e ISS; não tem IOF nem FGTS.', 'Entrou, fica o ano todo.', 'Sócio empresa ou sócio no exterior: porta fechada.', 'Quem cobra é a Fazenda Nacional.'],
   jogos: [

@@ -2,46 +2,32 @@
 centralAdd({
   id: 'ti-mineracao', revisado: '2026-12-27',
   fontes: 'Conceitos de mineração de dados, CRISP-DM, Big Data e NoSQL em resumo nosso, conferidos em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '⛏️ O que é minerar dados', ini: 'é procurar, em muitos dados, padrões que ninguém tinha visto. Por exemplo, notas fiscais com comportamento estranho.', h: `
       <p><b>Mineração de dados:</b> descobrir <b>padrões úteis</b> em grande volume de dados.</p>
-      <p><b>CRISP-DM: as seis fases</b></p>
-      <ol><li>Entender o <b>negócio</b>.</li><li>Entender os <b>dados</b>.</li><li><b>Preparar</b> os dados.</li><li><b>Modelar</b>.</li><li><b>Avaliar</b>.</li><li><b>Implantar</b>.</li></ol>
-      <ul><li>É um ciclo: dá para <b>voltar</b> a uma fase anterior.</li><li>A <b>preparação</b> costuma ser a que mais toma tempo.</li><li>A <b>avaliação</b> confere se o modelo atende ao <b>objetivo do negócio</b>.</li></ul>` },
+      <h4>CRISP-DM: as seis fases</h4>
+      <div class="ce-fx"><div><b>Entender o <b>negócio</b></b></div><div><b>Entender os <b>dados</b></b></div><div class="ce-am"><b><b>Preparar</b> os dados</b></div><div class="ce-az"><b><b>Modelar</b></b></div><div class="ce-az"><b><b>Avaliar</b></b></div><div class="ce-vd"><b><b>Implantar</b></b></div></div>`,
+      av: ['É um ciclo: dá para <b>voltar</b> a uma fase anterior.', 'A <b>preparação</b> costuma ser a que mais toma tempo.', 'A <b>avaliação</b> confere se o modelo atende ao <b>objetivo do negócio</b>.'] },
     { t: '🎯 Tarefas de mineração', ini: 'cada pergunta pede um tipo de tarefa. Prever um valor é diferente de formar grupos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tarefa</th><th>Responde</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Classificação</b></td><td>Em qual <b>classe</b> entra?</td><td>Fraude ou não</td></tr>
-      <tr><td><b>Regressão</b></td><td>Qual será o <b>número</b>?</td><td>Valor da venda</td></tr>
-      <tr><td><b>Agrupamento</b></td><td>Quem se <b>parece</b>?</td><td>Grupos de clientes</td></tr>
-      <tr><td><b>Associação</b></td><td>O que ocorre <b>junto</b>?</td><td>Pão e manteiga</td></tr></tbody></table></div>
-      <ul><li><b>Supervisionadas:</b> aprendem com exemplos que já têm a <b>resposta</b>. São a classificação e a regressão.</li><li><b>Não supervisionadas:</b> <b>sem</b> resposta pronta. São o agrupamento e a associação.</li></ul>
-      <p><b>Detecção de anomalias:</b> acha o que <b>foge do padrão</b> (outlier).</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tarefa</th><th>Responde</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Classificação</b></td><td>Em qual <b>classe</b> entra?</td><td>Fraude ou não</td></tr><tr><td><b>Regressão</b></td><td>Qual será o <b>número</b>?</td><td>Valor da venda</td></tr><tr><td><b>Agrupamento</b></td><td>Quem se <b>parece</b>?</td><td>Grupos de clientes</td></tr><tr><td><b>Associação</b></td><td>O que ocorre <b>junto</b>?</td><td>Pão e manteiga</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Supervisionadas</b><small>classificação e regressão</small>Aprendem com exemplos que já têm a <b>resposta</b></div><div class="ce-am"><b>Não supervisionadas</b><small>agrupamento e associação</small><b>Sem</b> resposta pronta</div></div>`,
+      av: ['<b>Classificação</b> dá uma classe. <b>Regressão</b> dá um número.', 'No <b>agrupamento</b>, os grupos não têm nome definido antes.', '<b>Detecção de anomalias</b> acha o que foge do padrão (outlier).'] },
     { t: '🧪 Algoritmos e medidas', ini: 'algoritmo é a receita que o computador segue. Cada tarefa tem as suas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Algoritmo</th><th>Tarefa</th></tr></thead><tbody>
-      <tr><td><b>Árvore de decisão</b></td><td>Classificação e regressão</td></tr>
-      <tr><td><b>K-means</b></td><td>Agrupamento, em <b>k</b> grupos definidos antes</td></tr>
-      <tr><td><b>Apriori</b></td><td>Associação</td></tr></tbody></table></div>
-      <p><b>Regra “quem leva A leva B”:</b></p>
-      <ul><li><b>Suporte:</b> compras com A <b>e</b> B ÷ <b>total</b> de compras.</li><li><b>Confiança:</b> compras com A <b>e</b> B ÷ compras <b>com A</b>.</li></ul>
-      <p><b>Exemplo:</b> 100 compras; 20 com café; 15 com café e açúcar. Café → açúcar: suporte de 15 ÷ 100 = <b>15%</b>; confiança de 15 ÷ 20 = <b>75%</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Algoritmo</th><th>Tarefa</th></tr></thead><tbody><tr><td><b>Árvore de decisão</b></td><td>Classificação e regressão</td></tr><tr><td><b>K-means</b></td><td>Agrupamento, em <b>k</b> grupos definidos antes</td></tr><tr><td><b>Apriori</b></td><td>Associação</td></tr></tbody></table></div>
+      <h4>Regra “quem leva A leva B”</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Suporte</b>Compras com A <b>e</b> B ÷ <b>total</b> de compras</div><div class="ce-am"><b>Confiança</b>Compras com A <b>e</b> B ÷ compras <b>com A</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 100 compras; 20 com café; 15 com café e açúcar</b>Café → açúcar: suporte de 15 ÷ 100 = <b>15%</b>; confiança de 15 ÷ 20 = <b>75%</b>.</div>`,
+      av: ['Muda o <b>divisor</b>: suporte usa o total; confiança, só quem levou A.', 'A <b>confiança</b> de café → açúcar pode ser diferente da de açúcar → café.', 'No <b>K-means</b>, o número de grupos é definido <b>antes</b>.'] },
     { t: '🌊 Big Data', ini: 'são dados em tamanho, rapidez e variedade que as ferramentas comuns não dão conta de tratar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>V</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Volume</b></td><td>Quantidade</td></tr>
-      <tr><td><b>Velocidade</b></td><td>Rapidez com que são gerados e tratados</td></tr>
-      <tr><td><b>Variedade</b></td><td>Formatos diferentes</td></tr>
-      <tr><td><b>Veracidade</b></td><td>Confiança no dado</td></tr>
-      <tr><td><b>Valor</b></td><td>Utilidade para quem usa</td></tr></tbody></table></div>
-      <ul><li><b>Estruturado:</b> tabela, com campos fixos.</li><li><b>Semiestruturado:</b> tem marcações, como <b>XML</b> e <b>JSON</b>.</li><li><b>Não estruturado:</b> foto, vídeo, áudio, texto livre.</li></ul>
-      <p><b>Hadoop:</b> trabalha com vários computadores juntos. <b>HDFS</b> guarda, <b>YARN</b> gerencia os recursos e <b>MapReduce</b> processa.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Volume</b><b>Quantidade</b></div><div class="ce-az"><b>Velocidade</b><b>Rapidez</b> com que são gerados e tratados</div><div class="ce-az"><b>Variedade</b><b>Formatos</b> diferentes</div><div class="ce-az"><b>Veracidade</b><b>Confiança</b> no dado</div><div class="ce-az"><b>Valor</b><b>Utilidade</b> para quem usa</div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Estruturado</b>Tabela, com campos fixos</div><div class="ce-am"><b>Semiestruturado</b>Tem marcações, como <b>XML</b> e <b>JSON</b></div><div><b>Não estruturado</b>Foto, vídeo, áudio, texto livre</div></div>`,
+      av: ['<b>XML e JSON</b> são <b>semi</b>estruturados.', 'No Hadoop, <b>HDFS</b> guarda, <b>YARN</b> gerencia os recursos e <b>MapReduce</b> processa.', '<b>Veracidade</b> é confiança. <b>Valor</b> é utilidade.'] },
     { t: '🧩 NoSQL', ini: 'são bancos que não dependem só de tabelas. Servem bem para dados grandes ou de formato variável.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Documento</b></td><td>Documentos, como JSON</td><td>MongoDB</td></tr>
-      <tr><td><b>Chave-valor</b></td><td>Uma chave e seu valor</td><td>Redis</td></tr>
-      <tr><td><b>Colunas</b></td><td>Famílias de colunas</td><td>Cassandra</td></tr>
-      <tr><td><b>Grafo</b></td><td><b>Ligações</b> entre itens</td><td>Neo4j</td></tr></tbody></table></div>
-      <ul><li><b>Esquema flexível:</b> os registros podem ter campos diferentes.</li><li><b>Escala horizontal:</b> cresce com <b>mais máquinas</b>. A vertical usa uma máquina <b>mais forte</b>.</li></ul>
-      <p><b>Teorema CAP:</b> <b>consistência</b>, <b>disponibilidade</b> e <b>tolerância a partição</b> não são garantidas todas ao mesmo tempo.</p>
-      <p><b>Consistência eventual:</b> as cópias ficam iguais <b>depois de um tempo</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Guarda</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Documento</b></td><td>Documentos, como JSON</td><td>MongoDB</td></tr><tr><td><b>Chave-valor</b></td><td>Uma chave e seu valor</td><td>Redis</td></tr><tr><td><b>Colunas</b></td><td>Famílias de colunas</td><td>Cassandra</td></tr><tr><td><b>Grafo</b></td><td><b>Ligações</b> entre itens</td><td>Neo4j</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Escala horizontal</b>Cresce com <b>mais máquinas</b></div><div><b>Escala vertical</b>Uma máquina <b>mais forte</b></div></div>
+      <div class="ce-cx ce-am"><b>Teorema CAP</b><b>Consistência</b>, <b>disponibilidade</b> e <b>tolerância a partição</b> não são garantidas todas ao mesmo tempo.</div>`,
+      av: ['<b>Esquema flexível</b>: os registros podem ter campos diferentes.', '<b>Consistência eventual</b>: as cópias ficam iguais <b>depois de um tempo</b>.', '<b>Ligações</b> entre itens pedem banco de <b>grafo</b>.'] }
   ],
   bizus: ['Negócio vem antes dos dados.', 'Classe classifica; número pede regressão.', 'Suporte olha o total; confiança olha só quem tem A.', 'Cinco Vs: volume, velocidade, variedade, veracidade, valor.', 'Ligação entre pessoas? Pense em grafo.'],
   jogos: [

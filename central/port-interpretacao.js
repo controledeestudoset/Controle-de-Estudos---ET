@@ -2,48 +2,32 @@
 centralAdd({
   id: 'port-interpretacao', revisado: '2026-12-27',
   fontes: 'Técnicas de leitura em resumo nosso, conferidas em material de estudo; textos, frases e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🔎 Compreender × interpretar', ini: 'há perguntas que pedem o que está escrito. Outras pedem o que se conclui do que está escrito.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Compreender</th><th>Interpretar</th></tr></thead><tbody>
-      <tr><td><b>O que busca</b></td><td>O que está <b>escrito</b></td><td>O que se <b>conclui</b></td></tr>
-      <tr><td><b>Comando</b></td><td>“Segundo o texto”, “o autor afirma”</td><td>“Infere-se”, “depreende-se”, “conclui-se”</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> “A loja fecha às 18h.”</p>
-      <ul><li><b>Escrito:</b> a loja fecha às 18h.</li><li><b>Concluído:</b> quem chegar às 19h não será atendido.</li></ul>
-      <p><b>A resposta certa</b> costuma dizer o mesmo que o texto <b>com outras palavras</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Compreender</b><small>“Segundo o texto”, “o autor afirma”</small>O que está <b>escrito</b></div><div class="ce-am"><b>Interpretar</b><small>“Infere-se”, “depreende-se”, “conclui-se”</small>O que se <b>conclui</b></div></div>
+      <div class="ce-cx ce-az"><b>Exemplo: “A loja fecha às 18h.”</b><ul><li><b>Escrito</b>: a loja fecha às 18h</li><li><b>Concluído</b>: quem chegar às 19h não será atendido</li></ul></div>`,
+      av: ['A resposta certa costuma dizer o mesmo que o texto <b>com outras palavras</b>.', 'Olhe o <b>comando</b>: “segundo o texto” não pede conclusão.', 'Concluir <b>não é</b> imaginar: precisa sair do texto.'] },
     { t: '🎯 Ideia central', ini: 'todo texto fala de um assunto e diz algo sobre ele. A ideia central é esse algo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Pergunta</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Tema</b></td><td>Sobre <b>o quê</b>?</td><td>Bicicleta na cidade</td></tr>
-      <tr><td><b>Tese</b></td><td>O que se <b>defende</b>?</td><td>A bicicleta deve ter mais espaço</td></tr>
-      <tr><td><b>Argumento</b></td><td><b>Por quê</b>?</td><td>Ela reduz o trânsito</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Tema</b><small>Bicicleta na cidade</small>Sobre <b>o quê</b>?</div><div class="ce-vd"><b>Tese</b><small>A bicicleta deve ter mais espaço</small>O que se <b>defende</b>?</div><div class="ce-am"><b>Argumento</b><small>Ela reduz o trânsito</small><b>Por quê</b>?</div></div>
       <p><b>Onde procurar:</b> no <b>começo</b> e no <b>fim</b> do texto, e depois de “portanto” e “assim”.</p>
-      <p><b>Teste rápido:</b> se você tirar a frase e o texto <b>perder o sentido</b>, ela é a central. Se só perder um detalhe, ela é apoio.</p>` },
+      <div class="ce-cx ce-vd"><b>Teste rápido</b>Tirou a frase e o texto <b>perdeu o sentido</b>? Ela é a central. Só perdeu um detalhe? Ela é apoio.</div>`,
+      av: ['<b>Tema</b> é o assunto. <b>Tese</b> é a posição sobre ele.', 'O argumento <b>sustenta</b> a tese: não é a ideia central.', 'Detalhe <b>verdadeiro</b> do texto não é, só por isso, a ideia central.'] },
     { t: '🧩 Pressuposto e subentendido', ini: 'às vezes, a frase diz mais do que parece. Uma palavrinha entrega uma informação escondida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Pressu&shy;posto</th><th>Suben&shy;tendido</th></tr></thead><tbody>
-      <tr><td><b>Vem de</b></td><td>Uma <b>palavra</b> da frase</td><td>A <b>situação</b></td></tr>
-      <tr><td><b>Certeza</b></td><td><b>Não</b> dá para negar</td><td>Quem fala <b>pode negar</b></td></tr></tbody></table></div>
-      <p><b>Pressuposto:</b> “Ana <b>parou</b> de fumar.” Então, ela <b>fumava</b>.</p>
-      <p><b>Subentendido:</b> “Está frio aqui.” Talvez seja um pedido para <b>fechar a janela</b>.</p>
-      <p><b>Palavras que marcam pressuposto:</b></p>
-      <ul><li><b>ainda, já, também, de novo;</b></li><li><b>parar, continuar, voltar a;</b></li><li>orações com <b>“que” sem vírgula</b>: “os alunos que estudaram” supõe que <b>nem todos</b> estudaram.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Pressuposto</b><small>“Ana parou de fumar”: ela fumava</small>Vem de uma <b>palavra</b> da frase. <b>Não</b> dá para negar.</div><div class="ce-am"><b>Subentendido</b><small>“Está frio aqui”: talvez peça para fechar a janela</small>Vem da <b>situação</b>. Quem fala <b>pode negar</b>.</div></div>
+      <h4>Palavras que marcam pressuposto</h4>
+      <ul><li><b>ainda, já, também, de novo</b></li><li><b>parar, continuar, voltar a</b></li><li>orações com <b>“que” sem vírgula</b></li></ul>`,
+      av: ['“Os alunos <b>que estudaram</b>”, sem vírgula, supõe que <b>nem todos</b> estudaram.', 'O pressuposto está preso a uma <b>palavra</b>. O subentendido, à <b>situação</b>.', 'Quem diz “<b>parou</b> de fumar” não pode negar que a pessoa fumava.'] },
     { t: '🪤 Erros das alternativas', ini: 'a alternativa errada quase sempre parece certa. Ela muda só um pedaço do texto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Erro</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>Extrapolar</b></td><td>Diz <b>mais</b> do que o texto</td></tr>
-      <tr><td><b>Reduzir</b></td><td>Pega só <b>um pedaço</b></td></tr>
-      <tr><td><b>Contradizer</b></td><td>Diz o <b>contrário</b></td></tr></tbody></table></div>
-      <p><b>Texto:</b> “Muitos jovens leem no celular.”</p>
-      <ul><li><b>Extrapola:</b> “<b>Todos</b> os jovens leem no celular.”</li><li><b>Extrapola:</b> “Os jovens <b>abandonaram</b> o livro de papel.”</li><li><b>Contradiz:</b> “<b>Poucos</b> jovens leem no celular.”</li></ul>
-      <p><b>Desconfie de:</b> sempre, nunca, todos, só, apenas. Elas não são erradas por si: volte e <b>veja se o texto diz isso</b>.</p>
-      <p><b>O que você sabe do assunto não conta.</b> Vale o que está no texto.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Erro</th><th>O que faz</th></tr></thead><tbody><tr><td><b>Extrapolar</b></td><td>Diz <b>mais</b> do que o texto</td></tr><tr><td><b>Reduzir</b></td><td>Pega só <b>um pedaço</b></td></tr><tr><td><b>Contradizer</b></td><td>Diz o <b>contrário</b></td></tr></tbody></table></div>
+      <h4>Texto: “Muitos jovens leem no celular.”</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Extrapola</b>“<b>Todos</b> os jovens leem no celular.”</div><div class="ce-vm"><b>Extrapola</b>“Os jovens <b>abandonaram</b> o livro de papel.”</div><div class="ce-am"><b>Contradiz</b>“<b>Poucos</b> jovens leem no celular.”</div></div>`,
+      av: ['Desconfie de <b>sempre, nunca, todos, só, apenas</b>.', 'Mas elas <b>não são erradas por si</b>: volte e veja se o texto diz isso.', 'O que você <b>sabe do assunto</b> não conta: vale o que está no texto.'] },
     { t: '🗣️ Fato, opinião e certeza', ini: 'o autor nem sempre só informa. Algumas palavras mostram o que ele sente ou o quanto tem certeza.', h: `
-      <ul><li><b>Fato:</b> dá para <b>conferir</b>. “O ônibus atrasou dez minutos.”</li><li><b>Opinião:</b> é um <b>julgamento</b>. “O serviço é <b>péssimo</b>.”</li></ul>
-      <p><b>Palavras que mostram a posição do autor:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mostra</th><th>Palavras</th></tr></thead><tbody>
-      <tr><td><b>Certeza</b></td><td>certamente, sem dúvida</td></tr>
-      <tr><td><b>Dúvida</b></td><td>talvez, parece, é possível</td></tr>
-      <tr><td><b>Dever</b></td><td>é preciso, deve</td></tr>
-      <tr><td><b>Sentimento</b></td><td>felizmente, infelizmente</td></tr></tbody></table></div>
-      <p><b>Troca que muda o sentido:</b> “A lei <b>pode</b> ajudar” é diferente de “A lei <b>vai</b> ajudar”.</p>
-      <p><b>Ironia:</b> dizer uma coisa para sugerir o <b>contrário</b>. “Que pontualidade!”, para quem chegou tarde.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Fato</b><small>“O ônibus atrasou dez minutos.”</small>Dá para <b>conferir</b></div><div class="ce-am"><b>Opinião</b><small>“O serviço é péssimo.”</small>É um <b>julgamento</b></div></div>
+      <h4>Palavras que mostram a posição do autor</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mostra</th><th>Palavras</th></tr></thead><tbody><tr><td><b>Certeza</b></td><td>certamente, sem dúvida</td></tr><tr><td><b>Dúvida</b></td><td>talvez, parece, é possível</td></tr><tr><td><b>Dever</b></td><td>é preciso, deve</td></tr><tr><td><b>Sentimento</b></td><td>felizmente, infelizmente</td></tr></tbody></table></div>`,
+      av: ['“A lei <b>pode</b> ajudar” é diferente de “A lei <b>vai</b> ajudar”.', '<b>Ironia</b>: dizer uma coisa para sugerir o <b>contrário</b>, como “Que pontualidade!”, para quem chegou tarde.', 'Um <b>adjetivo</b> de valor já traz opinião.'] }
   ],
   bizus: ['Segundo o texto: volte e ache. Infere-se: conclua.', 'Tema é o assunto; tese é a opinião defendida.', 'Pressuposto está na palavra; subentendido, na situação.', 'Mais que o texto: extrapolou.', 'Pode não é vai.'],
   jogos: [

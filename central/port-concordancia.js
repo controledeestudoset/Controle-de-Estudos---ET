@@ -2,43 +2,29 @@
 centralAdd({
   id: 'port-concordancia', revisado: '2026-12-26',
   fontes: 'Regras da gramática normativa cobradas em concursos; frases e exemplos próprios',
+  novo: 1,
   resumo: [
     { t: '🎯 Sujeito e verbo', ini: 'o verbo combina com quem pratica ou sofre a ação. Ache o verbo, pergunte “quem?” ou “o quê?” e combine com a palavra principal da resposta.', h: `
-      <p>O verbo concorda com o <b>núcleo do sujeito</b>, não com a palavra mais próxima.</p>
-      <p><b>Exemplo:</b> “A <b>lista</b> dos aprovados <b>foi</b> publicada.” Quem foi publicada? A lista.</p>
-      <ul><li><b>Sujeito depois do verbo:</b> a regra é a mesma. “<b>Faltam</b> dois <b>documentos</b>.”</li>
-      <li><b>Sujeito que é uma oração:</b> verbo no <b>singular</b>. “<b>Cabe</b> aos fiscais <b>conferir</b> as notas.”</li></ul>` },
+      <div class="ce-cx ce-az"><b>Regra</b>O verbo concorda com o <b>núcleo do sujeito</b>, não com a palavra mais próxima.</div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>“A <b>lista</b> dos aprovados <b>foi</b> publicada.” Quem foi publicada? A lista.</div>`,
+      av: ['Sujeito <b>depois</b> do verbo: a regra é a mesma. “<b>Faltam</b> dois <b>documentos</b>.”', 'Sujeito que é uma <b>oração</b>: verbo no <b>singular</b>. “<b>Cabe</b> aos fiscais <b>conferir</b> as notas.”', 'O plural <b>entre</b> o núcleo e o verbo é a armadilha: “dos aprovados”.'] },
     { t: '👥 Sujeito composto', ini: 'quando duas pessoas fazem a ação, o verbo vai para o plural. Se elas aparecem depois do verbo, também dá para combinar só com a primeira.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Verbo</th></tr></thead><tbody>
-      <tr><td><b>Antes</b> do verbo</td><td><b>Plural</b>, em regra</td></tr>
-      <tr><td><b>Depois</b> do verbo</td><td><b>Plural</b> ou com o <b>mais próximo</b></td></tr>
-      <tr><td>Com <b>“eu”</b></td><td>Forma de <b>nós</b></td></tr>
-      <tr><td><b>“Ou”</b> de exclusão</td><td><b>Singular</b></td></tr></tbody></table></div>
-      <p><b>Exemplos:</b> “<b>Chegou</b> (ou <b>chegaram</b>) o diretor e a secretária.” “O chefe e eu <b>assinamos</b>.” “Ana ou Bia <b>será</b> a presidente.”</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Verbo</th></tr></thead><tbody><tr><td><b>Antes</b> do verbo</td><td><b>Plural</b>, em regra</td></tr><tr><td><b>Depois</b> do verbo</td><td><b>Plural</b> ou com o <b>mais próximo</b></td></tr><tr><td>Com <b>“eu”</b></td><td>Forma de <b>nós</b></td></tr><tr><td><b>“Ou”</b> de exclusão</td><td><b>Singular</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Exemplos</b><ul><li>“<b>Chegou</b> (ou <b>chegaram</b>) o diretor e a secretária.”</li><li>“O chefe e eu <b>assinamos</b>.”</li><li>“Ana ou Bia <b>será</b> a presidente.”</li></ul></div>`,
+      av: ['Depois do verbo, vale o <b>mais próximo</b> ou o plural.', 'Com <b>“eu”</b> no meio, use a forma de <b>nós</b>.', '<b>“Ou”</b> que exclui: só uma será presidente, então <b>singular</b>.'] },
     { t: '🧩 Partes, porcentagens, “que” e “quem”', ini: 'em “a maioria dos alunos”, há duas palavras para combinar: “maioria” e “alunos”. Por isso a gramática aceita as duas formas.', h: `
-      <ul><li><b>A maioria de, grande parte de</b> + plural: singular <b>ou</b> plural. “A maioria dos alunos <b>passou</b>/<b>passaram</b>.”</li>
-      <li><b>Porcentagem:</b> com o número <b>ou</b> com o termo seguinte. “1% dos eleitores <b>votou</b>/<b>votaram</b>.” Com artigo antes, vale o número: “<b>Os</b> 20% da verba <b>foram</b> devolvidos.”</li>
-      <li><b>Mais de um:</b> singular. “Mais de <b>um</b> candidato <b>faltou</b>.”</li>
-      <li><b>Que:</b> concorda com o termo anterior. “Fui <b>eu que fiz</b>.”</li>
-      <li><b>Quem:</b> de preferência, 3ª pessoa do singular. “Fui eu <b>quem fez</b>.” Também se aceita “quem fiz”.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>A maioria de, grande parte de + plural</b><small>“A maioria dos alunos passou/passaram.”</small>Singular <b>ou</b> plural</div><div class="ce-az"><b>Porcentagem</b><small>“1% dos eleitores votou/votaram.”</small>Com o número <b>ou</b> com o termo seguinte</div><div class="ce-am"><b>Mais de um</b><small>“Mais de um candidato faltou.”</small><b>Singular</b></div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Que</b><small>“Fui eu que fiz.”</small>Concorda com o termo <b>anterior</b></div><div><b>Quem</b><small>“Fui eu quem fez.”</small>De preferência, 3ª pessoa do singular</div></div>`,
+      av: ['Com <b>artigo</b> antes da porcentagem, vale o número: “<b>Os</b> 20% da verba <b>foram</b> devolvidos.”', 'Também se aceita “fui eu quem <b>fiz</b>”.', '“Mais de <b>um</b>” dá ideia de plural, mas o verbo fica no <b>singular</b>.'] },
     { t: '🚫 Haver, fazer e verbos com “se”', ini: 'alguns verbos não têm ninguém fazendo a ação. Sem sujeito, eles não têm com quem combinar e ficam no singular.', h: `
-      <ul><li><b>Haver = existir:</b> sempre singular. “<b>Há</b> erros.” O auxiliar acompanha: “<b>Pode haver</b> erros.”</li>
-      <li><b>Existir, ocorrer, faltar</b> têm sujeito e variam. “<b>Existem</b> erros.” “<b>Podem existir</b> erros.”</li>
-      <li><b>Fazer = tempo:</b> singular. “<b>Faz</b> dois anos.”</li></ul>
-      <p><b>Verbo + “se”:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Depois do verbo</th><th>Concordância</th></tr></thead><tbody>
-      <tr><td><b>Sem</b> preposição</td><td>Varia: “<b>Vendem-se</b> casas.”</td></tr>
-      <tr><td><b>Com</b> preposição</td><td>Singular: “<b>Precisa-se de</b> auditores.”</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Haver = existir</b><small>“Há erros.” “Pode haver erros.”</small>Sempre <b>singular</b></div><div class="ce-vm"><b>Fazer = tempo</b><small>“Faz dois anos.”</small><b>Singular</b></div><div class="ce-vd"><b>Existir, ocorrer, faltar</b><small>“Existem erros.” “Podem existir erros.”</small>Têm sujeito e <b>variam</b></div></div>
+      <h4>Verbo + “se”</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Depois do verbo</th><th>Concordância</th></tr></thead><tbody><tr><td><b>Sem</b> preposição</td><td>Varia: “<b>Vendem-se</b> casas.”</td></tr><tr><td><b>Com</b> preposição</td><td>Singular: “<b>Precisa-se de</b> auditores.”</td></tr></tbody></table></div>`,
+      av: ['“<b>Haviam</b> muitos erros” está errado.', 'O <b>auxiliar</b> acompanha: “<b>pode</b> haver”, mas “<b>podem</b> existir”.', '“Precisa-se <b>de</b> auditores”: a preposição mantém o singular.'] },
     { t: '🏷️ Concordância nominal', ini: 'adjetivo e artigo copiam o gênero e o número do nome que acompanham. Já o advérbio nunca muda.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Varia?</th></tr></thead><tbody>
-      <tr><td><b>Anexo, incluso, quite, mesmo</b></td><td>Sim: “seguem <b>anexas</b> as notas”</td></tr>
-      <tr><td><b>Em anexo, menos, alerta</b></td><td>Não</td></tr>
-      <tr><td><b>Bastante</b> = muitos</td><td>Sim: “<b>bastantes</b> motivos”</td></tr>
-      <tr><td><b>Bastante</b> = muito</td><td>Não: “<b>bastante</b> cansados”</td></tr>
-      <tr><td><b>Meio</b> = um pouco</td><td>Não: “<b>meio</b> cansada”</td></tr>
-      <tr><td><b>Meio</b> = metade</td><td>Sim: “meio-dia e <b>meia</b>”</td></tr></tbody></table></div>
-      <p><b>É proibido, é necessário:</b> só variam se o nome vier com artigo. “É <b>proibido</b> entrada.” “É <b>proibida a</b> entrada.”</p>
-      <p><b>Adjetivo depois de dois nomes:</b> plural ou com o mais próximo. “Contrato e nota <b>antigos</b>/<b>antiga</b>.”</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Varia?</th></tr></thead><tbody><tr><td><b>Anexo, incluso, quite, mesmo</b></td><td>Sim: “seguem <b>anexas</b> as notas”</td></tr><tr><td><b>Em anexo, menos, alerta</b></td><td>Não</td></tr><tr><td><b>Bastante</b> = muitos</td><td>Sim: “<b>bastantes</b> motivos”</td></tr><tr><td><b>Bastante</b> = muito</td><td>Não: “<b>bastante</b> cansados”</td></tr><tr><td><b>Meio</b> = um pouco</td><td>Não: “<b>meio</b> cansada”</td></tr><tr><td><b>Meio</b> = metade</td><td>Sim: “meio-dia e <b>meia</b>”</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>É <b>proibido</b> entrada</b>Sem artigo: <b>não varia</b></div><div class="ce-am"><b>É <b>proibida a</b> entrada</b>Com artigo: <b>varia</b></div></div>`,
+      av: ['<b>Menos</b> e <b>alerta</b> nunca variam.', '“<b>Anexas</b> as notas”, mas “<b>em anexo</b>” não varia.', 'Adjetivo depois de dois nomes: plural ou o mais próximo. “Contrato e nota <b>antigos</b>/<b>antiga</b>.”'] }
   ],
   bizus: ['Pergunte ao verbo: quem? A palavra principal da resposta manda.', 'Sujeito depois do verbo: dois jeitos certos.', 'QUE olha para trás; QUEM prefere o singular.', 'HAVER de existir não vai ao plural, nem leva o auxiliar.', 'Troque BASTANTE por MUITO: se virar “muitos”, vira “bastantes”.'],
   jogos: [

@@ -4,44 +4,35 @@ const P = 'https://www.planalto.gov.br/ccivil_03/decreto-lei/del2848compilado.ht
 centralAdd({
   id: 'penal-penas', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Penal, arts. 32, 33, 44, 49, 51, 59 a 68, 75, 77, 83 e 107 a 117, conferidos no Planalto; Súmulas 231 e 269 do STJ conferidas em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🔒 Espécies de pena e regimes', ini: 'a pena pode tirar a liberdade, limitar direitos ou cobrar dinheiro.', h: `
       <p><b>São três espécies:</b> privativas de liberdade, restritivas de direitos e multa.</p>
-      <ul><li><b>Reclusão:</b> pode começar no fechado, semiaberto ou aberto.</li><li><b>Detenção:</b> semiaberto ou aberto. Só vai ao fechado por <b>transferência</b> necessária.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pena de reclusão</th><th>Regime inicial</th></tr></thead><tbody>
-      <tr><td><b>Mais de 8</b> anos</td><td><b>Fechado</b></td></tr>
-      <tr><td><b>Mais de 4 até 8</b> anos, não reincidente</td><td>Pode ser <b>semiaberto</b></td></tr>
-      <tr><td><b>Até 4</b> anos, não reincidente</td><td>Pode ser <b>aberto</b></td></tr></tbody></table></div>
-      <p><b>Crime contra a administração pública:</b> só progride de regime quem <b>repara o dano</b> ou devolve o produto do crime.</p>
-      <p><b>Limite de cumprimento:</b> <b>40 anos</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Reclusão</b>Pode começar no fechado, semiaberto ou aberto</div><div class="ce-am"><b>Detenção</b>Semiaberto ou aberto. Só vai ao fechado por <b>transferência</b> necessária.</div></div>
+      <h4>Reclusão: regime inicial</h4>
+      <div class="ce-fx"><div class="ce-vd"><b>Até 4 anos, não reincidente</b><span>Pode ser <b>aberto</b></span></div><div class="ce-am"><b>Mais de 4 até 8, não reincidente</b><span>Pode ser <b>semiaberto</b></span></div><div class="ce-vm"><b>Mais de 8</b><span><b>Fechado</b></span></div></div>`,
+      av: ['<b>Detenção</b> não começa no fechado.', 'Crime contra a <b>administração pública</b>: só progride quem <b>repara o dano</b> ou devolve o produto do crime.', 'Limite de cumprimento: <b>40 anos</b>.'] },
     { t: '🔄 Restritivas de direitos e multa', ini: 'em casos menos graves, o juiz troca a prisão por outra pena.', h: `
-      <p><b>A troca exige:</b></p>
-      <ul><li>pena de <b>até 4 anos</b>, sem violência ou grave ameaça à pessoa. No crime <b>culposo</b>, vale para <b>qualquer</b> pena;</li><li>réu <b>não reincidente</b> em crime doloso, em regra;</li><li>circunstâncias pessoais <b>favoráveis</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pena</th><th>Troca por</th></tr></thead><tbody>
-      <tr><td><b>Até 1</b> ano</td><td>Multa <b>ou</b> uma restritiva</td></tr>
-      <tr><td><b>Mais de 1</b> ano</td><td>Uma restritiva <b>e</b> multa, ou <b>duas</b> restritivas</td></tr></tbody></table></div>
-      <p><b>Multa:</b> de <b>10 a 360</b> dias-multa. Se não for paga, vira <b>dívida de valor</b>, e não prisão.</p>` },
+      <div class="ce-cx ce-az"><b>A troca exige</b><ul><li>Pena de <b>até 4 anos</b>, sem violência ou grave ameaça à pessoa. No <b>culposo</b>, vale para <b>qualquer</b> pena</li><li>Réu <b>não reincidente</b> em crime doloso, em regra</li><li>Circunstâncias pessoais <b>favoráveis</b></li></ul></div>
+      <div class="ce-cp"><div><b>Pena até 1 ano</b>Multa <b>ou</b> uma restritiva</div><div><b>Mais de 1 ano</b>Uma restritiva <b>e</b> multa, ou <b>duas</b> restritivas</div></div>
+      <p><b>Multa:</b> de <b>10 a 360</b> dias-multa.</p>`,
+      av: ['Multa não paga vira <b>dívida de valor</b>, e não prisão.', 'No crime <b>culposo</b>, não há limite de 4 anos.', 'Com violência ou grave ameaça à pessoa, em crime doloso, <b>não</b> há troca.'] },
     { t: '🧮 Cálculo da pena', ini: 'o juiz calcula a pena em três passos, sempre na mesma ordem.', h: `
-      <ol><li><b>Pena-base:</b> circunstâncias judiciais, como antecedentes e motivos.</li><li><b>Atenuantes e agravantes.</b></li><li><b>Causas de diminuição e de aumento.</b></li></ol>
-      <p><b>Atenuante não leva a pena abaixo do mínimo</b> (Súmula 231 do STJ). A causa de diminuição pode levar.</p>
-      <p><b>Reincidência:</b> novo crime <b>depois do trânsito em julgado</b> da condenação anterior.</p>
-      <ul><li>perde o efeito após <b>mais de 5 anos</b> do cumprimento ou da extinção da pena;</li><li>não contam os crimes <b>militares próprios</b> e os <b>políticos</b>.</li></ul>` },
+      <div class="ce-pa"><div><b>Pena-base:</b> circunstâncias judiciais, como antecedentes e motivos</div><div><b>Atenuantes e agravantes</b></div><div><b>Causas de diminuição e de aumento</b></div></div>
+      <div class="ce-cx ce-az"><b>Reincidência</b>Novo crime <b>depois do trânsito em julgado</b> da condenação anterior.</div>`,
+      av: ['<b>Atenuante</b> não leva a pena abaixo do mínimo (Súmula 231 do STJ). A <b>causa de diminuição</b> pode levar.', 'A reincidência perde o efeito após <b>mais de 5 anos</b> do cumprimento ou da extinção da pena.', 'Não contam os crimes <b>militares próprios</b> e os <b>políticos</b>.'] },
     { t: '🕊️ Sursis e livramento condicional', ini: 'no sursis, a pessoa nem começa a cumprir a prisão. No livramento, sai antes do fim.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Sursis</th><th>Livramento</th></tr></thead><tbody>
-      <tr><td><b>Pena</b></td><td><b>Até 2</b> anos</td><td><b>2 anos ou mais</b></td></tr>
-      <tr><td><b>Momento</b></td><td><b>Antes</b> de cumprir</td><td><b>Depois</b> de cumprir parte</td></tr>
-      <tr><td><b>Prazo</b></td><td>Suspensa por <b>2 a 4</b> anos</td><td>O que <b>falta</b> da pena</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Sursis</th><th>Livramento</th></tr></thead><tbody><tr><td><b>Pena</b></td><td><b>Até 2</b> anos</td><td><b>2 anos ou mais</b></td></tr><tr><td><b>Momento</b></td><td><b>Antes</b> de cumprir</td><td><b>Depois</b> de cumprir parte</td></tr><tr><td><b>Prazo</b></td><td>Suspensa por <b>2 a 4</b> anos</td><td>O que <b>falta</b> da pena</td></tr></tbody></table></div>
       <p><b>Sursis para maior de 70 anos ou por saúde:</b> pena até <b>4</b> anos, suspensa por <b>4 a 6</b>.</p>
-      <p><b>Fração no livramento, em regra:</b></p>
-      <ul><li><b>mais de 1/3</b>: não reincidente em crime doloso, com bons antecedentes;</li><li><b>mais da metade</b>: reincidente em crime doloso;</li><li><b>mais de 2/3</b>: crime hediondo e outros da lista. O reincidente <b>específico</b> não tem direito.</li></ul>` },
+      <h4>Fração no livramento, em regra</h4>
+      <div class="ce-fx"><div><b>Mais de 1/3</b><span>Não reincidente em crime doloso, com bons antecedentes</span></div><div class="ce-am"><b>Mais da metade</b><span>Reincidente em crime doloso</span></div><div class="ce-vm"><b>Mais de 2/3</b><span>Crime hediondo e outros da lista</span></div></div>`,
+      av: ['<b>Sursis</b> é antes de cumprir. <b>Livramento</b>, depois de cumprir parte.', 'Reincidente <b>específico</b> em crime da lista não tem livramento.', 'Sursis: pena até <b>2</b> anos. Livramento: <b>2 anos ou mais</b>.'] },
     { t: '⌛ Extinção da punibilidade', ini: 'em certos casos, o Estado perde o direito de punir. O mais comum é passar o prazo.', h: `
       <p><b>Exemplos:</b> morte do agente, anistia, graça, indulto, prescrição, decadência e perdão judicial.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prescrição</th><th>Base do cálculo</th></tr></thead><tbody>
-      <tr><td><b>Antes</b> do trânsito em julgado</td><td>Pena <b>máxima</b> prevista na lei</td></tr>
-      <tr><td><b>Depois</b> do trânsito em julgado</td><td>Pena <b>aplicada</b>. Reincidente: prazo <b>+1/3</b></td></tr></tbody></table></div>
-      <p><b>Pela metade:</b> menor de <b>21</b> anos na data do crime ou maior de <b>70</b> na data da sentença. Não vale em caso de violência sexual contra a mulher.</p>
-      <p><b>Interrompe, e o prazo recomeça:</b> por exemplo, o <b>recebimento da denúncia</b> e a publicação da sentença condenatória recorrível.</p>
-      <p><b>Só multa:</b> prescreve em <b>2 anos</b>.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Antes do trânsito em julgado</b>Pena <b>máxima</b> prevista na lei</div><div class="ce-vm"><b>Depois do trânsito em julgado</b>Pena <b>aplicada</b>. Reincidente: prazo <b>+1/3</b>.</div></div>
+      <div class="ce-cx ce-am"><b>Pela metade</b>Menor de <b>21</b> anos na data do <b>crime</b> ou maior de <b>70</b> na data da <b>sentença</b>. Não vale em caso de violência sexual contra a mulher.</div>
+      <p><b>Interrompe, e o prazo recomeça:</b> por exemplo, o <b>recebimento da denúncia</b> e a publicação da sentença condenatória recorrível.</p>`,
+      av: ['21 anos é na data do <b>crime</b>; 70, na da <b>sentença</b>.', 'O +1/3 do reincidente é só <b>depois</b> do trânsito em julgado.', 'Só multa: prescreve em <b>2 anos</b>.'] }
   ],
   bizus: ['Até 4, aberto. Até 8, semi. Passou de 8, fechado.', 'Multa não paga vira dívida, não cadeia.', 'Base, depois as antes, por fim as causas.', 'Sursis: nem entra. Livramento: sai antes.', 'Antes, a máxima; depois, a aplicada.'],
   jogos: [

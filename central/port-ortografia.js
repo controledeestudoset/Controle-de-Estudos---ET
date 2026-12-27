@@ -2,58 +2,29 @@
 centralAdd({
   id: 'port-ortografia', revisado: '2026-12-27',
   fontes: 'Regras de acentuação, hífen e grafia do Acordo Ortográfico em resumo nosso, conferidas em material de estudo; frases e questões próprias',
+  novo: 1,
   resumo: [
     { t: '✒️ Regras de acento', ini: 'primeiro, ache a sílaba mais forte. A posição dela diz qual regra usar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sílaba forte</th><th>Leva acento se</th></tr></thead><tbody>
-      <tr><td><b>Antepe&shy;núltima</b> (proparoxítona)</td><td><b>Sempre</b>: médico, lâmpada</td></tr>
-      <tr><td><b>Penúltima</b> (paroxítona)</td><td><b>Não</b> termina em a, e, o, em: fácil, júri, hífen. <b>Ou</b> termina em ditongo: história</td></tr>
-      <tr><td><b>Última</b> (oxítona)</td><td>Termina em <b>a, e, o, em</b>: sofá, café, avó, também</td></tr>
-      <tr><td><b>Uma sílaba só</b>, forte</td><td>Termina em <b>a, e, o</b>: pá, pé, pó</td></tr></tbody></table></div>
-      <p>O <b>s</b> do plural não muda a regra: cafés, avós, armazéns.</p>
-      <p><b>Cuidado:</b> hífen tem acento, mas <b>hifens</b> não tem. Termina em “ens”.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sílaba forte</th><th>Leva acento se</th></tr></thead><tbody><tr><td><b>Antepe&shy;núltima</b> (proparoxítona)</td><td><b>Sempre</b>: médico, lâmpada</td></tr><tr><td><b>Penúltima</b> (paroxítona)</td><td><b>Não</b> termina em a, e, o, em: fácil, júri, hífen. <b>Ou</b> termina em ditongo: história</td></tr><tr><td><b>Última</b> (oxítona)</td><td>Termina em <b>a, e, o, em</b>: sofá, café, avó, também</td></tr><tr><td><b>Uma sílaba só</b>, forte</td><td>Termina em <b>a, e, o</b>: pá, pé, pó</td></tr></tbody></table></div>`,
+      av: ['O <b>s</b> do plural não muda a regra: cafés, avós, armazéns.', '<b>Hífen</b> tem acento, mas <b>hifens</b> não: termina em “ens”.', 'Proparoxítona leva acento <b>sempre</b>.'] },
     { t: '🔀 Hiato, ditongo e acento diferencial', ini: 'algumas palavras têm regra própria, como saúde e herói.', h: `
-      <p><b>I e U no hiato:</b> levam acento quando ficam <b>sozinhos</b> na sílaba, ou com s: sa-<b>ú</b>-de, pa-<b>í</b>s, ba-<b>ú</b>.</p>
-      <ul><li>Antes de <b>nh</b>, não: rainha.</li><li>Com outra letra na sílaba, não: ju-<b>iz</b>, ra-<b>iz</b>. Mas ju-<b>í</b>-zes leva.</li></ul>
-      <p><b>Ditongos éi, ói:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sílaba forte</th><th>Acento</th></tr></thead><tbody>
-      <tr><td><b>Última</b></td><td><b>Sim</b>: herói, papéis</td></tr>
-      <tr><td><b>Penúltima</b></td><td><b>Não</b>: ideia, heroico, jiboia</td></tr></tbody></table></div>
-      <p><b>Perderam o acento:</b> voo, enjoo, leem, veem, creem.</p>
-      <p><b>Acento que diferencia:</b></p>
-      <ul><li><b>pôde</b> (passado) e pode (presente);</li><li><b>pôr</b> (verbo) e por (preposição);</li><li>eles <b>têm</b>, eles <b>vêm</b>; ele tem, ele vem;</li><li>ele <b>mantém</b>, eles <b>mantêm</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>I e U no hiato</b>Levam acento quando ficam <b>sozinhos</b> na sílaba, ou com s: sa-<b>ú</b>-de, pa-<b>í</b>s, ba-<b>ú</b>.</div>
+      <h4>Ditongos éi, ói</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sílaba forte</th><th>Acento</th></tr></thead><tbody><tr><td><b>Última</b></td><td><b>Sim</b>: herói, papéis</td></tr><tr><td><b>Penúltima</b></td><td><b>Não</b>: ideia, heroico, jiboia</td></tr></tbody></table></div>
+      <h4>Acento que diferencia</h4>
+      <ul><li><b>pôde</b> (passado) e pode (presente)</li><li><b>pôr</b> (verbo) e por (preposição)</li><li>eles <b>têm</b>, eles <b>vêm</b>; ele tem, ele vem</li><li>ele <b>mantém</b>, eles <b>mantêm</b></li></ul>`,
+      av: ['Antes de <b>nh</b>, sem acento: rainha. Com outra letra na sílaba, também: ju-<b>iz</b>, ra-<b>iz</b>. Mas ju-<b>í</b>-zes leva.', 'Perderam o acento: <b>voo, enjoo, leem, veem, creem</b>.', '<b>Herói</b> tem acento. <b>Heroico</b>, não.'] },
     { t: '➖ Hífen', ini: 'com prefixo, olhe a última letra dele e a primeira letra da palavra.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Encontro</th><th>Hífen</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td>Letras <b>iguais</b></td><td><b>Sim</b></td><td>micro-ondas, inter-regional</td></tr>
-      <tr><td>Letras <b>dife&shy;rentes</b></td><td><b>Não</b></td><td>autoescola, infraestrutura</td></tr>
-      <tr><td>Antes de <b>H</b></td><td><b>Sim</b></td><td>anti-higiênico</td></tr>
-      <tr><td>Vogal + <b>R ou S</b></td><td><b>Não</b>; dobra</td><td>antirrugas, minissaia</td></tr></tbody></table></div>
-      <p><b>Sempre com hífen:</b> ex, vice, além, aquém, recém, sem, e pré, pró e pós <b>com acento</b>. Ex-aluno, pós-graduação.</p>
-      <p><b>Sub</b> pede hífen antes de <b>b, h e r</b>: sub-região.</p>
-      <p><b>Co</b> junta sempre: coautor, cooperar.</p>
-      <p><b>Com palavra de ligação, sem hífen:</b> dia a dia, mão de obra, fim de semana. Exceções: cor-de-rosa, pé-de-meia, mais-que-perfeito.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Encontro</th><th>Hífen</th><th>Exemplo</th></tr></thead><tbody><tr><td>Letras <b>iguais</b></td><td><b>Sim</b></td><td>micro-ondas, inter-regional</td></tr><tr><td>Letras <b>dife&shy;rentes</b></td><td><b>Não</b></td><td>autoescola, infraestrutura</td></tr><tr><td>Antes de <b>H</b></td><td><b>Sim</b></td><td>anti-higiênico</td></tr><tr><td>Vogal + <b>R ou S</b></td><td><b>Não</b>; dobra</td><td>antirrugas, minissaia</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Sempre com hífen</b><small>ex-aluno, pós-graduação</small>ex, vice, além, aquém, recém, sem, e pré, pró e pós <b>com acento</b></div><div><b>Sub</b><small>sub-região</small>Hífen antes de <b>b, h e r</b></div><div><b>Co</b><small>coautor, cooperar</small>Junta <b>sempre</b></div></div>`,
+      av: ['Letras <b>iguais</b> separam. <b>Diferentes</b> juntam.', 'Vogal + R ou S <b>dobra</b> a letra: antirrugas, minissaia.', 'Com palavra de ligação, <b>sem hífen</b>: dia a dia, mão de obra, fim de semana. Exceções: cor-de-rosa, pé-de-meia, mais-que-perfeito.'] },
     { t: '❔ Os quatro porquês', ini: 'há quatro formas de escrever. A troca por outra palavra mostra qual usar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Troque por</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>por que</b></td><td>por qual razão, pelo qual</td><td><b>Por que</b> saiu?</td></tr>
-      <tr><td><b>por quê</b></td><td>por qual razão, no <b>fim</b></td><td>Saiu <b>por quê</b>?</td></tr>
-      <tr><td><b>porque</b></td><td>pois, já que</td><td>Saí <b>porque</b> choveu.</td></tr>
-      <tr><td><b>porquê</b></td><td>motivo</td><td>Não sei o <b>porquê</b>.</td></tr></tbody></table></div>
-      <p><b>Pergunta sem ponto de interrogação:</b> “Quero saber <b>por que</b> ele saiu.” Cabe “por qual razão”.</p>
-      <p><b>“Pelo qual”:</b> “O caminho <b>por que</b> passei é longo.”</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>por que</b><small>Por que saiu?</small><b>Por qual razão</b>, pelo qual</div><div class="ce-am"><b>por quê</b><small>Saiu por quê?</small>Por qual razão, no <b>fim</b></div><div class="ce-vd"><b>porque</b><small>Saí porque choveu.</small><b>Pois</b>, já que</div><div><b>porquê</b><small>Não sei o porquê.</small><b>Motivo</b></div></div>`,
+      av: ['Pergunta <b>sem ponto de interrogação</b> também é separado: “Quero saber <b>por que</b> ele saiu”.', '“<b>Pelo qual</b>”: “O caminho <b>por que</b> passei é longo.”', 'Tem <b>artigo</b> antes (o, um)? É <b>porquê</b>.'] },
     { t: '🧐 Pares que confundem', ini: 'algumas palavras soam quase iguais, mas se escrevem de modo diferente.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Uso</th></tr></thead><tbody>
-      <tr><td><b>mal</b></td><td>contrário de <b>bem</b></td></tr>
-      <tr><td><b>mau</b></td><td>contrário de <b>bom</b></td></tr>
-      <tr><td><b>há</b></td><td>tempo que <b>passou</b>, ou existe</td></tr>
-      <tr><td><b>a</b></td><td>tempo <b>futuro</b>, ou distância</td></tr>
-      <tr><td><b>onde</b></td><td>lugar em que se <b>está</b></td></tr>
-      <tr><td><b>aonde</b></td><td>lugar a que se <b>vai</b></td></tr>
-      <tr><td><b>senão</b></td><td>caso contrário, a não ser</td></tr>
-      <tr><td><b>se não</b></td><td>caso não</td></tr>
-      <tr><td><b>ao encontro de</b></td><td>a favor</td></tr>
-      <tr><td><b>de encontro a</b></td><td>contra</td></tr>
-      <tr><td><b>acerca de</b></td><td>sobre</td></tr>
-      <tr><td><b>há cerca de</b></td><td>faz mais ou menos</td></tr></tbody></table></div>
-      <p><b>Exemplos:</b> “<b>Há</b> dois anos, morei aqui.” “Daqui <b>a</b> dois anos, voltarei.”</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Uso</th></tr></thead><tbody><tr><td><b>mal</b></td><td>contrário de <b>bem</b></td></tr><tr><td><b>mau</b></td><td>contrário de <b>bom</b></td></tr><tr><td><b>há</b></td><td>tempo que <b>passou</b>, ou existe</td></tr><tr><td><b>a</b></td><td>tempo <b>futuro</b>, ou distância</td></tr><tr><td><b>onde</b></td><td>lugar em que se <b>está</b></td></tr><tr><td><b>aonde</b></td><td>lugar a que se <b>vai</b></td></tr><tr><td><b>senão</b></td><td>caso contrário, a não ser</td></tr><tr><td><b>se não</b></td><td>caso não</td></tr><tr><td><b>ao encontro de</b></td><td>a favor</td></tr><tr><td><b>de encontro a</b></td><td>contra</td></tr><tr><td><b>acerca de</b></td><td>sobre</td></tr><tr><td><b>há cerca de</b></td><td>faz mais ou menos</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Exemplos</b>“<b>Há</b> dois anos, morei aqui.” “Daqui <b>a</b> dois anos, voltarei.”</div>`,
+      av: ['<b>Há</b> é passado. <b>A</b> é futuro.', '<b>Ao encontro de</b> é a favor. <b>De encontro a</b> é contra.', '<b>Aonde</b> só com verbo de movimento: lugar a que se <b>vai</b>.'] }
   ],
   bizus: ['Proparoxítona leva acento sempre.', 'Ideia perdeu o acento; herói ficou com ele.', 'Iguais se separam; diferentes se juntam.', 'Porquê com artigo é motivo.', 'Mal, bem; mau, bom.'],
   jogos: [

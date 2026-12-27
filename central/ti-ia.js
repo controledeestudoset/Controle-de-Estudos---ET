@@ -2,45 +2,32 @@
 centralAdd({
   id: 'ti-ia', revisado: '2026-12-27',
   fontes: 'Conceitos de inteligência artificial, aprendizado de máquina e avaliação de modelos em resumo nosso, conferidos em material de estudo; situações e contas próprias',
+  novo: 1,
   resumo: [
     { t: '🤖 IA, aprendizado e redes', ini: 'inteligência artificial é fazer a máquina realizar tarefas que pediriam inteligência humana, como reconhecer um rosto.', h: `
-      <p><b>Um dentro do outro:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Área</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Inteligência artificial</b></td><td>A área <b>toda</b></td></tr>
-      <tr><td><b>Aprendizado de máquina</b></td><td>Aprende com <b>dados</b>, sem regra escrita caso a caso</td></tr>
-      <tr><td><b>Aprendizado profundo</b></td><td>Usa <b>redes neurais</b> com muitas camadas</td></tr></tbody></table></div>
-      <p><b>Rede neural:</b> neurônios artificiais ligados em camadas: entrada, ocultas e saída.</p>
-      <p><b>Atenção:</b> todo aprendizado de máquina é IA, mas <b>nem toda IA</b> é aprendizado de máquina. Um sistema só com regras escritas por pessoas também pode ser IA.</p>` },
+      <p><b>Um dentro do outro,</b> do maior para o menor:</p>
+      <div class="ce-cp"><div class="ce-az"><b>Inteligência artificial</b>A área <b>toda</b></div><div class="ce-am"><b>Aprendizado de máquina</b>Aprende com <b>dados</b>, sem regra escrita caso a caso</div><div class="ce-vd"><b>Aprendizado profundo</b>Usa <b>redes neurais</b> com muitas camadas</div></div>
+      <h4>Rede neural</h4>
+      <div class="ce-fx"><div><b>Entrada</b></div><div><b>Camadas ocultas</b></div><div><b>Saída</b></div></div>`,
+      av: ['Todo aprendizado de máquina é IA, mas <b>nem toda IA</b> é aprendizado de máquina.', 'Sistema só com <b>regras escritas</b> por pessoas também pode ser IA.', 'Aprendizado <b>profundo</b> é parte do aprendizado de máquina.'] },
     { t: '🎓 Formas de aprender', ini: 'a máquina pode aprender com exemplos resolvidos, sozinha ou por tentativa e erro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Aprende com</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Supervisionado</b></td><td>Dados <b>com</b> resposta</td><td>Fotos já marcadas</td></tr>
-      <tr><td><b>Não supervisionado</b></td><td>Dados <b>sem</b> resposta</td><td>Formar grupos</td></tr>
-      <tr><td><b>Semissuper&shy;visionado</b></td><td><b>Poucos</b> com resposta e muitos sem</td><td>Exames, só alguns com laudo</td></tr>
-      <tr><td><b>Por reforço</b></td><td><b>Recompensa</b> e punição</td><td>Robô que aprende a andar</td></tr></tbody></table></div>
-      <p><b>Rótulo:</b> é a resposta certa que acompanha o exemplo.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Aprende com</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Supervisionado</b></td><td>Dados <b>com</b> resposta</td><td>Fotos já marcadas</td></tr><tr><td><b>Não supervisionado</b></td><td>Dados <b>sem</b> resposta</td><td>Formar grupos</td></tr><tr><td><b>Semissuper&shy;visionado</b></td><td><b>Poucos</b> com resposta e muitos sem</td><td>Exames, só alguns com laudo</td></tr><tr><td><b>Por reforço</b></td><td><b>Recompensa</b> e punição</td><td>Robô que aprende a andar</td></tr></tbody></table></div>
+      <p><b>Rótulo:</b> é a resposta certa que acompanha o exemplo.</p>`,
+      av: ['Tem <b>rótulo</b>? É supervisionado.', '<b>Recompensa e punição</b>: por reforço.', '<b>Semissupervisionado</b> usa poucos com resposta e muitos sem.'] },
     { t: '⚖️ Treino, teste e ajuste', ini: 'o modelo estuda com uma parte dos dados e faz a prova com outra. Assim se vê se ele aprendeu ou só decorou.', h: `
-      <p><b>Treino:</b> dados usados para <b>aprender</b>. <b>Teste:</b> dados <b>novos</b>, usados para avaliar.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Problema</th><th>No treino</th><th>No teste</th><th>Causa comum</th></tr></thead><tbody>
-      <tr><td><b>Overfitting</b> (sobreajuste)</td><td>Vai <b>bem</b></td><td>Vai <b>mal</b></td><td>Decorou</td></tr>
-      <tr><td><b>Underfitting</b> (subajuste)</td><td>Vai <b>mal</b></td><td>Vai <b>mal</b></td><td>Simples demais</td></tr></tbody></table></div>
-      <ul><li><b>Overfitting:</b> variância <b>alta</b>.</li><li><b>Underfitting:</b> viés <b>alto</b>.</li></ul>
-      <p><b>Validação cruzada:</b> divide os dados em partes e <b>reveza</b> qual delas serve de teste.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Treino</b>Dados usados para <b>aprender</b></div><div class="ce-vd"><b>Teste</b>Dados <b>novos</b>, usados para avaliar</div></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Overfitting (sobreajuste)</b><small>variância <b>alta</b></small><b>Bem</b> no treino, <b>mal</b> no teste. Decorou.</div><div class="ce-am"><b>Underfitting (subajuste)</b><small>viés <b>alto</b></small><b>Mal</b> nos dois. Simples demais.</div></div>`,
+      av: ['Ir bem no <b>treino</b> não prova que o modelo é bom.', '<b>Over</b> decorou. <b>Under</b> não aprendeu.', '<b>Validação cruzada</b> divide os dados em partes e <b>reveza</b> qual delas serve de teste.'] },
     { t: '📐 Medir o acerto', ini: 'o modelo diz “é fraude” ou “não é fraude”. Contando acertos e erros, chegamos às medidas.', h: `
       <p><b>Positivo</b> é o que se procura, como a fraude.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Era positivo</th><th>Era negativo</th></tr></thead><tbody>
-      <tr><td><b>Disse positivo</b></td><td><b>VP</b>: acertou</td><td><b>FP</b>: alarme falso</td></tr>
-      <tr><td><b>Disse negativo</b></td><td><b>FN</b>: deixou passar</td><td><b>VN</b>: acertou</td></tr></tbody></table></div>
-      <ul><li><b>Acurácia:</b> (VP + VN) ÷ total.</li><li><b>Precisão:</b> VP ÷ (VP + FP). Dos que <b>apontou</b>, quantos eram?</li><li><b>Recall</b> (revocação ou sensibilidade): VP ÷ (VP + FN). Dos que <b>existiam</b>, quantos achou?</li><li><b>F1:</b> junta precisão e recall em um só número.</li></ul>
-      <p><b>Cuidado:</b> se quase tudo é negativo, a <b>acurácia engana</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Era positivo</th><th>Era negativo</th></tr></thead><tbody><tr><td><b>Disse positivo</b></td><td><b>VP</b>: acertou</td><td><b>FP</b>: alarme falso</td></tr><tr><td><b>Disse negativo</b></td><td><b>FN</b>: deixou passar</td><td><b>VN</b>: acertou</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Acurácia</b>(VP + VN) ÷ total</div><div class="ce-az"><b>Precisão</b><small>dos que <b>apontou</b>, quantos eram?</small>VP ÷ (VP + FP)</div><div class="ce-am"><b>Recall (revocação ou sensibilidade)</b><small>dos que <b>existiam</b>, quantos achou?</small>VP ÷ (VP + FN)</div><div><b>F1</b>Junta <b>precisão e recall</b> em um só número</div></div>`,
+      av: ['Se quase tudo é negativo, a <b>acurácia engana</b>.', '<b>Falso positivo</b> derruba a precisão. <b>Falso negativo</b> derruba o recall.', 'Não quer <b>deixar passar</b> fraude? Olhe o recall.'] },
     { t: '✨ IA generativa', ini: 'é a IA que cria: escreve texto, faz imagem ou som a partir de um pedido.', h: `
-      <ul><li><b>Prompt:</b> o <b>pedido</b> feito à ferramenta.</li><li><b>LLM:</b> <b>grande modelo de linguagem</b>, treinado com muito texto. Ele prevê a continuação mais provável.</li></ul>
-      <p><b>Riscos:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Risco</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Alucinação</b></td><td>Resposta <b>falsa</b>, mas convincente</td></tr>
-      <tr><td><b>Viés</b></td><td>Repete <b>distorções</b> dos dados</td></tr>
-      <tr><td><b>Desatualização</b></td><td>Não conhece fatos <b>recentes</b></td></tr>
-      <tr><td><b>Vazamento</b></td><td>Dado <b>sigiloso</b> posto no pedido</td></tr></tbody></table></div>
-      <p><b>Por isso:</b> a <b>conferência humana</b> continua necessária.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Prompt</b>O <b>pedido</b> feito à ferramenta</div><div class="ce-am"><b>LLM</b><b>Grande modelo de linguagem</b>, treinado com muito texto. Prevê a continuação mais provável.</div></div>
+      <h4>Riscos</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Risco</th><th>O que é</th></tr></thead><tbody><tr><td><b>Alucinação</b></td><td>Resposta <b>falsa</b>, mas convincente</td></tr><tr><td><b>Viés</b></td><td>Repete <b>distorções</b> dos dados</td></tr><tr><td><b>Desatualização</b></td><td>Não conhece fatos <b>recentes</b></td></tr><tr><td><b>Vazamento</b></td><td>Dado <b>sigiloso</b> posto no pedido</td></tr></tbody></table></div>`,
+      av: ['<b>Alucinação</b> é resposta falsa, mas <b>convincente</b>.', 'A <b>conferência humana</b> continua necessária.', 'Dado <b>sigiloso</b> no pedido pode vazar.'] }
   ],
   bizus: ['IA é o todo; aprendizado é uma parte.', 'Reforço: prêmio e castigo.', 'Overfitting decora; underfitting nem aprende.', 'Precisão olha o que apontou; recall, o que existia.', 'Convincente não é o mesmo que verdadeiro.'],
   jogos: [

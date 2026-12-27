@@ -5,46 +5,33 @@ const J = 'https://processo.stj.jus.br/SCON/sumstj/toc.jsp?tipo=(SUMULA+OU+SU)&l
 centralAdd({
   id: 'trib-responsabilidade', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CTN, arts. 128 a 138, já com a LC 236/2026, conferidos no Planalto; Súmulas 360, 430, 435 e 554, conferidas no portal do STJ; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '👥 Quem é o responsável', ini: 'é quem paga sem ter praticado o fato gerador, porque a lei mandou.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Contri&shy;buinte</th><th>Respon&shy;sável</th></tr></thead><tbody>
-      <tr><td><b>Fato gerador</b></td><td>Ele <b>praticou</b></td><td>Só tem <b>vínculo</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Empregado, no IR do salário</td><td>Empresa, que desconta</td></tr></tbody></table></div>
-      <p><b>Duas exigências:</b> lei <b>expressa</b> e pessoa <b>vinculada</b> ao fato gerador.</p>
-      <p><b>E o contribuinte?</b> A lei escolhe: ele sai da dívida ou fica como <b>reserva</b>, pagando o que faltar.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Contribuinte</b><b>Praticou</b> o fato gerador. Ex.: empregado, no IR do salário.</div><div class="ce-am"><b>Responsável</b>Só tem <b>vínculo</b> com ele. Ex.: empresa, que desconta.</div></div>
+      <div class="ce-cx ce-az"><b>Duas exigências</b>Lei <b>expressa</b> e pessoa <b>vinculada</b> ao fato gerador</div>
+      <p><b>E o contribuinte?</b> A lei escolhe: ele sai da dívida ou fica como <b>reserva</b>, pagando o que faltar.</p>`,
+      av: ['Não basta a lei: a pessoa precisa ter <b>vínculo</b> com o fato gerador.', 'O contribuinte nem sempre sai da dívida: pode ficar como <b>reserva</b>.', '<b>Contrato</b> não cria responsável.'] },
     { t: '🏠 Bens e herança', ini: 'a dívida acompanha o bem ou a herança.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Quem responde</th></tr></thead><tbody>
-      <tr><td><b>Compra</b> de imóvel</td><td>O <b>com&shy;prador</b>, salvo prova de quitação no título</td></tr>
-      <tr><td><b>Leilão</b> público</td><td>A dívida sai do <b>preço</b></td></tr>
-      <tr><td>Dívida <b>até a morte</b></td><td>O <b>espólio</b></td></tr>
-      <tr><td>Dívida <b>até a partilha</b></td><td>Os <b>herdeiros</b> e o cônjuge meeiro</td></tr></tbody></table></div>
-      <p><b>Herdeiro tem teto:</b> só responde até o valor do que <b>recebeu</b>.</p>
-      <p><b>Espólio</b> é o conjunto de bens deixado por quem morreu, antes da partilha.</p>
-      <p><b>No imóvel, entram:</b> impostos sobre ele, taxas de serviços ligados a ele e contribuição de melhoria.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Quem responde</th></tr></thead><tbody><tr><td><b>Compra</b> de imóvel</td><td>O <b>com&shy;prador</b>, salvo prova de quitação no título</td></tr><tr><td><b>Leilão</b> público</td><td>A dívida sai do <b>preço</b></td></tr><tr><td>Dívida <b>até a morte</b></td><td>O <b>espólio</b></td></tr><tr><td>Dívida <b>até a partilha</b></td><td>Os <b>herdeiros</b> e o cônjuge meeiro</td></tr></tbody></table></div>
+      <p><b>No imóvel, entram:</b> impostos sobre ele, taxas de serviços ligados a ele e contribuição de melhoria.</p>`,
+      av: ['No <b>leilão</b> público, a dívida sai do <b>preço</b>: o comprador não a herda.', '<b>Herdeiro tem teto:</b> só responde até o valor do que <b>recebeu</b>.', '<b>Espólio</b> é o conjunto de bens antes da partilha. Ele responde pelas dívidas <b>até a morte</b>.'] },
     { t: '🏪 Empresas', ini: 'mudar o dono ou o nome não apaga a dívida.', h: `
       <p><b>Fusão, transformação ou incorporação:</b> a empresa que resulta responde pelos tributos devidos <b>até a data do ato</b>.</p>
-      <p><b>Comprou o negócio e continuou a explorá-lo?</b> Depende do vendedor:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>O vendedor</th><th>O com&shy;prador</th></tr></thead><tbody>
-      <tr><td><b>Parou</b> de vez</td><td>Responde por <b>tudo</b></td></tr>
-      <tr><td><b>Seguiu</b> ou voltou em até <b>6 meses</b></td><td>Só <b>depois</b> dele</td></tr></tbody></table></div>
-      <p>Voltar em <b>outro ramo</b> também conta.</p>
-      <p><b>Multas entram:</b> para o STJ, a sucessora paga também as multas de fatos anteriores.</p>
-      <p><b>Leilão judicial</b> na falência, ou de filial na recuperação: o comprador <b>não</b> herda a dívida. A proteção cai se ele for <b>sócio</b>, <b>parente</b> até o 4º grau ou <b>agente</b> do devedor para fraudar.</p>` },
+      <h4>Comprou o negócio e continuou a explorá-lo? Depende do vendedor</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>O vendedor parou de vez</b>O comprador responde por <b>tudo</b></div><div class="ce-am"><b>O vendedor seguiu ou voltou em até 6 meses</b>O comprador responde só <b>depois</b> dele</div></div>
+      <p><b>Leilão judicial</b> na falência, ou de filial na recuperação: o comprador <b>não</b> herda a dívida.</p>`,
+      av: ['Voltar em <b>outro ramo</b> também conta.', 'As <b>multas</b> entram: para o STJ, a sucessora paga também as de fatos anteriores.', 'A proteção do leilão cai se o comprador for <b>sócio</b>, <b>parente</b> até o 4º grau ou <b>agente</b> do devedor para fraudar.'] },
     { t: '🧑‍💼 Terceiros', ini: 'pais, administradores e diretores podem responder por dívida alheia.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Art. 134</th><th>Art. 135</th></tr></thead><tbody>
-      <tr><td><b>Causa</b></td><td>Ato ou <b>omissão</b> deles</td><td><b>Excesso</b> de poder ou <b>infração</b></td></tr>
-      <tr><td><b>Quando</b></td><td>Não dá para cobrar do contri&shy;buinte</td><td>Dívida que veio desse ato</td></tr>
-      <tr><td><b>Como</b></td><td>“Solida&shy;riamente”</td><td><b>Pessoal&shy;mente</b></td></tr></tbody></table></div>
-      <p><b>No artigo 134</b>, das multas, só entram as de <b>mora</b>.</p>
-      <p><b>A empresa só deixou de pagar?</b> Isso, sozinho, <b>não</b> alcança o sócio-gerente (Súmula 430 do STJ).</p>
-      <p><b>Fechou sem avisar?</b> Presume-se dissolução <b>irregular</b>, e a cobrança pode ir ao sócio-gerente (Súmula 435).</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Art. 134</th><th>Art. 135</th></tr></thead><tbody><tr><td><b>Causa</b></td><td>Ato ou <b>omissão</b> deles</td><td><b>Excesso</b> de poder ou <b>infração</b></td></tr><tr><td><b>Quando</b></td><td>Não dá para cobrar do contri&shy;buinte</td><td>Dívida que veio desse ato</td></tr><tr><td><b>Como</b></td><td>“Solida&shy;riamente”</td><td><b>Pessoal&shy;mente</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>A empresa só deixou de pagar</b>Isso, sozinho, <b>não</b> alcança o sócio-gerente (Súmula 430 do STJ).</div><div class="ce-vm"><b>Fechou sem avisar</b>Presume-se dissolução <b>irregular</b>, e a cobrança pode ir ao sócio-gerente (Súmula 435).</div></div>`,
+      av: ['<b>Excesso</b> de poder é artigo 135. <b>Omissão</b> é artigo 134.', 'No artigo 134, das multas, só entram as de <b>mora</b>.', 'O texto diz “solidariamente” no 134, mas só cobra quando <b>não dá</b> para cobrar do contribuinte.'] },
     { t: '🚨 Infrações', ini: 'para multar, em regra, não importa se a pessoa quis errar.', h: `
       <p><b>Só o agente responde</b> em casos como <b>crime</b> e infração em que o <b>dolo específico</b> faz parte da definição.</p>
-      <p><b>Denúncia espontânea:</b> a pessoa confessa antes de ser fiscalizada.</p>
-      <ul><li><b>Paga</b> o tributo, se houver, e os <b>juros</b>;</li><li><b>fica livre</b> das multas, <b>inclusive a de mora</b>.</li></ul>
-      <p><b>Não vale:</b></p>
-      <ul><li>depois do <b>início</b> da fiscalização sobre aquela infração;</li><li>para tributo por homologação já <b>declarado</b> e pago <b>em atraso</b> (Súmula 360 do STJ).</li></ul>
-      <p><b>Novidade:</b> a menção à multa de mora entrou no texto com a <b>LC 236/2026</b>.</p>` }
+      <div class="ce-cx ce-vd"><b>🙋 Denúncia espontânea</b><ul><li><b>Confessa</b> antes de ser fiscalizado</li><li><b>Paga</b> o tributo, se houver, e os <b>juros</b></li><li><b>Fica livre</b> das multas, <b>inclusive a de mora</b></li></ul></div>
+      <h4>Não vale</h4>
+      <ul><li>Depois do <b>início</b> da fiscalização sobre aquela infração.</li><li>Para tributo por homologação já <b>declarado</b> e pago <b>em atraso</b> (Súmula 360 do STJ).</li></ul>`,
+      av: ['Livra das multas, mas <b>não dos juros</b>.', 'Quem já <b>declarou</b> e só atrasou não tem o benefício.', 'A menção à multa de mora entrou no texto com a <b>LC 236/2026</b>.'] }
   ],
   bizus: ['Contribuinte pratica; responsável é indicado pela lei.', 'Herdeiro não paga mais do que herdou.', 'Vendedor parou, comprador paga tudo; vendedor voltou, comprador espera.', 'Não pagar é uma coisa; fraudar é outra.', 'Confessou antes, pagou com juros: multa, não.'],
   jogos: [
