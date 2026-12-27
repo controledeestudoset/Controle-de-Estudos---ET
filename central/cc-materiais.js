@@ -2,39 +2,31 @@
 centralAdd({
   id: 'cc-materiais', revisado: '2026-12-26',
   fontes: 'CPC 16 (R1), em resumo nosso; doutrina consagrada de custos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🚚 Quanto custou o material', ini: 'some tudo o que foi preciso para o material chegar. Tire o que você vai receber de volta.', h: `
-      <p><b>Custo de aquisição</b> = preço + frete e seguro da compra + tributos <b>não recuperáveis</b> − descontos comerciais e abatimentos − tributos <b>recuperáveis</b> que estejam no preço.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entra</th><th>Não entra</th></tr></thead><tbody>
-      <tr><td>Frete e seguro da <b>compra</b></td><td>Frete da <b>entrega</b> ao cliente</td></tr>
-      <tr><td>Tributo <b>sem</b> direito a crédito</td><td>Tributo <b>recuperável</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> preço de 10.000, com 1.800 de ICMS recuperável dentro. IPI recuperável de 1.000, à parte. Frete de 500.</p>
-      <p>10.000 − 1.800 + 500 = <b>8.700</b>. O IPI fica fora.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Soma</b><ul><li>Preço</li><li>Frete e seguro da <b>compra</b></li><li>Tributos <b>não recuperáveis</b></li></ul></div><div class="ce-vm"><b>Diminui</b><ul><li>Descontos comerciais e abatimentos</li><li>Tributos <b>recuperáveis</b> que estejam no preço</li></ul></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: preço de 10.000, com 1.800 de ICMS recuperável dentro; IPI recuperável de 1.000, à parte; frete de 500</b>10.000 − 1.800 + 500 = <b>8.700</b>. O IPI fica fora.</div>`,
+      av: ['O tributo está <b>dentro</b> do preço ou <b>à parte</b>? Só se subtrai o que está dentro.', 'Frete da <b>entrega</b> ao cliente não entra.', 'Tributo <b>sem</b> direito a crédito faz parte do custo.'] },
     { t: '📦 PEPS e média ponderada', ini: 'você comprou o mesmo material por preços diferentes. Qual preço usar quando ele sai? Depende do critério.', h: `
-      <ul><li><b>PEPS:</b> o <b>primeiro</b> que entra é o <b>primeiro</b> que sai. O estoque fica com os preços <b>mais novos</b>.</li>
-      <li><b>Média ponderada:</b> valor total ÷ quantidade total. Na média <b>móvel</b>, refaz-se a conta a <b>cada compra</b>.</li></ul>
-      <p><b>Exemplo:</b> 100 unidades a R$ 10 e, depois, 100 a R$ 12. Saíram 150.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Consumo</th><th>Estoque final</th></tr></thead><tbody>
-      <tr><td><b>PEPS</b></td><td>1.000 + 50 × 12 = <b>1.600</b></td><td>50 × 12 = <b>600</b></td></tr>
-      <tr><td><b>Média</b> (R$ 11)</td><td>150 × 11 = <b>1.650</b></td><td>50 × 11 = <b>550</b></td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>PEPS</b>O <b>primeiro</b> que entra é o <b>primeiro</b> que sai. O estoque fica com os preços <b>mais novos</b>.</div><div class="ce-az"><b>Média ponderada</b>Valor total ÷ quantidade total. Na <b>móvel</b>, refaz-se a conta a <b>cada compra</b>.</div></div>
+      <h4>Exemplo: 100 unidades a R$ 10 e, depois, 100 a R$ 12. Saíram 150</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Consumo</th><th>Estoque final</th></tr></thead><tbody><tr><td><b>PEPS</b></td><td>1.000 + 50 × 12 = <b>1.600</b></td><td>50 × 12 = <b>600</b></td></tr><tr><td><b>Média</b> (R$ 11)</td><td>150 × 11 = <b>1.650</b></td><td>50 × 11 = <b>550</b></td></tr></tbody></table></div>`,
+      av: ['No PEPS, a saída pode usar <b>dois preços</b>: acaba o lote velho e entra no novo.', 'Na média <b>móvel</b>, faça a conta de novo a cada <b>compra</b>.', 'Consumo + estoque final deve dar o <b>total comprado</b>. Use para conferir.'] },
     { t: '📈 Quando os preços sobem', ini: 'no PEPS, sai primeiro o material antigo e barato. O custo fica menor, e o lucro, maior.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Preços em alta</th><th>PEPS</th><th>UEPS</th></tr></thead><tbody>
-      <tr><td><b>Custo</b></td><td>Menor</td><td>Maior</td></tr><tr><td><b>Estoque final</b></td><td>Maior</td><td>Menor</td></tr>
-      <tr><td><b>Lucro</b></td><td>Maior</td><td>Menor</td></tr></tbody></table></div>
-      <p>A <b>média</b> fica <b>no meio</b>. Com preços em <b>queda</b>, tudo se <b>inverte</b>.</p>
-      <p><b>UEPS</b> (último a entrar, primeiro a sair) <b>não é aceito</b> pelo CPC 16. A prova o usa para comparar.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Preços em alta</th><th>PEPS</th><th>UEPS</th></tr></thead><tbody><tr><td><b>Custo</b></td><td>Menor</td><td>Maior</td></tr><tr><td><b>Estoque final</b></td><td>Maior</td><td>Menor</td></tr><tr><td><b>Lucro</b></td><td>Maior</td><td>Menor</td></tr></tbody></table></div>
+      <p>A <b>média</b> fica <b>no meio</b>. Com preços em <b>queda</b>, tudo se <b>inverte</b>.</p>`,
+      av: ['<b>UEPS</b> (último a entrar, primeiro a sair) <b>não é aceito</b> pelo CPC 16. A prova o usa para comparar.', 'Custo menor quer dizer lucro <b>maior</b>. Os dois andam ao contrário.', 'Antes de responder, veja se os preços estão <b>subindo</b> ou <b>caindo</b>.'] },
     { t: '👷 Mão de obra direta', ini: 'é o trabalho de quem põe a mão no produto, com tempo medido. O custo é maior que o salário.', h: `
-      <p><b>Direta:</b> trabalho no produto, com <b>tempo medido</b>. <b>Indireta:</b> supervisão, limpeza, manutenção.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Direta</b>Trabalho no produto, com <b>tempo medido</b></div><div class="ce-am"><b>Indireta</b>Supervisão, limpeza, manutenção</div></div>
       <p><b>Entram no custo:</b> salário, <b>encargos sociais</b>, <b>férias</b> e <b>13º</b>.</p>
-      <p><b>Custo da hora</b> = custo total ÷ horas <b>efetivamente trabalhadas</b>.</p>
-      <p><b>Exemplo:</b> salários e encargos de R$ 48.000 no ano e 1.920 horas de trabalho efetivo. 48.000 ÷ 1.920 = <b>R$ 25 por hora</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Custo da hora</b>custo total ÷ horas <b>efetivamente trabalhadas</b></div>
+      <p><b>Exemplo:</b> salários e encargos de R$ 48.000 no ano e 1.920 horas de trabalho efetivo. 48.000 ÷ 1.920 = <b>R$ 25 por hora</b>.</p>`,
+      av: ['Divida pelas horas <b>trabalhadas</b>, e não pelas pagas.', 'Encargos, férias e 13º <b>fazem parte</b> do custo da mão de obra.', 'Sem <b>medir o tempo</b> no produto, não é mão de obra direta.'] },
     { t: '💤 Tempo ocioso', ini: 'o operário recebeu, mas não produziu naquele tempo. O destino do valor depende do motivo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tempo</th><th>Vai para</th></tr></thead><tbody>
-      <tr><td><b>Trabalhado</b> no produto</td><td>Mão de obra <b>direta</b></td></tr>
-      <tr><td>Ocioso <b>normal</b> (ajuste de máquina, pequenas esperas)</td><td>Custo <b>indireto</b></td></tr>
-      <tr><td>Ocioso <b>anormal</b> (greve longa, acidente)</td><td><b>Resultado</b> do período, como perda</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> 100 horas pagas a R$ 30. Foram 90 no produto, 6 de espera normal e 4 de parada por acidente.</p>
-      <ul><li>Direta: <b>2.700</b>.</li><li>Indireto: <b>180</b>.</li><li>Perda: <b>120</b>.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tempo</th><th>Vai para</th></tr></thead><tbody><tr><td><b>Trabalhado</b> no produto</td><td>Mão de obra <b>direta</b></td></tr><tr><td>Ocioso <b>normal</b> (ajuste de máquina, pequenas esperas)</td><td>Custo <b>indireto</b></td></tr><tr><td>Ocioso <b>anormal</b> (greve longa, acidente)</td><td><b>Resultado</b> do período, como perda</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: 100 horas pagas a R$ 30, sendo 90 no produto, 6 de espera normal e 4 de parada por acidente</b><ul><li>Direta: <b>2.700</b></li><li>Indireto: <b>180</b></li><li>Perda: <b>120</b></li></ul></div>`,
+      av: ['Ocioso <b>normal</b> é custo indireto. Ocioso <b>anormal</b> é perda.', 'Greve longa e acidente <b>não</b> entram no custo do produto.', 'A pequena espera do dia a dia <b>não</b> é mão de obra direta.'] }
   ],
   bizus: ['Volta para você? Não é custo.', 'PEPS: o estoque fica com o preço novo.', 'Preço sobe, PEPS lucra mais.', 'Hora custa mais que o salário.', 'Parada normal é indireto; anormal é perda.'],
   jogos: [

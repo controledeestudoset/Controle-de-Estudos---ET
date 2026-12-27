@@ -4,45 +4,30 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'afo-ciclo', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'CF/88, art. 166; ADCT, art. 35, § 2º; Lei 4.320/1964, arts. 32, 77 e 81; e LRF, arts. 8º e 9º, conferidos no Planalto; tipos e técnicas de orçamento, em resumo nosso, conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🔄 As quatro etapas', ini: 'o orçamento tem começo, meio e fim. Alguém propõe, alguém aprova, alguém gasta e alguém confere.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Etapa</th><th>Quem conduz</th></tr></thead><tbody>
-      <tr><td><b>1. Elaboração</b></td><td>Executivo</td></tr>
-      <tr><td><b>2. Discussão e aprovação</b></td><td>Legislativo</td></tr>
-      <tr><td><b>3. Execução</b></td><td>Todos os Poderes, cada um com sua parte</td></tr>
-      <tr><td><b>4. Controle e avaliação</b></td><td>Controles interno e externo</td></tr></tbody></table></div>
-      <p><b>Ciclo não é exercício:</b> o exercício financeiro dura <b>1 ano</b>. O ciclo dura <b>mais</b>, pois começa antes e termina depois dele.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Elaboração</b><span>Executivo</span></div><div class="ce-am"><b>Discussão e aprovação</b><span>Legislativo</span></div><div class="ce-vd"><b>Execução</b><span>Todos os Poderes, cada um com sua parte</span></div><div><b>Controle e avaliação</b><span>Controles interno e externo</span></div></div>`,
+      av: ['<b>Ciclo não é exercício.</b> O exercício dura <b>1 ano</b>. O ciclo dura <b>mais</b>.', 'O ciclo começa <b>antes</b> do exercício e termina <b>depois</b> dele.', 'Na execução, participam <b>todos</b> os Poderes, e não só o Executivo.'] },
     { t: '📝 Elaboração e prazos', ini: 'cada Poder diz quanto precisa. O Executivo junta tudo em um só projeto.', h: `
-      <p><b>Prazos da União:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Projeto</th><th>Envio até</th><th>Devolução até</th></tr></thead><tbody>
-      <tr><td><b>LDO</b></td><td>15 de abril</td><td>17 de julho</td></tr>
-      <tr><td><b>LOA</b></td><td>31 de agosto</td><td>22 de dezembro</td></tr>
-      <tr><td><b>PPA</b></td><td>31 de agosto do 1º ano de mandato</td><td>22 de dezembro</td></tr></tbody></table></div>
-      <p><b>A lei fala em meses:</b> LDO, <b>8 meses e meio</b> antes do fim do exercício. LOA e PPA, <b>4 meses</b>.</p>
-      <p><b>O Executivo não enviou a proposta?</b> O Legislativo usa como proposta a <b>lei de orçamento vigente</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Projeto</th><th>Envio até</th><th>Devolução até</th></tr></thead><tbody><tr><td><b>LDO</b></td><td>15 de abril</td><td>17 de julho</td></tr><tr><td><b>LOA</b></td><td>31 de agosto</td><td>22 de dezembro</td></tr><tr><td><b>PPA</b></td><td>31 de agosto do 1º ano de mandato</td><td>22 de dezembro</td></tr></tbody></table></div>
+      <p><b>Em meses:</b> LDO, <b>8 meses e meio</b> antes do fim do exercício. LOA e PPA, <b>4 meses</b>.</p>`,
+      av: ['O Executivo não enviou a proposta? O Legislativo usa a <b>lei de orçamento vigente</b>.', 'O <b>PPA</b> só é enviado no <b>1º ano</b> do mandato.', 'LDO é a única que vai em <b>abril</b>.'] },
     { t: '🏛️ Aprovação e emendas', ini: 'o projeto vai ao Congresso, e os parlamentares podem propor mudanças, que se chamam emendas.', h: `
-      <p><b>Comissão mista:</b> deputados e senadores dão <b>parecer</b>. Depois, o <b>Plenário das duas Casas</b> vota.</p>
-      <p><b>Emenda que cria despesa na LOA</b> precisa:</p>
-      <ul><li>combinar com o <b>PPA</b> e a <b>LDO</b>;</li><li>indicar o dinheiro, vindo de <b>anulação de despesa</b>.</li></ul>
-      <p><b>Não pode anular:</b> pessoal e encargos, serviço da dívida e transferências tributárias constitucionais.</p>
-      <p><b>Emendas individuais:</b> até <b>2%</b> da receita corrente líquida; <b>metade</b> vai para a <b>saúde</b>. A execução é <b>obrigatória</b>, salvo impedimento técnico.</p>
-      <p><b>Novo (EC 143/2026):</b> se a <b>dívida bruta</b> crescer em relação ao PIB, as emendas individuais e de bancada ficam limitadas a <b>90%</b> do valor. Vale a partir da LOA de <b>2027</b>.</p>
-      <p><b>O Presidente quer mudar o projeto?</b> Pode, até <b>começar a votação</b> daquela parte na Comissão mista.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Comissão mista</b><span>Deputados e senadores dão <b>parecer</b></span></div><div class="ce-vd"><b>Plenário das duas Casas</b><span><b>Vota</b></span></div></div>
+      <div class="ce-cx ce-az"><b>Emenda que cria despesa na LOA</b><ul><li>Combina com o <b>PPA</b> e a <b>LDO</b></li><li>Indica o dinheiro, vindo de <b>anulação de despesa</b></li></ul></div>
+      <div class="ce-cx ce-am"><b>Emendas individuais</b>Até <b>2%</b> da receita corrente líquida; <b>metade</b> vai para a <b>saúde</b>. Execução <b>obrigatória</b>, salvo impedimento técnico.</div>
+      <div class="ce-cx ce-am"><b>🆕 EC 143/2026</b>Se a <b>dívida bruta</b> crescer em relação ao PIB, as emendas individuais e de bancada ficam limitadas a <b>90%</b> do valor. Vale a partir da LOA de <b>2027</b>.</div>`,
+      av: ['<b>Não pode anular:</b> pessoal e encargos, serviço da dívida e transferências tributárias constitucionais.', 'O Presidente pode mudar o projeto até <b>começar a votação</b> daquela parte na Comissão mista.', 'O impedimento <b>técnico</b> afasta a execução obrigatória da emenda.'] },
     { t: '⚙️ Execução e controle', ini: 'com a lei aprovada, começa o gasto. Durante todo o caminho, há fiscalização.', h: `
-      <ul><li><b>Até 30 dias</b> após a publicação: o Executivo define a <b>programação financeira</b> e o cronograma mensal.</li><li><b>A cada 2 meses:</b> se a receita não bastar para as metas fiscais, os Poderes fazem <b>limitação de empenho</b> e movimentação financeira.</li></ul>
-      <p><b>Não se limitam</b> as obrigações constitucionais e legais, como o <b>serviço da dívida</b>.</p>
-      <p><b>O controle da legalidade é:</b></p>
-      <ul><li><b>prévio</b>: antes;</li><li><b>concomitante</b>: durante;</li><li><b>subsequente</b>: depois.</li></ul>` },
+      <div class="ce-pa"><div><b>Até 30 dias</b> após a publicação: o Executivo define a <b>programação financeira</b> e o cronograma mensal</div><div><b>A cada 2 meses:</b> se a receita não bastar para as metas fiscais, os Poderes fazem <b>limitação de empenho</b> e movimentação financeira</div></div>
+      <h4>O controle da legalidade é</h4>
+      <div class="ce-fx"><div><b>Prévio</b><span>Antes</span></div><div><b>Concomitante</b><span>Durante</span></div><div><b>Subsequente</b><span>Depois</span></div></div>`,
+      av: ['Não se limitam as obrigações <b>constitucionais e legais</b>, como o <b>serviço da dívida</b>.', 'A verificação é <b>bimestral</b>. A programação sai em <b>30 dias</b>.', 'O controle não é só <b>posterior</b>: também é prévio e concomitante.'] },
     { t: '🧰 Tipos e técnicas', ini: 'tipo é quem faz o orçamento. Técnica é o jeito de fazer.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quem elabora</th><th>Quem aprova</th></tr></thead><tbody>
-      <tr><td><b>Legislativo</b></td><td>Legislativo</td><td>Legislativo</td></tr>
-      <tr><td><b>Executivo</b></td><td>Executivo</td><td>Executivo</td></tr>
-      <tr><td><b>Misto</b>, o do Brasil</td><td>Executivo</td><td>Legislativo</td></tr></tbody></table></div>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Técnica</th><th>Marca</th></tr></thead><tbody>
-      <tr><td><b>Tradicional</b></td><td>Lista o que se compra; repete o ano anterior</td></tr>
-      <tr><td><b>Desempenho</b></td><td>Mostra o que se faz, mas sem ligação com o planejamento</td></tr>
-      <tr><td><b>Base zero</b></td><td>Tudo é justificado de novo</td></tr>
-      <tr><td><b>Programa</b></td><td>Liga gasto, objetivo e meta ao planejamento</td></tr></tbody></table></div>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quem elabora</th><th>Quem aprova</th></tr></thead><tbody><tr><td><b>Legislativo</b></td><td>Legislativo</td><td>Legislativo</td></tr><tr><td><b>Executivo</b></td><td>Executivo</td><td>Executivo</td></tr><tr><td><b>Misto</b>, o do Brasil</td><td>Executivo</td><td>Legislativo</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Técnica</th><th>Marca</th></tr></thead><tbody><tr><td><b>Tradicional</b></td><td>Lista o que se compra; repete o ano anterior</td></tr><tr><td><b>Desempenho</b></td><td>Mostra o que se faz, mas sem ligação com o planejamento</td></tr><tr><td><b>Base zero</b></td><td>Tudo é justificado de novo</td></tr><tr><td><b>Programa</b></td><td>Liga gasto, objetivo e meta ao planejamento</td></tr></tbody></table></div>`,
+      av: ['O Brasil adota o tipo <b>misto</b>: o Executivo elabora, e o Legislativo aprova.', '<b>Desempenho</b> mostra o que se faz, mas <b>sem ligação</b> com o planejamento. Quem liga é o orçamento-<b>programa</b>.', '<b>Base zero</b>: tudo é justificado de novo, sem repetir o ano anterior.'] }
   ],
   bizus: ['Elabora, aprova, executa, controla.', 'LDO em abril; LOA em agosto.', 'Pessoal, dívida e repasse: não anule.', 'Faltou receita, limite o empenho.', 'Base zero: ninguém tem gasto garantido.'],
   jogos: [

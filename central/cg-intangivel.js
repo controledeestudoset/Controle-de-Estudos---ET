@@ -4,49 +4,31 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-intangivel', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 179 e 183, conferidos no Planalto; CPC 04 (NBC TG 04), em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '👻 O que é um intangível', ini: 'é um bem que não se toca, mas que a empresa controla e que gera benefício.', h: `
-      <p><b>Três testes:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Teste</th><th>Pergunta</th></tr></thead><tbody>
-      <tr><td><b>Identi&shy;ficável</b></td><td>Dá para <b>separar</b> e vender? Ou vem de <b>contrato</b> ou lei?</td></tr>
-      <tr><td><b>Contro&shy;lado</b></td><td>A empresa fica com os <b>benefícios</b>?</td></tr>
-      <tr><td>Traz <b>benefício</b></td><td>Vai gerar receita ou <b>economia</b>?</td></tr></tbody></table></div>
-      <p><b>Basta um caminho</b> no primeiro teste: ser separável <b>ou</b> vir de contrato ou lei.</p>
-      <p><b>Exemplos:</b> marca comprada, patente, software, licença, direito de franquia.</p>
-      <p><b>Equipe bem treinada não entra.</b> Em regra, a empresa não <b>controla</b> as pessoas: elas podem sair.</p>` },
+      <div class="ce-pa"><div><b>É identificável?</b> Dá para separar e vender, ou vem de contrato ou lei.</div><div><b>É controlado?</b> A empresa fica com os benefícios.</div><div><b>Traz benefício?</b> Vai gerar receita ou economia.</div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>É intangível</b>Marca comprada, patente, software, licença, direito de franquia</div><div class="ce-vm"><b>Não é, em regra</b><b>Equipe bem treinada</b>: a empresa não controla as pessoas</div></div>`,
+      av: ['No primeiro teste, basta <b>um</b> caminho: ser separável <b>ou</b> vir de contrato ou lei.', 'Benefício também pode ser <b>economia</b>, e não só receita.', 'Equipe treinada falha no <b>controle</b>: as pessoas podem sair.'] },
     { t: '🛍️ Quando a empresa compra', ini: 'o custo segue a mesma lógica do imobilizado: tudo para deixar pronto para uso.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entra no custo</th><th>Não entra</th></tr></thead><tbody>
-      <tr><td><b>Preço</b>, menos descontos</td><td>Imposto que se <b>recupera</b></td></tr>
-      <tr><td>Imposto <b>não</b> recu&shy;perável</td><td><b>Treina&shy;mento</b></td></tr>
-      <tr><td>Adaptação e <b>testes</b></td><td><b>Propa&shy;ganda</b></td></tr>
-      <tr><td><b>Honorários</b> ligados à compra</td><td>Gastos <b>admi&shy;nistrativos</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> licença de 20.000, imposto não recuperável de 1.000, adaptação de 3.000 e curso para a equipe de 2.000. Custo: 20.000 + 1.000 + 3.000 = <b>24.000</b>. O curso é <b>despesa</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entra no custo</th><th>Não entra</th></tr></thead><tbody><tr><td><b>Preço</b>, menos descontos</td><td>Imposto que se <b>recupera</b></td></tr><tr><td>Imposto <b>não</b> recu&shy;perável</td><td><b>Treina&shy;mento</b></td></tr><tr><td>Adaptação e <b>testes</b></td><td><b>Propa&shy;ganda</b></td></tr><tr><td><b>Honorários</b> ligados à compra</td><td>Gastos <b>admi&shy;nistrativos</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: licença de 20.000, imposto não recuperável de 1.000, adaptação de 3.000 e curso para a equipe de 2.000</b>Custo: 20.000 + 1.000 + 3.000 = <b>24.000</b>. O curso é <b>despesa</b>.</div>`,
+      av: ['<b>Treinamento</b> fica fora do custo, mesmo sendo necessário para usar o software.', 'Imposto <b>recuperável</b> fica fora; o não recuperável entra.', '<b>Honorários</b> ligados à compra entram no custo.'] },
     { t: '🔬 Quando a empresa cria', ini: 'separe o projeto em duas fases.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fase</th><th>O que é</th><th>Vai para</th></tr></thead><tbody>
-      <tr><td><b>Pesquisa</b></td><td><b>Buscar</b> conhe&shy;cimento</td><td><b>Despesa</b></td></tr>
-      <tr><td><b>Desenvol&shy;vimento</b></td><td><b>Aplicar</b> em um produto</td><td><b>Ativo</b>, se cumprir os requisitos</td></tr></tbody></table></div>
-      <p><b>Requisitos do desenvolvimento.</b> A empresa mostra que:</p>
-      <ul><li>é <b>viável</b> terminar;</li><li>tem <b>intenção</b> e <b>recursos</b> para isso;</li><li>pode <b>usar ou vender</b>;</li><li>haverá <b>benefício</b>;</li><li>consegue <b>medir</b> os gastos.</li></ul>
-      <p><b>Não dá para separar as fases?</b> Tudo é <b>pesquisa</b>.</p>
-      <p><b>Já virou despesa?</b> O gasto <b>não volta</b> para o ativo depois.</p>` },
+      <div class="ce-fx"><div class="ce-vm"><b>Pesquisa</b><span><b>Buscar</b> conhecimento</span><small>despesa</small></div><div class="ce-vd"><b>Desenvolvimento</b><span><b>Aplicar</b> em um produto</span><small>ativo, se cumprir os requisitos</small></div></div>
+      <h4>O que a empresa precisa mostrar</h4>
+      <ul><li>É <b>viável</b> terminar.</li><li>Tem <b>intenção</b> e <b>recursos</b> para isso.</li><li>Pode <b>usar ou vender</b>.</li><li>Haverá <b>benefício</b>.</li><li>Consegue <b>medir</b> os gastos.</li></ul>`,
+      av: ['O desenvolvimento <b>não</b> vira ativo sozinho: precisa cumprir os <b>requisitos</b>.', 'Não dá para separar as fases? Tudo é <b>pesquisa</b>.', 'Gasto que já virou despesa <b>não volta</b> para o ativo.'] },
     { t: '⏳ Vida útil e amortização', ini: 'a pergunta é se dá para prever até quando o ativo vai render.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Vida útil</th><th>Amortiza?</th><th>Teste de perda</th></tr></thead><tbody>
-      <tr><td><b>Definida</b></td><td><b>Sim</b></td><td>Se houver sinal</td></tr>
-      <tr><td><b>Indefinida</b></td><td><b>Não</b></td><td><b>Todo ano</b></td></tr></tbody></table></div>
-      <p><b>Indefinida não é infinita.</b> Só não dá para prever o fim.</p>
-      <p><b>Prazo do contrato:</b> a vida útil <b>não passa</b> dele, mas pode ser <b>menor</b>, se a empresa for usar por menos tempo.</p>
-      <p><b>Valor residual:</b> em regra, <b>zero</b>.</p>
-      <p><b>Método:</b> o que mostrar melhor o consumo. Na <b>dúvida</b>, o <b>linear</b>.</p>
-      <p><b>Começa</b> quando o ativo está <b>disponível</b> para uso.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Vida útil definida</b><ul><li><b>Amortiza</b></li><li>Teste de perda se houver sinal</li></ul></div><div class="ce-am"><b>Vida útil indefinida</b><ul><li><b>Não</b> amortiza</li><li>Teste de perda <b>todo ano</b></li></ul></div></div>
+      <p><b>Método:</b> o que mostrar melhor o consumo. Na <b>dúvida</b>, o <b>linear</b>. <b>Valor residual:</b> em regra, <b>zero</b>.</p>
+      <p><b>Começa</b> quando o ativo está <b>disponível</b> para uso.</p>`,
+      av: ['<b>Indefinida</b> não é infinita. Só não dá para prever o fim.', 'A vida útil não passa do prazo do <b>contrato</b>, mas pode ser <b>menor</b>.', 'Intangível de vida <b>indefinida</b> não é amortizado, mas é testado todo ano.'] },
     { t: '🚫 O que nunca entra', ini: 'alguns itens valem muito, mas não vão para o balanço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Comprado</th><th>Criado dentro</th></tr></thead><tbody>
-      <tr><td><b>Marca</b></td><td><b>Ativo</b></td><td><b>Despesa</b></td></tr>
-      <tr><td><b>Lista de clientes</b></td><td><b>Ativo</b></td><td><b>Despesa</b></td></tr>
-      <tr><td><b>Ágio</b> (<i>goodwill</i>)</td><td><b>Ativo</b></td><td><b>Não</b> se registra</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Comprado</th><th>Criado dentro</th></tr></thead><tbody><tr><td><b>Marca</b></td><td><b>Ativo</b></td><td><b>Despesa</b></td></tr><tr><td><b>Lista de clientes</b></td><td><b>Ativo</b></td><td><b>Despesa</b></td></tr><tr><td><b>Ágio</b> (<i>goodwill</i>)</td><td><b>Ativo</b></td><td><b>Não</b> se registra</td></tr></tbody></table></div>
       <p><b>Por quê?</b> No que é criado dentro, não dá para <b>separar</b> o gasto com a marca do gasto com o negócio todo.</p>
-      <p><b>Também são despesa:</b></p>
-      <ul><li><b>publicidade</b>;</li><li>gastos para <b>abrir</b> a empresa;</li><li><b>treinamento</b>;</li><li><b>mudança</b> ou reorganização.</li></ul>
-      <p><b>O ágio comprado</b> aparece na compra de outro <b>negócio</b>. Pelas normas contábeis, ele <b>não</b> se amortiza.</p>` }
+      <div class="ce-cx ce-vm"><b>Também são despesa</b><ul><li><b>Publicidade</b></li><li>Gastos para <b>abrir</b> a empresa</li><li><b>Treinamento</b></li><li><b>Mudança</b> ou reorganização</li></ul></div>`,
+      av: ['A mesma <b>marca</b> é ativo quando comprada e despesa quando criada dentro.', 'O ágio comprado aparece na compra de outro <b>negócio</b>. Pelas normas contábeis, <b>não</b> se amortiza.', 'Ágio <b>criado dentro</b> não é registrado.'] }
   ],
   bizus: ['Separa ou tem contrato? É identificável.', 'Curso e propaganda: despesa.', 'Pesquisa é despesa; desenvolvimento pode ser ativo.', 'Indefinida: não amortiza, mas testa todo ano.', 'Marca da casa não vai para o balanço.'],
   jogos: [

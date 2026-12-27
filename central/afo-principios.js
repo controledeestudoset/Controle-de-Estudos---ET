@@ -4,31 +4,30 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'afo-principios', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, arts. 165 e 167 · Lei 4.320/1964, arts. 2º a 7º, 20 e 34',
+  novo: 1,
   resumo: [
     { t: '1️⃣ Unidade, universalidade e anualidade', ini: 'o orçamento é como o plano financeiro de uma casa: um só, com tudo o que entra e sai, e feito para um ano.', h: `
-      <ul><li><b>Unidade:</b> cada ente tem <b>uma só</b> lei orçamentária por exercício. A LOA reúne três orçamentos (fiscal, investimento das estatais e seguridade social), mas a lei é única.</li>
-      <li><b>Universalidade:</b> contém <b>todas</b> as receitas e <b>todas</b> as despesas.</li>
-      <li><b>Anualidade:</b> vale para <b>um</b> exercício financeiro, que coincide com o <b>ano civil</b>.</li></ul>
-      <p>São os três citados no <b>art. 2º da Lei 4.320/1964</b>.</p>
-      <p><b>Não confunda:</b> unidade é <b>um documento</b>; universalidade é <b>todo o conteúdo</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Unidade</b><b>Uma só</b> lei orçamentária por ente, em cada exercício</div><div class="ce-vd"><b>Universalidade</b><b>Todas</b> as receitas e <b>todas</b> as despesas</div><div class="ce-am"><b>Anualidade</b><b>Um</b> exercício financeiro, que coincide com o <b>ano civil</b></div></div>
+      <p>São os três citados no <b>art. 2º da Lei 4.320/1964</b>.</p>`,
+      av: ['Unidade é <b>um documento</b>. Universalidade é <b>todo o conteúdo</b>.', 'A LOA reúne três orçamentos, mas a lei é <b>única</b>: não fere a unidade.', 'O exercício financeiro coincide com o <b>ano civil</b>.'] },
     { t: '🎯 Exclusividade', ini: 'a lei do orçamento só pode tratar de orçamento. Isso evita que alguém esconda ali um assunto que não tem nada a ver com dinheiro público.', h: `
-      <p>A LOA não conterá dispositivo <b>estranho</b> à previsão da receita e à fixação da despesa.</p>
-      <p><b>Exceções:</b> ela pode autorizar</p>
-      <ol><li>a abertura de créditos <b>suplementares</b>;</li><li>a contratação de <b>operações de crédito</b>, inclusive por <b>antecipação de receita (ARO)</b>.</li></ol>
-      <p><b>Pegadinha clássica:</b> créditos <b>especiais</b> e <b>extraordinários</b> não estão nas exceções.</p>` },
+      <div class="ce-cx ce-az"><b>Regra</b>A LOA não conterá dispositivo <b>estranho</b> à previsão da receita e à fixação da despesa.</div>
+      <h4>Exceções: ela pode autorizar</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Créditos suplementares</b>A <b>abertura</b> deles</div><div class="ce-vd"><b>Operações de crédito</b>Inclusive por <b>antecipação de receita (ARO)</b></div></div>`,
+      av: ['Créditos <b>especiais</b> e <b>extraordinários</b> não estão nas exceções.', 'A <b>ARO</b> está dentro da exceção.', 'A exceção <b>autoriza</b> a abertura. Não permite tratar de qualquer outro assunto.'] },
     { t: '🔍 Orçamento bruto e especificação', ini: 'bruto quer dizer mostrar os valores cheios, sem já descontar nada. Especificação quer dizer detalhar, para ninguém receber um dinheiro sem saber para quê.', h: `
-      <ul><li><b>Orçamento bruto:</b> receitas e despesas aparecem pelos <b>totais, sem deduções</b>. A cota transferida a outro ente é receita e também <b>despesa</b> de quem transfere.</li>
-      <li><b>Especificação</b> (ou discriminação): proíbe <b>dotação global</b> para atender indiferentemente a várias despesas.</li></ul>
-      <p><b>Exceção à especificação:</b> <b>programas especiais de trabalho</b> que não possam seguir as normas gerais de execução (art. 20, parágrafo único).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Orçamento bruto</b>Receitas e despesas pelos <b>totais, sem deduções</b></div><div class="ce-am"><b>Especificação (ou discriminação)</b>Proíbe <b>dotação global</b> para atender indiferentemente a várias despesas</div></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>A cota transferida a outro ente é receita e também <b>despesa</b> de quem transfere.</div>`,
+      av: ['<b>Bruto</b> é não descontar. <b>Especificação</b> é detalhar.', 'Exceção à especificação: <b>programas especiais de trabalho</b> que não possam seguir as normas gerais (art. 20, parágrafo único).', 'Não se lança só o valor <b>líquido</b>, mesmo quando parte vai para outro ente.'] },
     { t: '🔓 Não vinculação da receita de impostos', ini: 'o dinheiro dos impostos, em regra, não pode nascer carimbado para um gasto. Assim o governo decide a cada ano onde ele é mais necessário.', h: `
-      <p>A regra alcança <b>impostos</b>, e não todos os tributos.</p>
-      <p><b>Exceções da Constituição:</b></p>
-      <ul><li><b>repartição</b> da arrecadação com outros entes;</li><li><b>saúde</b>;</li><li><b>ensino</b>;</li><li>atividades da <b>administração tributária</b>;</li><li>garantia às operações de <b>ARO</b>;</li><li>garantia, contragarantia e <b>pagamento de débitos com a União</b> (§ 4º).</li></ul>` },
+      <div class="ce-cx ce-az"><b>Regra</b>A receita de <b>impostos</b> não pode ser vinculada a órgão, fundo ou despesa, salvo as exceções.</div>
+      <h4>Exceções da Constituição</h4>
+      <ul><li><b>Repartição</b> da arrecadação com outros entes.</li><li><b>Saúde</b>.</li><li><b>Ensino</b>.</li><li>Atividades da <b>administração tributária</b>.</li><li>Garantia às operações de <b>ARO</b>.</li><li>Garantia, contragarantia e <b>pagamento de débitos com a União</b> (§ 4º).</li></ul>`,
+      av: ['A regra alcança <b>impostos</b>, e não todos os tributos.', '<b>Administração tributária</b> é exceção: pode haver vinculação.', 'Saúde e ensino <b>podem</b> receber receita vinculada de impostos.'] },
     { t: '📆 Exceção à anualidade', ini: 'alguns créditos aprovados no fim do ano não dariam tempo de ser usados. Por isso a Constituição deixa o saldo continuar no ano seguinte.', h: `
-      <p>Créditos <b>especiais</b> e <b>extraordinários</b> valem no exercício em que são autorizados, <b>salvo</b> se o ato for promulgado nos <b>últimos quatro meses</b>. Nesse caso, são reabertos <b>nos limites dos saldos</b> e incorporados ao orçamento seguinte.</p>
-      <p><b>Suplementares</b> não têm essa exceção: terminam com o exercício.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crédito</th><th>Autorizado na própria LOA?</th><th>Pode ser reaberto?</th></tr></thead><tbody>
-      <tr><td><b>Suplementar</b></td><td>✅</td><td>❌</td></tr><tr><td><b>Especial</b></td><td>❌</td><td>✅</td></tr><tr><td><b>Extraordinário</b></td><td>❌</td><td>✅</td></tr></tbody></table></div>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crédito</th><th>Autorizado na própria LOA?</th><th>Pode ser reaberto?</th></tr></thead><tbody><tr><td><b>Suplementar</b></td><td>✅</td><td>❌</td></tr><tr><td><b>Especial</b></td><td>❌</td><td>✅</td></tr><tr><td><b>Extraordinário</b></td><td>❌</td><td>✅</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Reabertura</b>Créditos <b>especiais</b> e <b>extraordinários</b> com ato promulgado nos <b>últimos quatro meses</b> são reabertos <b>nos limites dos saldos</b> e incorporados ao orçamento seguinte.</div>`,
+      av: ['<b>Suplementar</b> nunca é reaberto: termina com o exercício.', 'Fora dos <b>últimos quatro meses</b>, o especial também termina no exercício.', 'Reabre-se só o <b>saldo</b>, e não o valor original.'] }
   ],
   bizus: ['Unidade é UM; universalidade é TUDO.', 'Na LOA cabe SUPLEMENTAR e operação de crédito. Só.', 'Bruto não desconta; específico não mistura.', 'Não vinculação é de IMPOSTO. Taxa pode ter destino certo.', 'Especial e extraordinário atravessam o ano se nascerem de setembro em diante.'],
   jogos: [

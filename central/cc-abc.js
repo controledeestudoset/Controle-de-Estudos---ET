@@ -2,38 +2,35 @@
 centralAdd({
   id: 'cc-abc', revisado: '2026-12-26',
   fontes: 'Doutrina consagrada de custos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '➗ Rateio: dividir o indireto', ini: 'o aluguel da fábrica serve a todos os produtos. Para dar um pedaço a cada um, é preciso escolher uma regra de divisão.', h: `
-      <p><b>Rateio</b> = distribuir o custo indireto por um <b>critério</b>: horas-máquina, área, mão de obra.</p>
-      <p><b>Exemplo:</b> custos indiretos de R$ 60.000. O produto A usou 200 horas-máquina; o B, 100.</p>
-      <p>60.000 ÷ 300 = <b>R$ 200 por hora</b>. A: <b>40.000</b>. B: <b>20.000</b>.</p>
-      <p><b>Fraqueza:</b> mudou o critério, mudou o custo do produto. Há certa <b>arbitrariedade</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Rateio</b>Distribuir o custo indireto por um <b>critério</b>: horas-máquina, área, mão de obra</div>
+      <h4>Exemplo: indiretos de R$ 60.000; A usou 200 horas-máquina, e B, 100</h4>
+      <div class="ce-pa"><div>Custo por hora: 60.000 ÷ 300 = <b>R$ 200</b></div><div>Produto A: 200 × 200 = <b>40.000</b></div><div>Produto B: 100 × 200 = <b>20.000</b></div></div>`,
+      av: ['Mudou o critério, <b>mudou o custo</b> do produto. Há certa <b>arbitrariedade</b>.', 'Só o custo <b>indireto</b> é rateado.', 'Mudar o critério <b>não muda</b> o custo total.'] },
     { t: '🏢 Departamentalização', ini: 'antes de ir para o produto, o custo passa pelos setores da fábrica. Assim, a divisão fica mais justa.', h: `
-      <ul><li><b>De produção:</b> atuam <b>no produto</b>. Ex.: corte, pintura.</li><li><b>De serviços:</b> <b>apoiam</b> os outros. Ex.: manutenção, almoxarifado.</li></ul>
-      <p>O custo dos departamentos de <b>serviços</b> vai para os de <b>produção</b>, e daí para os produtos.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Método</th><th>Entre os de serviços</th></tr></thead><tbody>
-      <tr><td><b>Direto</b></td><td><b>Não</b> há repasse</td></tr>
-      <tr><td><b>Sequencial</b></td><td>Há repasse, em <b>uma ordem</b>, sem volta</td></tr>
-      <tr><td><b>Recíproco</b></td><td>Há <b>troca</b> nos dois sentidos</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>De produção</b>Atuam <b>no produto</b>. Ex.: corte, pintura.</div><div class="ce-am"><b>De serviços</b><b>Apoiam</b> os outros. Ex.: manutenção, almoxarifado.</div></div>
+      <div class="ce-fx"><div class="ce-am"><b>Serviços</b></div><div class="ce-az"><b>Produção</b></div><div class="ce-vd"><b>Produtos</b></div></div>
+      <h4>Como repassar entre os de serviços</h4>
+      <div class="ce-cp"><div><b>Direto</b><b>Não</b> há repasse entre eles</div><div><b>Sequencial</b>Há repasse, em <b>uma ordem</b>, sem volta</div><div><b>Recíproco</b>Há <b>troca</b> nos dois sentidos</div></div>`,
+      av: ['No método <b>direto</b>, manutenção não repassa nada ao almoxarifado.', 'No <b>sequencial</b>, quem já repassou não recebe de volta.', 'Os custos de serviços passam pelos de <b>produção</b> antes de chegar ao produto.'] },
     { t: '🧩 A ideia do ABC', ini: 'o produto não gasta aluguel. Ele gasta atividades: comprar, preparar, inspecionar. E são as atividades que gastam os recursos.', h: `
-      <p><b>ABC</b> = custeio baseado em <b>atividades</b>.</p>
-      <p><b>Recursos → atividades → produtos</b></p>
+      <div class="ce-fx"><div><b>Recursos</b></div><div class="ce-az"><b>Atividades</b></div><div class="ce-vd"><b>Produtos</b></div></div>
       <ul><li>As <b>atividades</b> consomem <b>recursos</b>.</li><li>Os <b>produtos</b> consomem <b>atividades</b>.</li></ul>
-      <p><b>Quando ajuda mais:</b> custos indiretos <b>altos</b> e produtos <b>muito diferentes</b> entre si.</p>
-      <p><b>Uso gerencial:</b> pode levar também <b>despesas</b> aos produtos.</p>` },
+      <div class="ce-cx ce-am"><b>Quando ajuda mais</b>Custos indiretos <b>altos</b> e produtos <b>muito diferentes</b> entre si.</div>`,
+      av: ['O item inverte: produto não consome recurso direto; consome <b>atividade</b>.', 'No uso gerencial, o ABC pode levar também <b>despesas</b> aos produtos.', 'ABC é custeio por <b>atividades</b>, e não por departamentos.'] },
     { t: '🎛️ Direcionadores', ini: 'direcionador é o que faz o custo acontecer. Mais pedidos de compra, mais trabalho para comprar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Direcionador</th><th>Liga</th></tr></thead><tbody>
-      <tr><td>De <b>recursos</b> (1º estágio)</td><td>Recursos → atividades</td></tr>
-      <tr><td>De <b>atividades</b> (2º estágio)</td><td>Atividades → produtos</td></tr></tbody></table></div>
-      <p><b>Exemplos de direcionadores de atividades:</b></p>
-      <ul><li>comprar: número de <b>pedidos</b>;</li><li>preparar máquinas: número de <b>preparações</b>;</li><li>inspecionar: número de <b>lotes inspecionados</b>.</li></ul>
-      <p>Busca-se uma relação de <b>causa e efeito</b>, e não uma divisão qualquer.</p>` },
+      <div class="ce-fx"><div><b>Recursos</b></div><div class="ce-az"><b>Atividades</b></div><div class="ce-vd"><b>Produtos</b></div></div>
+      <div class="ce-cp"><div class="ce-az"><b>Direcionador de recursos</b><small>1º estágio</small>Leva dos recursos às atividades</div><div class="ce-vd"><b>Direcionador de atividades</b><small>2º estágio</small>Leva das atividades aos produtos</div></div>
+      <h4>Exemplos de direcionadores de atividades</h4>
+      <ul><li>Comprar: número de <b>pedidos</b>.</li><li>Preparar máquinas: número de <b>preparações</b>.</li><li>Inspecionar: número de <b>lotes inspecionados</b>.</li></ul>`,
+      av: ['A banca troca o <b>1º</b> pelo <b>2º</b> estágio.', 'O direcionador busca <b>causa e efeito</b>, e não uma divisão qualquer.', 'Número de pedidos é direcionador de <b>atividade</b>, e não de recurso.'] },
     { t: '🧮 A conta e os limites', ini: 'ache o preço de cada vez que a atividade acontece. Depois, multiplique por quantas vezes o produto a usou.', h: `
-      <ol><li><b>Custo da atividade ÷ total do direcionador</b> = custo por ocorrência.</li><li><b>× uso do produto</b> = custo do produto.</li></ol>
-      <p><b>Exemplo:</b> preparar máquinas custa R$ 40.000, em 100 preparações: <b>R$ 400 cada</b>. O produto especial usou 80: <b>R$ 32.000</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Vantagem</th><th>Limite</th></tr></thead><tbody>
-      <tr><td>Reduz a arbitrariedade</td><td>É <b>caro</b> e trabalhoso</td></tr>
-      <tr><td>Mostra atividades que <b>não agregam valor</b></td><td>Exige muitos dados e <b>revisão</b></td></tr></tbody></table></div>` }
+      <div class="ce-pa"><div>Custo da atividade ÷ total do direcionador = custo <b>por ocorrência</b></div><div>Vezes o uso do produto = custo <b>do produto</b></div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: preparar máquinas custa R$ 40.000, em 100 preparações</b><ul><li>Cada uma: <b>R$ 400</b></li><li>O produto especial usou 80: <b>R$ 32.000</b></li></ul></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Vantagens</b><ul><li>Reduz a arbitrariedade</li><li>Mostra atividades que <b>não agregam valor</b></li></ul></div><div class="ce-vm"><b>Limites</b><ul><li>É <b>caro</b> e trabalhoso</li><li>Exige muitos dados e <b>revisão</b></li></ul></div></div>`,
+      av: ['O ABC <b>reduz</b> a arbitrariedade, mas não acaba com ela.', 'Não é o método mais simples nem o mais barato.', 'Primeiro ache o custo por <b>ocorrência</b>; só depois multiplique pelo uso.'] }
   ],
   bizus: ['Mudou o critério, mudou o custo.', 'Método direto: serviço não manda para serviço.', 'Produto gasta atividade; atividade gasta recurso.', 'Direcionador é a causa do custo.', 'Preço de cada vez, vezes o número de vezes.'],
   jogos: [

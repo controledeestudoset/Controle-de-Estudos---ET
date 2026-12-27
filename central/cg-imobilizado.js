@@ -4,55 +4,36 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-imobilizado', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 179 e 183, conferidos no Planalto; CPC 27, em resumo nosso, conferido em material de estudo; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏭 Quanto custa o bem', ini: 'o custo é tudo o que foi preciso para deixar o bem pronto para funcionar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entra no custo</th><th>Não entra</th></tr></thead><tbody>
-      <tr><td><b>Preço</b>, menos descontos</td><td>Imposto que se <b>recupera</b></td></tr>
-      <tr><td><b>Frete</b> e montagem</td><td><b>Treina&shy;mento</b></td></tr>
-      <tr><td>Preparo do <b>local</b></td><td><b>Propa&shy;ganda</b> e inauguração</td></tr>
-      <tr><td><b>Testes</b></td><td>Gastos <b>admi&shy;nistrativos</b></td></tr>
-      <tr><td><b>Desmon&shy;tagem</b> futura obrigatória</td><td><b>Mudar</b> a máquina de lugar depois</td></tr></tbody></table></div>
-      <p><b>Imposto:</b> se a empresa <b>não recupera</b>, ele entra no custo.</p>
-      <p><b>Compra a prazo:</b> vale o preço <b>à vista</b>. A diferença é <b>juro</b>.</p>
-      <p><b>É imobilizado</b> o bem que se toca, usado na atividade e por <b>mais de um período</b>.</p>` },
+      <p><b>É imobilizado</b> o bem que se toca, usado na atividade e por <b>mais de um período</b>.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entra no custo</th><th>Não entra</th></tr></thead><tbody><tr><td><b>Preço</b>, menos descontos</td><td>Imposto que se <b>recupera</b></td></tr><tr><td><b>Frete</b> e montagem</td><td><b>Treina&shy;mento</b></td></tr><tr><td>Preparo do <b>local</b></td><td><b>Propa&shy;ganda</b> e inauguração</td></tr><tr><td><b>Testes</b></td><td>Gastos <b>admi&shy;nistrativos</b></td></tr><tr><td><b>Desmon&shy;tagem</b> futura obrigatória</td><td><b>Mudar</b> a máquina de lugar depois</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-am"><b>Imposto</b>Se a empresa <b>não recupera</b>, entra no custo.</div><div class="ce-am"><b>Compra a prazo</b>Vale o preço <b>à vista</b>. A diferença é <b>juro</b>.</div></div>`,
+      av: ['<b>Treinamento</b> da equipe não entra no custo da máquina.', '<b>Desmontagem</b> futura obrigatória entra, mesmo sem ter sido paga.', 'Gasto para <b>mudar</b> a máquina de lugar depois não entra no custo.'] },
     { t: '🔧 Gastos depois da compra', ini: 'nem todo gasto com o bem aumenta o valor dele no balanço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Gasto</th><th>Vai para</th></tr></thead><tbody>
-      <tr><td>Óleo, limpeza, conserto <b>do dia a dia</b></td><td><b>Despesa</b></td></tr>
-      <tr><td>Troca de peça <b>importante</b> que traz benefício futuro</td><td><b>Imobi&shy;lizado</b></td></tr>
-      <tr><td>Reforma que <b>aumenta</b> a vida útil ou a capacidade</td><td><b>Imobi&shy;lizado</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Vira despesa</b>Óleo, limpeza, conserto <b>do dia a dia</b></div><div class="ce-az"><b>Vai para o imobilizado</b><ul><li>Troca de peça <b>importante</b> que traz benefício futuro</li><li>Reforma que <b>aumenta</b> a vida útil ou a capacidade</li></ul></div></div>
       <p><b>Trocou a peça?</b> A nova <b>entra</b> e a velha <b>sai</b> do balanço.</p>
-      <p><b>Partes diferentes, prazos diferentes:</b> uma parte de custo <b>significativo</b> é depreciada <b>separada</b>. É o caso do motor e da estrutura de um avião.</p>
-      <p><b>Reavaliar para cima</b> por vontade própria é <b>proibido</b> no Brasil desde a Lei 11.638/2007.</p>` },
+      <p><b>Partes diferentes, prazos diferentes:</b> parte de custo <b>significativo</b> é depreciada <b>separada</b>, como o motor e a estrutura de um avião.</p>`,
+      av: ['<b>Reavaliar para cima</b> por vontade própria é <b>proibido</b> no Brasil desde a Lei 11.638/2007.', 'Nem todo gasto alto vai para o ativo: importa se traz <b>benefício futuro</b>.', 'A peça trocada <b>não fica</b> no balanço junto com a nova.'] },
     { t: '📉 Como funciona a depreciação', ini: 'depreciar é dividir o custo do bem pelo tempo em que ele será usado.', h: `
-      <p><b>Valor depreciável</b> = custo − valor <b>residual</b>.</p>
-      <p><b>Valor residual</b> é o que se espera receber pelo bem no <b>fim</b> da vida útil.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quando</th><th>O que ocorre</th></tr></thead><tbody>
-      <tr><td><b>Pronto</b> para usar</td><td><b>Começa</b></td></tr>
-      <tr><td>Bem <b>parado</b></td><td><b>Continua</b></td></tr>
-      <tr><td><b>Mantido para venda</b> ou baixado</td><td><b>Para</b></td></tr></tbody></table></div>
-      <p><b>Terreno não se deprecia,</b> em regra. O <b>prédio</b> em cima dele, sim.</p>
-      <p><b>Três palavras da lei:</b></p>
-      <ul><li><b>depreciação</b>: bens físicos;</li><li><b>amortização</b>: direitos com prazo;</li><li><b>exaustão</b>: minas e florestas.</li></ul>` },
+      <div class="ce-cx ce-az"><b>Valor depreciável</b>custo − valor <b>residual</b>, que é o que se espera receber pelo bem no <b>fim</b> da vida útil</div>
+      <h4>Quando começa e quando para</h4>
+      <div class="ce-fx"><div class="ce-vd"><b>Pronto para usar</b><span><b>Começa</b></span></div><div class="ce-am"><b>Bem parado</b><span><b>Continua</b></span></div><div class="ce-vm"><b>Mantido para venda ou baixado</b><span><b>Para</b></span></div></div>
+      <h4>Três palavras da lei</h4>
+      <div class="ce-cp"><div><b>Depreciação</b>Bens físicos</div><div><b>Amortização</b>Direitos com prazo</div><div><b>Exaustão</b>Minas e florestas</div></div>`,
+      av: ['A depreciação começa quando o bem está <b>pronto</b>, e não quando começa a ser usado.', 'Bem <b>parado</b> continua depreciando, em regra.', '<b>Terreno</b> não se deprecia, em regra. O <b>prédio</b> em cima dele, sim.'] },
     { t: '🧮 Os três métodos', ini: 'o método deve mostrar como o bem é consumido. Veja o mesmo bem nos dois primeiros.', h: `
-      <p><b>Dados:</b> custo de 50.000, residual de 2.000 e 4 anos. Valor depreciável: <b>48.000</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ano</th><th>Linear</th><th>Soma dos dígitos</th></tr></thead><tbody>
-      <tr><td>1</td><td>12.000</td><td>4/10 = 19.200</td></tr>
-      <tr><td>2</td><td>12.000</td><td>3/10 = 14.400</td></tr>
-      <tr><td>3</td><td>12.000</td><td>2/10 = 9.600</td></tr>
-      <tr><td>4</td><td>12.000</td><td>1/10 = 4.800</td></tr></tbody></table></div>
-      <p><b>Linear:</b> o mesmo valor todo ano.</p>
-      <p><b>Soma dos dígitos:</b> some os anos (1 + 2 + 3 + 4 = 10). No decrescente, o primeiro ano leva a <b>maior</b> fração.</p>
-      <p><b>Unidades produzidas:</b> depende do <b>uso</b>. Se nada foi produzido, pode ser <b>zero</b>.</p>
-      <p><b>Menos de um ano:</b> conte só os <b>meses</b>.</p>` },
+      <h4>Exemplo: custo de 50.000, residual de 2.000 e 4 anos. Valor depreciável: 48.000</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ano</th><th>Linear</th><th>Soma dos dígitos</th></tr></thead><tbody><tr><td>1</td><td>12.000</td><td>4/10 = 19.200</td></tr><tr><td>2</td><td>12.000</td><td>3/10 = 14.400</td></tr><tr><td>3</td><td>12.000</td><td>2/10 = 9.600</td></tr><tr><td>4</td><td>12.000</td><td>1/10 = 4.800</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Linear</b>O mesmo valor todo ano.</div><div><b>Soma dos dígitos</b>Some os anos (1 + 2 + 3 + 4 = 10). No decrescente, o primeiro ano leva a <b>maior</b> fração.</div><div><b>Unidades produzidas</b>Depende do <b>uso</b>. Sem produção, pode ser <b>zero</b>.</div></div>`,
+      av: ['Tire o <b>valor residual</b> antes de dividir. É o erro mais comum na conta.', 'Menos de um ano? Conte só os <b>meses</b>.', 'Na soma dos dígitos, o divisor é a <b>soma</b> dos anos, e não o número de anos.'] },
     { t: '🔄 Revisar e dar baixa', ini: 'as estimativas podem mudar, e o bem um dia sai da empresa.', h: `
       <p><b>Todo ano,</b> pelo menos no fim do exercício, a empresa <b>revisa</b> a vida útil e o valor residual.</p>
-      <p><b>Mudou a estimativa?</b> Vale <b>daqui para a frente</b>. Não se refaz o passado.</p>
-      <p><b>Exemplo:</b> bem de 24.000, sem residual, para 6 anos. Após 2 anos, sobram 16.000. Se a nova previsão é de mais <b>8 anos</b>, a depreciação passa a <b>2.000</b> por ano.</p>
-      <p><b>Valor contábil</b> = custo − depreciação acumulada − perdas.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Na venda</th><th>Resultado</th></tr></thead><tbody>
-      <tr><td>Preço <b>maior</b> que o valor contábil</td><td><b>Ganho</b></td></tr>
-      <tr><td>Preço <b>menor</b></td><td><b>Perda</b></td></tr></tbody></table></div>
-      <p><b>Bem totalmente depreciado</b> e em uso <b>continua</b> no balanço, com o custo e a depreciação acumulada.</p>` }
+      <div class="ce-cx ce-az"><b>🧮 Mudou a estimativa: bem de 24.000, sem residual, para 6 anos</b><ul><li>Após 2 anos, sobram <b>16.000</b></li><li>Nova previsão: mais <b>8 anos</b></li><li>Nova depreciação: <b>2.000</b> por ano</li></ul></div>
+      <div class="ce-cx"><b>Valor contábil</b>custo − depreciação acumulada − perdas</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Vendeu por mais</b>que o valor contábil: <b>ganho</b></div><div class="ce-vm"><b>Vendeu por menos</b>que o valor contábil: <b>perda</b></div></div>`,
+      av: ['Mudou a estimativa? Vale <b>daqui para a frente</b>. Não se refaz o passado.', 'Compare o preço de venda com o valor <b>contábil</b>, e não com o custo.', 'Bem <b>totalmente depreciado</b> e em uso <b>continua</b> no balanço.'] }
   ],
   bizus: ['Pronto para usar? Até aí é custo.', 'Rotina é despesa; melhoria é ativo.', 'Parado também deprecia.', 'Soma dos dígitos: o primeiro ano leva mais.', 'Mudou a estimativa? Só daqui para a frente.'],
   jogos: [

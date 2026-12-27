@@ -4,43 +4,31 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'ap-etica', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Decreto 1.171/1994, Lei 12.813/2013 e CF/88, arts. 5º, 14, 15 e 37, conferidos no Planalto; ética, moral e gerações de direitos, doutrina consagrada',
+  novo: 1,
   resumo: [
     { t: '🧭 Ética e moral', ini: 'moral é o costume: o que o grupo aceita. Ética é pensar sobre esse costume: por que isso é certo?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Ética</th><th>Moral</th></tr></thead><tbody>
-      <tr><td><b>O que é</b></td><td><b>Reflexão</b> sobre a conduta</td><td><b>Regras e costumes</b> do grupo</td></tr>
-      <tr><td><b>Alcance</b></td><td>Tende ao <b>universal</b></td><td>Muda com o <b>lugar e a época</b></td></tr>
-      <tr><td><b>Natureza</b></td><td>Teórica</td><td>Prática</td></tr></tbody></table></div>
-      <p><b>Valores</b> são o que se considera importante. <b>Princípios</b> orientam a conduta. <b>Normas</b> dizem o que fazer.</p>
-      <p><b>Ética × lei:</b> um ato pode ser <b>legal e antiético</b>. O servidor não escolhe só entre legal e ilegal, mas <b>principalmente</b> entre o <b>honesto e o desonesto</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Ética</b><b>Reflexão</b> sobre a conduta. Teórica. Tende ao <b>universal</b>.</div><div class="ce-am"><b>Moral</b><b>Regras e costumes</b> do grupo. Prática. Muda com o <b>lugar e a época</b>.</div></div>
+      <ul><li><b>Valores:</b> o que se considera importante.</li><li><b>Princípios:</b> orientam a conduta.</li><li><b>Normas:</b> dizem o que fazer.</li></ul>`,
+      av: ['Um ato pode ser <b>legal e antiético</b>.', 'O servidor não escolhe só entre legal e ilegal, mas <b>principalmente</b> entre o <b>honesto e o desonesto</b>.', '<b>Costume do grupo</b> é moral, e não ética.'] },
     { t: '📘 Regras do Código de Ética federal', ini: 'o código diz como o servidor deve ser, até fora do trabalho, e por que a verdade e a cortesia importam.', h: `
       <p>É o <b>Decreto 1.171/1994</b>. Vale para o <b>servidor civil do Poder Executivo federal</b>.</p>
-      <ul><li><b>Moralidade:</b> não basta separar o bem do mal. O fim é <b>sempre o bem comum</b>.</li>
-      <li><b>Vida privada:</b> pode aumentar ou diminuir o bom conceito na <b>vida funcional</b>.</li>
-      <li><b>Publicidade:</b> é requisito de <b>eficácia e moralidade</b>. Exceções: segurança nacional, investigação policial e interesse superior do Estado, em processo declarado <b>sigiloso</b>.</li>
-      <li><b>Verdade:</b> não pode ser omitida nem falseada, <b>ainda que contrarie</b> a pessoa ou a Administração.</li>
-      <li><b>Filas e atrasos:</b> causam <b>grave dano moral</b> aos usuários.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Moralidade</b>Não basta separar o bem do mal: o fim é <b>sempre o bem comum</b></div><div class="ce-az"><b>Vida privada</b>Pode aumentar ou diminuir o bom conceito na <b>vida funcional</b></div><div class="ce-az"><b>Publicidade</b>Requisito de <b>eficácia e moralidade</b></div><div class="ce-az"><b>Verdade</b>Não pode ser omitida nem falseada, <b>ainda que contrarie</b> a pessoa ou a Administração</div></div>`,
+      av: ['A vida <b>privada</b> conta, sim, para o conceito funcional.', 'Exceções à publicidade: segurança nacional, investigação policial e interesse superior do Estado, em processo declarado <b>sigiloso</b>.', '<b>Filas e atrasos</b> causam <b>grave dano moral</b> aos usuários.'] },
     { t: '✅ Deveres, vedações e Comissão', ini: 'a lista do que fazer, do que não fazer e quem cuida disso no órgão.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dever</th><th>Vedado</th></tr></thead><tbody>
-      <tr><td><b>Resistir</b> a pressões e <b>denunciá-las</b></td><td>Usar o cargo para obter <b>favor</b></td></tr>
-      <tr><td>Respeitar a hierarquia, <b>sem temor</b> de representar</td><td>Ser <b>conivente</b>, mesmo por solidariedade</td></tr>
-      <tr><td>Comunicar ato <b>contrário ao interesse público</b></td><td>Retirar documento ou bem <b>sem autorização legal</b></td></tr>
-      <tr><td><b>Não usar a função</b> para fim estranho, mesmo dentro da lei</td><td>Desviar servidor para <b>interesse particular</b></td></tr></tbody></table></div>
-      <p><b>Comissão de Ética:</b> <b>orienta e aconselha</b>. A pena que ela aplica é a <b>censura</b>, com parecer fundamentado. <b>Não</b> demite nem suspende.</p>
-      <p><b>Servidor, para apuração ética:</b> conceito <b>amplo</b>. Inclui o trabalho temporário e até o <b>sem retribuição financeira</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dever</th><th>Vedado</th></tr></thead><tbody><tr><td><b>Resistir</b> a pressões e <b>denunciá-las</b></td><td>Usar o cargo para obter <b>favor</b></td></tr><tr><td>Respeitar a hierarquia, <b>sem temor</b> de representar</td><td>Ser <b>conivente</b>, mesmo por solidariedade</td></tr><tr><td>Comunicar ato <b>contrário ao interesse público</b></td><td>Retirar documento ou bem <b>sem autorização legal</b></td></tr><tr><td><b>Não usar a função</b> para fim estranho, mesmo dentro da lei</td><td>Desviar servidor para <b>interesse particular</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Comissão de Ética</b><b>Orienta e aconselha</b>. A pena que ela aplica é a <b>censura</b>, com parecer fundamentado.</div>`,
+      av: ['A Comissão <b>não</b> demite nem suspende.', 'Para apuração ética, servidor é conceito <b>amplo</b>: inclui o temporário e até o <b>sem retribuição financeira</b>.', '<b>Solidariedade</b> não justifica ser conivente.'] },
     { t: '⚖️ Conflito de interesses', ini: 'acontece quando o interesse pessoal pode atrapalhar a decisão pública. Não precisa haver prejuízo.', h: `
-      <p>Lei 12.813/2013, do <b>Executivo federal</b>. Conflito é o confronto entre interesse <b>público e privado</b> que <b>possa</b> comprometer o interesse coletivo ou influenciar a função de maneira imprópria.</p>
-      <p><b>Durante o cargo</b> (vale até em <b>licença</b> ou afastamento):</p>
-      <ul><li>usar <b>informação privilegiada</b>;</li><li>prestar serviço a quem tem <b>interesse na sua decisão</b>;</li><li>atuar, <b>mesmo informalmente</b>, como intermediário de interesses privados;</li><li>favorecer empresa sua ou de parente até o <b>3º grau</b>.</li></ul>
-      <p><b>Depois do cargo:</b></p>
-      <ul><li>informação privilegiada: proibido <b>a qualquer tempo</b>;</li><li>trabalhar para quem teve relação relevante com o cargo: proibido por <b>6 meses</b>, salvo <b>autorização</b>.</li></ul>` },
+      <p>Lei 12.813/2013, do <b>Executivo federal</b>. É o confronto entre interesse <b>público e privado</b> que <b>possa</b> comprometer o interesse coletivo ou influenciar a função de maneira imprópria.</p>
+      <div class="ce-cx ce-vm"><b>Durante o cargo</b><ul><li>Usar <b>informação privilegiada</b></li><li>Prestar serviço a quem tem <b>interesse na sua decisão</b></li><li>Atuar, <b>mesmo informalmente</b>, como intermediário de interesses privados</li><li>Favorecer empresa sua ou de parente até o <b>3º grau</b></li></ul></div>
+      <h4>Depois do cargo</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Informação privilegiada</b>Proibido <b>a qualquer tempo</b></div><div class="ce-am"><b>Trabalhar para quem teve relação relevante com o cargo</b>Proibido por <b>6 meses</b>, salvo <b>autorização</b></div></div>`,
+      av: ['Basta que <b>possa</b> comprometer: não precisa de dano provado.', 'Vale até em <b>licença</b> ou afastamento.', 'Informação privilegiada <b>não tem prazo</b> de seis meses: é para sempre.'] },
     { t: '🗳️ Cidadania e direitos', ini: 'cidadania é ter direitos e deveres e participar das decisões. No sentido estrito, é poder votar e ser votado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Direitos</th><th>Exemplos</th><th>Marshall</th></tr></thead><tbody>
-      <tr><td><b>Civis</b></td><td>Liberdade, propriedade</td><td>Séc. XVIII</td></tr>
-      <tr><td><b>Políticos</b></td><td>Votar, ser votado</td><td>Séc. XIX</td></tr>
-      <tr><td><b>Sociais</b></td><td>Saúde, educação</td><td>Séc. XX</td></tr></tbody></table></div>
-      <p><b>Ação popular:</b> só o <b>cidadão</b> propõe. Combate ato lesivo ao patrimônio público, à <b>moralidade</b>, ao meio ambiente e ao patrimônio histórico e cultural.</p>
-      <p><b>Improbidade</b> gera (CF, art. 37, § 4º): <b>suspensão</b> dos direitos políticos, <b>perda</b> da função, <b>indisponibilidade</b> dos bens e <b>ressarcimento</b>, <b>sem prejuízo</b> da ação penal.</p>
-      <p>É <b>vedada a cassação</b> de direitos políticos. Só há <b>perda ou suspensão</b>, nos casos do art. 15. Em <b>2026</b>, entrou na lista a <b>prisão provisória</b>, durante o recolhimento (EC 142).</p>` }
+      <div class="ce-fx"><div class="ce-az"><b>Civis</b><span>Liberdade, propriedade</span><small>séc. XVIII</small></div><div class="ce-am"><b>Políticos</b><span>Votar, ser votado</span><small>séc. XIX</small></div><div class="ce-vd"><b>Sociais</b><span>Saúde, educação</span><small>séc. XX</small></div></div>
+      <div class="ce-cx ce-az"><b>Ação popular</b>Só o <b>cidadão</b> propõe. Combate ato lesivo ao patrimônio público, à <b>moralidade</b>, ao meio ambiente e ao patrimônio histórico e cultural.</div>
+      <div class="ce-cx ce-vm"><b>Improbidade gera (CF, art. 37, § 4º)</b><ul><li><b>Suspensão</b> dos direitos políticos</li><li><b>Perda</b> da função</li><li><b>Indisponibilidade</b> dos bens</li><li><b>Ressarcimento</b></li></ul></div>`,
+      av: ['É <b>vedada a cassação</b> de direitos políticos. Só há <b>perda ou suspensão</b>, nos casos do art. 15.', 'Em <b>2026</b>, entrou na lista a <b>prisão provisória</b>, durante o recolhimento (EC 142).', 'As sanções da improbidade são <b>sem prejuízo</b> da ação penal.'] }
   ],
   bizus: ['Moral é o costume; ética é pensar o costume.', 'Legal não é sinônimo de honesto.', 'Comissão de Ética: só censura.', 'Segredo do cargo: proibido usar para sempre.', 'Direito político se perde ou se suspende; nunca se cassa.'],
   jogos: [

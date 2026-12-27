@@ -4,53 +4,39 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
 centralAdd({
   id: 'adm-poderes', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, art. 84; Código Tributário Nacional, art. 78; Lei 9.784/1999, arts. 12 a 15; e Lei 9.873/1999, art. 1º, conferidos no Planalto; decisões do STF em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🎛️ Vinculado × discricionário', ini: 'às vezes a lei manda fazer de um jeito só. Outras vezes, ela deixa o agente escolher.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Vinculado</th><th>Discri&shy;cionário</th></tr></thead><tbody>
-      <tr><td><b>A lei</b></td><td>Dá <b>uma</b> saída</td><td>Dá <b>opções</b></td></tr>
-      <tr><td><b>O agente</b></td><td>Só cumpre</td><td>Avalia <b>conveniência e oportunidade</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Licença para construir</td><td>Autorização para uma feira na praça</td></tr></tbody></table></div>
-      <p><b>Discricionário não é arbitrário:</b> a escolha fica <b>dentro da lei</b>. O juiz pode verificar se ela passou dos limites.</p>
-      <p><b>Poder-dever:</b> o agente <b>não pode desistir</b> do poder que recebeu. Se a lei exige agir, a omissão também é ilegal.</p>
-      <p><b>Deveres do agente:</b> agir, ser <b>eficiente</b>, ser <b>honesto</b> e <b>prestar contas</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Vinculado</b><ul><li>A lei dá <b>uma</b> saída</li><li>O agente só cumpre</li><li>Ex.: licença para construir</li></ul></div><div class="ce-vd"><b>Discricionário</b><ul><li>A lei dá <b>opções</b></li><li>O agente avalia <b>conveniência e oportunidade</b></li><li>Ex.: autorização para uma feira na praça</li></ul></div></div>
+      <div class="ce-cx ce-am"><b>Poder-dever</b>O agente <b>não pode desistir</b> do poder que recebeu.</div>
+      <p><b>Deveres do agente:</b> agir, ser <b>eficiente</b>, ser <b>honesto</b> e <b>prestar contas</b>.</p>`,
+      av: ['<b>Discricionário não é arbitrário</b>: a escolha fica <b>dentro da lei</b>, e o juiz pode conferir os limites.', 'Se a lei exige agir, a <b>omissão</b> também é ilegal.', '<b>Licença</b> é vinculada. <b>Autorização</b> é discricionária.'] },
     { t: '🪜 Hierárquico × disciplinar', ini: 'o chefe organiza o trabalho e dá ordens. Se houver falta, há punição.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Hierárquico</th><th>Disciplinar</th></tr></thead><tbody>
-      <tr><td><b>Serve para</b></td><td><b>Organizar</b> e comandar</td><td><b>Punir</b></td></tr>
-      <tr><td><b>Alcança</b></td><td>Os <b>subordi&shy;nados</b></td><td>Servidores e particulares <b>com vínculo</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Hierárquico</b><b>Organizar</b> e comandar. Alcança os <b>subordinados</b>.</div><div class="ce-vm"><b>Disciplinar</b><b>Punir</b>. Alcança servidores e particulares <b>com vínculo</b>.</div></div>
       <p><b>Do poder hierárquico vêm:</b> dar ordens, fiscalizar, rever atos, delegar e avocar.</p>
-      <ul><li><b>Delegar:</b> passar parte da tarefa a <b>outro</b>. Pode ser até a quem <b>não é</b> subordinado.</li><li><b>Avocar:</b> puxar para si a tarefa de um <b>subordinado</b>. É algo <b>excepcional e temporário</b>.</li></ul>
-      <p><b>Particular com vínculo:</b> a empresa <b>contratada</b> pelo governo ou o aluno de escola pública, por exemplo.</p>
-      <p><b>Não há hierarquia</b> entre os Poderes, nem entre a administração direta e a indireta.</p>` },
+      <div class="ce-cp"><div><b>Delegar</b>Passar parte da tarefa a <b>outro</b></div><div><b>Avocar</b>Puxar para si a tarefa de um <b>subordinado</b>. É algo <b>excepcional e temporário</b>.</div></div>`,
+      av: ['Pode-se <b>delegar</b> até a quem <b>não é</b> subordinado. <b>Avocar</b>, só de subordinado.', 'Particular com vínculo é, por exemplo, a empresa <b>contratada</b> ou o aluno de escola pública.', '<b>Não há hierarquia</b> entre os Poderes, nem entre a administração direta e a indireta.'] },
     { t: '📝 Poder regulamentar', ini: 'a lei costuma ser geral. O chefe do Executivo faz um decreto para explicar como cumpri-la.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Decreto comum</th><th>Decreto autônomo</th></tr></thead><tbody>
-      <tr><td><b>Função</b></td><td><b>Detalhar</b> a lei</td><td>Agir <b>direto da Constituição</b></td></tr>
-      <tr><td><b>Pode criar regra nova?</b></td><td><b>Não</b></td><td><b>Sim</b>, em dois temas</td></tr>
-      <tr><td><b>Pode ser delegado?</b></td><td><b>Não</b></td><td><b>Sim</b></td></tr></tbody></table></div>
-      <p><b>Os dois temas do decreto autônomo:</b></p>
-      <ul><li><b>organização e funcionamento</b> da administração, sem aumentar despesa e sem criar ou extinguir <b>órgão</b>;</li><li><b>extinção de cargo ou função vagos.</b></li></ul>
-      <p><b>Se o decreto passar do limite:</b> o <b>Congresso Nacional</b> pode suspender os efeitos (sustar).</p>
-      <p><b>Poder normativo:</b> é mais amplo. Inclui portarias, resoluções e as normas técnicas das <b>agências reguladoras</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Decreto comum</b><ul><li><b>Detalha</b> a lei</li><li><b>Não</b> cria regra nova</li><li><b>Não</b> se delega</li></ul></div><div class="ce-am"><b>Decreto autônomo</b><ul><li>Age <b>direto da Constituição</b></li><li>Cria regra em <b>dois temas</b></li><li><b>Pode</b> ser delegado</li></ul></div></div>
+      <h4>Os dois temas do decreto autônomo</h4>
+      <div class="ce-pa"><div><b>Organização e funcionamento</b> da administração, sem aumentar despesa e sem criar ou extinguir <b>órgão</b></div><div><b>Extinção de cargo ou função vagos</b></div></div>
+      <p><b>Poder normativo:</b> é mais amplo. Inclui portarias, resoluções e as normas técnicas das <b>agências reguladoras</b>.</p>`,
+      av: ['O decreto autônomo <b>não</b> cria nem extingue órgão.', 'Só extingue cargo se estiver <b>vago</b>.', 'Decreto que passa do limite: o <b>Congresso Nacional</b> pode <b>sustar</b>.'] },
     { t: '🚓 Poder de polícia', ini: 'o governo limita certas liberdades para proteger a todos. Exemplo: exigir alvará de um restaurante.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fase</th><th>Exemplo</th><th>Delega a estatal?</th></tr></thead><tbody>
-      <tr><td><b>Ordem</b></td><td>Lei fixa o limite de velocidade</td><td><b>Não</b></td></tr>
-      <tr><td><b>Consen&shy;timento</b></td><td>Dar a carteira</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Fiscali&shy;zação</b></td><td>Usar radar</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Sanção</b></td><td>Multar</td><td><b>Sim</b>, com condições</td></tr></tbody></table></div>
-      <p><b>Condições do STF</b> para a estatal multar: a delegação é feita por <b>lei</b>, o capital é de <b>maioria pública</b>, e ela presta <b>só serviço público</b> próprio do Estado, <b>sem concorrência</b>.</p>
-      <p><b>Três atributos:</b></p>
+      <div class="ce-fx"><div><b>Ordem</b><span>A lei fixa o limite de velocidade</span></div><div><b>Consentimento</b><span>Dar a carteira</span></div><div><b>Fiscalização</b><span>Usar radar</span></div><div class="ce-vm"><b>Sanção</b><span>Multar</span></div></div>
+      <h4>Delega a estatal?</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Ordem</b><b>Não</b></div><div class="ce-vd"><b>Consentimento e fiscalização</b><b>Sim</b></div><div class="ce-am"><b>Sanção</b><b>Sim</b>, com condições</div></div>
+      <div class="ce-cx ce-am"><b>Condições do STF para a estatal multar</b><ul><li>Delegação por <b>lei</b></li><li>Capital de <b>maioria pública</b></li><li>Presta <b>só serviço público</b> próprio do Estado, <b>sem concorrência</b></li></ul></div>
+      <h4>Três atributos</h4>
       <ul><li><b>Discricionariedade:</b> é a regra, mas a licença é vinculada.</li><li><b>Autoexecutoriedade:</b> agir <b>sem ordem judicial</b>.</li><li><b>Coercibilidade:</b> <b>impor</b> a medida.</li></ul>
-      <p><b>Cobrar multa não paga</b> não é autoexecutório: é preciso ir à Justiça.</p>
-      <p><b>Polícia administrativa × judiciária:</b> a primeira cuida de <b>atividades, bens e direitos</b>. A segunda investiga <b>crimes</b>.</p>
-      <p><b>Prazo para punir</b> (federal): <b>5 anos</b>. Processo parado por mais de <b>3 anos</b> também prescreve.</p>` },
+      <p><b>Prazo para punir</b> (federal): <b>5 anos</b>. Processo parado por mais de <b>3 anos</b> também prescreve.</p>`,
+      av: ['<b>Cobrar multa não paga</b> não é autoexecutório: é preciso ir à Justiça.', 'Polícia <b>administrativa</b> cuida de atividades, bens e direitos. A <b>judiciária</b> investiga <b>crimes</b>.', 'Só a fase de <b>ordem</b> nunca se delega à estatal.'] },
     { t: '⚠️ Abuso de poder', ini: 'ter poder não dá direito a tudo. Há limite de tarefa e há limite de objetivo.', h: `
       <p><b>Abuso de poder</b> é o nome geral. Ele tem duas formas:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Excesso</th><th>Desvio</th></tr></thead><tbody>
-      <tr><td><b>Erro na</b></td><td><b>Competência</b></td><td><b>Finalidade</b></td></tr>
-      <tr><td><b>O agente</b></td><td>Vai <b>além</b> do que pode</td><td>Pode agir, mas com o <b>objetivo errado</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Aplicar pena que só o ministro pode</td><td>Remover alguém por vingança</td></tr></tbody></table></div>
-      <p><b>Para não trocar:</b> no excesso, a pergunta é &ldquo;ele <b>podia</b> fazer?&rdquo;. No desvio, é &ldquo;<b>para quê</b> ele fez?&rdquo;.</p>
-      <p><b>Por omissão:</b> deixar de agir, quando a lei obriga, também pode ser abuso.</p>
-      <p><b>O que fazer?</b> O ato é <b>ilegal</b>. Pode ser anulado pela Administração ou pelo juiz.</p>` }
+      <div class="ce-cp"><div class="ce-am"><b>Excesso</b>Erro na <b>competência</b>. Vai <b>além</b> do que pode. Ex.: aplicar pena que só o ministro pode.</div><div class="ce-vm"><b>Desvio</b>Erro na <b>finalidade</b>. Pode agir, mas com o <b>objetivo errado</b>. Ex.: remover alguém por vingança.</div></div>
+      <div class="ce-cx ce-az"><b>Para não trocar</b><ul><li>Excesso: ele <b>podia</b> fazer?</li><li>Desvio: <b>para quê</b> ele fez?</li></ul></div>
+      <p><b>O que fazer?</b> O ato é <b>ilegal</b>. Pode ser anulado pela Administração ou pelo juiz.</p>`,
+      av: ['Quem tem competência também pode abusar: é o <b>desvio</b> de finalidade.', '<b>Omissão</b>, quando a lei obriga a agir, também pode ser abuso.', 'Remover servidor para punir é <b>desvio</b>, e não excesso.'] }
   ],
   bizus: ['Discricionário escolhe dentro da lei.', 'Hierárquico organiza; disciplinar pune.', 'Decreto comum detalha, mas não inova.', 'Ordem de polícia não se delega.', 'Excesso: competência. Desvio: finalidade.'],
   jogos: [

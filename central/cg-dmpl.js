@@ -4,63 +4,37 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-dmpl', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 176, 186, 188 e 189, conferidos no Planalto; NBC TG 51 (CPC 51), itens 107 a 110, e CPC 09, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📒 DLPA: o destino do lucro', ini: 'a DLPA mostra só uma conta: a de lucros ou prejuízos acumulados.', h: `
-      <p><b>Exemplo de uma S.A.:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Linha</th><th>Valor</th></tr></thead><tbody>
-      <tr><td>Saldo no <b>início</b></td><td>0</td></tr>
-      <tr><td>Lucro líquido do ano</td><td>+ 100.000</td></tr>
-      <tr><td>Para a reserva legal</td><td>− 5.000</td></tr>
-      <tr><td>Para outra reserva</td><td>− 55.000</td></tr>
-      <tr><td>Dividendos</td><td>− 40.000</td></tr>
-      <tr><td>Saldo no <b>fim</b></td><td><b>0</b></td></tr></tbody></table></div>
-      <p><b>Por que termina em zero?</b> Na S.A., todo o lucro precisa ter um <b>destino</b>.</p>
-      <p><b>Ajuste de exercícios anteriores</b> só cabe em dois casos: mudança de <b>critério</b> contábil ou correção de <b>erro</b> de ano anterior.</p>
-      <p><b>A DLPA também informa</b> o dividendo <b>por ação</b>.</p>` },
+      <p>A DLPA conta o caminho do lucro: de onde partiu e para onde foi.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Linha</th><th>Valor</th></tr></thead><tbody><tr><td>Saldo no <b>início</b></td><td>0</td></tr><tr><td>Lucro líquido do ano</td><td>+ 100.000</td></tr><tr><td>Para a reserva legal</td><td>− 5.000</td></tr><tr><td>Para outra reserva</td><td>− 55.000</td></tr><tr><td>Dividendos</td><td>− 40.000</td></tr><tr><td>Saldo no <b>fim</b></td><td><b>0</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Por que termina em zero?</b>Na S.A., todo o lucro precisa ter um <b>destino</b>.</div>
+      <p><b>Ajuste de exercícios anteriores</b> só cabe em dois casos: mudança de <b>critério</b> contábil ou correção de <b>erro</b> de ano anterior.</p>`,
+      av: ['Mudança de <b>estimativa</b> não é ajuste de exercícios anteriores. Só critério e erro.', 'A DLPA também informa o dividendo <b>por ação</b>.', 'Saldo final <b>zero</b> na S.A. não é erro: o lucro teve destino.'] },
     { t: '📊 DMPL: todas as contas do PL', ini: 'a DMPL mostra a mudança de cada conta do patrimônio líquido, uma por coluna.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>DLPA</th><th>DMPL</th></tr></thead><tbody>
-      <tr><td><b>Mostra</b></td><td><b>Uma</b> conta</td><td><b>Todas</b> as contas do PL</td></tr>
-      <tr><td><b>Lei 6.404</b></td><td><b>Exige</b></td><td>Só cita</td></tr>
-      <tr><td><b>Norma contábil</b></td><td>Não exige</td><td><b>Exige</b></td></tr></tbody></table></div>
-      <p><b>Uma cabe na outra:</b> a DLPA pode ser <b>incluída</b> na DMPL. A DMPL é mais <b>ampla</b>.</p>
-      <p><b>A DMPL parte do saldo inicial</b> de cada conta e chega ao final. No caminho, separa:</p>
-      <ul><li>o <b>lucro ou prejuízo</b>;</li><li>os <b>outros resultados abrangentes</b>;</li><li>as transações com os <b>sócios</b>, como aporte e dividendo.</li></ul>
-      <p><b>A partir de 2027,</b> ela segue o <b>CPC 51</b>, e continua obrigatória.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>DLPA</b><ul><li>Mostra <b>uma</b> conta</li><li>A Lei 6.404 <b>exige</b></li><li>A norma contábil não exige</li></ul></div><div class="ce-vd"><b>DMPL</b><ul><li>Mostra <b>todas</b> as contas do PL</li><li>A Lei 6.404 só cita</li><li>A norma contábil <b>exige</b></li></ul></div></div>
+      <p><b>Uma cabe na outra:</b> a DLPA pode ser <b>incluída</b> na DMPL.</p>
+      <h4>O que a DMPL separa, do saldo inicial ao final</h4>
+      <ul><li>O <b>lucro ou prejuízo</b>.</li><li>Os <b>outros resultados abrangentes</b>.</li><li>As transações com os <b>sócios</b>, como aporte e dividendo.</li></ul>
+      <div class="ce-cx ce-am"><b>🆕 A partir de 2027</b>Ela segue o <b>CPC 51</b> e continua obrigatória.</div>`,
+      av: ['Quem é mais <b>ampla</b> é a DMPL. O item inverte.', 'Leia quem exige: a <b>lei</b> pede a DLPA; a <b>norma contábil</b>, a DMPL.', 'A DMPL parte do saldo de <b>cada conta</b>, e não só dos lucros.'] },
     { t: '🔁 O total do PL muda?', ini: 'esta é a parte que mais cai. Pergunte: entrou ou saiu riqueza?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fato</th><th>Total do PL</th></tr></thead><tbody>
-      <tr><td><b>Lucro</b> do ano</td><td><b>Aumenta</b></td></tr>
-      <tr><td>Sócio põe <b>dinheiro</b></td><td><b>Aumenta</b></td></tr>
-      <tr><td><b>Dividendos</b> declarados</td><td><b>Diminui</b></td></tr>
-      <tr><td>Compra das <b>próprias ações</b></td><td><b>Diminui</b></td></tr>
-      <tr><td>Lucro vira <b>reserva</b></td><td><b>Não muda</b></td></tr>
-      <tr><td>Reserva vira <b>capital</b></td><td><b>Não muda</b></td></tr>
-      <tr><td>Reserva cobre <b>prejuízo</b></td><td><b>Não muda</b></td></tr></tbody></table></div>
-      <p><b>Regra:</b> se a troca é entre duas contas <b>do próprio PL</b>, o total fica igual.</p>
-      <p><b>Ordem para cobrir o prejuízo na S.A.:</b> lucros acumulados, reservas de lucros e, por último, a <b>reserva legal</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Aumenta</b><ul><li><b>Lucro</b> do ano</li><li>Sócio põe <b>dinheiro</b></li></ul></div><div class="ce-vm"><b>Diminui</b><ul><li><b>Dividendos</b> declarados</li><li>Compra das <b>próprias ações</b></li></ul></div><div><b>Não muda</b><ul><li>Lucro vira <b>reserva</b></li><li>Reserva vira <b>capital</b></li><li>Reserva cobre <b>prejuízo</b></li></ul></div></div>
+      <div class="ce-cx ce-am"><b>🔑 Regra</b>Troca entre duas contas <b>do próprio PL</b> deixa o total igual.</div>
+      <h4>Ordem para cobrir o prejuízo na S.A.</h4>
+      <div class="ce-pa"><div>Lucros acumulados</div><div>Reservas de lucros</div><div><b>Reserva legal</b>, por último</div></div>`,
+      av: ['Aumento de capital <b>com reservas</b> não muda o total. Com <b>dinheiro</b> do sócio, muda.', 'Criar reserva <b>não reduz</b> o PL.', 'A reserva <b>legal</b> é a última a ser usada no prejuízo.'] },
     { t: '🏗️ DVA: a riqueza criada', ini: 'a DVA mostra quanto a empresa criou de riqueza e com quem dividiu.', h: `
       <p><b>Quem faz:</b> pela Lei das S.A., a companhia <b>aberta</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Receitas</b></td><td>300.000</td></tr>
-      <tr><td>− O que comprou de <b>terceiros</b></td><td>− 160.000</td></tr>
-      <tr><td>= Valor adicionado <b>bruto</b></td><td>140.000</td></tr>
-      <tr><td>− <b>Depre&shy;ciação</b></td><td>− 20.000</td></tr>
-      <tr><td>= Valor adicionado <b>líquido</b></td><td>120.000</td></tr>
-      <tr><td>+ Recebido em <b>trans&shy;ferência</b></td><td>+ 8.000</td></tr>
-      <tr><td>= <b>Total</b> a distribuir</td><td><b>128.000</b></td></tr></tbody></table></div>
-      <p><b>De terceiros:</b> mercadoria, material, energia, serviço de fora.</p>
-      <p><b>Em transferência:</b> riqueza criada por <b>outros</b>, como receita financeira e resultado de equivalência patrimonial.</p>
-      <p><b>Salário não entra aqui.</b> Ele aparece na <b>divisão</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Receitas</b></td><td>300.000</td></tr><tr><td>− O que comprou de <b>terceiros</b></td><td>− 160.000</td></tr><tr><td>= Valor adicionado <b>bruto</b></td><td>140.000</td></tr><tr><td>− <b>Depre&shy;ciação</b></td><td>− 20.000</td></tr><tr><td>= Valor adicionado <b>líquido</b></td><td>120.000</td></tr><tr><td>+ Recebido em <b>trans&shy;ferência</b></td><td>+ 8.000</td></tr><tr><td>= <b>Total</b> a distribuir</td><td><b>128.000</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vm"><b>De terceiros</b>Mercadoria, material, energia, serviço de fora</div><div class="ce-az"><b>Em transferência</b>Riqueza criada por <b>outros</b>: receita financeira e equivalência patrimonial</div></div>`,
+      av: ['<b>Salário</b> não é insumo de terceiros. Ele aparece na <b>divisão</b>.', 'A depreciação sai depois do valor adicionado <b>bruto</b>.', 'Receita financeira entra como <b>transferência</b>, e não como receita de vendas.'] },
     { t: '🍕 DVA: a divisão', ini: 'a segunda parte mostra quem ficou com cada fatia.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem recebe</th><th>O quê</th></tr></thead><tbody>
-      <tr><td><b>Empregados</b></td><td>Salários, benefícios, FGTS</td></tr>
-      <tr><td><b>Governo</b></td><td>Impostos, taxas, contri&shy;buições</td></tr>
-      <tr><td><b>Terceiros</b> que financiam</td><td><b>Juros</b> e <b>aluguéis</b></td></tr>
-      <tr><td><b>Sócios</b></td><td>Dividendos, juros sobre o capital próprio</td></tr>
-      <tr><td><b>A empresa</b></td><td>Lucro <b>retido</b> ou prejuízo</td></tr></tbody></table></div>
-      <p><b>As duas partes empatam:</b> o total criado é igual ao total dividido.</p>
-      <p><b>Pegadinha dos juros:</b></p>
-      <ul><li>juros <b>pagos</b> são distribuição a terceiros;</li><li>juros <b>recebidos</b> são riqueza vinda em transferência.</li></ul>
-      <p><b>INSS da empresa:</b> na DVA, vai para o <b>governo</b>, e não para os empregados.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem recebe</th><th>O quê</th></tr></thead><tbody><tr><td><b>Empregados</b></td><td>Salários, benefícios, FGTS</td></tr><tr><td><b>Governo</b></td><td>Impostos, taxas, contri&shy;buições</td></tr><tr><td><b>Terceiros</b> que financiam</td><td><b>Juros</b> e <b>aluguéis</b></td></tr><tr><td><b>Sócios</b></td><td>Dividendos, juros sobre o capital próprio</td></tr><tr><td><b>A empresa</b></td><td>Lucro <b>retido</b> ou prejuízo</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>As duas partes empatam</b>O total criado é igual ao total dividido.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Juros pagos</b>Distribuição a <b>terceiros</b></div><div class="ce-vd"><b>Juros recebidos</b>Riqueza vinda em <b>transferência</b></div></div>`,
+      av: ['O <b>INSS da empresa</b> vai para o <b>governo</b>, e não para os empregados. O <b>FGTS</b> vai para os empregados.', '<b>Aluguel</b> pago é remuneração de terceiros.', 'O lucro <b>retido</b> também é distribuição: fica com a empresa.'] }
   ],
   bizus: ['Na S.A., lucro acumulado termina em zero.', 'DLPA é uma coluna; DMPL é a tabela toda.', 'Trocou dentro do PL? O total não muda.', 'Receita, menos terceiros, menos depreciação, mais transferência.', 'Juro que pago, divido; juro que recebo, veio de fora.'],
   jogos: [

@@ -2,35 +2,35 @@
 centralAdd({
   id: 'cc-cvl', revisado: '2026-12-26',
   fontes: 'Conceitos consagrados da contabilidade de custos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🧮 Margem de contribuição', ini: 'é o que sobra de cada venda depois de pagar o que ela mesma gastou. Vendeu o bolo por 50 e gastou 30 em ingredientes? Sobram 20 para pagar o aluguel e, depois, dar lucro.', h: `
-      <p><b>MC unitária = preço de venda − custos e despesas variáveis por unidade</b></p>
-      <p><b>Exemplo que usaremos em tudo:</b> preço <b>R$ 50</b>, variáveis <b>R$ 30</b>, fixos <b>R$ 40.000</b> por mês.</p>
-      <ul><li>MC unitária: 50 − 30 = <b>R$ 20</b>.</li><li>Índice de MC: 20 ÷ 50 = <b>40%</b>.</li></ul>
-      <p><b>Cuidado:</b> entram também as <b>despesas</b> variáveis, como comissão. Os <b>fixos</b> ficam fora.</p>` },
+      <div class="ce-cx ce-az"><b>MC unitária</b>preço de venda − custos e despesas variáveis por unidade</div>
+      <h4>Exemplo que usaremos em tudo: preço R$ 50, variáveis R$ 30, fixos R$ 40.000 por mês</h4>
+      <div class="ce-fx"><div class="ce-az"><b>MC unitária</b><span>50 − 30 = <b>R$ 20</b></span></div><div class="ce-vd"><b>Índice de MC</b><span>20 ÷ 50 = <b>40%</b></span></div></div>`,
+      av: ['Entram também as <b>despesas</b> variáveis, como comissão.', 'Os <b>fixos</b> ficam fora da margem.', 'Margem de contribuição não é lucro: ela ainda precisa <b>pagar os fixos</b>.'] },
     { t: '⚖️ Ponto de equilíbrio contábil', ini: 'é a quantidade que a empresa precisa vender para não ter lucro nem prejuízo. A partir dela, cada venda já dá lucro.', h: `
-      <p><b>PE em unidades = fixos ÷ MC unitária</b></p>
-      <p>40.000 ÷ 20 = <b>2.000 unidades</b>.</p>
-      <p><b>PE em valor = fixos ÷ índice de MC</b></p>
-      <p>40.000 ÷ 0,40 = <b>R$ 100.000</b>. Confere: 2.000 × 50.</p>
-      <p>No ponto de equilíbrio contábil, o resultado é <b>zero</b> e a MC total é <b>igual aos fixos</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Em unidades</b>fixos ÷ MC unitária: 40.000 ÷ 20 = <b>2.000</b></div><div class="ce-vd"><b>Em valor</b>fixos ÷ índice de MC: 40.000 ÷ 0,40 = <b>R$ 100.000</b></div></div>
+      <p><b>Confere:</b> 2.000 × 50 = 100.000.</p>
+      <div class="ce-cx ce-am"><b>No ponto de equilíbrio contábil</b>O resultado é <b>zero</b>, e a MC total é <b>igual aos fixos</b>.</div>`,
+      av: ['Para achar <b>unidades</b>, use a MC em reais. Para achar <b>valor</b>, use o índice.', 'Some os custos <b>e</b> as despesas fixas.', 'Resultado zero não quer dizer venda zero.'] },
     { t: '🎚️ Econômico e financeiro', ini: 'são duas variações da mesma conta. Uma inclui o lucro que você quer ter. A outra tira o que não sai do caixa, como a depreciação.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Em cima da MC unitária</th><th>No exemplo</th></tr></thead><tbody>
-      <tr><td><b>Contábil</b></td><td>Fixos</td><td>40.000 ÷ 20 = <b>2.000</b></td></tr>
-      <tr><td><b>Econômico</b></td><td>Fixos <b>+ lucro desejado</b></td><td>(40.000 + 10.000) ÷ 20 = <b>2.500</b></td></tr>
-      <tr><td><b>Financeiro</b></td><td>Fixos <b>− gastos que não saem do caixa</b></td><td>(40.000 − 8.000) ÷ 20 = <b>1.600</b></td></tr></tbody></table></div>
-      <p>No exemplo, o lucro desejado é R$ 10.000 e a depreciação é R$ 8.000.</p>
-      <p><b>Atenção:</b> se a questão trouxer parcela de <b>dívida a pagar</b> no período, ela <b>soma</b> no financeiro.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ponto</th><th>Em cima da MC unitária</th><th>No exemplo</th></tr></thead><tbody><tr><td><b>Contábil</b></td><td>Fixos</td><td>40.000 ÷ 20 = <b>2.000</b></td></tr><tr><td><b>Econômico</b></td><td>Fixos <b>+ lucro desejado</b></td><td>(40.000 + 10.000) ÷ 20 = <b>2.500</b></td></tr><tr><td><b>Financeiro</b></td><td>Fixos <b>− gastos que não saem do caixa</b></td><td>(40.000 − 8.000) ÷ 20 = <b>1.600</b></td></tr></tbody></table></div>
+      <p>No exemplo, o lucro desejado é R$ 10.000 e a depreciação é R$ 8.000.</p>`,
+      av: ['<b>Dívida a pagar</b> no período <b>soma</b> no financeiro.', 'Depreciação sai só do ponto <b>financeiro</b>, porque não gasta caixa.', 'A MC unitária é a <b>mesma</b> nos três. Só muda o que fica em cima.'] },
     { t: '🛟 Margem de segurança', ini: 'mostra quanto as vendas podem cair antes de a empresa começar a ter prejuízo. Quanto maior, mais tranquila a situação.', h: `
-      <p><b>Margem de segurança = vendas atuais − vendas no ponto de equilíbrio</b></p>
-      <p>Vendendo <b>2.500</b> unidades: 2.500 − 2.000 = <b>500 unidades</b>.</p>
-      <p>Em percentual: 500 ÷ 2.500 = <b>20%</b>. As vendas podem cair 20% sem prejuízo.</p>
-      <p><b>Divida pelas vendas atuais</b>, e não pelo ponto de equilíbrio.</p>` },
+      <div class="ce-cx ce-az"><b>Margem de segurança</b>vendas atuais − vendas no ponto de equilíbrio</div>
+      <h4>Vendendo 2.500 unidades</h4>
+      <div class="ce-fx"><div><b>Em unidades</b><span>2.500 − 2.000 = <b>500</b></span></div><div class="ce-az"><b>Em percentual</b><span>500 ÷ 2.500 = <b>20%</b></span></div></div>
+      <p><b>Leitura:</b> as vendas podem cair 20% sem prejuízo.</p>`,
+      av: ['Divida pelas vendas <b>atuais</b>, e não pelo ponto de equilíbrio.', 'Quanto <b>maior</b> a margem de segurança, menor o risco.', 'Margem de segurança não é margem de <b>contribuição</b>.'] },
     { t: '🚀 Alavancagem operacional', ini: 'quando há muitos gastos fixos, um pequeno aumento nas vendas faz o lucro crescer bem mais. Mas a queda também é maior.', h: `
-      <p><b>Grau de alavancagem operacional (GAO) = MC total ÷ lucro operacional</b></p>
-      <p>Com 2.500 unidades: MC total 50.000; lucro 50.000 − 40.000 = 10.000. GAO = <b>5</b>.</p>
-      <p><b>Leitura:</b> se as vendas subirem <b>10%</b>, o lucro sobe <b>50%</b> (10% × 5).</p>
-      <p><b>Relação útil:</b> GAO = 1 ÷ margem de segurança em percentual. Aqui, 1 ÷ 0,20 = 5.</p>` }
+      <div class="ce-cx ce-az"><b>Grau de alavancagem operacional (GAO)</b>MC total ÷ lucro operacional</div>
+      <h4>Com 2.500 unidades</h4>
+      <div class="ce-pa"><div>MC total: 2.500 × 20 = <b>50.000</b></div><div>Lucro: 50.000 − 40.000 = <b>10.000</b></div><div>GAO: 50.000 ÷ 10.000 = <b>5</b></div></div>
+      <div class="ce-fx"><div class="ce-vd"><b>Vendas sobem</b><span><b>10%</b></span></div><div class="ce-az"><b>Lucro sobe</b><span><b>50%</b> (10% × 5)</span></div></div>
+      <p><b>Relação útil:</b> GAO = 1 ÷ margem de segurança em percentual. Aqui, 1 ÷ 0,20 = 5.</p>`,
+      av: ['O GAO serve também para a <b>queda</b>: vendas 10% menores derrubam o lucro em 50%.', 'Use o lucro <b>operacional</b>, e não a receita.', 'Perto do ponto de equilíbrio, o GAO é <b>maior</b>.'] }
   ],
   bizus: ['MC é o que sobra para pagar os fixos.', 'Fixo em cima, margem embaixo.', 'Econômico soma o lucro; financeiro tira a depreciação.', 'Segurança: quanto posso cair, sobre o que vendo hoje.', 'Perto do equilíbrio, a alavancagem dispara.'],
   jogos: [

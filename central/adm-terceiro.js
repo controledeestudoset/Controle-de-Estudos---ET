@@ -4,50 +4,34 @@ const O = 'https://www.planalto.gov.br/ccivil_03/leis/l9637.htm', S = 'https://w
 centralAdd({
   id: 'adm-terceiro', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Leis 9.637/1998, 9.790/1999 e 13.019/2014, conferidas no Planalto; decisões do STF e serviços sociais autônomos em resumo nosso, conferidos em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🤝 O que é o terceiro setor', ini: 'entre o governo e as empresas, há entidades privadas que ajudam a sociedade sem buscar lucro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Setor</th><th>Quem é</th></tr></thead><tbody>
-      <tr><td><b>Primeiro</b></td><td>O <b>Estado</b></td></tr>
-      <tr><td><b>Segundo</b></td><td>O <b>mercado</b>, com lucro</td></tr>
-      <tr><td><b>Terceiro</b></td><td>Entidades <b>privadas, sem fins lucrativos</b>, com fim social</td></tr></tbody></table></div>
-      <p><b>Três marcas:</b></p>
-      <ul><li>são <b>privadas</b>;</li><li><b>não</b> fazem parte da administração direta nem da indireta;</li><li>podem receber <b>ajuda do Estado</b> e, então, prestam contas.</li></ul>
-      <p><b>Fomento:</b> o Estado <b>incentiva</b> a atividade, em vez de fazer tudo sozinho.</p>
-      <p><b>Sem fins lucrativos:</b> a entidade pode ter sobra de dinheiro, mas <b>não a divide</b> entre os sócios. Ela aplica na própria finalidade.</p>` },
+      <div class="ce-cp"><div><b>Primeiro setor</b>O <b>Estado</b></div><div><b>Segundo setor</b>O <b>mercado</b>, com lucro</div><div class="ce-vd"><b>Terceiro setor</b>Entidades <b>privadas, sem fins lucrativos</b>, com fim social</div></div>
+      <h4>Três marcas</h4>
+      <ul><li>São <b>privadas</b>.</li><li><b>Não</b> fazem parte da administração direta nem da indireta.</li><li>Podem receber <b>ajuda do Estado</b> e, então, prestam contas.</li></ul>
+      <p><b>Fomento:</b> o Estado <b>incentiva</b> a atividade, em vez de fazer tudo sozinho.</p>`,
+      av: ['Receber dinheiro público <b>não</b> a coloca na administração indireta.', '<b>Sem fins lucrativos:</b> pode ter sobra, mas <b>não a divide</b> entre os sócios.', 'Recebeu ajuda? Presta <b>contas</b>.'] },
     { t: '🏫 Serviços sociais autônomos', ini: 'Sesi, Senai, Sesc e Senac são exemplos. É o chamado Sistema S.', h: `
-      <ul><li>São entidades <b>privadas</b>, criadas depois de <b>autorização da lei</b>.</li><li>Cuidam de <b>assistência ou ensino</b> para certas categorias profissionais.</li><li>São mantidas por <b>contribuições obrigatórias</b> das empresas (parafiscais).</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Precisa de…</th><th>Sistema S</th></tr></thead><tbody>
-      <tr><td><b>Concurso público?</b></td><td><b>Não</b>, mas a seleção deve ser objetiva</td></tr>
-      <tr><td><b>Lei de Licitações?</b></td><td><b>Não</b>; segue <b>regulamento próprio</b></td></tr>
-      <tr><td><b>Prestar contas ao TCU?</b></td><td><b>Sim</b></td></tr></tbody></table></div>
-      <p><b>Empregados:</b> são regidos pela <b>CLT</b>.</p>` },
+      <p>São o <b>Sistema S</b>.</p>
+      <ul><li>São entidades <b>privadas</b>, criadas depois de <b>autorização da lei</b>.</li><li>Cuidam de <b>assistência ou ensino</b> para certas categorias profissionais.</li><li>São mantidas por <b>contribuições obrigatórias</b> das empresas (parafiscais).</li><li>Os empregados são regidos pela <b>CLT</b>.</li></ul>
+      <div class="ce-cp"><div class="ce-vd"><b>Não precisa</b><ul><li><b>Concurso público</b>, mas a seleção deve ser objetiva</li><li><b>Lei de Licitações</b>; segue <b>regulamento próprio</b></li></ul></div><div class="ce-vm"><b>Precisa</b><b>Prestar contas ao TCU</b></div></div>`,
+      av: ['Não faz concurso, mas a seleção deve ser <b>objetiva</b>.', 'Não segue a Lei de Licitações, mas tem <b>regulamento próprio</b>.', '<b>Presta contas ao TCU</b>, embora seja privada.'] },
     { t: '🏥 Organizações sociais (OS)', ini: 'o governo pode dar um título a uma entidade privada para ela cuidar, por exemplo, de um hospital.', h: `
-      <p><b>OS é um título,</b> e não um tipo novo de pessoa jurídica.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>OS</th></tr></thead><tbody>
-      <tr><td><b>Acordo</b></td><td><b>Contrato de gestão</b></td></tr>
-      <tr><td><b>Decisão de dar o título</b></td><td><b>Discri&shy;cionária</b></td></tr>
-      <tr><td><b>Áreas</b></td><td>Ensino, pesquisa, tecnologia, meio ambiente, cultura e <b>saúde</b></td></tr>
-      <tr><td><b>Conselho de administração</b></td><td>Tem <b>representantes do poder público</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>OS é um título</b>E não um tipo novo de pessoa jurídica.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>OS</th></tr></thead><tbody><tr><td><b>Acordo</b></td><td><b>Contrato de gestão</b></td></tr><tr><td><b>Decisão de dar o título</b></td><td><b>Discri&shy;cionária</b></td></tr><tr><td><b>Áreas</b></td><td>Ensino, pesquisa, tecnologia, meio ambiente, cultura e <b>saúde</b></td></tr><tr><td><b>Conselho de administração</b></td><td>Tem <b>representantes do poder público</b></td></tr></tbody></table></div>
       <p><b>Pode receber:</b> dinheiro do orçamento, <b>uso de bens</b> públicos e <b>servidores cedidos</b>, pagos pela origem.</p>
-      <p><b>Perda do título:</b> por descumprir o contrato de gestão, depois de <b>processo administrativo</b> com ampla defesa.</p>
-      <p><b>STF:</b> a lei é válida. O contrato de gestão <b>não exige licitação</b>, mas a escolha deve ser <b>pública, impessoal e objetiva</b>.</p>` },
+      <p><b>Perda do título:</b> por descumprir o contrato de gestão, depois de <b>processo administrativo</b> com ampla defesa.</p>`,
+      av: ['O título é <b>discricionário</b>: cumprir requisitos não garante.', 'Para o STF, o contrato de gestão <b>não exige licitação</b>, mas a escolha deve ser <b>pública, impessoal e objetiva</b>.', 'O conselho tem <b>representantes do poder público</b>.'] },
     { t: '🌱 OSCIP', ini: 'a OSCIP também é um título. A sigla quer dizer Organização da Sociedade Civil de Interesse Público.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>OS</th><th>OSCIP</th></tr></thead><tbody>
-      <tr><td><b>Acordo</b></td><td>Contrato de <b>gestão</b></td><td>Termo de <b>parceria</b></td></tr>
-      <tr><td><b>Título</b></td><td><b>Discri&shy;cionário</b></td><td><b>Vinculado</b></td></tr>
-      <tr><td><b>Quem dá</b></td><td>Ministro da área</td><td>Ministério da <b>Justiça</b></td></tr>
-      <tr><td><b>Tempo de vida</b></td><td>A lei federal não fixa</td><td><b>3 anos</b> funcionando</td></tr></tbody></table></div>
-      <p><b>Vinculado:</b> quem cumpre os requisitos <b>tem direito</b> ao título.</p>
-      <p><b>Não podem ser OSCIP:</b></p>
-      <ul><li>empresas e <b>cooperativas</b>;</li><li><b>sindicatos</b> e associações de classe;</li><li><b>partidos</b> e entidades <b>religiosas</b>;</li><li>planos de saúde, e escolas e hospitais <b>pagos</b>;</li><li>as <b>OS</b> e as fundações <b>públicas</b>.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>OS</th><th>OSCIP</th></tr></thead><tbody><tr><td><b>Acordo</b></td><td>Contrato de <b>gestão</b></td><td>Termo de <b>parceria</b></td></tr><tr><td><b>Título</b></td><td><b>Discri&shy;cionário</b></td><td><b>Vinculado</b></td></tr><tr><td><b>Quem dá</b></td><td>Ministro da área</td><td>Ministério da <b>Justiça</b></td></tr><tr><td><b>Tempo de vida</b></td><td>A lei federal não fixa</td><td><b>3 anos</b> funcionando</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vm"><b>Não podem ser OSCIP</b><ul><li>Empresas e <b>cooperativas</b></li><li><b>Sindicatos</b> e associações de classe</li><li><b>Partidos</b> e entidades <b>religiosas</b></li><li>Planos de saúde, e escolas e hospitais <b>pagos</b></li><li>As <b>OS</b> e as fundações <b>públicas</b></li></ul></div>`,
+      av: ['OS é contrato de <b>gestão</b>. OSCIP é termo de <b>parceria</b>. É a troca mais cobrada.', 'Na OSCIP, o título é <b>vinculado</b>: quem cumpre os requisitos <b>tem direito</b>.', 'Uma <b>OS</b> não pode ser OSCIP.'] },
     { t: '📄 Parcerias da Lei 13.019/2014', ini: 'essa lei organiza as parcerias do governo com organizações da sociedade civil, as OSC.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Instru&shy;mento</th><th>Quem propõe</th><th>Dinheiro</th></tr></thead><tbody>
-      <tr><td>Termo de <b>colabo&shy;ração</b></td><td><b>Adminis&shy;tração</b></td><td><b>Sim</b></td></tr>
-      <tr><td>Termo de <b>fomento</b></td><td>A <b>OSC</b></td><td><b>Sim</b></td></tr>
-      <tr><td>Acordo de <b>coope&shy;ração</b></td><td>Qualquer um</td><td><b>Não</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Termo de colaboração</b>Quem propõe é a <b>Administração</b>. Há <b>dinheiro</b>.</div><div class="ce-vd"><b>Termo de fomento</b>Quem propõe é a <b>OSC</b>. Há <b>dinheiro</b>.</div><div><b>Acordo de cooperação</b>Qualquer um propõe. <b>Sem</b> dinheiro.</div></div>
       <p><b>Chamamento público:</b> é a seleção da OSC. É a <b>regra</b> nos termos de colaboração e de fomento.</p>
-      <ul><li><b>Dispensa:</b> pode deixar de fazer. Exemplos: <b>urgência</b>, por até 180 dias; guerra, calamidade ou ameaça à paz social.</li><li><b>Inexigível:</b> a disputa é <b>inviável</b>, como no caso de só uma entidade poder cumprir as metas.</li></ul>
-      <p><b>A lei não se aplica</b> aos contratos de gestão com <b>OS</b> nem aos termos de parceria com <b>OSCIP</b> que cumpram as leis próprias.</p>` }
+      <div class="ce-cp"><div class="ce-am"><b>Dispensa</b><b>Pode</b> deixar de fazer. Ex.: <b>urgência</b>, por até 180 dias; guerra, calamidade ou ameaça à paz social.</div><div class="ce-vm"><b>Inexigível</b>A disputa é <b>inviável</b>. Ex.: só uma entidade pode cumprir as metas.</div></div>`,
+      av: ['<b>Colaboração</b> parte da Administração. <b>Fomento</b> parte da OSC.', 'No <b>acordo de cooperação</b> não há repasse de dinheiro.', 'A lei <b>não se aplica</b> aos contratos de gestão com <b>OS</b> nem aos termos de parceria com <b>OSCIP</b> que cumpram as leis próprias.'] }
   ],
   bizus: ['Terceiro setor ajuda o Estado, mas não é Estado.', 'Sistema S: sem concurso, com TCU.', 'OS: gestão e escolha do governo.', 'OSCIP: parceria e direito de quem cumpre.', 'Colaboração: o governo propõe. Fomento: a OSC propõe.'],
   jogos: [

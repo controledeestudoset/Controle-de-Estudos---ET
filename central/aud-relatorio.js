@@ -4,37 +4,30 @@ const N = 'https://www1.cfc.org.br/sisweb/SRE/docs/NBCTA';
 centralAdd({
   id: 'aud-relatorio', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'NBC TA 700, NBC TA 705 e NBC TA 706 (CFC)',
+  novo: 1,
   resumo: [
     { t: '✅ Opinião não modificada e modificada', ini: 'no fim da auditoria, o auditor diz se dá para confiar nas demonstrações. Se está tudo certo no que importa, a opinião é “limpa”. Se há problema relevante, ela é modificada.', h: `
-      <ul><li><b>Não modificada:</b> as demonstrações foram elaboradas, em <b>todos os aspectos relevantes</b>, de acordo com a estrutura de relatório financeiro aplicável.</li>
-      <li><b>Modificada:</b> opinião <b>com ressalva</b>, opinião <b>adversa</b> ou <b>abstenção</b> de opinião.</li></ul>
-      <p><b>O auditor modifica quando:</b></p>
-      <ol><li>conclui, com base na evidência, que há <b>distorção relevante</b>; ou</li><li><b>não consegue</b> evidência apropriada e suficiente.</li></ol>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Não modificada</b>Demonstrações elaboradas, em <b>todos os aspectos relevantes</b>, de acordo com a estrutura de relatório financeiro aplicável</div><div class="ce-vm"><b>Modificada</b><ul><li>Com <b>ressalva</b></li><li><b>Adversa</b></li><li><b>Abstenção</b> de opinião</li></ul></div></div>
+      <h4>O auditor modifica quando</h4>
+      <ul><li>Conclui, com base na evidência, que há <b>distorção relevante</b>; ou</li><li><b>Não consegue</b> evidência apropriada e suficiente.</li></ul>`,
+      av: ['<b>Abstenção</b> também é opinião modificada.', 'São dois motivos: <b>distorção</b> ou <b>falta de evidência</b>.', 'Distorção <b>irrelevante</b> não modifica a opinião.'] },
     { t: '🧩 Qual opinião emitir?', ini: 'faça duas perguntas: o auditor conseguiu as provas? E o problema se espalha por tudo ou fica num canto? A resposta leva direto ao tipo de opinião.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Relevante, <b>não</b> generalizado</th><th>Relevante <b>e</b> generalizado</th></tr></thead><tbody>
-      <tr><td><b>Tem evidência</b> e há distorção</td><td>Com <b>ressalva</b></td><td><b>Adversa</b></td></tr>
-      <tr><td><b>Não tem evidência</b></td><td>Com <b>ressalva</b></td><td><b>Abstenção</b></td></tr></tbody></table></div>
-      <p><b>Generalizado</b> é o efeito que, no julgamento do auditor:</p>
-      <ul><li><b>não se restringe</b> a elementos, contas ou itens específicos;</li><li>se restrito, representa <b>parcela substancial</b> das demonstrações; ou</li><li>nas divulgações, é <b>fundamental</b> para o entendimento dos usuários.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Relevante, <b>não</b> generalizado</th><th>Relevante <b>e</b> generalizado</th></tr></thead><tbody><tr><td><b>Tem evidência</b> e há distorção</td><td>Com <b>ressalva</b></td><td><b>Adversa</b></td></tr><tr><td><b>Não tem evidência</b></td><td>Com <b>ressalva</b></td><td><b>Abstenção</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Generalizado é o efeito que, no julgamento do auditor</b><ul><li><b>Não se restringe</b> a elementos, contas ou itens específicos; ou</li><li>Se restrito, representa <b>parcela substancial</b> das demonstrações; ou</li><li>Nas divulgações, é <b>fundamental</b> para o entendimento dos usuários</li></ul></div>`,
+      av: ['<b>Adversa</b> exige evidência. <b>Abstenção</b> é justamente a falta dela.', 'Não generalizado: sempre <b>ressalva</b>, nos dois motivos.', 'Efeito em <b>uma só conta</b> pode ser generalizado, se for parcela substancial.'] },
     { t: '🚧 Quando a administração limita o trabalho', ini: 'às vezes a própria empresa impede o auditor de ver algo. Ele não abandona o trabalho na hora: segue uma sequência de passos.', h: `
-      <ol><li><b>Solicitar</b> que a administração retire a limitação.</li>
-      <li>Se ela recusar, <b>comunicar</b> aos responsáveis pela governança e buscar <b>procedimentos alternativos</b>.</li>
-      <li>Sem evidência:
-      <ul><li>efeitos possíveis <b>não generalizados</b>: ressalva;</li><li><b>generalizados</b>: <b>renunciar</b> ao trabalho, se praticável e permitido por lei; se não for, <b>abster-se</b>.</li></ul></li></ol>` },
+      <div class="ce-pa"><div><b>Solicitar</b> que a administração retire a limitação</div><div>Se ela recusar, <b>comunicar</b> aos responsáveis pela governança e buscar <b>procedimentos alternativos</b></div><div>Sem evidência, decidir pelo <b>efeito possível</b></div></div>
+      <div class="ce-cp"><div class="ce-am"><b>Não generalizado</b><b>Ressalva</b></div><div class="ce-vm"><b>Generalizado</b><b>Renunciar</b>, se praticável e permitido por lei. Se não for, <b>abster-se</b>.</div></div>`,
+      av: ['Antes de renunciar, é preciso <b>pedir</b> a retirada da limitação.', 'Limitação <b>não</b> leva a opinião <b>adversa</b>: falta evidência.', 'A renúncia depende de ser <b>praticável</b> e <b>permitida por lei</b>.'] },
     { t: '📌 Ênfase × outros assuntos', ini: 'são avisos no relatório. A ênfase aponta para algo que já está nas demonstrações. O de outros assuntos fala de algo que não está lá. Nenhum dos dois muda a opinião.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Ênfase</th><th>Outros assuntos</th></tr></thead><tbody>
-      <tr><td><b>O assunto está nas demonstrações?</b></td><td><b>Sim</b>, divulgado de forma apropriada</td><td><b>Não</b></td></tr>
-      <tr><td><b>Importa para</b></td><td>Entender as <b>demonstrações</b></td><td>Entender a <b>auditoria</b>, as responsabilidades do auditor ou o relatório</td></tr>
-      <tr><td><b>Modifica a opinião?</b></td><td colspan="2"><b>Não</b></td></tr></tbody></table></div>
-      <p><b>Exemplos de ênfase:</b> incerteza sobre litígio excepcional, evento subsequente significativo, grande catástrofe.</p>
-      <p>A ênfase <b>não substitui</b> uma opinião modificada.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Ênfase</th><th>Outros assuntos</th></tr></thead><tbody><tr><td><b>O assunto está nas demonstrações?</b></td><td><b>Sim</b>, divulgado de forma apropriada</td><td><b>Não</b></td></tr><tr><td><b>Importa para</b></td><td>Entender as <b>demonstrações</b></td><td>Entender a <b>auditoria</b>, as responsabilidades do auditor ou o relatório</td></tr><tr><td><b>Modifica a opinião?</b></td><td colspan="2"><b>Não</b></td></tr></tbody></table></div>
+      <p><b>Exemplos de ênfase:</b> incerteza sobre litígio excepcional, evento subsequente significativo, grande catástrofe.</p>`,
+      av: ['Nenhum dos dois <b>modifica</b> a opinião.', 'A ênfase <b>não substitui</b> uma opinião modificada.', 'O assunto <b>já está</b> nas demonstrações? Ênfase. Não está? Outros assuntos.'] },
     { t: '📄 Forma do relatório', ini: 'o relatório tem ordem certa: a opinião vem logo no começo, porque é o que o leitor mais quer saber.', h: `
-      <ul><li>É <b>por escrito</b> e tem título que indique ser do <b>auditor independente</b>.</li>
-      <li>A <b>primeira seção</b> é a <b>Opinião</b>.</li>
-      <li>Com opinião modificada, mudam os títulos: “Opinião com ressalva” e “<b>Base para</b> opinião com ressalva”, por exemplo.</li></ul>
-      <p><b>Frase da ressalva:</b></p>
-      <ul><li>por <b>distorção</b>: “exceto pelos <b>efeitos</b>…”;</li><li>por <b>falta de evidência</b>: “exceto pelos <b>possíveis efeitos</b>…”.</li></ul>
-      <p>Com opinião adversa ou abstenção, o relatório <b>não pode</b> trazer também opinião não modificada sobre um quadro ou item isolado, na mesma estrutura de relatório.</p>` }
+      <ul><li>É <b>por escrito</b> e tem título que indique ser do <b>auditor independente</b>.</li><li>A <b>primeira seção</b> é a <b>Opinião</b>.</li><li>Com opinião modificada, mudam os títulos: “Opinião com ressalva” e “<b>Base para</b> opinião com ressalva”, por exemplo.</li></ul>
+      <h4>Frase da ressalva</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Por distorção</b>“exceto pelos <b>efeitos</b>…”</div><div class="ce-az"><b>Por falta de evidência</b>“exceto pelos <b>possíveis efeitos</b>…”</div></div>`,
+      av: ['<b>Possíveis</b> indica falta de evidência.', 'A <b>Opinião</b> vem primeiro; a base vem depois.', 'Com opinião adversa ou abstenção, <b>não pode</b> haver opinião não modificada sobre um quadro ou item isolado, na mesma estrutura de relatório.'] }
   ],
   bizus: ['Modificada tem três: ressalva, adversa e abstenção.', 'Com prova e espalhado: ADVERSA. Sem prova e espalhado: ABSTENÇÃO.', 'Primeiro pede para retirar; renunciar é o fim da fila.', 'Ênfase Está nas demonstrações; Outros está fOra.', '“Possíveis” efeitos: faltou evidência.'],
   jogos: [

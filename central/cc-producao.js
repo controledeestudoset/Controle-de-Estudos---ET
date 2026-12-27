@@ -2,40 +2,33 @@
 centralAdd({
   id: 'cc-producao', revisado: '2026-12-26',
   fontes: 'Doutrina consagrada de custos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🏗️ Por ordem ou por processo', ini: 'um navio é feito por encomenda. Cimento sai sem parar, sempre igual. O jeito de juntar os custos muda.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Por ordem</th><th>Por processo</th></tr></thead><tbody>
-      <tr><td><b>Produto</b></td><td>Sob <b>encomenda</b> ou em lote próprio</td><td><b>Padronizado</b>, contínuo</td></tr>
-      <tr><td><b>Custo reunido por</b></td><td><b>Ordem</b></td><td><b>Período</b> e etapa</td></tr>
-      <tr><td><b>Encerra</b></td><td>Quando a ordem <b>termina</b></td><td>No <b>fim do período</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Navio, gráfica</td><td>Cimento, refinaria</td></tr></tbody></table></div>
-      <p>Ordem não terminada no fim do mês: o custo fica em <b>produtos em elaboração</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Por ordem</th><th>Por processo</th></tr></thead><tbody><tr><td><b>Produto</b></td><td>Sob <b>encomenda</b> ou em lote próprio</td><td><b>Padronizado</b>, contínuo</td></tr><tr><td><b>Custo reunido por</b></td><td><b>Ordem</b></td><td><b>Período</b> e etapa</td></tr><tr><td><b>Encerra</b></td><td>Quando a ordem <b>termina</b></td><td>No <b>fim do período</b></td></tr><tr><td><b>Exemplo</b></td><td>Navio, gráfica</td><td>Cimento, refinaria</td></tr></tbody></table></div>
+      <p>Ordem não terminada no fim do mês: o custo fica em <b>produtos em elaboração</b>.</p>`,
+      av: ['<b>Encomenda</b> pede ordem. Produto <b>padronizado</b> e contínuo pede processo.', 'Na ordem, a apuração termina quando a <b>ordem</b> acaba, e não no fim do mês.', 'No processo, reúne-se o custo por <b>período</b> e etapa.'] },
     { t: '🥧 Equivalente de produção', ini: 'duas meias pizzas valem uma inteira. Dois produtos pela metade equivalem, em custo, a um pronto.', h: `
-      <p><b>Equivalente</b> = unidades <b>×</b> percentual pronto.</p>
-      <p><b>Exemplo, sem estoque inicial:</b> 800 prontas e 200 com 50% feito. Custo: R$ 45.000.</p>
-      <ul><li>Equivalente: 800 + 200 × 50% = <b>900</b>.</li><li>Custo unitário: 45.000 ÷ 900 = <b>R$ 50</b>.</li><li>Prontas: 800 × 50 = <b>40.000</b>.</li><li>Em elaboração: 100 × 50 = <b>5.000</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>Equivalente</b>unidades <b>×</b> percentual pronto</div>
+      <h4>Exemplo: 800 prontas e 200 com 50% feito. Custo: R$ 45.000</h4>
+      <div class="ce-pa"><div>Equivalente: 800 + 200 × 50% = <b>900</b></div><div>Custo unitário: 45.000 ÷ 900 = <b>R$ 50</b></div><div>Prontas: 800 × 50 = <b>40.000</b></div><div>Em elaboração: 100 × 50 = <b>5.000</b></div></div>`,
+      av: ['Não divida por 1.000: as inacabadas valem só o <b>percentual</b> pronto.', 'As duas partes devem somar o custo <b>total</b>. Use para conferir.', 'Metade pronta não quer dizer metade das unidades prontas: são <b>equivalentes</b>.'] },
     { t: '🔄 Quando já havia estoque inicial', ini: 'parte do trabalho foi feita no mês passado. O PEPS separa esse trabalho; a média mistura tudo.', h: `
-      <p><b>Dados:</b> 100 iniciais com 40% feito. Entraram 500. Ficaram prontas 500. Restaram 100 com 50% feito.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Conta</th><th>Equivalente</th></tr></thead><tbody>
-      <tr><td><b>Média</b></td><td>500 + 50</td><td><b>550</b></td></tr>
-      <tr><td><b>PEPS</b></td><td>100 × 60% + 400 + 50</td><td><b>510</b></td></tr></tbody></table></div>
-      <ul><li><b>Média:</b> prontas + final. Divide o custo <b>inicial + do período</b>.</li>
-      <li><b>PEPS:</b> só o trabalho <b>do período</b>. Divide só o custo <b>do período</b>.</li></ul>
-      <p><b>Conferência:</b> 550 − 100 × 40% = 510.</p>` },
+      <h4>Exemplo: 100 iniciais com 40% feito; entraram 500; prontas 500; restaram 100 com 50%</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Conta</th><th>Equivalente</th></tr></thead><tbody><tr><td><b>Média</b></td><td>500 + 50</td><td><b>550</b></td></tr><tr><td><b>PEPS</b></td><td>100 × 60% + 400 + 50</td><td><b>510</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Média</b>Prontas + final. Divide o custo <b>inicial + do período</b>.</div><div class="ce-vd"><b>PEPS</b>Só o trabalho <b>do período</b>. Divide só o custo <b>do período</b>.</div></div>
+      <p><b>Conferência:</b> 550 − 100 × 40% = 510.</p>`,
+      av: ['No PEPS, do estoque inicial conta só o que <b>faltava</b>: 60%, e não 40%.', 'Não misture: equivalente do PEPS com custo inicial dá erro.', 'Média e PEPS só diferem se houver estoque <b>inicial</b> em elaboração.'] },
     { t: '🌳 Coproduto, subproduto e sucata', ini: 'da mesma tora saem tábuas, serragem e restos. O que é importante recebe custo; o resto, não.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Venda</th><th>Tratamento</th></tr></thead><tbody>
-      <tr><td><b>Coproduto</b></td><td>É produto <b>principal</b></td><td><b>Recebe</b> custo conjunto</td></tr>
-      <tr><td><b>Subproduto</b></td><td>Pouco relevante, mas <b>regular</b></td><td>Valor líquido de venda <b>reduz</b> o custo</td></tr>
-      <tr><td><b>Sucata</b></td><td><b>Incerta</b></td><td>Sem estoque; receita só <b>na venda</b></td></tr></tbody></table></div>
-      <p><b>Valor líquido</b> = preço de venda − despesas para vender.</p>
-      <p><b>Exemplo:</b> custo de 50.000 e subproduto de 1.200 líquidos. Custo dos principais: <b>48.800</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Coproduto</b>É produto <b>principal</b>. <b>Recebe</b> custo conjunto.</div><div class="ce-am"><b>Subproduto</b>Pouco relevante, mas de venda <b>regular</b>. O valor líquido de venda <b>reduz</b> o custo.</div><div class="ce-vm"><b>Sucata</b>Venda <b>incerta</b>. Sem estoque; receita só <b>na venda</b>.</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: custo de 50.000 e subproduto de 1.200 líquidos</b>Custo dos principais: <b>48.800</b></div>`,
+      av: ['<b>Subproduto</b> reduz o custo dos principais. Não recebe custo conjunto.', '<b>Sucata</b> não fica no estoque com valor.', 'Use o valor <b>líquido</b>: preço de venda − despesas para vender.'] },
     { t: '⚖️ Dividir o custo conjunto', ini: 'até certo ponto, tudo é um material só. O gasto feito até ali é de todos e precisa ser dividido.', h: `
       <p><b>Ponto de separação:</b> onde os produtos passam a ser identificados. O custo <b>até ali</b> é <b>conjunto</b>.</p>
-      <p><b>Exemplo:</b> custo conjunto de R$ 60.000. A: 400 kg a R$ 150. B: 600 kg a R$ 100.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>A</th><th>B</th></tr></thead><tbody>
-      <tr><td><b>Volume</b></td><td>40%: 24.000</td><td>60%: 36.000</td></tr>
-      <tr><td><b>Valor de mercado</b></td><td>50%: 30.000</td><td>50%: 30.000</td></tr></tbody></table></div>
-      <p><b>Vender já ou continuar processando?</b> Compare só a receita <b>a mais</b> com o custo <b>a mais</b>. O custo conjunto <b>já ocorreu</b> e não muda a decisão.</p>` }
+      <h4>Exemplo: custo conjunto de R$ 60.000. A: 400 kg a R$ 150. B: 600 kg a R$ 100</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>A</th><th>B</th></tr></thead><tbody><tr><td><b>Volume</b></td><td>40%: 24.000</td><td>60%: 36.000</td></tr><tr><td><b>Valor de mercado</b></td><td>50%: 30.000</td><td>50%: 30.000</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Vender já ou continuar processando?</b>Compare só a receita <b>a mais</b> com o custo <b>a mais</b>.</div>`,
+      av: ['O custo conjunto <b>já ocorreu</b> e não muda a decisão.', 'Pelo <b>volume</b>, divida pelos quilos. Pelo <b>valor de mercado</b>, divida pela venda.', 'O critério muda o custo de cada produto, mas <b>não</b> o total.'] }
   ],
   bizus: ['Encomenda é ordem; contínuo é processo.', 'Unidades vezes o percentual pronto.', 'PEPS conta só o trabalho do período.', 'Co recebe custo, sub reduz, sucata espera.', 'Custo conjunto não decide o futuro.'],
   jogos: [

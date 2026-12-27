@@ -4,47 +4,33 @@ const CC = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm'
 centralAdd({
   id: 'civil-contratos', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Código Civil, arts. 421 a 480, já com a Lei 13.874/2019',
+  novo: 1,
   resumo: [
     { t: '🤝 Princípios e contrato de adesão', ini: 'as pessoas são livres para contratar, mas com honestidade e sem prejudicar a sociedade. E, em regra, o que foi combinado vale.', h: `
-      <ul><li><b>Função social:</b> é o limite da liberdade contratual.</li>
-      <li><b>Boa-fé:</b> vale na <b>conclusão</b> e na <b>execução</b> do contrato.</li>
-      <li><b>Intervenção mínima:</b> a revisão do contrato é <b>excepcional</b>.</li>
-      <li><b>Paridade presumida:</b> contratos civis e empresariais se presumem equilibrados, até prova concreta em contrário.</li></ul>
-      <p><b>Contrato de adesão:</b></p>
-      <ul><li>cláusula ambígua ou contraditória: interpreta-se <b>a favor do aderente</b>;</li><li>renúncia <b>antecipada</b> a direito que resulta da natureza do negócio: <b>nula</b>.</li></ul>
-      <p><b>Proibido:</b> contratar sobre <b>herança de pessoa viva</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Função social</b>É o limite da liberdade contratual</div><div class="ce-az"><b>Boa-fé</b>Vale na <b>conclusão</b> e na <b>execução</b> do contrato</div><div class="ce-az"><b>Intervenção mínima</b>A revisão do contrato é <b>excepcional</b></div><div class="ce-az"><b>Paridade presumida</b>Contratos civis e empresariais se presumem equilibrados, até prova concreta em contrário</div></div>
+      <div class="ce-cx ce-am"><b>Contrato de adesão</b><ul><li>Cláusula ambígua ou contraditória: a <b>favor do aderente</b></li><li>Renúncia <b>antecipada</b> a direito que resulta da natureza do negócio: <b>nula</b></li></ul></div>`,
+      av: ['É proibido contratar sobre <b>herança de pessoa viva</b>.', 'A boa-fé vale também na <b>execução</b>, e não só na assinatura.', 'A paridade é <b>presumida</b>, mas admite prova em contrário.'] },
     { t: '✉️ Formação do contrato', ini: 'um propõe e o outro aceita. O detalhe é saber até quando a proposta prende quem a fez.', h: `
-      <p><b>A proposta obriga</b> quem propõe. Ela <b>deixa de obrigar</b> quando:</p>
-      <ul><li>a pessoa <b>presente</b> não aceita na hora, se não havia prazo. <b>Telefone conta como presente</b>;</li>
-      <li>passa o prazo dado sem que a resposta seja <b>expedida</b>;</li>
-      <li>a <b>retratação</b> chega antes da proposta ou junto com ela.</li></ul>
-      <p><b>Aceitação fora do prazo ou com mudanças</b> = <b>nova proposta</b>.</p>
-      <p><b>Entre ausentes:</b> em regra, o contrato se forma quando a aceitação é <b>expedida</b>.</p>
-      <p><b>Lugar do contrato:</b> onde foi <b>proposto</b>.</p>` },
+      <p><b>A proposta obriga</b> quem propõe.</p>
+      <h4>Ela deixa de obrigar quando</h4>
+      <ul><li>A pessoa <b>presente</b> não aceita na hora, se não havia prazo.</li><li>Passa o prazo dado sem que a resposta seja <b>expedida</b>.</li><li>A <b>retratação</b> chega antes da proposta ou junto com ela.</li></ul>
+      <div class="ce-cp"><div><b>Entre ausentes</b>Em regra, o contrato se forma quando a aceitação é <b>expedida</b></div><div><b>Lugar do contrato</b>Onde foi <b>proposto</b></div></div>`,
+      av: ['<b>Telefone</b> conta como pessoa <b>presente</b>.', 'Aceitação fora do prazo ou com mudanças é <b>nova proposta</b>.', 'O contrato se forma na <b>expedição</b>, e não no recebimento, em regra.'] },
     { t: '🔧 Vício redibitório', ini: 'é o defeito escondido que já existia quando você recebeu a coisa. Você pode devolver ou pedir desconto.', h: `
-      <p><b>Opções do comprador:</b> <b>devolver</b> a coisa ou pedir <b>abatimento</b> no preço.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Móvel</th><th>Imóvel</th></tr></thead><tbody>
-      <tr><td><b>Regra</b>, da entrega</td><td><b>30 dias</b></td><td><b>1 ano</b></td></tr>
-      <tr><td><b>Já tinha a posse</b>, da alienação</td><td>Metade</td><td>Metade</td></tr>
-      <tr><td>Defeito que <b>só aparece depois</b></td><td>Conta da ciência, até <b>180 dias</b></td><td>Conta da ciência, até <b>1 ano</b></td></tr></tbody></table></div>
-      <p><b>O vendedor sabia do defeito?</b></p>
-      <ul><li><b>Sabia:</b> devolve o que recebeu <b>com perdas e danos</b>.</li><li><b>Não sabia:</b> devolve o valor e as despesas do contrato.</li></ul>` },
+      <p>É o defeito oculto da coisa. <b>O comprador escolhe:</b> <b>devolver</b> a coisa ou pedir <b>abatimento</b> no preço.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Móvel</th><th>Imóvel</th></tr></thead><tbody><tr><td><b>Regra</b>, da entrega</td><td><b>30 dias</b></td><td><b>1 ano</b></td></tr><tr><td><b>Já tinha a posse</b>, da alienação</td><td>Metade</td><td>Metade</td></tr><tr><td>Defeito que <b>só aparece depois</b></td><td>Conta da ciência, até <b>180 dias</b></td><td>Conta da ciência, até <b>1 ano</b></td></tr></tbody></table></div>
+      <h4>O vendedor sabia do defeito?</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Sabia</b>Devolve o que recebeu <b>com perdas e danos</b></div><div><b>Não sabia</b>Devolve o valor e as despesas do contrato</div></div>`,
+      av: ['Quem <b>já tinha a posse</b> tem a <b>metade</b> do prazo, contada da alienação.', 'O vendedor responde <b>mesmo sem saber</b> do defeito. Só muda o quanto paga.', 'Móvel: <b>30 dias</b>. Imóvel: <b>1 ano</b>.'] },
     { t: '⚖️ Evicção', ini: 'você compra algo e depois perde a coisa porque ela era de outra pessoa. Quem vendeu responde por isso.', h: `
-      <ul><li>Vale nos contratos <b>onerosos</b>, <b>inclusive em hasta pública</b>.</li>
-      <li>Por cláusula <b>expressa</b>, as partes podem <b>reforçar, diminuir ou excluir</b> a garantia.</li>
-      <li><b>Mesmo excluída</b>, o comprador recebe o <b>preço</b> de volta se não soube do risco ou, informado, não o assumiu.</li>
-      <li>Quem <b>sabia</b> que a coisa era alheia ou litigiosa <b>não</b> pode reclamar.</li></ul>
-      <p><b>Em regra, o evicto recebe:</b> o preço, os frutos que teve de restituir, as despesas e os prejuízos diretos, as custas e os honorários.</p>
-      <p>O preço é o valor da coisa <b>na época em que se perdeu</b>.</p>` },
+      <p>É a perda da coisa para o verdadeiro dono, por causa anterior ao contrato.</p>
+      <ul><li>Por cláusula <b>expressa</b>, as partes podem <b>reforçar, diminuir ou excluir</b> a garantia.</li><li><b>Mesmo excluída</b>, o comprador recebe o <b>preço</b> de volta se não soube do risco ou, informado, não o assumiu.</li></ul>
+      <div class="ce-cx ce-az"><b>Em regra, o evicto recebe</b><ul><li>O preço</li><li>Os frutos que teve de restituir</li><li>As despesas e os prejuízos diretos</li><li>As custas e os honorários</li></ul></div>`,
+      av: ['Vale nos contratos <b>onerosos</b>, <b>inclusive em hasta pública</b>.', 'Quem <b>sabia</b> que a coisa era alheia ou litigiosa <b>não</b> pode reclamar.', 'O preço é o valor da coisa <b>na época em que se perdeu</b>.'] },
     { t: '🔚 Fim do contrato', ini: 'o contrato pode acabar por acordo, pela vontade de um só, por descumprimento ou porque ficou pesado demais por algo imprevisível.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Distrato</b></td><td>Acordo dos dois, pela <b>mesma forma exigida</b> para o contrato</td></tr>
-      <tr><td><b>Resilição unilateral</b></td><td>Um só encerra, por <b>denúncia notificada</b>, se a lei permitir</td></tr>
-      <tr><td><b>Resolução</b></td><td>Houve <b>descumprimento</b>. Cabem perdas e danos</td></tr>
-      <tr><td><b>Onerosidade excessiva</b></td><td>Fato <b>extraordinário e imprevisível</b>, em contrato que dura no tempo</td></tr></tbody></table></div>
-      <ul><li><b>Cláusula resolutiva:</b> a expressa opera sozinha. A <b>tácita</b> depende de <b>interpelação judicial</b>.</li>
-      <li><b>Exceção do contrato não cumprido:</b> quem não cumpriu a sua parte não pode exigir a do outro.</li>
-      <li>Na onerosidade, a outra parte precisa ter <b>extrema vantagem</b>, e o réu pode evitar a resolução oferecendo <b>ajuste</b>.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>O que é</th></tr></thead><tbody><tr><td><b>Distrato</b></td><td>Acordo dos dois, pela <b>mesma forma exigida</b> para o contrato</td></tr><tr><td><b>Resilição unilateral</b></td><td>Um só encerra, por <b>denúncia notificada</b>, se a lei permitir</td></tr><tr><td><b>Resolução</b></td><td>Houve <b>descumprimento</b>. Cabem perdas e danos</td></tr><tr><td><b>Onerosidade excessiva</b></td><td>Fato <b>extraordinário e imprevisível</b>, em contrato que dura no tempo</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Cláusula resolutiva</b>A expressa opera <b>sozinha</b>. A tácita depende de <b>interpelação judicial</b>.</div><div><b>Exceção do contrato não cumprido</b>Quem não cumpriu a sua parte <b>não pode exigir</b> a do outro</div></div>`,
+      av: ['<b>Resilição</b> é vontade. <b>Resolução</b> é descumprimento.', 'Onerosidade: a outra parte precisa ter <b>extrema vantagem</b>, e o fato, ser <b>imprevisível</b>.', 'Na onerosidade, o réu pode evitar a resolução oferecendo <b>ajuste</b>.'] }
   ],
   bizus: ['Adesão com dúvida? Ganha quem aderiu.', 'Mudou a proposta, virou proposta nova.', 'Móvel, 30 dias; imóvel, 1 ano.', 'Excluir a evicção não apaga, sozinho, o preço.', 'Expressa opera sozinha; tácita passa pelo juiz.'],
   jogos: [

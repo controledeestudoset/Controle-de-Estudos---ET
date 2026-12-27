@@ -4,38 +4,32 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm', D = 'https://w
 centralAdd({
   id: 'afo-restos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 4.320/1964, arts. 36, 37, 68 e 69; Decreto 93.872/1986, arts. 22, 45 e 67 a 69; e LRF, art. 42, conferidos no Planalto; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🧾 Restos a pagar', ini: 'o ano acabou, e uma conta já empenhada ficou sem pagamento. Ela passa para o ano seguinte com esse nome.', h: `
-      <p><b>O que são:</b> despesas <b>empenhadas e não pagas</b> até 31 de dezembro.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Já foi liquidada?</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>Processados</b></td><td><b>Sim</b>; falta só pagar</td><td>Liquidado − pago</td></tr>
-      <tr><td><b>Não processados</b></td><td><b>Não</b>; falta conferir a entrega</td><td>Empenhado − liquidado</td></tr></tbody></table></div>
-      <p><b>Não processado também passa pela liquidação</b> antes de ser pago.</p>` },
+      <p>São as despesas <b>empenhadas e não pagas</b> até 31 de dezembro.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Processados</b><small>Liquidado − pago</small><b>Já liquidada</b>: falta só pagar</div><div class="ce-am"><b>Não processados</b><small>Empenhado − liquidado</small><b>Não liquidada</b>: falta conferir a entrega</div></div>`,
+      av: ['<b>Processado</b> é o já <b>liquidado</b>, e não o já pago.', 'O não processado também passa pela <b>liquidação</b> antes de ser pago.', 'Sem <b>empenho</b> no ano, não há resto a pagar.'] },
     { t: '📅 Inscrição, prazo e fim de mandato', ini: 'inscrever é registrar a conta para o ano seguinte. Há regras para isso.', h: `
-      <p><b>Registro:</b> é feito por <b>exercício</b> e por <b>credor</b>.</p>
-      <p><b>Na União, os não processados:</b></p>
-      <ul><li>dependem da <b>indicação do ordenador de despesas</b>;</li><li>sem liquidação, são <b>bloqueados</b> em <b>30 de junho do 2º ano seguinte</b>, com exceções, como as do Ministério da Saúde.</li></ul>
-      <p><b>Fim de mandato (LRF):</b> nos <b>últimos 2 quadrimestres</b>, ou seja, 8 meses, o titular não pode assumir despesa que:</p>
-      <ul><li>não consiga pagar toda no mandato; ou</li><li>deixe parcela para o ano seguinte <b>sem dinheiro em caixa</b>.</li></ul>` },
+      <p><b>Registro:</b> por <b>exercício</b> e por <b>credor</b>.</p>
+      <div class="ce-cp"><div class="ce-am"><b>Na União, os não processados</b><ul><li>Dependem da <b>indicação do ordenador de despesas</b></li><li>Sem liquidação, são <b>bloqueados</b> em <b>30 de junho do 2º ano seguinte</b>, com exceções, como as do Ministério da Saúde</li></ul></div><div class="ce-vm"><b>Fim de mandato (LRF)</b>Nos <b>últimos 2 quadrimestres</b>, o titular não pode assumir despesa que não consiga pagar toda no mandato ou que deixe parcela <b>sem dinheiro em caixa</b></div></div>`,
+      av: ['São <b>2 quadrimestres</b>, ou seja, <b>8 meses</b>.', 'Deixar parcela para o ano seguinte é possível, <b>se houver dinheiro em caixa</b>.', 'O bloqueio é no <b>2º ano seguinte</b>, e não no primeiro.'] },
     { t: '⏪ Despesas de exercícios anteriores (DEA)', ini: 'às vezes, uma dívida de um ano já encerrado só é paga agora, com dinheiro do orçamento atual.', h: `
-      <p><b>São três casos:</b></p>
-      <ul><li><b>Não processada na época:</b> havia crédito com saldo, o empenho foi anulado, mas o credor cumpriu sua parte.</li><li><b>Resto a pagar cancelado:</b> o direito do credor <b>ainda vale</b>.</li><li><b>Reconhecida depois:</b> a lei criou a obrigação, mas o direito só foi reconhecido após o fim do ano.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Restos a pagar</th><th>DEA</th></tr></thead><tbody>
-      <tr><td><b>Empenho</b></td><td>Do ano <b>anterior</b></td><td>Do ano <b>atual</b></td></tr>
-      <tr><td><b>Orçamento usado</b></td><td>O anterior</td><td>O <b>atual</b></td></tr></tbody></table></div>
-      <p><b>Quem reconhece a dívida:</b> a autoridade competente para <b>empenhar</b>.</p>` },
+      <h4>São três casos</h4>
+      <div class="ce-cp"><div><b>Não processada na época</b>Havia crédito com saldo, o empenho foi anulado, mas o credor cumpriu sua parte</div><div><b>Resto a pagar cancelado</b>O direito do credor <b>ainda vale</b></div><div><b>Reconhecida depois</b>A lei criou a obrigação, mas o direito só foi reconhecido após o fim do ano</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Restos a pagar</th><th>DEA</th></tr></thead><tbody><tr><td><b>Empenho</b></td><td>Do ano <b>anterior</b></td><td>Do ano <b>atual</b></td></tr><tr><td><b>Orçamento usado</b></td><td>O anterior</td><td>O <b>atual</b></td></tr></tbody></table></div>`,
+      av: ['<b>DEA</b> usa o orçamento <b>atual</b>. <b>Restos a pagar</b>, o anterior.', 'Resto a pagar cancelado com direito vigente vira <b>DEA</b>.', 'Quem reconhece a dívida é a autoridade competente para <b>empenhar</b>.'] },
     { t: '💳 Suprimento de fundos', ini: 'há gastos que não podem esperar o caminho normal. Nesse caso, um servidor recebe o dinheiro antes e presta contas depois.', h: `
-      <p><b>Outro nome:</b> regime de <b>adiantamento</b>.</p>
-      <p><b>Três casos, na União:</b></p>
-      <ul><li>despesa <b>eventual</b> que exige <b>pronto pagamento</b>, inclusive em viagem;</li><li>despesa <b>sigilosa</b>;</li><li>despesa de <b>pequeno vulto</b>.</li></ul>
-      <p><b>Precisa de empenho antes?</b> <b>Sim</b>, sempre.</p>
-      <p><b>Como se gasta:</b> pelo Cartão de Pagamento do Governo Federal. O <b>saque</b> é proibido, salvo exceções.</p>` },
+      <p>Também se chama regime de <b>adiantamento</b>.</p>
+      <h4>Três casos, na União</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Eventual</b>Exige <b>pronto pagamento</b>, inclusive em viagem</div><div><b>Sigilosa</b>Despesa de caráter <b>sigiloso</b></div><div><b>Pequeno vulto</b>Despesa de <b>baixo valor</b></div></div>
+      <p><b>Como se gasta:</b> pelo Cartão de Pagamento do Governo Federal.</p>`,
+      av: ['Precisa de <b>empenho antes</b>, sempre.', 'O <b>saque</b> é proibido, salvo exceções.', 'Adiantamento não serve para qualquer despesa: só para os casos <b>definidos</b>.'] },
     { t: '🚫 Quem não recebe e a volta do dinheiro', ini: 'quem recebe dinheiro público precisa mostrar como gastou. Alguns servidores não podem receber.', h: `
-      <p><b>Não recebe suprimento:</b></p>
-      <ul><li>quem já responde por <b>dois</b> suprimentos;</li><li>quem <b>não prestou contas</b> no prazo;</li><li>servidor <b>em alcance</b>, isto é, com contas não prestadas ou irregulares;</li><li>quem <b>guarda ou usa</b> o material a comprar, salvo se não houver outro servidor.</li></ul>
-      <p><b>Sobrou dinheiro?</b> A devolução é:</p>
-      <ul><li><b>no mesmo ano:</b> anulação de despesa;</li><li><b>depois do ano:</b> receita orçamentária.</li></ul>
-      <p><b>Não prestou contas?</b> Abre-se a <b>tomada de contas</b>.</p>` }
+      <div class="ce-cx ce-vm"><b>Não recebe suprimento</b><ul><li>Quem já responde por <b>dois</b> suprimentos</li><li>Quem <b>não prestou contas</b> no prazo</li><li>Servidor <b>em alcance</b>, isto é, com contas não prestadas ou irregulares</li><li>Quem <b>guarda ou usa</b> o material a comprar, salvo se não houver outro servidor</li></ul></div>
+      <h4>Sobrou dinheiro</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Devolveu no mesmo ano</b><b>Anulação de despesa</b></div><div class="ce-vd"><b>Devolveu depois do ano</b><b>Receita orçamentária</b></div></div>`,
+      av: ['Quem responde por <b>um</b> suprimento ainda pode receber outro. Por <b>dois</b>, não.', 'Devolução no <b>ano seguinte</b> é receita, e não anulação.', 'Não prestou contas? Abre-se a <b>tomada de contas</b>.'] }
   ],
   bizus: ['Processado passou pela liquidação.', 'Fim de mandato: sem caixa, sem dívida.', 'DEA: conta velha, empenho novo.', 'Adiantou? Já estava empenhado.', 'Dois suprimentos abertos, nada de terceiro.'],
   jogos: [

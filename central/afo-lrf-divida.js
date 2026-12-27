@@ -4,44 +4,33 @@ const R = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm';
 centralAdd({
   id: 'afo-lrf-divida', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'LRF (LC 101/2000), arts. 29 a 31, 35 a 38, 40, 44, 48, 48-A, 52, 54, 55 e 63, conferidos no Planalto, com as mudanças posteriores; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🏦 Que dívida é essa', ini: 'o governo também pega empréstimo. A lei dá nome a cada tipo de dívida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Consolidada</b> ou fundada</td><td>Obrigações para pagar em <b>mais de 12 meses</b></td></tr>
-      <tr><td><b>Mobiliária</b></td><td>Dívida em <b>títulos</b></td></tr>
-      <tr><td><b>Operação de crédito</b></td><td>Empréstimo, compra financiada e semelhantes</td></tr></tbody></table></div>
-      <p><b>Também entram na consolidada:</b></p>
-      <ul><li>operação <b>abaixo de 12 meses</b> cuja receita esteve no orçamento;</li><li><b>precatório não pago</b> no ano em que foi incluído no orçamento, para fins de limite.</li></ul>
-      <p><b>Confessar uma dívida</b> equivale a operação de crédito.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Consolidada ou fundada</b>Obrigações para pagar em <b>mais de 12 meses</b></div><div class="ce-vd"><b>Mobiliária</b>Dívida em <b>títulos</b></div><div class="ce-am"><b>Operação de crédito</b>Empréstimo, compra financiada e semelhantes</div></div>
+      <h4>Também entram na consolidada</h4>
+      <ul><li>Operação <b>abaixo de 12 meses</b> cuja receita esteve no orçamento.</li><li><b>Precatório não pago</b> no ano em que foi incluído no orçamento, para fins de limite.</li></ul>`,
+      av: ['<b>Confessar uma dívida</b> equivale a operação de crédito.', 'Prazo abaixo de 12 meses <b>pode</b> entrar na consolidada, se a receita esteve no orçamento.', '<b>Mobiliária</b> é dívida em títulos, e não a de bens móveis.'] },
     { t: '📉 Limite e volta ao limite', ini: 'a dívida também tem teto. Quem passa dele precisa reduzir aos poucos.', h: `
-      <p><b>Limite da dívida consolidada:</b> é fixado pelo <b>Senado Federal</b>, em percentual da <b>RCL</b>.</p>
-      <p><b>Verificação:</b> ao fim de cada <b>quadrimestre</b>.</p>
-      <p><b>Passou do limite?</b> Há <b>3 quadrimestres</b> para voltar, com redução de pelo menos <b>25%</b> do excesso no primeiro.</p>
-      <p><b>Enquanto houver excesso, o ente:</b></p>
-      <ul><li>não faz operação de crédito, salvo para pagar dívida mobiliária;</li><li>deve obter resultado primário e <b>limitar empenhos</b>.</li></ul>
-      <p><b>Venceu o prazo?</b> Também não recebe <b>transferência voluntária</b>.</p>` },
+      <p><b>Quem fixa o limite:</b> o <b>Senado Federal</b>, em percentual da <b>RCL</b>. <b>Verificação:</b> ao fim de cada <b>quadrimestre</b>.</p>
+      <div class="ce-fx"><div class="ce-vm"><b>Passou do limite</b></div><div class="ce-am"><b>1º quadrimestre</b><span>Reduz pelo menos <b>25%</b> do excesso</span></div><div class="ce-vd"><b>3º quadrimestre</b><span>De volta ao limite</span></div></div>
+      <h4>Enquanto houver excesso, o ente</h4>
+      <ul><li>Não faz operação de crédito, <b>salvo</b> para pagar dívida mobiliária.</li><li>Deve obter resultado primário e <b>limitar empenhos</b>.</li></ul>`,
+      av: ['Dívida: <b>3 quadrimestres</b> e 25% no primeiro. Pessoal: 2 quadrimestres e 1/3.', 'Venceu o prazo? Também não recebe <b>transferência voluntária</b>.', 'Quem fixa o limite é o <b>Senado</b>, e não o Congresso.'] },
     { t: '🚷 Operações proibidas e ARO', ini: 'alguns empréstimos são proibidos. Outros só podem ser feitos em certo período do ano.', h: `
-      <p><b>É proibido:</b></p>
-      <ul><li>um ente emprestar a <b>outro ente</b>, com exceções para bancos estatais;</li><li>o banco estatal emprestar ao <b>ente que o controla</b>.</li></ul>
+      <div class="ce-cx ce-vm"><b>É proibido</b><ul><li>Um ente emprestar a <b>outro ente</b>, com exceções para bancos estatais</li><li>O banco estatal emprestar ao <b>ente que o controla</b></li></ul></div>
       <p><b>Antecipação de receita (ARO):</b> empréstimo para cobrir <b>falta de caixa</b> no ano.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Regra da ARO</th><th>Data ou limite</th></tr></thead><tbody>
-      <tr><td>Pode começar</td><td>No <b>10º dia</b> do ano</td></tr>
-      <tr><td>Deve ser paga</td><td>Até <b>10 de dezembro</b></td></tr>
-      <tr><td>Outra ARO</td><td>Só depois de pagar a anterior</td></tr>
-      <tr><td>Último ano de mandato</td><td><b>Proibida</b></td></tr></tbody></table></div>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Regra da ARO</th><th>Data ou limite</th></tr></thead><tbody><tr><td>Pode começar</td><td>No <b>10º dia</b> do ano</td></tr><tr><td>Deve ser paga</td><td>Até <b>10 de dezembro</b></td></tr><tr><td>Outra ARO</td><td>Só depois de pagar a anterior</td></tr><tr><td>Último ano de mandato</td><td><b>Proibida</b></td></tr></tbody></table></div>`,
+      av: ['ARO é <b>proibida</b> no último ano de mandato.', 'Deve ser paga até <b>10 de dezembro</b>, e não 31.', 'Outra ARO, só depois de <b>pagar a anterior</b>.'] },
     { t: '🤝 Garantia e venda de bens', ini: 'um ente pode prometer pagar a dívida de outro, se ele não pagar. Para isso, pede uma proteção.', h: `
-      <p><b>Garantia:</b> é essa promessa. <b>Contragarantia:</b> é a proteção de quem a deu.</p>
-      <ul><li>A contragarantia tem valor <b>igual ou maior</b> que o da garantia.</li><li>Ela <b>não é exigida</b> de órgão do próprio ente.</li><li>A garantia acima do limite do Senado é <b>nula</b>.</li></ul>
-      <p><b>Alguém pagou a dívida no lugar do devedor?</b> O devedor fica <b>sem novos créditos</b> até quitar.</p>
-      <p><b>Vendeu bens públicos?</b> O dinheiro não paga despesa corrente, <b>salvo</b> se a lei o destinar à <b>previdência</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Garantia</b>A <b>promessa</b> de pagar a dívida de outro</div><div class="ce-am"><b>Contragarantia</b>A <b>proteção</b> de quem deu a garantia, com valor <b>igual ou maior</b></div></div>
+      <div class="ce-cx ce-vm"><b>Alguém pagou no lugar do devedor?</b>O devedor fica <b>sem novos créditos</b> até quitar.</div>`,
+      av: ['A contragarantia <b>não é exigida</b> de órgão do próprio ente.', 'Garantia acima do limite do Senado é <b>nula</b>.', 'Dinheiro da <b>venda de bens</b> não paga despesa corrente, <b>salvo</b> se a lei o destinar à <b>previdência</b>.'] },
     { t: '📰 Transparência e relatórios', ini: 'as contas públicas precisam ser mostradas a todos, e com prazo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>RREO</th><th>RGF</th></tr></thead><tbody>
-      <tr><td><b>Nome</b></td><td>Resumido da <b>Execução</b> Orçamentária</td><td>de <b>Gestão Fiscal</b></td></tr>
-      <tr><td><b>Período</b></td><td><b>Bimestre</b></td><td><b>Quadrimestre</b></td></tr>
-      <tr><td><b>Mostra</b></td><td>Receitas e despesas realizadas</td><td>Cumprimento dos <b>limites</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>RREO</th><th>RGF</th></tr></thead><tbody><tr><td><b>Nome</b></td><td>Resumido da <b>Execução</b> Orçamentária</td><td>de <b>Gestão Fiscal</b></td></tr><tr><td><b>Período</b></td><td><b>Bimestre</b></td><td><b>Quadrimestre</b></td></tr><tr><td><b>Mostra</b></td><td>Receitas e despesas realizadas</td><td>Cumprimento dos <b>limites</b></td></tr></tbody></table></div>
       <p><b>Prazo dos dois:</b> até <b>30 dias</b> após o fim do período.</p>
-      <p><b>Município com menos de 50 mil habitantes:</b> pode divulgar o RGF por <b>semestre</b>.</p>
-      <p><b>Também se exige:</b> dados da execução <b>em tempo real</b>, na internet, e audiências públicas.</p>` }
+      <p><b>Também se exige:</b> dados da execução <b>em tempo real</b>, na internet, e audiências públicas.</p>`,
+      av: ['<b>RREO</b> é bimestral. <b>RGF</b> é quadrimestral.', 'Limites aparecem no <b>RGF</b>.', 'Município com menos de <b>50 mil habitantes</b> pode divulgar o RGF por <b>semestre</b>.'] }
   ],
   bizus: ['Mais de doze meses: consolidada.', 'Dívida: três quadrimestres e 25%.', 'ARO: do dia 10 ao 10 de dezembro.', 'Garantia pede contragarantia.', 'RREO no bimestre; RGF no quadrimestre.'],
   jogos: [

@@ -2,55 +2,35 @@
 centralAdd({
   id: 'cg-analise', revisado: '2026-12-27',
   fontes: 'Fórmulas usuais de análise das demonstrações contábeis, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📏 Vertical e horizontal', ini: 'uma olha o peso de cada conta; a outra, a mudança no tempo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Análise</th><th>Pergunta</th><th>Base</th></tr></thead><tbody>
-      <tr><td><b>Vertical</b></td><td>Quanto <b>pesa</b>?</td><td>Ativo total ou receita líquida</td></tr>
-      <tr><td><b>Hori&shy;zontal</b></td><td>Quanto <b>mudou</b>?</td><td>Um ano anterior</td></tr></tbody></table></div>
-      <p><b>Na horizontal, há duas bases:</b></p>
-      <ul><li><b>fixa</b>: compara sempre com o <b>primeiro</b> ano;</li><li><b>móvel</b>: compara com o ano <b>logo antes</b>.</li></ul>
-      <p><b>Exemplo:</b> vendas de 100, 150 e 180. No terceiro ano, o índice é 180 na base fixa e <b>120</b> na móvel.</p>
-      <p><b>Índice não é crescimento.</b> Índice 120 quer dizer alta de <b>20%</b>. Índice 90, queda de <b>10%</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Vertical</b><small>base: ativo total ou receita líquida</small>Quanto <b>pesa</b>?</div><div class="ce-vd"><b>Horizontal</b><small>base: um ano anterior</small>Quanto <b>mudou</b>?</div></div>
+      <h4>Horizontal: vendas de 100, 150 e 180</h4>
+      <div class="ce-cp"><div><b>Base fixa</b>Compara com o <b>primeiro</b> ano. Índice do terceiro ano: <b>180</b>.</div><div><b>Base móvel</b>Compara com o ano <b>logo antes</b>. Índice do terceiro ano: <b>120</b>.</div></div>`,
+      av: ['<b>Índice não é crescimento.</b> Índice 120 é alta de <b>20%</b>. Índice 90 é queda de <b>10%</b>.', 'Veja se a base é <b>fixa</b> ou <b>móvel</b>: o índice muda.', 'Na vertical da DRE, a base é a receita <b>líquida</b>.'] },
     { t: '💧 Consegue pagar?', ini: 'os índices de liquidez comparam o que a empresa tem com o que deve.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Liquidez</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>Imediata</b></td><td><b>Dispo&shy;nível</b> ÷ PC</td></tr>
-      <tr><td><b>Seca</b></td><td>(AC − <b>estoques</b>) ÷ PC</td></tr>
-      <tr><td><b>Corrente</b></td><td><b>AC</b> ÷ PC</td></tr>
-      <tr><td><b>Geral</b></td><td>(AC + <b>longo prazo</b>) ÷ (PC + PNC)</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Liquidez</th><th>Conta</th></tr></thead><tbody><tr><td><b>Imediata</b></td><td><b>Dispo&shy;nível</b> ÷ PC</td></tr><tr><td><b>Seca</b></td><td>(AC − <b>estoques</b>) ÷ PC</td></tr><tr><td><b>Corrente</b></td><td><b>AC</b> ÷ PC</td></tr><tr><td><b>Geral</b></td><td>(AC + <b>longo prazo</b>) ÷ (PC + PNC)</td></tr></tbody></table></div>
       <p><b>Siglas:</b> AC é ativo circulante; PC, passivo circulante; PNC, passivo não circulante.</p>
-      <p><b>Corrente de 1,50:</b> há R$ 1,50 no curto prazo para cada R$ 1,00 de dívida de curto prazo.</p>
-      <p><b>Pagou fornecedor com caixa?</b> AC e PC caem igual. Se a corrente era <b>maior que 1</b>, ela <b>sobe</b>. Se era menor, <b>desce</b>.</p>
-      <p><b>Muito alta nem sempre é bom:</b> pode haver dinheiro parado ou estoque demais.</p>` },
+      <div class="ce-cx ce-az"><b>Corrente de 1,50</b>Há R$ 1,50 no curto prazo para cada R$ 1,00 de dívida de curto prazo.</div>`,
+      av: ['A <b>seca</b> tira os <b>estoques</b>. A imediata usa só o disponível.', 'Pagou fornecedor com caixa? Se a corrente era <b>maior que 1</b>, ela <b>sobe</b>. Se era menor, <b>desce</b>.', 'Liquidez muito alta nem sempre é boa: pode haver dinheiro parado ou estoque demais.'] },
     { t: '⚖️ Quem financia a empresa', ini: 'aqui se compara o dinheiro dos outros com o dinheiro dos sócios.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Índice</th><th>Conta</th></tr></thead><tbody>
-      <tr><td>Endivida&shy;mento <b>geral</b></td><td>Dívidas ÷ <b>ativo</b></td></tr>
-      <tr><td><b>Grau</b> de endivida&shy;mento</td><td>Dívidas ÷ <b>PL</b></td></tr>
-      <tr><td><b>Compo&shy;sição</b></td><td><b>PC</b> ÷ dívidas</td></tr>
-      <tr><td><b>Imobili&shy;zação</b> do PL</td><td>Ativo fixo ÷ <b>PL</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Índice</th><th>Conta</th></tr></thead><tbody><tr><td>Endivida&shy;mento <b>geral</b></td><td>Dívidas ÷ <b>ativo</b></td></tr><tr><td><b>Grau</b> de endivida&shy;mento</td><td>Dívidas ÷ <b>PL</b></td></tr><tr><td><b>Compo&shy;sição</b></td><td><b>PC</b> ÷ dívidas</td></tr><tr><td><b>Imobili&shy;zação</b> do PL</td><td>Ativo fixo ÷ <b>PL</b></td></tr></tbody></table></div>
       <p><b>Dívidas</b> são PC + PNC. <b>Ativo fixo</b> costuma ser investimentos + imobilizado + intangível.</p>
-      <p><b>Exemplo:</b> PC 100, PNC 300 e PL 600.</p>
-      <ul><li>Geral: 400 ÷ 1.000 = <b>40%</b>.</li><li>Grau: 400 ÷ 600 = <b>66,7%</b>.</li><li>Composição: 100 ÷ 400 = <b>25%</b>.</li></ul>
-      <p><b>Composição alta</b> é aperto: muita dívida vence <b>logo</b>.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: PC 100, PNC 300 e PL 600</b><ul><li>Geral: 400 ÷ 1.000 = <b>40%</b></li><li>Grau: 400 ÷ 600 = <b>66,7%</b></li><li>Composição: 100 ÷ 400 = <b>25%</b></li></ul></div>`,
+      av: ['O <b>geral</b> divide pelo ativo. O <b>grau</b> divide pelo PL.', '<b>Composição alta</b> é aperto: muita dívida vence <b>logo</b>.', 'Some o passivo circulante <b>e</b> o não circulante para achar as dívidas.'] },
     { t: '💰 Vale a pena?', ini: 'os índices de retorno comparam o lucro com o que foi usado para obtê-lo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Índice</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>Margem</b></td><td>Lucro ÷ <b>vendas</b></td></tr>
-      <tr><td><b>Giro</b></td><td>Vendas ÷ <b>ativo</b></td></tr>
-      <tr><td><b>Retorno do ativo</b></td><td>Lucro ÷ <b>ativo</b></td></tr>
-      <tr><td><b>Retorno do PL</b></td><td>Lucro ÷ <b>PL</b></td></tr></tbody></table></div>
-      <p><b>Dica de conta:</b> margem × giro = retorno do <b>ativo</b>.</p>
-      <p><b>Exemplo:</b> margem de 4% e giro de 2,5. Retorno do ativo: <b>10%</b>.</p>
-      <p><b>Dívida ajuda?</b> Se o ativo rende <b>mais</b> do que a dívida custa, o retorno dos sócios <b>sobe</b>. Se rende menos, <b>cai</b>.</p>
-      <p><b>EBITDA:</b> lucro antes de <b>juros</b>, <b>impostos</b> sobre o lucro, <b>depreciação</b> e amortização. <b>Não é</b> o caixa da empresa.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Índice</th><th>Conta</th></tr></thead><tbody><tr><td><b>Margem</b></td><td>Lucro ÷ <b>vendas</b></td></tr><tr><td><b>Giro</b></td><td>Vendas ÷ <b>ativo</b></td></tr><tr><td><b>Retorno do ativo</b></td><td>Lucro ÷ <b>ativo</b></td></tr><tr><td><b>Retorno do PL</b></td><td>Lucro ÷ <b>PL</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Atalho: margem × giro = retorno do ativo</b>Margem de 4% e giro de 2,5: retorno de <b>10%</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>O ativo rende mais que a dívida custa</b>O retorno dos sócios <b>sobe</b>.</div><div class="ce-vm"><b>Rende menos</b>O retorno dos sócios <b>cai</b>.</div></div>`,
+      av: ['<b>EBITDA</b> não é o caixa da empresa. É o lucro antes de <b>juros</b>, <b>impostos</b> sobre o lucro, <b>depreciação</b> e amortização.', 'Retorno do <b>ativo</b> e retorno do <b>PL</b> têm divisores diferentes.', 'Dívida nem sempre é ruim: depende do <b>custo</b> dela.'] },
     { t: '🔄 Quanto tempo o dinheiro fica fora', ini: 'conte os dias entre comprar, vender, receber e pagar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo médio</th><th>Conta × 360</th></tr></thead><tbody>
-      <tr><td><b>Estoque</b></td><td>Estoque ÷ <b>custo das vendas</b></td></tr>
-      <tr><td><b>Recebi&shy;mento</b></td><td>Clientes ÷ <b>vendas</b></td></tr>
-      <tr><td><b>Paga&shy;mento</b></td><td>Fornece&shy;dores ÷ <b>compras</b></td></tr></tbody></table></div>
-      <p><b>Ciclo operacional:</b> estoque + recebimento.</p>
-      <p><b>Ciclo financeiro:</b> ciclo operacional <b>−</b> pagamento. São os dias que a empresa precisa <b>financiar</b>.</p>
-      <p><b>Exemplo:</b> estoque de 40 dias, recebimento de 30 e pagamento de 25. Operacional: <b>70</b>. Financeiro: <b>45</b>.</p>
-      <p><b>Giro do estoque:</b> 360 ÷ prazo. Com 40 dias, o estoque gira <b>9</b> vezes no ano.</p>
-      <p><b>Capital circulante líquido:</b> AC <b>−</b> PC. É a folga de curto prazo.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo médio</th><th>Conta × 360</th></tr></thead><tbody><tr><td><b>Estoque</b></td><td>Estoque ÷ <b>custo das vendas</b></td></tr><tr><td><b>Recebi&shy;mento</b></td><td>Clientes ÷ <b>vendas</b></td></tr><tr><td><b>Paga&shy;mento</b></td><td>Fornece&shy;dores ÷ <b>compras</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Ciclo operacional</b>estoque + recebimento</div>
+      <div class="ce-cx ce-az"><b>Ciclo financeiro</b>ciclo operacional <b>−</b> pagamento. São os dias que a empresa precisa <b>financiar</b>.</div>
+      <h4>Exemplo: estoque de 40 dias, recebimento de 30 e pagamento de 25</h4>
+      <div class="ce-fx"><div class="ce-am"><b>Operacional</b><span>40 + 30 = <b>70</b></span></div><div class="ce-az"><b>Financeiro</b><span>70 − 25 = <b>45</b></span></div></div>`,
+      av: ['Cada prazo tem seu divisor: <b>custo das vendas</b>, <b>vendas</b> e <b>compras</b>.', 'O pagamento é <b>subtraído</b>: prazo maior com fornecedor ajuda.', '<b>Giro</b> é o inverso do prazo: 360 ÷ 40 dias = <b>9</b> vezes. <b>Capital circulante líquido</b> é AC <b>−</b> PC.'] }
   ],
   bizus: ['Vertical pesa; horizontal compara anos.', 'Seca é sem estoque.', 'Composição: quanto da dívida vence logo.', 'Margem vezes giro dá o retorno do ativo.', 'Financeiro é o operacional menos o prazo do fornecedor.'],
   jogos: [

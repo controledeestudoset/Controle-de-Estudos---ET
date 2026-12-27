@@ -4,55 +4,41 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
 centralAdd({
   id: 'adm-intervencao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 5º, 182, 184, 185 e 243; Decreto-Lei 3.365/1941; Lei 4.132/1962; e Decreto-Lei 25/1937, conferidos no Planalto; servidão, limitação, ocupação e retrocessão em resumo nosso, conferidos em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏠 Restringir × tomar a propriedade', ini: 'o Estado pode limitar o uso de um imóvel ou até ficar com ele. Tudo depende do interesse público.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Restritiva</th><th>Supressiva</th></tr></thead><tbody>
-      <tr><td><b>O dono</b></td><td><b>Continua</b> dono</td><td><b>Perde</b> o bem</td></tr>
-      <tr><td><b>Formas</b></td><td>Servidão, requisição, ocupação, limitação, tombamento</td><td><b>Desapro&shy;priação</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Restritiva</b>O dono <b>continua</b> dono. Servidão, requisição, ocupação, limitação, tombamento.</div><div class="ce-vm"><b>Supressiva</b>O dono <b>perde</b> o bem. <b>Desapropriação</b>.</div></div>
       <p><b>Função social:</b> a propriedade é protegida, mas deve <b>servir também à sociedade</b>.</p>
-      <p><b>Limitação administrativa:</b> regra <b>geral</b> que atinge todos na mesma situação.</p>
-      <ul><li><b>Exemplo:</b> limite de altura dos prédios de um bairro.</li><li>Em regra, <b>não</b> gera indenização.</li></ul>
-      <p><b>Como diferenciar?</b> A limitação vale para <b>todos</b>. A servidão e o tombamento atingem, em regra, um bem <b>determinado</b>.</p>` },
+      <div class="ce-cx ce-am"><b>Limitação administrativa</b>Regra <b>geral</b> que atinge todos na mesma situação. Ex.: limite de altura dos prédios de um bairro. Em regra, <b>não</b> gera indenização.</div>`,
+      av: ['A <b>limitação</b> vale para <b>todos</b>. A servidão e o tombamento atingem, em regra, um bem <b>determinado</b>.', 'Só a <b>desapropriação</b> tira o bem do dono.', 'Limitação geral, em regra, <b>não</b> se indeniza.'] },
     { t: '🔌 Servidão, requisição e ocupação', ini: 'o fio de alta tensão passa sobre a fazenda. Isso é uma servidão.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Servidão</th><th>Requisição</th><th>Ocupação</th></tr></thead><tbody>
-      <tr><td><b>Motivo</b></td><td>Obra ou <b>serviço</b></td><td><b>Perigo</b> iminente</td><td>Apoio a uma <b>obra</b></td></tr>
-      <tr><td><b>Dura</b></td><td>Em regra, <b>sempre</b></td><td>Enquanto há perigo</td><td>Um <b>tempo</b></td></tr>
-      <tr><td><b>Atinge</b></td><td>Imóvel</td><td>Bens e <b>serviços</b></td><td>Imóvel</td></tr></tbody></table></div>
-      <p><b>Indenização da requisição:</b> é <b>depois</b> do uso e <b>só se houver dano</b>.</p>
-      <p><b>Indenização da servidão:</b> também depende de <b>prejuízo</b>. Se couber, vem <b>antes</b>.</p>
-      <p><b>Exemplo de requisição:</b> usar um ginásio particular para abrigar vítimas de enchente.</p>
-      <p><b>Exemplo de ocupação:</b> guardar máquinas no terreno vizinho à obra da estrada.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Servidão</th><th>Requisição</th><th>Ocupação</th></tr></thead><tbody><tr><td><b>Motivo</b></td><td>Obra ou <b>serviço</b></td><td><b>Perigo</b> iminente</td><td>Apoio a uma <b>obra</b></td></tr><tr><td><b>Dura</b></td><td>Em regra, <b>sempre</b></td><td>Enquanto há perigo</td><td>Um <b>tempo</b></td></tr><tr><td><b>Atinge</b></td><td>Imóvel</td><td>Bens e <b>serviços</b></td><td>Imóvel</td></tr></tbody></table></div>
+      <h4>Quando indeniza</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Requisição</b><b>Depois</b> do uso e <b>só se houver dano</b></div><div class="ce-az"><b>Servidão</b>Também depende de <b>prejuízo</b>. Se couber, vem <b>antes</b>.</div></div>
+      <h4>Exemplos</h4>
+      <div class="ce-cp"><div><b>Requisição</b>Usar um ginásio particular para abrigar vítimas de enchente</div><div><b>Ocupação</b>Guardar máquinas no terreno vizinho à obra da estrada</div></div>`,
+      av: ['<b>Perigo</b> é requisição. <b>Apoio a obra</b> é ocupação.', 'A requisição alcança também <b>serviços</b>, e não só bens.', 'Servidão <b>dura</b>, em regra, para sempre. As outras duas passam.'] },
     { t: '🏛️ Tombamento', ini: 'tombar é proteger um bem de valor histórico ou artístico. O bem continua com o dono.', h: `
-      <p><b>O dono do bem tombado:</b></p>
-      <ul><li>deve <b>conservar</b> o bem;</li><li><b>não pode</b> demolir, em nenhum caso;</li><li>só pode <b>pintar, reparar ou restaurar</b> com autorização;</li><li>pode <b>vender</b>, se o bem for particular.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quando</th></tr></thead><tbody>
-      <tr><td><b>De ofício</b></td><td>O bem é <b>público</b></td></tr>
-      <tr><td><b>Voluntário</b></td><td>O dono particular <b>aceita</b></td></tr>
-      <tr><td><b>Compulsório</b></td><td>O dono particular <b>não aceita</b></td></tr></tbody></table></div>
-      <p><b>Vizinhos também são atingidos:</b> não podem fazer obra que <b>esconda</b> o bem tombado.</p>
-      <p><b>Bem público tombado</b> só pode passar de um <b>ente para outro</b> (União, estado ou município).</p>
-      <p>Em regra, <b>não há indenização</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>O dono não pode</b><b>Demolir</b>, em nenhum caso</div><div class="ce-am"><b>Só com autorização</b><b>Pintar, reparar ou restaurar</b></div><div class="ce-vd"><b>O dono pode</b><b>Vender</b>, se o bem for particular</div><div class="ce-az"><b>O dono deve</b><b>Conservar</b> o bem</div></div>
+      <h4>Tipos</h4>
+      <div class="ce-cp"><div><b>De ofício</b>O bem é <b>público</b></div><div><b>Voluntário</b>O dono particular <b>aceita</b></div><div><b>Compulsório</b>O dono particular <b>não aceita</b></div></div>
+      <p><b>Bem público tombado</b> só pode passar de um <b>ente para outro</b> (União, estado ou município).</p>`,
+      av: ['<b>Vizinhos também são atingidos</b>: não podem fazer obra que <b>esconda</b> o bem.', 'O bem particular tombado <b>pode ser vendido</b>.', 'Em regra, <b>não há indenização</b>.'] },
     { t: '📝 Desapropriação: como funciona', ini: 'o governo precisa do terreno para fazer um hospital. Ele declara isso, paga e fica com o bem.', h: `
-      <p><b>Três motivos:</b> <b>necessidade</b> pública (urgente), <b>utilidade</b> pública (conveniente) e <b>interesse social</b> (melhor uso da terra).</p>
-      <p><b>Duas fases:</b></p>
-      <ul><li><b>Declaratória:</b> um decreto (ou uma lei) diz que o bem interessa.</li><li><b>Executória:</b> há <b>acordo</b> ou <b>processo judicial</b>, e o pagamento.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Motivo</th><th>O decreto vale por</th></tr></thead><tbody>
-      <tr><td>Necessidade ou utilidade</td><td><b>5 anos</b></td></tr>
-      <tr><td>Interesse social</td><td><b>2 anos</b></td></tr></tbody></table></div>
-      <p><b>Regra da indenização:</b> <b>justa, prévia e em dinheiro</b>.</p>
-      <p><b>No processo judicial,</b> o dono só discute o <b>preço</b> ou um <b>vício do processo</b>. O juiz não decide ali se há mesmo utilidade pública.</p>
-      <p><b>Urgência:</b> o governo deposita o valor e pode entrar no imóvel <b>antes do fim</b> do processo.</p>
-      <p><b>Bem público:</b> a União pode desapropriar o do estado, e o estado, o do <b>seu</b> município, com autorização da <b>lei</b>. O contrário não pode.</p>` },
+      <div class="ce-cp"><div><b>Necessidade pública</b><b>Urgente</b></div><div><b>Utilidade pública</b><b>Conveniente</b></div><div><b>Interesse social</b><b>Melhor uso</b> da terra</div></div>
+      <div class="ce-fx"><div><b>Declaratória</b><span>Um decreto (ou uma lei) diz que o bem interessa</span></div><div class="ce-az"><b>Executória</b><span><b>Acordo</b> ou <b>processo judicial</b>, e o pagamento</span></div></div>
+      <h4>O decreto vale por</h4>
+      <div class="ce-cp"><div><b>Necessidade ou utilidade</b><b>5 anos</b></div><div><b>Interesse social</b><b>2 anos</b></div></div>
+      <div class="ce-cx ce-az"><b>Regra da indenização</b><b>Justa, prévia e em dinheiro</b></div>
+      <p><b>Urgência:</b> o governo deposita o valor e pode entrar no imóvel <b>antes do fim</b> do processo.</p>`,
+      av: ['No processo, o dono só discute o <b>preço</b> ou um <b>vício do processo</b>.', 'A União pode desapropriar bem do estado, e o estado, do <b>seu</b> município, com autorização da <b>lei</b>. O contrário não pode.', 'Interesse social caduca em <b>2 anos</b>, e não em 5.'] },
     { t: '⚠️ Casos especiais', ini: 'nem toda desapropriação é paga em dinheiro. Em alguns casos, ela funciona como punição.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Quem</th><th>Pagamento</th></tr></thead><tbody>
-      <tr><td><b>Imóvel urbano</b> mal usado</td><td><b>Município</b></td><td>Títulos da dívida <b>pública</b>, até <b>10 anos</b></td></tr>
-      <tr><td><b>Reforma agrária</b></td><td><b>União</b></td><td>Títulos da dívida <b>agrária</b>, até <b>20 anos</b></td></tr>
-      <tr><td><b>Droga ou trabalho escravo</b></td><td>União</td><td><b>Nada</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Quem</th><th>Pagamento</th></tr></thead><tbody><tr><td><b>Imóvel urbano</b> mal usado</td><td><b>Município</b></td><td>Títulos da dívida <b>pública</b>, até <b>10 anos</b></td></tr><tr><td><b>Reforma agrária</b></td><td><b>União</b></td><td>Títulos da dívida <b>agrária</b>, até <b>20 anos</b></td></tr><tr><td><b>Droga ou trabalho escravo</b></td><td>União</td><td><b>Nada</b></td></tr></tbody></table></div>
       <p><b>Urbano:</b> antes, o município exige construir e, depois, cobra <b>IPTU progressivo</b>.</p>
-      <p><b>Reforma agrária:</b> as benfeitorias úteis e necessárias são pagas em <b>dinheiro</b>. Não atinge a propriedade <b>produtiva</b>, nem a pequena e a média de quem só tem ela.</p>
-      <p><b>Mudou o destino do bem?</b></p>
-      <ul><li>Ia ser escola e virou hospital: é <b>válido</b>, pois segue o interesse público.</li><li>Foi repassado a um amigo do prefeito: é <b>ilícito</b>. O antigo dono pode pedir o bem de volta ou perdas e danos (<b>retrocessão</b>).</li></ul>
-      <p><b>Desapropriação indireta:</b> o Estado <b>toma o bem sem seguir o processo</b>. O dono pode pedir indenização.</p>` }
+      <h4>Mudou o destino do bem?</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Ia ser escola e virou hospital</b>É <b>válido</b>: segue o interesse público</div><div class="ce-vm"><b>Foi repassado a um amigo do prefeito</b>É <b>ilícito</b>. O antigo dono pode pedir o bem de volta ou perdas e danos (<b>retrocessão</b>).</div></div>
+      <div class="ce-cx ce-vm"><b>Desapropriação indireta</b>O Estado <b>toma o bem sem seguir o processo</b>. O dono pode pedir indenização.</div>`,
+      av: ['<b>Droga ou trabalho escravo</b>: não se paga <b>nada</b>.', 'Na reforma agrária, as <b>benfeitorias</b> úteis e necessárias são pagas em <b>dinheiro</b>. Não atinge a propriedade <b>produtiva</b>, nem a pequena e a média de quem só tem ela.', 'Urbano: até <b>10 anos</b>. Agrária: até <b>20</b>.'] }
   ],
   bizus: ['Limitação é para todos; servidão é para um.', 'Requisição: perigo agora, paga depois e se houver dano.', 'Tombado: pode vender, não pode demolir.', 'Utilidade, 5 anos; social, 2 anos.', 'Cidade 10, campo 20, droga zero.'],
   jogos: [

@@ -4,42 +4,32 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'afo-creditos', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 4.320/1964, arts. 7º e 40 a 46 · CF/88, arts. 62, 166 e 167',
+  novo: 1,
   resumo: [
     { t: '➕ O que são e quais são', ini: 'o orçamento é feito antes do ano começar e nem sempre acerta. Crédito adicional é a permissão para gastar mais no que já existe ou para gastar com algo que não estava previsto.', h: `
-      <p>São <b>autorizações de despesas não computadas ou insuficientemente dotadas</b> na Lei de Orçamento.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Crédito</th><th>Para quê</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Suplementar</b></td><td><b>Reforçar</b> dotação que já existe</td><td>Acabou a verba de merenda</td></tr>
-      <tr><td><b>Especial</b></td><td>Despesa <b>sem dotação</b> específica</td><td>Programa novo no meio do ano</td></tr>
-      <tr><td><b>Extraordinário</b></td><td>Despesa <b>imprevisível e urgente</b></td><td>Enchente, guerra</td></tr></tbody></table></div>
-      <p><b>Pergunta que resolve:</b> já existe dotação para isso? Se sim, é <b>suplementar</b>. Se não, é <b>especial</b>. Se é urgente e ninguém podia prever, é <b>extraordinário</b>.</p>` },
+      <p>São autorizações de despesas <b>não computadas ou insuficientemente dotadas</b> na Lei de Orçamento.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Suplementar</b><small>Acabou a verba de merenda</small><b>Reforça</b> dotação que já existe</div><div class="ce-vd"><b>Especial</b><small>Programa novo no meio do ano</small>Despesa <b>sem dotação</b> específica</div><div class="ce-vm"><b>Extraordinário</b><small>Enchente, guerra</small>Despesa <b>imprevisível e urgente</b></div></div>
+      <h4>Perguntas que resolvem</h4>
+      <div class="ce-pa"><div>É <b>urgente</b> e ninguém podia prever? <b>Extraordinário</b></div><div>Já existe dotação? <b>Suplementar</b></div><div>Não existe? <b>Especial</b></div></div>`,
+      av: ['<b>Reforço</b> é suplementar. <b>Despesa nova</b> é especial.', 'Não basta ser urgente: o extraordinário exige também ser <b>imprevisível</b>.', 'Os três são créditos <b>adicionais</b>.'] },
     { t: '🖋️ Autorização e abertura', ini: 'autorizar é o Legislativo dizer sim. Abrir é o Executivo colocar o crédito em uso. Na emergência, abre-se primeiro e avisa-se o Legislativo logo em seguida.', h: `
-      <ul><li><b>Suplementar e especial:</b> autorizados por <b>lei</b> e abertos por <b>decreto</b>.</li>
-      <li><b>Suplementar</b> pode ser autorizado na <b>própria LOA</b>, até certo valor. O especial <b>não</b>: precisa de lei específica.</li>
-      <li><b>Extraordinário:</b> <b>não</b> depende de autorização prévia.</li></ul>
-      <p><b>Como se abre o extraordinário?</b></p>
-      <ul><li>Lei 4.320: por <b>decreto</b>, com conhecimento <b>imediato</b> ao Legislativo.</li>
-      <li>Constituição, na <b>União</b>: por <b>medida provisória</b> (art. 167, § 3º, com o art. 62).</li></ul>
-      <p>Leia o enunciado: “segundo a Lei 4.320” pede decreto; “segundo a Constituição” pede MP.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Suplementar e especial</b>Autorizados por <b>lei</b> e abertos por <b>decreto</b></div><div class="ce-vm"><b>Extraordinário</b><b>Não</b> depende de autorização prévia</div></div>
+      <h4>Como se abre o extraordinário</h4>
+      <div class="ce-cp"><div><b>Pela Lei 4.320</b>Por <b>decreto</b>, com conhecimento <b>imediato</b> ao Legislativo</div><div><b>Pela Constituição, na União</b>Por <b>medida provisória</b> (art. 167, § 3º, com o art. 62)</div></div>`,
+      av: ['“Segundo a Lei 4.320” pede <b>decreto</b>. “Segundo a Constituição” pede <b>MP</b>.', 'Só o <b>suplementar</b> pode ser autorizado na própria LOA, até certo valor.', 'O <b>especial</b> precisa de lei específica.'] },
     { t: '💰 De onde vem o dinheiro', ini: 'para gastar mais, é preciso mostrar de onde sai. A lei aponta as fontes. Só a emergência dispensa essa indicação.', h: `
-      <p><b>Suplementar e especial</b> exigem <b>recursos disponíveis</b> e <b>exposição justificativa</b>. Fontes do art. 43:</p>
-      <ol><li><b>superavit financeiro</b> do balanço patrimonial do <b>exercício anterior</b>;</li>
-      <li><b>excesso de arrecadação</b>;</li>
-      <li><b>anulação</b> parcial ou total de dotações ou de créditos adicionais;</li>
-      <li><b>operações de crédito</b> autorizadas.</li></ol>
-      <p><b>Mais uma, na Constituição:</b> recursos que ficarem <b>sem despesa</b> por veto, emenda ou rejeição do projeto da LOA, com autorização legislativa prévia e específica (art. 166, § 8º).</p>
-      <p><b>Extraordinário:</b> a indicação da fonte <b>não é exigida</b>.</p>` },
+      <p><b>Suplementar e especial</b> exigem <b>recursos disponíveis</b> e <b>exposição justificativa</b>.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Superavit financeiro</b>Do balanço patrimonial do <b>exercício anterior</b></div><div class="ce-vd"><b>Excesso de arrecadação</b>Entrou <b>mais</b> que o previsto</div><div class="ce-am"><b>Anulação</b>Parcial ou total, de dotações ou de créditos adicionais</div><div><b>Operações de crédito</b><b>Autorizadas</b></div></div>
+      <div class="ce-cx ce-az"><b>Mais uma, na Constituição</b>Recursos que ficarem <b>sem despesa</b> por veto, emenda ou rejeição do projeto da LOA, com autorização legislativa prévia e específica (art. 166, § 8º).</div>`,
+      av: ['No <b>extraordinário</b>, a indicação da fonte <b>não é exigida</b>.', 'O superavit é o <b>financeiro</b>, do ano <b>anterior</b>, e não o orçamentário.', 'Recurso que sobrou por <b>veto</b> precisa de autorização legislativa <b>específica</b>.'] },
     { t: '📆 Até quando valem', ini: 'em regra, todos morrem em 31 de dezembro. Mas o especial e o extraordinário nascidos no fim do ano podem ganhar uma segunda chance.', h: `
-      <ul><li><b>Regra:</b> vigência no <b>exercício</b> em que foram abertos.</li>
-      <li><b>Exceção:</b> <b>especiais</b> e <b>extraordinários</b> cujo ato de autorização foi promulgado nos <b>últimos quatro meses</b>. São <b>reabertos nos limites dos saldos</b> no exercício seguinte.</li>
-      <li><b>Suplementar</b> nunca é reaberto: ele se junta à dotação que reforçou.</li></ul>
-      <p><b>Últimos quatro meses:</b> de <b>setembro</b> a dezembro.</p>
-      <p>O ato que abre o crédito indica a <b>importância</b>, a <b>espécie</b> e a <b>classificação</b> da despesa, até onde for possível.</p>` },
+      <div class="ce-cp"><div><b>Regra</b>Vigência no <b>exercício</b> em que foram abertos</div><div class="ce-am"><b>Exceção</b><b>Especiais</b> e <b>extraordinários</b> com ato promulgado nos <b>últimos quatro meses</b>: <b>reabertos nos limites dos saldos</b></div></div>
+      <p><b>O ato que abre o crédito indica</b> a importância, a espécie e a classificação da despesa, até onde for possível.</p>`,
+      av: ['<b>Suplementar</b> nunca é reaberto: ele se junta à dotação que reforçou.', 'Últimos quatro meses: de <b>setembro</b> a dezembro.', 'Conta a data em que o ato de <b>autorização</b> foi promulgado.'] },
     { t: '🧮 As duas contas que caem', ini: 'superavit é a sobra do ano passado. Excesso é o que entrou a mais neste ano. Cada um tem um desconto que a banca adora esconder.', h: `
-      <p><b>1. Superavit financeiro</b> = ativo <b>financeiro</b> − passivo <b>financeiro</b>, conjugados os saldos dos créditos adicionais transferidos e as operações de crédito a eles vinculadas.</p>
-      <p><b>Exemplo:</b> AF 500, PF 300 e créditos reabertos de 40, sem operação de crédito vinculada: 500 − 300 − 40 = <b>160</b>.</p>
-      <p><b>2. Excesso de arrecadação</b> = saldo positivo das diferenças, <b>mês a mês</b>, entre a arrecadação realizada e a prevista, considerada a <b>tendência</b> do exercício, <b>menos</b> os créditos <b>extraordinários</b> abertos no ano.</p>
-      <p><b>Exemplo:</b> previsto 600, arrecadado 680 e extraordinários de 30: 80 − 30 = <b>50</b>.</p>
-      <p><b>Não troque:</b> superavit usa o balanço <b>patrimonial</b> do ano <b>anterior</b>. Não é o superavit orçamentário nem a diferença entre ativo e passivo <b>permanentes</b>.</p>` }
+      <div class="ce-cx ce-az"><b>🧮 Superavit financeiro</b>Ativo <b>financeiro</b> − passivo <b>financeiro</b>, conjugados os saldos dos créditos adicionais transferidos e as operações de crédito vinculadas. Ex.: AF 500, PF 300 e créditos reabertos de 40, sem operação vinculada: 500 − 300 − 40 = <b>160</b>.</div>
+      <div class="ce-cx ce-vd"><b>🧮 Excesso de arrecadação</b>Soma das diferenças <b>mês a mês</b> entre o realizado e o previsto, considerada a <b>tendência</b>, <b>menos</b> os créditos <b>extraordinários</b> do ano. Ex.: previsto 600, arrecadado 680 e extraordinários de 30: 80 − 30 = <b>50</b>.</div>`,
+      av: ['O superavit usa o balanço <b>patrimonial</b> do ano <b>anterior</b>.', 'Não é a diferença entre ativo e passivo <b>permanentes</b>.', 'Do excesso, <b>desconte os extraordinários</b> abertos no ano.'] }
   ],
   bizus: ['Suplementar REFORÇA, especial CRIA, extraordinário SOCORRE.', 'Lei autoriza, decreto abre. Na urgência, abre e avisa.', 'SEAO: Superavit, Excesso, Anulação, Operação de crédito.', 'De setembro em diante, especial e extraordinário podem renascer.', 'Superavit é sobra do ANO PASSADO; excesso é sobra DESTE ano.'],
   jogos: [

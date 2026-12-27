@@ -2,48 +2,29 @@
 centralAdd({
   id: 'aud-evidencia', revisado: '2026-12-26',
   fontes: 'NBC TA 500 (evidência) e NBC TA 230 (documentação), do CFC, em resumo nosso; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🔎 Evidência: quantidade e qualidade', ini: 'evidência é tudo o que o auditor usa para chegar à conclusão. Precisa ter bastante e precisa ser boa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Característica</th><th>O que mede</th></tr></thead><tbody>
-      <tr><td><b>Suficiência</b></td><td><b>Quantidade</b></td></tr>
-      <tr><td><b>Adequação</b></td><td><b>Qualidade</b>: relevância e confiabilidade</td></tr></tbody></table></div>
-      <ul><li><b>Risco maior:</b> exige <b>mais</b> evidência.</li><li><b>Qualidade melhor:</b> pode exigir <b>menos</b> quantidade.</li>
-      <li><b>Atenção:</b> juntar muita evidência <b>ruim</b> não compensa a má qualidade.</li></ul>
-      <p>A evidência inclui os <b>registros contábeis</b> e informações de <b>outras fontes</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Suficiência</b><b>Quantidade</b></div><div class="ce-vd"><b>Adequação</b><b>Qualidade</b>: relevância e confiabilidade</div></div>
+      <ul><li><b>Risco maior:</b> exige <b>mais</b> evidência.</li><li><b>Qualidade melhor:</b> pode exigir <b>menos</b> quantidade.</li></ul>`,
+      av: ['Juntar muita evidência <b>ruim</b> não compensa a má qualidade.', '<b>Suficiência</b> é quantidade, e não qualidade.', 'Evidência inclui os <b>registros contábeis</b> e informações de <b>outras fontes</b>.'] },
     { t: '⚖️ O que torna a evidência confiável', ini: 'você confia mais no extrato do banco do que na palavra de quem está sendo conferido. O auditor pensa igual.', h: `
-      <p><b>Em regra, é mais confiável:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mais confiável</th><th>Menos confiável</th></tr></thead><tbody>
-      <tr><td>Fonte <b>externa</b> independente</td><td>Fonte interna</td></tr>
-      <tr><td>Interna com controles <b>efetivos</b></td><td>Interna com controles fracos</td></tr>
-      <tr><td>Obtida <b>direto</b> pelo auditor</td><td>Obtida de forma indireta</td></tr>
-      <tr><td><b>Documento</b></td><td>Declaração oral</td></tr>
-      <tr><td><b>Original</b></td><td>Cópia</td></tr></tbody></table></div>
-      <p>São regras <b>gerais</b>, com exceções. Uma fonte externa pode não ser confiável se não tiver conhecimento do assunto.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Mais confiável</th><th>Menos confiável</th></tr></thead><tbody><tr><td>Fonte <b>externa</b> independente</td><td>Fonte interna</td></tr><tr><td>Interna com controles <b>efetivos</b></td><td>Interna com controles fracos</td></tr><tr><td>Obtida <b>direto</b> pelo auditor</td><td>Obtida de forma indireta</td></tr><tr><td><b>Documento</b></td><td>Declaração oral</td></tr><tr><td><b>Original</b></td><td>Cópia</td></tr></tbody></table></div>`,
+      av: ['São regras <b>gerais</b>, com exceções.', 'Fonte <b>externa</b> pode não ser confiável, se não tiver conhecimento do assunto.', 'Interna com controles <b>efetivos</b> vale mais que interna com controles fracos.'] },
     { t: '🛠️ Procedimentos', ini: 'são os jeitos de colher a prova: olhar o papel, ver o processo, perguntar, refazer a conta, pedir confirmação a alguém de fora.', h: `
-      <ul><li><b>Inspeção:</b> exame de <b>registros, documentos ou ativos físicos</b>.</li>
-      <li><b>Observação:</b> ver um <b>processo feito por outros</b>.</li>
-      <li><b>Confirmação externa:</b> resposta <b>escrita</b> de <b>terceiro</b> ao auditor.</li>
-      <li><b>Recálculo:</b> conferir a <b>exatidão matemática</b>.</li>
-      <li><b>Reexecução:</b> o auditor <b>refaz</b> um procedimento ou controle da entidade.</li>
-      <li><b>Procedimentos analíticos:</b> estudo das <b>relações plausíveis</b> entre dados.</li>
-      <li><b>Indagação:</b> buscar informação com pessoas, <b>dentro ou fora</b>, por escrito ou oralmente.</li></ul>
-      <p><b>Limite da observação:</b> vale só para o <b>momento</b> observado, e a presença do auditor pode mudar o comportamento.</p>
-      <p><b>Indagação sozinha</b>, em regra, <b>não basta</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Inspeção</b>Exame de <b>registros, documentos ou ativos físicos</b></div><div class="ce-az"><b>Observação</b>Ver um <b>processo feito por outros</b></div><div class="ce-az"><b>Confirmação externa</b>Resposta <b>escrita</b> de <b>terceiro</b> ao auditor</div><div class="ce-az"><b>Recálculo</b>Conferir a <b>exatidão matemática</b></div><div class="ce-az"><b>Reexecução</b>O auditor <b>refaz</b> um procedimento ou controle</div><div class="ce-az"><b>Procedimentos analíticos</b>Estudo das <b>relações plausíveis</b> entre dados</div><div class="ce-az"><b>Indagação</b>Buscar informação com pessoas, <b>dentro ou fora</b>, por escrito ou oralmente</div></div>`,
+      av: ['<b>Observação</b> vale só para o <b>momento</b> observado, e a presença do auditor pode mudar o comportamento.', '<b>Indagação</b> sozinha, em regra, <b>não basta</b>.', 'Refazer a <b>conta</b> é recálculo. Refazer o <b>controle</b> é reexecução.'] },
     { t: '🎯 Testes de controle × substantivos', ini: 'um teste pergunta se a tranca da porta funciona. O outro abre o cofre e conta o dinheiro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Teste</th><th>Pergunta</th></tr></thead><tbody>
-      <tr><td><b>De controle</b></td><td>O controle interno <b>funciona</b> para prevenir ou corrigir distorção relevante?</td></tr>
-      <tr><td><b>Substantivo</b></td><td>Há <b>distorção relevante</b> nos valores e nas divulgações?</td></tr></tbody></table></div>
-      <p><b>Os substantivos são dois:</b></p>
-      <ul><li><b>testes de detalhes</b> de transações, saldos e divulgações;</li><li><b>procedimentos analíticos substantivos</b>.</li></ul>
-      <p><b>Direção do teste:</b></p>
-      <ul><li><b>Superavaliação (existência):</b> do <b>registro</b> para o documento.</li><li><b>Subavaliação (integridade):</b> do <b>documento</b> para o registro.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>De controle</b>O controle interno <b>funciona</b> para prevenir ou corrigir distorção relevante?</div><div class="ce-vd"><b>Substantivo</b>Há <b>distorção relevante</b> nos valores e nas divulgações?</div></div>
+      <p><b>Os substantivos são dois:</b> <b>testes de detalhes</b> e <b>procedimentos analíticos substantivos</b>.</p>
+      <h4>Direção do teste</h4>
+      <div class="ce-fx"><div class="ce-am"><b>Registro</b></div><div><b>Documento</b><span><b>Superavaliação</b> (existência)</span></div></div>
+      <div class="ce-fx"><div class="ce-am"><b>Documento</b></div><div><b>Registro</b><span><b>Subavaliação</b> (integridade)</span></div></div>`,
+      av: ['Do registro ao documento: vê se o registrado <b>existe</b>.', 'Do documento ao registro: vê se <b>falta</b> algo.', 'Procedimento <b>analítico</b> também pode ser substantivo.'] },
     { t: '📁 Papéis de trabalho', ini: 'o auditor anota o que fez, o que achou e o que concluiu. Outro auditor experiente precisa entender tudo só pela leitura.', h: `
-      <p>A <b>documentação de auditoria</b> registra os <b>procedimentos</b>, a <b>evidência</b> e as <b>conclusões</b>.</p>
-      <ul><li><b>Medida certa:</b> permitir que um <b>auditor experiente</b>, sem envolvimento anterior, entenda o trabalho.</li>
-      <li><b>Montagem do arquivo final:</b> em geral, até <b>60 dias</b> após a data do relatório.</li>
-      <li><b>Guarda:</b> em geral, <b>não menos de 5 anos</b> da data do relatório.</li></ul>
-      <p><b>Depois da montagem:</b> não se <b>apaga nem descarta</b> documentação antes do fim da guarda.</p>
-      <p><b>Durante a montagem:</b> cabem só mudanças <b>administrativas</b>, sem novos procedimentos nem novas conclusões.</p>` }
+      <div class="ce-cx ce-az"><b>Medida certa</b>Permitir que um <b>auditor experiente</b>, sem envolvimento anterior, entenda os <b>procedimentos</b>, a <b>evidência</b> e as <b>conclusões</b>.</div>
+      <div class="ce-fx"><div><b>Data do relatório</b></div><div class="ce-am"><b>Até 60 dias</b><span>Montagem do arquivo final, em geral</span></div><div class="ce-vd"><b>Não menos de 5 anos</b><span>Guarda, em geral, contada da data do relatório</span></div></div>`,
+      av: ['Depois da montagem, não se <b>apaga nem descarta</b> documentação antes do fim da guarda.', 'Durante a montagem, só mudanças <b>administrativas</b>: nada de novos procedimentos ou conclusões.', 'Os dois prazos contam da data do <b>relatório</b>.'] }
   ],
   bizus: ['Suficiência é quantidade; adequação é qualidade.', 'De fora, direto, escrito e original: vale mais.', 'Observar é ver o outro fazer; reexecutar é o auditor fazer.', 'Controle: a tranca funciona? Substantivo: o valor está certo?', '60 dias para montar, 5 anos para guardar.'],
   jogos: [

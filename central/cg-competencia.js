@@ -4,50 +4,51 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-competencia', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 175, 177 e 187, § 1º, conferidos no Planalto; ajustes e encerramento em resumo nosso, conferidos em material de estudo; exemplos e questões próprios',
+  novo: 1,
   resumo: [
-    { t: '📅 Competência e caixa', ini: 'há dois jeitos de dizer a que mês pertence uma receita ou uma despesa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Competência</th><th>Caixa</th></tr></thead><tbody>
-      <tr><td><b>Conta quando</b></td><td>O fato <b>acontece</b></td><td>O dinheiro <b>entra ou sai</b></td></tr>
-      <tr><td><b>Receita</b></td><td>Foi <b>ganha</b></td><td>Foi <b>recebida</b></td></tr>
-      <tr><td><b>Despesa</b></td><td>Foi <b>gerada</b></td><td>Foi <b>paga</b></td></tr></tbody></table></div>
-      <p><b>A Lei das S.A. manda usar a competência.</b></p>
-      <p><b>Exemplo:</b> a oficina consertou um carro em março, por R$ 800. O cliente pagou em abril.</p>
-      <ul><li>competência: receita de <b>março</b>;</li><li>caixa: receita de <b>abril</b>.</li></ul>
-      <p><b>Receita e despesa andam juntas:</b> a despesa que ajudou a gerar a receita entra no <b>mesmo período</b>.</p>` },
+    { t: '📅 Competência e caixa', ini: 'há dois jeitos de dizer a que mês pertence uma receita ou uma despesa: pelo dia em que o fato aconteceu ou pelo dia em que o dinheiro andou.', h: `
+      <div class="ce-cp"><div class="ce-az"><b>Competência</b><small>olha o fato</small><ul><li>Receita: quando foi <b>ganha</b></li><li>Despesa: quando foi <b>gerada</b></li></ul></div>
+      <div class="ce-vd"><b>Caixa</b><small>olha o dinheiro</small><ul><li>Receita: quando foi <b>recebida</b></li><li>Despesa: quando foi <b>paga</b></li></ul></div></div>
+      <div class="ce-cx ce-am"><b>⚖️ Qual vale?</b>A Lei das S.A. manda usar a <b>competência</b>.</div>
+      <h4>Exemplo: conserto de um carro por R$ 800</h4>
+      <div class="ce-fx"><div class="ce-az"><b>Março</b>A oficina faz o conserto<small>receita na competência</small></div><div class="ce-vd"><b>Abril</b>O cliente paga<small>receita no caixa</small></div></div>
+      <p><b>Receita e despesa andam juntas:</b> a despesa que ajudou a gerar a receita entra no <b>mesmo período</b>.</p>`,
+      av: ['Venda <b>a prazo</b> já é receita no dia da venda. O recebimento depois não cria outra.', 'A demonstração dos <b>fluxos de caixa</b> é a exceção: ela segue o dinheiro.', 'O item troca “ganha” por “recebida”, ou “gerada” por “paga”.'] },
     { t: '⏩ Pago ou recebido antes', ini: 'o dinheiro pode andar antes do fato. Nesse caso, ainda não há despesa nem receita.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Conta</th><th>Grupo</th></tr></thead><tbody>
-      <tr><td><b>Paguei</b> antes</td><td>Despesa <b>antecipada</b></td><td><b>Ativo</b></td></tr>
-      <tr><td><b>Recebi</b> antes</td><td><b>Adian&shy;tamento</b> de cliente</td><td><b>Passivo</b></td></tr></tbody></table></div>
+      <div class="ce-fx"><div><span><b>Paguei</b> antes</span></div><div><span>Despesa <b>antecipada</b></span></div><div class="ce-az"><b>Ativo</b><small>tenho um direito</small></div></div>
+      <div class="ce-fx"><div><span><b>Recebi</b> antes</span></div><div><span>Adiantamento de <b>cliente</b></span></div><div class="ce-vm"><b>Passivo</b><small>devo a entrega</small></div></div>
       <p><b>Com o passar do tempo,</b> uma parte vira despesa ou receita a cada mês.</p>
-      <p><b>Exemplo:</b> seguro de um ano, de R$ 2.400, pago e iniciado em 1º de outubro.</p>
-      <ul><li>por mês: 2.400 ÷ 12 = <b>200</b>;</li><li>despesa até 31 de dezembro: 3 × 200 = <b>600</b>;</li><li>sobra no ativo: <b>1.800</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: seguro de um ano, por R$ 2.400, pago e iniciado em 1º de outubro</b>
+      <div class="ce-pa"><div>Valor por mês: 2.400 ÷ 12 = <b>200</b></div><div>Despesa até 31 de dezembro: 3 × 200 = <b>600</b></div><div>Sobra no ativo: 2.400 − 600 = <b>1.800</b></div></div></div>`,
+      av: ['Conte os meses desde o <b>início da cobertura</b>, e não desde o pagamento.', 'Leia o que se pede: a <b>despesa</b> do período ou o <b>saldo</b> que resta no ativo.', 'A parte do seguro que passa do fim do exercício seguinte vai para o ativo <b>não circulante</b>.'] },
     { t: '⏪ Aconteceu e ainda não foi pago', ini: 'agora é o contrário: o fato aconteceu, e o dinheiro vem depois.', h: `
       <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Débito</th><th>Crédito</th></tr></thead><tbody>
       <tr><td><b>Devo</b> o salário do mês</td><td><b>Despesa</b> de salários</td><td>Salários a <b>pagar</b></td></tr>
       <tr><td><b>Ganhei</b> juros e não recebi</td><td>Juros a <b>receber</b></td><td><b>Receita</b> de juros</td></tr></tbody></table></div>
-      <p><b>No mês seguinte,</b> o pagamento só baixa a <b>obrigação</b>. Não há nova despesa.</p>
-      <p><b>13º salário e férias:</b> a despesa é lançada <b>um pouco por mês</b>, e não só no pagamento.</p>
-      <p><b>Despesa sem saída de dinheiro:</b> a <b>depreciação</b> entra na competência e nunca aparece no caixa.</p>` },
+      <h4>O salário de junho, pago em julho</h4>
+      <div class="ce-fx"><div class="ce-vm"><b>Junho</b>Surge a despesa<small>e a obrigação de pagar</small></div><div class="ce-vd"><b>Julho</b>Sai o dinheiro<small>só baixa a obrigação</small></div></div>
+      <div class="ce-cp"><div class="ce-am"><b>13º salário e férias</b>A despesa é lançada <b>um pouco por mês</b>, e não só no pagamento.</div><div class="ce-am"><b>Depreciação</b>É despesa <b>sem saída de dinheiro</b>: entra na competência e nunca no caixa.</div></div>`,
+      av: ['Pagar conta do mês anterior <b>não</b> é despesa do mês.', 'Os <b>juros</b> de um empréstimo viram despesa com o passar do tempo, mesmo sem pagamento.', 'Atenção aos lados: “a receber” fica no <b>ativo</b>; “a pagar”, no <b>passivo</b>.'] },
     { t: '🏁 Encerramento do resultado', ini: 'no fim do período, receitas e despesas são zeradas. Assim, o próximo começa limpo.', h: `
-      <p><b>O exercício social</b> dura <b>1 ano</b>, e o estatuto diz quando termina. Na <b>criação</b> da empresa ou na mudança do <b>estatuto</b>, pode ter outra duração.</p>
-      <p><b>O caminho:</b></p>
-      <ol><li>zerar as <b>receitas</b>: débito na receita, crédito no resultado;</li><li>zerar as <b>despesas</b>: débito no resultado, crédito na despesa;</li><li>ver a <b>diferença</b>;</li><li>levar para o <b>patrimônio líquido</b>.</li></ol>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Saldo do resultado</th><th>Significa</th></tr></thead><tbody>
-      <tr><td><b>Credor</b></td><td><b>Lucro</b></td></tr>
-      <tr><td><b>Devedor</b></td><td><b>Prejuízo</b></td></tr></tbody></table></div>
-      <p><b>As contas do balanço</b> (caixa, estoque, fornecedores) <b>não</b> são zeradas.</p>
-      <p><b>Antes de zerar,</b> é preciso fazer os <b>ajustes</b>: depreciação, seguros, salários e juros.</p>` },
+      <div class="ce-cx ce-am"><b>📆 Exercício social: 1 ano</b>O estatuto diz quando termina. Pode ter outra duração na <b>criação</b> da empresa ou na mudança do <b>estatuto</b>.</div>
+      <h4>O caminho</h4>
+      <div class="ce-pa"><div>Fazer os <b>ajustes</b>: depreciação, seguros, salários e juros.</div><div>Zerar as <b>receitas</b>: débito na receita, crédito no resultado.</div><div>Zerar as <b>despesas</b>: débito no resultado, crédito na despesa.</div><div>Levar a diferença para o <b>patrimônio líquido</b>.</div></div>
+      <h4>O saldo da conta de resultado</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Credor → lucro</b>As receitas foram maiores.</div><div class="ce-vm"><b>Devedor → prejuízo</b>As despesas foram maiores.</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>São zeradas</th><th>Não são zeradas</th></tr></thead><tbody><tr><td><b>Receitas</b>, custos e <b>despesas</b></td><td>Contas do <b>balanço</b>: caixa, estoque, fornecedores</td></tr></tbody></table></div>`,
+      av: ['<b>Despesa de depreciação</b> é zerada. <b>Depreciação acumulada</b> não: ela é conta do balanço.', 'A receita tem saldo <b>credor</b>. Por isso, é zerada a <b>débito</b>.', 'Os ajustes vêm <b>antes</b> de zerar as contas.'] },
     { t: '🧮 A conta da prova', ini: 'a banca mistura datas para confundir. Separe antes de somar.', h: `
-      <p><b>Faça três perguntas para cada item:</b></p>
-      <ol><li>é receita ou despesa, ou só <b>troca</b> no balanço?</li><li><b>quando</b> o fato aconteceu?</li><li>quanto pertence a <b>este</b> período?</li></ol>
-      <p><b>Exemplo, em maio:</b></p>
+      <h4>Três perguntas para cada item</h4>
+      <div class="ce-pa"><div>É receita ou despesa, ou só <b>troca</b> no balanço?</div><div><b>Quando</b> o fato aconteceu?</div><div>Quanto pertence a <b>este</b> período?</div></div>
+      <h4>Exemplo, em maio</h4>
       <div class="ce-tw"><table class="tbl"><thead><tr><th>Fato</th><th>Compe&shy;tência</th><th>Caixa</th></tr></thead><tbody>
       <tr><td>Serviço feito, recebe em junho: 5.000</td><td>+5.000</td><td>0</td></tr>
       <tr><td>Recebeu serviço de abril: 3.000</td><td>0</td><td>+3.000</td></tr>
       <tr><td>Aluguel de maio, paga em junho: 1.200</td><td>−1.200</td><td>0</td></tr>
       <tr><td>Pagou a luz de maio: 300</td><td>−300</td><td>−300</td></tr>
       <tr><td><b>Resultado</b></td><td><b>3.500</b></td><td><b>2.700</b></td></tr></tbody></table></div>
-      <p><b>Não são receita:</b> empréstimo recebido e capital dos sócios. <b>Não são despesa:</b> compra de máquina e pagamento de dívida.</p>` }
+      <div class="ce-cp"><div class="ce-vm"><b>Não são receita</b><ul><li>Empréstimo recebido</li><li>Capital dos sócios</li></ul></div><div class="ce-vm"><b>Não são despesa</b><ul><li>Compra de máquina</li><li>Pagamento de dívida</li></ul></div></div>`,
+      av: ['Comprar <b>estoque</b> não é despesa. Ele vira custo quando é <b>vendido</b>.', 'Adiantamento dado a <b>fornecedor</b> é ativo, e não despesa.', 'Nas alternativas, quase sempre aparece o resultado pelo <b>caixa</b>. Confira qual regime foi pedido.'] }
   ],
   bizus: ['Competência olha o fato; caixa olha o dinheiro.', 'Paguei antes, ativo; recebi antes, passivo.', 'Pagar no mês seguinte não é nova despesa.', 'Resultado credor é lucro.', 'Empréstimo não é receita.'],
   jogos: [

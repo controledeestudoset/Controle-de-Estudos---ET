@@ -4,47 +4,34 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm';
 centralAdd({
   id: 'civil-bens', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 70 a 103, conferidos no Planalto; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🏠 Domicílio', ini: 'é o lugar onde a pessoa pode ser encontrada para fins jurídicos.', h: `
-      <p><b>Pessoa natural:</b> onde ela tem <b>residência com ânimo definitivo</b>, isto é, com intenção de ficar.</p>
-      <ul><li><b>Várias residências</b>, em que viva alternadamente: <b>qualquer uma</b> serve.</li><li><b>Sem residência habitual:</b> o lugar onde for <b>encontrada</b>.</li><li><b>Profissão:</b> o local de trabalho também é domicílio, para os assuntos dela.</li></ul>
-      <p><b>Domicílio necessário</b> é o que a lei impõe:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Onde</th></tr></thead><tbody>
-      <tr><td><b>Incapaz</b></td><td>O do representante ou assistente</td></tr>
-      <tr><td><b>Servidor público</b></td><td>Onde trabalha de forma permanente</td></tr>
-      <tr><td><b>Militar</b></td><td>Onde serve</td></tr>
-      <tr><td><b>Marítimo</b></td><td>Onde o navio está <b>matriculado</b></td></tr>
-      <tr><td><b>Preso</b></td><td>Onde <b>cumpre a sentença</b></td></tr></tbody></table></div>
-      <p><b>Empresa com vários estabelecimentos:</b> cada um é domicílio para os atos <b>nele praticados</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Pessoa natural</b>Onde ela tem <b>residência com ânimo definitivo</b>, isto é, com intenção de ficar.</div>
+      <div class="ce-cp"><div><b>Várias residências</b><b>Qualquer uma</b> serve</div><div><b>Sem residência habitual</b>O lugar onde for <b>encontrada</b></div><div><b>Profissão</b>O local de trabalho também é domicílio, para os assuntos dela</div></div>
+      <h4>Domicílio necessário: a lei impõe</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Onde</th></tr></thead><tbody><tr><td><b>Incapaz</b></td><td>O do representante ou assistente</td></tr><tr><td><b>Servidor público</b></td><td>Onde trabalha de forma permanente</td></tr><tr><td><b>Militar</b></td><td>Onde serve</td></tr><tr><td><b>Marítimo</b></td><td>Onde o navio está <b>matriculado</b></td></tr><tr><td><b>Preso</b></td><td>Onde <b>cumpre a sentença</b></td></tr></tbody></table></div>`,
+      av: ['<b>Preso</b> só depois da sentença: onde a <b>cumpre</b>.', '<b>Marítimo</b> é onde o navio está <b>matriculado</b>, e não onde ele está.', 'Empresa com vários estabelecimentos: cada um é domicílio para os atos <b>nele praticados</b>.'] },
     { t: '🧱 Imóveis e móveis', ini: 'imóvel é o solo e o que se prende a ele. Alguns casos, porém, são definidos pela lei.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imóvel por lei</th><th>Móvel por lei</th></tr></thead><tbody>
-      <tr><td>Direitos reais sobre <b>imóveis</b></td><td>Direitos reais sobre <b>móveis</b></td></tr>
-      <tr><td>Direito à <b>sucessão aberta</b> (a herança)</td><td><b>Energia</b> com valor econômico</td></tr>
-      <tr><td></td><td>Direitos pessoais de caráter <b>patrimonial</b></td></tr></tbody></table></div>
-      <p><b>Materiais de construção:</b></p>
-      <ul><li>ainda não usados: <b>móveis</b>;</li><li>vindos de <b>demolição</b>: móveis;</li><li>tirados <b>por um tempo</b> do prédio, para voltar a ele: <b>imóveis</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Imóvel por lei</b><ul><li>Direitos reais sobre <b>imóveis</b></li><li>Direito à <b>sucessão aberta</b> (a herança)</li></ul></div><div class="ce-vd"><b>Móvel por lei</b><ul><li>Direitos reais sobre <b>móveis</b></li><li><b>Energia</b> com valor econômico</li><li>Direitos pessoais de caráter <b>patrimonial</b></li></ul></div></div>
+      <h4>Materiais de construção</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>São móveis</b>Os ainda não usados e os vindos de <b>demolição</b></div><div class="ce-az"><b>Continuam imóveis</b>Os tirados <b>por um tempo</b> do prédio, para voltar a ele</div></div>`,
+      av: ['<b>Herança</b> é imóvel, mesmo que só tenha dinheiro e carro.', 'Telha de <b>demolição</b> é móvel. Telha tirada <b>para voltar</b> é imóvel.', '<b>Energia</b> é bem móvel.'] },
     { t: '🔢 Fungíveis, consumíveis e divisíveis', ini: 'cada classificação faz uma pergunta diferente sobre o mesmo bem.', h: `
-      <ul><li><b>Fungível:</b> móvel que se <b>troca por outro igual</b>. Ex.: um saco de arroz.</li><li><b>Consumível:</b> móvel que se <b>destrói com o uso</b>. O bem posto <b>à venda</b> também conta.</li><li><b>Divisível:</b> pode ser fracionado sem perder a substância, muito valor ou a utilidade.</li></ul>
-      <p><b>Bem divisível pode virar indivisível</b> por <b>lei</b> ou por <b>vontade das partes</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Universalidade</th><th>O que reúne</th></tr></thead><tbody>
-      <tr><td><b>De fato</b></td><td><b>Bens</b> da mesma pessoa, com um só destino. Ex.: biblioteca</td></tr>
-      <tr><td><b>De direito</b></td><td><b>Relações jurídicas</b> com valor econômico. Ex.: patrimônio</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Fungível</b>Móvel que se <b>troca por outro igual</b>. Ex.: um saco de arroz.</div><div class="ce-am"><b>Consumível</b>Móvel que se <b>destrói com o uso</b>. O bem posto <b>à venda</b> também conta.</div><div class="ce-vd"><b>Divisível</b>Pode ser fracionado sem perder a substância, muito valor ou a utilidade.</div></div>
+      <h4>Universalidade</h4>
+      <div class="ce-cp"><div><b>De fato</b><b>Bens</b> da mesma pessoa, com um só destino. Ex.: biblioteca.</div><div><b>De direito</b><b>Relações jurídicas</b> com valor econômico. Ex.: patrimônio.</div></div>`,
+      av: ['Bem divisível pode virar indivisível por <b>lei</b> ou por <b>vontade das partes</b>.', 'O livro <b>à venda</b> é consumível, embora não se destrua com o uso.', '<b>Biblioteca</b> é universalidade de <b>fato</b>. <b>Patrimônio</b>, de direito.'] },
     { t: '🔗 Principal, acessório e benfeitorias', ini: 'o bem principal existe sozinho. O acessório depende dele.', h: `
-      <p><b>Pertença:</b> serve a outro bem de modo <b>duradouro</b>, mas não é parte dele. Ex.: o trator da fazenda.</p>
-      <p>Quem negocia o principal <b>não leva a pertença</b>, salvo se a lei, a vontade ou as circunstâncias indicarem o contrário.</p>
-      <p><b>Frutos e produtos:</b> podem ser negociados <b>antes de separados</b> do principal.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Benfeitoria</th><th>Para que serve</th></tr></thead><tbody>
-      <tr><td><b>Necessária</b></td><td><b>Conservar</b> o bem</td></tr>
-      <tr><td><b>Útil</b></td><td><b>Aumentar ou facilitar</b> o uso</td></tr>
-      <tr><td><b>Voluptuária</b></td><td>Dar <b>prazer</b>, mesmo que custe caro</td></tr></tbody></table></div>
-      <p><b>Acréscimo natural</b>, sem ação humana, <b>não é</b> benfeitoria.</p>` },
+      <div class="ce-cx ce-am"><b>Pertença</b>Serve a outro bem de modo <b>duradouro</b>, mas não é parte dele. Ex.: o trator da fazenda.</div>
+      <h4>Benfeitorias</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Necessária</b><b>Conservar</b> o bem</div><div class="ce-az"><b>Útil</b><b>Aumentar ou facilitar</b> o uso</div><div><b>Voluptuária</b>Dar <b>prazer</b>, mesmo que custe caro</div></div>
+      <p><b>Frutos e produtos:</b> podem ser negociados <b>antes de separados</b> do principal.</p>`,
+      av: ['Quem negocia o principal <b>não leva a pertença</b>, salvo se a lei, a vontade ou as circunstâncias indicarem o contrário.', '<b>Acréscimo natural</b>, sem ação humana, <b>não é</b> benfeitoria.', 'Benfeitoria <b>cara</b> pode ser só voluptuária: conta a finalidade.'] },
     { t: '🏛️ Bens públicos', ini: 'são os que pertencem às pessoas jurídicas de direito público interno.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Exemplo</th><th>Pode vender?</th></tr></thead><tbody>
-      <tr><td><b>Uso comum do povo</b></td><td>Rua, praça, mar</td><td>Não, enquanto mantiver a qualificação</td></tr>
-      <tr><td><b>Uso especial</b></td><td>Prédio de repartição</td><td>Não, enquanto mantiver a qualificação</td></tr>
-      <tr><td><b>Dominical</b></td><td>Terreno público sem uso</td><td><b>Sim</b>, conforme a lei</td></tr></tbody></table></div>
-      <p><b>Usucapião:</b> não atinge <b>nenhum</b> bem público, nem o dominical.</p>
-      <p><b>Uso comum:</b> pode ser <b>gratuito ou pago</b>, conforme a lei.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Exemplo</th><th>Pode vender?</th></tr></thead><tbody><tr><td><b>Uso comum do povo</b></td><td>Rua, praça, mar</td><td>Não, enquanto mantiver a qualificação</td></tr><tr><td><b>Uso especial</b></td><td>Prédio de repartição</td><td>Não, enquanto mantiver a qualificação</td></tr><tr><td><b>Dominical</b></td><td>Terreno público sem uso</td><td><b>Sim</b>, conforme a lei</td></tr></tbody></table></div>
+      <p><b>Uso comum:</b> pode ser <b>gratuito ou pago</b>, conforme a lei.</p>`,
+      av: ['<b>Usucapião</b> não atinge <b>nenhum</b> bem público, nem o dominical.', 'O <b>dominical</b> pode ser vendido, mas <b>conforme a lei</b>.', 'Pagar para usar não tira do bem a natureza de <b>uso comum</b>.'] }
   ],
   bizus: ['Domicílio é casa com intenção de ficar.', 'Herança é imóvel, até a de um carro.', 'Troca por igual? Fungível. Acaba no uso? Consumível.', 'Vendeu a fazenda? O trator não vai junto.', 'Dominical se vende, mas não se usucape.'],
   jogos: [

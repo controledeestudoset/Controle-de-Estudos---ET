@@ -4,39 +4,29 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm', R = 'https://w
 centralAdd({
   id: 'afo-receita', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 4.320/1964, arts. 9º, 11, 35, 52, 53, 56 e 57, e LRF, arts. 11 a 13, conferidos no Planalto; classificações do MTO e da doutrina, em resumo nosso, conferidas em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '💰 O que entra no cofre', ini: 'nem todo dinheiro que entra é do governo. Às vezes, ele só guarda para devolver.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entrada</th><th>Marca</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Orçamentária</b></td><td>Fica com o governo para pagar despesas</td><td>Imposto</td></tr>
-      <tr><td><b>Extraorçamentária</b></td><td>É temporária e será devolvida</td><td>Caução em dinheiro</td></tr></tbody></table></div>
-      <p><b>Não estava prevista na LOA?</b> A receita arrecadada é orçamentária <b>mesmo assim</b>, inclusive a de operação de crédito. A <b>antecipação de receita (ARO)</b> é extraorçamentária.</p>
-      <p><b>De onde vem:</b></p>
-      <ul><li><b>Originária:</b> do <b>patrimônio</b> do Estado. Ex.: aluguel.</li><li><b>Derivada:</b> da <b>força da lei</b>. Ex.: tributo e multa.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Orçamentária</b><small>Ex.: imposto</small><b>Fica</b> com o governo para pagar despesas</div><div><b>Extraorçamentária</b><small>Ex.: caução em dinheiro</small>É <b>temporária</b> e será devolvida</div></div>
+      <h4>De onde vem</h4>
+      <div class="ce-cp"><div><b>Originária</b>Do <b>patrimônio</b> do Estado. Ex.: aluguel.</div><div><b>Derivada</b>Da <b>força da lei</b>. Ex.: tributo e multa.</div></div>`,
+      av: ['Não estava prevista na LOA? A receita arrecadada é orçamentária <b>mesmo assim</b>, inclusive a de operação de crédito.', 'A <b>antecipação de receita (ARO)</b> é <b>extraorçamentária</b>.', '<b>Multa</b> é derivada. <b>Aluguel</b> é originária.'] },
     { t: '🗂️ Corrente e de capital', ini: 'corrente é o dinheiro do dia a dia. De capital é o que vem de dívida ou de venda de bem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Corrente</th><th>De capital</th></tr></thead><tbody>
-      <tr><td>Impostos, taxas e contribuições</td><td><b>Operações de crédito</b></td></tr>
-      <tr><td>Patrimonial, como aluguel</td><td><b>Venda de bens</b></td></tr>
-      <tr><td>Serviços, indústria e agropecuária</td><td>Amortização de empréstimos <b>concedidos</b></td></tr>
-      <tr><td>Transferências para despesas correntes</td><td>Transferências para despesas de capital</td></tr></tbody></table></div>
-      <p><b>A transferência segue o destino:</b> recebeu para construir? É <b>de capital</b>.</p>
-      <p><b>Pegadinha:</b> o <b>superávit do orçamento corrente</b> é receita de capital, mas <b>não é item</b> da receita orçamentária.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Corrente</th><th>De capital</th></tr></thead><tbody><tr><td>Impostos, taxas e contribuições</td><td><b>Operações de crédito</b></td></tr><tr><td>Patrimonial, como aluguel</td><td><b>Venda de bens</b></td></tr><tr><td>Serviços, indústria e agropecuária</td><td>Amortização de empréstimos <b>concedidos</b></td></tr><tr><td>Transferências para despesas correntes</td><td>Transferências para despesas de capital</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>A transferência segue o destino</b>Recebeu para construir? É <b>de capital</b>.</div>`,
+      av: ['O <b>superávit do orçamento corrente</b> é receita de capital, mas <b>não é item</b> da receita orçamentária.', 'Amortização de empréstimo <b>concedido</b> é receita de capital.', '<b>Venda de bens</b> é capital. <b>Aluguel</b> é corrente.'] },
     { t: '🪜 Estágios', ini: 'a receita dá passos até chegar ao cofre: calcular, cobrar, receber e guardar.', h: `
-      <ul><li><b>1. Previsão:</b> estima-se quanto vai entrar.</li><li><b>2. Lançamento:</b> identifica-se <b>quem deve</b> e inscreve-se o débito.</li><li><b>3. Arrecadação:</b> o contribuinte <b>paga ao banco</b>.</li><li><b>4. Recolhimento:</b> o banco <b>repassa ao Tesouro</b>.</li></ul>
-      <p><b>Nem toda receita passa por todos.</b> Uma doação em dinheiro não tem lançamento.</p>
-      <p><b>De que ano é a receita?</b> Do ano da <b>arrecadação</b>, e não do recolhimento.</p>
-      <p><b>Recolhimento:</b> segue a <b>unidade de tesouraria</b>. Não se criam caixas especiais.</p>` },
+      <div class="ce-fx"><div><b>Previsão</b><span>Estima-se quanto vai entrar</span></div><div class="ce-az"><b>Lançamento</b><span>Identifica-se <b>quem deve</b></span></div><div class="ce-am"><b>Arrecadação</b><span>O contribuinte <b>paga ao banco</b></span></div><div class="ce-vd"><b>Recolhimento</b><span>O banco <b>repassa ao Tesouro</b></span></div></div>`,
+      av: ['A receita é do ano da <b>arrecadação</b>, e não do recolhimento.', '<b>Nem toda receita</b> passa por todos os estágios. Uma doação em dinheiro não tem lançamento.', 'O recolhimento segue a <b>unidade de tesouraria</b>: não se criam caixas especiais.'] },
     { t: '⚖️ Primária, financeira e fonte', ini: 'uma parte do dinheiro vem do esforço de arrecadar. Outra vem de dívida ou de aplicação.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Receita</th><th>Entra no resultado primário?</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Primária</b></td><td><b>Sim</b></td><td>Tributos, aluguéis, concessões</td></tr>
-      <tr><td><b>Financeira</b></td><td><b>Não</b></td><td>Emissão de títulos, juros de aplicações</td></tr></tbody></table></div>
-      <p><b>Fonte ou destinação de recursos:</b> liga a receita à despesa. Mostra se o dinheiro é <b>livre</b> ou <b>vinculado</b>, isto é, com uso já definido.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Primária</b><small>Tributos, aluguéis, concessões</small><b>Entra</b> no resultado primário</div><div class="ce-am"><b>Financeira</b><small>Emissão de títulos, juros de aplicações</small><b>Não entra</b></div></div>
+      <div class="ce-cx ce-az"><b>Fonte ou destinação de recursos</b>Liga a receita à despesa. Mostra se o dinheiro é <b>livre</b> ou <b>vinculado</b>, isto é, com uso já definido.</div>`,
+      av: ['<b>Juros de aplicações</b> são receita financeira.', '<b>Aluguel e concessão</b> são primárias, e não financeiras.', 'A <b>fonte</b> mostra o uso do dinheiro, e não quem pagou o tributo.'] },
     { t: '🔭 Previsão da receita', ini: 'antes de gastar, é preciso estimar quanto vai entrar. A LRF exige que essa conta seja séria.', h: `
-      <p><b>A previsão considera:</b> mudanças na lei, <b>inflação</b>, <b>crescimento</b> da economia e outros fatores.</p>
-      <p><b>E vem com:</b></p>
-      <ul><li>a evolução dos <b>3 anos</b> anteriores;</li><li>a projeção para os <b>2 anos</b> seguintes;</li><li>a metodologia do cálculo.</li></ul>
-      <p><b>O Legislativo pode refazer a conta?</b> Só se houver <b>erro ou omissão</b> técnica ou legal.</p>
-      <p><b>Metas:</b> em até 30 dias da publicação do orçamento, a receita é dividida em metas <b>bimestrais</b>.</p>
-      <p><b>Não cobrou seus impostos?</b> O ente <b>não recebe</b> transferência voluntária.</p>` }
+      <p><b>A previsão considera</b> mudanças na lei, <b>inflação</b>, <b>crescimento</b> da economia e outros fatores.</p>
+      <div class="ce-fx"><div><b>3 anos anteriores</b><span>Evolução</span></div><div class="ce-az"><b>Ano do orçamento</b><span>Metodologia do cálculo</span></div><div><b>2 anos seguintes</b><span>Projeção</span></div></div>
+      <p><b>Metas:</b> em até 30 dias da publicação do orçamento, a receita é dividida em metas <b>bimestrais</b>.</p>`,
+      av: ['O Legislativo só refaz a conta se houver <b>erro ou omissão</b> técnica ou legal.', 'O ente que não cobra seus <b>impostos</b> não recebe transferência <b>voluntária</b>.', 'As metas de arrecadação são <b>bimestrais</b>, e não mensais.'] }
   ],
   bizus: ['Tributo é derivada; aluguel é originária.', 'Dívida e venda de bem: capital.', 'Pagou ao banco, está arrecadada.', 'Dinheiro emprestado não melhora o primário.', 'Três anos atrás, dois à frente.'],
   jogos: [

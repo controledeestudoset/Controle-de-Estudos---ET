@@ -4,51 +4,36 @@ const L = 'https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2011/lei/l12527.h
 centralAdd({
   id: 'adm-lai', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 12.527/2011 e Constituição, art. 5º, XXXIII, conferidas no Planalto; decisão do STF sobre a remuneração de servidores em resumo nosso, conferida em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📂 Regra geral e quem deve cumprir', ini: 'a informação pública é sua. O órgão só guarda para você.', h: `
-      <p><b>A publicidade é a regra. O sigilo é a exceção.</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Cumpre a lei?</th></tr></thead><tbody>
-      <tr><td>União, estados, DF e municípios</td><td><b>Sim</b>, os três Poderes</td></tr>
-      <tr><td>Tribunal de Contas e Ministério Público</td><td><b>Sim</b></td></tr>
-      <tr><td>Autarquias, fundações e <b>estatais</b></td><td><b>Sim</b></td></tr>
-      <tr><td>ONG que recebe <b>dinheiro público</b></td><td><b>Só</b> sobre a parte que recebeu</td></tr></tbody></table></div>
-      <p><b>É lei nacional:</b> vale para todos os entes, e não só para a União.</p>
-      <p><b>Salário de servidor:</b> segundo o STF, pode ser divulgado <b>com o nome</b> da pessoa. Desde a <b>EC 143/2026</b>, a Constituição <b>obriga</b> a divulgar cada valor recebido, de forma <b>individualizada</b>.</p>` },
+      <div class="ce-cx ce-az"><b>A regra</b><b>A publicidade é a regra. O sigilo é a exceção.</b></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Cumpre a lei?</th></tr></thead><tbody><tr><td>União, estados, DF e municípios</td><td><b>Sim</b>, os três Poderes</td></tr><tr><td>Tribunal de Contas e Ministério Público</td><td><b>Sim</b></td></tr><tr><td>Autarquias, fundações e <b>estatais</b></td><td><b>Sim</b></td></tr><tr><td>ONG que recebe <b>dinheiro público</b></td><td><b>Só</b> sobre a parte que recebeu</td></tr></tbody></table></div>
+      <p><b>Salário de servidor:</b> segundo o STF, pode ser divulgado <b>com o nome</b> da pessoa.</p>
+      <div class="ce-cx ce-am"><b>🆕 EC 143/2026</b>A Constituição <b>obriga</b> a divulgar cada valor recebido, de forma <b>individualizada</b>.</div>`,
+      av: ['<b>É lei nacional</b>: vale para todos os entes, e não só para a União.', 'ONG só presta informação sobre a parte <b>pública</b> que recebeu.', '<b>Estatais</b> também cumprem a lei.'] },
     { t: '📢 Transparência ativa e passiva', ini: 'às vezes o órgão publica sozinho. Às vezes ele responde a quem pergunta.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Ativa</th><th>Passiva</th></tr></thead><tbody>
-      <tr><td><b>Como</b></td><td>O órgão divulga <b>sem pedido</b></td><td>O órgão <b>responde</b> a um pedido</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Gastos no site</td><td>Cópia pedida por um morador</td></tr></tbody></table></div>
-      <p><b>O que deve ser publicado sem pedido:</b></p>
-      <ul><li>estrutura, endereço e telefone do órgão;</li><li><b>repasses</b> e <b>despesas</b>;</li><li><b>licitações</b> e <b>contratos</b>;</li><li>dados de programas e obras;</li><li>perguntas mais frequentes.</li></ul>
-      <p><b>Site oficial:</b> é <b>obrigatório</b>. Município com até <b>10 mil habitantes</b> é dispensado da internet para essa lista, mas ainda deve divulgar os dados de receita e despesa exigidos pela Lei de Responsabilidade Fiscal.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Ativa</b>O órgão divulga <b>sem pedido</b>. Ex.: gastos no site.</div><div class="ce-az"><b>Passiva</b>O órgão <b>responde</b> a um pedido. Ex.: cópia pedida por um morador.</div></div>
+      <h4>O que deve ser publicado sem pedido</h4>
+      <ul><li>Estrutura, endereço e telefone do órgão.</li><li><b>Repasses</b> e <b>despesas</b>.</li><li><b>Licitações</b> e <b>contratos</b>.</li><li>Dados de programas e obras.</li><li>Perguntas mais frequentes.</li></ul>
+      <p><b>Site oficial:</b> é <b>obrigatório</b>.</p>`,
+      av: ['Município com até <b>10 mil habitantes</b> é dispensado da internet para essa lista.', 'Mesmo assim, ele deve divulgar os dados de <b>receita e despesa</b> da Lei de Responsabilidade Fiscal.', '<b>Ativa</b> é sem pedido. <b>Passiva</b> é com pedido.'] },
     { t: '✉️ O pedido', ini: 'qualquer pessoa pode pedir. Não precisa dizer por quê.', h: `
-      <p><b>O pedido precisa ter só duas coisas:</b> <b>quem</b> pede e <b>o que</b> pede.</p>
-      <p><b>O órgão não pode exigir o motivo</b> do pedido de informação de interesse público.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Etapa</th><th>Prazo</th></tr></thead><tbody>
-      <tr><td>Informação <b>disponível</b></td><td><b>Na hora</b></td></tr>
-      <tr><td>Não dá para entregar na hora</td><td>Até <b>20 dias</b></td></tr>
-      <tr><td>Prorrogação, com <b>justifi&shy;cativa</b></td><td>Mais <b>10 dias</b></td></tr></tbody></table></div>
-      <p><b>Custo:</b> a busca é <b>gratuita</b>. Só pode ser cobrado o custo da <b>reprodução</b> (cópia). Quem não pode pagar é <b>isento</b>.</p>
-      <p><b>Se uma parte for sigilosa,</b> o órgão entrega a <b>outra parte</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Precisa ter</b><b>Quem</b> pede e <b>o que</b> pede</div><div class="ce-vm"><b>Não pode ser exigido</b>O <b>motivo</b> do pedido de informação de interesse público</div></div>
+      <div class="ce-fx"><div class="ce-vd"><b>Disponível</b><span><b>Na hora</b></span></div><div><b>Não dá na hora</b><span>Até <b>20 dias</b></span></div><div class="ce-am"><b>Prorrogação justificada</b><span>Mais <b>10 dias</b></span></div></div>
+      <p><b>Se uma parte for sigilosa,</b> o órgão entrega a <b>outra parte</b>.</p>`,
+      av: ['A busca é <b>gratuita</b>. Só pode ser cobrada a <b>reprodução</b> (cópia), e quem não pode pagar é <b>isento</b>.', 'A prorrogação exige <b>justificativa</b>.', 'Parte sigilosa <b>não</b> autoriza negar tudo.'] },
     { t: '🚪 Negou? Recurso', ini: 'se o órgão disser não, ele precisa explicar. E você pode recorrer.', h: `
       <p><b>A negativa deve ter motivo.</b> A pessoa tem direito a receber a <b>decisão completa</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Passo</th><th>Prazo</th></tr></thead><tbody>
-      <tr><td>Pessoa <b>recorre</b> ao superior</td><td><b>10 dias</b></td></tr>
-      <tr><td>Superior <b>decide</b></td><td><b>5 dias</b></td></tr></tbody></table></div>
+      <div class="ce-fx"><div><b>Pessoa recorre ao superior</b><span><b>10 dias</b></span></div><div class="ce-az"><b>Superior decide</b><span><b>5 dias</b></span></div></div>
       <p><b>No Executivo federal,</b> ainda há a <b>CGU</b>, que decide em <b>5 dias</b>. Depois dela, cabe recurso à <b>Comissão Mista de Reavaliação de Informações</b>.</p>
-      <p><b>Nunca podem ser negadas:</b></p>
-      <ul><li>a informação <b>necessária à defesa de direitos fundamentais</b>;</li><li>a informação sobre <b>violação de direitos humanos</b> praticada por agente público.</li></ul>
-      <p><b>Servidor que recusa ou atrasa de propósito</b> comete <b>conduta ilícita</b>.</p>` },
+      <div class="ce-cx ce-vm"><b>Nunca podem ser negadas</b><ul><li>A informação <b>necessária à defesa de direitos fundamentais</b></li><li>A informação sobre <b>violação de direitos humanos</b> praticada por agente público</li></ul></div>`,
+      av: ['São <b>10 dias</b> para recorrer e <b>5</b> para decidir.', 'A CGU só entra no Executivo <b>federal</b>.', 'Servidor que recusa ou atrasa <b>de propósito</b> comete <b>conduta ilícita</b>.'] },
     { t: '🔒 Sigilo e dados pessoais', ini: 'alguns dados podem ficar guardados por um tempo. Mas não para sempre.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grau</th><th>Prazo máximo</th></tr></thead><tbody>
-      <tr><td><b>Ultrassecreta</b></td><td><b>25 anos</b></td></tr>
-      <tr><td><b>Secreta</b></td><td><b>15 anos</b></td></tr>
-      <tr><td><b>Reservada</b></td><td><b>5 anos</b></td></tr></tbody></table></div>
-      <p><b>O prazo conta</b> da <b>produção</b> da informação. Quando acaba, ela fica pública <b>automaticamente</b>.</p>
-      <p><b>Renovação:</b> só a <b>ultrassecreta</b>, <b>uma vez</b>.</p>
+      <div class="ce-fx"><div class="ce-vm"><b>Ultrassecreta</b><span><b>25 anos</b></span></div><div class="ce-am"><b>Secreta</b><span><b>15 anos</b></span></div><div><b>Reservada</b><span><b>5 anos</b></span></div></div>
       <p><b>Quem classifica como ultrassecreta?</b> No governo federal: <b>presidente</b>, <b>vice</b>, <b>ministros</b>, <b>comandantes militares</b> e <b>chefes de missões</b> permanentes no exterior.</p>
-      <p><b>Dado pessoal íntimo:</b> fica restrito por até <b>100 anos</b>, mesmo sem classificação. Terceiros só veem com <b>lei</b> ou <b>consentimento</b>.</p>
-      <p><b>O consentimento é dispensado,</b> por exemplo, em <b>ordem judicial</b> e na defesa de <b>direitos humanos</b>.</p>` }
+      <div class="ce-cx ce-az"><b>Dado pessoal íntimo</b>Fica restrito por até <b>100 anos</b>, mesmo sem classificação. Terceiros só veem com <b>lei</b> ou <b>consentimento</b>. O consentimento é dispensado, por exemplo, em <b>ordem judicial</b> e na defesa de <b>direitos humanos</b>.</div>`,
+      av: ['O prazo conta da <b>produção</b> da informação, e não da classificação. Quando acaba, ela fica pública <b>automaticamente</b>.', 'Só a <b>ultrassecreta</b> se renova, e <b>uma vez</b>.', 'Os 100 anos são do <b>dado pessoal</b>, e não de um grau de sigilo.'] }
   ],
   bizus: ['Publicidade é regra; sigilo é exceção.', 'Ativa: sem pedido. Passiva: com pedido.', 'Pedido: 20 dias, mais 10.', 'Recorre em 10, decide em 5.', 'Ultra 25, secreta 15, reservada 5.'],
   jogos: [

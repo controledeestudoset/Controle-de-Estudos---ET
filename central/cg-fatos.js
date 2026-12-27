@@ -2,51 +2,36 @@
 centralAdd({
   id: 'cg-fatos', revisado: '2026-12-27',
   fontes: 'Classificação consagrada da contabilidade, em resumo nosso, conferida em material de estudo; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🚦 Ato ou fato?', ini: 'nem tudo o que a empresa faz vai para o balanço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Ato</th><th>Fato</th></tr></thead><tbody>
-      <tr><td><b>Muda o patrimônio?</b></td><td><b>Não</b></td><td><b>Sim</b></td></tr>
-      <tr><td><b>É lançado?</b></td><td>Não nas contas patri&shy;moniais</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td><b>Assinar</b> contrato, contratar empregado</td><td><b>Comprar</b>, pagar, vender</td></tr></tbody></table></div>
-      <p><b>Ato relevante:</b> pode afetar o patrimônio <b>no futuro</b>. Exemplo: dar um <b>aval</b>. Ele pode ser controlado em <b>contas de compensação</b>.</p>
-      <p><b>Nem todo fato vem da vontade da empresa.</b> Um <b>incêndio</b> também é fato contábil, pois muda o patrimônio.</p>
-      <p><b>A pergunta-chave:</b> mudou algum <b>bem</b>, <b>direito</b>, <b>obrigação</b> ou o patrimônio líquido? Então é <b>fato</b>.</p>` },
+      <div class="ce-cp"><div><b>Ato</b><ul><li><b>Não</b> muda o patrimônio</li><li>Não é lançado nas contas patrimoniais</li><li>Exemplo: <b>assinar</b> contrato, contratar empregado</li></ul></div><div class="ce-az"><b>Fato</b><ul><li><b>Muda</b> o patrimônio</li><li>É lançado</li><li>Exemplo: <b>comprar</b>, pagar, vender</li></ul></div></div>
+      <div class="ce-cx ce-am"><b>🔑 A pergunta-chave</b>Mudou algum <b>bem</b>, <b>direito</b>, <b>obrigação</b> ou o patrimônio líquido? Então é <b>fato</b>.</div>
+      <p><b>Ato relevante:</b> pode afetar o patrimônio <b>no futuro</b>, como dar um <b>aval</b>. Pode ser controlado em <b>contas de compensação</b>.</p>`,
+      av: ['<b>Incêndio</b> também é fato contábil, mesmo sem a vontade da empresa.', 'Assinar o contrato é <b>ato</b>. O fato vem quando o patrimônio muda.', 'O aval pode ser controlado, mas em contas de <b>compensação</b>.'] },
     { t: '🔄 Fato permutativo', ini: 'é uma troca. O patrimônio líquido continua com o mesmo valor.', h: `
-      <p><b>Também se chama</b> qualitativo ou compensativo.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Troca</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Ativo</b> por ativo</td><td>Comprar estoque <b>à vista</b></td></tr>
-      <tr><td><b>Sobem</b> ativo e passivo</td><td>Comprar estoque <b>a prazo</b></td></tr>
-      <tr><td><b>Caem</b> ativo e passivo</td><td><b>Pagar</b> fornecedor</td></tr>
-      <tr><td><b>Passivo</b> por passivo</td><td>Descontar o <b>INSS</b> do empregado no salário a pagar</td></tr>
-      <tr><td><b>PL</b> por PL</td><td>Aumentar o capital com <b>reservas</b></td></tr></tbody></table></div>
-      <p><b>Cuidado:</b> o <b>total do ativo</b> pode mudar. O que não muda é o <b>patrimônio líquido</b>.</p>` },
+      <div class="ce-cx ce-az"><b>A ideia</b>É só troca: o <b>patrimônio líquido não muda</b>. Também se chama qualitativo ou compensativo.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Troca</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Ativo</b> por ativo</td><td>Comprar estoque <b>à vista</b></td></tr><tr><td><b>Sobem</b> ativo e passivo</td><td>Comprar estoque <b>a prazo</b></td></tr><tr><td><b>Caem</b> ativo e passivo</td><td><b>Pagar</b> fornecedor</td></tr><tr><td><b>Passivo</b> por passivo</td><td>Descontar o <b>INSS</b> do empregado no salário a pagar</td></tr><tr><td><b>PL</b> por PL</td><td>Aumentar o capital com <b>reservas</b></td></tr></tbody></table></div>`,
+      av: ['O <b>total do ativo</b> pode mudar. O que não muda é o <b>PL</b>.', 'Comprar a prazo é permutativo: sobem o <b>ativo</b> e o <b>passivo</b>.', 'Aumentar o capital com <b>reservas</b> é troca dentro do PL.'] },
     { t: '📈 Fato modificativo', ini: 'muda o valor do patrimônio líquido, sem troca.', h: `
-      <p><b>Também se chama</b> quantitativo.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Efeito no PL</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Aumen&shy;tativo</b></td><td><b>Sobe</b></td><td>Receber um <b>aluguel</b> do mês</td></tr>
-      <tr><td><b>Diminu&shy;tivo</b></td><td><b>Cai</b></td><td>Registrar o <b>salário</b> do mês</td></tr></tbody></table></div>
-      <p><b>Onde aparece:</b> em geral, há uma <b>receita</b> ou uma <b>despesa</b>.</p>
-      <p><b>Os sócios também mudam o PL:</b></p>
-      <ul><li><b>integralizar</b> capital em dinheiro: <b>aumentativo</b>, sem receita;</li><li><b>declarar</b> dividendo: <b>diminutivo</b>, sem despesa.</li></ul>
-      <p><b>Perdão de dívida</b> a favor da empresa é aumentativo: o passivo cai, e nada sai do ativo.</p>` },
+      <div class="ce-cx ce-az"><b>A ideia</b>O <b>patrimônio líquido muda</b>. Também se chama quantitativo. Em geral, há uma <b>receita</b> ou uma <b>despesa</b>.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Aumentativo</b><small>o PL sobe</small>Receber um <b>aluguel</b> do mês</div><div class="ce-vm"><b>Diminutivo</b><small>o PL cai</small>Registrar o <b>salário</b> do mês</div></div>
+      <h4>Os sócios também mudam o PL</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Integralizar capital em dinheiro</b><b>Aumentativo</b>, sem receita.</div><div class="ce-vm"><b>Declarar dividendo</b><b>Diminutivo</b>, sem despesa.</div></div>
+      <p><b>Perdão de dívida</b> a favor da empresa é aumentativo: o passivo cai, e nada sai do ativo.</p>`,
+      av: ['O PL pode mudar <b>sem</b> receita nem despesa: capital e dividendo.', 'O dividendo reduz o PL na <b>declaração</b>, e não no pagamento.', 'Dívida perdoada <b>aumenta</b> o PL da empresa que devia.'] },
     { t: '🧩 Fato misto', ini: 'é a troca e a mudança juntas, no mesmo fato.', h: `
-      <p><b>Também se chama</b> composto. Há <b>duas</b> partes: uma troca e uma receita ou despesa.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fato</th><th>PL</th><th>Tipo</th></tr></thead><tbody>
-      <tr><td><b>Receber</b> com juros</td><td>Sobe</td><td>Aumentativo</td></tr>
-      <tr><td><b>Pagar</b> com desconto</td><td>Sobe</td><td>Aumentativo</td></tr>
-      <tr><td><b>Pagar</b> com juros</td><td>Cai</td><td>Diminutivo</td></tr>
-      <tr><td><b>Receber</b> dando desconto</td><td>Cai</td><td>Diminutivo</td></tr></tbody></table></div>
-      <p><b>Venda com lucro</b> é mista aumentativa. <b>Venda com prejuízo</b> é mista diminutiva.</p>
-      <p><b>Exemplo:</b> a loja paga uma dívida de R$ 1.000 com R$ 950.</p>
-      <ul><li>passivo: menos 1.000;</li><li>caixa: menos 950;</li><li>PL: <b>mais 50</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>A ideia</b>Há <b>duas</b> partes: uma troca e uma receita ou despesa. Também se chama composto.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Aumentativo</b><small>o PL sobe</small><ul><li><b>Receber</b> com juros</li><li><b>Pagar</b> com desconto</li><li>Venda com lucro</li></ul></div><div class="ce-vm"><b>Diminutivo</b><small>o PL cai</small><ul><li><b>Pagar</b> com juros</li><li><b>Receber</b> dando desconto</li><li>Venda com prejuízo</li></ul></div></div>
+      <h4>Exemplo: dívida de R$ 1.000 paga com R$ 950</h4>
+      <div class="ce-cp"><div><b>Passivo</b>menos 1.000</div><div><b>Caixa</b>menos 950</div><div class="ce-vd"><b>PL</b><b>mais 50</b></div></div>`,
+      av: ['<b>Pagar com desconto</b> aumenta o PL. Quem lê “pagar” pensa em diminuição.', 'Juros têm dois lados: <b>receber</b> aumenta o PL; <b>pagar</b> diminui.', 'Venda com lucro é <b>mista</b>, pois também troca o estoque por dinheiro ou direito.'] },
     { t: '🧮 Como classificar sem errar', ini: 'três perguntas resolvem qualquer questão.', h: `
-      <ol><li><b>Mudou o patrimônio?</b> Se não, é <b>ato</b>.</li><li><b>O PL mudou de valor?</b> Se não, é <b>permutativo</b>.</li><li><b>Houve troca junto?</b> Se não, é <b>modificativo</b>. Se sim, é <b>misto</b>.</li></ol>
-      <p><b>Três casos que confundem:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>É</th><th>Por quê</th></tr></thead><tbody>
-      <tr><td><b>Pagar</b> o salário do mês passado</td><td>Permu&shy;tativo</td><td>A despesa já foi lançada</td></tr>
-      <tr><td><b>Pagar</b> dividendo já declarado</td><td>Permu&shy;tativo</td><td>O PL caiu na declaração</td></tr>
-      <tr><td>Receber <b>adian&shy;tamento</b> de cliente</td><td>Permu&shy;tativo</td><td>Surge uma obrigação</td></tr></tbody></table></div>
-      <p><b>Dica:</b> escreva a equação <b>A = P + PL</b> e anote o que sobe e o que cai.</p>` }
+      <div class="ce-pa"><div><b>Mudou o patrimônio?</b> Se não, é <b>ato</b>.</div><div><b>O PL mudou de valor?</b> Se não, é <b>permutativo</b>.</div><div><b>Houve troca junto?</b> Se não, é <b>modificativo</b>. Se sim, é <b>misto</b>.</div></div>
+      <h4>Três casos que confundem</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>É</th><th>Por quê</th></tr></thead><tbody><tr><td><b>Pagar</b> o salário do mês passado</td><td>Permu&shy;tativo</td><td>A despesa já foi lançada</td></tr><tr><td><b>Pagar</b> dividendo já declarado</td><td>Permu&shy;tativo</td><td>O PL caiu na declaração</td></tr><tr><td>Receber <b>adian&shy;tamento</b> de cliente</td><td>Permu&shy;tativo</td><td>Surge uma obrigação</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>💡 Dica</b>Escreva <b>A = P + PL</b> e anote o que sobe e o que cai.</div>`,
+      av: ['Pagar salário do mês passado é <b>permutativo</b>: a despesa já foi lançada.', 'Pagar dividendo já declarado <b>não</b> reduz o PL de novo.', 'Adiantamento de cliente não é receita: surge uma <b>obrigação</b>.'] }
   ],
   bizus: ['Mudou o patrimônio? É fato.', 'Permutativo: o PL fica parado.', 'Só receita ou só despesa: modificativo.', 'Juro ou desconto no pagamento: misto.', 'Pagar o que já foi lançado é permuta.'],
   jogos: [

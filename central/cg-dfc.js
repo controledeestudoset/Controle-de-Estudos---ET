@@ -4,55 +4,35 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-dfc', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 176 e 188, conferidos no Planalto; CPC 03 (R2), com as mudanças da Revisão 28/2025 do CPC para exercícios iniciados a partir de 1º de janeiro de 2027, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '💵 O que ela mostra', ini: 'a DFC explica por que o dinheiro aumentou ou diminuiu no ano.', h: `
-      <p><b>Caixa</b> é o dinheiro em mãos e no banco. <b>Equivalente de caixa</b> é aplicação que:</p>
-      <ul><li>é de <b>curto prazo</b>, em geral até <b>3 meses</b>;</li><li>vira dinheiro <b>rápido</b>;</li><li>tem risco <b>insignificante</b> de mudar de valor.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>É caixa ou equivalente?</th></tr></thead><tbody>
-      <tr><td>Título que vence em <b>60 dias</b> da compra</td><td>Em geral, <b>sim</b></td></tr>
-      <tr><td><b>Ações</b> de outra empresa</td><td>Em regra, <b>não</b></td></tr></tbody></table></div>
-      <p><b>Passar dinheiro do banco para um equivalente</b> não aparece na DFC. Só mudou de lugar.</p>
-      <p><b>Quem faz:</b> a Lei das S.A. dispensa a companhia <b>fechada</b> com patrimônio líquido menor que <b>R$ 2 milhões</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Caixa</b>Dinheiro em mãos e no banco</div><div class="ce-az"><b>Equivalente de caixa</b><ul><li><b>Curto prazo</b>, em geral até <b>3 meses</b></li><li>Vira dinheiro <b>rápido</b></li><li>Risco <b>insignificante</b> de mudar de valor</li></ul></div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Em geral, é equivalente</b>Título que vence em <b>60 dias</b> da compra</div><div class="ce-vm"><b>Em regra, não é</b><b>Ações</b> de outra empresa</div></div>
+      <p><b>Quem fica dispensada:</b> pela Lei das S.A., a companhia <b>fechada</b> com patrimônio líquido menor que <b>R$ 2 milhões</b>.</p>`,
+      av: ['Passar dinheiro do banco para um <b>equivalente</b> não aparece na DFC. Só mudou de lugar.', 'O prazo do título conta da <b>compra</b>.', 'A dispensa exige as duas coisas: ser <b>fechada</b> e ter PL menor que R$ 2 milhões.'] },
     { t: '🗂️ As três atividades', ini: 'cada entrada ou saída vai para um de três grupos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Atividade</th><th>Ideia</th><th>Exemplos</th></tr></thead><tbody>
-      <tr><td><b>Opera&shy;cional</b></td><td>O <b>dia a dia</b></td><td>Clientes, forne&shy;cedores, salários, impostos</td></tr>
-      <tr><td><b>Inves&shy;timento</b></td><td>Comprar e vender bens de <b>longo prazo</b></td><td>Máquina, imóvel, ações de outras empresas</td></tr>
-      <tr><td><b>Financia&shy;mento</b></td><td>Dinheiro de <b>sócios e bancos</b></td><td>Emprés&shy;timo, emissão de ações, dividendo pago</td></tr></tbody></table></div>
-      <p><b>Pegadinha:</b> <b>emprestar</b> dinheiro a outra empresa é investimento. <b>Pegar</b> emprestado é financiamento.</p>
-      <p><b>Máquina comprada com financiamento direto:</b> não passou pelo caixa, então <b>não entra</b>. Vai para as <b>notas</b>.</p>
-      <p><b>Venda de máquina:</b> entra no investimento o valor <b>recebido</b>, e não o lucro.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Operacional</b><small>o dia a dia</small>Clientes, fornecedores, salários, impostos</div><div class="ce-am"><b>Investimento</b><small>bens de longo prazo</small>Máquina, imóvel, ações de outras empresas</div><div class="ce-vd"><b>Financiamento</b><small>sócios e bancos</small>Empréstimo, emissão de ações, dividendo pago</div></div>
+      <p><b>Máquina comprada com financiamento direto</b> não passou pelo caixa: <b>não entra</b>. Vai para as <b>notas</b>.</p>`,
+      av: ['<b>Emprestar</b> dinheiro a outra empresa é investimento. <b>Pegar</b> emprestado é financiamento.', 'Na venda de máquina, entra o valor <b>recebido</b>, e não o lucro.', 'Comprar máquina é <b>investimento</b>, e não operacional.'] },
     { t: '🔀 Juros e dividendos: o que muda', ini: 'a regra mudou para exercícios que começam a partir de 1º de janeiro de 2027.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fluxo</th><th>Até 2026 (preferido)</th><th>A partir de 2027</th></tr></thead><tbody>
-      <tr><td>Juros <b>pagos</b></td><td>Opera&shy;cional</td><td><b>Financia&shy;mento</b></td></tr>
-      <tr><td>Juros <b>recebidos</b></td><td>Opera&shy;cional</td><td><b>Investi&shy;mento</b></td></tr>
-      <tr><td>Dividendos <b>recebidos</b></td><td>Opera&shy;cional</td><td><b>Investi&shy;mento</b></td></tr>
-      <tr><td>Dividendos <b>pagos</b></td><td>Financia&shy;mento</td><td>Financia&shy;mento</td></tr></tbody></table></div>
-      <p><b>Até 2026,</b> a norma só <b>encorajava</b>. A empresa podia escolher outra forma, com nota explicativa.</p>
-      <p><b>A partir de 2027,</b> a empresa comum <b>não escolhe</b> mais.</p>
-      <p><b>Bancos</b> e empresas que vivem de investir ou financiar clientes têm regra própria: seguem a classificação da <b>DRE</b>.</p>
-      <p><b>Na prova:</b> veja a data do edital e a norma citada.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fluxo</th><th>Até 2026 (preferido)</th><th>A partir de 2027</th></tr></thead><tbody><tr><td>Juros <b>pagos</b></td><td>Opera&shy;cional</td><td><b>Financia&shy;mento</b></td></tr><tr><td>Juros <b>recebidos</b></td><td>Opera&shy;cional</td><td><b>Investi&shy;mento</b></td></tr><tr><td>Dividendos <b>recebidos</b></td><td>Opera&shy;cional</td><td><b>Investi&shy;mento</b></td></tr><tr><td>Dividendos <b>pagos</b></td><td>Financia&shy;mento</td><td>Financia&shy;mento</td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Até 2026</b>A norma só <b>encorajava</b>. Dava para escolher outra forma, com nota explicativa.</div><div class="ce-am"><b>A partir de 2027</b>A empresa comum <b>não escolhe</b> mais.</div></div>
+      <p><b>Bancos</b> e empresas que vivem de investir ou financiar clientes seguem a classificação da <b>DRE</b>.</p>`,
+      av: ['Veja a <b>data do edital</b> e a norma citada antes de responder.', 'Dividendo <b>pago</b> não mudou: continua no financiamento.', 'Até 2026, o operacional era o <b>preferido</b>, e não o obrigatório.'] },
     { t: '➡️ Método direto', ini: 'mostra as entradas e saídas uma a uma.', h: `
-      <p><b>O método só muda o fluxo operacional.</b> Os outros dois ficam iguais, e o <b>total</b> também.</p>
-      <p><b>Recebido de clientes</b> = vendas + saldo inicial − saldo final.</p>
-      <p><b>Pago a fornecedores</b> = compras + saldo inicial − saldo final.</p>
-      <p><b>Exemplo:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dado</th><th>Valor</th></tr></thead><tbody>
-      <tr><td>Vendas do ano</td><td>60.000</td></tr>
-      <tr><td>Clientes no <b>início</b></td><td>+ 9.000</td></tr>
-      <tr><td>Clientes no <b>fim</b></td><td>− 14.000</td></tr>
-      <tr><td><b>Recebido</b></td><td><b>55.000</b></td></tr></tbody></table></div>
-      <p><b>Faltou o valor das compras?</b> Compras = CMV + estoque final − estoque inicial.</p>
-      <p><b>Quem usa o direto</b> também precisa apresentar a <b>conciliação</b> com o lucro.</p>` },
+      <div class="ce-cx ce-am"><b>O que o método muda</b>Só o fluxo <b>operacional</b>. Os outros dois e o <b>total</b> ficam iguais.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Recebido de clientes</b>vendas + saldo inicial − saldo final</div><div class="ce-vm"><b>Pago a fornecedores</b>compras + saldo inicial − saldo final</div></div>
+      <h4>Exemplo</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dado</th><th>Valor</th></tr></thead><tbody><tr><td>Vendas do ano</td><td>60.000</td></tr><tr><td>Clientes no <b>início</b></td><td>+ 9.000</td></tr><tr><td>Clientes no <b>fim</b></td><td>− 14.000</td></tr><tr><td><b>Recebido</b></td><td><b>55.000</b></td></tr></tbody></table></div>
+      <p><b>Faltou o valor das compras?</b> Compras = CMV + estoque final − estoque inicial.</p>`,
+      av: ['Clientes: <b>soma</b> o saldo inicial e <b>tira</b> o final. A banca inverte.', 'Use as <b>compras</b>, e não o CMV, para achar o que foi pago a fornecedores.', 'Quem usa o direto também apresenta a <b>conciliação</b> com o lucro.'] },
     { t: '↩️ Método indireto', ini: 'começa pelo lucro e tira o que não foi dinheiro.', h: `
-      <p><b>O ponto de partida mudou:</b> até 2026, o lucro <b>líquido</b>. A partir de 2027, o lucro <b>operacional</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ajuste</th><th>Sinal</th></tr></thead><tbody>
-      <tr><td><b>Depre&shy;ciação</b></td><td><b>+</b></td></tr>
-      <tr><td><b>Ganho</b> na venda de máquina</td><td><b>−</b></td></tr>
-      <tr><td>Clientes ou estoque <b>subiram</b></td><td><b>−</b></td></tr>
-      <tr><td>Fornecedores <b>subiram</b></td><td><b>+</b></td></tr></tbody></table></div>
-      <p><b>Por que esses sinais?</b></p>
-      <ul><li>ativo <b>subiu</b>: o dinheiro ficou <b>preso</b> ali;</li><li>passivo <b>subiu</b>: a empresa <b>adiou</b> o pagamento.</li></ul>
-      <p><b>Exemplo:</b> lucro de 20.000, depreciação de 3.000 e clientes que subiram 5.000. Caixa das operações: 20.000 + 3.000 − 5.000 = <b>18.000</b>.</p>` }
+      <div class="ce-cp"><div><b>Até 2026</b>Parte do lucro <b>líquido</b></div><div class="ce-am"><b>A partir de 2027</b>Parte do lucro <b>operacional</b></div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Soma (+)</b><ul><li><b>Depreciação</b></li><li>Fornecedores <b>subiram</b></li></ul></div><div class="ce-vm"><b>Diminui (−)</b><ul><li><b>Ganho</b> na venda de máquina</li><li>Clientes ou estoque <b>subiram</b></li></ul></div></div>
+      <p><b>Por quê?</b> Se o ativo <b>subiu</b>, o dinheiro ficou <b>preso</b> ali. Se o passivo <b>subiu</b>, a empresa <b>adiou</b> o pagamento.</p>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: lucro de 20.000, depreciação de 3.000 e clientes que subiram 5.000</b>20.000 + 3.000 − 5.000 = <b>18.000</b></div>`,
+      av: ['A depreciação é somada porque reduziu o lucro <b>sem tirar dinheiro</b>. Ela não gera caixa.', '<b>Ganho</b> na venda de máquina é tirado: o valor recebido já está no investimento.', 'Ativo subiu, <b>diminui</b>; passivo subiu, <b>soma</b>.'] }
   ],
   bizus: ['Só mudou de bolso? Não entra na DFC.', 'Emprestei: investimento. Peguei emprestado: financiamento.', '2027: pagou, financia; recebeu, investe.', 'O método só muda o operacional.', 'Ativo subiu, caixa cai; passivo subiu, caixa sobe.'],
   jogos: [

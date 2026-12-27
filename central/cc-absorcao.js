@@ -2,52 +2,37 @@
 centralAdd({
   id: 'cc-absorcao', revisado: '2026-12-26',
   fontes: 'Conceitos consagrados da contabilidade de custos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🧩 A diferença em uma frase', ini: 'os dois métodos discordam sobre um ponto só: o aluguel da fábrica entra no valor de cada produto ou vira gasto do mês?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Gasto</th><th>Absorção</th><th>Variável</th></tr></thead><tbody>
-      <tr><td>Custo <b>variável</b></td><td>Produto</td><td>Produto</td></tr>
-      <tr><td>Custo <b>fixo</b> de produção</td><td><b>Produto</b></td><td><b>Resultado do período</b></td></tr>
-      <tr><td><b>Despesas</b>, fixas ou variáveis</td><td>Resultado</td><td>Resultado</td></tr></tbody></table></div>
-      <p><b>Atenção:</b> a <b>despesa variável</b>, como a comissão, <b>não</b> entra no estoque em nenhum dos dois.</p>
-      <p><b>Exemplo que usaremos em tudo:</b></p>
-      <ul><li>produziu <b>1.000</b> e vendeu <b>800</b>, sem estoque inicial;</li><li>preço R$ 100, custo variável R$ 40 e comissão R$ 5 por unidade;</li><li>custos fixos <b>R$ 30.000</b> e despesas fixas R$ 10.000.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Gasto</th><th>Absorção</th><th>Variável</th></tr></thead><tbody><tr><td>Custo <b>variável</b></td><td>Produto</td><td>Produto</td></tr><tr><td>Custo <b>fixo</b> de produção</td><td><b>Produto</b></td><td><b>Resultado do período</b></td></tr><tr><td><b>Despesas</b>, fixas ou variáveis</td><td>Resultado</td><td>Resultado</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🔑 A única diferença</b>O custo <b>fixo de produção</b>. Na absorção, vai para o produto. No variável, vai direto ao resultado.</div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo que usaremos em tudo</b><ul><li>Produziu <b>1.000</b> e vendeu <b>800</b>, sem estoque inicial</li><li>Preço R$ 100, custo variável R$ 40 e comissão R$ 5 por unidade</li><li>Custos fixos <b>R$ 30.000</b> e despesas fixas R$ 10.000</li></ul></div>`,
+      av: ['<b>Despesa variável</b>, como a comissão, <b>não</b> entra no estoque em nenhum dos dois.', 'Despesa <b>fixa</b> também vai ao resultado nos dois.', 'O que muda é o custo <b>fixo</b>, e não o variável.'] },
     { t: '🧽 Custeio por absorção', ini: 'cada produto “absorve” um pedaço de todos os custos da fábrica. O que não foi vendido fica guardado no estoque com esse pedaço dentro.', h: `
-      <p><b>Custo unitário = custo variável + (custos fixos ÷ quantidade produzida)</b></p>
+      <div class="ce-cx ce-az"><b>Custo unitário</b>custo variável + (custos fixos ÷ quantidade produzida)</div>
       <p>40 + (30.000 ÷ <b>1.000</b>) = <b>R$ 70</b>.</p>
-      <div class="ce-tw"><table class="tbl"><tbody>
-      <tr><td>Vendas (800 × 100)</td><td>80.000</td></tr>
-      <tr><td>(−) CPV (800 × 70)</td><td>(56.000)</td></tr>
-      <tr><td><b>Lucro bruto</b></td><td><b>24.000</b></td></tr>
-      <tr><td>(−) Comissões (800 × 5)</td><td>(4.000)</td></tr>
-      <tr><td>(−) Despesas fixas</td><td>(10.000)</td></tr>
-      <tr><td><b>Lucro</b></td><td><b>10.000</b></td></tr></tbody></table></div>
-      <p>Estoque final: 200 × 70 = <b>R$ 14.000</b>.</p>
-      <p><b>Divida pela produção</b>, e não pela venda.</p>` },
+      <div class="ce-tw"><table class="tbl"><tbody><tr><td>Vendas (800 × 100)</td><td>80.000</td></tr><tr><td>(−) CPV (800 × 70)</td><td>(56.000)</td></tr><tr><td><b>Lucro bruto</b></td><td><b>24.000</b></td></tr><tr><td>(−) Comissões (800 × 5)</td><td>(4.000)</td></tr><tr><td>(−) Despesas fixas</td><td>(10.000)</td></tr><tr><td><b>Lucro</b></td><td><b>10.000</b></td></tr></tbody></table></div>
+      <p><b>Estoque final:</b> 200 × 70 = <b>R$ 14.000</b>.</p>`,
+      av: ['Divida o custo fixo pela <b>produção</b>, e não pela venda.', 'A comissão aparece <b>depois</b> do lucro bruto.', 'O estoque final <b>carrega</b> uma parte do custo fixo.'] },
     { t: '📈 Custeio variável', ini: 'aqui o produto só carrega o que ele mesmo gastou. O aluguel da fábrica vai inteiro para o resultado do mês, vendendo muito ou pouco.', h: `
-      <p><b>Custo unitário = só o custo variável</b> = R$ 40.</p>
-      <div class="ce-tw"><table class="tbl"><tbody>
-      <tr><td>Vendas (800 × 100)</td><td>80.000</td></tr>
-      <tr><td>(−) Custos variáveis (800 × 40)</td><td>(32.000)</td></tr>
-      <tr><td>(−) Comissões (800 × 5)</td><td>(4.000)</td></tr>
-      <tr><td><b>Margem de contribuição</b></td><td><b>44.000</b></td></tr>
-      <tr><td>(−) Custos fixos, inteiros</td><td>(30.000)</td></tr>
-      <tr><td>(−) Despesas fixas</td><td>(10.000)</td></tr>
-      <tr><td><b>Lucro</b></td><td><b>4.000</b></td></tr></tbody></table></div>
-      <p>Estoque final: 200 × 40 = <b>R$ 8.000</b>.</p>
-      <p>Também é chamado de custeio <b>direto</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Custo unitário</b>só o custo variável = R$ 40</div>
+      <div class="ce-tw"><table class="tbl"><tbody><tr><td>Vendas (800 × 100)</td><td>80.000</td></tr><tr><td>(−) Custos variáveis (800 × 40)</td><td>(32.000)</td></tr><tr><td>(−) Comissões (800 × 5)</td><td>(4.000)</td></tr><tr><td><b>Margem de contribuição</b></td><td><b>44.000</b></td></tr><tr><td>(−) Custos fixos, inteiros</td><td>(30.000)</td></tr><tr><td>(−) Despesas fixas</td><td>(10.000)</td></tr><tr><td><b>Lucro</b></td><td><b>4.000</b></td></tr></tbody></table></div>
+      <p><b>Estoque final:</b> 200 × 40 = <b>R$ 8.000</b>.</p>`,
+      av: ['Os custos fixos são descontados <b>inteiros</b>, mesmo com produto no estoque.', 'A <b>comissão</b> entra na margem de contribuição, mas não no estoque.', 'Também é chamado de custeio <b>direto</b>.'] },
     { t: '🔀 Por que os lucros diferem', ini: 'a diferença é o pedaço de custo fixo que ficou guardado no estoque. Sobrou produto, a absorção mostra lucro maior.', h: `
-      <p><b>Diferença = custo fixo unitário × variação do estoque em unidades</b></p>
+      <div class="ce-cx ce-az"><b>Diferença entre os lucros</b>custo fixo unitário × variação do estoque em unidades</div>
       <p>30 × 200 = <b>R$ 6.000</b>. Confere: 10.000 − 4.000.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Lucro maior</th></tr></thead><tbody>
-      <tr><td>Produção <b>maior</b> que vendas</td><td><b>Absorção</b></td></tr>
-      <tr><td>Produção <b>igual</b> às vendas</td><td><b>Iguais</b></td></tr>
-      <tr><td>Produção <b>menor</b> que vendas</td><td><b>Variável</b></td></tr></tbody></table></div>
-      <p>A tabela supõe custo fixo unitário <b>igual</b> entre os períodos.</p>` },
+      <h4>Qual lucro é maior?</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Produção maior que vendas</b><b>Absorção</b></div><div><b>Produção igual às vendas</b><b>Iguais</b></div><div class="ce-am"><b>Produção menor que vendas</b><b>Variável</b></div></div>`,
+      av: ['O estoque <b>cresceu</b>? A absorção dá lucro maior, pois guardou custo fixo nele.', 'Produção igual às vendas dá o <b>mesmo</b> lucro nos dois.', 'A regra supõe custo fixo unitário <b>igual</b> entre os períodos.'] },
     { t: '🎯 Para que serve cada um', ini: 'um serve para mostrar as contas ao público e ao Fisco. O outro ajuda o dono a decidir.', h: `
-      <ul><li><b>Absorção:</b> aceito nas demonstrações <b>externas</b>. Na norma contábil, o estoque inclui os custos fixos de produção.</li>
-      <li><b>Variável:</b> uso <b>gerencial</b>. Mostra a margem de contribuição e evita o rateio de custos fixos.</li></ul>
-      <p><b>Cuidado gerencial:</b> na absorção, <b>produzir mais</b> sem vender mais <b>aumenta o lucro</b>, porque parte do custo fixo vai para o estoque.</p>
-      <p>No exemplo, se a fábrica produzisse 1.500 e vendesse os mesmos 800, o fixo unitário cairia de R$ 30 para <b>R$ 20</b>. O lucro por absorção subiria para <b>R$ 18.000</b>. No variável, continuaria em <b>R$ 4.000</b>.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Absorção</b>Aceito nas demonstrações <b>externas</b>. O estoque inclui os custos fixos de produção.</div><div class="ce-vd"><b>Variável</b>Uso <b>gerencial</b>. Mostra a margem de contribuição e evita o rateio de custos fixos.</div></div>
+      <div class="ce-cx ce-am"><b>⚠️ Cuidado na absorção</b><b>Produzir mais</b> sem vender mais <b>aumenta o lucro</b>, porque parte do custo fixo vai para o estoque.</div>
+      <h4>No exemplo: produzir 1.500 e vender os mesmos 800</h4>
+      <div class="ce-fx"><div class="ce-az"><b>Absorção</b><span>Fixo unitário cai de R$ 30 para <b>R$ 20</b></span><small>lucro sobe para R$ 18.000</small></div></div>
+      <div class="ce-fx"><div class="ce-vd"><b>Variável</b><span>Nada muda</span><small>lucro continua em R$ 4.000</small></div></div>`,
+      av: ['O variável <b>não</b> serve para as demonstrações externas.', 'No variável, o lucro acompanha as <b>vendas</b>, e não a produção.', 'Lucro maior na absorção não quer dizer que se vendeu mais.'] }
   ],
   bizus: ['Só o custo FIXO separa os métodos.', 'Absorve tudo da fábrica; divide pelo que PRODUZIU.', 'No variável, o fixo vai inteiro para o resultado.', 'Sobrou estoque, sobrou lucro na absorção.', 'Absorção para fora; variável para dentro.'],
   jogos: [

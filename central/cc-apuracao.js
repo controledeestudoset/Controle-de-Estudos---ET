@@ -2,41 +2,37 @@
 centralAdd({
   id: 'cc-apuracao', revisado: '2026-12-26',
   fontes: 'Conceitos consagrados da contabilidade de custos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🧱 Os três ingredientes do custo', ini: 'todo produto junta três coisas: o material, o trabalho de quem faz e os gastos gerais da fábrica, como energia e aluguel.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Componente</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>MD</b> material direto</td><td>Madeira da mesa</td></tr>
-      <tr><td><b>MOD</b> mão de obra direta</td><td>Marceneiro</td></tr>
-      <tr><td><b>CIF</b> custos indiretos</td><td>Aluguel da fábrica, supervisor</td></tr></tbody></table></div>
-      <p><b>Dois agrupamentos que caem:</b></p>
-      <ul><li><b>Custo primário</b> = MD + MOD.</li><li><b>Custo de transformação</b> = MOD + CIF.</li></ul>
-      <p>A <b>MOD aparece nos dois</b>. Por isso, somar os dois conta a MOD <b>duas vezes</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>MD</b>Material direto: madeira da mesa</div><div class="ce-am"><b>MOD</b>Mão de obra direta: marceneiro</div><div class="ce-vm"><b>CIF</b>Custos indiretos: aluguel da fábrica, supervisor</div></div>
+      <h4>Dois agrupamentos que caem</h4>
+      <div class="ce-cp"><div><b>Custo primário</b>MD + MOD</div><div><b>Custo de transformação</b>MOD + CIF</div></div>`,
+      av: ['Somar os dois conta a <b>MOD duas vezes</b>.', 'O supervisor da fábrica é <b>CIF</b>, e não MOD.', 'Quem fica fora da transformação é o <b>material direto</b>.'] },
     { t: '🪵 Material consumido', ini: 'comprar não é gastar. Só entra no custo o material que saiu do estoque e foi para a produção.', h: `
-      <p><b>Consumo = estoque inicial + compras − estoque final</b></p>
-      <p><b>Exemplo que usaremos em tudo:</b> estoque inicial R$ 10.000, compras R$ 50.000 e estoque final R$ 8.000.</p>
-      <p>10.000 + 50.000 − 8.000 = <b>R$ 52.000</b>.</p>
-      <p>As compras entram <b>líquidas</b>: sem tributos recuperáveis e sem devoluções, e com o frete da compra.</p>` },
+      <div class="ce-cx ce-az"><b>Consumo</b>estoque inicial + compras − estoque final</div>
+      <h4>Exemplo que usaremos em tudo</h4>
+      <div class="ce-pa"><div>Estoque inicial: <b>10.000</b></div><div>Mais compras: <b>50.000</b></div><div>Menos estoque final: <b>8.000</b></div><div>Consumo: <b>R$ 52.000</b></div></div>`,
+      av: ['Custo é o material <b>consumido</b>, e não o comprado.', 'As compras entram <b>líquidas</b>: sem tributos recuperáveis e devoluções, e com o frete da compra.', 'O estoque final é <b>subtraído</b>.'] },
     { t: '🏭 CPP: custo de produção do período', ini: 'é tudo o que a fábrica gastou no mês para produzir, tenha terminado o produto ou não.', h: `
-      <p><b>CPP = MD consumido + MOD + CIF</b></p>
-      <p>Com MOD de R$ 30.000 e CIF de R$ 18.000:</p>
-      <p>52.000 + 30.000 + 18.000 = <b>R$ 100.000</b>.</p>
-      <ul><li>Custo primário: 52.000 + 30.000 = <b>82.000</b>.</li><li>Custo de transformação: 30.000 + 18.000 = <b>48.000</b>.</li></ul>
-      <p><b>Confira:</b> 82.000 + 48.000 − 30.000 de MOD repetida = 100.000.</p>` },
+      <div class="ce-cx ce-az"><b>CPP</b>MD consumido + MOD + CIF</div>
+      <h4>Exemplo: MOD de R$ 30.000 e CIF de R$ 18.000</h4>
+      <div class="ce-fx"><div><b>Material</b><span>52.000</span></div><div><b>MOD</b><span>+ 30.000</span></div><div><b>CIF</b><span>+ 18.000</span></div><div class="ce-az"><b>CPP</b><span><b>100.000</b></span></div></div>
+      <div class="ce-cp"><div><b>Custo primário</b>52.000 + 30.000 = <b>82.000</b></div><div><b>Custo de transformação</b>30.000 + 18.000 = <b>48.000</b></div></div>
+      <p><b>Confira:</b> 82.000 + 48.000 − 30.000 de MOD repetida = 100.000.</p>`,
+      av: ['O CPP é o que se gastou na produção do <b>período</b>, pronta ou não.', 'Despesa de <b>venda</b> e de <b>administração</b> não entra.', 'Use o material <b>consumido</b>, e não o comprado.'] },
     { t: '✅ CPA: custo da produção acabada', ini: 'é o custo do que ficou pronto no mês. Inclui o que já estava pela metade antes e deixa de fora o que não terminou.', h: `
-      <p><b>CPA = estoque inicial em elaboração + CPP − estoque final em elaboração</b></p>
-      <p>Com estoque inicial de R$ 12.000 e final de R$ 22.000:</p>
-      <p>12.000 + 100.000 − 22.000 = <b>R$ 90.000</b>.</p>
-      <ul><li>Estoque em elaboração <b>cresceu</b>: CPA <b>menor</b> que o CPP.</li><li><b>Diminuiu</b>: CPA <b>maior</b> que o CPP.</li><li><b>Não mudou</b>: são <b>iguais</b>.</li></ul>` },
+      <div class="ce-cx ce-az"><b>CPA</b>estoque inicial em elaboração + CPP − estoque final em elaboração</div>
+      <p><b>Exemplo:</b> 12.000 + 100.000 − 22.000 = <b>R$ 90.000</b>.</p>
+      <h4>O estoque em elaboração mudou?</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Cresceu</b>CPA <b>menor</b> que o CPP</div><div class="ce-vd"><b>Diminuiu</b>CPA <b>maior</b> que o CPP</div><div><b>Não mudou</b>São <b>iguais</b></div></div>`,
+      av: ['CPP e CPA só são iguais se o estoque em elaboração <b>não mudou</b>.', 'Aqui o estoque é o de produtos <b>em elaboração</b>, e não o de matéria-prima.', 'CPA pode ser <b>maior</b> que o CPP.'] },
     { t: '🛒 CPV e lucro bruto', ini: 'por fim, só vira gasto do resultado o custo do que foi vendido. O que está pronto e não saiu continua no estoque.', h: `
-      <p><b>CPV = estoque inicial de acabados + CPA − estoque final de acabados</b></p>
-      <p>Com estoque inicial de R$ 20.000 e final de R$ 30.000:</p>
-      <p>20.000 + 90.000 − 30.000 = <b>R$ 80.000</b>.</p>
-      <div class="ce-tw"><table class="tbl"><tbody>
-      <tr><td>Receita líquida de vendas</td><td>130.000</td></tr>
-      <tr><td>(−) CPV</td><td>(80.000)</td></tr>
-      <tr><td><b>Lucro bruto</b></td><td><b>50.000</b></td></tr></tbody></table></div>
-      <p><b>O padrão é sempre o mesmo:</b> inicial + entrou − final.</p>
-      <p>Comissões e despesas administrativas <b>não</b> entram: são descontadas <b>depois</b> do lucro bruto.</p>` }
+      <div class="ce-cx ce-az"><b>CPV</b>estoque inicial de acabados + CPA − estoque final de acabados</div>
+      <p><b>Exemplo:</b> 20.000 + 90.000 − 30.000 = <b>R$ 80.000</b>.</p>
+      <div class="ce-tw"><table class="tbl"><tbody><tr><td>Receita líquida de vendas</td><td>130.000</td></tr><tr><td>(−) CPV</td><td>(80.000)</td></tr><tr><td><b>Lucro bruto</b></td><td><b>50.000</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🔁 O padrão é sempre o mesmo</b>inicial + entrou − final. Só muda o estoque: material, em elaboração ou acabado.</div>`,
+      av: ['Comissões e despesas administrativas <b>não</b> entram: são descontadas <b>depois</b> do lucro bruto.', 'Produto acabado e não vendido fica no <b>estoque</b>, e não no CPV.', 'Não troque os estoques: cada etapa tem o <b>seu</b>.'] }
   ],
   bizus: ['Primário: o que se vê no produto. Transformação: o que o faz.', 'Inicial mais compras menos final.', 'CPP é o que gastou, pronto ou não.', 'Sobrou mais produto pela metade? CPA cai.', 'Inicial + entrou − final, três vezes seguidas.'],
   jogos: [

@@ -2,40 +2,31 @@
 centralAdd({
   id: 'cc-conceitos', revisado: '2026-12-26',
   fontes: 'Terminologia consagrada da contabilidade de custos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🧾 Gasto e os seus destinos', ini: 'gasto é tudo o que a empresa se compromete a pagar. O nome muda conforme o uso.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Quando</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Investimento</b></td><td>Fica no <b>ativo</b>, para uso futuro</td><td>Comprar máquina ou matéria-prima</td></tr>
-      <tr><td><b>Custo</b></td><td>Usado para <b>produzir</b></td><td>Matéria-prima consumida</td></tr>
-      <tr><td><b>Despesa</b></td><td>Usado para <b>administrar e vender</b></td><td>Comissão de vendedor</td></tr>
-      <tr><td><b>Perda</b></td><td>Consumo <b>anormal</b> ou involuntário</td><td>Incêndio no estoque</td></tr></tbody></table></div>
-      <p><b>Desembolso</b> é o <b>pagamento</b>. Pode vir antes, junto ou depois do gasto.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Investimento</b><small>fica no ativo, para uso futuro</small>Comprar máquina ou matéria-prima</div><div class="ce-am"><b>Custo</b><small>usado para produzir</small>Matéria-prima consumida</div><div class="ce-vm"><b>Despesa</b><small>usada para administrar e vender</small>Comissão de vendedor</div><div><b>Perda</b><small>consumo anormal ou involuntário</small>Incêndio no estoque</div></div>
+      <div class="ce-cx"><b>Desembolso</b>É o <b>pagamento</b>. Pode vir antes, junto ou depois do gasto.</div>`,
+      av: ['<b>Gasto</b> não é o mesmo que pagamento. Pagar é <b>desembolso</b>.', 'Comprar matéria-prima ainda <b>não é custo</b>: é investimento.', 'Perda é <b>anormal ou involuntária</b>. O consumo da produção é custo.'] },
     { t: '🏭 Custo ou despesa?', ini: 'pergunte: isso foi usado para fabricar? Se sim, é custo. Se foi para vender ou administrar, é despesa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Custo</th><th>Despesa</th></tr></thead><tbody>
-      <tr><td>Aluguel da <b>fábrica</b></td><td>Aluguel do <b>escritório</b></td></tr>
-      <tr><td>Salário do <b>operário</b></td><td>Salário do <b>vendedor</b></td></tr>
-      <tr><td>Frete na <b>compra</b> de matéria-prima</td><td>Frete na <b>entrega</b> ao cliente</td></tr>
-      <tr><td>Depreciação da <b>máquina</b></td><td>Depreciação do carro de <b>vendas</b></td></tr></tbody></table></div>
-      <p><b>O caminho da matéria-prima:</b> comprou, é <b>investimento</b>. Consumiu na produção, é <b>custo</b>. Vendeu o produto, vira <b>despesa</b> (CPV).</p>
-      <p><b>Perda normal</b>, própria do processo, <b>entra no custo</b>. A <b>anormal</b> vai direto ao <b>resultado</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Custo</th><th>Despesa</th></tr></thead><tbody><tr><td>Aluguel da <b>fábrica</b></td><td>Aluguel do <b>escritório</b></td></tr><tr><td>Salário do <b>operário</b></td><td>Salário do <b>vendedor</b></td></tr><tr><td>Frete na <b>compra</b> de matéria-prima</td><td>Frete na <b>entrega</b> ao cliente</td></tr><tr><td>Depreciação da <b>máquina</b></td><td>Depreciação do carro de <b>vendas</b></td></tr></tbody></table></div>
+      <h4>O caminho da matéria-prima</h4>
+      <div class="ce-fx"><div class="ce-az"><b>Comprou</b><span><b>Investimento</b></span></div><div class="ce-am"><b>Consumiu na produção</b><span><b>Custo</b></span></div><div class="ce-vm"><b>Vendeu o produto</b><span><b>Despesa</b> (CPV)</span></div></div>`,
+      av: ['A pergunta é: foi na <b>fábrica</b> ou fora dela? O mesmo aluguel pode ser custo ou despesa.', 'Perda <b>normal</b>, própria do processo, <b>entra no custo</b>. A anormal vai direto ao resultado.', 'Frete na <b>compra</b> da matéria-prima é custo. Na <b>entrega</b> ao cliente, é despesa.'] },
     { t: '🔗 Direto ou indireto', ini: 'direto: dá para medir quanto cada produto usou. Indireto: é preciso dividir por algum critério.', h: `
-      <ul><li><b>Direto:</b> ligado ao produto por <b>medida objetiva</b>. Ex.: a madeira de cada mesa.</li>
-      <li><b>Indireto:</b> precisa de <b>rateio</b>. Ex.: aluguel da fábrica, salário do supervisor geral.</li></ul>
-      <p><b>Só um produto na fábrica?</b> Todos os custos de produção são <b>diretos</b> em relação a ele.</p>
-      <p>Essa classificação olha o <b>produto</b>. A de fixo e variável olha o <b>volume</b>. São independentes.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Direto</b>Ligado ao produto por <b>medida objetiva</b>. Ex.: a madeira de cada mesa.</div><div class="ce-am"><b>Indireto</b>Precisa de <b>rateio</b>. Ex.: aluguel da fábrica, salário do supervisor geral.</div></div>
+      <div class="ce-cx ce-az"><b>Só um produto na fábrica?</b>Todos os custos de produção são <b>diretos</b> em relação a ele.</div>`,
+      av: ['Direto e indireto olham o <b>produto</b>. Fixo e variável olham o <b>volume</b>. São independentes.', 'Um custo <b>fixo</b> também pode ser <b>direto</b>, se a fábrica só faz um produto.', 'Rateio é sinal de custo <b>indireto</b>.'] },
     { t: '📏 Fixo ou variável', ini: 'se produzir mais, o total muda? Mudou, é variável. Ficou igual, é fixo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se a produção aumenta…</th><th>Total</th><th>Por unidade</th></tr></thead><tbody>
-      <tr><td><b>Fixo</b></td><td><b>Igual</b></td><td><b>Cai</b></td></tr>
-      <tr><td><b>Variável</b></td><td><b>Sobe</b></td><td><b>Igual</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se a produção aumenta…</th><th>Total</th><th>Por unidade</th></tr></thead><tbody><tr><td><b>Fixo</b></td><td><b>Igual</b></td><td><b>Cai</b></td></tr><tr><td><b>Variável</b></td><td><b>Sobe</b></td><td><b>Igual</b></td></tr></tbody></table></div>
       <p>Isso vale dentro da <b>capacidade</b> atual da fábrica.</p>
-      <p><b>Semivariável:</b> tem parte fixa e parte variável. Ex.: conta de energia com valor mínimo.</p>
-      <p><b>Separar as partes:</b> 100 unidades custam 900 e 150 custam 1.100. Variável: 200 ÷ 50 = <b>4</b> por unidade. Fixo: 900 − 400 = <b>500</b>.</p>` },
+      <p><b>Semivariável:</b> tem parte fixa e parte variável, como a conta de energia com valor mínimo.</p>
+      <div class="ce-cx ce-az"><b>🧮 Separar as partes: 100 unidades custam 900 e 150 custam 1.100</b><ul><li>Variável: 200 ÷ 50 = <b>4</b> por unidade</li><li>Fixo: 900 − 400 = <b>500</b></li></ul></div>`,
+      av: ['O fixo é igual no <b>total</b>. Por <b>unidade</b>, ele <b>cai</b> quando a produção sobe.', 'O variável é igual por <b>unidade</b>. No total, ele <b>sobe</b>.', 'Leia se o item fala do <b>total</b> ou do <b>unitário</b>.'] },
     { t: '🔨 Primário e de transformação', ini: 'primário é o básico: material e mão de obra diretos. Transformação é o esforço para mudar o material.', h: `
-      <p><b>Primário</b> = material direto + mão de obra direta.</p>
-      <p><b>Transformação</b> = mão de obra direta + custos indiretos.</p>
-      <p>A <b>mão de obra direta está nos dois</b>. Por isso, <b>não some</b> um com o outro.</p>
-      <p><b>Exemplo:</b> material 100, mão de obra 60, indiretos 40.</p>
-      <ul><li>Primário: 100 + 60 = <b>160</b>.</li><li>Transformação: 60 + 40 = <b>100</b>.</li><li>Total: <b>200</b>, e não 260.</li></ul>` }
+      <div class="ce-cp"><div class="ce-az"><b>Primário</b>material direto + mão de obra direta</div><div class="ce-vd"><b>Transformação</b>mão de obra direta + custos indiretos</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: material 100, mão de obra 60, indiretos 40</b><ul><li>Primário: 100 + 60 = <b>160</b></li><li>Transformação: 60 + 40 = <b>100</b></li><li>Total: <b>200</b>, e não 260</li></ul></div>`,
+      av: ['A <b>mão de obra direta está nos dois</b>. Por isso, <b>não some</b> um com o outro.', 'Transformação <b>não inclui</b> o material direto.', 'Primário <b>não inclui</b> custo indireto.'] }
   ],
   bizus: ['Desembolso é pagar; gasto é se comprometer.', 'Na fábrica, custo; fora dela, despesa.', 'Mediu, é direto; rateou, é indireto.', 'Fixo cai por unidade; variável fica igual.', 'A mão de obra direta está nos dois.'],
   jogos: [

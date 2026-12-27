@@ -4,52 +4,32 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
 centralAdd({
   id: 'adm-controle', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 5º, 49, 70, 71 e 74, e Lei 12.016/2009, conferidas no Planalto; classificações e decisões do STF em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🔍 Tipos de controle', ini: 'todo mundo que cuida de dinheiro público precisa ser vigiado. Há várias formas de fazer isso.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pelo critério</th><th>Tipos</th></tr></thead><tbody>
-      <tr><td><b>Quem controla</b></td><td><b>Interno</b> (mesmo Poder), <b>externo</b> (outro Poder), <b>popular</b> (povo)</td></tr>
-      <tr><td><b>Momento</b></td><td><b>Prévio</b>, <b>concomi&shy;tante</b> (durante) e <b>posterior</b></td></tr>
-      <tr><td><b>Aspecto</b></td><td><b>Legalidade</b> (é legal?) e <b>mérito</b> (convém?)</td></tr>
-      <tr><td><b>Amplitude</b></td><td><b>Hierár&shy;quico</b> (amplo) e <b>finalístico</b> (limitado)</td></tr></tbody></table></div>
-      <p><b>Finalístico:</b> é o do ministério sobre a autarquia. Precisa estar <b>previsto em lei</b>.</p>
-      <p><b>Controle interno:</b> cada Poder tem o seu. Se o responsável achar uma irregularidade e <b>não avisar</b> o TCU, responde <b>junto</b> (solidariamente).</p>
-      <p><b>Controle popular:</b> qualquer <b>cidadão, partido, associação ou sindicato</b> pode denunciar ao TCU.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pelo critério</th><th>Tipos</th></tr></thead><tbody><tr><td><b>Quem controla</b></td><td><b>Interno</b> (mesmo Poder), <b>externo</b> (outro Poder), <b>popular</b> (povo)</td></tr><tr><td><b>Momento</b></td><td><b>Prévio</b>, <b>concomi&shy;tante</b> (durante) e <b>posterior</b></td></tr><tr><td><b>Aspecto</b></td><td><b>Legalidade</b> (é legal?) e <b>mérito</b> (convém?)</td></tr><tr><td><b>Amplitude</b></td><td><b>Hierár&shy;quico</b> (amplo) e <b>finalístico</b> (limitado)</td></tr></tbody></table></div>
+      <p><b>Controle popular:</b> qualquer <b>cidadão, partido, associação ou sindicato</b> pode denunciar ao TCU.</p>`,
+      av: ['<b>Finalístico</b> é o do ministério sobre a autarquia: limitado e <b>previsto em lei</b>.', 'Achou irregularidade no controle interno e <b>não avisou</b> o TCU? Responde <b>junto</b> (solidariamente).', 'Controle <b>interno</b> é dentro do mesmo Poder. <b>Externo</b>, de outro.'] },
     { t: '🏢 Controle administrativo', ini: 'a própria Administração olha os seus atos e corrige o que está errado.', h: `
       <p><b>É o mais amplo:</b> alcança a <b>legalidade</b> e o <b>mérito</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Meio</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Represen&shy;tação</b></td><td><b>Denunciar</b> uma irregularidade</td></tr>
-      <tr><td><b>Reclamação</b></td><td>Pedir um <b>direito próprio</b></td></tr>
-      <tr><td><b>Pedido de reconsi&shy;deração</b></td><td>À <b>mesma</b> autoridade</td></tr>
-      <tr><td><b>Recurso hierárquico próprio</b></td><td>Ao <b>superior</b>, no mesmo órgão</td></tr>
-      <tr><td><b>Recurso hierárquico impróprio</b></td><td>A <b>outra</b> pessoa ou órgão, sem hierarquia; exige <b>lei</b></td></tr></tbody></table></div>
-      <p><b>Precisa esgotar a via administrativa antes de ir ao juiz?</b> Em regra, <b>não</b>. Exceções: a Justiça <b>Desportiva</b> e o <i>habeas data</i>, que exige prova da recusa.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Meio</th><th>O que é</th></tr></thead><tbody><tr><td><b>Represen&shy;tação</b></td><td><b>Denunciar</b> uma irregularidade</td></tr><tr><td><b>Reclamação</b></td><td>Pedir um <b>direito próprio</b></td></tr><tr><td><b>Pedido de reconsi&shy;deração</b></td><td>À <b>mesma</b> autoridade</td></tr><tr><td><b>Recurso hierárquico próprio</b></td><td>Ao <b>superior</b>, no mesmo órgão</td></tr><tr><td><b>Recurso hierárquico impróprio</b></td><td>A <b>outra</b> pessoa ou órgão, sem hierarquia; exige <b>lei</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Precisa esgotar a via administrativa antes de ir ao juiz?</b>Em regra, <b>não</b>. Exceções: a Justiça <b>Desportiva</b> e o <i>habeas data</i>, que exige prova da recusa.</div>`,
+      av: ['<b>Representação</b> denuncia. <b>Reclamação</b> pede direito <b>próprio</b>.', 'Recurso hierárquico <b>impróprio</b> vai a quem não é superior e exige <b>lei</b>.', 'Reconsideração é para a <b>mesma</b> autoridade.'] },
     { t: '🏛️ Controle legislativo', ini: 'deputados e senadores também fiscalizam o governo. Esse controle só existe nos casos da Constituição.', h: `
-      <p><b>Controle político</b> do <b>Congresso Nacional</b>:</p>
-      <ul><li><b>susta</b> decreto que passou do limite;</li><li><b>julga</b> as contas do presidente da República;</li><li><b>autoriza</b> viagem do presidente por mais de <b>15 dias</b>.</li></ul>
-      <p><b>Câmara, Senado ou suas comissões</b> podem <b>convocar ministro</b>. Faltar sem justificar é <b>crime de responsabilidade</b>.</p>
-      <p><b>Controle financeiro:</b> é o controle <b>externo</b>. Quem o exerce é o <b>Congresso</b>, com o <b>auxílio</b> do Tribunal de Contas.</p>
-      <p><b>Olha cinco lados:</b> contábil, financeiro, orçamentário, operacional e patrimonial.</p>
-      <p><b>E três critérios:</b> <b>legalidade</b>, <b>legitimidade</b> e <b>economicidade</b> (custo × benefício).</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Controle político</b>Do <b>Congresso Nacional</b>: <b>susta</b> decreto que passou do limite, <b>julga</b> as contas do presidente e <b>autoriza</b> viagem dele por mais de <b>15 dias</b></div><div class="ce-vd"><b>Controle financeiro</b>É o <b>externo</b>: do <b>Congresso</b>, com o <b>auxílio</b> do Tribunal de Contas</div></div>
+      <p><b>Câmara, Senado ou suas comissões</b> podem <b>convocar ministro</b>.</p>
+      <div class="ce-cx ce-az"><b>O que se olha</b><ul><li>Cinco lados: contábil, financeiro, orçamentário, operacional e patrimonial</li><li>Três critérios: <b>legalidade</b>, <b>legitimidade</b> e <b>economicidade</b> (custo × benefício)</li></ul></div>`,
+      av: ['Faltar à convocação sem justificar é <b>crime de responsabilidade</b>.', 'O titular do controle externo é o <b>Congresso</b>, e não o TCU.', 'Controle legislativo olha além da <b>legalidade</b>: inclui a economicidade.'] },
     { t: '🧮 Tribunal de Contas', ini: 'o tribunal de contas não é do Judiciário. Ele ajuda o Legislativo a fiscalizar o dinheiro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Contas de quem</th><th>O TCU</th><th>Quem julga</th></tr></thead><tbody>
-      <tr><td><b>Presidente</b></td><td><b>Aprecia</b> (parecer em 60 dias)</td><td><b>Congresso</b></td></tr>
-      <tr><td><b>Demais</b> adminis&shy;tradores</td><td><b>Julga</b></td><td><b>TCU</b></td></tr></tbody></table></div>
-      <p><b>Prefeito:</b> quem julga é a <b>Câmara Municipal</b>. O parecer do tribunal só cai por <b>2/3</b> dos vereadores.</p>
-      <p><b>Novo (EC 139/2026):</b> os tribunais de contas são <b>permanentes</b>. É proibido extinguir os que existem e criar outros.</p>
-      <p><b>Ato ilegal:</b> o TCU dá prazo para corrigir. Se não for atendido, ele <b>susta o ato</b>.</p>
-      <p><b>Contrato ilegal:</b> quem susta é o <b>Congresso</b>. Se nada for feito em <b>90 dias</b>, o TCU decide.</p>
-      <p><b>Registro:</b> o TCU analisa a <b>admissão de pessoal</b> (menos cargo em comissão) e a <b>aposentadoria</b>. Para a aposentadoria, o prazo é de <b>5 anos</b> desde a chegada do processo, segundo o STF.</p>
-      <p><b>Multa ou débito</b> imposto por ele vale como <b>título executivo</b>: pode ser cobrado na Justiça sem novo julgamento da dívida.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Contas do presidente</b>O TCU <b>aprecia</b> (parecer em 60 dias). O <b>Congresso</b> julga.</div><div class="ce-vm"><b>Demais administradores</b>O <b>TCU</b> julga</div><div class="ce-am"><b>Prefeito</b>A <b>Câmara Municipal</b> julga. O parecer só cai por <b>2/3</b> dos vereadores.</div></div>
+      <div class="ce-cp"><div><b>Ato ilegal</b>O TCU dá prazo e, se não for atendido, <b>susta o ato</b></div><div><b>Contrato ilegal</b>Quem susta é o <b>Congresso</b>. Sem medida em <b>90 dias</b>, o TCU decide.</div></div>
+      <p><b>Registro:</b> o TCU analisa a <b>admissão de pessoal</b> e a <b>aposentadoria</b>. Para a aposentadoria, o prazo é de <b>5 anos</b> desde a chegada do processo, segundo o STF.</p>
+      <div class="ce-cx ce-am"><b>🆕 EC 139/2026</b>Os tribunais de contas são <b>permanentes</b>. É proibido extinguir os que existem e criar outros.</div>`,
+      av: ['<b>Aprecia</b> as do presidente; <b>julga</b> as dos demais.', '<b>Cargo em comissão</b> fica fora do registro.', 'Multa ou débito vale como <b>título executivo</b>: cobra-se na Justiça sem novo julgamento da dívida.'] },
     { t: '⚖️ Controle judicial', ini: 'quem se sente lesado pode ir ao juiz. Mas o juiz não escolhe no lugar do governante.', h: `
-      <p><b>O juiz só age se alguém pedir</b>, e controla a <b>legalidade</b>. Ele <b>não revoga</b> ato de outro Poder: só <b>anula</b>.</p>
-      <p><b>Ato discricionário também pode ser controlado,</b> se for ilegal ou desproporcional. O que o juiz não troca é o <b>mérito</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ação</th><th>Protege</th></tr></thead><tbody>
-      <tr><td><b><i>Habeas corpus</i></b></td><td>Liberdade de <b>ir e vir</b></td></tr>
-      <tr><td><b><i>Habeas data</i></b></td><td><b>Dados da própria pessoa</b></td></tr>
-      <tr><td><b>Mandado de segurança</b></td><td>Direito <b>líquido e certo</b></td></tr>
-      <tr><td><b>Ação popular</b></td><td>Patrimônio público, moralidade e ambiente</td></tr></tbody></table></div>
-      <p><b>Mandado de segurança:</b> prazo de <b>120 dias</b>. Só com prova <b>pronta</b>, em documentos.</p>
-      <p><b>Ação popular:</b> só o <b>cidadão</b> (quem pode votar) propõe. Empresa <b>não</b> pode. Não paga custas, salvo <b>má-fé</b>.</p>` }
+      <div class="ce-cx ce-az"><b>O juiz</b><b>Só age se alguém pedir</b>, e controla a <b>legalidade</b>. Ele <b>não revoga</b> ato de outro Poder: só <b>anula</b>.</div>
+      <div class="ce-cp"><div><b><i>Habeas corpus</i></b>Liberdade de <b>ir e vir</b></div><div><b><i>Habeas data</i></b><b>Dados da própria pessoa</b></div><div><b>Mandado de segurança</b>Direito <b>líquido e certo</b>. Prazo de <b>120 dias</b>, com prova <b>pronta</b>, em documentos.</div><div><b>Ação popular</b>Patrimônio público, moralidade e ambiente. Só o <b>cidadão</b> propõe.</div></div>`,
+      av: ['<b>Ato discricionário também pode ser controlado</b>, se for ilegal ou desproporcional. O que o juiz não troca é o <b>mérito</b>.', 'Empresa <b>não</b> propõe ação popular. O autor não paga custas, salvo <b>má-fé</b>.', 'Mandado de segurança não admite prova a <b>produzir</b>.'] }
   ],
   bizus: ['Interno: mesmo Poder. Externo: outro Poder.', 'Administração olha legalidade e mérito.', 'Quem faz o controle externo é o Congresso; o TCU ajuda.', 'Presidente: aprecia. Os demais: julga.', 'Juiz anula, mas não revoga ato de outro Poder.'],
   jogos: [

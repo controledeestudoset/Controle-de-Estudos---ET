@@ -4,55 +4,39 @@ const P = 'https://www.planalto.gov.br/ccivil_03/leis/l9784.htm';
 centralAdd({
   id: 'adm-processo', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 9.784/1999, conferida no Planalto; Súmulas Vinculantes 5 e 21 e Súmula 633 do STJ em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🚪 A quem se aplica e como começa', ini: 'quando você pede algo a um órgão federal, nasce um processo administrativo. Esta lei diz como ele anda.', h: `
-      <ul><li><b>Vale para</b> a administração <b>federal</b>, direta e indireta.</li><li><b>Vale também</b> para o Legislativo e o Judiciário da União, quando exercem <b>função administrativa</b>.</li><li><b>Estados e municípios:</b> só se <b>não tiverem lei própria</b>, segundo o STJ.</li><li><b>Se houver lei específica</b> para o caso, esta lei só <b>completa</b> o que faltar.</li></ul>
-      <p><b>Como começa?</b> <b>De ofício</b> (por iniciativa do órgão) ou <b>a pedido</b> do interessado.</p>
-      <p><b>O pedido</b> é por escrito, mas a lei pode aceitar o oral. O órgão <b>não pode recusar</b> documentos sem dar o motivo.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Interessado</th><th>Direito ou interesse</th></tr></thead><tbody>
-      <tr><td>Pessoa ou empresa</td><td><b>Próprio</b></td></tr>
-      <tr><td>Quem não iniciou, mas pode ser <b>afetado</b></td><td><b>Próprio</b></td></tr>
-      <tr><td>Associação</td><td><b>Coletivo</b> ou difuso</td></tr></tbody></table></div>
-      <p><b>Idade:</b> maior de <b>18 anos</b>, salvo norma própria. <b>Advogado</b> é opcional, salvo se a lei exigir.</p>` },
+      <ul><li>Vale para a administração <b>federal</b>, direta e indireta.</li><li>Vale também para o Legislativo e o Judiciário da União, em <b>função administrativa</b>.</li><li>Estados e municípios: só se <b>não tiverem lei própria</b>, segundo o STJ.</li><li>Há <b>lei específica</b>? Esta lei só <b>completa</b> o que faltar.</li></ul>
+      <div class="ce-cx ce-az"><b>Como começa?</b><b>De ofício</b> (por iniciativa do órgão) ou <b>a pedido</b> do interessado.</div>
+      <h4>Quem é interessado</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Interessado</th><th>Direito ou interesse</th></tr></thead><tbody><tr><td>Pessoa ou empresa</td><td><b>Próprio</b></td></tr><tr><td>Quem não iniciou, mas pode ser <b>afetado</b></td><td><b>Próprio</b></td></tr><tr><td>Associação</td><td><b>Coletivo</b> ou difuso</td></tr></tbody></table></div>`,
+      av: ['O órgão <b>não pode recusar</b> documentos sem dar o motivo.', 'O pedido é <b>por escrito</b>, mas a lei pode aceitar o oral.', '<b>Advogado</b> é opcional, salvo se a lei exigir. Idade: <b>18 anos</b>, salvo norma própria.'] },
     { t: '👤 Competência, impedimento e suspeição', ini: 'quem decide precisa ter essa tarefa por lei e não pode ter interesse no resultado.', h: `
       <p><b>A competência é irrenunciável.</b> Mas parte dela pode ser <b>delegada</b>.</p>
-      <p><b>Não se delega</b> (macete: <b>CENORA</b>):</p>
-      <ul><li><b>CE:</b> competência <b>exclusiva</b>;</li><li><b>NO:</b> atos <b>normativos</b>;</li><li><b>RA:</b> decisão de <b>recurso administrativo</b>.</li></ul>
-      <p><b>A delegação</b> é publicada e pode ser <b>revogada a qualquer tempo</b>. A decisão vale como sendo <b>de quem recebeu</b> a tarefa.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Impedi&shy;mento</th><th>Suspeição</th></tr></thead><tbody>
-      <tr><td><b>Causa</b></td><td><b>Interesse</b>, participação ou briga na Justiça</td><td><b>Amizade íntima</b> ou inimizade notória</td></tr>
-      <tr><td><b>O servidor</b></td><td><b>Deve</b> avisar</td><td><b>Pode</b> ser questionado</td></tr></tbody></table></div>
-      <p>Não avisar o impedimento é <b>falta grave</b>.</p>` },
+      <div class="ce-cx ce-vm"><b>Não se delega: CENORA</b><ul><li><b>CE</b>: competência <b>exclusiva</b></li><li><b>NO</b>: atos <b>normativos</b></li><li><b>RA</b>: decisão de <b>recurso administrativo</b></li></ul></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Impedimento</b><b>Interesse</b>, participação ou briga na Justiça. O servidor <b>deve</b> avisar.</div><div class="ce-am"><b>Suspeição</b><b>Amizade íntima</b> ou inimizade notória. <b>Pode</b> ser questionado.</div></div>`,
+      av: ['A decisão vale como sendo <b>de quem recebeu</b> a tarefa.', 'A delegação pode ser revogada <b>a qualquer tempo</b>.', 'Não avisar o <b>impedimento</b> é <b>falta grave</b>.'] },
     { t: '⏱️ Intimação e prazos', ini: 'a pessoa precisa ser avisada do que acontece no processo. Esse aviso é a intimação.', h: `
       <p><b>Para comparecer:</b> aviso com, no mínimo, <b>3 dias úteis</b> de antecedência.</p>
-      <p><b>Não respondeu à intimação?</b></p>
-      <ul><li><b>não</b> significa que os fatos são verdadeiros;</li><li><b>não</b> é desistência de direito;</li><li>o processo <b>continua</b>, com direito de defesa.</li></ul>
-      <p><b>Intimação com defeito:</b> é nula, mas o <b>comparecimento</b> da pessoa corrige a falha.</p>
-      <p><b>Contagem:</b> <b>exclui</b> o dia do começo e <b>inclui</b> o do fim. Os dias são <b>corridos</b>. Se cair em dia sem expediente, vai para o próximo dia útil.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Quanto</th></tr></thead><tbody>
-      <tr><td>Atos em geral</td><td><b>5 dias</b>, até o dobro</td></tr>
-      <tr><td>Parecer obrigatório</td><td>Até <b>15 dias</b></td></tr>
-      <tr><td>Alegações finais</td><td>Até <b>10 dias</b></td></tr>
-      <tr><td>Decidir, depois da instrução</td><td>Até <b>30 dias</b> + 30</td></tr></tbody></table></div>
-      <p><b>Prioridade:</b> pessoa com <b>60 anos</b> ou mais, com deficiência ou com doença grave.</p>` },
+      <div class="ce-cx ce-az"><b>Não respondeu à intimação?</b><ul><li><b>Não</b> significa que os fatos são verdadeiros</li><li><b>Não</b> é desistência de direito</li><li>O processo <b>continua</b>, com direito de defesa</li></ul></div>
+      <p><b>Contagem:</b> <b>exclui</b> o dia do começo e <b>inclui</b> o do fim. Se cair em dia sem expediente, vai para o próximo dia útil.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Prazo</th><th>Quanto</th></tr></thead><tbody><tr><td>Atos em geral</td><td><b>5 dias</b>, até o dobro</td></tr><tr><td>Parecer obrigatório</td><td>Até <b>15 dias</b></td></tr><tr><td>Alegações finais</td><td>Até <b>10 dias</b></td></tr><tr><td>Decidir, depois da instrução</td><td>Até <b>30 dias</b> + 30</td></tr></tbody></table></div>
+      <p><b>Prioridade:</b> pessoa com <b>60 anos</b> ou mais, com deficiência ou com doença grave.</p>`,
+      av: ['Os prazos são em dias <b>corridos</b>. Só a antecedência da intimação é em dias <b>úteis</b>.', 'Intimação com defeito é nula, mas o <b>comparecimento</b> corrige a falha.', 'Silêncio <b>não</b> é confissão.'] },
     { t: '✍️ Decisão e motivação', ini: 'o órgão não pode deixar o pedido parado para sempre. Ele tem o dever de responder.', h: `
       <p><b>A decisão é obrigatória</b> e precisa ser <b>explícita</b>.</p>
-      <p><b>Deve explicar os motivos quando, por exemplo:</b></p>
-      <ul><li><b>nega</b> ou limita direito;</li><li>aplica <b>sanção</b>;</li><li>decide <b>recurso</b> ou concurso;</li><li><b>dispensa</b> licitação;</li><li><b>anula, revoga</b> ou convalida um ato.</li></ul>
+      <div class="ce-cx ce-az"><b>Deve explicar os motivos quando, por exemplo</b><ul><li><b>Nega</b> ou limita direito</li><li>Aplica <b>sanção</b></li><li>Decide <b>recurso</b> ou concurso</li><li><b>Dispensa</b> licitação</li><li><b>Anula, revoga</b> ou convalida um ato</li></ul></div>
       <p><b>Pode copiar os motivos de um parecer?</b> <b>Sim</b>: basta declarar que concorda com ele. O parecer passa a <b>fazer parte</b> do ato.</p>
-      <p><b>Desistência:</b> o interessado pode <b>desistir</b> do pedido por escrito. Mas a Administração pode <b>continuar</b>, se houver interesse público.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Decisão coordenada</th><th></th></tr></thead><tbody>
-      <tr><td><b>Quando</b></td><td><b>3 ou mais</b> setores, órgãos ou entidades</td></tr>
-      <tr><td><b>Não cabe</b></td><td><b>Licitação</b>, poder de <b>punir</b> e autoridades de <b>Poderes distintos</b></td></tr></tbody></table></div>` },
+      <h4>Decisão coordenada</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Quando</b><b>3 ou mais</b> setores, órgãos ou entidades</div><div class="ce-vm"><b>Não cabe</b><b>Licitação</b>, poder de <b>punir</b> e autoridades de <b>Poderes distintos</b></div></div>`,
+      av: ['O interessado desistiu? A Administração pode <b>continuar</b>, se houver interesse público.', 'Remeter ao <b>parecer</b> é motivação válida.', 'Decisão coordenada pede <b>3 ou mais</b>, e não 2.'] },
     { t: '🔁 Recurso e revisão', ini: 'quem não concorda com a decisão pode pedir que ela seja reexaminada.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Recurso</th><th>Revisão</th></tr></thead><tbody>
-      <tr><td><b>Prazo</b></td><td><b>10 dias</b></td><td>A <b>qualquer tempo</b></td></tr>
-      <tr><td><b>Motivo</b></td><td>Legalidade ou <b>mérito</b></td><td><b>Fato novo</b></td></tr>
-      <tr><td><b>Pode piorar?</b></td><td><b>Sim</b>, com aviso antes</td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>O recurso:</b></p>
-      <ul><li>vai para <b>quem decidiu</b>. Se não mudar de ideia em <b>5 dias</b>, a pessoa envia ao superior;</li><li>passa por, no máximo, <b>3 instâncias</b>;</li><li>em regra, <b>não suspende</b> a decisão;</li><li><b>não exige</b> depósito nem garantia de bens (Súmula Vinculante 21).</li></ul>
-      <p><b>Recurso a órgão errado:</b> não é julgado, mas a Administração <b>indica o certo</b> e <b>devolve o prazo</b>.</p>
-      <p><b>Fora do prazo:</b> não é julgado. Mesmo assim, o órgão <b>pode rever</b> o ato ilegal por conta própria.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Recurso</th><th>Revisão</th></tr></thead><tbody><tr><td><b>Prazo</b></td><td><b>10 dias</b></td><td>A <b>qualquer tempo</b></td></tr><tr><td><b>Motivo</b></td><td>Legalidade ou <b>mérito</b></td><td><b>Fato novo</b></td></tr><tr><td><b>Pode piorar?</b></td><td><b>Sim</b>, com aviso antes</td><td><b>Não</b></td></tr></tbody></table></div>
+      <h4>O recurso</h4>
+      <ul><li>Vai para <b>quem decidiu</b>. Se não mudar de ideia em <b>5 dias</b>, a pessoa envia ao superior.</li><li>Passa por, no máximo, <b>3 instâncias</b>.</li><li><b>Não exige</b> depósito nem garantia de bens (Súmula Vinculante 21).</li></ul>
+      <p><b>Recurso a órgão errado:</b> não é julgado, mas a Administração <b>indica o certo</b> e <b>devolve o prazo</b>.</p>`,
+      av: ['O <b>recurso</b> pode piorar a situação. A <b>revisão</b>, não.', 'O recurso, em regra, <b>não suspende</b> a decisão.', 'Fora do prazo, não é julgado, mas o órgão <b>pode rever</b> o ato ilegal por conta própria.'] }
   ],
   bizus: ['Lei federal; nos demais, só se faltar lei própria.', 'CENORA não se delega.', 'Silêncio na intimação não é confissão.', 'Parecer pode virar motivo do ato.', 'Recurso pode piorar; revisão não.'],
   jogos: [

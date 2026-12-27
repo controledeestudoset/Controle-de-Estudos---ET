@@ -5,57 +5,40 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-lancamentos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 1.179 a 1.184, e Lei 6.404/1976, art. 177, conferidos no Planalto; formas de correção da ITG 2000 em resumo nosso, conferidas em material de estudo; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '⚖️ Débito e crédito', ini: 'cada operação é registrada em pelo menos duas contas. É o método das partidas dobradas.', h: `
-      <p><b>A regra de ouro:</b> total de <b>débitos</b> = total de <b>créditos</b>. Sempre.</p>
-      <p><b>Débito não é ruim, e crédito não é bom.</b> São só os dois lados do registro.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Aumenta com</th><th>Diminui com</th></tr></thead><tbody>
-      <tr><td><b>Ativo</b></td><td><b>Débito</b></td><td>Crédito</td></tr>
-      <tr><td><b>Despesa</b></td><td><b>Débito</b></td><td>Crédito</td></tr>
-      <tr><td><b>Passivo</b></td><td><b>Crédito</b></td><td>Débito</td></tr>
-      <tr><td><b>Patrimônio líquido</b></td><td><b>Crédito</b></td><td>Débito</td></tr>
-      <tr><td><b>Receita</b></td><td><b>Crédito</b></td><td>Débito</td></tr></tbody></table></div>
-      <p><b>Pense assim:</b> o crédito mostra <b>de onde veio</b> o recurso. O débito mostra <b>para onde foi</b>.</p>
-      <p><b>Exemplo:</b> a loja compra uma mesa à vista por R$ 500. Débito em <b>Móveis</b>, crédito em <b>Caixa</b>.</p>` },
+      <div class="ce-cx ce-az"><b>A regra de ouro</b>Total de <b>débitos</b> = total de <b>créditos</b>. Sempre.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Aumentam com débito</b><ul><li>Ativo</li><li>Despesa</li></ul></div><div class="ce-vd"><b>Aumentam com crédito</b><ul><li>Passivo</li><li>Patrimônio líquido</li><li>Receita</li></ul></div></div>
+      <p>Para <b>diminuir</b> a conta, use o lado contrário.</p>
+      <h4>Exemplo: mesa comprada à vista por R$ 500</h4>
+      <div class="ce-fx"><div class="ce-vm"><b>Crédito em Caixa</b><span>de onde veio o recurso</span></div><div class="ce-az"><b>Débito em Móveis</b><span>para onde foi</span></div></div>`,
+      av: ['Débito não é ruim, e crédito não é bom. São só os <b>dois lados</b> do registro.', 'Crédito em <b>Caixa</b> diminui o caixa, pois ele é ativo.', 'O crédito mostra a <b>origem</b>; o débito, a <b>aplicação</b>.'] },
     { t: '🧾 O lançamento e as fórmulas', ini: 'lançamento é o registro de uma operação no livro.', h: `
-      <p><b>O que ele traz:</b> data, conta <b>debitada</b>, conta <b>creditada</b>, histórico e valor.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fórmula</th><th>Débitos</th><th>Créditos</th></tr></thead><tbody>
-      <tr><td><b>1ª</b></td><td>1</td><td>1</td></tr>
-      <tr><td><b>2ª</b></td><td>1</td><td><b>Vários</b></td></tr>
-      <tr><td><b>3ª</b></td><td><b>Vários</b></td><td>1</td></tr>
-      <tr><td><b>4ª</b></td><td>Vários</td><td>Vários</td></tr></tbody></table></div>
-      <p><b>Exemplo de 2ª fórmula:</b> compra de um carro por R$ 40.000, com R$ 10.000 em dinheiro e o resto a prazo.</p>
-      <ul><li>débito: <b>Veículos</b>, 40.000;</li><li>crédito: <b>Caixa</b>, 10.000;</li><li>crédito: <b>Contas a pagar</b>, 30.000.</li></ul>` },
+      <p><b>Todo lançamento traz:</b> data, conta <b>debitada</b>, conta <b>creditada</b>, histórico e valor.</p>
+      <h4>As quatro fórmulas</h4>
+      <div class="ce-cp"><div><b>1ª fórmula</b>1 débito, 1 crédito</div><div><b>2ª fórmula</b>1 débito, <b>vários</b> créditos</div><div><b>3ª fórmula</b><b>vários</b> débitos, 1 crédito</div><div><b>4ª fórmula</b>vários débitos, vários créditos</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo de 2ª fórmula: carro de R$ 40.000, com R$ 10.000 em dinheiro e o resto a prazo</b><ul><li>Débito: <b>Veículos</b>, 40.000</li><li>Crédito: <b>Caixa</b>, 10.000</li><li>Crédito: <b>Contas a pagar</b>, 30.000</li></ul></div>`,
+      av: ['A banca inverte a <b>2ª</b> e a <b>3ª</b> fórmula. Na 2ª, os vários estão no <b>crédito</b>.', 'Em qualquer fórmula, os dois lados somam <b>o mesmo valor</b>.', 'Conte as <b>contas</b> de cada lado, e não os valores.'] },
     { t: '📚 Livros e formalidades', ini: 'a lei diz como a escrituração deve ser feita.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Livro</th><th>Organiza por</th><th>No Código Civil</th></tr></thead><tbody>
-      <tr><td><b>Diário</b></td><td><b>Data</b></td><td><b>Indis&shy;pensável</b></td></tr>
-      <tr><td><b>Razão</b></td><td><b>Conta</b></td><td>Não é citado como indis&shy;pensável</td></tr></tbody></table></div>
-      <p><b>A escrituração deve ser feita:</b></p>
-      <ul><li>em <b>português</b> e em <b>real</b>;</li><li>por ordem de <b>data</b>;</li><li>sem espaço em branco, rasura ou emenda.</li></ul>
-      <p><b>Pode usar código ou abreviatura,</b> se o significado estiver em livro próprio.</p>
-      <p><b>Diário resumido:</b> aceita totais de até <b>30 dias</b>, com livros auxiliares.</p>
-      <p><b>Quem faz:</b> o <b>contabilista</b> habilitado, salvo se não houver nenhum na localidade.</p>
-      <p><b>Dispensado:</b> o <b>pequeno empresário</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Diário</b>Organiza por <b>data</b>. É <b>indispensável</b> no Código Civil.</div><div><b>Razão</b>Organiza por <b>conta</b>. O Código Civil não o cita como indispensável.</div></div>
+      <h4>Como deve ser a escrituração</h4>
+      <ul><li>Em <b>português</b> e em <b>real</b>.</li><li>Por ordem de <b>data</b>.</li><li>Sem espaço em branco, rasura ou emenda.</li><li><b>Código ou abreviatura</b> pode, se o significado estiver em livro próprio.</li></ul>
+      <div class="ce-cp"><div><b>Diário resumido</b>Aceita totais de até <b>30 dias</b>, com livros auxiliares.</div><div><b>Quem faz</b>O <b>contabilista</b> habilitado, salvo se não houver nenhum na localidade.</div><div class="ce-vd"><b>Quem é dispensado</b>O <b>pequeno empresário</b>.</div></div>`,
+      av: ['Livro <b>indispensável</b> no Código Civil é o Diário. O item costuma pôr o Razão no lugar.', 'Códigos e abreviaturas <b>não</b> são proibidos.', 'O dispensado é o <b>pequeno empresário</b>, e não todo empresário.'] },
     { t: '🔍 Razonete e balancete', ini: 'o razonete mostra uma conta em forma de T. O balancete reúne os saldos de todas.', h: `
-      <p><b>Razonete:</b> débitos do lado <b>esquerdo</b>, créditos do lado <b>direito</b>. A diferença é o <b>saldo</b>.</p>
-      <p><b>Exemplo:</b> no Caixa, entraram 900 (débito) e saíram 350 (crédito). O saldo é <b>devedor</b> de <b>550</b>.</p>
-      <p><b>Balancete de verificação:</b> a soma dos saldos devedores deve ser igual à dos credores.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>O balancete mostra o erro?</th><th></th></tr></thead><tbody>
-      <tr><td>Débito de 100 e crédito de <b>10</b></td><td><b>Sim</b></td></tr>
-      <tr><td>Só o débito foi registrado</td><td><b>Sim</b></td></tr>
-      <tr><td>Conta <b>errada</b>, valor certo</td><td><b>Não</b></td></tr>
-      <tr><td>Lançamento <b>esquecido</b></td><td><b>Não</b></td></tr>
-      <tr><td>Débito e crédito <b>trocados</b></td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>Cuidado:</b> balancete fechado <b>não prova</b> que está tudo certo.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Débitos</b>lado <b>esquerdo</b> do razonete</div><div class="ce-vd"><b>Créditos</b>lado <b>direito</b> do razonete</div></div>
+      <p><b>Saldo</b> é a diferença. No Caixa, entraram 900 (débito) e saíram 350 (crédito): saldo <b>devedor</b> de <b>550</b>.</p>
+      <h4>Balancete de verificação</h4>
+      <p>A soma dos saldos <b>devedores</b> deve ser igual à dos <b>credores</b>.</p>
+      <div class="ce-cp"><div class="ce-vd"><b>O balancete mostra</b><ul><li>Débito de 100 e crédito de <b>10</b></li><li>Só o débito registrado</li></ul></div><div class="ce-vm"><b>O balancete não mostra</b><ul><li>Conta <b>errada</b>, com valor certo</li><li>Lançamento <b>esquecido</b></li><li>Débito e crédito <b>trocados</b></li></ul></div></div>`,
+      av: ['Balancete fechado <b>não prova</b> que está tudo certo.', 'Lançamento esquecido não aparece: faltam os <b>dois</b> lados.', 'Conta errada com valor certo mantém a <b>igualdade</b>.'] },
     { t: '🩹 Como corrigir um erro', ini: 'não se apaga um lançamento. Corrige-se com outro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Quando usar</th><th>O que faz</th></tr></thead><tbody>
-      <tr><td><b>Estorno</b></td><td>Lançamento todo errado ou repetido</td><td>Faz o <b>inverso</b> e anula</td></tr>
-      <tr><td><b>Trans&shy;ferência</b></td><td><b>Conta</b> errada</td><td>Passa o valor para a conta <b>certa</b></td></tr>
-      <tr><td><b>Comple&shy;mentação</b></td><td><b>Valor</b> errado</td><td><b>Aumenta</b> ou <b>reduz</b> o valor</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> a conta de luz de R$ 300 foi lançada como despesa de água.</p>
-      <ul><li>débito: <b>Despesa de energia</b>, 300;</li><li>crédito: <b>Despesa de água</b>, 300.</li></ul>
+      <div class="ce-cp"><div class="ce-vm"><b>Estorno</b><small>lançamento todo errado ou repetido</small>Faz o <b>inverso</b> e anula.</div><div class="ce-am"><b>Transferência</b><small>conta errada</small>Passa o valor para a conta <b>certa</b>.</div><div class="ce-az"><b>Complementação</b><small>valor errado</small><b>Aumenta</b> ou <b>reduz</b> o valor.</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: conta de luz de R$ 300 lançada como despesa de água</b><ul><li>Débito: <b>Despesa de energia</b>, 300</li><li>Crédito: <b>Despesa de água</b>, 300</li></ul></div>
       <p>É uma <b>transferência</b>: o Caixa estava certo e não muda.</p>
-      <p><b>O histórico</b> deve dizer o motivo e indicar o lançamento de origem.</p>` }
+      <p><b>O histórico</b> deve dizer o motivo e indicar o lançamento de origem.</p>`,
+      av: ['Errou só a <b>conta</b>? É transferência, e não complementação.', 'Complementação também serve para <b>reduzir</b> o valor.', 'O erro não é apagado: corrige-se com <b>outro lançamento</b>.'] }
   ],
   bizus: ['Ativo e despesa crescem no débito.', 'Fórmulas: 11, 1V, V1, VV.', 'Diário por data, Razão por conta.', 'Balancete fechado não prova que está certo.', 'Conta errada, transfere; valor errado, complementa.'],
   jogos: [

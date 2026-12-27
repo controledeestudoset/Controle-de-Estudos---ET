@@ -4,54 +4,37 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
 centralAdd({
   id: 'adm-servicos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, art. 175; Lei 8.987/1995; e Lei 11.079/2004, conferidas no Planalto; classificações e entendimento do STJ sobre corte em resumo nosso, conferidos em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🚰 O que é serviço público', ini: 'água, luz e ônibus são serviços que o Estado deve garantir. Mas uma empresa pode prestá-los no lugar dele.', h: `
-      <p><b>Quem presta?</b> O poder público, <b>diretamente</b>, ou uma empresa, por <b>concessão ou permissão</b>, <b>sempre com licitação</b>.</p>
-      <p><b>O que passa para a empresa</b> é só a <b>execução</b>. O <b>titular</b> do serviço continua sendo o Estado.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Geral <i>(uti universi)</i></th><th>Individual <i>(uti singuli)</i></th></tr></thead><tbody>
-      <tr><td><b>Usuário</b></td><td><b>Não</b> dá para medir</td><td>Dá para <b>medir</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Iluminação de rua</td><td>Energia em casa</td></tr>
-      <tr><td><b>Pago com</b></td><td><b>Impostos</b></td><td><b>Taxa ou tarifa</b></td></tr></tbody></table></div>
-      <p><b>Taxa × tarifa:</b> a taxa é tributo e é obrigatória. A tarifa é o <b>preço</b> cobrado pela concessionária.</p>
-      <p><b>Iluminação pública:</b> não pode ter <b>taxa</b>, mas o município pode cobrar uma <b>contribuição</b> própria.</p>` },
+      <div class="ce-cx ce-az"><b>Quem presta?</b>O poder público, <b>diretamente</b>, ou uma empresa, por <b>concessão ou permissão</b>, <b>sempre com licitação</b>.</div>
+      <div class="ce-cp"><div><b>Geral <i>(uti universi)</i></b><b>Não</b> dá para medir o uso. Pago com <b>impostos</b>. Ex.: iluminação de rua.</div><div class="ce-vd"><b>Individual <i>(uti singuli)</i></b>Dá para <b>medir</b>. Pago com <b>taxa ou tarifa</b>. Ex.: energia em casa.</div></div>
+      <div class="ce-cp"><div><b>Taxa</b>É tributo e é <b>obrigatória</b></div><div><b>Tarifa</b>É o <b>preço</b> cobrado pela concessionária</div></div>`,
+      av: ['O que passa para a empresa é só a <b>execução</b>. O <b>titular</b> continua sendo o Estado.', '<b>Iluminação pública</b> não pode ter <b>taxa</b>, mas o município pode cobrar uma <b>contribuição</b> própria.', 'Concessão e permissão <b>sempre</b> passam por licitação.'] },
     { t: '✅ Serviço adequado e corte', ini: 'a empresa não pode prestar o serviço de qualquer jeito. A lei diz o que é um serviço adequado.', h: `
-      <p><b>Serviço adequado tem:</b> regularidade, <b>continuidade</b>, eficiência, segurança, <b>atualidade</b>, generalidade, cortesia e <b>modicidade</b> das tarifas (preço acessível).</p>
+      <div class="ce-cx ce-az"><b>Serviço adequado tem</b>Regularidade, <b>continuidade</b>, eficiência, segurança, <b>atualidade</b>, generalidade, cortesia e <b>modicidade</b> das tarifas (preço acessível).</div>
       <p><b>Atualidade</b> é usar técnica moderna, conservar e <b>melhorar</b> o serviço.</p>
-      <p><b>Pode interromper o serviço?</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Motivo</th><th>Precisa avisar?</th></tr></thead><tbody>
-      <tr><td><b>Emergência</b></td><td><b>Não</b></td></tr>
-      <tr><td><b>Técnico</b> ou de segurança</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Falta de pagamento</b></td><td><b>Sim</b></td></tr></tbody></table></div>
-      <p><b>Por falta de pagamento,</b> o corte <b>não pode começar</b> na sexta, no sábado, no domingo, em feriado ou na <b>véspera</b> de feriado.</p>
-      <p><b>STJ:</b> o corte de energia não vale quando puser em risco a <b>saúde</b> do usuário.</p>` },
+      <h4>Pode interromper? Depende do motivo</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Emergência</b><b>Não</b> precisa avisar</div><div class="ce-am"><b>Técnico ou de segurança</b>Precisa avisar</div><div class="ce-am"><b>Falta de pagamento</b>Precisa avisar</div></div>`,
+      av: ['Por falta de pagamento, o corte <b>não pode começar</b> na sexta, no sábado, no domingo, em feriado ou na <b>véspera</b> de feriado.', 'Só a <b>emergência</b> dispensa o aviso.', 'Para o STJ, o corte de energia não vale quando puser em risco a <b>saúde</b> do usuário.'] },
     { t: '🤝 Concessão × permissão', ini: 'as duas passam o serviço para um particular. Elas mudam no contratado, no prazo e na firmeza do contrato.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Concessão</th><th>Permissão</th></tr></thead><tbody>
-      <tr><td><b>Quem</b></td><td><b>Empresa</b> ou consórcio</td><td>Empresa ou <b>pessoa física</b></td></tr>
-      <tr><td><b>Licitação</b></td><td><b>Concor&shy;rência</b> ou diálogo competitivo</td><td>A lei não fixa a modalidade</td></tr>
-      <tr><td><b>Vínculo</b></td><td>Prazo <b>certo</b></td><td><b>Precário</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Concessão</b><ul><li><b>Empresa</b> ou consórcio</li><li><b>Concorrência</b> ou diálogo competitivo</li><li>Prazo <b>certo</b></li></ul></div><div class="ce-am"><b>Permissão</b><ul><li>Empresa ou <b>pessoa física</b></li><li>A lei não fixa a modalidade</li><li>Vínculo <b>precário</b></li></ul></div></div>
       <p><b>Precário</b> quer dizer que o poder público pode <b>revogar</b> sozinho.</p>
-      <p><b>As duas:</b></p>
-      <ul><li>têm <b>contrato</b> (na permissão, de <b>adesão</b>);</li><li>são por <b>conta e risco</b> de quem presta;</li><li>são <b>fiscalizadas</b> pelo poder concedente.</li></ul>` },
+      <h4>As duas</h4>
+      <ul><li>Têm <b>contrato</b> (na permissão, de <b>adesão</b>).</li><li>São por <b>conta e risco</b> de quem presta.</li><li>São <b>fiscalizadas</b> pelo poder concedente.</li></ul>`,
+      av: ['<b>Pessoa física</b> só pode na <b>permissão</b>.', 'A permissão de serviço também tem <b>contrato</b>, e não só ato.', 'Precário não quer dizer <b>sem licitação</b>.'] },
     { t: '🏁 Fim da concessão', ini: 'a concessão pode acabar no prazo ou antes dele. Cada motivo tem um nome.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Motivo</th><th>Como</th></tr></thead><tbody>
-      <tr><td><b>Termo</b></td><td>Fim do <b>prazo</b></td><td>Natural</td></tr>
-      <tr><td><b>Encam&shy;pação</b></td><td><b>Interesse público</b></td><td><b>Lei</b> + indenização <b>antes</b></td></tr>
-      <tr><td><b>Cadu&shy;cidade</b></td><td>Culpa da <b>empresa</b></td><td><b>Processo</b> + decreto</td></tr>
-      <tr><td><b>Rescisão</b></td><td>Culpa do <b>governo</b></td><td>Ação <b>judicial</b> da empresa</td></tr>
-      <tr><td><b>Anulação</b></td><td><b>Ilegalidade</b></td><td>Desfaz o contrato</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Motivo</th><th>Como</th></tr></thead><tbody><tr><td><b>Termo</b></td><td>Fim do <b>prazo</b></td><td>Natural</td></tr><tr><td><b>Encam&shy;pação</b></td><td><b>Interesse público</b></td><td><b>Lei</b> + indenização <b>antes</b></td></tr><tr><td><b>Cadu&shy;cidade</b></td><td>Culpa da <b>empresa</b></td><td><b>Processo</b> + decreto</td></tr><tr><td><b>Rescisão</b></td><td>Culpa do <b>governo</b></td><td>Ação <b>judicial</b> da empresa</td></tr><tr><td><b>Anulação</b></td><td><b>Ilegalidade</b></td><td>Desfaz o contrato</td></tr></tbody></table></div>
       <p>Também acaba com a <b>falência</b> da empresa.</p>
-      <p><b>Reversão:</b> os bens ligados ao serviço <b>voltam</b> para o poder público, como previsto no contrato.</p>
-      <p><b>Na caducidade,</b> a empresa é avisada antes e tem prazo para corrigir. A indenização <b>não precisa ser prévia</b>.</p>` },
+      <p><b>Reversão:</b> os bens ligados ao serviço <b>voltam</b> para o poder público, como previsto no contrato.</p>`,
+      av: ['<b>Encampação</b> é interesse público e pede <b>lei</b> e indenização <b>antes</b>. <b>Caducidade</b> é culpa da empresa.', 'Na caducidade, a indenização <b>não precisa ser prévia</b>.', '<b>Rescisão</b> é da empresa, pela Justiça, quando a culpa é do governo.'] },
     { t: '🛣️ Parceria público-privada (PPP)', ini: 'às vezes a tarifa não basta para pagar a obra ou o serviço. Na PPP, o governo também paga.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Concessão</th><th>Quem paga</th></tr></thead><tbody>
-      <tr><td><b>Comum</b> (não é PPP)</td><td>Só o <b>usuário</b></td></tr>
-      <tr><td><b>Patrocinada</b> (PPP)</td><td>Usuário <b>+ governo</b></td></tr>
-      <tr><td><b>Adminis&shy;trativa</b> (PPP)</td><td>Só o <b>governo</b>, que é o usuário</td></tr></tbody></table></div>
-      <p><b>Novo (EC 143/2026):</b> o que o governo deve nos contratos de concessão e de PPP é pago no prazo do <b>contrato</b>, <b>sem precatório</b>.</p>
-      <p><b>Limites da PPP:</b></p>
-      <ul><li><b>valor:</b> no mínimo <b>R$ 10 milhões</b>;</li><li><b>prazo:</b> de <b>5 a 35 anos</b>, já com a prorrogação;</li><li><b>objeto:</b> não pode ser <b>só</b> mão de obra, <b>só</b> equipamento ou <b>só</b> obra.</li></ul>
-      <p><b>Outras regras:</b></p>
-      <ul><li>os <b>riscos são divididos</b> entre os dois;</li><li>o governo só paga <b>depois</b> que o serviço estiver disponível;</li><li>antes do contrato, cria-se uma <b>empresa só para a parceria</b> (sociedade de propósito específico);</li><li>nela, o governo <b>não pode</b> ter a maioria do capital votante.</li></ul>` }
+      <div class="ce-fx"><div><b>Comum (não é PPP)</b><span>Paga só o <b>usuário</b></span></div><div class="ce-az"><b>Patrocinada (PPP)</b><span>Usuário <b>+ governo</b></span></div><div class="ce-vd"><b>Administrativa (PPP)</b><span>Só o <b>governo</b>, que é o usuário</span></div></div>
+      <h4>Limites da PPP</h4>
+      <div class="ce-cp"><div><b>Valor</b>No mínimo <b>R$ 10 milhões</b></div><div><b>Prazo</b>De <b>5 a 35 anos</b>, já com a prorrogação</div><div><b>Objeto</b>Não pode ser <b>só</b> mão de obra, <b>só</b> equipamento ou <b>só</b> obra</div></div>
+      <ul><li>Os <b>riscos são divididos</b> entre os dois.</li><li>O governo só paga <b>depois</b> que o serviço estiver disponível.</li><li>Antes do contrato, cria-se uma <b>empresa só para a parceria</b> (sociedade de propósito específico).</li></ul>
+      <div class="ce-cx ce-am"><b>🆕 EC 143/2026</b>O que o governo deve nos contratos de concessão e de PPP é pago no prazo do <b>contrato</b>, <b>sem precatório</b>.</div>`,
+      av: ['<b>Patrocinada</b> tem tarifa e governo. <b>Administrativa</b>, só governo.', 'Na empresa da parceria, o governo <b>não pode</b> ter a maioria do capital votante.', 'Os 35 anos já <b>incluem</b> a prorrogação.'] }
   ],
   bizus: ['A empresa executa; o Estado continua dono do serviço.', 'Dívida não corta na sexta nem na véspera de feriado.', 'Permissão: pessoa física pode; vínculo precário.', 'Encampou, tem lei e paga antes. Caducou, a culpa é dela.', 'Patrocinada: usuário e governo. Administrativa: só governo.'],
   jogos: [

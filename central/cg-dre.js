@@ -4,49 +4,39 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-dre', revisado: '2026-12-27', conferido: '2026-12-26',
   fontes: 'Lei 6.404/1976, arts. 187 e 189 a 191 · CPC 26, sobre a DRA e NBC TG 51 (CPC 51), que vale a partir de 2027 (resumo nosso)',
+  novo: 1,
   resumo: [
     { t: '🎬 O que a DRE mostra', ini: 'o balanço é uma foto do patrimônio. A DRE é o filme do ano: mostra quanto a empresa ganhou, quanto gastou e o que sobrou.', h: `
-      <p>Apresenta a formação do <b>lucro ou prejuízo</b> do exercício, de forma <b>dedutiva</b> (vertical).</p>
-      <p><b>Regime de competência:</b> entram</p>
-      <ul><li>as receitas <b>ganhas</b>, <b>mesmo sem recebimento</b> em dinheiro;</li>
-      <li>os custos e as despesas <b>pagos ou incorridos</b> que correspondem a essas receitas.</li></ul>
-      <p><b>Exemplo:</b> venda a prazo em dezembro é receita de <b>dezembro</b>, ainda que o cliente só pague em fevereiro.</p>` },
+      <p>A DRE mostra como se formou o <b>lucro ou prejuízo</b> do exercício, de forma <b>dedutiva</b> (vertical).</p>
+      <div class="ce-cp"><div class="ce-vd"><b>Entram as receitas</b><b>Ganhas</b>, <b>mesmo sem recebimento</b> em dinheiro</div><div class="ce-vm"><b>Entram custos e despesas</b><b>Pagos ou incorridos</b>, que correspondem a essas receitas</div></div>
+      <h4>Exemplo: venda a prazo</h4>
+      <div class="ce-fx"><div class="ce-az"><b>Dezembro</b><span>Vende</span></div><div><b>Fevereiro</b><span>O cliente paga</span></div></div>
+      <p>A receita é de <b>dezembro</b>.</p>`,
+      av: ['Vale a <b>competência</b>: a data do recebimento não importa.', 'A forma é <b>dedutiva</b>: parte da receita e vai descontando.', 'Despesa <b>incorrida e não paga</b> também entra.'] },
     { t: '🛒 Da receita bruta ao lucro bruto', ini: 'comece por tudo o que foi vendido, tire o que não é seu de verdade (devoluções, descontos e impostos da venda) e depois tire o que a mercadoria custou.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Linha</th><th>Exemplo (R$)</th></tr></thead><tbody>
-      <tr><td>Receita <b>bruta</b></td><td>500.000</td></tr>
-      <tr><td>(−) Devoluções, abatimentos e descontos incondicionais</td><td>(20.000)</td></tr>
-      <tr><td>(−) Tributos sobre vendas</td><td>(80.000)</td></tr>
-      <tr><td>= Receita <b>líquida</b></td><td><b>400.000</b></td></tr>
-      <tr><td>(−) CMV</td><td>(240.000)</td></tr>
-      <tr><td>= <b>Lucro bruto</b></td><td><b>160.000</b></td></tr></tbody></table></div>
-      <p><b>Não confunda os descontos:</b></p>
-      <ul><li><b>Incondicional</b> (comercial, dado na nota): <b>dedução</b> da receita.</li>
-      <li><b>Condicional</b> (financeiro, por pagar antes): <b>despesa financeira</b>.</li></ul>
-      <p><b>CMV</b> = estoque inicial + compras líquidas − estoque final.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Linha</th><th>Exemplo (R$)</th></tr></thead><tbody><tr><td>Receita <b>bruta</b></td><td>500.000</td></tr><tr><td>(−) Devoluções, abatimentos e descontos incondicionais</td><td>(20.000)</td></tr><tr><td>(−) Tributos sobre vendas</td><td>(80.000)</td></tr><tr><td>= Receita <b>líquida</b></td><td><b>400.000</b></td></tr><tr><td>(−) CMV</td><td>(240.000)</td></tr><tr><td>= <b>Lucro bruto</b></td><td><b>160.000</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-am"><b>Desconto incondicional</b>Comercial, dado na nota: <b>dedução</b> da receita.</div><div class="ce-vm"><b>Desconto condicional</b>Financeiro, por pagar antes: <b>despesa financeira</b>.</div></div>
+      <div class="ce-cx ce-az"><b>CMV</b>Estoque inicial + compras líquidas − estoque final</div>`,
+      av: ['O desconto por <b>pagar antes</b> não reduz a receita bruta: é despesa financeira.', 'Tributos sobre <b>vendas</b> saem antes da receita líquida. O imposto sobre o lucro só vem lá embaixo.', 'Lucro bruto = receita <b>líquida</b> − CMV. O item troca por receita bruta.'] },
     { t: '🧾 Do lucro bruto ao resultado antes do IR', ini: 'agora saem os gastos para a empresa funcionar: vendedores, escritório, juros. O que sobra é o lucro antes do imposto de renda.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Linha</th><th>Exemplo (R$)</th></tr></thead><tbody>
-      <tr><td><b>Lucro bruto</b></td><td>160.000</td></tr>
-      <tr><td>(−) Despesas com vendas</td><td>(30.000)</td></tr>
-      <tr><td>(−) Despesas gerais e administrativas</td><td>(40.000)</td></tr>
-      <tr><td>(−) Despesas financeiras, deduzidas das receitas</td><td>(10.000)</td></tr>
-      <tr><td>(±) Outras receitas e despesas</td><td>0</td></tr>
-      <tr><td>= <b>Resultado antes do IR</b></td><td><b>80.000</b></td></tr></tbody></table></div>
-      <p><b>Frete:</b> na <b>compra</b>, entra no custo do estoque. Na <b>venda</b>, é despesa com vendas.</p>
-      <p><b>Cuidado:</b> na Lei 6.404, as despesas financeiras líquidas entram no resultado <b>operacional</b>. O CPC 26 pede que apareça também o resultado <b>antes</b> das receitas e despesas financeiras.</p>
-      <p><b>Novo:</b> para exercícios iniciados a partir de <b>1º de janeiro de 2027</b>, o <b>CPC 51</b> substitui o CPC 26. Receitas e despesas passam a ser separadas em <b>operacional</b>, <b>investimento</b>, <b>financiamento</b>, tributos sobre o lucro e operações descontinuadas. O <b>lucro operacional</b> vira linha obrigatória.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Linha</th><th>Exemplo (R$)</th></tr></thead><tbody><tr><td><b>Lucro bruto</b></td><td>160.000</td></tr><tr><td>(−) Despesas com vendas</td><td>(30.000)</td></tr><tr><td>(−) Despesas gerais e administrativas</td><td>(40.000)</td></tr><tr><td>(−) Despesas financeiras, deduzidas das receitas</td><td>(10.000)</td></tr><tr><td>(±) Outras receitas e despesas</td><td>0</td></tr><tr><td>= <b>Resultado antes do IR</b></td><td><b>80.000</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Frete na compra</b>Entra no <b>custo</b> do estoque.</div><div><b>Frete na venda</b>É <b>despesa</b> com vendas.</div></div>
+      <div class="ce-cp"><div class="ce-az"><b>Lei 6.404</b>As despesas financeiras líquidas entram no resultado <b>operacional</b>.</div><div class="ce-az"><b>CPC 26</b>Pede também o resultado <b>antes</b> das receitas e despesas financeiras.</div></div>
+      <div class="ce-cx ce-am"><b>🆕 A partir de 1º de janeiro de 2027</b>Para exercícios iniciados nessa data, o <b>CPC 51</b> substitui o CPC 26. Separa <b>operacional</b>, <b>investimento</b>, <b>financiamento</b>, tributos sobre o lucro e operações descontinuadas. O <b>lucro operacional</b> vira linha obrigatória.</div>`,
+      av: ['Veja qual norma o enunciado cita: <b>lei</b> e <b>CPC</b> tratam o resultado financeiro de modo diferente.', 'Frete na <b>venda</b> não vai para o CMV.', 'Despesa financeira aparece <b>líquida</b>, já descontada das receitas.'] },
     { t: '🍰 Participações e lucro líquido', ini: 'depois do imposto, algumas pessoas têm direito a uma fatia do lucro. Cada uma tira a sua parte do que sobrou da anterior.', h: `
-      <p><b>Ordem:</b> <b>D</b>ebêntures → <b>E</b>mpregados → <b>A</b>dministradores → <b>P</b>artes beneficiárias → <b>F</b>undos de assistência ou previdência de empregados.</p>
-      <p>Antes de qualquer participação, saem os <b>prejuízos acumulados</b> e o <b>IR</b>. O cálculo é <b>sucessivo</b>.</p>
-      <p><b>Exemplo:</b> resultado após IR de R$ 60.000, prejuízo acumulado de R$ 10.000 e 10% para cada um dos três primeiros.</p>
-      <ul><li>Base: 60.000 − 10.000 = 50.000</li><li>Debêntures: 5.000 (sobram 45.000)</li><li>Empregados: 4.500 (sobram 40.500)</li><li>Administradores: 4.050</li></ul>
-      <p><b>Lucro líquido:</b> 60.000 − 13.550 = <b>R$ 46.450</b>.</p>
-      <p>O prejuízo acumulado <b>só ajusta a base</b> das participações. Ele <b>não aparece</b> como linha da DRE.</p>` },
+      <h4>A ordem das participações</h4>
+      <div class="ce-pa"><div><b>Debêntures</b></div><div><b>Empregados</b></div><div><b>Administradores</b></div><div><b>Partes beneficiárias</b></div><div><b>Fundos de empregados de assistência ou previdência</b></div></div>
+      <p>Antes de todas, saem os <b>prejuízos acumulados</b> e o <b>IR</b>. O cálculo é <b>sucessivo</b>.</p>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: resultado após IR de R$ 60.000, prejuízo acumulado de R$ 10.000 e 10% para cada um dos três primeiros</b><ul><li>Base: 60.000 − 10.000 = <b>50.000</b></li><li>Debêntures: 5.000 (sobram 45.000)</li><li>Empregados: 4.500 (sobram 40.500)</li><li>Administradores: 4.050</li></ul></div>
+      <p><b>Lucro líquido:</b> 60.000 − 13.550 = <b>R$ 46.450</b>.</p>`,
+      av: ['O prejuízo acumulado <b>só ajusta a base</b>. Ele <b>não aparece</b> como linha da DRE.', 'O percentual incide sobre o que <b>sobrou</b>, e não sempre sobre a mesma base.', 'No fim, desconte as participações dos <b>60.000</b>, e não dos 50.000.'] },
     { t: '🌐 DRA: resultado abrangente', ini: 'alguns ganhos e perdas ainda não passam pelo lucro do ano, mas já mudaram o patrimônio. A DRA junta tudo.', h: `
-      <p><b>Resultado abrangente total</b> = resultado do período + <b>outros resultados abrangentes (ORA)</b>.</p>
-      <p><b>São ORA, por exemplo:</b></p>
-      <ul><li>ajuste de <b>conversão</b> de operação no exterior;</li><li>variação de ativos financeiros a <b>valor justo por ORA</b>;</li><li>ganhos e perdas <b>atuariais</b> de planos de benefício definido;</li><li>parcela eficaz do <b>hedge de fluxo de caixa</b>.</li></ul>
-      <p>A DRA <b>começa pelo resultado</b> do período. <b>Não inclui</b> transações com os sócios, como aporte de capital e dividendos.</p>
-      <p><b>Reclassificação:</b> alguns ORA passam depois pelo resultado; outros, como os ganhos atuariais, <b>não</b>.</p>` }
+      <div class="ce-cx ce-az"><b>Resultado abrangente total</b>Resultado do período + <b>outros resultados abrangentes (ORA)</b></div>
+      <h4>São ORA, por exemplo</h4>
+      <ul><li>Ajuste de <b>conversão</b> de operação no exterior.</li><li>Variação de ativos financeiros a <b>valor justo por ORA</b>.</li><li>Ganhos e perdas <b>atuariais</b> de planos de benefício definido.</li><li>Parcela eficaz do <b>hedge de fluxo de caixa</b>.</li></ul>
+      <div class="ce-cp"><div class="ce-vd"><b>A DRA começa</b>pelo <b>resultado</b> do período</div><div class="ce-vm"><b>A DRA não inclui</b>aporte de capital e dividendos</div></div>`,
+      av: ['<b>Transações com os sócios</b> não entram na DRA.', 'Ganho <b>atuarial</b> não é reclassificado depois para o resultado. Alguns outros ORA são.', 'No hedge de fluxo de caixa, só a parcela <b>eficaz</b> é ORA.'] }
   ],
   bizus: ['Ganhou, entra. Recebeu? Tanto faz.', 'Desconto na nota: dedução. Desconto no boleto: despesa.', 'Frete de compra é custo; frete de venda é despesa.', 'DEAPF: cada um come do que o outro deixou.', 'DRA = DRE + ORA. Dinheiro de sócio não entra.'],
   jogos: [

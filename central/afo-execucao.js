@@ -4,37 +4,29 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm', T = 'https://w
 centralAdd({
   id: 'afo-execucao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 4.320/1964, arts. 47 a 50, e Decreto 10.426/2020, arts. 1º a 3º (com a redação de 2026), conferidos no Planalto; provisão, destaque, cota, repasse e sub-repasse, em resumo nosso, conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🗓️ Programação e cotas', ini: 'o dinheiro não entra todo em janeiro. Por isso, o gasto também é dividido ao longo do ano.', h: `
       <p><b>Cotas trimestrais (Lei 4.320):</b> logo após a lei de orçamento, o Executivo define quanto cada unidade pode usar <b>por trimestre</b>.</p>
-      <p><b>Para que servem:</b></p>
-      <ul><li>dar às unidades <b>recursos na hora certa</b>;</li><li>manter o <b>equilíbrio</b> entre o que entra e o que sai.</li></ul>
-      <p><b>As cotas podem mudar durante o ano?</b> <b>Sim</b>, dentro do limite da dotação e conforme a execução.</p>
-      <p><b>A programação também conta</b> os créditos adicionais e as operações extraorçamentárias.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Recursos na hora certa</b>As unidades conseguem <b>trabalhar</b></div><div class="ce-vd"><b>Equilíbrio</b>Entre o que <b>entra</b> e o que <b>sai</b></div></div>`,
+      av: ['As cotas <b>podem mudar</b> durante o ano, dentro do limite da dotação e conforme a execução.', 'A cota da Lei 4.320 é <b>trimestral</b>.', 'A programação também conta os <b>créditos adicionais</b> e as operações <b>extraorçamentárias</b>.'] },
     { t: '🪙 Crédito não é dinheiro', ini: 'uma coisa é ter autorização para gastar. Outra é ter o dinheiro na mão.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Palavra</th><th>Lado</th><th>Significa</th></tr></thead><tbody>
-      <tr><td><b>Crédito</b></td><td>Orçamentário</td><td><b>Autorização</b> para gastar</td></tr>
-      <tr><td><b>Dotação</b></td><td>Orçamentário</td><td>O <b>valor</b> dessa autorização</td></tr>
-      <tr><td><b>Recurso</b></td><td>Financeiro</td><td><b>Dinheiro</b> disponível</td></tr></tbody></table></div>
-      <p><b>Com crédito</b>, a unidade <b>empenha</b>. <b>Com recurso</b>, ela <b>paga</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Crédito</b><small>orçamentário</small><b>Autorização</b> para gastar</div><div class="ce-az"><b>Dotação</b><small>orçamentário</small>O <b>valor</b> dessa autorização</div><div class="ce-vd"><b>Recurso</b><small>financeiro</small><b>Dinheiro</b> disponível</div></div>
+      <div class="ce-cx ce-az"><b>O que cada um permite</b>Com <b>crédito</b>, a unidade <b>empenha</b>. Com <b>recurso</b>, ela <b>paga</b>.</div>`,
+      av: ['<b>Crédito não é dinheiro</b>: é autorização.', 'Ter crédito não garante ter <b>recurso</b> para pagar.', '<b>Dotação</b> é o valor. <b>Crédito</b> é a autorização.'] },
     { t: '🔀 Passar o crédito adiante', ini: 'quem recebeu a autorização pode deixar outra unidade executar o gasto. Isso é descentralizar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nome</th><th>Quem recebe</th></tr></thead><tbody>
-      <tr><td><b>Provisão</b> (interna)</td><td>Unidade do <b>mesmo</b> órgão</td></tr>
-      <tr><td><b>Destaque</b> (externa)</td><td>Unidade de <b>outro</b> órgão ou entidade</td></tr></tbody></table></div>
-      <p><b>O que não muda:</b> o valor total do orçamento e a <b>classificação</b> da despesa.</p>
-      <p><b>Não é crédito adicional:</b> o crédito adicional <b>muda</b> o orçamento; a descentralização, <b>não</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Provisão</b>Interna: unidade do <b>mesmo</b> órgão</div><div class="ce-am"><b>Destaque</b>Externa: unidade de <b>outro</b> órgão ou entidade</div></div>
+      <p><b>O que não muda:</b> o valor total do orçamento e a <b>classificação</b> da despesa.</p>`,
+      av: ['<b>Descentralizar</b> não é abrir crédito adicional: o adicional <b>muda</b> o orçamento.', '<b>Provisão</b> fica em casa. <b>Destaque</b> vai para fora.', 'Provisão e destaque passam <b>crédito</b>, e não dinheiro.'] },
     { t: '💸 Passar o dinheiro adiante', ini: 'depois da autorização, falta o dinheiro. Ele segue o mesmo caminho, com outros nomes.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dinheiro</th><th>Caminho</th><th>Par do crédito</th></tr></thead><tbody>
-      <tr><td><b>Cota</b></td><td>Do Tesouro ao órgão setorial</td><td>Dotação</td></tr>
-      <tr><td><b>Repasse</b></td><td>Para <b>outro</b> órgão ou entidade</td><td>Destaque</td></tr>
-      <tr><td><b>Sub-repasse</b></td><td>Dentro do <b>mesmo</b> órgão</td><td>Provisão</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Cota</b><small>par: dotação</small>Do Tesouro ao <b>órgão setorial</b></div><div class="ce-am"><b>Repasse</b><small>par: destaque</small>Para <b>outro</b> órgão ou entidade</div><div class="ce-az"><b>Sub-repasse</b><small>par: provisão</small>Dentro do <b>mesmo</b> órgão</div></div>`,
+      av: ['<b>Repasse</b> acompanha o <b>destaque</b>. <b>Sub-repasse</b> acompanha a <b>provisão</b>.', 'Cota, repasse e sub-repasse movem <b>dinheiro</b>.', 'O <b>sub</b> do sub-repasse indica movimento <b>interno</b>.'] },
     { t: '🤝 Termo de execução descentralizada (TED)', ini: 'dois órgãos federais podem combinar que um executa a ação do outro. O TED é o documento desse acordo.', h: `
       <p><b>Entre quem:</b> órgãos e entidades federais dos <b>Orçamentos Fiscal e da Seguridade Social</b> da União.</p>
-      <p><b>Para quê:</b></p>
-      <ul><li>executar ação de interesse dos <b>dois</b>;</li><li>executar ação em benefício de <b>quem passou o crédito</b>.</li></ul>
-      <p><b>Reembolso de despesa já feita:</b> também se descentraliza crédito, mas <b>por ressarcimento</b>, sem precisar de TED.</p>
-      <p><b>Valor baixo:</b> até <b>R$ 243.535,08</b>, o TED é dispensável.</p>
-      <p><b>É proibido</b> descentralizar crédito para pagar <b>sentença judicial</b>.</p>` }
+      <h4>Para quê</h4>
+      <div class="ce-cp"><div><b>Interesse comum</b>Executar ação de interesse dos <b>dois</b></div><div><b>Interesse de um</b>Executar ação em benefício de <b>quem passou o crédito</b></div></div>
+      <p><b>Reembolso de despesa já feita:</b> o crédito é descentralizado <b>por ressarcimento</b>, sem precisar de TED.</p>`,
+      av: ['É <b>proibido</b> descentralizar crédito para pagar <b>sentença judicial</b>.', 'Até <b>R$ 243.535,08</b>, o TED é dispensável.', 'O orçamento de <b>investimento das estatais</b> não está nessa regra.'] }
   ],
   bizus: ['Cota boa acompanha a arrecadação.', 'Crédito autoriza; recurso paga.', 'Provisão fica em casa; destaque sai.', 'Destaque puxa repasse; provisão, sub-repasse.', 'TED é acordo entre federais.'],
   jogos: [

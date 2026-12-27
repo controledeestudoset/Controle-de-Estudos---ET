@@ -4,60 +4,37 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l8112cons.htm';
 centralAdd({
   id: 'adm-agentes', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 8.112/1990, conferida no Planalto; classificação dos agentes, decisão do STF sobre o regime jurídico único e estágio de três anos em resumo nosso, conferidos em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '👥 Quem são os agentes públicos', ini: 'agente público é toda pessoa que exerce uma função pública, mesmo por pouco tempo e sem receber.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Agente político</b></td><td>Prefeito, deputado</td></tr>
-      <tr><td><b>Servidor</b> (cargo)</td><td>Auditor concursado</td></tr>
-      <tr><td><b>Empregado</b> (emprego)</td><td>Bancário da Caixa, pela <b>CLT</b></td></tr>
-      <tr><td><b>Temporário</b> (função)</td><td>Recenseador contratado</td></tr>
-      <tr><td><b>Particular em colaboração</b></td><td>Jurado, mesário</td></tr></tbody></table></div>
-      <p><b>Lei 8.112/1990:</b> vale para os servidores <b>federais</b> da União, das autarquias e das fundações públicas. Os estados e municípios têm as <b>suas</b> leis.</p>
-      <p><b>Regime jurídico único:</b> em 2024, o STF validou a emenda que <b>retirou a obrigação</b> de um regime único. Quem já era estatutário não muda de regime.</p>
-      <p><b>Requisitos para o cargo:</b> nacionalidade brasileira, direitos políticos, quitação militar e eleitoral, escolaridade, <b>18 anos</b> e aptidão física e mental.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Agente político</b></td><td>Prefeito, deputado</td></tr><tr><td><b>Servidor</b> (cargo)</td><td>Auditor concursado</td></tr><tr><td><b>Empregado</b> (emprego)</td><td>Bancário da Caixa, pela <b>CLT</b></td></tr><tr><td><b>Temporário</b> (função)</td><td>Recenseador contratado</td></tr><tr><td><b>Particular em colaboração</b></td><td>Jurado, mesário</td></tr></tbody></table></div>
+      <p><b>Lei 8.112/1990:</b> vale para os servidores <b>federais</b> da União, das autarquias e das fundações públicas.</p>
+      <p><b>Requisitos para o cargo:</b> nacionalidade brasileira, direitos políticos, quitação militar e eleitoral, escolaridade, <b>18 anos</b> e aptidão física e mental.</p>`,
+      av: ['A Lei 8.112 <b>não vale</b> para estados e municípios: eles têm as <b>suas</b> leis.', 'Regime jurídico único: em 2024, o STF validou a emenda que <b>retirou a obrigação</b>. Quem já era estatutário não muda.', '<b>Mesário e jurado</b> também são agentes públicos.'] },
     { t: '🚪 Provimento', ini: 'provimento é o ato que coloca alguém em um cargo público.', h: `
       <p><b>Originário</b> (primeiro vínculo): só a <b>nomeação</b>. Os demais são <b>derivados</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Quem volta ou muda</th></tr></thead><tbody>
-      <tr><td><b>Readap&shy;tação</b></td><td>Quem teve <b>limitação</b> de saúde</td></tr>
-      <tr><td><b>Reversão</b></td><td>O <b>aposentado</b></td></tr>
-      <tr><td><b>Reinte&shy;gração</b></td><td>O demitido, com a <b>demissão anulada</b></td></tr>
-      <tr><td><b>Recondução</b></td><td>O estável que <b>retorna ao cargo anterior</b></td></tr>
-      <tr><td><b>Aprovei&shy;tamento</b></td><td>Quem estava em <b>disponi&shy;bilidade</b></td></tr>
-      <tr><td><b>Promoção</b></td><td>Quem <b>sobe</b> na carreira</td></tr></tbody></table></div>
-      <p><b>Não confunda:</b> na reintegração, a <b>demissão</b> foi desfeita. Na reversão, foi a <b>aposentadoria</b>.</p>
-      <p><b>Prazos:</b></p>
-      <ul><li><b>posse:</b> <b>30 dias</b> depois da nomeação. Perdeu? A nomeação fica <b>sem efeito</b>;</li><li><b>exercício:</b> <b>15 dias</b> depois da posse. Perdeu? É <b>exonerado</b>.</li></ul>
-      <p><b>Posse por procuração</b> é possível, se ela for específica.</p>
-      <p><b>Estágio probatório:</b> a lei ainda diz 24 meses, mas vale o prazo de <b>3 anos</b>, igual ao da estabilidade.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Quem volta ou muda</th></tr></thead><tbody><tr><td><b>Readap&shy;tação</b></td><td>Quem teve <b>limitação</b> de saúde</td></tr><tr><td><b>Reversão</b></td><td>O <b>aposentado</b></td></tr><tr><td><b>Reinte&shy;gração</b></td><td>O demitido, com a <b>demissão anulada</b></td></tr><tr><td><b>Recondução</b></td><td>O estável que <b>retorna ao cargo anterior</b></td></tr><tr><td><b>Aprovei&shy;tamento</b></td><td>Quem estava em <b>disponi&shy;bilidade</b></td></tr><tr><td><b>Promoção</b></td><td>Quem <b>sobe</b> na carreira</td></tr></tbody></table></div>
+      <h4>Prazos</h4>
+      <div class="ce-fx"><div><b>Nomeação</b></div><div class="ce-az"><b>Posse</b><span>em <b>30 dias</b></span></div><div class="ce-vd"><b>Exercício</b><span>em <b>15 dias</b></span></div></div>`,
+      av: ['Na <b>reintegração</b>, a <b>demissão</b> foi desfeita. Na <b>reversão</b>, foi a <b>aposentadoria</b>.', 'Perdeu a posse: a nomeação fica <b>sem efeito</b>. Perdeu o exercício: é <b>exonerado</b>.', 'Estágio probatório: a lei ainda diz 24 meses, mas vale o prazo de <b>3 anos</b>. Posse por <b>procuração</b> específica é possível.'] },
     { t: '🔀 Vacância, remoção e redistribuição', ini: 'vacância é quando o cargo fica vago. Já a remoção apenas muda o servidor de lugar.', h: `
       <p><b>Deixa o cargo vago:</b> exoneração, demissão, aposentadoria, falecimento, posse em outro cargo que <b>não se acumula</b>, <b>promoção</b> e <b>readaptação</b>.</p>
-      <p><b>Promoção e readaptação</b> são vacância e provimento <b>ao mesmo tempo</b>: deixam um cargo e ocupam outro.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Exoneração</th><th>Demissão</th></tr></thead><tbody>
-      <tr><td><b>É punição?</b></td><td><b>Não</b></td><td><b>Sim</b></td></tr></tbody></table></div>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Remoção</th><th>Redistribuição</th></tr></thead><tbody>
-      <tr><td><b>Muda</b></td><td>O <b>servidor</b></td><td>O servidor <b>com o cargo</b></td></tr>
-      <tr><td><b>Para</b></td><td>O <b>mesmo</b> quadro</td><td><b>Outro</b> órgão do mesmo Poder</td></tr></tbody></table></div>
-      <p>A remoção pode ser <b>de ofício</b> ou <b>a pedido</b>. Não é punição.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Exoneração</b><b>Não</b> é punição</div><div class="ce-vm"><b>Demissão</b><b>É</b> punição</div></div>
+      <div class="ce-cp"><div class="ce-az"><b>Remoção</b>Muda o <b>servidor</b>, no <b>mesmo</b> quadro</div><div class="ce-am"><b>Redistribuição</b>Muda o servidor <b>com o cargo</b>, para <b>outro</b> órgão do mesmo Poder</div></div>`,
+      av: ['<b>Promoção e readaptação</b> são vacância e provimento <b>ao mesmo tempo</b>.', 'Na <b>redistribuição</b>, o <b>cargo</b> vai junto.', 'Remoção pode ser <b>de ofício</b> ou <b>a pedido</b>, e nunca é punição.'] },
     { t: '⚖️ Responsabilidade e penas', ini: 'o servidor que erra pode responder em três áreas: civil, penal e administrativa.', h: `
-      <p><b>As três são independentes</b> e podem se somar.</p>
-      <p><b>A absolvição criminal só afasta</b> a punição administrativa se disser que o fato <b>não existiu</b> ou que o servidor <b>não foi o autor</b>. Falta de provas <b>não basta</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pena</th><th>Quando</th><th>Prescreve em</th></tr></thead><tbody>
-      <tr><td><b>Adver&shy;tência</b></td><td>Falta leve, por escrito</td><td><b>180 dias</b></td></tr>
-      <tr><td><b>Suspensão</b></td><td>Reincidência; até <b>90 dias</b></td><td><b>2 anos</b></td></tr>
-      <tr><td><b>Demissão</b></td><td>Falta grave</td><td><b>5 anos</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Três responsabilidades</b>Civil, penal e administrativa são <b>independentes</b> e podem se somar.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Pena</th><th>Quando</th><th>Prescreve em</th></tr></thead><tbody><tr><td><b>Adver&shy;tência</b></td><td>Falta leve, por escrito</td><td><b>180 dias</b></td></tr><tr><td><b>Suspensão</b></td><td>Reincidência; até <b>90 dias</b></td><td><b>2 anos</b></td></tr><tr><td><b>Demissão</b></td><td>Falta grave</td><td><b>5 anos</b></td></tr></tbody></table></div>
       <p>O prazo conta de quando o fato <b>ficou conhecido</b>.</p>
-      <p><b>Dão demissão, por exemplo:</b> corrupção, improbidade, <b>abandono</b> de cargo (mais de 30 dias seguidos, de propósito) e <b>inassiduidade habitual</b> (60 faltas em 12 meses).</p>
-      <p><b>Suspensão pode virar multa</b> de <b>50%</b> por dia, e o servidor continua trabalhando.</p>
-      <p><b>Outras penas:</b> cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão ou função.</p>` },
+      <div class="ce-cx ce-vm"><b>Dão demissão, por exemplo</b><ul><li>Corrupção e improbidade</li><li><b>Abandono</b> de cargo: mais de 30 dias seguidos, de propósito</li><li><b>Inassiduidade habitual</b>: 60 faltas em 12 meses</li></ul></div>
+      <p><b>Outras penas:</b> cassação de aposentadoria ou disponibilidade e destituição de cargo em comissão ou função.</p>`,
+      av: ['A absolvição criminal só afasta a punição se disser que o fato <b>não existiu</b> ou que o servidor <b>não foi o autor</b>. Falta de provas <b>não basta</b>.', '<b>Abandono</b> são dias <b>seguidos</b>. <b>Inassiduidade</b> são faltas somadas em 12 meses.', 'A suspensão pode virar multa de <b>50%</b> por dia, e o servidor continua trabalhando.'] },
     { t: '🔎 Sindicância e processo disciplinar', ini: 'antes de punir, é preciso apurar. O tipo de apuração depende da gravidade.', h: `
       <p><b>A autoridade que sabe</b> de uma irregularidade é <b>obrigada</b> a apurar.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Sindicância</th><th>PAD</th></tr></thead><tbody>
-      <tr><td><b>Serve para</b></td><td>Advertência ou suspensão até <b>30 dias</b></td><td><b>Qualquer</b> pena; obrigatório nas mais graves</td></tr>
-      <tr><td><b>Prazo</b></td><td><b>30</b> + 30 dias</td><td><b>60</b> + 60 dias</td></tr></tbody></table></div>
-      <p><b>PAD</b> é o processo administrativo disciplinar.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Sindicância</b>Advertência ou suspensão até <b>30 dias</b>. Prazo: <b>30</b> + 30 dias.</div><div class="ce-vm"><b>PAD (processo disciplinar)</b><b>Qualquer</b> pena; obrigatório nas mais graves. Prazo: <b>60</b> + 60 dias.</div></div>
       <p><b>A sindicância pode acabar em:</b> arquivamento, pena leve ou abertura de PAD.</p>
-      <p><b>Afastamento preventivo:</b> até <b>60 dias</b>, mais 60, <b>com</b> salário. Não é pena: serve para o servidor não atrapalhar a apuração.</p>
-      <p><b>Defesa:</b> a falta de advogado no PAD <b>não anula</b> o processo (Súmula Vinculante 5).</p>` }
+      <div class="ce-cx ce-am"><b>Afastamento preventivo</b>Até <b>60 dias</b>, mais 60, <b>com</b> salário. Serve para o servidor não atrapalhar a apuração.</div>`,
+      av: ['O afastamento preventivo <b>não é pena</b>.', 'Falta de advogado no PAD <b>não anula</b> o processo (Súmula Vinculante 5).', 'Suspensão <b>acima de 30 dias</b> não sai de sindicância: exige PAD.'] }
   ],
   bizus: ['Mesário e jurado também são agentes públicos.', 'Posse em 30, exercício em 15.', 'Remove a pessoa; redistribui o cargo.', '180 dias, 2 anos e 5 anos: da leve à grave.', 'Sindicância pune até 30 dias; acima disso, PAD.'],
   jogos: [

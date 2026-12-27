@@ -4,54 +4,35 @@ const L = 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.h
 centralAdd({
   id: 'adm-licitacoes', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 14.133/2021 · CF/88, art. 37, XXI · Decreto 12.807/2025 (valores de 2026)',
+  novo: 1,
   resumo: [
     { t: '🎯 Para que serve e quem segue', ini: 'antes de comprar, o governo faz uma disputa aberta. Assim, todos têm chance e a Administração escolhe a melhor proposta.', h: `
       <p>A Constituição manda contratar por <b>licitação</b>, ressalvados os casos da <b>legislação</b>.</p>
-      <p><b>Objetivos da Lei 14.133:</b></p>
-      <ul><li>resultado <b>mais vantajoso</b>, inclusive no <b>ciclo de vida</b> do objeto;</li>
-      <li><b>isonomia</b> e justa competição;</li>
-      <li>evitar <b>sobrepreço</b>, preço inexequível e <b>superfaturamento</b>;</li>
-      <li>incentivar a <b>inovação</b> e o <b>desenvolvimento nacional sustentável</b>.</li></ul>
-      <p><b>Quem segue a lei:</b> Administração <b>direta</b>, <b>autarquias</b> e <b>fundações</b> de todos os entes, além de fundos especiais e demais entidades controladas.</p>
-      <p><b>Quem fica fora:</b> <b>empresas públicas</b> e <b>sociedades de economia mista</b>. Elas seguem a <b>Lei 13.303/2016</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Objetivos da Lei 14.133</b><ul><li>Resultado <b>mais vantajoso</b>, inclusive no <b>ciclo de vida</b> do objeto</li><li><b>Isonomia</b> e justa competição</li><li>Evitar <b>sobrepreço</b>, preço inexequível e <b>superfaturamento</b></li><li>Incentivar a <b>inovação</b> e o <b>desenvolvimento nacional sustentável</b></li></ul></div>
+      <h4>Quem segue a Lei 14.133</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Segue</b>Administração <b>direta</b>, <b>autarquias</b> e <b>fundações</b> de todos os entes, além de fundos especiais e demais entidades controladas</div><div class="ce-vm"><b>Fica fora</b><b>Empresas públicas</b> e <b>sociedades de economia mista</b>: seguem a <b>Lei 13.303/2016</b></div></div>`,
+      av: ['<b>Estatais</b> não seguem a Lei 14.133, em regra, mas têm lei própria.', 'Mais vantajoso <b>não</b> é só o menor preço: conta o <b>ciclo de vida</b>.', 'A própria Constituição admite <b>exceções</b>, previstas na legislação.'] },
     { t: '🏷️ As cinco modalidades', ini: 'modalidade é o tipo de disputa. Hoje o que decide é o objeto: o que se quer comprar, vender ou escolher. O valor não decide mais.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Modalidade</th><th>Para quê</th></tr></thead><tbody>
-      <tr><td><b>Pregão</b></td><td>Bens e serviços <b>comuns</b></td></tr>
-      <tr><td><b>Concorrência</b></td><td>Bens e serviços <b>especiais</b>; obras e engenharia</td></tr>
-      <tr><td><b>Concurso</b></td><td>Trabalho <b>técnico, científico ou artístico</b></td></tr>
-      <tr><td><b>Leilão</b></td><td><b>Vender</b> bens a quem der mais</td></tr>
-      <tr><td><b>Diálogo competitivo</b></td><td>Solução <b>inovadora</b>, que se constrói conversando</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Modalidade</th><th>Para quê</th></tr></thead><tbody><tr><td><b>Pregão</b></td><td>Bens e serviços <b>comuns</b></td></tr><tr><td><b>Concorrência</b></td><td>Bens e serviços <b>especiais</b>; obras e engenharia</td></tr><tr><td><b>Concurso</b></td><td>Trabalho <b>técnico, científico ou artístico</b></td></tr><tr><td><b>Leilão</b></td><td><b>Vender</b> bens a quem der mais</td></tr><tr><td><b>Diálogo competitivo</b></td><td>Solução <b>inovadora</b>, que se constrói conversando</td></tr></tbody></table></div>
       <p><b>Comum</b> é o que o edital consegue definir com <b>especificações usuais de mercado</b>.</p>
-      <p>O pregão <b>não</b> serve para serviço predominantemente <b>intelectual</b> nem para <b>obra</b>. Serve para serviço <b>comum de engenharia</b>.</p>
-      <p>Tomada de preços e convite <b>acabaram</b>. É vedado <b>criar</b> ou <b>combinar</b> modalidades.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Pregão não serve</b>Serviço predominantemente <b>intelectual</b> e <b>obra</b></div><div class="ce-vd"><b>Pregão serve</b>Serviço <b>comum de engenharia</b></div></div>`,
+      av: ['<b>Tomada de preços</b> e <b>convite</b> acabaram.', 'É vedado <b>criar</b> ou <b>combinar</b> modalidades.', 'Leilão é para <b>vender</b>; concurso é para trabalho <b>técnico, científico ou artístico</b>.'] },
     { t: '🪜 As sete fases', ini: 'primeiro se julga o preço, depois se confere a papelada só de quem ganhou. Isso economiza tempo.', h: `
-      <ol><li><b>preparatória</b>;</li><li><b>edital</b>;</li><li><b>propostas e lances</b>;</li><li><b>julgamento</b>;</li><li><b>habilitação</b>;</li><li><b>recursal</b>;</li><li><b>homologação</b>.</li></ol>
-      <p><b>A habilitação pode vir antes?</b> Pode, com <b>ato motivado</b> que mostre os benefícios e <b>previsão no edital</b>.</p>
-      <p><b>Forma:</b> <b>preferencialmente eletrônica</b>. A presencial exige motivação, ata e gravação em áudio e vídeo.</p>
-      <p><b>No fim</b>, a autoridade superior pode:</p>
-      <ul><li>mandar <b>sanear</b> irregularidades;</li>
-      <li><b>revogar</b>, por conveniência e oportunidade, com base em <b>fato superveniente comprovado</b>;</li>
-      <li><b>anular</b>, por <b>ilegalidade insanável</b>;</li>
-      <li><b>adjudicar</b> e <b>homologar</b>.</li></ul>
-      <p>Para anular ou revogar, os interessados são ouvidos <b>antes</b>.</p>` },
+      <div class="ce-fx"><div><b>Preparatória</b></div><div><b>Edital</b></div><div><b>Propostas e lances</b></div><div class="ce-az"><b>Julgamento</b></div><div class="ce-am"><b>Habilitação</b></div><div><b>Recursal</b></div><div class="ce-vd"><b>Homologação</b></div></div>
+      <h4>No fim, a autoridade superior pode</h4>
+      <ul><li>Mandar <b>sanear</b> irregularidades.</li><li><b>Revogar</b>, por conveniência e oportunidade, com base em <b>fato superveniente comprovado</b>.</li><li><b>Anular</b>, por <b>ilegalidade insanável</b>.</li><li><b>Adjudicar</b> e <b>homologar</b>.</li></ul>
+      <p><b>Forma:</b> <b>preferencialmente eletrônica</b>. A presencial exige motivação, ata e gravação em áudio e vídeo.</p>`,
+      av: ['A regra é julgar <b>antes</b> de habilitar. A habilitação só vem antes com <b>ato motivado</b> que mostre os benefícios e <b>previsão no edital</b>.', 'Para anular ou revogar, os interessados são ouvidos <b>antes</b>.', 'Revogar exige <b>fato superveniente</b>, e não só mudança de opinião.'] },
     { t: '🚫 Inexigibilidade: não dá para competir', ini: 'se só uma empresa vende o produto, não existe disputa possível. Nesse caso, a licitação é inexigível.', h: `
-      <p>Há <b>inviabilidade de competição</b>. A lista da lei é <b>exemplificativa</b> (“em especial nos casos de”):</p>
-      <ul><li>fornecedor <b>exclusivo</b>;</li>
-      <li><b>artista consagrado</b> pela crítica ou pela opinião pública, diretamente ou por empresário exclusivo;</li>
-      <li>serviço técnico <b>intelectual</b> com profissional de <b>notória especialização</b>;</li>
-      <li>objetos contratados por <b>credenciamento</b>;</li>
-      <li><b>imóvel</b> cujas instalações e localização tornem necessária a escolha.</li></ul>
-      <p><b>Pegadinha:</b> <b>publicidade e divulgação</b> nunca entram na notória especialização.</p>` },
+      <div class="ce-cx ce-az"><b>A ideia</b>Há <b>inviabilidade de competição</b>. A lista da lei é <b>exemplificativa</b> (“em especial nos casos de”).</div>
+      <ul><li>Fornecedor <b>exclusivo</b>.</li><li><b>Artista consagrado</b> pela crítica ou pela opinião pública, diretamente ou por empresário exclusivo.</li><li>Serviço técnico <b>intelectual</b> com profissional de <b>notória especialização</b>.</li><li>Objetos contratados por <b>credenciamento</b>.</li><li><b>Imóvel</b> cujas instalações e localização tornem necessária a escolha.</li></ul>`,
+      av: ['<b>Publicidade e divulgação</b> nunca entram na notória especialização.', 'A lista é <b>exemplificativa</b>. A da dispensa é que é <b>taxativa</b>.', 'Consagração vale pela crítica <b>ou</b> pela opinião pública.'] },
     { t: '⚡ Dispensa: dá, mas a lei libera', ini: 'até daria para fazer a disputa, só que não compensa ou não dá tempo. A lei autoriza comprar direto.', h: `
-      <p>A competição é <b>viável</b>, mas a lei <b>permite</b> contratar direto. A lista é <b>taxativa</b>. Os casos mais cobrados:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Baixo valor</th><th>Na lei</th><th>Em 2026</th></tr></thead><tbody>
-      <tr><td>Obras, engenharia e manutenção de <b>veículos</b></td><td>abaixo de R$ 100 mil</td><td>R$ 130.984,20</td></tr>
-      <tr><td><b>Outros</b> serviços e compras</td><td>abaixo de R$ 50 mil</td><td>R$ 65.492,11</td></tr></tbody></table></div>
-      <ul><li>Os valores mudam <b>todo 1º de janeiro</b>. Confira o ano do seu edital.</li>
-      <li>São <b>duplicados</b> para consórcios públicos e agências executivas.</li>
-      <li><b>Emergência ou calamidade:</b> só o necessário, com parcelas concluídas em até <b>1 ano</b> da ocorrência. É vedado prorrogar o contrato.</li>
-      <li><b>Licitação deserta</b> (ninguém apareceu) ou sem proposta válida <b>há menos de 1 ano</b>, mantidas as condições do edital.</li></ul>
-      <p><b>Dispensada × dispensável:</b> na <b>dispensada</b> (art. 76), a lei já afasta a licitação em certas <b>alienações</b>. Na <b>dispensável</b> (art. 75), o gestor <b>pode</b> licitar ou não.</p>` }
+      <p>A competição é <b>viável</b>, mas a lei <b>permite</b> contratar direto. A lista é <b>taxativa</b>.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Baixo valor</th><th>Na lei</th><th>Em 2026</th></tr></thead><tbody><tr><td>Obras, engenharia e manutenção de <b>veículos</b></td><td>abaixo de R$ 100 mil</td><td>R$ 130.984,20</td></tr><tr><td><b>Outros</b> serviços e compras</td><td>abaixo de R$ 50 mil</td><td>R$ 65.492,11</td></tr></tbody></table></div>
+      <ul><li>Os valores mudam <b>todo 1º de janeiro</b>. Confira o ano do seu edital.</li><li>São <b>duplicados</b> para consórcios públicos e agências executivas.</li><li><b>Emergência ou calamidade:</b> só o necessário, com parcelas concluídas em até <b>1 ano</b> da ocorrência. É vedado prorrogar o contrato.</li><li><b>Licitação deserta</b> (ninguém apareceu) ou sem proposta válida <b>há menos de 1 ano</b>, mantidas as condições do edital.</li></ul>
+      <div class="ce-cp"><div class="ce-am"><b>Dispensada (art. 76)</b>A lei já <b>afasta</b> a licitação em certas <b>alienações</b></div><div class="ce-az"><b>Dispensável (art. 75)</b>O gestor <b>pode</b> licitar ou não</div></div>`,
+      av: ['<b>Dispensada</b> e <b>dispensável</b> não são a mesma coisa.', 'O valor é <b>abaixo de</b>, e não “até”.', 'Dá para competir? <b>Dispensa</b>. Não dá? <b>Inexigibilidade</b>.'] }
   ],
   bizus: ['Estatal tem lei própria: 13.303.', 'Comum é PREGÃO; vender é LEILÃO; inovar é DIÁLOGO.', 'Primeiro JULGA, depois HABILITA.', 'InEXIgível: não EXIste competição.', 'Dispensa é lista FECHADA; inexigibilidade é lista ABERTA.'],
   jogos: [

@@ -4,37 +4,32 @@ const R = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm';
 centralAdd({
   id: 'afo-lrf-receita', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'LRF (LC 101/2000), arts. 1º, 2º, 4º, 5º, 9º, 14 e 14-A, conferidos no Planalto, com as mudanças da LC 200/2023 e da LC 224/2025; decisão do STF na ADI 2.238 sobre o art. 9º, § 3º, conferida em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🧭 Quem obedece e o que é RCL', ini: 'a LRF manda gastar com cuidado: planejar, mostrar as contas e respeitar limites.', h: `
-      <p><b>Quem obedece:</b> União, Estados, DF e Municípios. Entram os <b>três Poderes</b>, o Ministério Público, os Tribunais de Contas e a administração indireta.</p>
-      <p><b>E as estatais?</b> Só as <b>dependentes</b>: as que recebem dinheiro do ente para pagar pessoal ou custeio em geral, ou capital.</p>
-      <p><b>Receita corrente líquida (RCL):</b> é a <b>base</b> dos limites da lei.</p>
-      <ul><li>Soma as receitas <b>correntes</b> e tira as deduções da lei.</li><li>Conta o mês atual <b>e os 11 anteriores</b>: 12 meses.</li></ul>` },
+      <p><b>Quem obedece:</b> União, Estados, DF e Municípios, com os <b>três Poderes</b>, o Ministério Público, os Tribunais de Contas e a administração indireta.</p>
+      <div class="ce-cx ce-am"><b>Estatais</b>Só as <b>dependentes</b>: as que recebem dinheiro do ente para pagar pessoal ou custeio em geral, ou capital.</div>
+      <div class="ce-cx ce-az"><b>Receita corrente líquida (RCL)</b>É a <b>base</b> dos limites da lei. Soma as receitas <b>correntes</b> e tira as deduções da lei. Conta o mês atual <b>e os 11 anteriores</b>.</div>`,
+      av: ['Estatal <b>não dependente</b> fica fora.', 'A RCL usa <b>12 meses</b>, e não o ano civil.', 'Receita de <b>capital</b> não entra na RCL.'] },
     { t: '📎 Anexos da LDO', ini: 'a LRF pede que a LDO traga dois anexos. Um mostra aonde se quer chegar; o outro, o que pode dar errado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Anexo</th><th>O que traz</th></tr></thead><tbody>
-      <tr><td><b>Metas Fiscais</b></td><td>Metas de receita, despesa, resultados <b>nominal e primário</b> e dívida</td></tr>
-      <tr><td><b>Riscos Fiscais</b></td><td><b>Passivos contingentes</b> (dívidas possíveis, como ações na Justiça) e outros riscos</td></tr></tbody></table></div>
-      <p><b>As metas valem para</b> o ano da LDO e os <b>2 seguintes</b>. Na União, são os <b>3 seguintes</b>.</p>
-      <p><b>Reserva de contingência:</b> fica na <b>LOA</b>, para cobrir riscos. A <b>LDO</b> define o valor, com base na RCL, e o uso.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Metas Fiscais</b>Metas de receita, despesa, resultados <b>nominal e primário</b> e dívida</div><div class="ce-vm"><b>Riscos Fiscais</b><b>Passivos contingentes</b> (dívidas possíveis, como ações na Justiça) e outros riscos</div></div>
+      <p><b>As metas valem para</b> o ano da LDO e os <b>2 seguintes</b>. Na União, são os <b>3 seguintes</b>.</p>`,
+      av: ['A reserva de contingência fica na <b>LOA</b>. A <b>LDO</b> define o valor, com base na RCL, e o uso.', 'Os dois anexos são da <b>LDO</b>, e não da LOA.', '<b>Ação na Justiça</b> contra o ente é risco fiscal.'] },
     { t: '🛑 Limitação de empenho', ini: 'se a receita vem menor que o esperado, é preciso segurar o gasto.', h: `
-      <ul><li><b>Quando se verifica:</b> ao final de cada <b>bimestre</b>.</li><li><b>Quem limita:</b> cada Poder e o Ministério Público, por <b>ato próprio</b>.</li><li><b>Prazo:</b> <b>30 dias</b>.</li><li><b>Critérios:</b> estão na <b>LDO</b>.</li></ul>
-      <p><b>Outro Poder não limitou?</b> A lei deixava o <b>Executivo</b> fazer isso, mas o <b>STF</b> derrubou essa regra.</p>
-      <p><b>A receita voltou?</b> As dotações são recompostas de forma <b>proporcional</b> aos cortes.</p>
-      <p><b>Não se limita:</b> obrigação constitucional ou legal, como a <b>dívida</b>, e o que a LDO ressalvar.</p>
-      <p><b>Prestação de contas:</b> em <b>maio, setembro e fevereiro</b>, há audiência pública sobre as metas do quadrimestre.</p>` },
+      <div class="ce-fx"><div><b>Fim do bimestre</b><span>Verifica-se a receita</span></div><div class="ce-am"><b>Até 30 dias</b><span>Cada Poder e o Ministério Público limitam, por <b>ato próprio</b></span></div><div class="ce-vd"><b>A receita voltou</b><span>Recomposição <b>proporcional</b> aos cortes</span></div></div>
+      <p><b>Critérios:</b> estão na <b>LDO</b>.</p>
+      <div class="ce-cx"><b>Prestação de contas</b>Em <b>maio, setembro e fevereiro</b>, há audiência pública sobre as metas do quadrimestre.</div>`,
+      av: ['O Executivo <b>não pode</b> cortar no lugar de outro Poder: o <b>STF</b> derrubou essa regra.', 'Não se limita obrigação constitucional ou legal, como a <b>dívida</b>, nem o que a LDO ressalvar.', 'Verificação é por <b>bimestre</b>. Audiência é sobre o <b>quadrimestre</b>.'] },
     { t: '🎁 Renúncia de receita', ini: 'renunciar é abrir mão de um tributo que seria cobrado, por meio de um benefício.', h: `
-      <p><b>São exemplos:</b> anistia, remissão, crédito presumido e isenção <b>não geral</b>.</p>
-      <p><b>Para conceder, ampliar ou prorrogar, exige-se:</b></p>
-      <ul><li>estimativa do impacto no ano de início e nos <b>2 seguintes</b>;</li><li>respeito à <b>LDO</b>;</li><li><b>uma</b> destas condições:
-      <ul><li>a renúncia já foi contada na LOA e <b>não afeta as metas</b>; <b>ou</b></li><li>há <b>compensação</b>, com aumento de receita.</li></ul></li></ul>
-      <p><b>Escolheu a compensação?</b> O benefício só vale <b>depois</b> que ela entrar em vigor.</p>
-      <p><b>Novo (EC 143/2026):</b> a estimativa e a compensação agora também estão na <b>Constituição</b> (art. 164-B), com exceções. A norma que não cumprir é <b>nula</b>.</p>` },
+      <p><b>Exemplos:</b> anistia, remissão, crédito presumido e isenção <b>não geral</b>.</p>
+      <h4>Para conceder, ampliar ou prorrogar</h4>
+      <div class="ce-pa"><div>Estimativa do impacto no ano de início e nos <b>2 seguintes</b></div><div>Respeito à <b>LDO</b></div><div><b>Uma</b> destas: a renúncia já foi contada na LOA e <b>não afeta as metas</b>, <b>ou</b> há <b>compensação</b> com aumento de receita</div></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 143/2026</b>A estimativa e a compensação agora também estão na <b>Constituição</b> (art. 164-B), com exceções. A norma que não cumprir é <b>nula</b>.</div>`,
+      av: ['São condições <b>alternativas</b>: não afetar as metas <b>ou</b> compensar.', 'Escolheu a compensação? O benefício só vale <b>depois</b> que ela entrar em vigor.', 'Isenção <b>geral</b> não está nos exemplos de renúncia.'] },
     { t: '🆕 Exceções e regras novas', ini: 'há casos em que a regra da renúncia não se aplica. E há regras novas para benefícios a empresas.', h: `
-      <p><b>A regra não vale para:</b></p>
-      <ul><li>mudar alíquota de <b>II, IE, IPI e IOF</b> por ato do Executivo;</li><li>cancelar débito <b>menor que o custo da cobrança</b>.</li></ul>
-      <p><b>Benefício a pessoa jurídica</b> (regra da LC 224/2025, já em vigor). A proposta precisa trazer:</p>
-      <ul><li>estimativa de quantos serão beneficiados;</li><li>prazo de até <b>5 anos</b>, em regra;</li><li><b>metas</b> objetivas e que se possam medir;</li><li>formas de acompanhar os resultados.</li></ul>
-      <p><b>A meta não foi atingida?</b> O benefício <b>não pode ser prorrogado</b>.</p>` }
+      <div class="ce-cx ce-vd"><b>A regra da renúncia não vale para</b><ul><li>Mudar alíquota de <b>II, IE, IPI e IOF</b> por ato do Executivo</li><li>Cancelar débito <b>menor que o custo da cobrança</b></li></ul></div>
+      <div class="ce-cx ce-am"><b>🆕 Benefício a pessoa jurídica (LC 224/2025)</b>A proposta precisa trazer: - Estimativa de quantos serão beneficiados - Prazo de até <b>5 anos</b>, em regra - <b>Metas</b> objetivas e que se possam medir - Formas de acompanhar os resultados</div>`,
+      av: ['A meta não foi atingida? O benefício <b>não pode ser prorrogado</b>.', '<b>IPI e IOF</b> estão na exceção, junto com II e IE.', 'O débito cancelado precisa ser menor que o <b>custo da cobrança</b>.'] }
   ],
   bizus: ['RCL: doze meses de corrente.', 'Metas mostram o alvo; riscos, o perigo.', 'Bimestre fraco, empenho contido.', 'Renunciou? Mostre a conta.', 'Benefício a empresa tem prazo e meta.'],
   jogos: [

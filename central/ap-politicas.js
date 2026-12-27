@@ -4,38 +4,28 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'ap-politicas', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, art. 37, § 16 (EC 109/2021), conferido no Planalto · doutrina de políticas públicas (Lowi, Lindblom, Kingdon e outros), em resumo nosso',
+  novo: 1,
   resumo: [
     { t: '🔁 Ciclo da política pública', ini: 'primeiro alguém percebe o problema. Depois ele entra na pauta, escolhe-se uma saída, executa-se e, no fim, vê-se se deu certo.', h: `
-      <ol><li><b>Problema:</b> diferença entre a situação atual e a desejada.</li><li><b>Agenda:</b> o problema passa a receber <b>atenção</b>.</li>
-      <li><b>Formulação:</b> desenham-se as <b>alternativas</b>.</li><li><b>Decisão:</b> escolhe-se uma alternativa.</li>
-      <li><b>Implementação:</b> a política sai do papel.</li><li><b>Avaliação:</b> verificam-se os resultados.</li></ol>
-      <p><b>Atenção:</b> o ciclo é um <b>modelo para estudar</b>. Na prática, as fases se <b>misturam</b>, e a ordem pode mudar.</p>
-      <p><b>Não decidir</b> também pode ser uma escolha do governo.</p>` },
+      <div class="ce-fx"><div class="ce-vm"><b>Problema</b><span>Situação atual ≠ desejada</span></div><div class="ce-am"><b>Agenda</b><span>Passa a receber <b>atenção</b></span></div><div><b>Formulação</b><span>Desenham-se as <b>alternativas</b></span></div><div class="ce-az"><b>Decisão</b><span>Escolhe-se uma</span></div><div class="ce-az"><b>Implementação</b><span>Sai do papel</span></div><div class="ce-vd"><b>Avaliação</b><span>Verificam-se os resultados</span></div></div>`,
+      av: ['O ciclo é um <b>modelo para estudar</b>. Na prática, as fases se <b>misturam</b>.', '<b>Formular</b> é desenhar alternativas. <b>Decidir</b> é escolher.', '<b>Não decidir</b> também pode ser uma escolha do governo.'] },
     { t: '🧩 Tipos de política (Lowi)', ini: 'algumas políticas dão algo a um grupo sem ninguém reclamar. Outras tiram de um lado para dar ao outro, e aí a briga é grande.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Marca</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Distributiva</b></td><td>Benefício a <b>poucos</b>, custo <b>espalhado</b>; pouco conflito</td><td>Ponte em um Município</td></tr>
-      <tr><td><b>Redistributiva</b></td><td>Tira de um grupo para <b>outro</b>; muito conflito</td><td>Reforma agrária</td></tr>
-      <tr><td><b>Regulatória</b></td><td>Fixa <b>regras de conduta</b></td><td>Norma de trânsito</td></tr>
-      <tr><td><b>Constitutiva</b></td><td>Define <b>as regras do jogo</b></td><td>Divisão de competências</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Distributiva</b><small>Ponte em um Município</small>Benefício a <b>poucos</b>, custo <b>espalhado</b>; pouco conflito</div><div class="ce-vm"><b>Redistributiva</b><small>Reforma agrária</small>Tira de um grupo para <b>outro</b>; muito conflito</div><div class="ce-az"><b>Regulatória</b><small>Norma de trânsito</small>Fixa <b>regras de conduta</b></div><div class="ce-am"><b>Constitutiva</b><small>Divisão de competências</small>Define <b>as regras do jogo</b></div></div>`,
+      av: ['<b>Distributiva</b>: pouco conflito. <b>Redistributiva</b>: muito.', 'Regra para as <b>pessoas</b> é regulatória. Regra para o próprio <b>jogo político</b> é constitutiva.', 'Obra em <b>um</b> Município, paga por todos, é distributiva.'] },
     { t: '🧠 Como se decide e como entra na agenda', ini: 'nem sempre o governo analisa tudo e escolhe o melhor. Muitas vezes, muda só um pouco o que já existe.', h: `
-      <ul><li><b>Racional:</b> compara <b>todas</b> as alternativas e busca a melhor.</li>
-      <li><b>Racionalidade limitada (Simon):</b> faltam tempo e informação; escolhe-se a opção <b>satisfatória</b>.</li>
-      <li><b>Incremental (Lindblom):</b> <b>pequenos ajustes</b> no que já existe.</li>
-      <li><b>Lata de lixo (Cohen, March e Olsen):</b> soluções prontas <b>procuram</b> problemas.</li></ul>
-      <p><b>Múltiplos fluxos (Kingdon):</b> o tema entra na agenda quando se juntam <b>problemas</b>, <b>soluções</b> e <b>política</b>. Abre-se a <b>janela de oportunidade</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Racional</b>Compara <b>todas</b> as alternativas e busca a melhor</div><div class="ce-az"><b>Racionalidade limitada (Simon)</b>Faltam tempo e informação: escolhe-se a opção <b>satisfatória</b></div><div class="ce-az"><b>Incremental (Lindblom)</b><b>Pequenos ajustes</b> no que já existe</div><div class="ce-az"><b>Lata de lixo (Cohen, March e Olsen)</b>Soluções prontas <b>procuram</b> problemas</div></div>
+      <div class="ce-cx ce-vd"><b>Múltiplos fluxos (Kingdon)</b>O tema entra na agenda quando se juntam <b>problemas</b>, <b>soluções</b> e <b>política</b>. Abre-se a <b>janela de oportunidade</b>.</div>`,
+      av: ['<b>Satisfatória</b> é Simon. <b>Pequenos ajustes</b> é Lindblom.', '<b>Janela de oportunidade</b> é Kingdon.', 'Na lata de lixo, a <b>solução</b> vem antes do problema.'] },
     { t: '👥 Atores e implementação', ini: 'muita gente influencia a política. E quem atende no balcão também decide, no dia a dia, como ela funciona.', h: `
-      <ul><li><b>Atores públicos:</b> políticos, burocratas e juízes.</li><li><b>Atores privados:</b> empresas, sindicatos, imprensa e associações.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Implementação</th><th>Como funciona</th></tr></thead><tbody>
-      <tr><td><b>De cima para baixo</b> (<i>top-down</i>)</td><td>A cúpula decide; a ponta executa</td></tr>
-      <tr><td><b>De baixo para cima</b> (<i>bottom-up</i>)</td><td>Quem executa <b>adapta</b> a política</td></tr></tbody></table></div>
-      <p><b>Burocrata de nível de rua (Lipsky):</b> professor, policial, médico. Atende o cidadão <b>diretamente</b> e tem <b>margem de decisão</b>.</p>` },
+      <div class="ce-cp"><div><b>Atores públicos</b>Políticos, burocratas e juízes</div><div><b>Atores privados</b>Empresas, sindicatos, imprensa e associações</div></div>
+      <h4>Implementação</h4>
+      <div class="ce-cp"><div class="ce-az"><b>De cima para baixo (<i>top-down</i>)</b>A <b>cúpula decide</b>; a ponta executa</div><div class="ce-vd"><b>De baixo para cima (<i>bottom-up</i>)</b>Quem executa <b>adapta</b> a política</div></div>`,
+      av: ['<b>Burocrata de nível de rua (Lipsky)</b>: professor, policial, médico. Atende o cidadão <b>diretamente</b>.', 'Ele tem <b>margem de decisão</b>: não é mero executor.', '<b>Sindicato</b> e <b>imprensa</b> são atores privados.'] },
     { t: '📊 Avaliação', ini: 'avaliar é perguntar se valeu a pena: foi feito? Gastou pouco? Mudou a vida das pessoas?', h: `
-      <ul><li><b>Antes</b> (<i>ex ante</i>): vale a pena começar?</li><li><b>Durante</b>, com o <b>monitoramento</b>: está no rumo?</li><li><b>Depois</b> (<i>ex post</i>): que resultado trouxe?</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Pergunta</th></tr></thead><tbody>
-      <tr><td><b>Eficácia</b></td><td>Cumpriu a <b>meta</b>?</td></tr><tr><td><b>Eficiência</b></td><td>Usou bem os <b>recursos</b>?</td></tr>
-      <tr><td><b>Efetividade</b></td><td>Mudou a <b>realidade</b>?</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> a meta era vacinar 1.000 pessoas. Vacinar as 1.000 é <b>eficácia</b>. Reduzir a doença é <b>efetividade</b>.</p>
-      <p><b>Na Constituição:</b> os órgãos e entidades <b>devem</b> avaliar as políticas públicas e <b>divulgar</b> os resultados, na forma da lei.</p>` }
+      <div class="ce-fx"><div><b>Antes (<i>ex ante</i>)</b><span>Vale a pena começar?</span></div><div class="ce-am"><b>Durante</b><span>Está no rumo? É o <b>monitoramento</b>.</span></div><div class="ce-vd"><b>Depois (<i>ex post</i>)</b><span>Que resultado trouxe?</span></div></div>
+      <div class="ce-cp"><div class="ce-am"><b>Eficácia</b>Cumpriu a <b>meta</b>?</div><div class="ce-az"><b>Eficiência</b>Usou bem os <b>recursos</b>?</div><div class="ce-vd"><b>Efetividade</b>Mudou a <b>realidade</b>?</div></div>
+      <div class="ce-cx ce-az"><b>Exemplo</b>A meta era vacinar 1.000 pessoas. Vacinar as 1.000 é <b>eficácia</b>. Reduzir a doença é <b>efetividade</b>.</div>`,
+      av: ['Avaliação <b>não é só no fim</b>: há a <i>ex ante</i>.', 'Na Constituição, os órgãos e entidades <b>devem</b> avaliar as políticas públicas e <b>divulgar</b> os resultados, na forma da lei.', 'Cumprir a meta não prova que a <b>realidade</b> mudou.'] }
   ],
   bizus: ['O ciclo é mapa, e não trilho.', 'RE-distribuir é tirar de um e dar a outro.', 'Incremental é passo pequeno.', 'Quem está na rua também decide.', 'Eficácia: meta. Eficiência: meio. Efetividade: mudança.'],
   jogos: [

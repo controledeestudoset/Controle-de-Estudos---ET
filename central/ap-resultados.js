@@ -4,43 +4,32 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'ap-resultados', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, arts. 37, §§ 8º e 16, e 74, Lei 13.934/2019 e Lei 9.649/1998, art. 51, conferidos no Planalto; demais conceitos, doutrina consagrada',
+  novo: 1,
   resumo: [
     { t: '🎯 Gestão por resultados', ini: 'em vez de vigiar cada passo, combina-se uma meta e cobra-se a entrega. Em troca, o gestor ganha mais liberdade.', h: `
-      <p>O foco sai do <b>processo</b> e vai para o <b>resultado</b> entregue ao cidadão. As regras e o controle legal <b>continuam</b>.</p>
-      <p><b>A troca:</b> mais <b>autonomia</b> ↔ mais <b>cobrança</b> por metas.</p>
-      <p><b>Contrato de desempenho</b> (CF, art. 37, § 8º, e Lei 13.934/2019, para a União):</p>
-      <ul><li>entre <b>supervisor</b> e <b>supervisionado</b>;</li><li>fixa <b>metas, prazos e indicadores</b>;</li><li>dá em troca <b>flexibilidades ou autonomias especiais</b>;</li><li>vigência de <b>1 a 5 anos</b>;</li><li>só tem <b>eficácia</b> com a <b>publicação do extrato</b>.</li></ul>
-      <p><b>Agência executiva:</b> é a <b>autarquia ou fundação</b> qualificada pelo <b>Presidente da República</b>. Exige <b>plano estratégico</b> em andamento e <b>contrato de gestão</b> com o Ministério.</p>` },
+      <p>O foco sai do <b>processo</b> e vai para o <b>resultado</b> entregue ao cidadão.</p>
+      <div class="ce-cx ce-az"><b>A troca</b>Mais <b>autonomia</b> ↔ mais <b>cobrança</b> por metas.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Contrato de desempenho</b><small>CF, art. 37, § 8º, e Lei 13.934/2019, para a União</small><ul><li>Entre <b>supervisor</b> e <b>supervisionado</b></li><li>Fixa <b>metas, prazos e indicadores</b></li><li>Dá em troca <b>flexibilidades ou autonomias especiais</b></li><li>Vigência de <b>1 a 5 anos</b></li></ul></div><div class="ce-vd"><b>Agência executiva</b><ul><li><b>Autarquia ou fundação</b> qualificada pelo <b>Presidente da República</b></li><li><b>Plano estratégico</b> em andamento</li><li><b>Contrato de gestão</b> com o Ministério</li></ul></div></div>`,
+      av: ['As regras e o controle legal <b>continuam</b>.', 'O contrato só tem <b>eficácia</b> com a <b>publicação do extrato</b>.', '<b>Agência executiva</b> é qualificação de autarquia ou fundação que já existe, e não entidade nova.'] },
     { t: '📐 Eficiência, eficácia e efetividade', ini: 'eficiência é gastar bem. Eficácia é cumprir a meta. Efetividade é mudar a vida das pessoas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dimensão</th><th>Pergunta</th><th>Vacinação</th></tr></thead><tbody>
-      <tr><td><b>Economicidade</b></td><td>Comprou os recursos pelo menor custo, com qualidade?</td><td>Preço pago por dose</td></tr>
-      <tr><td><b>Eficiência</b></td><td>Produziu mais com o que tinha?</td><td>Doses aplicadas por servidor</td></tr>
-      <tr><td><b>Eficácia</b></td><td>Cumpriu a meta?</td><td>90% da meta de doses</td></tr>
-      <tr><td><b>Efetividade</b></td><td>Mudou a realidade?</td><td>Queda da doença</td></tr></tbody></table></div>
-      <p>Uma <b>não garante</b> a outra: dá para cumprir a meta gastando demais, ou cumprir a meta sem mudar nada.</p>` },
+      <div class="ce-cp"><div><b>Economicidade</b><small>Preço pago por dose</small>Comprou os recursos pelo <b>menor custo</b>, com qualidade?</div><div class="ce-az"><b>Eficiência</b><small>Doses aplicadas por servidor</small>Produziu mais com o que tinha?</div><div class="ce-am"><b>Eficácia</b><small>90% da meta de doses</small>Cumpriu a <b>meta</b>?</div><div class="ce-vd"><b>Efetividade</b><small>Queda da doença</small>Mudou a <b>realidade</b>?</div></div>`,
+      av: ['Uma <b>não garante</b> a outra.', 'Dá para cumprir a meta <b>gastando demais</b>: eficaz, mas não eficiente.', 'Dá para cumprir a meta <b>sem mudar nada</b>: eficaz, mas não efetivo.'] },
     { t: '📊 Indicadores e metas', ini: 'o indicador é a régua. A meta é a marca que se quer alcançar nessa régua.', h: `
-      <p><b>Indicador:</b> mede o desempenho. <b>Meta:</b> é o nível desejado, <b>mensurável</b>, em um <b>prazo</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Mede</th><th>Exemplo: escola</th></tr></thead><tbody>
-      <tr><td><b>Insumo</b></td><td>Recurso usado</td><td>Gasto por aluno</td></tr>
-      <tr><td><b>Processo</b></td><td>Atividade em andamento</td><td>Aulas dadas no mês</td></tr>
-      <tr><td><b>Produto</b></td><td>Entrega</td><td>Alunos formados</td></tr>
-      <tr><td><b>Resultado</b></td><td>Efeito direto</td><td>Alunos que aprenderam a ler</td></tr>
-      <tr><td><b>Impacto</b></td><td>Efeito amplo e duradouro</td><td>Renda da região</td></tr></tbody></table></div>
-      <p><b>Bom indicador:</b> <b>válido</b> (mede o que promete), <b>confiável</b> (repetido, dá o mesmo resultado), <b>simples</b> e de <b>custo</b> razoável.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Indicador</b><b>Mede</b> o desempenho</div><div class="ce-am"><b>Meta</b>Nível desejado, <b>mensurável</b>, em um <b>prazo</b></div></div>
+      <h4>Os tipos, no exemplo de uma escola</h4>
+      <div class="ce-fx"><div><b>Insumo</b><span>Gasto por aluno</span></div><div><b>Processo</b><span>Aulas dadas no mês</span></div><div class="ce-az"><b>Produto</b><span>Alunos formados</span></div><div class="ce-am"><b>Resultado</b><span>Alunos que aprenderam a ler</span></div><div class="ce-vd"><b>Impacto</b><span>Renda da região</span></div></div>
+      <p><b>Bom indicador:</b> <b>válido</b>, <b>confiável</b>, <b>simples</b> e de <b>custo</b> razoável.</p>`,
+      av: ['<b>Válido</b> mede o que promete. <b>Confiável</b> dá o mesmo resultado quando repetido.', '<b>Produto</b> é a entrega. <b>Resultado</b> é o efeito direto.', '<b>Impacto</b> é o efeito amplo e duradouro.'] },
     { t: '🧰 BSC, PDCA e APO', ini: 'são três ferramentas: uma traduz a estratégia, outra melhora o processo e a terceira combina objetivos com a equipe.', h: `
-      <p><b>BSC (Balanced Scorecard):</b> traduz a <b>estratégia</b> em objetivos, indicadores, metas e iniciativas. Equilibra indicadores <b>financeiros e não financeiros</b>.</p>
-      <ul><li>financeira;</li><li>clientes;</li><li>processos internos;</li><li>aprendizado e crescimento.</li></ul>
-      <p>O <b>mapa estratégico</b> mostra as relações de <b>causa e efeito</b>. No setor público, a <b>sociedade</b> costuma ir para o topo.</p>
-      <p><b>PDCA:</b> <b>P</b>lanejar → <b>D</b> executar → <b>C</b> verificar → <b>A</b> agir, corrigindo ou padronizando. É um <b>ciclo</b>.</p>
-      <p><b>APO (administração por objetivos):</b> chefe e equipe <b>definem juntos</b> os objetivos e os acompanham.</p>` },
+      <div class="ce-cx ce-az"><b>BSC (Balanced Scorecard)</b>Traduz a <b>estratégia</b> em objetivos, indicadores, metas e iniciativas. Perspectivas: - Financeira - Clientes - Processos internos - Aprendizado e crescimento</div>
+      <h4>PDCA: é um ciclo</h4>
+      <div class="ce-fx"><div class="ce-az"><b>P</b><span>Planejar</span></div><div class="ce-vd"><b>D</b><span>Executar</span></div><div class="ce-am"><b>C</b><span>Verificar</span></div><div><b>A</b><span>Agir, corrigindo ou padronizando</span></div></div>
+      <div class="ce-cx"><b>APO (administração por objetivos)</b>Chefe e equipe <b>definem juntos</b> os objetivos e os acompanham.</div>`,
+      av: ['O BSC equilibra indicadores <b>financeiros e não financeiros</b>.', 'O <b>mapa estratégico</b> mostra relações de <b>causa e efeito</b>. No setor público, a <b>sociedade</b> costuma ir para o topo.', 'Na APO, a chefia <b>não impõe</b> sozinha os objetivos.'] },
     { t: '🔍 Controle e avaliação', ini: 'pode-se conferir antes, durante ou depois. O que muda é a chance de corrigir a tempo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Momento</th><th>Para quê</th></tr></thead><tbody>
-      <tr><td><b>Prévio</b> (antes)</td><td>Evitar o erro</td></tr>
-      <tr><td><b>Concomitante</b> (durante)</td><td>Corrigir em andamento</td></tr>
-      <tr><td><b>Posterior</b> (depois)</td><td>Verificar e aprender</td></tr></tbody></table></div>
-      <p><b>Monitorar</b> é acompanhar <b>sempre</b>, durante a execução. <b>Avaliar</b> é julgar, em <b>momentos definidos</b>, com mais profundidade.</p>
-      <p><b>Na Constituição:</b></p>
-      <ul><li>o <b>controle interno</b> comprova a legalidade <b>e</b> avalia os resultados quanto à <b>eficácia e eficiência</b> (art. 74, II);</li><li>os órgãos <b>devem</b> avaliar as políticas públicas e <b>divulgar</b> os resultados (art. 37, § 16).</li></ul>` }
+      <div class="ce-fx"><div class="ce-az"><b>Prévio</b><span>Antes: <b>evitar</b> o erro</span></div><div class="ce-am"><b>Concomitante</b><span>Durante: <b>corrigir</b> em andamento</span></div><div class="ce-vd"><b>Posterior</b><span>Depois: <b>verificar</b> e aprender</span></div></div>
+      <div class="ce-cp"><div><b>Monitorar</b>Acompanhar <b>sempre</b>, durante a execução</div><div><b>Avaliar</b><b>Julgar</b>, em momentos definidos, com mais profundidade</div></div>`,
+      av: ['O controle interno comprova a legalidade <b>e</b> avalia os resultados quanto à <b>eficácia e eficiência</b> (CF, art. 74, II).', 'Os órgãos <b>devem</b> avaliar as políticas públicas e <b>divulgar</b> os resultados (CF, art. 37, § 16).', 'Monitorar é <b>contínuo</b>. Avaliar é em <b>momentos definidos</b>.'] }
   ],
   bizus: ['Mais liberdade em troca de metas.', 'Eficiência: meios. Eficácia: metas. Efetividade: mudança.', 'Indicador é a régua; meta é a marca.', 'BSC traduz a estratégia; PDCA gira a melhoria.', 'Monitorar é sempre; avaliar é em momentos.'],
   jogos: [

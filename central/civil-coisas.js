@@ -4,50 +4,32 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm';
 centralAdd({
   id: 'civil-coisas', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 1.196 a 1.506, nos dispositivos citados, conferidos no Planalto; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🔑 Posse', ini: 'posse é agir como dono, mesmo sem ser. Propriedade é ser o dono.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quem</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Possuidor direto</b></td><td>Inquilino</td></tr>
-      <tr><td><b>Possuidor indireto</b></td><td>Locador</td></tr>
-      <tr><td><b>Detentor</b>, que não tem posse</td><td>Caseiro: cumpre ordens de outro</td></tr></tbody></table></div>
-      <p><b>Posse justa:</b> sem violência, clandestinidade ou precariedade.</p>
-      <p><b>Posse de boa-fé:</b> o possuidor <b>não sabe</b> do problema.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Benfeitoria</th><th>Boa-fé</th><th>Má-fé</th></tr></thead><tbody>
-      <tr><td><b>Necessária</b></td><td>Recebe e pode reter</td><td>Recebe, <b>sem reter</b></td></tr>
-      <tr><td><b>Útil</b></td><td>Recebe e pode reter</td><td>Não recebe</td></tr>
-      <tr><td><b>Voluptuária</b></td><td>Pode retirar, sem estragar</td><td>Não retira</td></tr></tbody></table></div>
-      <p><b>Reter</b> é ficar com a coisa até receber.</p>
-      <p><b>Tomaram a posse?</b> O possuidor pode reagir com a própria força, <b>logo</b> e <b>sem excesso</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Possuidor direto</b>Inquilino</div><div class="ce-az"><b>Possuidor indireto</b>Locador</div><div><b>Detentor</b>Não tem posse. Ex.: <b>caseiro</b>, que cumpre ordens de outro.</div></div>
+      <div class="ce-cp"><div><b>Posse justa</b>Sem violência, clandestinidade ou precariedade</div><div><b>Posse de boa-fé</b>O possuidor <b>não sabe</b> do problema</div></div>
+      <h4>Benfeitorias</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Benfeitoria</th><th>Boa-fé</th><th>Má-fé</th></tr></thead><tbody><tr><td><b>Necessária</b></td><td>Recebe e pode reter</td><td>Recebe, <b>sem reter</b></td></tr><tr><td><b>Útil</b></td><td>Recebe e pode reter</td><td>Não recebe</td></tr><tr><td><b>Voluptuária</b></td><td>Pode retirar, sem estragar</td><td>Não retira</td></tr></tbody></table></div>
+      <p><b>Reter</b> é ficar com a coisa até receber.</p>`,
+      av: ['De <b>má-fé</b>, recebe só as <b>necessárias</b>, e sem reter.', 'O possuidor pode reagir com a própria força, mas <b>logo</b> e <b>sem excesso</b>.', 'Posse <b>justa</b> e posse de <b>boa-fé</b> são coisas diferentes.'] },
     { t: '🏡 Propriedade', ini: 'o dono pode usar, aproveitar, vender e tomar a coisa de volta.', h: `
       <p><b>Poderes do dono:</b> <b>usar, gozar, dispor e reaver</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Bem</th><th>Quando passa ao comprador</th></tr></thead><tbody>
-      <tr><td><b>Imóvel</b></td><td>Com o <b>registro</b> no Registro de Imóveis</td></tr>
-      <tr><td><b>Móvel</b></td><td>Com a <b>tradição</b>, isto é, a entrega</td></tr></tbody></table></div>
-      <p><b>Sem registro</b>, o vendedor continua a ser havido como dono.</p>
-      <p><b>Condomínio comum</b> é a coisa de vários donos. Cada um pode vender a <b>sua parte</b> e pedir a <b>divisão</b> a qualquer tempo.</p>
-      <p><b>Prédio de apartamentos:</b> a multa por atraso da cota é de até <b>2%</b> do débito.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Imóvel</b>Passa com o <b>registro</b> no Registro de Imóveis</div><div class="ce-vd"><b>Móvel</b>Passa com a <b>tradição</b>, isto é, a entrega</div></div>
+      <p><b>Condomínio comum</b> é a coisa de vários donos. Cada um pode vender a <b>sua parte</b> e pedir a <b>divisão</b> a qualquer tempo.</p>`,
+      av: ['Assinou a escritura e <b>não registrou</b>? O vendedor continua a ser havido como dono.', 'Móvel passa com a <b>entrega</b>, e não com o contrato.', 'Prédio de apartamentos: a multa por atraso é de até <b>2%</b> do débito.'] },
     { t: '⏳ Usucapião', ini: 'quem possui como dono por tempo suficiente pode virar dono de verdade.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imóvel</th><th>Prazo</th><th>Exige</th></tr></thead><tbody>
-      <tr><td><b>Extraordinária</b></td><td>15 anos, ou <b>10</b> com moradia ou obra produtiva</td><td><b>Não</b> exige título nem boa-fé</td></tr>
-      <tr><td><b>Ordinária</b></td><td>10 anos</td><td>Justo título e boa-fé</td></tr>
-      <tr><td><b>Especial rural</b></td><td>5 anos</td><td>Até <b>50 hectares</b>, moradia e produção</td></tr>
-      <tr><td><b>Especial urbana</b></td><td>5 anos</td><td>Até <b>250 m²</b> e moradia</td></tr>
-      <tr><td><b>Familiar</b></td><td><b>2 anos</b></td><td>Até 250 m², e o ex <b>abandonou</b> o lar</td></tr></tbody></table></div>
-      <p><b>As três últimas</b> só servem a quem <b>não tem outro imóvel</b>.</p>
-      <p><b>Móveis:</b> 3 anos com justo título e boa-fé. Sem eles, 5 anos.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Imóvel</th><th>Prazo</th><th>Exige</th></tr></thead><tbody><tr><td><b>Extraordinária</b></td><td>15 anos, ou <b>10</b> com moradia ou obra produtiva</td><td><b>Não</b> exige título nem boa-fé</td></tr><tr><td><b>Ordinária</b></td><td>10 anos</td><td>Justo título e boa-fé</td></tr><tr><td><b>Especial rural</b></td><td>5 anos</td><td>Até <b>50 hectares</b>, moradia e produção</td></tr><tr><td><b>Especial urbana</b></td><td>5 anos</td><td>Até <b>250 m²</b> e moradia</td></tr><tr><td><b>Familiar</b></td><td><b>2 anos</b></td><td>Até 250 m², e o ex <b>abandonou</b> o lar</td></tr></tbody></table></div>
+      <p><b>Móveis:</b> 3 anos com justo título e boa-fé. Sem eles, 5 anos.</p>`,
+      av: ['A <b>extraordinária</b> não exige título nem boa-fé.', 'As <b>três últimas</b> só servem a quem <b>não tem outro imóvel</b>.', 'Rural é <b>50 hectares</b>. Urbana e familiar, <b>250 m²</b>.'] },
     { t: '🌾 Direitos sobre coisa alheia', ini: 'uma pessoa é dona, mas outra tem um direito sobre a mesma coisa.', h: `
-      <ul><li><b>Superfície:</b> construir ou plantar em terreno alheio, por <b>tempo determinado</b> e com registro.</li><li><b>Servidão:</b> um prédio serve a <b>outro prédio</b>, de dono diferente. Ex.: passagem.</li><li><b>Usufruto:</b> usar e receber os <b>frutos</b>.</li><li><b>Uso:</b> usar e tirar só o que a <b>família precisa</b>.</li><li><b>Habitação:</b> <b>morar</b>. Não pode alugar nem emprestar.</li></ul>
-      <p><b>Usufruto:</b> não pode ser vendido, mas o <b>exercício</b> pode ser cedido. Ex.: alugar o imóvel. Acaba com a <b>morte</b> do usufrutuário.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Superfície</b>Construir ou plantar em terreno alheio, por <b>tempo determinado</b> e com registro</div><div class="ce-am"><b>Servidão</b>Um prédio serve a <b>outro prédio</b>, de dono diferente. Ex.: passagem.</div></div>
+      <div class="ce-fx"><div class="ce-vd"><b>Usufruto</b><span>Usar e receber os <b>frutos</b></span></div><div><b>Uso</b><span>Usar e tirar só o que a <b>família precisa</b></span></div><div><b>Habitação</b><span>Só <b>morar</b></span></div></div>`,
+      av: ['O usufruto não pode ser <b>vendido</b>, mas o <b>exercício</b> pode ser cedido. Ex.: alugar o imóvel.', 'Na <b>habitação</b>, não pode alugar nem emprestar.', 'Usufruto acaba com a <b>morte</b> do usufrutuário: não passa aos herdeiros.'] },
     { t: '🏦 Garantias reais', ini: 'um bem fica preso à dívida. Se ela não for paga, o bem é vendido.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Garantia</th><th>Recai sobre</th><th>Quem fica com o bem</th></tr></thead><tbody>
-      <tr><td><b>Penhor</b></td><td>Móvel</td><td>O <b>credor</b>, em regra</td></tr>
-      <tr><td><b>Hipoteca</b></td><td>Imóvel, navio, aeronave e outros</td><td>O <b>devedor</b></td></tr>
-      <tr><td><b>Anticrese</b></td><td>Imóvel</td><td>O <b>credor</b>, que recebe os frutos</td></tr></tbody></table></div>
-      <p><b>Exceção do penhor:</b> no rural, industrial, mercantil e de veículos, a coisa fica com o <b>devedor</b>.</p>
-      <p><b>Cláusulas nulas:</b></p>
-      <ul><li>credor <b>ficar com o bem</b> se a dívida não for paga;</li><li><b>proibir a venda</b> do imóvel hipotecado.</li></ul>
-      <p><b>Mais de uma hipoteca</b> no mesmo imóvel: <b>pode</b>.</p>
-      <p><b>Pagou uma parte da dívida?</b> A garantia continua <b>inteira</b>, salvo se combinado o contrário.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Garantia</th><th>Recai sobre</th><th>Quem fica com o bem</th></tr></thead><tbody><tr><td><b>Penhor</b></td><td>Móvel</td><td>O <b>credor</b>, em regra</td></tr><tr><td><b>Hipoteca</b></td><td>Imóvel, navio, aeronave e outros</td><td>O <b>devedor</b></td></tr><tr><td><b>Anticrese</b></td><td>Imóvel</td><td>O <b>credor</b>, que recebe os frutos</td></tr></tbody></table></div>
+      <div class="ce-cx ce-vm"><b>Cláusulas nulas</b><ul><li>O credor <b>ficar com o bem</b> se a dívida não for paga</li><li><b>Proibir a venda</b> do imóvel hipotecado</li></ul></div>`,
+      av: ['Pode haver <b>mais de uma hipoteca</b> no mesmo imóvel.', 'No penhor rural, industrial, mercantil e de veículos, a coisa fica com o <b>devedor</b>.', 'Pagou uma parte? A garantia continua <b>inteira</b>, salvo se combinado o contrário.'] }
   ],
   bizus: ['Caseiro detém; inquilino possui.', 'Quem não registra não é dono.', 'Extraordinária dispensa título e boa-fé.', 'Usufruto não se vende; o exercício se cede.', 'O credor vende o bem, mas não fica com ele.'],
   jogos: [

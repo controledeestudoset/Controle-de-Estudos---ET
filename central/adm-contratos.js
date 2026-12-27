@@ -4,56 +4,40 @@ const L = 'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14133.h
 centralAdd({
   id: 'adm-contratos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 14.133/2021, arts. 95 a 163, conferida no Planalto; características dos contratos em resumo nosso; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📑 Características e cláusulas exorbitantes', ini: 'no contrato com o governo, os dois lados não têm a mesma força. A lei dá poderes extras à Administração.', h: `
       <p><b>O contrato administrativo é:</b> formal, de <b>adesão</b>, oneroso, <b>pessoal</b> (feito com quem venceu) e cheio de <b>cláusulas exorbitantes</b>.</p>
-      <p><b>Cláusula exorbitante</b> é o poder que um contrato comum não teria. A Administração pode, <b>sozinha</b>:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Poder</th><th>Limite</th></tr></thead><tbody>
-      <tr><td><b>Alterar</b></td><td>Mantém o equilíbrio do contrato</td></tr>
-      <tr><td><b>Extinguir</b></td><td>Só nos casos da lei</td></tr>
-      <tr><td><b>Fiscalizar</b></td><td>Não reduz a culpa da empresa</td></tr>
-      <tr><td><b>Punir</b></td><td>Com motivo e defesa</td></tr>
-      <tr><td><b>Ocupar</b> bens por um tempo</td><td>Risco a serviço essencial ou para apurar faltas</td></tr></tbody></table></div>
-      <p><b>Atenção:</b> a parte <b>do dinheiro</b> (cláusulas econômico-financeiras) <b>não muda</b> sem a empresa concordar.</p>` },
+      <div class="ce-cx ce-az"><b>Cláusula exorbitante</b>É o poder que um contrato comum não teria. A Administração age <b>sozinha</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Poder</th><th>Limite</th></tr></thead><tbody><tr><td><b>Alterar</b></td><td>Mantém o equilíbrio do contrato</td></tr><tr><td><b>Extinguir</b></td><td>Só nos casos da lei</td></tr><tr><td><b>Fiscalizar</b></td><td>Não reduz a culpa da empresa</td></tr><tr><td><b>Punir</b></td><td>Com motivo e defesa</td></tr><tr><td><b>Ocupar</b> bens por um tempo</td><td>Risco a serviço essencial ou para apurar faltas</td></tr></tbody></table></div>`,
+      av: ['A parte <b>do dinheiro</b> (cláusulas econômico-financeiras) <b>não muda</b> sem a empresa concordar.', 'Fiscalizar <b>não reduz</b> a culpa da empresa.', 'Punir exige <b>motivo e defesa</b>, mesmo sendo poder exorbitante.'] },
     { t: '🖊️ Forma, garantia e duração', ini: 'a regra é ter contrato escrito. Ele tem prazo e pode ter garantia.', h: `
-      <p><b>Contrato verbal:</b> é <b>nulo</b>. A exceção são as pequenas compras e os serviços de <b>pronto pagamento</b>, até um valor atualizado todo ano.</p>
-      <p><b>O termo de contrato pode ser trocado</b> por um papel mais simples, como a <b>nota de empenho</b>:</p>
-      <ul><li>na dispensa de licitação <b>por valor</b>;</li><li>na compra com <b>entrega imediata e total</b>, sem obrigação futura.</li></ul>
-      <p><b>Garantia:</b> a Administração decide <b>se exige</b>. A empresa escolhe <b>qual</b> usar. Em regra, vai até <b>5%</b> do valor. Pode chegar a <b>10%</b>, com justificativa.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Contrato</th><th>Duração</th></tr></thead><tbody>
-      <tr><td>Serviço ou fornecimento <b>contínuo</b></td><td>Até <b>5 anos</b>; com prorrogação, até <b>10</b></td></tr>
-      <tr><td>Serviço público em <b>monopólio</b></td><td>Pode ser <b>indeter&shy;minado</b></td></tr>
-      <tr><td><b>Escopo</b> (entregar uma obra)</td><td>Prorroga <b>sozinho</b> até concluir</td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-vm"><b>Contrato verbal</b>É <b>nulo</b>. A exceção são as pequenas compras e os serviços de <b>pronto pagamento</b>, até um valor atualizado todo ano.</div>
+      <h4>O termo pode virar papel mais simples, como a <b>nota de empenho</b></h4>
+      <ul><li>Na dispensa de licitação <b>por valor</b>.</li><li>Na compra com <b>entrega imediata e total</b>, sem obrigação futura.</li></ul>
+      <div class="ce-cx ce-az"><b>Garantia</b>A Administração decide <b>se exige</b>. A empresa escolhe <b>qual</b> usar. Em regra, até <b>5%</b> do valor; com justificativa, até <b>10%</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Contrato</th><th>Duração</th></tr></thead><tbody><tr><td>Serviço ou fornecimento <b>contínuo</b></td><td>Até <b>5 anos</b>; com prorrogação, até <b>10</b></td></tr><tr><td>Serviço público em <b>monopólio</b></td><td>Pode ser <b>indeter&shy;minado</b></td></tr><tr><td><b>Escopo</b> (entregar uma obra)</td><td>Prorroga <b>sozinho</b> até concluir</td></tr></tbody></table></div>`,
+      av: ['Quem escolhe o <b>tipo</b> de garantia é a empresa.', 'Contrato de <b>escopo</b> prorroga <b>sozinho</b> até concluir.', 'Serviço contínuo: até <b>5 anos</b>, e até <b>10</b> com prorrogação.'] },
     { t: '⚖️ Alteração e equilíbrio', ini: 'o contrato pode mudar no caminho. Mas a mudança tem limite.', h: `
-      <p><b>Mudança só da Administração</b> (unilateral): para <b>adequar o projeto</b> ou mudar a <b>quantidade</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Aumentar</th><th>Diminuir</th></tr></thead><tbody>
-      <tr><td><b>Obras, serviços e compras</b></td><td>Até <b>25%</b></td><td>Até <b>25%</b></td></tr>
-      <tr><td><b>Reforma</b> de edifício ou equipamento</td><td>Até <b>50%</b></td><td>Até <b>25%</b></td></tr></tbody></table></div>
+      <h4>Mudança só da Administração: para <b>adequar o projeto</b> ou mudar a <b>quantidade</b></h4>
+      <div class="ce-cp"><div class="ce-az"><b>Obras, serviços e compras</b>Aumentar ou diminuir até <b>25%</b></div><div class="ce-am"><b>Reforma de edifício ou equipamento</b>Aumentar até <b>50%</b>; diminuir até <b>25%</b></div></div>
       <p>O percentual é sobre o <b>valor inicial atualizado</b>. A mudança não pode <b>trocar o objeto</b> do contrato por outro.</p>
       <p><b>Mudança por acordo:</b> trocar a <b>garantia</b>, o regime de execução, a forma de pagamento ou <b>recuperar o equilíbrio</b>.</p>
-      <p><b>Recuperar o equilíbrio:</b> vale para fato <b>imprevisível</b>, força maior ou <b>fato do príncipe</b> (ato geral do governo, como criar um imposto que encarece o contrato).</p>
-      <p><b>Reajuste:</b> é a correção pelo <b>índice já previsto</b>. Não altera o contrato: basta uma <b>apostila</b>, que é uma anotação simples.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Recuperar o equilíbrio</b>Fato <b>imprevisível</b>, força maior ou <b>fato do príncipe</b> (ato geral do governo, como criar um imposto que encarece o contrato)</div><div><b>Reajuste</b>Correção pelo <b>índice já previsto</b>. Basta uma <b>apostila</b>, que é uma anotação simples.</div></div>`,
+      av: ['Os <b>50%</b> valem só para <b>aumentar</b> e só em <b>reforma</b>.', '<b>Reajuste</b> não altera o contrato: não precisa de termo aditivo.', 'Fato do príncipe é ato <b>geral</b> do governo, e não ato só daquele contrato.'] },
     { t: '🔚 Extinção', ini: 'o contrato pode acabar antes da hora. Isso exige motivo e chance de defesa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Como</th></tr></thead><tbody>
-      <tr><td><b>Unilateral</b></td><td>A Administração decide, por <b>escrito</b></td></tr>
-      <tr><td><b>Consensual</b></td><td><b>Acordo</b>, conciliação ou mediação</td></tr>
-      <tr><td><b>Por terceiro</b></td><td><b>Juiz</b> ou árbitro</td></tr></tbody></table></div>
-      <p><b>A Administração não pode</b> extinguir sozinha quando a culpa for <b>dela mesma</b>.</p>
-      <p><b>A empresa tem direito à extinção,</b> por exemplo:</p>
-      <ul><li>suspensão por mais de <b>3 meses</b>, por ordem escrita;</li><li>várias suspensões que somem <b>90 dias úteis</b>;</li><li>atraso no pagamento por mais de <b>2 meses</b>;</li><li>corte <b>acima do limite</b> de 25%.</li></ul>
-      <p><b>Nos três primeiros casos,</b> ela pode preferir <b>parar o serviço</b> até tudo se normalizar. Isso não vale em calamidade, guerra ou se ela tiver causado o problema.</p>
-      <p><b>Culpa só da Administração:</b> a empresa recebe os prejuízos provados, a <b>garantia</b> de volta, o que já executou e o custo da <b>desmobilização</b>.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>Unilateral</b>A Administração decide, por <b>escrito</b></div><div class="ce-vd"><b>Consensual</b><b>Acordo</b>, conciliação ou mediação</div><div><b>Por terceiro</b><b>Juiz</b> ou árbitro</div></div>
+      <h4>A empresa tem direito à extinção, por exemplo</h4>
+      <ul><li>Suspensão por mais de <b>3 meses</b>, por ordem escrita.</li><li>Várias suspensões que somem <b>90 dias úteis</b>.</li><li>Atraso no pagamento por mais de <b>2 meses</b>.</li><li>Corte <b>acima do limite</b> de 25%.</li></ul>
+      <div class="ce-cx ce-az"><b>Culpa só da Administração</b>A empresa recebe os prejuízos provados, a <b>garantia</b> de volta, o que já executou e o custo da <b>desmobilização</b>.</div>`,
+      av: ['A Administração não pode extinguir sozinha quando a culpa for <b>dela mesma</b>.', 'Nos <b>três primeiros casos</b>, a empresa pode preferir <b>parar o serviço</b> até tudo se normalizar.', 'Isso não vale em calamidade, guerra ou se <b>ela</b> tiver causado o problema.'] },
     { t: '🚨 Sanções e responsabilidade', ini: 'quem descumpre o contrato pode ser punido. As penas vão da mais leve à mais grave.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sanção</th><th>Alcance</th><th>Tempo</th></tr></thead><tbody>
-      <tr><td><b>Adver&shy;tência</b></td><td>Só inexecução <b>parcial</b> leve</td><td>—</td></tr>
-      <tr><td><b>Multa</b></td><td>Qualquer infração</td><td><b>0,5% a 30%</b></td></tr>
-      <tr><td><b>Impe&shy;dimento</b></td><td>O <b>ente</b> que puniu</td><td>Até <b>3 anos</b></td></tr>
-      <tr><td><b>Inido&shy;neidade</b></td><td><b>Todos</b> os entes</td><td><b>3 a 6</b> anos</td></tr></tbody></table></div>
-      <p>A <b>multa</b> pode ser somada a qualquer outra.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sanção</th><th>Alcance</th><th>Tempo</th></tr></thead><tbody><tr><td><b>Adver&shy;tência</b></td><td>Só inexecução <b>parcial</b> leve</td><td>—</td></tr><tr><td><b>Multa</b></td><td>Qualquer infração</td><td><b>0,5% a 30%</b></td></tr><tr><td><b>Impe&shy;dimento</b></td><td>O <b>ente</b> que puniu</td><td>Até <b>3 anos</b></td></tr><tr><td><b>Inido&shy;neidade</b></td><td><b>Todos</b> os entes</td><td><b>3 a 6</b> anos</td></tr></tbody></table></div>
       <p><b>Danos:</b> a empresa responde pelo que causar. A <b>fiscalização</b> do governo não reduz essa responsabilidade.</p>
-      <p><b>Dívidas da empresa</b> (trabalhistas, fiscais e comerciais) <b>não passam</b> para o governo.</p>
-      <p><b>Exceção:</b> serviço contínuo com <b>dedicação exclusiva de mão de obra</b>, se provada <b>falha na fiscalização</b>:</p>
-      <ul><li>dívida <b>previdenciária:</b> responsabilidade <b>solidária</b> (cobra de qualquer um);</li><li>dívida <b>trabalhista:</b> <b>subsidiária</b> (cobra da empresa primeiro).</li></ul>` }
+      <div class="ce-cx ce-az"><b>Dívidas da empresa</b>Trabalhistas, fiscais e comerciais <b>não passam</b> para o governo.</div>
+      <h4>Exceção: <b>dedicação exclusiva de mão de obra</b>, com <b>falha na fiscalização</b> provada</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Dívida previdenciária</b><b>Solidária</b>: cobra de qualquer um</div><div class="ce-am"><b>Dívida trabalhista</b><b>Subsidiária</b>: cobra da empresa primeiro</div></div>`,
+      av: ['<b>Impedimento</b> vale no ente que puniu. <b>Inidoneidade</b>, em <b>todos</b>.', '<b>Previdenciária</b> é solidária; <b>trabalhista</b>, subsidiária. A banca inverte.', 'Só a <b>multa</b> pode ser somada às outras sanções.'] }
   ],
   bizus: ['Muda o serviço sozinha; o dinheiro, só com acordo.', 'A Administração exige garantia; a empresa escolhe qual.', '25 para mais ou menos; reforma soma até 50.', 'Três meses parado, dois sem pagar: cabe extinguir.', 'Previdenciária: solidária. Trabalhista: subsidiária.'],
   jogos: [

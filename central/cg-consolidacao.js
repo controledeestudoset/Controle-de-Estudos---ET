@@ -4,51 +4,33 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-consolidacao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 249 e 250, conferidos no Planalto; CPC 36 e CPC 15 (NBC TG 36 e 15), em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏢 Um grupo, um só balanço', ini: 'consolidar é mostrar a controladora e as controladas como se fossem uma empresa só.', h: `
-      <p><b>Há controle quando os três aparecem juntos:</b></p>
-      <ul><li><b>poder</b> de dirigir as atividades que importam;</li><li>direito a <b>retornos</b> que variam;</li><li>capacidade de <b>usar o poder</b> para mudar esses retornos.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Regra</th><th>Quem consolida</th></tr></thead><tbody>
-      <tr><td><b>Lei 6.404</b></td><td>Companhia <b>aberta</b> com mais de <b>30%</b> do patrimônio líquido em contro&shy;ladas</td></tr>
-      <tr><td><b>CPC 36</b></td><td>Em regra, <b>toda</b> contro&shy;ladora</td></tr></tbody></table></div>
-      <p><b>Coligada não se consolida.</b> Ela aparece em uma linha só, pela <b>equivalência</b>.</p>
-      <p><b>Exceção do CPC:</b> a <b>entidade de investimento</b>, em regra, mede as controladas a <b>valor justo</b>.</p>` },
+      <h4>Há controle quando os três aparecem juntos</h4>
+      <div class="ce-pa"><div><b>Poder</b> de dirigir as atividades que importam</div><div>Direito a <b>retornos</b> que variam</div><div>Capacidade de <b>usar o poder</b> para mudar esses retornos</div></div>
+      <h4>Quem consolida</h4>
+      <div class="ce-cp"><div><b>Lei 6.404</b>Companhia <b>aberta</b> com mais de <b>30%</b> do patrimônio líquido em controladas</div><div class="ce-az"><b>CPC 36</b>Em regra, <b>toda</b> controladora</div></div>`,
+      av: ['<b>Coligada não se consolida.</b> Aparece em uma linha só, pela <b>equivalência</b>.', 'O limite de 30% é da <b>lei</b>. O CPC 36 não o usa.', '<b>Entidade de investimento</b>, em regra, mede as controladas a <b>valor justo</b>.'] },
     { t: '✂️ O que se elimina', ini: 'some tudo, linha por linha. Depois corte o que é só entre as empresas do grupo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Elimina</th><th>Por quê</th></tr></thead><tbody>
-      <tr><td><b>Investi&shy;mento</b> na contro&shy;lada</td><td>Os bens dela já foram somados</td></tr>
-      <tr><td><b>Saldos</b> a pagar e a receber</td><td>O grupo não deve a si mesmo</td></tr>
-      <tr><td><b>Vendas</b> internas</td><td>Não houve venda para fora</td></tr>
-      <tr><td><b>Lucro</b> que está no estoque</td><td>Ainda não se <b>realizou</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> a controladora vendeu por 30.000 o que custou 20.000. A controlada <b>ainda tem</b> metade em estoque.</p>
-      <ul><li>Venda interna eliminada: <b>30.000</b>.</li><li>Lucro no estoque: metade de 10.000 = <b>5.000</b>.</li></ul>
-      <p><b>Tudo já foi vendido para fora?</b> Não há lucro a tirar do estoque, mas a venda interna <b>continua</b> eliminada.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Elimina</th><th>Por quê</th></tr></thead><tbody><tr><td><b>Investi&shy;mento</b> na contro&shy;lada</td><td>Os bens dela já foram somados</td></tr><tr><td><b>Saldos</b> a pagar e a receber</td><td>O grupo não deve a si mesmo</td></tr><tr><td><b>Vendas</b> internas</td><td>Não houve venda para fora</td></tr><tr><td><b>Lucro</b> que está no estoque</td><td>Ainda não se <b>realizou</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: a controladora vendeu por 30.000 o que custou 20.000, e metade ainda está no estoque da controlada</b><ul><li>Venda interna eliminada: <b>30.000</b></li><li>Lucro no estoque: metade de 10.000 = <b>5.000</b></li></ul></div>`,
+      av: ['Elimina-se a venda <b>inteira</b>, e não só a parte que sobrou no estoque.', 'Do estoque, sai só o <b>lucro</b> não realizado, e não o custo.', 'Tudo já foi vendido para fora? A venda interna <b>continua</b> eliminada.'] },
     { t: '👥 Os sócios de fora', ini: 'se a controladora tem 80%, os outros 20% são dos não controladores.', h: `
-      <p><b>Soma-se 100%</b> dos ativos e passivos da controlada, e não só 80%. A parte dos outros sócios é mostrada <b>à parte</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Onde</th><th>O que aparece</th></tr></thead><tbody>
-      <tr><td><b>Balanço</b></td><td>Parte deles no <b>patrimônio líquido</b></td></tr>
-      <tr><td><b>Resultado</b></td><td>Parte deles no <b>lucro</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> participação de 70% e patrimônio líquido da controlada de 200.000. Não controladores: 30% = <b>60.000</b>.</p>
-      <p><b>Não é dívida.</b> Fica dentro do <b>patrimônio líquido</b> do grupo.</p>
-      <p><b>Comprou mais ações e já mandava?</b> É negócio entre sócios: muda o <b>patrimônio líquido</b>, sem ganho no resultado.</p>` },
+      <div class="ce-cx ce-am"><b>Soma-se 100%</b>Entram todos os ativos e passivos da controlada, e não só a parte da controladora. O que é dos outros sócios é mostrado <b>à parte</b>.</div>
+      <div class="ce-cp"><div class="ce-az"><b>No balanço</b>Parte deles no <b>patrimônio líquido</b></div><div class="ce-az"><b>No resultado</b>Parte deles no <b>lucro</b></div></div>
+      <p><b>Exemplo:</b> participação de 70% e PL da controlada de 200.000. Não controladores: 30% = <b>60.000</b>.</p>`,
+      av: ['A parte dos não controladores <b>não é dívida</b>: fica no PL do grupo.', 'Não se somam só <b>80%</b> de quem tem 80%. Somam-se 100%.', 'Quem já mandava e comprou mais ações não tem ganho no resultado: muda o <b>PL</b>.'] },
     { t: '🤝 Comprar um negócio', ini: 'quando uma empresa passa a controlar um negócio, vale o método de aquisição.', h: `
-      <p><b>Quatro passos:</b></p>
-      <ol><li>Dizer quem é o <b>adquirente</b>.</li><li>Fixar a <b>data</b> da aquisição.</li><li>Medir ativos e passivos a <b>valor justo</b>, e a parte dos <b>não controladores</b>.</li><li>Achar o <b>ágio</b> ou o ganho da compra vantajosa.</li></ol>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Tratamento</th></tr></thead><tbody>
-      <tr><td><b>Marca</b> que a comprada criou</td><td>Vira <b>ativo</b> na compra</td></tr>
-      <tr><td><b>Advogado</b> e consultor</td><td><b>Despesa</b></td></tr></tbody></table></div>
-      <p><b>A data é a do controle</b>, que pode não ser a do pagamento.</p>
-      <p><b>Ajustes nos valores:</b> até <b>1 ano</b>, se surgir informação nova sobre fatos que já existiam na data.</p>
-      <p><b>Fora da regra:</b> negócios entre empresas do <b>mesmo controle</b>.</p>` },
+      <div class="ce-pa"><div>Dizer quem é o <b>adquirente</b></div><div>Fixar a <b>data</b> da aquisição</div><div>Medir ativos e passivos a <b>valor justo</b>, e a parte dos <b>não controladores</b></div><div>Achar o <b>ágio</b> ou o ganho da compra vantajosa</div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Marca que a comprada criou</b>Vira <b>ativo</b> na compra</div><div class="ce-vm"><b>Advogado e consultor</b><b>Despesa</b></div></div>
+      <p><b>Fora da regra:</b> negócios entre empresas do <b>mesmo controle</b>.</p>`,
+      av: ['A data é a do <b>controle</b>, que pode não ser a do pagamento.', 'Honorários do negócio <b>não</b> entram no ágio.', 'Ajustes nos valores: até <b>1 ano</b>, e só por informação nova sobre fatos que <b>já existiam</b> na data.'] },
     { t: '🧮 Ágio ou compra vantajosa', ini: 'compare o que foi pago com o que foi recebido a valor justo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Valor</th></tr></thead><tbody>
-      <tr><td><b>Pago</b> por 75%</td><td>400.000</td></tr>
-      <tr><td>+ Parte dos <b>não contro&shy;ladores</b></td><td>100.000</td></tr>
-      <tr><td>− Ativos <b>líquidos</b> a valor justo</td><td>− 400.000</td></tr>
-      <tr><td>= <b>Ágio</b></td><td><b>100.000</b></td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Valor</th></tr></thead><tbody><tr><td><b>Pago</b> por 75%</td><td>400.000</td></tr><tr><td>+ Parte dos <b>não contro&shy;ladores</b></td><td>100.000</td></tr><tr><td>− Ativos <b>líquidos</b> a valor justo</td><td>− 400.000</td></tr><tr><td>= <b>Ágio</b></td><td><b>100.000</b></td></tr></tbody></table></div>
       <p><b>Ativos líquidos:</b> ativos menos passivos.</p>
-      <p><b>Parte dos não controladores:</b> pode ser pelo <b>valor justo</b> dela ou pela <b>proporção</b> nos ativos líquidos. No exemplo, 25% de 400.000.</p>
-      <p><b>Resultado positivo:</b> ágio, no <b>ativo</b>.</p>
-      <p><b>Resultado negativo:</b> compra vantajosa. Primeiro, <b>revise</b> as contas. Se confirmar, é <b>ganho</b> no resultado.</p>` }
+      <div class="ce-cp"><div class="ce-vd"><b>Positivo</b><b>Ágio</b>, no ativo</div><div class="ce-am"><b>Negativo</b>Compra vantajosa: <b>revise</b> as contas. Se confirmar, é <b>ganho</b> no resultado.</div></div>`,
+      av: ['Não esqueça de somar a parte dos <b>não controladores</b>.', 'Ela pode ser medida pelo <b>valor justo</b> ou pela <b>proporção</b> nos ativos líquidos. No exemplo, 25% de 400.000.', 'Use os ativos a <b>valor justo</b>, e não os do papel.'] }
   ],
   bizus: ['Poder, retorno e a ligação entre os dois.', 'O grupo não vende nem deve para si mesmo.', 'Soma 100% e destaca a parte dos outros.', 'Advogado da compra é despesa.', 'Pago, mais não controladores, menos valor justo.'],
   jogos: [

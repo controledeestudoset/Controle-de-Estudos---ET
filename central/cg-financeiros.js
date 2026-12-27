@@ -4,49 +4,34 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-financeiros', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, art. 183, conferido no Planalto; CPC 48, CPC 39 e CPC 46 (NBC TG 48, 39 e 46), em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📄 O que é instrumento financeiro', ini: 'é um contrato com dois lados.', h: `
-      <p><b>De um lado</b> nasce um <b>ativo</b> financeiro. <b>Do outro</b>, uma <b>dívida</b> ou uma <b>ação</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>É</th><th>Não é</th></tr></thead><tbody>
-      <tr><td>Dinheiro, <b>clientes</b></td><td><b>Estoque</b>, máquina</td></tr>
-      <tr><td>Título de dívida, <b>empréstimo</b></td><td><b>Imposto</b> a pagar: vem da lei</td></tr>
-      <tr><td><b>Ações</b> de outra empresa</td><td><b>Despesa</b> paga antes</td></tr></tbody></table></div>
-      <p><b>Derivativo</b> é um contrato que:</p>
-      <ul><li>tem valor ligado a <b>outra coisa</b>, como dólar ou juros;</li><li>custa <b>pouco ou nada</b> no início;</li><li>é acertado <b>no futuro</b>.</li></ul>` },
+      <div class="ce-fx"><div class="ce-az"><b>De um lado</b><span>Nasce um <b>ativo</b> financeiro</span></div><div class="ce-vm"><b>Do outro</b><span>Nasce uma <b>dívida</b> ou uma <b>ação</b></span></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>É</th><th>Não é</th></tr></thead><tbody><tr><td>Dinheiro, <b>clientes</b></td><td><b>Estoque</b>, máquina</td></tr><tr><td>Título de dívida, <b>empréstimo</b></td><td><b>Imposto</b> a pagar: vem da lei</td></tr><tr><td><b>Ações</b> de outra empresa</td><td><b>Despesa</b> paga antes</td></tr></tbody></table></div>
+      <h4>Derivativo é um contrato que</h4>
+      <ul><li>Tem valor ligado a <b>outra coisa</b>, como dólar ou juros.</li><li>Custa <b>pouco ou nada</b> no início.</li><li>É acertado <b>no futuro</b>.</li></ul>`,
+      av: ['<b>Imposto a pagar</b> não é instrumento financeiro: vem da <b>lei</b>, e não de contrato.', '<b>Despesa antecipada</b> dá direito a serviço, e não a dinheiro.', 'O derivativo exige as <b>três</b> características.'] },
     { t: '🗂️ Três gavetas para o ativo', ini: 'para títulos de dívida, faça duas perguntas.', h: `
-      <p><b>1.</b> O contrato paga <b>só principal e juros</b>? <b>2.</b> O que a empresa <b>pretende</b> fazer com o título?</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Plano</th><th>Gaveta</th></tr></thead><tbody>
-      <tr><td><b>Receber</b> até o fim</td><td><b>Custo amorti&shy;zado</b></td></tr>
-      <tr><td><b>Receber e vender</b></td><td>Valor justo por <b>outros resultados abran&shy;gentes</b></td></tr>
-      <tr><td><b>Negociar</b>, ou outro caso</td><td>Valor justo pelo <b>resultado</b></td></tr></tbody></table></div>
-      <p><b>Não paga só principal e juros?</b> Vai para a <b>última</b> gaveta.</p>
-      <p><b>Ações:</b> a regra é a <b>última</b> gaveta. Se não forem para negociar, a empresa pode escolher <b>outros resultados abrangentes</b>. A escolha é feita no início e <b>não tem volta</b>.</p>
-      <p><b>Mudou de gaveta?</b> Só se mudar o <b>modelo de negócios</b>.</p>` },
+      <div class="ce-pa"><div>O contrato paga <b>só principal e juros</b>? Se não, vá direto à última gaveta.</div><div>O que a empresa <b>pretende</b> fazer com o título?</div></div>
+      <div class="ce-cp"><div class="ce-az"><b>Custo amortizado</b><b>Receber</b> até o fim</div><div class="ce-vd"><b>Valor justo por outros resultados abrangentes</b><b>Receber e vender</b></div><div class="ce-am"><b>Valor justo pelo resultado</b><b>Negociar</b>, ou outro caso</div></div>
+      <p><b>Ações:</b> a regra é a <b>última</b> gaveta. Se não forem para negociar, a empresa pode escolher <b>outros resultados abrangentes</b>.</p>`,
+      av: ['A escolha feita para as <b>ações</b> é no início e <b>não tem volta</b>.', 'O título só muda de gaveta se mudar o <b>modelo de negócios</b>.', 'São <b>duas</b> perguntas: o que o contrato paga e o que a empresa pretende.'] },
     { t: '🎢 Para onde vai a variação', ini: 'o juro sempre vai para o resultado. O que muda é o destino da variação de preço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Gaveta</th><th>Variação de preço</th><th>Custo da compra</th></tr></thead><tbody>
-      <tr><td><b>Custo amorti&shy;zado</b></td><td><b>Não</b> registra</td><td><b>Soma</b> ao ativo</td></tr>
-      <tr><td><b>Outros resul&shy;tados</b></td><td><b>PL</b></td><td><b>Soma</b> ao ativo</td></tr>
-      <tr><td><b>Resul&shy;tado</b></td><td><b>Resul&shy;tado</b></td><td><b>Despesa</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> título de 40.000 que rendeu 4.000 de juros e hoje vale 45.000.</p>
-      <ul><li><b>Custo amortizado:</b> 44.000.</li><li><b>Outros resultados:</b> 45.000. Resultado 4.000 e PL 1.000.</li><li><b>Resultado:</b> 45.000. Tudo no resultado: 5.000.</li></ul>
-      <p><b>Na venda:</b> o que o título de <b>dívida</b> juntou no PL <b>vai</b> para o resultado. O das <b>ações</b> <b>não</b> vai.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Gaveta</th><th>Variação de preço</th><th>Custo da compra</th></tr></thead><tbody><tr><td><b>Custo amorti&shy;zado</b></td><td><b>Não</b> registra</td><td><b>Soma</b> ao ativo</td></tr><tr><td><b>Outros resul&shy;tados</b></td><td><b>PL</b></td><td><b>Soma</b> ao ativo</td></tr><tr><td><b>Resul&shy;tado</b></td><td><b>Resul&shy;tado</b></td><td><b>Despesa</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: título de 40.000 que rendeu 4.000 de juros e hoje vale 45.000</b><ul><li><b>Custo amortizado:</b> 44.000</li><li><b>Outros resultados:</b> 45.000. Resultado 4.000 e PL 1.000</li><li><b>Resultado:</b> 45.000. Tudo no resultado: 5.000</li></ul></div>`,
+      av: ['Mesmo na gaveta de outros resultados, os <b>juros</b> vão para o resultado. Só a variação de preço vai para o PL.', 'Na venda, o que a <b>dívida</b> juntou no PL vai para o resultado. O das <b>ações</b> não vai.', 'Custo da compra só é <b>despesa</b> na gaveta do resultado.'] },
     { t: '🌧️ Perda esperada e dívidas', ini: 'não se espera o cliente falhar. A perda é estimada desde o começo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Risco do cliente</th><th>Perda olhada</th></tr></thead><tbody>
-      <tr><td><b>Não subiu</b> muito</td><td>Próximos <b>12 meses</b></td></tr>
-      <tr><td><b>Subiu</b> muito</td><td><b>Vida toda</b> do crédito</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>O risco não subiu muito</b>Olhe os próximos <b>12 meses</b></div><div class="ce-vm"><b>O risco subiu muito</b>Olhe a <b>vida toda</b> do crédito</div></div>
       <p><b>Vendas a prazo comuns:</b> usa-se direto a <b>vida toda</b>.</p>
-      <p><b>Exemplo:</b> crédito de 100.000. Chance de falha de 5%. Se falhar, perde-se 40%. Perda esperada: <b>2.000</b>.</p>
-      <p><b>Onde se aplica:</b> custo amortizado e <b>dívidas</b> em outros resultados abrangentes. <b>Ações</b> ficam fora.</p>
-      <p><b>E o que a empresa deve?</b> Em regra, <b>custo amortizado</b>. Derivativos são a valor justo.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: crédito de 100.000, chance de falha de 5% e perda de 40% se falhar</b>100.000 × 5% × 40% = <b>2.000</b></div>
+      <p><b>E o que a empresa deve?</b> Em regra, <b>custo amortizado</b>. Derivativos são a valor justo.</p>`,
+      av: ['A perda é <b>esperada</b>: não é preciso esperar o cliente atrasar.', '<b>Ações</b> ficam fora dessa regra.', 'Vale para custo amortizado e para <b>dívidas</b> em outros resultados abrangentes.'] },
     { t: '⚖️ O que é valor justo', ini: 'é o preço de saída, visto pelo mercado, e não pela empresa.', h: `
-      <p><b>Definição:</b> o preço que se <b>receberia</b> pela venda de um ativo, em negócio <b>não forçado</b>, na data da medição.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Nível</th><th>De onde vem</th></tr></thead><tbody>
-      <tr><td><b>1</b></td><td>Preço de item <b>idêntico</b> em mercado ativo</td></tr>
-      <tr><td><b>2</b></td><td>Outro dado que se pode <b>observar</b>: item <b>parecido</b></td></tr>
-      <tr><td><b>3</b></td><td>Dado que <b>não</b> se observa: estimativa da empresa</td></tr></tbody></table></div>
-      <p><b>Prioridade:</b> nível 1. O 3 é o último recurso.</p>
-      <p><b>Qual mercado?</b> O <b>principal</b>: o de maior volume. Se não houver, o mais <b>vantajoso</b>.</p>
-      <p><b>Custo da venda</b> não reduz o valor justo. Já o <b>transporte</b> até o mercado reduz, se o lugar faz parte do item.</p>` }
+      <div class="ce-cx ce-az"><b>Definição</b>O preço que se <b>receberia</b> pela venda de um ativo, em negócio <b>não forçado</b>, na data da medição.</div>
+      <div class="ce-fx"><div class="ce-vd"><b>Nível 1</b><span>Preço de item <b>idêntico</b> em mercado ativo</span></div><div class="ce-am"><b>Nível 2</b><span>Outro dado que se pode <b>observar</b>: item <b>parecido</b></span></div><div class="ce-vm"><b>Nível 3</b><span>Dado que <b>não</b> se observa: estimativa da empresa</span></div></div>
+      <p><b>Qual mercado?</b> O <b>principal</b>, de maior volume. Se não houver, o mais <b>vantajoso</b>.</p>`,
+      av: ['A prioridade é o nível <b>1</b>. O 3 é o último recurso.', 'Item <b>idêntico</b> em mercado ativo é nível 1. Item <b>parecido</b> é nível 2.', '<b>Custo da venda</b> não reduz o valor justo. O <b>transporte</b> reduz, se o lugar faz parte do item.'] }
   ],
   bizus: ['Sem contrato, não é instrumento financeiro.', 'Receber; receber e vender; negociar.', 'Juro vai sempre para o resultado.', 'Risco subiu muito: olhe a vida toda.', 'Nível 1: idêntico. Nível 3: estimado.'],
   jogos: [

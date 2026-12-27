@@ -4,39 +4,30 @@ const NC = 'https://www1.cfc.org.br/sisweb/SRE/docs/NBCTA570(R1).pdf';
 centralAdd({
   id: 'aud-eventos', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'NBC TA 570 (R1), publicada no DOU de 25/09/2026, conferida em reprodução do texto; NBC TA 560 (R1), em resumo nosso, conferida nos trechos transcritos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🗓️ Três momentos', ini: 'o balanço fecha em 31 de dezembro. O auditor assina em março. Nesse meio-tempo, a vida da empresa continua.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Quando</th><th>Dever do auditor</th></tr></thead><tbody>
-      <tr><td><b>1.</b> Do balanço ao relatório</td><td><b>Procurar</b> eventos, com procedimentos</td></tr>
-      <tr><td><b>2.</b> Do relatório à divulgação</td><td><b>Não procura</b>; age se <b>souber</b> de fato relevante</td></tr>
-      <tr><td><b>3.</b> Depois da divulgação</td><td><b>Não procura</b>; age se <b>souber</b> de fato relevante</td></tr></tbody></table></div>
-      <p><b>No 1º momento, ele:</b> pergunta à administração, lê <b>atas</b> e demonstrações <b>intermediárias</b>.</p>
-      <p>Também pede uma <b>representação formal</b> de que os eventos foram ajustados ou divulgados.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Do balanço ao relatório</b><span><b>Procurar</b> eventos, com procedimentos</span></div><div class="ce-am"><b>Do relatório à divulgação</b><span><b>Não procura</b>; age se <b>souber</b> de fato relevante</span></div><div><b>Depois da divulgação</b><span><b>Não procura</b>; age se <b>souber</b> de fato relevante</span></div></div>
+      <p><b>No 1º momento:</b> pergunta à administração, lê <b>atas</b> e demonstrações <b>intermediárias</b>.</p>`,
+      av: ['Dever de <b>procurar</b> só até a data do <b>relatório</b>.', 'Depois dela, age se <b>souber</b> de fato relevante.', 'Ele também pede <b>representação formal</b> de que os eventos foram ajustados ou divulgados.'] },
     { t: '✏️ Ajustar ou só divulgar', ini: 'pergunte: o problema já existia no fim do ano? Se sim, muda o número. Se nasceu depois, só se conta em nota.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>A condição…</th><th>Tratamento</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>já existia</b> na data do balanço</td><td><b>Ajusta</b> os números</td><td>Sentença, em fevereiro, sobre processo antigo</td></tr>
-      <tr><td><b>surgiu depois</b></td><td><b>Divulga</b> em nota, se for relevante</td><td>Incêndio em janeiro</td></tr></tbody></table></div>
-      <p>Quem ajusta ou divulga é a <b>administração</b>. O auditor verifica se o tratamento está <b>adequado</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>A condição já existia no balanço</b><small>Sentença, em fevereiro, sobre processo antigo</small><b>Ajusta</b> os números</div><div class="ce-am"><b>A condição surgiu depois</b><small>Incêndio em janeiro</small><b>Divulga</b> em nota, se for relevante</div></div>`,
+      av: ['O que importa é quando surgiu a <b>condição</b>, e não a data da notícia.', 'Quem ajusta ou divulga é a <b>administração</b>. O auditor verifica se está <b>adequado</b>.', 'Fato novo só se divulga se for <b>relevante</b>.'] },
     { t: '📨 Soube depois de assinar', ini: 'o relatório já saiu, e surge um fato importante. O auditor conversa, avalia e vê o que a empresa vai fazer.', h: `
-      <ol><li><b>Discute</b> com a administração.</li><li><b>Determina</b> se as demonstrações precisam mudar.</li><li><b>Pergunta</b> como a administração vai tratar o caso.</li></ol>
-      <p><b>A empresa alterou?</b> O auditor aplica procedimentos e emite <b>novo relatório</b>. A data dele <b>não pode ser anterior</b> à aprovação da versão alterada.</p>
-      <p><b>Não alterou, mas deveria? Antes da divulgação:</b></p>
-      <ul><li>relatório <b>não entregue</b>: modifica a opinião;</li><li>relatório <b>já entregue</b>: pede que <b>não divulguem</b>. Se divulgarem, tenta evitar o <b>uso</b> do relatório.</li></ul>
-      <p><b>Dupla data:</b> quando permitida, uma data adicional vale só para a <b>alteração</b> feita.</p>` },
+      <div class="ce-pa"><div><b>Discute</b> com a administração</div><div><b>Determina</b> se as demonstrações precisam mudar</div><div><b>Pergunta</b> como a administração vai tratar o caso</div></div>
+      <h4>Antes da divulgação, a empresa deveria alterar e não alterou</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Relatório não entregue</b><b>Modifica</b> a opinião</div><div class="ce-vm"><b>Relatório já entregue</b>Pede que <b>não divulguem</b>. Se divulgarem, tenta evitar o <b>uso</b> do relatório.</div></div>
+      <p><b>Dupla data:</b> quando permitida, uma data adicional vale só para a <b>alteração</b> feita.</p>`,
+      av: ['A empresa alterou? O auditor aplica procedimentos e emite <b>novo relatório</b>.', 'A data dele <b>não pode ser anterior</b> à aprovação da versão alterada.', 'O que muda a resposta é o relatório ter sido <b>entregue</b> ou não.'] },
     { t: '🏭 Continuidade operacional', ini: 'os números supõem que a empresa vai seguir funcionando. O auditor vê se essa ideia faz sentido.', h: `
       <p>As demonstrações partem da ideia de que a entidade <b>continuará a operar</b>. A exceção é quando vai <b>fechar</b> ou não tem alternativa realista.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Administração</th><th>Auditor</th></tr></thead><tbody>
-      <tr><td><b>Avalia</b> a capacidade de continuar</td><td>Conclui se o uso da base é <b>adequado</b> e se há <b>incerteza relevante</b></td></tr></tbody></table></div>
-      <p><b>Sinais de alerta:</b> prejuízos seguidos, dívidas vencidas, perda do principal cliente.</p>
-      <p><b>Prazo:</b> a avaliação deve cobrir <b>pelo menos 12 meses</b> a partir da <b>aprovação</b> das demonstrações. Se cobrir menos, o auditor pede extensão.</p>
-      <p>O relatório <b>não garante</b> que a empresa vai continuar.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Administração</b><b>Avalia</b> a capacidade de continuar</div><div class="ce-vd"><b>Auditor</b>Conclui se o uso da base é <b>adequado</b> e se há <b>incerteza relevante</b></div></div>
+      <div class="ce-cx ce-am"><b>Sinais de alerta</b><ul><li>Prejuízos seguidos</li><li>Dívidas vencidas</li><li>Perda do principal cliente</li></ul></div>`,
+      av: ['A avaliação cobre <b>pelo menos 12 meses</b> a partir da <b>aprovação</b> das demonstrações. Se cobrir menos, o auditor pede extensão.', 'Quem avalia primeiro é a <b>administração</b>.', 'O relatório <b>não garante</b> que a empresa vai continuar.'] },
     { t: '📄 Efeito no relatório', ini: 'tudo depende de duas perguntas: a base usada está certa? E a dúvida foi bem contada ao leitor?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Opinião</th><th>Seção</th></tr></thead><tbody>
-      <tr><td>Base certa, <b>sem</b> incerteza relevante</td><td><b>Não muda</b></td><td><b>Continuidade operacional</b></td></tr>
-      <tr><td>Incerteza <b>bem divulgada</b></td><td><b>Não muda</b></td><td><b>Incerteza relevante</b></td></tr>
-      <tr><td>Incerteza <b>mal divulgada</b></td><td><b>Ressalva ou adversa</b></td><td><b>Incerteza relevante</b></td></tr>
-      <tr><td>Base <b>inapropriada</b></td><td><b>Adversa</b></td><td>Em regra, sem seção</td></tr></tbody></table></div>
-      <p><b>Norma nova:</b> a seção “Continuidade operacional”, mesmo <b>sem</b> incerteza, veio com a versão de <b>2026</b>. Vale para períodos iniciados <b>a partir de 1º/1/2027</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Opinião</th><th>Seção</th></tr></thead><tbody><tr><td>Base certa, <b>sem</b> incerteza relevante</td><td><b>Não muda</b></td><td><b>Continuidade operacional</b></td></tr><tr><td>Incerteza <b>bem divulgada</b></td><td><b>Não muda</b></td><td><b>Incerteza relevante</b></td></tr><tr><td>Incerteza <b>mal divulgada</b></td><td><b>Ressalva ou adversa</b></td><td><b>Incerteza relevante</b></td></tr><tr><td>Base <b>inapropriada</b></td><td><b>Adversa</b></td><td>Em regra, sem seção</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🆕 Norma nova</b>A seção “Continuidade operacional”, mesmo <b>sem</b> incerteza, veio com a versão de <b>2026</b>. Vale para períodos iniciados <b>a partir de 1º/1/2027</b>.</div>`,
+      av: ['Incerteza <b>bem divulgada</b> não muda a opinião.', '<b>Mal divulgada</b>: ressalva ou adversa.', 'Base <b>inapropriada</b>: sempre <b>adversa</b>.'] }
   ],
   bizus: ['Até assinar, procura. Depois, só reage.', 'Já existia? Ajusta. Nasceu depois? Divulga.', 'Discute, determina, pergunta.', 'Doze meses contados da aprovação.', 'Contou bem? Opinião limpa. Base errada? Adversa.'],
   jogos: [

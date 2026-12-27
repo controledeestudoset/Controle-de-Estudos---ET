@@ -4,41 +4,37 @@ const LS = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-patrimonio', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 6.404/1976, arts. 178 a 180 e 182 · Conceitos consagrados da contabilidade; exemplos e contas próprios',
+  novo: 1,
   resumo: [
     { t: '⚖️ Equação do patrimônio', ini: 'patrimônio é tudo o que a empresa tem, menos tudo o que ela deve. O que sobra é dos sócios. Se você tem um carro de 50 e deve 20, sua parte é 30.', h: `
-      <p><b>Ativo = Passivo + Patrimônio Líquido</b></p>
-      <ul><li><b>Ativo:</b> bens e direitos. São as <b>aplicações</b> de recursos.</li>
-      <li><b>Passivo:</b> obrigações com terceiros. Capital <b>de terceiros</b>.</li>
-      <li><b>Patrimônio Líquido (PL):</b> o que sobra para os sócios. Capital <b>próprio</b>.</li></ul>
-      <p>Passivo e PL, juntos, são as <b>origens</b> dos recursos.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Relação</th><th>PL</th></tr></thead><tbody>
-      <tr><td>Favorável</td><td>Ativo &gt; Passivo</td><td>Positivo</td></tr><tr><td>Nula</td><td>Ativo = Passivo</td><td>Zero</td></tr>
-      <tr><td><b>Passivo a descoberto</b></td><td>Ativo &lt; Passivo</td><td>Negativo</td></tr></tbody></table></div>` },
+      <div class="ce-cx ce-az"><b>A equação</b><b>Ativo = Passivo + Patrimônio Líquido</b></div>
+      <div class="ce-cp"><div class="ce-az"><b>Ativo</b><small>onde o dinheiro está (aplicações)</small>Bens e direitos</div><div class="ce-vm"><b>Passivo</b><small>capital de terceiros</small>Obrigações com terceiros</div><div class="ce-vd"><b>Patrimônio líquido</b><small>capital próprio</small>O que sobra para os sócios</div></div>
+      <p><b>Passivo e PL,</b> juntos, são as <b>origens</b> dos recursos.</p>
+      <h4>As três situações possíveis</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Favorável</b>Ativo &gt; Passivo. PL <b>positivo</b>.</div><div class="ce-am"><b>Nula</b>Ativo = Passivo. PL <b>zero</b>.</div><div class="ce-vm"><b>Passivo a descoberto</b>Ativo &lt; Passivo. PL <b>negativo</b>.</div></div>`,
+      av: ['O item troca <b>origem</b> por <b>aplicação</b>. O ativo é aplicação; passivo e PL são origem.', 'Passivo a descoberto é PL <b>negativo</b>, e não falta de passivo.', 'Capital <b>próprio</b> é o PL. Capital <b>de terceiros</b> é o passivo.'] },
     { t: '🧾 Contas e natureza do saldo', ini: 'conta é uma gaveta com nome: Caixa, Estoques, Fornecedores. Cada gaveta aumenta de um lado, no débito ou no crédito, e isso depende do grupo a que pertence.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grupo</th><th>Natureza</th><th>Aumenta com</th></tr></thead><tbody>
-      <tr><td>Ativo e despesas</td><td><b>Devedora</b></td><td>Débito</td></tr>
-      <tr><td>Passivo, PL e receitas</td><td><b>Credora</b></td><td>Crédito</td></tr></tbody></table></div>
-      <p><b>Patrimoniais:</b> ativo, passivo e PL; o saldo passa para o ano seguinte. <b>De resultado:</b> receitas e despesas; zeram no fim do exercício.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Devedoras</b><small>aumentam com débito</small><ul><li>Ativo</li><li>Despesas</li></ul></div><div class="ce-vd"><b>Credoras</b><small>aumentam com crédito</small><ul><li>Passivo</li><li>PL</li><li>Receitas</li></ul></div></div>
+      <h4>O que acontece no fim do ano</h4>
+      <div class="ce-cp"><div><b>Contas patrimoniais</b>Ativo, passivo e PL. O saldo <b>passa</b> para o ano seguinte.</div><div><b>Contas de resultado</b>Receitas e despesas. São <b>zeradas</b>.</div></div>`,
+      av: ['A despesa tem a <b>mesma natureza</b> do ativo: devedora.', 'A receita aumenta a <b>crédito</b>, como o PL.', 'Só as contas de <b>resultado</b> zeram no fim do exercício.'] },
     { t: '🔄 Contas retificadoras', ini: 'são contas que diminuem o valor de outra. Ficam no mesmo grupo, mas com o sinal trocado, como um desconto escrito embaixo do preço.', h: `
-      <ul><li><b>Do ativo</b> (saldo credor): depreciação acumulada, perdas estimadas com clientes.</li>
-      <li><b>Do passivo</b> (saldo devedor): juros a transcorrer.</li>
-      <li><b>Do PL</b> (saldo devedor): capital a realizar, ações em tesouraria, prejuízos acumulados.</li></ul>
-      <p><b>Pegadinha:</b> depreciação <b>acumulada</b> é conta patrimonial; <b>despesa</b> de depreciação é conta de resultado.</p>` },
+      <p>A conta retificadora fica no grupo, mas com o <b>saldo contrário</b> ao dele.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Reduz o</th><th>Saldo</th><th>Exemplos</th></tr></thead><tbody><tr><td><b>Ativo</b></td><td>Credor</td><td>Depreciação acumulada, perdas estimadas com clientes</td></tr><tr><td><b>Passivo</b></td><td>Devedor</td><td>Juros a transcorrer</td></tr><tr><td><b>PL</b></td><td>Devedor</td><td>Capital a realizar, ações em tesouraria, prejuízos acumulados</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Depreciação acumulada</b>Conta <b>patrimonial</b>: reduz o ativo.</div><div class="ce-vm"><b>Despesa de depreciação</b>Conta de <b>resultado</b>.</div></div>`,
+      av: ['Retificadora do ativo <b>continua no ativo</b>. Ter saldo credor não a leva para o passivo.', 'Ações em tesouraria reduzem o <b>PL</b>. Não são investimento.', 'Depreciação <b>acumulada</b> e <b>despesa</b> de depreciação são contas diferentes.'] },
     { t: '🗂️ Grupos do balanço', ini: 'no balanço, as contas ficam separadas por prazo e por uso: o que vira dinheiro logo, o que demora e o que a empresa usa para trabalhar.', h: `
-      <p><b>Ativo</b>, em ordem <b>decrescente de liquidez</b>:</p>
-      <ul><li><b>Circulante:</b> disponibilidades, direitos realizáveis até o fim do exercício seguinte e despesas antecipadas.</li>
-      <li><b>Não circulante:</b> realizável a longo prazo, investimentos, imobilizado e intangível.</li></ul>
-      <p><b>Passivo:</b> circulante (vence no exercício seguinte), não circulante (prazo maior) e PL.</p>
-      <p><b>Dois casos especiais:</b></p>
-      <ul><li><b>Empréstimo a diretor, acionista, coligada ou controlada</b>, fora do negócio usual: <b>longo prazo, seja qual for o vencimento</b>.</li>
-      <li><b>Ciclo operacional maior que um ano:</b> vale o prazo do <b>ciclo</b>.</li></ul>` },
+      <h4>Ativo, em ordem decrescente de liquidez</h4>
+      <div class="ce-fx"><div class="ce-az"><b>Circulante</b><span>Disponibilidades, direitos até o fim do exercício seguinte e despesas antecipadas</span></div><div><b>Não circulante</b><span>Realizável a longo prazo, investimentos, imobilizado e intangível</span></div></div>
+      <h4>Passivo</h4>
+      <div class="ce-fx"><div class="ce-vm"><b>Circulante</b><span>Vence no exercício seguinte</span></div><div><b>Não circulante</b><span>Prazo maior</span></div><div class="ce-vd"><b>PL</b><span>Dos sócios</span></div></div>
+      <h4>Dois casos especiais</h4>
+      <div class="ce-cp"><div class="ce-am"><b>Empréstimo a diretor, acionista, coligada ou controlada</b>Fora do negócio usual: <b>longo prazo, seja qual for o vencimento</b>.</div><div class="ce-am"><b>Ciclo operacional maior que um ano</b>Vale o prazo do <b>ciclo</b>.</div></div>`,
+      av: ['Empréstimo a diretor que vence em 30 dias: fora do negócio usual, continua no <b>longo prazo</b>.', 'Despesa <b>antecipada</b> fica no ativo, e não no resultado.', 'A ordem do ativo é a <b>liquidez</b>, e não o valor.'] },
     { t: '🪤 Contas que confundem', ini: 'algumas contas têm nome parecido, mas ficam em lados opostos. O segredo é perguntar: a empresa tem algo a receber ou a entregar?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Grupo</th><th>Por quê</th></tr></thead><tbody>
-      <tr><td>Adiantamento <b>a</b> fornecedores</td><td><b>Ativo</b></td><td>Tem mercadoria a receber</td></tr>
-      <tr><td>Adiantamento <b>de</b> clientes</td><td><b>Passivo</b></td><td>Tem mercadoria a entregar</td></tr>
-      <tr><td>Duplicatas a <b>receber</b></td><td><b>Ativo</b></td><td>Direito</td></tr>
-      <tr><td>Duplicatas a <b>pagar</b></td><td><b>Passivo</b></td><td>Obrigação</td></tr>
-      <tr><td>Seguros pagos antecipadamente</td><td><b>Ativo</b></td><td>Tem cobertura a usufruir</td></tr></tbody></table></div>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Grupo</th><th>Por quê</th></tr></thead><tbody><tr><td>Adiantamento <b>a</b> fornecedores</td><td><b>Ativo</b></td><td>Tem mercadoria a receber</td></tr><tr><td>Adiantamento <b>de</b> clientes</td><td><b>Passivo</b></td><td>Tem mercadoria a entregar</td></tr><tr><td>Duplicatas a <b>receber</b></td><td><b>Ativo</b></td><td>Direito</td></tr><tr><td>Duplicatas a <b>pagar</b></td><td><b>Passivo</b></td><td>Obrigação</td></tr><tr><td>Seguros pagos antecipadamente</td><td><b>Ativo</b></td><td>Tem cobertura a usufruir</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>💡 A pergunta que resolve</b>A empresa <b>tem a receber</b> ou <b>tem a entregar</b>? Se tem a receber, é ativo. Se tem a entregar, é passivo.</div>`,
+      av: ['Uma palavrinha muda tudo: adiantamento <b>a</b> fornecedores é ativo; adiantamento <b>de</b> clientes é passivo.', 'Seguro pago antes ainda não é despesa: é <b>ativo</b>.', 'Recebeu dinheiro antes da entrega? Isso não é receita: é <b>obrigação</b>.'] }
   ],
   bizus: ['Tenho = devo + sobra.', 'Ativo e despesa andam juntos no débito.', 'Retificadora mora no grupo, mas com o sinal trocado.', 'Emprestou ao diretor: longo prazo, mesmo que vença amanhã.', 'Adiantei, tenho a receber. Recebi adiantado, devo entregar.'],
   jogos: [

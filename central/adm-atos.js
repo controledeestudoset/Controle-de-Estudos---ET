@@ -4,41 +4,30 @@ const PA = 'https://www.planalto.gov.br/ccivil_03/leis/l9784.htm', AP = 'https:/
 centralAdd({
   id: 'adm-atos', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 9.784/1999, arts. 11 a 13, 50 e 53 a 55 · Lei 4.717/1965, art. 2º · Súmulas 346 e 473/STF · Classificações da doutrina',
+  novo: 1,
   resumo: [
     { t: '🧱 Elementos do ato', ini: 'todo ato administrativo tem cinco partes, como um formulário: quem faz, para quê, de que jeito, por quê e com que resultado. Se uma parte falha, o ato tem defeito.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Elemento</th><th>Pergunta</th><th>Vício típico</th></tr></thead><tbody>
-      <tr><td><b>Competência</b></td><td>Quem pode?</td><td>Excesso de poder</td></tr>
-      <tr><td><b>Finalidade</b></td><td>Para quê?</td><td><b>Desvio de finalidade</b></td></tr>
-      <tr><td><b>Forma</b></td><td>De que jeito?</td><td>Falta de formalidade essencial</td></tr>
-      <tr><td><b>Motivo</b></td><td>Por quê?</td><td>Fato inexistente ou inadequado</td></tr>
-      <tr><td><b>Objeto</b></td><td>Qual o efeito?</td><td>Resultado contrário à lei</td></tr></tbody></table></div>
-      <p><b>Competência</b> é irrenunciável, mas pode ser delegada, até para quem <b>não é subordinado</b>. Não se delega: ato <b>normativo</b>, decisão de <b>recurso</b> e competência <b>exclusiva</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Elemento</th><th>Pergunta</th><th>Vício típico</th></tr></thead><tbody><tr><td><b>Competência</b></td><td>Quem pode?</td><td>Excesso de poder</td></tr><tr><td><b>Finalidade</b></td><td>Para quê?</td><td><b>Desvio de finalidade</b></td></tr><tr><td><b>Forma</b></td><td>De que jeito?</td><td>Falta de formalidade essencial</td></tr><tr><td><b>Motivo</b></td><td>Por quê?</td><td>Fato inexistente ou inadequado</td></tr><tr><td><b>Objeto</b></td><td>Qual o efeito?</td><td>Resultado contrário à lei</td></tr></tbody></table></div>
+      <p><b>Competência</b> é irrenunciável, mas pode ser delegada, até para quem <b>não é subordinado</b>.</p>
+      <div class="ce-cx ce-vm"><b>Não se delega</b><ul><li>Ato <b>normativo</b></li><li>Decisão de <b>recurso</b></li><li>Competência <b>exclusiva</b></li></ul></div>`,
+      av: ['<b>Motivo</b> é o porquê. <b>Finalidade</b> é o para quê.', 'Desvio de <b>finalidade</b> não é vício de competência.', 'Delegar <b>não</b> é renunciar à competência.'] },
     { t: '⚡ Atributos do ato', ini: 'são as forças especiais do ato da Administração. Diferente de um pedido entre particulares, ele já nasce presumido correto e pode ser imposto.', h: `
-      <ul><li><b>Presunção de legitimidade e veracidade:</b> vale até prova em contrário. Está em <b>todos</b> os atos.</li>
-      <li><b>Autoexecutoriedade:</b> executa sem ordem judicial, quando a lei prevê ou há <b>urgência</b>. Nem todo ato tem.</li>
-      <li><b>Tipicidade:</b> cada ato corresponde a uma figura definida em lei.</li>
-      <li><b>Imperatividade:</b> impõe obrigação sem concordância. Não está nos atos que <b>concedem</b> algo ou só <b>declaram</b>.</li></ul>
-      <p><b>Exemplo clássico:</b> a multa é imperativa, mas sua <b>cobrança</b> não é autoexecutória: se não for paga, exige execução judicial.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Presunção de legitimidade e veracidade</b>Vale até prova em contrário</div><div class="ce-az"><b>Autoexecutoriedade</b>Executa sem ordem judicial, quando a lei prevê ou há <b>urgência</b></div><div class="ce-az"><b>Tipicidade</b>Cada ato corresponde a uma figura definida em lei</div><div class="ce-az"><b>Imperatividade</b>Impõe obrigação sem concordância</div></div>
+      <div class="ce-cx ce-am"><b>Exemplo clássico</b>A multa é imperativa, mas sua <b>cobrança</b> não é autoexecutória: se não for paga, exige execução judicial.</div>`,
+      av: ['Só a <b>presunção de legitimidade</b> está em <b>todos</b> os atos.', '<b>Imperatividade</b> não está nos atos que <b>concedem</b> algo ou só <b>declaram</b>.', 'Autoexecutoriedade depende de <b>lei</b> ou de <b>urgência</b>.'] },
     { t: '🎚️ Vinculado, discricionário e motivação', ini: 'às vezes a lei não deixa escolha: cumpriu os requisitos, o ato sai. Outras vezes a lei deixa o administrador escolher a melhor opção, dentro de limites.', h: `
-      <ul><li><b>Vinculado:</b> a lei define tudo. Exemplo: licença para dirigir.</li>
-      <li><b>Discricionário:</b> há margem no <b>motivo</b> e no <b>objeto</b>. É o <b>mérito</b>.</li>
-      <li><b>Competência, finalidade e forma</b> são, em regra, sempre vinculadas.</li></ul>
-      <p><b>Motivo × motivação:</b> motivo é o fato e o direito que justificam o ato; motivação é a <b>explicação escrita</b>.</p>
-      <p><b>Teoria dos motivos determinantes:</b> declarou um motivo, ficou preso a ele. Se for falso, o ato é inválido, mesmo que a motivação não fosse obrigatória.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Vinculado</b>A lei define tudo. Ex.: licença para dirigir.</div><div class="ce-vd"><b>Discricionário</b>Há margem no <b>motivo</b> e no <b>objeto</b>. É o <b>mérito</b>.</div></div>
+      <div class="ce-cp"><div><b>Motivo</b>O fato e o direito que justificam o ato</div><div><b>Motivação</b>A <b>explicação escrita</b></div></div>
+      <div class="ce-cx ce-vm"><b>Teoria dos motivos determinantes</b>Declarou um motivo, ficou preso a ele. Se for falso, o ato é inválido.</div>`,
+      av: ['<b>Competência, finalidade e forma</b> são, em regra, sempre vinculadas.', 'O motivo falso invalida o ato <b>mesmo que a motivação não fosse obrigatória</b>.', '<b>Motivo</b> não é <b>motivação</b>.'] },
     { t: '♻️ Anulação, revogação e convalidação', ini: 'ato com defeito de legalidade se anula. Ato válido que deixou de ser conveniente se revoga. Defeito pequeno, que não prejudica ninguém, pode ser corrigido.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Anulação</th><th>Revogação</th></tr></thead><tbody>
-      <tr><td><b>Motivo</b></td><td>Ilegalidade</td><td>Conveniência ou oportunidade</td></tr>
-      <tr><td><b>Quem faz</b></td><td>Administração <b>ou Judiciário</b></td><td><b>Só a Administração</b></td></tr>
-      <tr><td><b>Efeitos</b></td><td>Retroagem (<i>ex tunc</i>)</td><td>Dali para a frente (<i>ex nunc</i>)</td></tr></tbody></table></div>
-      <ul><li><b>Prazo para anular</b> ato favorável ao destinatário: <b>5 anos</b>, salvo má-fé (esfera federal).</li>
-      <li><b>Não se revoga:</b> ato vinculado, já consumado ou que gerou direito adquirido.</li>
-      <li><b>Convalidação:</b> defeito <b>sanável</b>, sem lesão ao interesse público nem prejuízo a terceiros. Em regra, vícios de <b>competência</b> não exclusiva e de <b>forma</b> não essencial.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Anulação</b><ul><li>Por <b>ilegalidade</b></li><li>Administração <b>ou Judiciário</b></li><li>Retroage (<i>ex tunc</i>)</li></ul></div><div class="ce-am"><b>Revogação</b><ul><li>Por <b>conveniência</b> ou oportunidade</li><li><b>Só a Administração</b></li><li>Dali para a frente (<i>ex nunc</i>)</li></ul></div></div>
+      <p><b>Prazo para anular</b> ato favorável ao destinatário: <b>5 anos</b>, salvo má-fé (esfera federal).</p>
+      <div class="ce-cx ce-vd"><b>🩹 Convalidação</b>Defeito <b>sanável</b>, sem lesão ao interesse público nem prejuízo a terceiros. Em regra, vícios de <b>competência</b> não exclusiva e de <b>forma</b> não essencial.</div>`,
+      av: ['O <b>Judiciário</b> não revoga ato de outro Poder: só anula.', '<b>Não se revoga:</b> ato vinculado, já consumado ou que gerou direito adquirido.', 'Vício de <b>finalidade</b> não entra na convalidação.'] },
     { t: '🏁 Outras formas de extinção', ini: 'um ato também pode acabar por culpa de quem o recebeu, por mudança na lei ou porque veio outro ato contrário. Cada caso tem um nome.', h: `
-      <ul><li><b>Cassação:</b> o <b>beneficiário descumpre</b> as condições.</li>
-      <li><b>Caducidade:</b> <b>lei nova</b> torna o ato incompatível.</li>
-      <li><b>Contraposição:</b> <b>outro ato</b>, de efeito oposto. Exemplo: exoneração em relação à nomeação.</li>
-      <li><b>Renúncia:</b> o beneficiário abre mão.</li></ul>
-      <p><b>Cuidado:</b> na concessão de serviço público, “caducidade” tem outro sentido: extinção por falha da concessionária.</p>` }
+      <div class="ce-cp"><div class="ce-vm"><b>Cassação</b>O <b>beneficiário descumpre</b> as condições</div><div class="ce-am"><b>Caducidade</b><b>Lei nova</b> torna o ato incompatível</div><div><b>Contraposição</b><b>Outro ato</b>, de efeito oposto. Ex.: exoneração em relação à nomeação.</div><div><b>Renúncia</b>O beneficiário abre mão</div></div>`,
+      av: ['<b>Cassação</b> é culpa do beneficiário. <b>Caducidade</b> é lei nova.', 'Na concessão de serviço público, “caducidade” tem outro sentido: extinção por <b>falha da concessionária</b>.', 'Exoneração depois da nomeação é <b>contraposição</b>, e não revogação.'] }
   ],
   bizus: ['COMFIFOMOB: competência, finalidade, forma, motivo e objeto.', 'PATI: presunção, autoexecutoriedade, tipicidade e imperatividade.', 'O mérito mora no MOtivo e no OBjeto.', 'Ilegal, anula. Inconveniente, revoga. O juiz não revoga ato da Administração.', 'Cassação: culpa sua. Caducidade: culpa da lei.'],
   jogos: [

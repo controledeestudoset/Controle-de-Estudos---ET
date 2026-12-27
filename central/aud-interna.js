@@ -2,40 +2,31 @@
 centralAdd({
   id: 'aud-interna', revisado: '2026-12-26',
   fontes: 'NBC TI 01, do CFC, em resumo nosso, conferida nos trechos transcritos em material de estudo; comparação com a auditoria independente, doutrina consagrada',
+  novo: 1,
   resumo: [
     { t: '🏠 Para que serve', ini: 'é uma equipe que olha a própria casa. Ela acha falhas e sugere como melhorar.', h: `
-      <p><b>Finalidade:</b> <b>agregar valor</b> ao resultado da organização.</p>
+      <div class="ce-cx ce-az"><b>Finalidade</b><b>Agregar valor</b> ao resultado da organização.</div>
       <p><b>Como:</b> ajuda a melhorar <b>processos, gestão e controles internos</b>, com <b>recomendações</b> para as falhas apontadas.</p>
-      <ul><li><b>Enfoque:</b> técnico, objetivo, sistemático e disciplinado.</li><li><b>Avalia:</b> processos, sistemas de informação, controles internos e gestão de riscos.</li><li><b>Onde existe:</b> entidades <b>públicas e privadas</b>.</li></ul>
-      <p>Ela <b>recomenda</b>. Quem <b>decide e executa</b> é a administração.</p>` },
+      <ul><li><b>Enfoque:</b> técnico, objetivo, sistemático e disciplinado.</li><li><b>Avalia:</b> processos, sistemas de informação, controles internos e gestão de riscos.</li></ul>`,
+      av: ['Ela <b>recomenda</b>. Quem <b>decide e executa</b> é a administração.', 'Existe em entidades <b>públicas e privadas</b>.', 'O alvo vai além da contabilidade: inclui <b>processos</b> e <b>riscos</b>.'] },
     { t: '⚖️ Interna × independente', ini: 'uma trabalha para melhorar a empresa. A outra trabalha para dar confiança a quem está de fora.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Interna</th><th>Independente</th></tr></thead><tbody>
-      <tr><td><b>Quem faz</b></td><td>Em regra, <b>empregado</b></td><td>Profissional <b>externo</b></td></tr>
-      <tr><td><b>Objetivo</b></td><td><b>Melhorar</b> processos e controles</td><td><b>Opinar</b> sobre as demonstrações</td></tr>
-      <tr><td><b>Interessado</b></td><td>A própria <b>entidade</b></td><td>Entidade e <b>público</b></td></tr>
-      <tr><td><b>Autonomia</b></td><td><b>Menor</b></td><td><b>Maior</b></td></tr>
-      <tr><td><b>Frequência</b></td><td><b>Contínua</b></td><td><b>Periódica</b></td></tr></tbody></table></div>
-      <p>Mesmo empregado, o auditor interno deve manter <b>autonomia profissional</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Interna</th><th>Independente</th></tr></thead><tbody><tr><td><b>Quem faz</b></td><td>Em regra, <b>empregado</b></td><td>Profissional <b>externo</b></td></tr><tr><td><b>Objetivo</b></td><td><b>Melhorar</b> processos e controles</td><td><b>Opinar</b> sobre as demonstrações</td></tr><tr><td><b>Interessado</b></td><td>A própria <b>entidade</b></td><td>Entidade e <b>público</b></td></tr><tr><td><b>Autonomia</b></td><td><b>Menor</b></td><td><b>Maior</b></td></tr><tr><td><b>Frequência</b></td><td><b>Contínua</b></td><td><b>Periódica</b></td></tr></tbody></table></div>`,
+      av: ['Mesmo empregado, o auditor interno deve manter <b>autonomia profissional</b>.', 'A autonomia do interno é <b>menor</b>, mas existe.', 'Interna é <b>contínua</b>. Independente é <b>periódica</b>.'] },
     { t: '🕵️ Fraude e erro na NBC TI 01', ini: 'a auditoria interna ajuda a empresa a evitar fraudes. Se achar algo, avisa por escrito e com discrição.', h: `
-      <p><b>Papel:</b> <b>assessorar</b> a administração na <b>prevenção</b> de fraudes e erros.</p>
-      <p><b>Achou indício ou confirmação?</b> Informa a administração:</p>
-      <ul><li>sempre <b>por escrito</b>;</li><li>de maneira <b>reservada</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fraude</th><th>Erro</th></tr></thead><tbody>
-      <tr><td>Ato <b>intencional</b></td><td>Ato <b>não intencional</b></td></tr>
-      <tr><td>Manipular, adulterar</td><td>Desatenção, desconhecimento, má interpretação</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Fraude</b><small>Manipular, adulterar</small>Ato <b>intencional</b></div><div class="ce-am"><b>Erro</b><small>Desatenção, desconhecimento, má interpretação</small>Ato <b>não intencional</b></div></div>
+      <div class="ce-cx ce-az"><b>Achou indício ou confirmação?</b>Informa a administração, sempre <b>por escrito</b> e de maneira <b>reservada</b>.</div>`,
+      av: ['O papel é <b>assessorar</b> a administração na <b>prevenção</b>, e não garantir que não haja fraude.', 'Basta o <b>indício</b>: não precisa esperar a confirmação.', 'A diferença entre fraude e erro é a <b>intenção</b>, e não o valor.'] },
     { t: '🔬 Planejar e testar', ini: 'primeiro, a equipe conhece a área e os riscos. Depois, testa se os controles funcionam e se os dados estão certos.', h: `
-      <p>O <b>planejamento</b> define a <b>amplitude</b> e a <b>época</b> do trabalho, conforme as diretrizes da administração. Os <b>riscos</b> são analisados <b>nessa fase</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Teste</th><th>Pergunta</th></tr></thead><tbody>
-      <tr><td><b>De observância</b></td><td>O <b>controle</b> funciona e é cumprido?</td></tr>
-      <tr><td><b>Substantivo</b></td><td>Os <b>dados</b> são suficientes, exatos e válidos?</td></tr></tbody></table></div>
-      <p><b>A informação deve ser:</b></p>
-      <ul><li><b>suficiente:</b> convence outra pessoa prudente e informada;</li><li><b>adequada:</b> é confiável, a melhor que dá para obter;</li><li><b>relevante:</b> dá suporte às conclusões;</li><li><b>útil:</b> ajuda a entidade nas suas metas.</li></ul>` },
+      <p>O <b>planejamento</b> define a <b>amplitude</b> e a <b>época</b> do trabalho, conforme as diretrizes da administração.</p>
+      <div class="ce-cp"><div class="ce-az"><b>De observância</b>O <b>controle</b> funciona e é cumprido?</div><div class="ce-vd"><b>Substantivo</b>Os <b>dados</b> são suficientes, exatos e válidos?</div></div>
+      <h4>A informação deve ser</h4>
+      <div class="ce-cp"><div><b>Suficiente</b><b>Convence</b> outra pessoa prudente e informada</div><div><b>Adequada</b>É <b>confiável</b>, a melhor que dá para obter</div><div><b>Relevante</b>Dá <b>suporte</b> às conclusões</div><div><b>Útil</b>Ajuda a entidade nas suas <b>metas</b></div></div>`,
+      av: ['Os <b>riscos</b> são analisados na fase de <b>planejamento</b>.', 'Observância olha o <b>controle</b>. Substantivo olha o <b>dado</b>.', '<b>Suficiente</b> é convencer. <b>Adequada</b> é ser confiável.'] },
     { t: '📝 Relatório', ini: 'é onde a equipe conta o que viu, o que concluiu e o que recomenda.', h: `
       <p>Deve ser <b>objetivo e imparcial</b>, com conclusões, recomendações e providências.</p>
-      <p><b>Mínimo:</b> objetivo e extensão, metodologia, procedimentos, limitações, fatos e evidências, <b>riscos</b> e conclusões.</p>
-      <ul><li><b>Vai para</b> quem pediu o trabalho ou quem essa pessoa <b>autorizar</b>.</li><li>O conteúdo é <b>confidencial</b>.</li></ul>
-      <p><b>Relatório parcial:</b> deve ser avaliado quando há irregularidade que exige providência <b>imediata</b> e não pode esperar o fim dos exames.</p>
-      <p><b>Não confunda:</b> pode ser <b>parcial</b> (só uma parte), mas sempre <b>imparcial</b> (neutro).</p>` }
+      <div class="ce-cx ce-az"><b>Mínimo</b><ul><li>Objetivo e extensão</li><li>Metodologia e procedimentos</li><li>Limitações</li><li>Fatos e evidências</li><li><b>Riscos</b> e conclusões</li></ul></div>
+      <div class="ce-cx ce-am"><b>Relatório parcial</b>Deve ser avaliado quando há irregularidade que exige providência <b>imediata</b> e não pode esperar o fim dos exames.</div>`,
+      av: ['Pode ser <b>parcial</b> (só uma parte), mas sempre <b>imparcial</b> (neutro).', 'Vai para quem <b>pediu</b> o trabalho ou quem essa pessoa <b>autorizar</b>.', 'O conteúdo é <b>confidencial</b>.'] }
   ],
   bizus: ['Interna recomenda; a administração decide.', 'Interna melhora; independente opina.', 'Fraude tem intenção. Aviso: escrito e reservado.', 'Observância olha o controle; substantivo olha o dado.', 'Parcial no tamanho, imparcial na atitude.'],
   jogos: [

@@ -4,51 +4,39 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-impairment', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, art. 183, § 3º, conferido no Planalto; CPC 01, em resumo nosso, conferido em material de estudo; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🩺 Para que serve o teste', ini: 'um bem não pode ficar no balanço por mais do que ele consegue render.', h: `
-      <p><b>Compare dois valores:</b></p>
-      <ul><li><b>contábil</b>: quanto o bem vale no balanço;</li><li><b>recuperável</b>: quanto ele ainda pode render.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>O que fazer</th></tr></thead><tbody>
-      <tr><td>Contábil <b>maior</b></td><td>Registrar a <b>perda</b></td></tr>
-      <tr><td>Contábil <b>menor</b> ou igual</td><td><b>Nada</b></td></tr></tbody></table></div>
-      <p><b>O nome em inglês</b> é <i>impairment</i>.</p>
-      <p><b>Não vale para tudo.</b> <b>Estoques</b> e tributos diferidos, por exemplo, têm regra própria.</p>
-      <p><b>Não confunda com depreciação:</b> ela é o desgaste <b>esperado</b>. O teste pega a perda <b>além</b> dele.</p>` },
+      <p>O teste compara dois valores:</p>
+      <div class="ce-cp"><div><b>Contábil</b>Quanto o bem vale no <b>balanço</b></div><div class="ce-az"><b>Recuperável</b>Quanto ele ainda <b>pode render</b></div></div>
+      <div class="ce-fx"><div class="ce-vm"><b>Contábil maior</b><span>Registrar a <b>perda</b></span></div></div>
+      <div class="ce-fx"><div class="ce-vd"><b>Contábil menor ou igual</b><span><b>Nada</b> a fazer</span></div></div>
+      <p>O nome em inglês é <i>impairment</i>.</p>`,
+      av: ['Se o recuperável for <b>maior</b>, não se registra ganho. Não se faz nada.', '<b>Estoques</b> e tributos diferidos têm regra própria.', 'Não é depreciação: ela é o desgaste <b>esperado</b>. O teste pega a perda <b>além</b> dele.'] },
     { t: '🔍 Como achar o valor recuperável', ini: 'a empresa tem dois jeitos de recuperar o dinheiro: vender ou usar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caminho</th><th>Conta</th></tr></thead><tbody>
-      <tr><td><b>Vender</b></td><td>Valor justo <b>menos</b> despesas de venda</td></tr>
-      <tr><td><b>Usar</b></td><td>Caixa futuro, trazido a <b>valor presente</b></td></tr></tbody></table></div>
-      <p><b>Fica o maior dos dois.</b> A empresa escolheria o melhor caminho.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Vender</b>Valor justo <b>menos</b> despesas de venda</div><div class="ce-az"><b>Usar</b><small>valor em uso</small>Caixa futuro, trazido a <b>valor presente</b></div></div>
+      <div class="ce-cx ce-am"><b>🏆 Fica o maior dos dois</b>A empresa escolheria o melhor caminho.</div>
       <p><b>Atalho:</b> se um deles já passa do valor contábil, <b>não há perda</b>. Nem precisa calcular o outro.</p>
-      <p><b>No valor em uso, ficam de fora:</b></p>
-      <ul><li><b>empréstimos</b> e seus juros;</li><li>tributos sobre o <b>lucro</b>;</li><li>melhorias que <b>ainda não</b> foram feitas.</li></ul>
-      <p><b>Entra</b> o dinheiro da venda do bem no <b>fim</b> da vida útil.</p>` },
+      <h4>No valor em uso</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Entra</b>O dinheiro da venda do bem no <b>fim</b> da vida útil</div><div class="ce-vm"><b>Fica de fora</b><ul><li><b>Empréstimos</b> e seus juros</li><li>Tributos sobre o <b>lucro</b></li><li>Melhorias que <b>ainda não</b> foram feitas</li></ul></div></div>`,
+      av: ['Entre vender e usar, vale o <b>maior</b>. A banca troca por menor.', 'O valor em uso <b>não</b> considera tributos sobre o lucro nem empréstimos.', 'O valor justo entra já <b>sem</b> as despesas de venda.'] },
     { t: '✍️ Registrar a perda', ini: 'a perda vai direto para o resultado do período.', h: `
-      <p><b>Exemplo:</b> uma máquina.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dado</th><th>Valor</th></tr></thead><tbody>
-      <tr><td>Valor <b>contábil</b></td><td>50.000</td></tr>
-      <tr><td>Venda, já sem as despesas</td><td>38.000</td></tr>
-      <tr><td>Valor em uso</td><td>43.000</td></tr>
-      <tr><td><b>Recuperável</b>: o maior</td><td>43.000</td></tr>
-      <tr><td><b>Perda</b></td><td><b>7.000</b></td></tr></tbody></table></div>
-      <p><b>Lançamento:</b> débito em <b>despesa</b> com a perda; crédito em perda <b>acumulada</b>, que reduz o ativo.</p>
-      <p><b>Depois da perda,</b> a depreciação é <b>refeita</b> com o novo valor e o tempo que <b>resta</b>. Se faltam 5 anos e não há residual: 43.000 ÷ 5 = <b>8.600</b> por ano.</p>` },
+      <h4>Exemplo: uma máquina</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dado</th><th>Valor</th></tr></thead><tbody><tr><td>Valor <b>contábil</b></td><td>50.000</td></tr><tr><td>Venda, já sem as despesas</td><td>38.000</td></tr><tr><td>Valor em uso</td><td>43.000</td></tr><tr><td><b>Recuperável</b>: o maior</td><td>43.000</td></tr><tr><td><b>Perda</b></td><td><b>7.000</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Lançamento</b>Débito em <b>despesa</b> com a perda; crédito em perda <b>acumulada</b>, que reduz o ativo</div>
+      <p><b>Depois da perda,</b> a depreciação é <b>refeita</b>. Se faltam 5 anos e não há residual: 43.000 ÷ 5 = <b>8.600</b> por ano.</p>`,
+      av: ['Primeiro ache o recuperável (o <b>maior</b>) e só depois subtraia do contábil.', 'Depois da perda, use o <b>novo</b> valor e o tempo que <b>resta</b>.', 'A perda vai para o <b>resultado</b>, e não direto para uma reserva.'] },
     { t: '⏰ Quando testar', ini: 'todo ano a empresa procura sinais. Se achar algum, faz o teste.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sinal de fora</th><th>Sinal de dentro</th></tr></thead><tbody>
-      <tr><td>O preço do bem <b>despencou</b></td><td>O bem foi <b>danificado</b></td></tr>
-      <tr><td>Surgiu <b>tecnologia</b> melhor</td><td>Ficou <b>parado</b></td></tr>
-      <tr><td>Os <b>juros</b> do mercado subiram</td><td>Rende <b>menos</b> que o previsto</td></tr></tbody></table></div>
-      <p><b>Três casos exigem teste todo ano,</b> mesmo <b>sem</b> sinal:</p>
-      <ul><li>intangível com vida útil <b>indefinida</b>;</li><li>intangível que <b>ainda não</b> está pronto para uso;</li><li><b>ágio</b> por rentabilidade futura (<i>goodwill</i>).</li></ul>
-      <p><b>Por que os juros importam?</b> Juro maior <b>reduz</b> o valor presente do caixa futuro.</p>` },
+      <div class="ce-cp"><div><b>Sinais de fora</b><ul><li>O preço do bem <b>despencou</b></li><li>Surgiu <b>tecnologia</b> melhor</li><li>Os <b>juros</b> do mercado subiram</li></ul></div><div><b>Sinais de dentro</b><ul><li>O bem foi <b>danificado</b></li><li>Ficou <b>parado</b></li><li>Rende <b>menos</b> que o previsto</li></ul></div></div>
+      <div class="ce-cx ce-vm"><b>📆 Teste todo ano, mesmo sem sinal</b><ul><li>Intangível com vida útil <b>indefinida</b></li><li>Intangível que <b>ainda não</b> está pronto para uso</li><li><b>Ágio</b> por rentabilidade futura (<i>goodwill</i>)</li></ul></div>`,
+      av: ['Para a maioria dos bens, o cálculo só é feito <b>se houver sinal</b>.', 'Juro <b>maior</b> reduz o valor presente do caixa futuro. Por isso é sinal de perda.', 'Vida útil <b>indefinida</b> pede teste anual. Vida útil definida, só com sinal.'] },
     { t: '↩️ Voltar atrás e testar em grupo', ini: 'a perda pode ser revertida, mas com um limite.', h: `
-      <p><b>Limite da reversão:</b> o valor que o bem teria <b>se nunca tivesse havido perda</b>, já com a depreciação normal.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Pode reverter?</th></tr></thead><tbody>
-      <tr><td>Máquina, prédio, marca</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Ágio</b> (<i>goodwill</i>)</td><td><b>Nunca</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Pode reverter</b>Máquina, prédio, marca</div><div class="ce-vm"><b>Nunca reverte</b><b>Ágio</b> (<i>goodwill</i>)</div></div>
+      <div class="ce-cx ce-am"><b>Limite da reversão</b>O valor que o bem teria <b>se nunca tivesse havido perda</b>, já com a depreciação normal.</div>
       <p><b>Unidade geradora de caixa</b> é o <b>menor</b> grupo de ativos que gera entradas de caixa <b>sozinho</b>. Usa-se quando não dá para testar o bem isolado.</p>
-      <p><b>Dividir a perda do grupo:</b></p>
-      <ul><li><b>primeiro</b>, zera o <b>ágio</b>;</li><li><b>depois</b>, divide o resto pelos outros ativos, <b>em proporção</b> ao valor contábil.</li></ul>` }
+      <h4>Como dividir a perda do grupo</h4>
+      <div class="ce-pa"><div>Primeiro, zera o <b>ágio</b></div><div>Depois, divide o resto pelos outros ativos, <b>em proporção</b> ao valor contábil</div></div>`,
+      av: ['A perda do <b>ágio</b> nunca volta.', 'Na unidade geradora, é o <b>menor</b> grupo, e não o maior.', 'A reversão não leva o bem <b>acima</b> do que ele valeria sem a perda.'] }
   ],
   bizus: ['Contábil maior que recuperável: perda.', 'Vender ou usar: fica o maior.', 'Depois da perda, refaça a depreciação.', 'Ágio e vida indefinida: teste todo ano.', 'Ágio cai primeiro e nunca volta.'],
   jogos: [

@@ -4,39 +4,29 @@ const DG = 'https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2017/decreto/d92
 centralAdd({
   id: 'ap-governanca', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Decreto 9.203/2017, arts. 2º, 3º e 5º (conferido no Planalto) · doutrina de administração pública (resumo nosso)',
+  novo: 1,
   resumo: [
     { t: '🏛️ Governabilidade', ini: 'é ter apoio para governar. O governo pode ter bons planos, mas sem apoio da sociedade e do Legislativo eles não saem do papel.', h: `
-      <p>É a <b>capacidade política</b> de governar: as condições que dão <b>legitimidade</b> e apoio ao governo.</p>
-      <ul><li><b>Vem de:</b> cidadãos, partidos, Legislativo e grupos da sociedade.</li>
-      <li><b>Depende de:</b> relação entre os Poderes, sistema político e apoio às decisões.</li></ul>
-      <p><b>Crise de governabilidade:</b> falta apoio político, como quando o governo não consegue maioria para aprovar seus projetos.</p>` },
+      <div class="ce-cx ce-az"><b>O que é</b>A <b>capacidade política</b> de governar: as condições que dão <b>legitimidade</b> e apoio ao governo.</div>
+      <ul><li><b>Vem de:</b> cidadãos, partidos, Legislativo e grupos da sociedade.</li><li><b>Depende de:</b> relação entre os Poderes, sistema político e apoio às decisões.</li></ul>`,
+      av: ['<b>Crise de governabilidade</b> é falta de apoio político, como não conseguir maioria para aprovar projetos.', 'Falta de <b>técnica ou dinheiro</b> não é problema de governabilidade.', 'A palavra-chave é <b>legitimidade</b>.'] },
     { t: '⚙️ Governança', ini: 'é conseguir fazer. O governo tem apoio e plano; agora precisa de gente, dinheiro e gestão para entregar.', h: `
       <p>É a <b>capacidade de implementar</b> as políticas: a parte <b>financeira, gerencial e técnica</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Governabilidade</th><th>Governança</th></tr></thead><tbody>
-      <tr><td><b>Política</b></td><td><b>Instrumental</b></td></tr>
-      <tr><td>Legitimidade e apoio</td><td>Capacidade de executar</td></tr>
-      <tr><td>Poder <b>para</b> governar</td><td><b>Modo</b> de governar</td></tr></tbody></table></div>
-      <p>São ideias <b>diferentes, mas ligadas</b>. Governo com apoio e sem gestão tem governabilidade, mas falha na governança.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Governabilidade</b><b>Política</b>. Legitimidade e apoio. Poder <b>para</b> governar.</div><div class="ce-vd"><b>Governança</b><b>Instrumental</b>. Capacidade de executar. <b>Modo</b> de governar.</div></div>`,
+      av: ['São ideias <b>diferentes, mas ligadas</b>.', 'Governo com apoio e sem gestão <b>tem governabilidade</b>, mas falha na governança.', '<b>Executar</b> é governança. <b>Ter apoio</b> é governabilidade.'] },
     { t: '📣 Accountability', ini: 'quem cuida do que é dos outros precisa explicar o que fez. E, se fez errado, precisa responder por isso.', h: `
       <p>Reúne <b>transparência</b>, <b>prestação de contas</b> e <b>responsabilização</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quem controla</th></tr></thead><tbody>
-      <tr><td><b>Vertical</b></td><td>O <b>cidadão</b>, pelo voto, plebiscito e referendo</td></tr>
-      <tr><td><b>Horizontal</b></td><td>Um <b>órgão do Estado</b> sobre outro: tribunal de contas, Ministério Público, Poderes</td></tr>
-      <tr><td><b>Societal</b></td><td><b>Associações, movimentos e imprensa</b>, por denúncia e pressão</td></tr></tbody></table></div>
-      <p><b>Atenção:</b> a societal <b>não</b> depende de eleição e não aplica punição diretamente: ela pressiona e aciona quem pode punir.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Vertical</b>O <b>cidadão</b>, pelo voto, plebiscito e referendo</div><div class="ce-vd"><b>Horizontal</b>Um <b>órgão do Estado</b> sobre outro: tribunal de contas, Ministério Público, Poderes</div><div class="ce-am"><b>Societal</b><b>Associações, movimentos e imprensa</b>, por denúncia e pressão</div></div>`,
+      av: ['A societal <b>não</b> depende de eleição e não pune diretamente: ela pressiona e <b>aciona quem pode punir</b>.', '<b>Tribunal de contas</b> é horizontal.', '<b>Voto</b> é vertical.'] },
     { t: '📜 Governança no Decreto 9.203/2017', ini: 'o governo federal colocou a governança em um decreto. Ele diz o que ela é, quais são os princípios e com que ferramentas funciona.', h: `
-      <p><b>Mecanismos (art. 5º):</b> <b>liderança</b>, <b>estratégia</b> e <b>controle</b>.</p>
-      <p><b>Funções:</b> <b>avaliar</b>, <b>direcionar</b> e <b>monitorar</b> a gestão.</p>
-      <p><b>Princípios (art. 3º):</b></p>
-      <ul><li>capacidade de resposta;</li><li>integridade;</li><li>confiabilidade;</li><li>melhoria regulatória;</li><li>prestação de contas e responsabilidade;</li><li>transparência.</li></ul>
-      <p><b>Alcance:</b> administração pública <b>federal</b> direta, autárquica e fundacional.</p>
-      <p><b>Governança × gestão:</b> a governança <b>direciona</b>; a gestão <b>executa</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Mecanismos (art. 5º)</b><ul><li><b>Liderança</b></li><li><b>Estratégia</b></li><li><b>Controle</b></li></ul></div><div class="ce-vd"><b>Funções</b><ul><li><b>Avaliar</b></li><li><b>Direcionar</b></li><li><b>Monitorar</b></li></ul></div><div class="ce-am"><b>Princípios (art. 3º)</b><ul><li>Capacidade de resposta</li><li>Integridade</li><li>Confiabilidade</li><li>Melhoria regulatória</li><li>Prestação de contas e responsabilidade</li><li>Transparência</li></ul></div></div>
+      <p><b>Alcance:</b> administração pública <b>federal</b> direta, autárquica e fundacional.</p>`,
+      av: ['A governança <b>direciona</b>. A gestão <b>executa</b>.', '<b>Liderança, estratégia e controle</b> são mecanismos, e não princípios.', 'O decreto vale na esfera <b>federal</b>.'] },
     { t: '🤝 Agente, principal e redes', ini: 'você contrata alguém para cuidar da sua casa, mas não vê tudo o que ele faz. O cidadão vive isso com o gestor público.', h: `
-      <p><b>Problema de agência:</b> o <b>principal</b> (cidadão) delega poder ao <b>agente</b> (gestor). O agente sabe mais e pode agir por interesse próprio.</p>
-      <ul><li><b>Causa:</b> <b>assimetria de informação</b> e interesses diferentes.</li>
-      <li><b>Remédio:</b> transparência, controle e incentivos corretos.</li></ul>
-      <p><b>Governança em rede:</b> Estado, empresas e sociedade cooperam na política pública. A relação é de <b>interdependência</b>, e não só de hierarquia.</p>
-      <p><b>O Estado não some:</b> ele passa também a coordenar e articular.</p>` }
+      <div class="ce-fx"><div class="ce-az"><b>Principal (cidadão)</b><span><b>Delega</b> poder</span></div><div class="ce-am"><b>Agente (gestor)</b><span>Sabe mais e pode agir por <b>interesse próprio</b></span></div></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Causa</b><b>Assimetria de informação</b> e interesses diferentes</div><div class="ce-vd"><b>Remédio</b>Transparência, controle e incentivos corretos</div></div>
+      <div class="ce-cx ce-az"><b>Governança em rede</b>Estado, empresas e sociedade cooperam na política pública. A relação é de <b>interdependência</b>, e não só de hierarquia.</div>`,
+      av: ['O <b>principal</b> é o cidadão. O <b>agente</b> é o gestor.', 'Na rede, o Estado <b>não some</b>: ele passa também a coordenar e articular.', 'Quem tem <b>mais informação</b> é o agente.'] }
   ],
   bizus: ['GovernaBILIDADE: haBILIDADE política, apoio.', 'GovernANÇA: a máquina que avANÇA e entrega.', 'Vertical é voto. Horizontal é órgão com órgão.', 'Mecanismos: LEC – Liderança, Estratégia, Controle.', 'Principal é o dono; agente é quem cuida.'],
   jogos: [

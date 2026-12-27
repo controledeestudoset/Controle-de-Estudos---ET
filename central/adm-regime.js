@@ -4,51 +4,35 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
 centralAdd({
   id: 'adm-regime', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, art. 37, e Lei 9.784/1999, arts. 2º e 53, conferidos no Planalto; princípios implícitos e Súmula Vinculante 13 em resumo nosso, conferidos em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '⚖️ Os dois pilares do regime', ini: 'a Administração tem poderes que o particular não tem. Em troca, tem limites que o particular também não tem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Supremacia do interesse público</th><th>Indisponi&shy;bilidade do interesse público</th></tr></thead><tbody>
-      <tr><td><b>Dá</b></td><td><b>Poderes</b></td><td><b>Limites</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Desapropriar, multar</td><td>Fazer concurso e licitação</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Supremacia do interesse público</b>Dá <b>poderes</b>. Ex.: desapropriar, multar.</div><div class="ce-am"><b>Indisponibilidade do interesse público</b>Dá <b>limites</b>. Ex.: fazer concurso e licitação.</div></div>
       <p><b>Por que há limites?</b> O agente cuida de algo que <b>não é dele</b>. Por isso, não pode abrir mão do interesse público.</p>
-      <p><b>A supremacia não aparece em tudo:</b> quando o Estado atua como um particular, ela fica <b>em segundo plano</b>. Exemplo: o aluguel de um imóvel para uma repartição.</p>
-      <ul><li><b>Interesse primário:</b> o da <b>coletividade</b>.</li><li><b>Interesse secundário:</b> o do <b>caixa</b> do Estado. Só vale se respeitar o primário.</li></ul>
-      <p><b>Os princípios podem se chocar.</b> Não há um que vença sempre: pesa-se o <b>caso concreto</b>.</p>` },
+      <div class="ce-cp"><div><b>Interesse primário</b>O da <b>coletividade</b></div><div><b>Interesse secundário</b>O do <b>caixa</b> do Estado. Só vale se respeitar o primário.</div></div>`,
+      av: ['A supremacia <b>não aparece em tudo</b>: no aluguel de um imóvel para repartição, ela fica <b>em segundo plano</b>.', 'Interesse do <b>caixa</b> é o secundário, e não o primário.', 'Nenhum princípio vence sempre: pesa-se o <b>caso concreto</b>.'] },
     { t: '📜 Princípios expressos', ini: 'cinco princípios estão escritos na Constituição. As iniciais formam a palavra LIMPE.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Princípio</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Legalidade</b></td><td>Só faz o que a lei <b>permite</b></td></tr>
-      <tr><td><b>Impes&shy;soalidade</b></td><td>Sem favorecer nem perseguir; sem promoção pessoal</td></tr>
-      <tr><td><b>Moralidade</b></td><td>Agir com <b>honestidade</b> e boa-fé</td></tr>
-      <tr><td><b>Publicidade</b></td><td>Atos <b>abertos</b>, salvo sigilo previsto</td></tr>
-      <tr><td><b>Eficiência</b></td><td>Bom resultado com bom uso dos recursos</td></tr></tbody></table></div>
-      <p><b>Juridicidade:</b> é uma legalidade <b>mais ampla</b>. O agente segue a lei e também os <b>princípios</b>.</p>
-      <p><b>Impessoalidade, quatro lados:</b> finalidade pública, tratamento igual, proibição de promoção pessoal e o ato ser <b>do órgão</b>, e não do agente.</p>
-      <p><b>Nepotismo:</b> a proibição vem direto da Constituição e <b>não depende de lei</b>. Vai até o <b>3º grau</b>, e inclui a troca de favores entre autoridades (Súmula Vinculante 13).</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Princípio</th><th>Ideia</th></tr></thead><tbody><tr><td><b>Legalidade</b></td><td>Só faz o que a lei <b>permite</b></td></tr><tr><td><b>Impes&shy;soalidade</b></td><td>Sem favorecer nem perseguir; sem promoção pessoal</td></tr><tr><td><b>Moralidade</b></td><td>Agir com <b>honestidade</b> e boa-fé</td></tr><tr><td><b>Publicidade</b></td><td>Atos <b>abertos</b>, salvo sigilo previsto</td></tr><tr><td><b>Eficiência</b></td><td>Bom resultado com bom uso dos recursos</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Impessoalidade: quatro lados</b><ul><li>Finalidade pública</li><li>Tratamento igual</li><li>Proibição de promoção pessoal</li><li>O ato é <b>do órgão</b>, e não do agente</li></ul></div>
+      <p><b>Juridicidade:</b> é uma legalidade <b>mais ampla</b>. O agente segue a lei e também os <b>princípios</b>.</p>`,
+      av: ['<b>Nepotismo</b> não depende de lei: a proibição vem direto da Constituição (Súmula Vinculante 13).', 'Vai até o <b>3º grau</b> e inclui a <b>troca de favores</b> entre autoridades.', '<b>Promoção pessoal</b> fere a impessoalidade.'] },
     { t: '🧠 Razoabilidade, proporcionalidade e motivação', ini: 'a punição não pode ser maior do que a falta. E a decisão precisa ser explicada.', h: `
-      <p><b>Proporcionalidade, três testes:</b></p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Teste</th><th>Pergunta</th></tr></thead><tbody>
-      <tr><td><b>Adequação</b></td><td>O meio <b>serve</b> para o fim?</td></tr>
-      <tr><td><b>Necessidade</b></td><td>Há meio <b>menos pesado</b>?</td></tr>
-      <tr><td><b>Proporção em sentido estrito</b></td><td>O ganho <b>compensa</b> a perda?</td></tr></tbody></table></div>
-      <p><b>Onde estão?</b> Não aparecem no <b>caput do art. 37</b> da Constituição, mas estão <b>escritos</b> na Lei 9.784/1999.</p>
-      <p><b>O juiz pode usar</b> esses princípios para <b>anular</b> um ato discricionário desproporcional. Isso é controle de legalidade, e não troca de mérito.</p>
-      <p><b>Motivação:</b> dizer por escrito os <b>fatos</b> e o <b>direito</b> que levaram à decisão.</p>` },
+      <h4>Proporcionalidade: três testes</h4>
+      <div class="ce-fx"><div><b>Adequação</b><span>O meio <b>serve</b> para o fim?</span></div><div><b>Necessidade</b><span>Há meio <b>menos pesado</b>?</span></div><div><b>Proporção em sentido estrito</b><span>O ganho <b>compensa</b> a perda?</span></div></div>
+      <div class="ce-cx ce-az"><b>✍️ Motivação</b>Dizer por escrito os <b>fatos</b> e o <b>direito</b> que levaram à decisão.</div>`,
+      av: ['Não aparecem no <b>caput do art. 37</b>, mas estão <b>escritos</b> na Lei 9.784/1999.', 'O juiz <b>pode anular</b> ato discricionário desproporcional. É controle de legalidade, e não troca de mérito.', '<b>Meio menos pesado</b> é o teste da necessidade, e não o da adequação.'] },
     { t: '🔒 Segurança jurídica e confiança', ini: 'as regras não podem mudar para trás e pegar a pessoa de surpresa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lado</th><th>Protege</th></tr></thead><tbody>
-      <tr><td><b>Objetivo:</b> segurança jurídica</td><td>A <b>estabilidade</b> das relações</td></tr>
-      <tr><td><b>Subjetivo:</b> proteção à confiança</td><td>A <b>crença</b> da pessoa de que o ato era válido</td></tr></tbody></table></div>
-      <p><b>Nova interpretação da lei:</b> a Administração <b>pode mudar</b> de entendimento, mas <b>não pode aplicar</b> o novo a fatos passados.</p>
+      <div class="ce-cp"><div class="ce-az"><b>Lado objetivo: segurança jurídica</b>A <b>estabilidade</b> das relações</div><div class="ce-vd"><b>Lado subjetivo: proteção à confiança</b>A <b>crença</b> da pessoa de que o ato era válido</div></div>
       <p><b>Outros exemplos:</b> prazo para anular atos, prescrição e respeito ao direito adquirido.</p>
-      <p><b>Contraditório e ampla defesa:</b></p>
-      <ul><li><b>Contraditório:</b> saber e poder <b>responder</b>.</li><li><b>Ampla defesa:</b> usar todos os <b>meios de defesa</b>, como provas e recursos.</li></ul>` },
+      <div class="ce-cp"><div><b>Contraditório</b>Saber e poder <b>responder</b></div><div><b>Ampla defesa</b>Usar todos os <b>meios de defesa</b>, como provas e recursos</div></div>`,
+      av: ['A Administração <b>pode mudar</b> de entendimento, mas <b>não pode aplicar</b> o novo a fatos passados.', '<b>Confiança</b> é o lado <b>subjetivo</b>; estabilidade, o objetivo.', 'Usar <b>provas e recursos</b> é ampla defesa. Poder <b>responder</b> é contraditório.'] },
     { t: '🛠️ Autotutela, tutela e continuidade', ini: 'a Administração corrige os próprios erros. Ela não precisa pedir ao juiz.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Autotutela</th><th>Tutela</th></tr></thead><tbody>
-      <tr><td><b>Sobre</b></td><td>Os <b>próprios</b> atos</td><td>As <b>entidades</b> da administração indireta</td></tr>
-      <tr><td><b>Relação</b></td><td>Mesma pessoa</td><td>Vinculação, <b>sem hierarquia</b></td></tr></tbody></table></div>
-      <p><b>Autotutela:</b></p>
-      <ul><li>ato <b>ilegal:</b> deve <b>anular</b>;</li><li>ato legal, mas <b>inconveniente:</b> pode <b>revogar</b>.</li></ul>
-      <p>Se a anulação <b>atinge direitos de alguém</b>, é preciso ouvir essa pessoa antes.</p>
-      <p><b>Mais princípios:</b></p>
-      <ul><li><b>Continuidade:</b> o serviço público não deve parar.</li><li><b>Especialidade:</b> a entidade criada só atua no <b>fim definido</b> para ela.</li><li><b>Presunção de legitimidade:</b> o ato vale até prova em contrário.</li><li><b>Sindicabilidade:</b> todo ato pode ser <b>controlado</b>.</li></ul>` }
+      <div class="ce-cp"><div class="ce-az"><b>Autotutela</b>Sobre os <b>próprios</b> atos</div><div class="ce-am"><b>Tutela</b>Sobre as <b>entidades</b> da administração indireta. Há vinculação, <b>sem hierarquia</b>.</div></div>
+      <h4>A autotutela em ação</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Ato ilegal</b><b>Deve</b> anular</div><div class="ce-am"><b>Ato legal, mas inconveniente</b><b>Pode</b> revogar</div></div>
+      <h4>Mais princípios</h4>
+      <ul><li><b>Continuidade:</b> o serviço público não deve parar.</li><li><b>Especialidade:</b> a entidade criada só atua no <b>fim definido</b> para ela.</li><li><b>Presunção de legitimidade:</b> o ato vale até prova em contrário.</li><li><b>Sindicabilidade:</b> todo ato pode ser <b>controlado</b>.</li></ul>`,
+      av: ['A anulação <b>atinge direitos de alguém</b>? É preciso ouvir essa pessoa antes.', '<b>Ilegal</b> se anula. <b>Inconveniente</b> se revoga.', 'Ministério sobre autarquia é <b>tutela</b>, e não autotutela.'] }
   ],
   bizus: ['Supremacia dá poder; indisponibilidade dá limite.', 'LIMPE está escrito no art. 37.', 'Adequado, necessário e na medida.', 'Pode mudar de ideia, mas só para a frente.', 'Autotutela: meus atos. Tutela: as entidades.'],
   jogos: [

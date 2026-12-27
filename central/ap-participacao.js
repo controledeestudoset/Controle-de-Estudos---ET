@@ -4,46 +4,32 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'ap-participacao', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 12.527/2011, LC 101/2000, art. 48, Lei 13.460/2017 e CF/88, arts. 14, 37 e 74, conferidos no Planalto; governo aberto e orçamento participativo, doutrina consagrada',
+  novo: 1,
   resumo: [
     { t: '🔎 Transparência ativa e passiva', ini: 'ativa: o governo publica sem ninguém pedir. Passiva: o governo responde a quem pediu.', h: `
       <p>Na Lei de Acesso à Informação (<b>LAI</b>), a <b>publicidade é a regra</b> e o <b>sigilo é a exceção</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Ativa</th><th>Passiva</th></tr></thead><tbody>
-      <tr><td><b>Quem começa</b></td><td>O <b>órgão</b></td><td>O <b>cidadão</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Portal da transparência</td><td>Pedido de informação</td></tr></tbody></table></div>
-      <p><b>Mínimo a publicar:</b> estrutura e endereços, repasses, despesas, licitações e contratos, dados de programas e obras, perguntas frequentes.</p>
-      <p><b>Internet é obrigatória.</b> Exceção: Município de <b>até 10.000 habitantes</b>. Mesmo ele deve divulgar, em <b>tempo real</b>, a execução orçamentária e financeira.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Ativa</b><small>Portal da transparência</small>O <b>órgão</b> começa</div><div class="ce-az"><b>Passiva</b><small>Pedido de informação</small>O <b>cidadão</b> começa</div></div>
+      <div class="ce-cx ce-az"><b>Mínimo a publicar</b><ul><li>Estrutura e endereços</li><li>Repasses e despesas</li><li>Licitações e contratos</li><li>Dados de programas e obras</li><li>Perguntas frequentes</li></ul></div>`,
+      av: ['Internet é <b>obrigatória</b>, salvo para Município de <b>até 10.000 habitantes</b>.', 'Mesmo ele deve divulgar, em <b>tempo real</b>, a execução orçamentária e financeira.', 'Responder a <b>pedido</b> é transparência passiva.'] },
     { t: '📨 O pedido de informação', ini: 'qualquer pessoa pode pedir. Precisa dizer quem é e o que quer, mas não precisa dizer por quê.', h: `
-      <ol><li><b>Pedido:</b> identificação + informação desejada. <b>Sem motivo.</b></li>
-      <li><b>Resposta:</b> <b>imediata</b>, se possível. Senão, até <b>20 dias</b>, mais <b>10</b> com justificativa.</li>
-      <li><b>Negou?</b> Recurso em <b>10 dias</b>, à autoridade <b>superior</b>, que decide em <b>5 dias</b>.</li>
-      <li><b>Executivo federal:</b> depois, cabe recurso à <b>CGU</b> e, por fim, à <b>Comissão Mista de Reavaliação de Informações</b>.</li></ol>
-      <p><b>Custo:</b> a busca é <b>gratuita</b>. Só se cobra a <b>reprodução</b> de documentos, e quem não pode pagar é <b>isento</b>.</p>` },
+      <p><b>Pedido:</b> identificação + informação desejada. <b>Sem motivo.</b></p>
+      <div class="ce-fx"><div class="ce-vd"><b>Resposta</b><span><b>Imediata</b>, se possível. Senão, até <b>20 dias</b>, mais <b>10</b> com justificativa.</span></div><div class="ce-vm"><b>Negou? Recurso</b><span>Em <b>10 dias</b>, à autoridade <b>superior</b></span></div><div class="ce-am"><b>Decisão</b><span>Em <b>5 dias</b></span></div></div>
+      <p><b>Executivo federal:</b> depois, cabe recurso à <b>CGU</b> e, por fim, à <b>Comissão Mista de Reavaliação de Informações</b>.</p>`,
+      av: ['O órgão <b>não pode exigir o motivo</b> do pedido.', 'A busca é <b>gratuita</b>. Só se cobra a <b>reprodução</b>, e quem não pode pagar é <b>isento</b>.', 'Prazo de resposta: <b>20 + 10</b>. Recurso: 10. Decisão: 5.'] },
     { t: '🔒 Sigilo', ini: 'algumas informações podem ficar guardadas por um tempo, para proteger a sociedade ou o Estado. Depois, tudo se abre.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Grau</th><th>Prazo máximo</th></tr></thead><tbody>
-      <tr><td><b>Ultrassecreta</b></td><td><b>25</b> anos</td></tr><tr><td><b>Secreta</b></td><td><b>15</b> anos</td></tr>
-      <tr><td><b>Reservada</b></td><td><b>5</b> anos</td></tr></tbody></table></div>
-      <ul><li>O prazo conta da <b>produção</b> da informação.</li><li>Acabou o prazo? Torna-se <b>pública automaticamente</b>.</li>
-      <li>Usa-se o critério <b>menos restritivo</b> possível.</li></ul>
-      <p><b>Dados pessoais</b> de intimidade, vida privada, honra e imagem: acesso restrito por até <b>100 anos</b>, <b>sem depender</b> de classificação.</p>
-      <p><b>Nunca se nega:</b> informação necessária à defesa de <b>direitos fundamentais</b> ou sobre <b>violação de direitos humanos</b> por agentes públicos.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Ultrassecreta</b><b>25</b> anos</div><div class="ce-am"><b>Secreta</b><b>15</b> anos</div><div class="ce-az"><b>Reservada</b><b>5</b> anos</div></div>
+      <ul><li>O prazo conta da <b>produção</b> da informação.</li><li>Usa-se o critério <b>menos restritivo</b> possível.</li></ul>
+      <div class="ce-cx"><b>Dados pessoais</b>Intimidade, vida privada, honra e imagem: acesso restrito por até <b>100 anos</b>, <b>sem depender</b> de classificação.</div>`,
+      av: ['Acabou o prazo? Torna-se <b>pública automaticamente</b>.', 'Nunca se nega informação necessária à defesa de <b>direitos fundamentais</b> ou sobre <b>violação de direitos humanos</b> por agentes públicos.', 'O prazo não conta da <b>classificação</b>, e sim da produção.'] },
     { t: '🏛️ Governo aberto e gestão fiscal', ini: 'governo aberto não é só mostrar dados: é deixar a sociedade participar, cobrar e criar junto.', h: `
-      <p><b>Princípios do governo aberto:</b></p>
-      <ul><li><b>transparência</b>;</li><li><b>prestação de contas</b> e responsabilização (<i>accountability</i>);</li><li><b>participação</b> cidadã;</li><li><b>tecnologia e inovação</b>.</li></ul>
-      <p><b>Dados abertos:</b> formatos <b>não proprietários</b>, estruturados e <b>legíveis por máquina</b>.</p>
-      <p><b>Transparência na LRF (art. 48):</b></p>
-      <ul><li>divulgação dos planos, orçamentos, LDO, prestações de contas, <b>RREO</b> e <b>RGF</b>, com <b>versões simplificadas</b>;</li>
-      <li>incentivo à participação popular e <b>audiências públicas</b> na <b>elaboração e na discussão</b> dos planos, da LDO e dos orçamentos;</li>
-      <li>execução orçamentária em <b>tempo real</b>, na internet.</li></ul>` },
+      <h4>Princípios do governo aberto</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Transparência</b>Mostrar as informações</div><div class="ce-az"><b>Prestação de contas</b>E responsabilização (<i>accountability</i>)</div><div class="ce-az"><b>Participação</b>Do cidadão</div><div class="ce-az"><b>Tecnologia e inovação</b>A serviço dos outros três</div></div>
+      <div class="ce-cx ce-vd"><b>Transparência na LRF (art. 48)</b><ul><li>Divulgar planos, orçamentos, LDO, prestações de contas, <b>RREO</b> e <b>RGF</b>, com <b>versões simplificadas</b></li><li>Incentivar a participação popular e fazer <b>audiências públicas</b></li><li>Execução orçamentária em <b>tempo real</b>, na internet</li></ul></div>`,
+      av: ['<b>Dados abertos</b>: formatos <b>não proprietários</b>, estruturados e <b>legíveis por máquina</b>.', 'As audiências são na <b>elaboração e na discussão</b> dos planos, da LDO e dos orçamentos.', 'As versões <b>simplificadas</b> também são exigidas.'] },
     { t: '🙋 Formas de participação', ini: 'além de votar, o cidadão pode opinar, decidir prioridades e fiscalizar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Marca</th></tr></thead><tbody>
-      <tr><td><b>Conselho gestor</b></td><td>Governo e sociedade; pode <b>deliberar</b>, opinar e fiscalizar</td></tr>
-      <tr><td><b>Orçamento participativo</b></td><td>A população escolhe <b>prioridades</b> de investimento</td></tr>
-      <tr><td><b>Audiência pública</b></td><td>Debate aberto, em sessão</td></tr>
-      <tr><td><b>Consulta pública</b></td><td>Opiniões enviadas, em geral por escrito</td></tr>
-      <tr><td><b>Ouvidoria</b></td><td>Recebe manifestações; responde em <b>30 dias</b>, prorrogáveis <b>uma vez</b> por mais 30</td></tr></tbody></table></div>
-      <p><b>Orçamento participativo</b> <b>complementa</b> a democracia representativa. <b>Não</b> tira a função do Legislativo.</p>
-      <p><b>Conselho de usuários</b> (Lei 13.460/2017): é <b>consultivo</b>, e a participação <b>não é remunerada</b>.</p>
-      <p><b>Na Constituição:</b> plebiscito, referendo, iniciativa popular e denúncia ao <b>TCU</b> por qualquer cidadão.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Marca</th></tr></thead><tbody><tr><td><b>Conselho gestor</b></td><td>Governo e sociedade; pode <b>deliberar</b>, opinar e fiscalizar</td></tr><tr><td><b>Orçamento participativo</b></td><td>A população escolhe <b>prioridades</b> de investimento</td></tr><tr><td><b>Audiência pública</b></td><td>Debate aberto, em sessão</td></tr><tr><td><b>Consulta pública</b></td><td>Opiniões enviadas, em geral por escrito</td></tr><tr><td><b>Ouvidoria</b></td><td>Recebe manifestações; responde em <b>30 dias</b>, prorrogáveis <b>uma vez</b> por mais 30</td></tr></tbody></table></div>
+      <p><b>Na Constituição:</b> plebiscito, referendo, iniciativa popular e denúncia ao <b>TCU</b> por qualquer cidadão.</p>`,
+      av: ['Orçamento participativo <b>complementa</b> a democracia representativa. <b>Não</b> tira a função do Legislativo.', '<b>Conselho gestor</b> pode <b>deliberar</b>. <b>Conselho de usuários</b> (Lei 13.460/2017) é só <b>consultivo</b>, sem remuneração.', 'Audiência é <b>debate em sessão</b>. Consulta é <b>opinião enviada</b>.'] }
   ],
   bizus: ['Ativa: o órgão publica. Passiva: você pede.', 'Diga quem é e o que quer; nunca o porquê.', '25, 15 e 5: do mais grave ao mais leve.', 'Governo aberto: mostrar, ouvir, responder e inovar.', 'Orçamento participativo soma; não substitui.'],
   jogos: [

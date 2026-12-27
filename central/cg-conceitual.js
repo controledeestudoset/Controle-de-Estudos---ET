@@ -2,56 +2,33 @@
 centralAdd({
   id: 'cg-conceitual', revisado: '2026-12-27',
   fontes: 'CPC 00 (R2), em resumo nosso, conferido em material de estudo; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🧭 Para que serve', ini: 'a estrutura conceitual é a base das normas contábeis. Ela diz para que serve a informação.', h: `
-      <p><b>Objetivo dos relatórios:</b> ajudar quem decide <b>colocar dinheiro</b> na empresa.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Usuário principal</th><th>Não é principal</th></tr></thead><tbody>
-      <tr><td><b>Investidores</b></td><td>A <b>admi&shy;nistração</b></td></tr>
-      <tr><td><b>Credores</b> por empréstimos</td><td>Órgãos <b>regu&shy;ladores</b></td></tr>
-      <tr><td><b>Outros credores</b></td><td>O <b>público</b> em geral</td></tr></tbody></table></div>
-      <p><b>Os principais</b> podem já ter dinheiro na empresa ou ainda estar <b>pensando</b> em colocar.</p>
-      <p><b>A estrutura não é uma norma.</b> Se houver conflito, vale o <b>pronunciamento</b> específico.</p>
-      <p><b>Continuidade:</b> supõe-se que a empresa vai <b>continuar funcionando</b>. Se ela for fechar, a base muda.</p>` },
+      <div class="ce-cx ce-az"><b>🎯 Objetivo dos relatórios</b>Ajudar quem decide <b>colocar dinheiro</b> na empresa.</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Usuários principais</b><small>já investem ou estão pensando em investir</small><ul><li><b>Investidores</b></li><li><b>Credores</b> por empréstimos</li><li><b>Outros credores</b></li></ul></div><div><b>Não são principais</b><ul><li><b>Administração</b></li><li>Órgãos <b>reguladores</b></li><li><b>Público</b> em geral</li></ul></div></div>
+      <div class="ce-cp"><div class="ce-am"><b>Não é uma norma</b>Se houver conflito, vale o <b>pronunciamento</b> específico.</div><div class="ce-am"><b>Continuidade</b>Supõe-se que a empresa vai <b>continuar funcionando</b>. Se for fechar, a base muda.</div></div>`,
+      av: ['A <b>administração</b> usa os relatórios, mas não é usuário principal.', 'No conflito, a estrutura conceitual <b>perde</b> para o pronunciamento.', 'O investidor <b>em potencial</b> também é usuário principal.'] },
     { t: '⭐ As duas qualidades fundamentais', ini: 'sem estas duas, a informação não é útil.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Relevância</th><th>Repre&shy;sentação fidedigna</th></tr></thead><tbody>
-      <tr><td>Pode <b>mudar a decisão</b></td><td>Mostra o que <b>realmente</b> aconteceu</td></tr>
-      <tr><td>Valor <b>preditivo</b>: ajuda a prever</td><td><b>Completa</b></td></tr>
-      <tr><td>Valor <b>confir&shy;matório</b>: confirma ou corrige</td><td><b>Neutra</b></td></tr>
-      <tr><td><b>Mate&shy;rialidade</b>: o que falta faria diferença</td><td><b>Livre de erros</b></td></tr></tbody></table></div>
-      <p><b>Livre de erros não quer dizer exata.</b> Uma <b>estimativa</b> pode ser fidedigna.</p>
-      <p><b>Essência antes da forma:</b> vale o que o negócio <b>é</b>, e não só o que está no papel.</p>
-      <p><b>Prudência</b> é ter <b>cautela</b> na dúvida. Ela apoia a neutralidade e <b>não</b> autoriza diminuir o ativo de propósito.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Relevância</b><ul><li>Pode <b>mudar a decisão</b></li><li>Valor <b>preditivo</b>: ajuda a prever</li><li>Valor <b>confirmatório</b>: confirma ou corrige</li><li><b>Materialidade</b>: o que falta faria diferença</li></ul></div><div class="ce-vd"><b>Representação fidedigna</b><ul><li>Mostra o que <b>realmente</b> aconteceu</li><li><b>Completa</b></li><li><b>Neutra</b></li><li><b>Livre de erros</b></li></ul></div></div>
+      <div class="ce-cp"><div class="ce-am"><b>Essência antes da forma</b>Vale o que o negócio <b>é</b>, e não só o que está no papel.</div><div class="ce-am"><b>Prudência</b>É <b>cautela</b> na dúvida. Apoia a neutralidade.</div></div>`,
+      av: ['<b>Livre de erros</b> não quer dizer exata. Uma <b>estimativa</b> pode ser fidedigna.', 'Prudência <b>não</b> autoriza diminuir o ativo de propósito.', 'Materialidade faz parte da <b>relevância</b>, e não da representação fidedigna.'] },
     { t: '✨ As quatro de melhoria', ini: 'estas deixam melhor uma informação que já é relevante e fidedigna.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Qualidade</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Compa&shy;rabilidade</b></td><td>Ver o que é <b>igual</b> e o que é diferente</td></tr>
-      <tr><td><b>Capacidade de verificação</b></td><td>Pessoas diferentes chegam a um <b>consenso</b></td></tr>
-      <tr><td><b>Tempes&shy;tividade</b></td><td>Chega <b>a tempo</b> da decisão</td></tr>
-      <tr><td><b>Compreen&shy;sibilidade</b></td><td>É <b>clara</b></td></tr></tbody></table></div>
-      <p><b>Elas não salvam informação ruim.</b> Se faltar relevância ou fidelidade, a informação continua inútil.</p>
-      <p><b>Consistência não é comparabilidade.</b> Consistência é usar o <b>mesmo método</b>. Ela é o meio; a comparabilidade é a <b>meta</b>.</p>
-      <p><b>Assunto difícil não pode ser omitido.</b> Clareza não é esconder.</p>
-      <p><b>Limite de tudo:</b> o <b>custo</b>. O benefício da informação deve compensar.</p>` },
+      <div class="ce-cp"><div><b>Comparabilidade</b>Ver o que é <b>igual</b> e o que é diferente.</div><div><b>Capacidade de verificação</b>Pessoas diferentes chegam a um <b>consenso</b>.</div><div><b>Tempestividade</b>Chega <b>a tempo</b> da decisão.</div><div><b>Compreensibilidade</b>É <b>clara</b>.</div></div>
+      <div class="ce-cx ce-am"><b>💰 Limite de tudo: o custo</b>O benefício da informação deve compensar.</div>`,
+      av: ['As de melhoria <b>não salvam</b> informação ruim. Sem relevância ou fidelidade, ela continua inútil.', '<b>Consistência</b> é usar o mesmo método: é o meio. <b>Comparabilidade</b> é a meta.', 'Assunto difícil <b>não</b> pode ser omitido em nome da clareza.'] },
     { t: '🧱 Ativo, passivo, receita e despesa', ini: 'cinco elementos formam as demonstrações.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Elemento</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>Ativo</b></td><td>Recurso econômico <b>presente</b>, <b>controlado</b>, vindo de evento <b>passado</b></td></tr>
-      <tr><td><b>Passivo</b></td><td><b>Obrigação</b> presente de transferir recurso, vinda de evento <b>passado</b></td></tr>
-      <tr><td><b>Patrimônio líquido</b></td><td>O que <b>sobra</b>: ativo menos passivo</td></tr>
-      <tr><td><b>Receita</b></td><td><b>Aumenta</b> o PL, sem ser aporte dos sócios</td></tr>
-      <tr><td><b>Despesa</b></td><td><b>Reduz</b> o PL, sem ser distri&shy;buição aos sócios</td></tr></tbody></table></div>
-      <p><b>Controlar não é ser dono.</b> O que importa é poder <b>usar</b> o recurso e ficar com os benefícios.</p>
-      <p><b>Recurso econômico</b> é um <b>direito</b> com <b>potencial</b> de gerar benefício. Não precisa ser certo nem provável.</p>
-      <p><b>Planejar não cria passivo.</b> Decidir comprar algo no ano que vem ainda não é obrigação.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Ativo</b>Recurso econômico <b>presente</b>, <b>controlado</b>, vindo de evento <b>passado</b></div><div class="ce-vm"><b>Passivo</b><b>Obrigação</b> presente de transferir recurso, vinda de evento <b>passado</b></div><div><b>Patrimônio líquido</b>O que <b>sobra</b>: ativo menos passivo</div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Receita</b><b>Aumenta</b> o PL, sem ser aporte dos sócios</div><div class="ce-vm"><b>Despesa</b><b>Reduz</b> o PL, sem ser distribuição aos sócios</div></div>
+      <p><b>Recurso econômico</b> é um <b>direito</b> com <b>potencial</b> de gerar benefício.</p>`,
+      av: ['<b>Controlar não é ser dono.</b> Importa poder <b>usar</b> o recurso e ficar com os benefícios.', 'O benefício não precisa ser certo <b>nem provável</b>. Basta o potencial.', '<b>Planejar</b> uma compra não cria passivo: ainda não há obrigação.'] },
     { t: '📏 Reconhecer e medir', ini: 'reconhecer é colocar no balanço ou no resultado. Medir é dizer por quanto.', h: `
-      <p><b>Para reconhecer,</b> o item precisa:</p>
-      <ul><li>ter a <b>definição</b> de um dos elementos;</li><li>gerar informação <b>relevante</b>;</li><li>poder ser mostrado com <b>fidelidade</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Medida</th><th>Pergunta</th></tr></thead><tbody>
-      <tr><td><b>Custo histórico</b></td><td>Quanto <b>custou</b>?</td></tr>
-      <tr><td><b>Valor justo</b></td><td>Por quanto se <b>venderia</b> no mercado?</td></tr>
-      <tr><td><b>Valor em uso</b></td><td>Quanto vale <b>usar</b> até o fim?</td></tr>
-      <tr><td><b>Custo corrente</b></td><td>Quanto custaria <b>hoje</b>?</td></tr></tbody></table></div>
-      <p><b>As três últimas</b> são formas de <b>valor atual</b>.</p>
-      <p><b>Para o passivo,</b> em vez de valor em uso, fala-se em <b>valor de cumprimento</b>.</p>
-      <p><b>Desreconhecer</b> é tirar do balanço. No ativo, ocorre em geral quando se perde o <b>controle</b>.</p>` }
+      <h4>Para reconhecer um item</h4>
+      <div class="ce-pa"><div>Ele tem a <b>definição</b> de um dos elementos?</div><div>Gera informação <b>relevante</b>?</div><div>Pode ser mostrado com <b>fidelidade</b>?</div></div>
+      <h4>As medidas</h4>
+      <div class="ce-cp"><div><b>Custo histórico</b>Quanto <b>custou</b>?</div><div class="ce-az"><b>Valor justo</b><small>valor atual</small>Por quanto se <b>venderia</b> no mercado?</div><div class="ce-az"><b>Valor em uso</b><small>valor atual</small>Quanto vale <b>usar</b> até o fim?</div><div class="ce-az"><b>Custo corrente</b><small>valor atual</small>Quanto custaria <b>hoje</b>?</div></div>
+      <p><b>Desreconhecer</b> é tirar do balanço. No ativo, ocorre em geral quando se perde o <b>controle</b>.</p>`,
+      av: ['<b>Custo corrente</b> é valor atual, apesar da palavra “custo”.', 'Para o <b>passivo</b>, fala-se em <b>valor de cumprimento</b>, e não em valor em uso.', 'Atender à definição não basta: a informação também deve ser <b>relevante</b> e <b>fiel</b>.'] }
   ],
   bizus: ['Usuário principal é quem põe dinheiro.', 'Fundamentais: Relevância e Representação, os dois R.', 'Melhoria: compara, verifica, chega a tempo, entende.', 'Ativo se controla; não precisa ser dono.', 'Valor atual: justo, em uso, corrente.'],
   jogos: [

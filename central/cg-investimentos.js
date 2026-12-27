@@ -4,50 +4,35 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-investimentos', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 183, 243 e 248, conferidos no Planalto; CPC 18 (NBC TG 18), em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🧭 Que tipo de investimento é?', ini: 'tudo depende da força que a investidora tem sobre a investida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Investida</th><th>Força da investidora</th></tr></thead><tbody>
-      <tr><td><b>Contro&shy;lada</b></td><td><b>Manda</b>: decide e elege a maioria dos administradores</td></tr>
-      <tr><td><b>Coligada</b></td><td><b>Influência significativa</b>: participa das decisões, mas não manda</td></tr>
-      <tr><td><b>Outra</b></td><td><b>Pouca ou nenhuma</b></td></tr></tbody></table></div>
-      <p><b>20% dos votos ou mais:</b> a influência é <b>presumida</b>.</p>
-      <p><b>Menos de 20%?</b> Pode haver influência, mas é preciso <b>mostrar</b>. Sinais:</p>
-      <ul><li>lugar no <b>conselho</b> ou na diretoria;</li><li>participação nas <b>políticas</b>;</li><li><b>negócios</b> importantes entre as duas;</li><li>troca de <b>diretores</b>;</li><li>fornecimento de <b>técnica</b> essencial.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Controlada</b>A investidora <b>manda</b>: decide e elege a maioria dos administradores</div><div class="ce-am"><b>Coligada</b>Há <b>influência significativa</b>: participa das decisões, mas não manda</div><div><b>Outra</b>Influência <b>pouca ou nenhuma</b></div></div>
+      <div class="ce-cx ce-am"><b>20% dos votos ou mais</b>A influência é <b>presumida</b>. Com menos de 20%, é preciso <b>mostrar</b>.</div>
+      <h4>Sinais de influência</h4>
+      <ul><li>Lugar no <b>conselho</b> ou na diretoria.</li><li>Participação nas <b>políticas</b>.</li><li><b>Negócios</b> importantes entre as duas.</li><li>Troca de <b>diretores</b>.</li><li>Fornecimento de <b>técnica</b> essencial.</li></ul>`,
+      av: ['Com <b>menos de 20%</b> também pode ser coligada, se a influência for mostrada.', 'Coligada <b>participa</b>, mas não manda. Quem manda tem controlada.', 'Conte os <b>votos</b>, e não apenas o capital.'] },
     { t: '📈 Como funciona a equivalência', ini: 'o investimento sobe e desce junto com o patrimônio líquido da investida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Na investida</th><th>Na inves&shy;tidora</th></tr></thead><tbody>
-      <tr><td><b>Lucro</b></td><td>Investimento <b>sobe</b>; ganho no <b>resultado</b></td></tr>
-      <tr><td><b>Prejuízo</b></td><td>Investimento <b>desce</b>; perda no <b>resultado</b></td></tr>
-      <tr><td><b>Dividendo</b></td><td>Investimento <b>desce</b>; <b>não</b> é receita</td></tr>
-      <tr><td><b>Outros resultados abrangentes</b></td><td>Vão para o <b>patrimônio líquido</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> participação de 40%, comprada por 80.000. A investida lucrou 50.000 e distribuiu 10.000.</p>
-      <ul><li>Ganho: 40% de 50.000 = <b>20.000</b>.</li><li>Dividendo: 40% de 10.000 = <b>4.000</b>.</li><li>Investimento: 80.000 + 20.000 − 4.000 = <b>96.000</b>.</li></ul>
-      <p><b>Por que o dividendo não é receita?</b> O lucro já foi contado antes.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Na investida</th><th>Na inves&shy;tidora</th></tr></thead><tbody><tr><td><b>Lucro</b></td><td>Investimento <b>sobe</b>; ganho no <b>resultado</b></td></tr><tr><td><b>Prejuízo</b></td><td>Investimento <b>desce</b>; perda no <b>resultado</b></td></tr><tr><td><b>Dividendo</b></td><td>Investimento <b>desce</b>; <b>não</b> é receita</td></tr><tr><td><b>Outros resultados abrangentes</b></td><td>Vão para o <b>patrimônio líquido</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: 40% comprados por 80.000; a investida lucrou 50.000 e distribuiu 10.000</b><ul><li>Ganho: 40% de 50.000 = <b>20.000</b></li><li>Dividendo: 40% de 10.000 = <b>4.000</b></li><li>Investimento: 80.000 + 20.000 − 4.000 = <b>96.000</b></li></ul></div>`,
+      av: ['Na equivalência, <b>dividendo não é receita</b>: reduz o investimento. O lucro já foi contado antes.', 'Aplique o percentual sobre o <b>lucro</b> da investida, e não sobre o dividendo.', 'Outros resultados abrangentes da investida vão para o <b>PL</b>, e não para o resultado.'] },
     { t: '🏷️ Paguei mais do que valia no papel', ini: 'separe o preço em três partes.', h: `
-      <p><b>Exemplo:</b> 30% de uma empresa por 200.000. O patrimônio líquido vale 400.000 no papel e 500.000 a <b>valor justo</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Parte</th><th>Conta</th><th>Valor</th></tr></thead><tbody>
-      <tr><td><b>Patri&shy;monial</b></td><td>30% de 400.000</td><td>120.000</td></tr>
-      <tr><td><b>Mais-valia</b></td><td>30% de 100.000</td><td>30.000</td></tr>
-      <tr><td><b>Ágio</b></td><td>O que sobra</td><td>50.000</td></tr></tbody></table></div>
-      <p><b>Mais-valia:</b> os bens valem mais do que está no papel. Ela é baixada quando esses bens são <b>usados ou vendidos</b>.</p>
-      <p><b>Ágio</b> (<i>goodwill</i>): pago pela esperança de <b>lucro futuro</b>. Não é amortizado.</p>
-      <p><b>Pagou menos que o valor justo?</b> É compra <b>vantajosa</b>: o ganho vai para o <b>resultado</b>.</p>` },
+      <h4>Exemplo: 30% por 200.000. O PL vale 400.000 no papel e 500.000 a valor justo</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Parte</th><th>Conta</th><th>Valor</th></tr></thead><tbody><tr><td><b>Patri&shy;monial</b></td><td>30% de 400.000</td><td>120.000</td></tr><tr><td><b>Mais-valia</b></td><td>30% de 100.000</td><td>30.000</td></tr><tr><td><b>Ágio</b></td><td>O que sobra</td><td>50.000</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-am"><b>Mais-valia</b>Os bens valem mais do que está no papel. É baixada quando eles são <b>usados ou vendidos</b>.</div><div class="ce-vd"><b>Ágio (goodwill)</b>Pago pela esperança de <b>lucro futuro</b>. <b>Não</b> é amortizado.</div></div>`,
+      av: ['Mais-valia e ágio são <b>coisas diferentes</b>. Só o que sobra é ágio.', 'Pagou <b>menos</b> que o valor justo? É compra <b>vantajosa</b>: o ganho vai para o <b>resultado</b>.', 'A mais-valia é a diferença entre o valor <b>justo</b> e o do papel, no seu percentual.'] },
     { t: '✋ Dois cuidados na conta', ini: 'nem todo lucro da investida entra, e a perda tem limite.', h: `
-      <p><b>1. Lucro não realizado.</b> A investida vendeu para a investidora, e a mercadoria <b>ainda está no estoque</b>. Tire esse lucro antes de aplicar o percentual.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Valor</th></tr></thead><tbody>
-      <tr><td>Lucro da investida</td><td>60.000</td></tr>
-      <tr><td>− Lucro ainda no estoque</td><td>− 20.000</td></tr>
-      <tr><td>= Base</td><td>40.000</td></tr>
-      <tr><td><b>25%</b> de parti&shy;cipação</td><td><b>10.000</b></td></tr></tbody></table></div>
-      <p><b>2. Perda maior que o investimento.</b> Na coligada, a conta para no <b>zero</b>. Só continua se a investidora tiver <b>obrigação</b> de cobrir.</p>
-      <p><b>Data do balanço:</b> pela lei, pode ser a mesma ou até <b>60 dias</b> antes.</p>` },
+      <h4>1. Lucro não realizado</h4>
+      <p>A investida vendeu para a investidora, e a mercadoria <b>ainda está no estoque</b>. Tire esse lucro <b>antes</b> de aplicar o percentual.</p>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Valor</th></tr></thead><tbody><tr><td>Lucro da investida</td><td>60.000</td></tr><tr><td>− Lucro ainda no estoque</td><td>− 20.000</td></tr><tr><td>= Base</td><td>40.000</td></tr><tr><td><b>25%</b> de parti&shy;cipação</td><td><b>10.000</b></td></tr></tbody></table></div>
+      <h4>2. Perda maior que o investimento</h4>
+      <p>Na coligada, a conta para no <b>zero</b>. Só continua se a investidora tiver <b>obrigação</b> de cobrir.</p>`,
+      av: ['Tire o lucro do estoque <b>antes</b> do percentual, e não depois.', 'O investimento em coligada não fica <b>negativo</b>, em regra.', 'Pela lei, o balanço da investida pode ser de até <b>60 dias</b> antes.'] },
     { t: '🔀 Qual método usar', ini: 'o mesmo dividendo pode ser receita ou não. Depende do método.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Método</th><th>Quando</th><th>Dividendo</th></tr></thead><tbody>
-      <tr><td><b>Equiva&shy;lência</b></td><td><b>Coligada</b>, contro&shy;lada e controle <b>conjunto</b></td><td><b>Reduz</b> o investi&shy;mento</td></tr>
-      <tr><td><b>Valor justo</b></td><td>Sem influência</td><td><b>Receita</b></td></tr>
-      <tr><td><b>Custo</b></td><td>Demais casos da <b>lei</b></td><td><b>Receita</b></td></tr></tbody></table></div>
-      <p><b>A lei inclui também</b> as empresas do <b>mesmo grupo</b> ou sob <b>controle comum</b>.</p>
-      <p><b>Vendeu parte e perdeu a influência?</b> A equivalência <b>para</b>. O que sobrou passa a <b>valor justo</b>.</p>
-      <p><b>Ações para vender logo:</b> não são investimento permanente. Ficam nos <b>instrumentos financeiros</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Método</th><th>Quando</th><th>Dividendo</th></tr></thead><tbody><tr><td><b>Equiva&shy;lência</b></td><td><b>Coligada</b>, contro&shy;lada e controle <b>conjunto</b></td><td><b>Reduz</b> o investi&shy;mento</td></tr><tr><td><b>Valor justo</b></td><td>Sem influência</td><td><b>Receita</b></td></tr><tr><td><b>Custo</b></td><td>Demais casos da <b>lei</b></td><td><b>Receita</b></td></tr></tbody></table></div>
+      <p><b>A lei inclui também</b> na equivalência as empresas do <b>mesmo grupo</b> ou sob <b>controle comum</b>.</p>
+      <div class="ce-cp"><div class="ce-vm"><b>Perdeu a influência</b>A equivalência <b>para</b>. O que sobrou passa a <b>valor justo</b>.</div><div><b>Ações para vender logo</b>Não são investimento permanente. Ficam nos <b>instrumentos financeiros</b>.</div></div>`,
+      av: ['O dividendo só é <b>receita</b> no valor justo e no custo.', 'Controle <b>conjunto</b> também usa equivalência.', 'Ações compradas para <b>vender logo</b> não vão para Investimentos.'] }
   ],
   bizus: ['20% dos votos: influência presumida.', 'Lucro sobe, dividendo desce.', 'Papel, valor justo, preço: a cada degrau, um nome.', 'Coligada no prejuízo: a conta para no zero.', 'Na equivalência, dividendo não é receita.'],
   jogos: [

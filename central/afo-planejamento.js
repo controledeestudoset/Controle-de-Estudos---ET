@@ -4,53 +4,30 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'afo-planejamento', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, arts. 165 a 167 · ADCT, art. 35, § 2º · LRF, arts. 4º e 5º',
+  novo: 1,
   resumo: [
     { t: '🧭 Três leis, um caminho', ini: 'o PPA é o plano de quatro anos. A LDO escolhe as prioridades do próximo ano. A LOA separa o dinheiro. Uma precisa combinar com a outra.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lei</th><th>Papel</th><th>Palavras-chave</th></tr></thead><tbody>
-      <tr><td><b>PPA</b></td><td>Planeja</td><td><b>D</b>iretrizes, <b>O</b>bjetivos e <b>M</b>etas (DOM)</td></tr>
-      <tr><td><b>LDO</b></td><td>Liga o plano ao orçamento</td><td><b>M</b>etas e <b>P</b>rioridades (MP)</td></tr>
-      <tr><td><b>LOA</b></td><td>Executa</td><td><b>Receita</b> prevista e <b>despesa</b> fixada</td></tr></tbody></table></div>
-      <ul><li>São <b>leis ordinárias</b>, de iniciativa do <b>Poder Executivo</b>.</li>
-      <li>Os planos <b>nacionais, regionais e setoriais</b> seguem o <b>PPA</b>.</li>
-      <li>Normas gerais de prazo, vigência e organização cabem à <b>lei complementar</b>.</li></ul>` },
+      <div class="ce-fx"><div class="ce-az"><b>PPA</b><span><b>Planeja</b>: diretrizes, objetivos e metas</span><small>DOM</small></div><div class="ce-am"><b>LDO</b><span><b>Liga</b> o plano ao orçamento: metas e prioridades</span><small>MP</small></div><div class="ce-vd"><b>LOA</b><span><b>Executa</b>: receita prevista e despesa fixada</span></div></div>
+      <ul><li>São <b>leis ordinárias</b>, de iniciativa do <b>Poder Executivo</b>.</li><li>Os planos <b>nacionais, regionais e setoriais</b> seguem o <b>PPA</b>.</li></ul>`,
+      av: ['<b>Metas</b> aparece no PPA e na LDO. <b>Prioridades</b>, só na LDO. <b>Diretrizes e objetivos</b>, no PPA.', 'As três são leis <b>ordinárias</b>. À lei <b>complementar</b> cabem as normas gerais de prazo, vigência e organização.', 'Na LOA, a receita é <b>prevista</b> e a despesa é <b>fixada</b>.'] },
     { t: '🗺️ PPA: o plano de quatro anos', ini: 'mostra o que o governo quer construir e manter nos próximos anos, região por região.', h: `
-      <p>Estabelece, de forma <b>regionalizada</b>, as <b>diretrizes, objetivos e metas</b> para:</p>
-      <ul><li>as despesas de <b>capital</b> e <b>outras delas decorrentes</b>;</li>
-      <li>os programas de <b>duração continuada</b>.</li></ul>
-      <p><b>“Outras delas decorrentes”:</b> construir a escola é despesa de capital. Pagar luz e professores depois é a despesa <b>decorrente</b>.</p>
-      <p><b>Vigência:</b> do <b>2º ano</b> do mandato até o fim do <b>1º ano do mandato seguinte</b>. Não coincide com o mandato, e isso evita a descontinuidade.</p>
-      <p><b>Investimento que passa de um exercício</b> só começa com inclusão no PPA, ou com <b>lei que autorize</b> a inclusão. Senão, há <b>crime de responsabilidade</b>.</p>` },
+      <p>Traz, de forma <b>regionalizada</b>, as <b>diretrizes, objetivos e metas</b> para:</p>
+      <div class="ce-cp"><div class="ce-az"><b>Despesas de capital e outras delas decorrentes</b>Construir a escola é capital. Pagar luz e professores depois é a <b>decorrente</b>.</div><div class="ce-vd"><b>Programas de duração continuada</b>Os que seguem ao longo dos anos</div></div>
+      <div class="ce-cx ce-am"><b>Vigência</b>Do <b>2º ano</b> do mandato até o fim do <b>1º ano do mandato seguinte</b>. Isso evita a descontinuidade.</div>`,
+      av: ['A vigência <b>não coincide</b> com o mandato.', 'Investimento que passa de um exercício exige inclusão no PPA <b>ou lei que autorize</b> a inclusão.', 'Sem isso, há <b>crime de responsabilidade</b>.'] },
     { t: '🎯 LDO: as regras do próximo ano', ini: 'sai antes do orçamento e diz como ele deve ser feito, o que é prioridade e qual a meta das contas.', h: `
-      <p><b>Na Constituição</b>, a LDO:</p>
-      <ul><li>traz as <b>metas e prioridades</b>;</li>
-      <li>fixa as diretrizes de <b>política fiscal</b>, em linha com a trajetória sustentável da <b>dívida</b>;</li>
-      <li><b>orienta</b> a elaboração da LOA;</li>
-      <li>dispõe sobre <b>alterações na legislação tributária</b>;</li>
-      <li>fixa a política das <b>agências de fomento</b>.</li></ul>
-      <p><b>Na LRF</b>, ela ganhou dois anexos:</p>
-      <ul><li><b>Metas Fiscais:</b> receitas, despesas, resultados <b>nominal</b> e <b>primário</b> e dívida, para o exercício e os <b>dois seguintes</b>. Na <b>União</b>, para os <b>três</b> seguintes, desde a LC 200/2023.</li>
-      <li><b>Riscos Fiscais:</b> <b>passivos contingentes</b> e outros riscos, com as providências.</li></ul>
-      <p><b>Cuidado:</b> a LDO <b>dispõe</b> sobre mudanças tributárias, mas <b>não cria</b> nem aumenta tributo.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Na Constituição</b><ul><li><b>Metas e prioridades</b></li><li>Diretrizes de <b>política fiscal</b>, em linha com a dívida</li><li><b>Orienta</b> a elaboração da LOA</li><li><b>Alterações</b> na legislação tributária</li><li>Política das <b>agências de fomento</b></li></ul></div><div class="ce-am"><b>Na LRF: dois anexos</b><ul><li><b>Metas Fiscais</b>: receitas, despesas, resultados <b>nominal</b> e <b>primário</b> e dívida</li><li><b>Riscos Fiscais</b>: <b>passivos contingentes</b> e outros riscos, com as providências</li></ul></div></div>
+      <p><b>Período das metas fiscais:</b> o exercício e os <b>dois seguintes</b>. Na <b>União</b>, os <b>três</b> seguintes, desde a LC 200/2023.</p>`,
+      av: ['A LDO <b>dispõe</b> sobre mudanças tributárias, mas <b>não cria</b> nem aumenta tributo.', '<b>Passivo contingente</b> fica no anexo de <b>Riscos</b>, e não no de Metas.', 'Três exercícios seguintes, só na <b>União</b>.'] },
     { t: '💵 LOA: o orçamento do ano', ini: 'diz quanto se espera arrecadar e quanto se pode gastar. É uma lei só, dividida em três orçamentos.', h: `
-      <ol><li><b>Fiscal:</b> Poderes, fundos, órgãos e entidades da Administração direta e indireta.</li>
-      <li><b>Investimento das empresas</b> em que a União tenha a <b>maioria do capital votante</b>.</li>
-      <li><b>Seguridade social:</b> <b>saúde, previdência e assistência</b>.</li></ol>
-      <p><b>Reduzir desigualdades inter-regionais</b> é função do <b>fiscal</b> e do <b>de investimento</b>. O da <b>seguridade</b> não está nessa regra.</p>
-      <p><b>O que acompanha ou integra:</b></p>
-      <ul><li>demonstrativo <b>regionalizado</b> do efeito de isenções, anistias, remissões, subsídios e benefícios;</li>
-      <li><b>reserva de contingência</b>: está na LOA, mas a <b>forma de uso e o montante</b> são definidos na <b>LDO</b>, com base na <b>receita corrente líquida</b>.</li></ul>
-      <p>É vedado crédito com <b>finalidade imprecisa</b> ou <b>dotação ilimitada</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Fiscal</b>Poderes, fundos, órgãos e entidades da Administração direta e indireta</div><div class="ce-vd"><b>Investimento das empresas</b>Aquelas em que a União tem a <b>maioria do capital votante</b></div><div class="ce-am"><b>Seguridade social</b><b>Saúde, previdência e assistência</b></div></div>
+      <ul><li><b>Acompanha a LOA:</b> demonstrativo <b>regionalizado</b> do efeito de isenções, anistias, remissões, subsídios e benefícios.</li><li><b>Reserva de contingência:</b> está na LOA. A <b>LDO</b> define o uso e o montante, com base na <b>receita corrente líquida</b>.</li></ul>`,
+      av: ['<b>Reduzir desigualdades inter-regionais</b> é função do fiscal e do de investimento. O da <b>seguridade</b> não está nessa regra.', 'É vedado crédito com <b>finalidade imprecisa</b> ou <b>dotação ilimitada</b>.', 'Seguridade é saúde, previdência e assistência. <b>Educação</b> não entra.'] },
     { t: '📅 Prazos e emendas', ini: 'o Executivo envia, o Congresso analisa e devolve. Cada lei tem sua data. Deputados e senadores podem mexer, com limites.', h: `
-      <p><b>Prazos da União</b> (ADCT, art. 35):</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Projeto</th><th>Envio</th><th>Devolução</th></tr></thead><tbody>
-      <tr><td><b>LDO</b></td><td>8 meses e meio antes do fim do ano (<b>15/4</b>)</td><td>Fim do 1º período (<b>17/7</b>)</td></tr>
-      <tr><td><b>PPA</b></td><td>4 meses antes (<b>31/8</b>), no 1º ano do mandato</td><td>Fim da sessão (<b>22/12</b>)</td></tr>
-      <tr><td><b>LOA</b></td><td>4 meses antes (<b>31/8</b>), todo ano</td><td>Fim da sessão (<b>22/12</b>)</td></tr></tbody></table></div>
-      <p><b>Tramitação:</b> comissão <b>mista</b> dá parecer; as <b>duas Casas</b> apreciam. O Presidente pode propor mudança enquanto <b>não iniciada a votação, na comissão mista,</b> da parte alterada.</p>
-      <p><b>Emenda à LOA</b> precisa:</p>
-      <ul><li>ser compatível com o <b>PPA</b> e a <b>LDO</b>;</li>
-      <li>indicar recursos, só por <b>anulação de despesa</b>, <b>exceto</b> de <b>pessoal</b>, <b>serviço da dívida</b> e <b>transferências constitucionais</b>;</li>
-      <li>ou tratar de <b>erros e omissões</b> ou do <b>texto</b> do projeto.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Projeto</th><th>Envio</th><th>Devolução</th></tr></thead><tbody><tr><td><b>LDO</b></td><td>8 meses e meio antes do fim do ano (<b>15/4</b>)</td><td>Fim do 1º período (<b>17/7</b>)</td></tr><tr><td><b>PPA</b></td><td>4 meses antes (<b>31/8</b>), no 1º ano do mandato</td><td>Fim da sessão (<b>22/12</b>)</td></tr><tr><td><b>LOA</b></td><td>4 meses antes (<b>31/8</b>), todo ano</td><td>Fim da sessão (<b>22/12</b>)</td></tr></tbody></table></div>
+      <p><b>Tramitação:</b> comissão <b>mista</b> dá parecer, e as <b>duas Casas</b> apreciam.</p>
+      <div class="ce-cx ce-az"><b>Emenda à LOA precisa</b><ul><li>Ser compatível com o <b>PPA</b> e a <b>LDO</b></li><li>Indicar recursos, só por <b>anulação de despesa</b></li><li>Ou tratar de <b>erros e omissões</b> ou do <b>texto</b> do projeto</li></ul></div>`,
+      av: ['Não se anula despesa de <b>pessoal</b>, <b>serviço da dívida</b> e <b>transferências constitucionais</b>.', 'O Presidente pode propor mudança enquanto <b>não iniciada a votação, na comissão mista</b>, da parte alterada.', 'Os prazos da tabela são os da <b>União</b>.'] }
   ],
   bizus: ['PPA tem DOM; LDO tem MP; LOA tem dinheiro.', 'Capital e suas consequências: PPA.', 'Meta e risco fiscal moram na LDO.', 'Seguridade social = SPA: Saúde, Previdência e Assistência.', 'Não se tira de PDT: Pessoal, Dívida e Transferências.'],
   jogos: [

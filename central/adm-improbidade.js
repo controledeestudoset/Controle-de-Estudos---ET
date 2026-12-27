@@ -6,43 +6,31 @@ const S2 = 'https://noticias.stf.jus.br/postsnoticias/stf-decide-que-absolvicao-
 centralAdd({
   id: 'adm-improbidade', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Lei 8.429/1992, com a Lei 14.230/2021 · CF, art. 37, § 4º · STF, ADIs 7156 e 7236 (concluídas em 1º/7/2026)',
+  novo: 1,
   resumo: [
     { t: '🎯 Só existe com dolo', ini: 'improbidade é desonestidade no trato da coisa pública. Errar por descuido pode até dar punição administrativa, mas não é improbidade: é preciso querer o resultado ilícito.', h: `
-      <p>Os três tipos exigem <b>conduta dolosa</b>. <b>Não existe mais improbidade culposa.</b></p>
-      <ul><li><b>Dolo</b> é a vontade <b>livre e consciente</b> de alcançar o resultado ilícito. <b>Não basta</b> a voluntariedade.</li>
-      <li>O mero exercício da função, sem ato doloso com fim ilícito, <b>afasta</b> a responsabilidade.</li>
-      <li>Aplicam-se os princípios do <b>direito administrativo sancionador</b>.</li></ul>
-      <p>O STF <b>confirmou</b> a exigência de dolo em 2026.</p>` },
+      <div class="ce-cx ce-vm"><b>Só com dolo</b>Os três tipos exigem <b>conduta dolosa</b>. <b>Não existe mais improbidade culposa.</b></div>
+      <p><b>Dolo</b> é a vontade <b>livre e consciente</b> de alcançar o resultado ilícito.</p>
+      <ul><li>O mero exercício da função, sem ato doloso com fim ilícito, <b>afasta</b> a responsabilidade.</li><li>Aplicam-se os princípios do <b>direito administrativo sancionador</b>.</li><li>O STF <b>confirmou</b> a exigência de dolo em 2026.</li></ul>`,
+      av: ['<b>Não basta</b> a voluntariedade: é preciso querer o <b>resultado ilícito</b>.', 'Nem o <b>prejuízo ao erário</b> admite culpa.', 'Erro ou falta de cuidado não é improbidade.'] },
     { t: '👥 Quem pode responder', ini: 'não é só servidor concursado. Vale para político, estagiário, mesário e também para o particular que participa do esquema.', h: `
-      <ul><li><b>Agente público</b>, em sentido amplo: agente político, servidor e quem exerce função <b>ainda que transitoriamente ou sem remuneração</b>.</li>
-      <li><b>Particular</b> que <b>induza ou concorra dolosamente</b> para o ato.</li>
-      <li><b>Quem recebe recurso público</b> por convênio, contrato de gestão, termo de parceria ou ajuste equivalente.</li>
-      <li><b>Herdeiro ou sucessor:</b> só repara o dano ou devolve o enriquecimento, <b>até o limite</b> da herança ou do patrimônio transferido. Não paga multa.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Agente público</b>Em sentido amplo: agente político, servidor e quem exerce função <b>ainda que transitoriamente ou sem remuneração</b></div><div class="ce-am"><b>Particular</b>Quem <b>induza ou concorra dolosamente</b> para o ato</div><div><b>Quem recebe recurso público</b>Por convênio, contrato de gestão, termo de parceria ou ajuste equivalente</div><div><b>Herdeiro ou sucessor</b>Só repara o dano ou devolve o enriquecimento, <b>até o limite</b> da herança ou do patrimônio transferido</div></div>`,
+      av: ['O herdeiro <b>não paga multa</b>.', 'O particular responde se agir com <b>dolo</b>.', 'Função <b>sem remuneração</b> também conta.'] },
     { t: '🗂️ As três espécies', ini: 'pergunte nesta ordem: o agente ganhou algo indevido? Se não, o poder público perdeu dinheiro? Se não, violou uma das condutas listadas contra os princípios?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Espécie</th><th>Palavra-chave</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Enriquecimento ilícito</b> (art. 9º)</td><td>Auferir vantagem</td><td>Receber propina</td></tr>
-      <tr><td><b>Prejuízo ao erário</b> (art. 10)</td><td>Perda efetiva e comprovada</td><td>Comprar acima do preço de mercado</td></tr>
-      <tr><td><b>Contra os princípios</b> (art. 11)</td><td>Só as condutas listadas</td><td>Nepotismo</td></tr></tbody></table></div>
-      <ul><li>O rol do art. 11 é <b>taxativo</b>. Os dos arts. 9º e 10 são <b>exemplificativos</b> (“notadamente”).</li>
-      <li>Fraudar licitação cai no <b>art. 10</b> se houver <b>perda patrimonial efetiva</b>. Se a conduta só frustra a concorrência, com vistas a benefício, cai no <b>art. 11</b>.</li>
-      <li><b>Usar</b> bem público em proveito próprio: art. 9º. <b>Permitir</b> que outro use: art. 10.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Enriquecimento ilícito (art. 9º)</b><b>Auferir</b> vantagem. Ex.: receber propina.</div><div class="ce-am"><b>Prejuízo ao erário (art. 10)</b>Perda <b>efetiva e comprovada</b>. Ex.: comprar acima do preço de mercado.</div><div><b>Contra os princípios (art. 11)</b>Só as <b>condutas listadas</b>. Ex.: nepotismo.</div></div>
+      <h4>Mesmo fato, artigos diferentes</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conduta</th><th>Artigo</th></tr></thead><tbody><tr><td><b>Usar</b> bem público em proveito próprio</td><td>9º</td></tr><tr><td><b>Permitir</b> que outro use</td><td>10</td></tr><tr><td>Fraudar licitação com <b>perda patrimonial efetiva</b></td><td>10</td></tr><tr><td>Só <b>frustrar a concorrência</b>, com vistas a benefício</td><td>11</td></tr></tbody></table></div>`,
+      av: ['O rol do art. 11 é <b>taxativo</b>. Os dos arts. 9º e 10 são <b>exemplificativos</b> (“notadamente”).', 'Ganhou para <b>si</b>: art. 9º. Deixou <b>outro</b> ganhar: art. 10.', 'O prejuízo precisa ser <b>efetivo</b>, e não presumido.'] },
     { t: '⚖️ Sanções', ini: 'quanto mais grave a espécie, maior a punição. Na mais leve, a pessoa paga multa e fica sem contratar com o governo, mas não perde o cargo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Art. 9º</th><th>Art. 10</th><th>Art. 11</th></tr></thead><tbody>
-      <tr><td><b>Direitos políticos</b></td><td>até 14 anos</td><td>até 12 anos</td><td>—</td></tr>
-      <tr><td><b>Perda da função</b></td><td>sim</td><td>sim</td><td>—</td></tr>
-      <tr><td><b>Multa civil</b></td><td>valor do acréscimo</td><td>valor do dano</td><td>até 24 × a remuneração</td></tr>
-      <tr><td><b>Sem contratar</b></td><td>até 14 anos</td><td>até 12 anos</td><td>até 4 anos</td></tr></tbody></table></div>
-      <ul><li>Podem ser aplicadas <b>isolada ou cumulativamente</b>. O ressarcimento é à parte, se o dano for efetivo.</li>
-      <li>A multa pode ir ao <b>dobro</b>, conforme a situação econômica do réu.</li>
-      <li>Só são executadas após o <b>trânsito em julgado</b>.</li></ul>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Art. 9º</th><th>Art. 10</th><th>Art. 11</th></tr></thead><tbody><tr><td><b>Direitos políticos</b></td><td>até 14 anos</td><td>até 12 anos</td><td>—</td></tr><tr><td><b>Perda da função</b></td><td>sim</td><td>sim</td><td>—</td></tr><tr><td><b>Multa civil</b></td><td>valor do acréscimo</td><td>valor do dano</td><td>até 24 × a remuneração</td></tr><tr><td><b>Sem contratar</b></td><td>até 14 anos</td><td>até 12 anos</td><td>até 4 anos</td></tr></tbody></table></div>
+      <ul><li>Podem ser aplicadas <b>isolada ou cumulativamente</b>. O ressarcimento é à parte, se o dano for efetivo.</li><li>A multa pode ir ao <b>dobro</b>, conforme a situação econômica do réu.</li></ul>`,
+      av: ['O art. 11 <b>não</b> suspende direitos políticos nem tira a função.', 'Só são executadas após o <b>trânsito em julgado</b>.', 'A multa do art. 11 usa a <b>remuneração</b> do agente, e não o dano.'] },
     { t: '⏳ Prescrição e o que o STF mudou', ini: 'há oito anos para entrar com a ação, contados do fato. Em 2026 o STF derrubou algumas partes da reforma, e isso já pode cair na prova.', h: `
-      <p><b>Prescrição:</b> <b>8 anos</b> do <b>fato</b> ou, na infração permanente, do dia em que ela <b>cessou</b>.</p>
-      <p><b>STF, ADIs 7156 e 7236 (2026):</b></p>
-      <ul><li>Interrompida a prescrição, o prazo <b>não</b> recomeça pela metade. A regra da lei é <b>inconstitucional</b>.</li>
-      <li>Há um teto de <b>20 anos</b> de prescrição.</li>
-      <li>A <b>absolvição criminal não encerra automaticamente</b> a ação. Encerra se a decisão definitiva reconhecer, por exemplo, que o <b>fato não existiu</b> ou que o réu <b>não foi o autor</b>.</li></ul>
-      <p><b>Cuidado:</b> o texto da lei no Planalto ainda mostra as regras derrubadas. Se o enunciado disser “segundo o STF”, vale a decisão.</p>
-      <p><b>Outra regra:</b> a sanção não depende da aprovação ou rejeição das contas pelo <b>Tribunal de Contas</b>.</p>` }
+      <div class="ce-cx ce-az"><b>⏳ Prescrição</b><b>8 anos</b> do <b>fato</b> ou, na infração permanente, do dia em que ela <b>cessou</b>.</div>
+      <h4>STF, ADIs 7156 e 7236 (2026)</h4>
+      <ul><li>Interrompida a prescrição, o prazo <b>não</b> recomeça pela metade. A regra da lei é <b>inconstitucional</b>.</li><li>Há um teto de <b>20 anos</b> de prescrição.</li><li>A <b>absolvição criminal não encerra automaticamente</b> a ação. Encerra se a decisão definitiva reconhecer, por exemplo, que o <b>fato não existiu</b> ou que o réu <b>não foi o autor</b>.</li></ul>
+      <div class="ce-cx ce-am"><b>📖 Cuidado</b>O texto da lei no Planalto ainda mostra as regras derrubadas. Se o enunciado disser “segundo o STF”, vale a decisão.</div>`,
+      av: ['O prazo conta do <b>fato</b>, e não do conhecimento dele.', 'A sanção não depende da aprovação ou rejeição das contas pelo <b>Tribunal de Contas</b>.', 'Absolvição por <b>falta de provas</b> não encerra a ação sozinha.'] }
   ],
   bizus: ['Sem dolo, sem improbidade.', 'Herdeiro herda a dívida, não a pena.', 'Ganhou: 9. Perdeu o erário: 10. Está na lista: 11.', '14, 12 e 4: quanto menor o ganho, menor a pena.', 'Oito anos do fato; no recomeço, oito de novo.'],
   jogos: [

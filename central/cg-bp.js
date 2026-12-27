@@ -4,54 +4,34 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-bp', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 178 a 184, conferidos no Planalto; NBC TG 51 (CPC 51), que vale para exercícios iniciados a partir de 1º de janeiro de 2027, em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📸 A foto do patrimônio', ini: 'o balanço mostra o que a empresa tem e deve em uma data.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ativo</th><th>Passivo e PL</th></tr></thead><tbody>
-      <tr><td><b>Circulante</b></td><td><b>Circulante</b></td></tr>
-      <tr><td><b>Não circulante:</b> realizável a longo prazo, inves&shy;timentos, imobi&shy;lizado, intangível</td><td><b>Não circulante</b></td></tr>
-      <tr><td></td><td><b>Patrimônio líquido</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Ativo</b><ul><li><b>Circulante</b></li><li><b>Não circulante:</b> realizável a longo prazo, investimentos, imobilizado, intangível</li></ul></div><div class="ce-vm"><b>Passivo e PL</b><ul><li><b>Circulante</b></li><li><b>Não circulante</b></li><li><b>Patrimônio líquido</b></li></ul></div></div>
       <p><b>Ordem do ativo:</b> do que vira dinheiro <b>mais rápido</b> para o mais lento. É a <b>liquidez</b> decrescente.</p>
-      <p><b>Total do ativo</b> = total do passivo + patrimônio líquido.</p>
-      <p><b>Não existe mais:</b> ativo <b>diferido</b>, ativo permanente e resultado de exercícios futuros.</p>
-      <p><b>Não se juntam contas opostas:</b> cliente que deve e fornecedor que cobra ficam <b>separados</b>, salvo direito de compensar.</p>` },
+      <div class="ce-cx ce-vm"><b>🚫 Não existe mais</b>Ativo <b>diferido</b>, ativo permanente e resultado de exercícios futuros.</div>`,
+      av: ['O item traz de volta o ativo <b>permanente</b> ou o <b>diferido</b>. Eles saíram do balanço.', 'Cliente que deve e fornecedor que cobra ficam <b>separados</b>, salvo direito de compensar.', 'Os dois lados têm o <b>mesmo total</b>.'] },
     { t: '📅 Circulante ou não?', ini: 'a data que importa é o fim do exercício seguinte.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Vence ou se realiza</th><th>Grupo</th></tr></thead><tbody>
-      <tr><td>Até o fim do <b>exercício seguinte</b></td><td><b>Circulante</b></td></tr>
-      <tr><td><b>Depois</b> disso</td><td><b>Não circulante</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> no balanço de 31/12/2026, um empréstimo que vence em outubro de 2027 é <b>circulante</b>. Se vencer em março de 2028, é <b>não circulante</b>.</p>
-      <p><b>Exceção do ciclo:</b> se a produção demora <b>mais de um exercício</b>, como em um estaleiro, vale o prazo do <b>ciclo operacional</b>.</p>
-      <p><b>Dívida em parcelas</b> se divide: uma parte em cada grupo.</p>
-      <p><b>O tempo muda o grupo:</b> a dívida longa vira circulante quando o prazo <b>se aproxima</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Circulante</b>Vence ou se realiza até o fim do <b>exercício seguinte</b>.</div><div><b>Não circulante</b>Vence ou se realiza <b>depois</b> disso.</div></div>
+      <h4>Exemplo: empréstimo no balanço de 31/12/2026</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Vence em outubro de 2027</b>circulante</div><div><b>Vence em março de 2028</b>não circulante</div></div>
+      <div class="ce-cp"><div class="ce-am"><b>Ciclo maior que um exercício</b>Como em um estaleiro: vale o prazo do <b>ciclo operacional</b>.</div><div class="ce-am"><b>Dívida em parcelas</b>Ela se <b>divide</b>: uma parte em cada grupo.</div></div>`,
+      av: ['O limite é o fim do <b>exercício seguinte</b>.', 'A dívida longa <b>vira circulante</b> quando o prazo se aproxima.', 'O ciclo operacional só muda a regra se for <b>maior</b> que o exercício.'] },
     { t: '🏦 O ativo não circulante', ini: 'são quatro subgrupos. A pergunta é: para que serve?', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Subgrupo</th><th>O que entra</th></tr></thead><tbody>
-      <tr><td><b>Realizável a longo prazo</b></td><td>Direitos <b>depois</b> do exercício seguinte</td></tr>
-      <tr><td><b>Investi&shy;mentos</b></td><td>Ações para <b>ficar</b>; bens que <b>não</b> servem à atividade</td></tr>
-      <tr><td><b>Imobi&shy;lizado</b></td><td>Bens que se <b>tocam</b>, usados na atividade</td></tr>
-      <tr><td><b>Intan&shy;gível</b></td><td>Bens que <b>não se tocam</b>: marca, software</td></tr></tbody></table></div>
-      <p><b>Pegadinha:</b> empréstimo a <b>sócio, diretor, coligada ou controlada</b>, fora dos negócios normais, vai para o <b>longo prazo</b>, mesmo que vença logo.</p>
-      <p><b>O mesmo bem, três lugares.</b> Um imóvel pode ser:</p>
-      <ul><li><b>estoque</b>, se a empresa vende imóveis;</li><li><b>imobilizado</b>, se é a sede;</li><li><b>investimento</b>, se é para aluguel.</li></ul>` },
+      <div class="ce-cp"><div><b>Realizável a longo prazo</b>Direitos <b>depois</b> do exercício seguinte</div><div><b>Investimentos</b>Ações para <b>ficar</b>; bens que <b>não</b> servem à atividade</div><div><b>Imobilizado</b>Bens que se <b>tocam</b>, usados na atividade</div><div><b>Intangível</b>Bens que <b>não se tocam</b>: marca, software</div></div>
+      <h4>O mesmo imóvel, três lugares</h4>
+      <div class="ce-cp"><div><b>Estoque</b>a empresa vende imóveis</div><div><b>Imobilizado</b>é a sede</div><div><b>Investimento</b>é para aluguel</div></div>`,
+      av: ['Empréstimo a <b>sócio, diretor, coligada ou controlada</b>, fora dos negócios normais, vai para o <b>longo prazo</b>, mesmo que vença logo.', 'O que decide é o <b>uso</b> do bem, e não o tipo.', 'Imóvel para <b>aluguel</b> é investimento. O item costuma dizer imobilizado.'] },
     { t: '💼 Passivo e patrimônio líquido', ini: 'o passivo é a parte dos outros. O patrimônio líquido é a parte dos sócios.', h: `
       <p><b>No passivo,</b> o que manda é o <b>prazo</b>.</p>
-      <p><b>No patrimônio líquido,</b> a Lei das S.A. lista:</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Sinal</th></tr></thead><tbody>
-      <tr><td><b>Capital social</b></td><td>+</td></tr>
-      <tr><td>Capital <b>ainda não pago</b></td><td><b>−</b></td></tr>
-      <tr><td><b>Reservas</b> de capital e de lucros</td><td>+</td></tr>
-      <tr><td><b>Ajustes</b> de avaliação patri&shy;monial</td><td>+ ou −</td></tr>
-      <tr><td><b>Ações em tesouraria</b></td><td><b>−</b></td></tr>
-      <tr><td><b>Prejuízos</b> acumulados</td><td><b>−</b></td></tr></tbody></table></div>
-      <p><b>Cuidado:</b> a lei <b>não</b> traz lucros acumulados nesta lista. Na S.A., o lucro que sobra precisa de <b>destino</b>.</p>
-      <p><b>Adiantamento de cliente</b> é <b>passivo</b>, e não receita.</p>` },
+      <h4>O patrimônio líquido na Lei das S.A.</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Somam</b><ul><li><b>Capital social</b></li><li><b>Reservas</b> de capital e de lucros</li></ul></div><div class="ce-vm"><b>Diminuem</b><ul><li>Capital <b>ainda não pago</b></li><li><b>Ações em tesouraria</b></li><li><b>Prejuízos</b> acumulados</li></ul></div><div class="ce-am"><b>Pode somar ou diminuir</b><b>Ajustes</b> de avaliação patrimonial</div></div>`,
+      av: ['A lei <b>não</b> traz lucros acumulados nesta lista. Na S.A., o lucro que sobra precisa de <b>destino</b>.', '<b>Adiantamento de cliente</b> é passivo, e não receita nem PL.', 'Ajuste de avaliação patrimonial pode ser <b>negativo</b>.'] },
     { t: '⚖️ Por quanto cada item entra', ini: 'cada grupo tem um critério de avaliação na lei.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Critério</th></tr></thead><tbody>
-      <tr><td>Aplicações para <b>negociar</b></td><td><b>Valor justo</b></td></tr>
-      <tr><td><b>Estoques</b></td><td><b>Custo</b> ou mercado, o que for <b>menor</b></td></tr>
-      <tr><td><b>Imobi&shy;lizado</b> e intangível</td><td>Custo <b>menos</b> depre&shy;ciação ou amor&shy;tização</td></tr>
-      <tr><td>Dívida em <b>moeda estrangeira</b></td><td>Câmbio da <b>data do balanço</b></td></tr></tbody></table></div>
-      <p><b>Valor presente:</b> itens de <b>longo prazo</b> sempre se ajustam. Os de curto, só se o efeito for <b>relevante</b>.</p>
-      <p><b>Novo:</b> para exercícios iniciados a partir de <b>1º de janeiro de 2027</b>, a apresentação segue o <b>CPC 51</b>, que substituiu o CPC 26. No balanço, a divisão em circulante e não circulante <b>continua</b>, e o <b>ágio</b> (<i>goodwill</i>) aparece em linha própria.</p>
-      <p><b>Tributo diferido</b> é sempre <b>não circulante</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Critério</th></tr></thead><tbody><tr><td>Aplicações para <b>negociar</b></td><td><b>Valor justo</b></td></tr><tr><td><b>Estoques</b></td><td><b>Custo</b> ou mercado, o que for <b>menor</b></td></tr><tr><td><b>Imobi&shy;lizado</b> e intangível</td><td>Custo <b>menos</b> depre&shy;ciação ou amor&shy;tização</td></tr><tr><td>Dívida em <b>moeda estrangeira</b></td><td>Câmbio da <b>data do balanço</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>⏳ Valor presente</b>Itens de <b>longo prazo</b> sempre se ajustam. Os de curto, só se o efeito for <b>relevante</b>.</div>
+      <div class="ce-cx ce-az"><b>🆕 A partir de 1º de janeiro de 2027</b>Para exercícios iniciados nessa data, a apresentação segue o <b>CPC 51</b>, que substituiu o CPC 26. A divisão em circulante e não circulante <b>continua</b>, e o <b>ágio</b> (goodwill) aparece em linha própria.</div>`,
+      av: ['<b>Tributo diferido</b> é sempre <b>não circulante</b>.', 'Estoque entra pelo <b>menor</b> valor, e não pelo maior.', 'Dívida em moeda estrangeira usa o câmbio da <b>data do balanço</b>, e não o do dia da compra.'] }
   ],
   bizus: ['Ativo em ordem de quem vira dinheiro antes.', 'A linha de corte é o fim do exercício seguinte.', 'Emprestou ao sócio? Longo prazo.', 'Tesouraria e prejuízo entram com sinal de menos.', 'Longo prazo sempre a valor presente.'],
   jogos: [

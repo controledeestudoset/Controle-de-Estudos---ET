@@ -4,51 +4,34 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
 centralAdd({
   id: 'adm-responsabilidade', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 5º, LXXV, e 37, § 6º; Lei 9.494/1997, art. 1º-C; e Decreto 20.910/1932, art. 1º, conferidos no Planalto; teorias e decisões do STF e do STJ em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '📈 Teorias', ini: 'antigamente, o rei não errava e não pagava nada. Hoje, o Estado paga pelo dano que causa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Teoria</th><th>A vítima prova culpa?</th></tr></thead><tbody>
-      <tr><td><b>Irrespon&shy;sabilidade</b></td><td>O Estado <b>não paga</b></td></tr>
-      <tr><td><b>Culpa do agente</b></td><td><b>Sim</b>, do agente</td></tr>
-      <tr><td><b>Culpa do serviço</b> (anônima)</td><td><b>Sim</b>, falha do serviço</td></tr>
-      <tr><td><b>Risco adminis&shy;trativo</b></td><td><b>Não</b>; o Estado pode se defender</td></tr>
-      <tr><td><b>Risco integral</b></td><td><b>Não</b>; quase <b>não há defesa</b></td></tr></tbody></table></div>
-      <p><b>A regra no Brasil é o risco administrativo.</b></p>
-      <p><b>Risco integral</b> é <b>exceção</b>. Exemplos: dano <b>nuclear</b> e dano <b>ambiental</b> (este, segundo o STJ).</p>
-      <p><b>Culpa do serviço</b> é quando ele <b>não funciona</b>, funciona <b>mal</b> ou funciona <b>tarde</b>.</p>` },
+      <div class="ce-fx"><div><b>Irresponsabilidade</b><span>O Estado <b>não paga</b></span></div><div><b>Culpa do agente</b><span>Prova a culpa <b>do agente</b></span></div><div><b>Culpa do serviço (anônima)</b><span>Prova a <b>falha do serviço</b></span></div><div class="ce-az"><b>Risco administrativo</b><span><b>Não</b> prova culpa; o Estado pode se defender</span></div><div class="ce-vm"><b>Risco integral</b><span><b>Não</b> prova culpa; quase <b>não há defesa</b></span></div></div>
+      <div class="ce-cx ce-az"><b>A regra no Brasil</b>É o <b>risco administrativo</b>.</div>
+      <p><b>Culpa do serviço</b> é quando ele <b>não funciona</b>, funciona <b>mal</b> ou funciona <b>tarde</b>.</p>`,
+      av: ['<b>Risco integral</b> é <b>exceção</b>. Ex.: dano <b>nuclear</b> e dano <b>ambiental</b> (este, segundo o STJ).', 'No risco administrativo, <b>há defesa</b>. No integral, quase não.', 'Na culpa do serviço, a vítima ainda <b>prova</b> a falha.'] },
     { t: '🎯 Responsabilidade objetiva', ini: 'se a viatura bate no seu carro, você não precisa provar que o motorista errou.', h: `
-      <p><b>A vítima prova só três coisas:</b> a <b>conduta</b> do agente, o <b>dano</b> e o <b>nexo</b> (a ligação entre os dois).</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Responde assim</th><th>Não responde assim</th></tr></thead><tbody>
-      <tr><td>União, estados, DF e municípios</td><td>Estatal que <b>explora ativi&shy;dade econômica</b></td></tr>
-      <tr><td>Autarquias e fundações públicas</td><td>—</td></tr>
-      <tr><td>Empresa que presta <b>serviço público</b></td><td>—</td></tr></tbody></table></div>
-      <p><b>Vale também para quem não usa o serviço.</b> Exemplo: o ciclista atropelado pelo ônibus da concessionária.</p>
-      <p><b>Ato lícito também pode gerar indenização:</b> basta que o dano seja <b>anormal</b> e atinja pessoa <b>específica</b>. Exemplo: obra regular que racha a casa vizinha.</p>
-      <p><b>"Nessa qualidade":</b> o agente precisa estar atuando <b>como agente público</b>, ou se aproveitando dessa condição.</p>` },
+      <p>A vítima prova só três coisas:</p>
+      <div class="ce-fx"><div><b>Conduta</b><span>do agente</span></div><div><b>Nexo</b><span>a ligação entre os dois</span></div><div class="ce-vm"><b>Dano</b></div></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Responde assim</b><ul><li>União, estados, DF e municípios</li><li>Autarquias e fundações públicas</li><li>Empresa que presta <b>serviço público</b></li></ul></div><div class="ce-vm"><b>Não responde assim</b>Estatal que <b>explora atividade econômica</b></div></div>
+      <p><b>“Nessa qualidade”:</b> o agente precisa estar atuando <b>como agente público</b>, ou se aproveitando dessa condição.</p>`,
+      av: ['Vale também para quem <b>não usa</b> o serviço. Ex.: o ciclista atropelado pelo ônibus da concessionária.', '<b>Ato lícito também pode gerar indenização</b>, se o dano for <b>anormal</b> e atingir pessoa <b>específica</b>.', 'Estatal de <b>atividade econômica</b> fica fora dessa regra.'] },
     { t: '🛑 Quando o Estado não paga', ini: 'o Estado pode se defender. Ele precisa mostrar que não foi ele quem causou o dano.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Efeito</th></tr></thead><tbody>
-      <tr><td>Culpa <b>só da vítima</b></td><td><b>Não</b> paga</td></tr>
-      <tr><td>Culpa dos <b>dois</b></td><td>Paga <b>menos</b></td></tr>
-      <tr><td>Caso fortuito ou <b>força maior</b></td><td>Em regra, <b>não</b> paga</td></tr>
-      <tr><td>Fato <b>só de terceiro</b></td><td>Em regra, <b>não</b> paga</td></tr></tbody></table></div>
-      <p><b>Quem prova?</b> O <b>Estado</b>.</p>
-      <p><b>Por que essas situações afastam o dever de pagar?</b> Porque rompem o <b>nexo</b>: o dano não veio do Estado.</p>
-      <p><b>Não confunda:</b> culpa <b>exclusiva</b> da vítima <b>afasta</b>. Culpa <b>concorrente</b> só <b>diminui</b> o valor.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Efeito</th></tr></thead><tbody><tr><td>Culpa <b>só da vítima</b></td><td><b>Não</b> paga</td></tr><tr><td>Culpa dos <b>dois</b></td><td>Paga <b>menos</b></td></tr><tr><td>Caso fortuito ou <b>força maior</b></td><td>Em regra, <b>não</b> paga</td></tr><tr><td>Fato <b>só de terceiro</b></td><td>Em regra, <b>não</b> paga</td></tr></tbody></table></div>
+      <p><b>Por que essas situações afastam o dever de pagar?</b> Porque rompem o <b>nexo</b>: o dano não veio do Estado.</p>`,
+      av: ['Culpa <b>exclusiva</b> da vítima <b>afasta</b>. Culpa <b>concorrente</b> só <b>diminui</b> o valor.', 'Quem <b>prova</b> essas situações é o <b>Estado</b>.', 'O que se rompe é o <b>nexo</b>, e não a existência do dano.'] },
     { t: '😶 Quando o Estado se omite', ini: 'às vezes o dano ocorre porque o Estado deixou de agir. Aí a regra muda.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Omissão</th><th>Exemplo</th><th>Prova de culpa</th></tr></thead><tbody>
-      <tr><td><b>Genérica</b></td><td>Enchente por bueiro sem limpeza</td><td><b>Sim</b> (falha do serviço)</td></tr>
-      <tr><td><b>Específica</b></td><td>Preso morto na cela</td><td><b>Não</b></td></tr></tbody></table></div>
-      <p><b>Omissão específica:</b> o Estado tinha o dever de <b>proteger aquela pessoa</b>. É o caso do <b>preso</b>, do <b>aluno</b> na escola e do <b>paciente</b> no hospital público.</p>
-      <p><b>Preso:</b> o Estado pode não pagar se provar que era <b>impossível evitar</b> a morte.</p>
-      <p><b>Preso foragido que comete crime:</b> segundo o STF, o Estado só responde se houver <b>ligação direta</b> entre a <b>fuga</b> e o <b>crime</b>.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>Omissão genérica</b>Enchente por bueiro sem limpeza. <b>Precisa</b> provar a falha do serviço.</div><div class="ce-vm"><b>Omissão específica</b>Preso morto na cela. <b>Não</b> precisa provar culpa.</div></div>
+      <div class="ce-cx ce-az"><b>Omissão específica</b>O Estado tinha o dever de <b>proteger aquela pessoa</b>. É o caso do <b>preso</b>, do <b>aluno</b> na escola e do <b>paciente</b> no hospital público.</div>`,
+      av: ['Preso: o Estado pode não pagar se provar que era <b>impossível evitar</b> a morte.', 'Preso <b>foragido</b> que comete crime: para o STF, só há dever de pagar se houver <b>ligação direta</b> entre a <b>fuga</b> e o <b>crime</b>.', 'Nem toda omissão dispensa prova de culpa: só a <b>específica</b>.'] },
     { t: '🔁 Regresso, prazo e casos especiais', ini: 'o Estado paga a vítima e, depois, pode cobrar do servidor que errou.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Vítima × Estado</th><th>Estado × servidor</th></tr></thead><tbody>
-      <tr><td><b>Responsa&shy;bilidade</b></td><td><b>Objetiva</b></td><td><b>Subjetiva</b></td></tr>
-      <tr><td><b>Prova de culpa</b></td><td><b>Não</b></td><td><b>Sim</b>: dolo ou culpa</td></tr></tbody></table></div>
-      <p><b>A vítima pode processar o servidor direto?</b> <b>Não</b>, segundo o STF. A ação é contra o <b>Estado</b> ou a <b>empresa</b> prestadora.</p>
-      <p><b>Prazo da vítima:</b> <b>5 anos</b>.</p>
-      <p><b>Exceção:</b> não prescreve a ação por <b>tortura</b> no regime militar, segundo o STJ.</p>
-      <p><b>Casos especiais:</b></p>
-      <ul><li><b>Decisão de juiz:</b> em regra, não gera. Gera no <b>erro judiciário</b> e na prisão <b>além do tempo</b> da sentença.</li><li><b>Lei:</b> em regra, não gera. Gera se for declarada <b>inconstitucional</b> ou se atingir <b>pessoa certa</b> (efeitos concretos).</li><li><b>Cartório:</b> o <b>Estado</b> responde de forma objetiva e cobra do tabelião depois.</li></ul>` }
+      <div class="ce-cp"><div class="ce-az"><b>Vítima × Estado</b><b>Objetiva</b>: não prova culpa</div><div class="ce-am"><b>Estado × servidor</b><b>Subjetiva</b>: exige dolo ou culpa</div></div>
+      <p><b>Prazo da vítima:</b> <b>5 anos</b>. <b>Exceção:</b> não prescreve a ação por <b>tortura</b> no regime militar, segundo o STJ.</p>
+      <h4>Casos especiais: em regra, não gera, mas há exceção</h4>
+      <div class="ce-cp"><div><b>Decisão de juiz</b>Gera no <b>erro judiciário</b> e na prisão <b>além do tempo</b> da sentença</div><div><b>Lei</b>Gera se for declarada <b>inconstitucional</b> ou se atingir <b>pessoa certa</b> (efeitos concretos)</div></div>
+      <p><b>Cartório:</b> o <b>Estado</b> responde de forma objetiva e cobra do tabelião depois.</p>`,
+      av: ['A vítima <b>não</b> processa o servidor direto (STF). A ação é contra o <b>Estado</b> ou a <b>empresa</b> prestadora.', 'O regresso exige <b>dolo ou culpa</b> do servidor.', 'No cartório, quem responde de forma objetiva é o <b>Estado</b>.'] }
   ],
   bizus: ['Risco administrativo aceita defesa; integral, não.', 'Conduta, dano e nexo: culpa não entra.', 'Culpa exclusiva afasta; concorrente reduz.', 'Preso e aluno: o Estado cuida e responde.', 'Vítima cobra do Estado; Estado cobra do servidor culpado.'],
   jogos: [

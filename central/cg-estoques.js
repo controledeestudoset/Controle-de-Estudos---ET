@@ -4,50 +4,36 @@ const N = 'https://www1.cfc.org.br/sisweb/SRE/docs/NBCTG16(R2).pdf', S = 'https:
 centralAdd({
   id: 'cg-estoques', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'NBC TG 16 (R2), correspondente ao CPC 16 · Lei 6.404/1976, art. 183, II',
+  novo: 1,
   resumo: [
     { t: '📦 O que é estoque', ini: 'é tudo o que a empresa tem para vender, está fabricando para vender ou vai gastar para produzir. O carro é estoque na concessionária e imobilizado na padaria.', h: `
-      <p>Estoques são ativos:</p>
-      <ul><li><b>mantidos para venda</b> no curso normal dos negócios;</li>
-      <li><b>em processo de produção</b> para venda;</li>
-      <li>na forma de <b>materiais ou suprimentos</b> a consumir na produção ou nos serviços.</li></ul>
-      <p><b>O que decide é a finalidade</b>, não o tipo de bem. Um terreno para revenda é estoque.</p>
-      <p><b>Mensuração:</b> pelo <b>custo</b> ou pelo <b>valor realizável líquido</b>, <b>dos dois o menor</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Para vender</b>Mantido para <b>venda</b> no curso normal dos negócios</div><div class="ce-az"><b>Em produção</b>Está sendo feito para venda</div><div class="ce-az"><b>Para consumir</b><b>Materiais ou suprimentos</b> da produção ou dos serviços</div></div>
+      <div class="ce-cx ce-am"><b>🔑 O que decide é a finalidade</b>Não é o tipo de bem. Um terreno para revenda é estoque.</div>
+      <p><b>Valor no balanço:</b> <b>custo</b> ou <b>valor realizável líquido</b>, <b>dos dois o menor</b>.</p>`,
+      av: ['O item diz que imóvel nunca é estoque. Para quem <b>vende</b> imóveis, é.', 'Entre custo e valor realizável líquido, vale o <b>menor</b>. A banca troca por maior.', 'Material que será <b>consumido</b> na produção também é estoque.'] },
     { t: '🧾 O que entra no custo', ini: 'entra tudo o que foi gasto para o produto chegar à prateleira. O que se gasta depois, para vender e entregar, não entra.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entra no custo</th><th>Não entra</th></tr></thead><tbody>
-      <tr><td>Preço de compra</td><td>Tributo <b>recuperável</b></td></tr>
-      <tr><td>Tributo <b>não</b> recuperável</td><td>Desconto comercial e abatimento</td></tr>
-      <tr><td>Frete e seguro <b>da compra</b></td><td>Frete <b>da venda</b></td></tr>
-      <tr><td>Manuseio na aquisição</td><td>Perda <b>anormal</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> preço de R$ 10.000, desconto comercial de R$ 300, ICMS recuperável de R$ 1.200 e frete de R$ 500.</p>
-      <p>10.000 − 300 − 1.200 + 500 = <b>R$ 9.000</b>.</p>
-      <p><b>Desconto comercial × financeiro:</b> o comercial vem na nota e <b>reduz o custo</b>. O financeiro vem por pagar antes e é <b>receita financeira</b>; não mexe no estoque.</p>
-      <p><b>Compra a prazo com juros embutidos:</b> a diferença é <b>despesa de juros</b>, e não custo.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entra no custo</th><th>Não entra</th></tr></thead><tbody><tr><td>Preço de compra</td><td>Tributo <b>recuperável</b></td></tr><tr><td>Tributo <b>não</b> recuperável</td><td>Desconto comercial e abatimento</td></tr><tr><td>Frete e seguro <b>da compra</b></td><td>Frete <b>da venda</b></td></tr><tr><td>Manuseio na aquisição</td><td>Perda <b>anormal</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: preço de R$ 10.000, desconto comercial de R$ 300, ICMS recuperável de R$ 1.200 e frete de R$ 500</b>10.000 − 300 − 1.200 + 500 = <b>R$ 9.000</b></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Desconto comercial</b>Vem na nota e <b>reduz o custo</b>.</div><div><b>Desconto financeiro</b>Vem por pagar antes. É <b>receita financeira</b> e não mexe no estoque.</div></div>`,
+      av: ['Antes de somar o imposto, veja se ele é <b>recuperável</b>. Se for, fica fora do custo.', 'Frete da <b>venda</b> não entra no custo do estoque.', 'Compra a prazo com juros embutidos: a diferença é <b>despesa de juros</b>, e não custo.'] },
     { t: '🔢 PEPS e custo médio', ini: 'a empresa comprou o mesmo produto por preços diferentes. Na hora da venda, qual custo usar? O critério responde.', h: `
-      <ul><li><b>PEPS:</b> o <b>primeiro</b> que entra é o <b>primeiro</b> que sai. Sobram os mais novos.</li>
-      <li><b>Média ponderada:</b> usa a média, com o peso das quantidades.</li>
-      <li><b>UEPS:</b> <b>não</b> é aceito pela norma.</li>
-      <li><b>Identificação específica:</b> para itens que <b>não</b> são intercambiáveis, como obras de arte.</li></ul>
-      <p><b>Exemplo:</b> estoque de 10 un. a R$ 20; compra de 30 un. a R$ 24; venda de 20 un.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Custo da venda</th><th>Sobra</th></tr></thead><tbody>
-      <tr><td><b>PEPS</b></td><td>200 + 240 = <b>440</b></td><td><b>480</b></td></tr>
-      <tr><td><b>Média</b> (920 ÷ 40 = 23)</td><td>20 × 23 = <b>460</b></td><td><b>460</b></td></tr></tbody></table></div>
-      <p><b>Com preços em alta</b>, o PEPS dá <b>menor</b> custo, <b>maior</b> lucro e <b>maior</b> estoque final. Com preços em queda, inverte.</p>
-      <p>Estoques de <b>natureza e uso semelhantes</b> seguem o <b>mesmo critério</b>. Estar em outra cidade não justifica mudar.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>PEPS</b>O <b>primeiro</b> que entra é o <b>primeiro</b> que sai. Sobram os mais novos.</div><div class="ce-az"><b>Média ponderada</b>Usa a média, com o peso das quantidades.</div><div class="ce-vm"><b>UEPS</b><b>Não</b> é aceito pela norma.</div><div><b>Identificação específica</b>Para itens que <b>não</b> são intercambiáveis, como obras de arte.</div></div>
+      <h4>Exemplo: 10 un. a R$ 20; compra de 30 un. a R$ 24; venda de 20 un.</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Critério</th><th>Custo da venda</th><th>Sobra</th></tr></thead><tbody><tr><td><b>PEPS</b></td><td>200 + 240 = <b>440</b></td><td><b>480</b></td></tr><tr><td><b>Média</b> (920 ÷ 40 = 23)</td><td>20 × 23 = <b>460</b></td><td><b>460</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>📈 Com preços em alta, o PEPS dá</b><b>Menor</b> custo, <b>maior</b> lucro e <b>maior</b> estoque final. Com preços em queda, inverte.</div>`,
+      av: ['Não some e divida os <b>preços</b>: a média leva o peso das <b>quantidades</b>.', 'Estoques de <b>natureza e uso semelhantes</b> seguem o <b>mesmo critério</b>. Estar em outra cidade não justifica mudar.', 'No PEPS, sobram no estoque as compras <b>mais novas</b>.'] },
     { t: '🧮 CMV: a conta da prateleira', ini: 'soma o que havia com o que entrou e tira o que sobrou. O resultado é o que saiu.', h: `
-      <p><b>CMV = estoque inicial + compras líquidas − estoque final</b></p>
-      <p><b>Compras líquidas</b> = compras + fretes e seguros da compra − devoluções, abatimentos e descontos comerciais − tributos recuperáveis.</p>
+      <div class="ce-cx ce-az"><b>CMV</b>estoque inicial + compras líquidas − estoque final</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Somam nas compras líquidas</b><ul><li>Compras</li><li>Fretes e seguros da compra</li></ul></div><div class="ce-vm"><b>Diminuem</b><ul><li>Devoluções e abatimentos</li><li>Descontos comerciais</li><li>Tributos recuperáveis</li></ul></div></div>
       <p><b>Exemplo:</b> inicial 50, compras líquidas 200 e final 70: CMV = <b>180</b>.</p>
-      <ul><li><b>Inventário permanente:</b> o CMV é registrado <b>a cada venda</b>.</li>
-      <li><b>Inventário periódico:</b> o CMV sai <b>no fim do período</b>, depois da contagem.</li></ul>
-      <p><b>Quando o custo vira despesa?</b> No período em que a <b>receita da venda</b> é reconhecida.</p>` },
+      <div class="ce-cp"><div><b>Inventário permanente</b>CMV registrado <b>a cada venda</b></div><div><b>Inventário periódico</b>CMV <b>no fim do período</b>, depois da contagem</div></div>`,
+      av: ['O estoque <b>final</b> é subtraído. Quanto maior ele for, menor o CMV.', 'Use compras <b>líquidas</b>, e não o total das notas.', 'O custo vira despesa quando a <b>receita da venda</b> é reconhecida, e não na compra.'] },
     { t: '📉 Quando o estoque perde valor', ini: 'se o produto vai ser vendido por menos do que custou, o balanço precisa mostrar isso logo, sem esperar a venda.', h: `
-      <p><b>Valor realizável líquido (VRL)</b> = preço de venda estimado − custos para <b>concluir</b> − gastos para <b>vender</b>.</p>
-      <p><b>Exemplo:</b> custo de R$ 500. Preço de R$ 560, com R$ 40 para concluir e R$ 50 para vender. VRL = <b>R$ 470</b>. Perda de <b>R$ 30</b>.</p>
-      <ul><li>A comparação é, em geral, <b>item a item</b>. Ganho em um não compensa perda em outro.</li>
-      <li>A redução é <b>despesa do período</b> em que ocorre.</li>
-      <li>Se o valor se recuperar, a perda é <b>revertida</b>, <b>limitada à redução original</b>. O estoque nunca passa do custo.</li>
-      <li>A <b>matéria-prima</b> não é reduzida se o produto acabado for vendido pelo custo ou acima dele.</li></ul>
-      <p><b>VRL × valor justo:</b> o VRL é <b>específico da entidade</b>; o valor justo é o do mercado.</p>` }
+      <div class="ce-cx ce-az"><b>Valor realizável líquido (VRL)</b>preço de venda estimado − custos para <b>concluir</b> − gastos para <b>vender</b></div>
+      <h4>Exemplo: custo de R$ 500</h4>
+      <div class="ce-pa"><div>Preço de venda: <b>560</b></div><div>Menos 40 para concluir e 50 para vender: VRL = <b>470</b></div><div>Perda: 500 − 470 = <b>30</b></div></div>
+      <ul><li>A comparação é, em geral, <b>item a item</b>.</li><li>A redução é <b>despesa do período</b> em que ocorre.</li><li>Se o valor se recuperar, a perda é <b>revertida</b>, <b>limitada à redução original</b>.</li></ul>`,
+      av: ['Ganho em um item <b>não compensa</b> a perda em outro.', 'A <b>matéria-prima</b> não é reduzida se o produto acabado for vendido pelo custo ou acima dele.', 'VRL não é <b>valor justo</b>: o VRL é <b>específico da entidade</b>; o valor justo é o do mercado.'] }
   ],
   bizus: ['O que manda é a FINALIDADE do bem.', 'Recupera? Sai do custo. Não recupera? Fica no custo.', 'Preço subindo: PEPS dá Pouco custo e Polpudo lucro.', 'CMV: tinha + comprou − sobrou.', 'Custo ou VRL: o MENOR, item a item.'],
   jogos: [

@@ -4,39 +4,27 @@ const N = 'https://www1.cfc.org.br/sisweb/SRE/docs/NBCTA300(R1).pdf';
 centralAdd({
   id: 'aud-planejamento', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'NBC TA 300 (R1), conferida no texto do CFC · NBC TA 200 e NBC TA 320, em resumo nosso, conferidas em material de estudo',
+  novo: 1,
   resumo: [
     { t: '🗺️ Estratégia global e plano', ini: 'a estratégia é o mapa da viagem: aonde ir e quando. O plano é o roteiro detalhado: que rua pegar e a que horas.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Estratégia global</th><th>Plano de auditoria</th></tr></thead><tbody>
-      <tr><td><b>Alcance, época e direção</b></td><td><b>Natureza, época e extensão</b> dos procedimentos</td></tr>
-      <tr><td>Mais <b>geral</b></td><td>Mais <b>detalhado</b></td></tr>
-      <tr><td><b>Orienta</b> o plano</td><td>Descreve o que a equipe fará</td></tr></tbody></table></div>
-      <p>Um pode mudar o outro: não são, necessariamente, etapas isoladas ou em sequência.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Estratégia global</b><b>Alcance, época e direção</b>. Mais <b>geral</b>. <b>Orienta</b> o plano.</div><div class="ce-vd"><b>Plano de auditoria</b><b>Natureza, época e extensão</b> dos procedimentos. Mais <b>detalhado</b>.</div></div>`,
+      av: ['<b>Alcance e direção</b> são da estratégia. <b>Natureza e extensão</b>, do plano.', 'Um pode mudar o outro: não são, necessariamente, etapas <b>isoladas</b> ou em sequência.', '<b>Época</b> aparece nos dois.'] },
     { t: '🔄 Planejar é contínuo', ini: 'o plano não fica pronto e guardado na gaveta. Se aparece uma surpresa no meio do trabalho, o auditor muda o plano.', h: `
-      <ul><li>Planejamento <b>não é fase isolada</b>: é <b>contínuo e iterativo</b>.</li><li>O auditor <b>deve</b> atualizar a estratégia e o plano sempre que necessário.</li>
-      <li>Participam o <b>sócio do trabalho</b> e os outros <b>membros-chave</b> da equipe.</li>
-      <li>O auditor pode discutir o planejamento com a administração, mas a <b>responsabilidade continua dele</b>.</li></ul>
-      <p><b>Deve documentar:</b> a estratégia, o plano e as <b>mudanças significativas</b>, com os motivos.</p>` },
+      <div class="ce-cx ce-az"><b>Contínuo e iterativo</b>O auditor <b>deve</b> atualizar a estratégia e o plano sempre que necessário.</div>
+      <ul><li>Participam o <b>sócio do trabalho</b> e os outros <b>membros-chave</b> da equipe.</li><li><b>Deve documentar</b> a estratégia, o plano e as <b>mudanças significativas</b>, com os motivos.</li></ul>`,
+      av: ['Planejamento <b>não é fase isolada</b> do começo.', 'Pode discutir com a administração, mas a <b>responsabilidade continua do auditor</b>.', 'Mudou o plano? É preciso registrar o <b>motivo</b>.'] },
     { t: '⚠️ Risco de auditoria', ini: 'é o risco de o auditor dizer que está tudo certo quando não está. Parte desse risco vem da empresa; parte, do trabalho do auditor.', h: `
-      <p><b>Risco de auditoria:</b> dar <b>opinião inadequada</b> quando há distorção relevante.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Risco</th><th>O que é</th><th>De quem</th></tr></thead><tbody>
-      <tr><td><b>Inerente</b></td><td>Chance de distorção <b>antes</b> de considerar os controles</td><td>Entidade</td></tr>
-      <tr><td><b>De controle</b></td><td>O controle interno <b>não evita nem corrige</b> a distorção</td><td>Entidade</td></tr>
-      <tr><td><b>De detecção</b></td><td>Os <b>procedimentos</b> do auditor não acham a distorção</td><td><b>Auditor</b></td></tr></tbody></table></div>
-      <p>Inerente + controle formam o <b>risco de distorção relevante</b>, que existe <b>independentemente</b> da auditoria.</p>
-      <p><b>Fora do conceito:</b> dizer que há distorção quando não há, e o risco de negócio do auditor.</p>` },
+      <div class="ce-cx ce-vm"><b>Risco de auditoria</b>Dar <b>opinião inadequada</b> quando há distorção relevante.</div>
+      <div class="ce-cp"><div class="ce-am"><b>Inerente</b><small>entidade</small>Chance de distorção <b>antes</b> de considerar os controles</div><div class="ce-am"><b>De controle</b><small>entidade</small>O controle interno <b>não evita nem corrige</b> a distorção</div><div class="ce-az"><b>De detecção</b><small>auditor</small>Os <b>procedimentos</b> do auditor não acham a distorção</div></div>`,
+      av: ['Inerente + controle formam o <b>risco de distorção relevante</b>, que existe <b>independentemente</b> da auditoria.', 'Dizer que há distorção quando <b>não há</b> fica fora do conceito.', 'O risco de <b>negócio</b> do auditor também fica fora.'] },
     { t: '🎚️ Relação entre os riscos', ini: 'se a empresa é muito arriscada, o auditor precisa testar mais. Assim, diminui a chance de deixar passar um erro.', h: `
-      <p style="text-align:center"><b>Distorção relevante ↑ → detecção aceitável ↓ → mais testes</b></p>
-      <ul><li>A relação entre risco de distorção relevante e risco de detecção aceitável é <b>inversa</b>.</li>
-      <li>O auditor <b>avalia</b> os riscos da entidade e <b>controla</b> só o de detecção.</li>
-      <li>O risco de auditoria <b>nunca chega a zero</b>.</li></ul>
-      <p><b>Asseguração razoável:</b> nível <b>alto</b>, mas <b>não absoluto</b>, de segurança.</p>` },
+      <div class="ce-fx"><div class="ce-vm"><b>Distorção relevante ↑</b></div><div class="ce-am"><b>Detecção aceitável ↓</b></div><div class="ce-az"><b>Mais testes</b></div></div>
+      <p><b>Asseguração razoável:</b> nível <b>alto</b>, mas <b>não absoluto</b>, de segurança.</p>`,
+      av: ['A relação é <b>inversa</b>, e não direta.', 'O auditor <b>avalia</b> os riscos da entidade e <b>controla</b> só o de detecção.', 'O risco de auditoria <b>nunca chega a zero</b>.'] },
     { t: '📏 Materialidade', ini: 'nem todo erro importa. Importa o que pode mudar a decisão de quem lê o balanço. O auditor fixa um valor de referência e trabalha com um menor, por segurança.', h: `
-      <ul><li><b>Distorção relevante:</b> pode <b>influenciar as decisões</b> dos usuários, sozinha ou somada a outras.</li>
-      <li><b>Como fixar:</b> pelo <b>julgamento profissional</b>. A norma não impõe percentual.</li>
-      <li><b>Materialidade para execução:</b> valor <b>menor</b> que a materialidade global. Reduz a chance de a <b>soma</b> de erros pequenos passar do limite.</li>
-      <li><b>Revisão:</b> muda se surgir informação nova <b>durante</b> a auditoria.</li></ul>
-      <p><b>Atenção:</b> erro abaixo do valor <b>também</b> pode ser relevante, por sua <b>natureza</b>.</p>
-      <p><b>Relação com o risco:</b> quanto maior o risco avaliado, <b>menor</b> tende a ser a materialidade para execução.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Distorção relevante</b>Pode <b>influenciar as decisões</b> dos usuários, sozinha ou somada a outras</div><div class="ce-am"><b>Materialidade para execução</b>Valor <b>menor</b> que a global. Reduz a chance de a <b>soma</b> de erros pequenos passar do limite.</div></div>
+      <ul><li><b>Como fixar:</b> pelo <b>julgamento profissional</b>. A norma não impõe percentual.</li><li><b>Revisão:</b> muda se surgir informação nova <b>durante</b> a auditoria.</li></ul>`,
+      av: ['Erro abaixo do valor <b>também</b> pode ser relevante, por sua <b>natureza</b>.', 'Quanto <b>maior</b> o risco avaliado, <b>menor</b> tende a ser a materialidade para execução.', 'Não há <b>percentual</b> obrigatório na norma.'] }
   ],
   bizus: ['Estratégia é o mapa; plano é o roteiro.', 'Planejamento só termina quando a auditoria termina.', 'Inerente e controle são da empresa; detecção é do auditor.', 'Risco da empresa sobe, detecção aceitável desce.', 'Materialidade para execução é a margem de segurança.'],
   jogos: [

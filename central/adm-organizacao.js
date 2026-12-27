@@ -4,52 +4,35 @@ const C = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm',
 centralAdd({
   id: 'adm-organizacao', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Constituição, arts. 37, 150 e 173; Decreto-Lei 200/1967; Lei 13.303/2016; e Lei 11.107/2005, conferidos no Planalto; decisões do STF em resumo nosso, conferidas em material de estudo; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏗️ Desconcentrar × descentralizar', ini: 'o Estado pode dividir o trabalho dentro de casa ou passar a tarefa para outra pessoa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Desconcen&shy;tração</th><th>Descentra&shy;lização</th></tr></thead><tbody>
-      <tr><td><b>Cria</b></td><td><b>Órgãos</b></td><td><b>Entidades</b></td></tr>
-      <tr><td><b>Pessoas</b></td><td><b>Uma</b> só</td><td><b>Duas</b></td></tr>
-      <tr><td><b>Relação</b></td><td><b>Hierarquia</b></td><td><b>Vinculação</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Um ministério</td><td>Uma autarquia</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Desconcentração</b><ul><li>Cria <b>órgãos</b></li><li><b>Uma</b> só pessoa</li><li>Há <b>hierarquia</b></li><li>Ex.: um ministério</li></ul></div><div class="ce-vd"><b>Descentralização</b><ul><li>Cria <b>entidades</b></li><li><b>Duas</b> pessoas</li><li>Há <b>vinculação</b></li><li>Ex.: uma autarquia</li></ul></div></div>
       <p><b>Macete:</b> des<b>CO</b>ncentração cria <b>Ó</b>rgão; des<b>CE</b>ntralização cria <b>E</b>ntidade.</p>
-      <p><b>Descentralização pode ser:</b></p>
-      <ul><li><b>Por outorga</b> (ou serviços): a <b>lei</b> passa a tarefa a uma entidade.</li><li><b>Por delegação</b> (ou colaboração): um <b>contrato ou ato</b> passa a execução a um particular.</li></ul>
-      <p><b>Órgão não tem personalidade:</b> quem responde é a pessoa jurídica. O ato do agente é visto como ato <b>do órgão</b> (teoria do órgão).</p>` },
+      <h4>Descentralizar de dois jeitos</h4>
+      <div class="ce-cp"><div><b>Por outorga (ou serviços)</b>A <b>lei</b> passa a tarefa a uma entidade</div><div><b>Por delegação (ou colaboração)</b>Um <b>contrato ou ato</b> passa a execução a um particular</div></div>`,
+      av: ['<b>Órgão não tem personalidade</b>: quem responde é a pessoa jurídica.', 'O ato do agente é visto como ato <b>do órgão</b> (teoria do órgão).', 'Na delegação, o particular recebe só a <b>execução</b>.'] },
     { t: '🏛️ Administração indireta', ini: 'além dos ministérios e secretarias, há entidades com vida própria, como o INSS e a Petrobras.', h: `
-      <p><b>Quatro entidades:</b> autarquia, fundação pública, empresa pública e sociedade de economia mista.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entidade</th><th>A lei específica</th></tr></thead><tbody>
-      <tr><td><b>Autarquia</b></td><td><b>Cria</b></td></tr>
-      <tr><td><b>Empresa pública, economia mista e fundação</b></td><td><b>Autoriza</b> a criação; depois, há o registro</td></tr></tbody></table></div>
-      <p><b>Fundação:</b> uma <b>lei complementar</b> define as áreas em que ela pode atuar.</p>
-      <p><b>Fundação de direito público:</b> é tratada como autarquia. A <b>lei cria</b> a entidade.</p>
-      <p><b>Subsidiária:</b> precisa de autorização da lei. Basta uma previsão na <b>lei que criou a empresa matriz</b>.</p>
-      <p><b>Todas:</b> têm personalidade própria, fazem concurso, seguem a licitação e são controladas pelos tribunais de contas.</p>` },
+      <div class="ce-cx ce-az"><b>Quatro entidades</b>Autarquia, fundação pública, empresa pública e sociedade de economia mista.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Autarquia</b>A lei específica <b>cria</b></div><div class="ce-am"><b>Empresa pública, economia mista e fundação</b>A lei específica <b>autoriza</b> a criação; depois, há o registro</div></div>
+      <ul><li><b>Fundação:</b> uma <b>lei complementar</b> define as áreas em que ela pode atuar.</li><li><b>Subsidiária:</b> basta uma previsão na <b>lei que criou a empresa matriz</b>.</li><li><b>Todas:</b> têm personalidade própria, fazem concurso, seguem a licitação e são controladas pelos tribunais de contas.</li></ul>`,
+      av: ['A lei <b>cria</b> só a autarquia. As demais, <b>autoriza</b>.', '<b>Fundação de direito público</b> é exceção: tratada como autarquia, a <b>lei cria</b>.', 'Subsidiária não precisa de uma lei <b>própria</b> para cada uma.'] },
     { t: '🛡️ Autarquias e agências', ini: 'a autarquia é um pedaço do Estado com vida própria. Faz tarefas típicas do poder público.', h: `
-      <ul><li>Tem personalidade de direito <b>público</b>.</li><li>Executa atividade <b>típica</b> da Administração.</li><li>Seus bens são <b>públicos</b>: não podem ser penhorados.</li><li>Paga por <b>precatório</b>.</li><li>Tem <b>imunidade</b> de impostos, ligada às suas finalidades.</li><li>Tem <b>prazo em dobro</b> nos processos.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Agência reguladora</th><th>Agência executiva</th></tr></thead><tbody>
-      <tr><td><b>É</b></td><td>Autarquia de <b>regime especial</b></td><td>Autarquia ou fundação com <b>título</b></td></tr>
-      <tr><td><b>Marca</b></td><td>Dirigente com <b>mandato</b> fixo</td><td><b>Contrato de gestão</b> com metas</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Anatel</td><td>Inmetro</td></tr></tbody></table></div>
-      <p><b>Conselhos profissionais,</b> como o de Medicina, são autarquias. A <b>OAB</b> é exceção: o STF a trata como entidade única, fora da Administração.</p>` },
+      <h4>Autarquia</h4>
+      <ul><li>Tem personalidade de direito <b>público</b> e executa atividade <b>típica</b> da Administração.</li><li>Seus bens são <b>públicos</b>: não podem ser penhorados.</li><li>Paga por <b>precatório</b> e tem <b>prazo em dobro</b> nos processos.</li><li>Tem <b>imunidade</b> de impostos, ligada às suas finalidades.</li></ul>
+      <div class="ce-cp"><div class="ce-az"><b>Agência reguladora</b>Autarquia de <b>regime especial</b>. Dirigente com <b>mandato</b> fixo. Ex.: Anatel.</div><div class="ce-vd"><b>Agência executiva</b>Autarquia ou fundação com <b>título</b>. <b>Contrato de gestão</b> com metas. Ex.: Inmetro.</div></div>`,
+      av: ['Agência <b>executiva</b> é um <b>título</b>, e não um novo tipo de entidade.', '<b>Conselhos profissionais</b>, como o de Medicina, são autarquias.', 'A <b>OAB</b> é exceção: o STF a trata como entidade única, fora da Administração.'] },
     { t: '🏭 Empresas estatais', ini: 'o Estado também tem empresas. Algumas vendem produtos, outras prestam serviços.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Empresa pública</th><th>Economia mista</th></tr></thead><tbody>
-      <tr><td><b>Capital</b></td><td><b>Todo</b> público</td><td>Público e <b>privado</b></td></tr>
-      <tr><td><b>Forma</b></td><td><b>Qualquer</b> uma</td><td>Só <b>S.A.</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Caixa, Correios</td><td>Petrobras, Banco do Brasil</td></tr></tbody></table></div>
-      <p><b>As duas:</b></p>
-      <ul><li>têm personalidade de direito <b>privado</b>;</li><li>contratam por concurso, pela <b>CLT</b>, sem estabilidade;</li><li><b>não vão à falência</b> pela lei comum.</li></ul>
-      <p><b>Demissão:</b> para o STF, a dispensa do empregado concursado precisa de <b>motivo por escrito</b>, mas não de processo administrativo.</p>
-      <p><b>Atividade econômica × serviço público:</b> a que compete no mercado não pode ter <b>privilégio fiscal</b> que as concorrentes não têm. A que presta serviço público <b>sem concorrência</b>, como os Correios, pode ter imunidade e precatório.</p>
-      <p><b>Venda:</b> vender a <b>empresa matriz</b> exige autorização da lei e licitação. Vender a <b>subsidiária</b> não exige lei, segundo o STF.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Empresa pública</b><ul><li>Capital <b>todo</b> público</li><li><b>Qualquer</b> forma</li><li>Ex.: Caixa, Correios</li></ul></div><div class="ce-am"><b>Economia mista</b><ul><li>Capital público e <b>privado</b></li><li>Só <b>S.A.</b></li><li>Ex.: Petrobras, Banco do Brasil</li></ul></div></div>
+      <h4>As duas</h4>
+      <ul><li>Têm personalidade de direito <b>privado</b>.</li><li>Contratam por concurso, pela <b>CLT</b>, sem estabilidade.</li><li><b>Não vão à falência</b> pela lei comum.</li></ul>
+      <div class="ce-cx ce-az"><b>Concorrência faz diferença</b>A que compete no mercado não pode ter <b>privilégio fiscal</b>. A que presta serviço público <b>sem concorrência</b>, como os Correios, pode ter imunidade e precatório.</div>`,
+      av: ['<b>Demissão</b> do concursado precisa de <b>motivo por escrito</b>, mas não de processo administrativo (STF).', 'Vender a <b>matriz</b> exige autorização da lei e licitação. Vender a <b>subsidiária</b> não exige lei (STF).', 'Economia mista é só <b>S.A.</b>. Empresa pública pode ter qualquer forma.'] },
     { t: '🔗 Controle e consórcios públicos', ini: 'as entidades têm autonomia, mas o ministério acompanha se elas cumprem a sua finalidade.', h: `
-      <p><b>Tutela ou supervisão ministerial:</b> controle do ministério sobre a entidade. É <b>finalístico</b>: olha os <b>resultados e fins</b>, nos limites da lei.</p>
-      <ul><li><b>Não há hierarquia</b> entre o ministério e a autarquia.</li><li>O recurso ao ministério contra ato da entidade (<b>recurso hierárquico impróprio</b>) só existe se a <b>lei</b> previr.</li></ul>
-      <p><b>Consórcio público:</b> União, estados, DF e municípios se unem para um objetivo comum.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Nasce com</th></tr></thead><tbody>
-      <tr><td><b>Associação pública</b> (direito público)</td><td>A vigência das <b>leis</b> que ratificam o protocolo</td></tr>
-      <tr><td><b>Direito privado</b></td><td>O <b>registro</b> civil</td></tr></tbody></table></div>
-      <p>O consórcio de <b>direito público</b> integra a administração <b>indireta de todos</b> os entes consorciados.</p>
-      <p>A <b>União</b> só entra se também entrarem os <b>estados</b> onde ficam os municípios participantes.</p>` }
+      <div class="ce-cx ce-az"><b>Tutela ou supervisão ministerial</b>Controle do ministério sobre a entidade. É <b>finalístico</b>: olha os <b>resultados e fins</b>, nos limites da lei.</div>
+      <h4>Consórcio público: os entes se unem para um objetivo comum</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Forma</th><th>Nasce com</th></tr></thead><tbody><tr><td><b>Associação pública</b> (direito público)</td><td>A vigência das <b>leis</b> que ratificam o protocolo</td></tr><tr><td><b>Direito privado</b></td><td>O <b>registro</b> civil</td></tr></tbody></table></div>`,
+      av: ['<b>Não há hierarquia</b> entre o ministério e a autarquia. O recurso ao ministério (<b>hierárquico impróprio</b>) só existe se a <b>lei</b> previr.', 'O consórcio de <b>direito público</b> integra a administração <b>indireta de todos</b> os entes consorciados.', 'A <b>União</b> só entra se também entrarem os <b>estados</b> onde ficam os municípios participantes.'] }
   ],
   bizus: ['Concentração: órgão. Centralização: entidade.', 'Autarquia a lei cria; as outras a lei autoriza.', 'Reguladora tem mandato; executiva tem contrato de gestão.', 'Mista é sempre S.A.', 'Ministério e autarquia: vínculo, sem hierarquia.'],
   jogos: [

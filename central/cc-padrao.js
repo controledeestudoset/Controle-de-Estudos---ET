@@ -2,40 +2,34 @@
 centralAdd({
   id: 'cc-padrao', revisado: '2026-12-26',
   fontes: 'Doutrina consagrada de custos; exemplos e contas próprios, conferidos por cálculo',
+  novo: 1,
   resumo: [
     { t: '🎯 Custo-padrão', ini: 'é quanto o produto deveria custar. Depois, compara-se com o que custou de verdade.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Base</th><th>Uso</th></tr></thead><tbody>
-      <tr><td><b>Ideal</b></td><td>Eficiência <b>máxima</b>, sem falhas</td><td>Meta de <b>longo</b> prazo</td></tr>
-      <tr><td><b>Corrente</b></td><td>Considera falhas <b>que ainda não dá para eliminar</b></td><td>Meta do <b>próximo período</b></td></tr>
-      <tr><td><b>Estimado</b></td><td>Média do <b>passado</b></td><td>Previsão</td></tr></tbody></table></div>
-      <p>O corrente é <b>difícil, mas possível</b>. Serve para <b>controlar</b>: não substitui o custo real.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Base</th><th>Uso</th></tr></thead><tbody><tr><td><b>Ideal</b></td><td>Eficiência <b>máxima</b>, sem falhas</td><td>Meta de <b>longo</b> prazo</td></tr><tr><td><b>Corrente</b></td><td>Considera falhas <b>que ainda não dá para eliminar</b></td><td>Meta do <b>próximo período</b></td></tr><tr><td><b>Estimado</b></td><td>Média do <b>passado</b></td><td>Previsão</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>Para que serve</b><b>Controlar</b>: compara o real com o que deveria ser.</div>`,
+      av: ['O corrente é <b>difícil, mas possível</b>. O <b>ideal</b> é que não admite falhas.', 'Custo <b>estimado</b> não é padrão: usa a média do passado.', 'O padrão <b>não substitui</b> o custo real.'] },
     { t: '🔍 Variação de quantidade e de preço', ini: 'gastou mais do que devia? Pode ter usado mais material, pagado mais caro, ou os dois.', h: `
-      <p><b>Exemplo:</b> padrão de 2 kg a R$ 10. Real de 3 kg a R$ 12.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Variação</th><th>Conta</th><th>Valor</th></tr></thead><tbody>
-      <tr><td><b>Quantidade</b></td><td>1 kg a mais × preço <b>padrão</b> 10</td><td>10</td></tr>
-      <tr><td><b>Preço</b></td><td>R$ 2 a mais × quantidade <b>padrão</b> 2</td><td>4</td></tr>
-      <tr><td><b>Mista</b></td><td>1 × 2</td><td>2</td></tr>
-      <tr><td><b>Total</b></td><td>36 − 20</td><td><b>16</b></td></tr></tbody></table></div>
-      <p>Na <b>mão de obra</b>, a conta é igual. Os nomes mudam: <b>eficiência</b> (horas) e <b>taxa</b> (valor da hora).</p>` },
+      <h4>Exemplo: padrão de 2 kg a R$ 10; real de 3 kg a R$ 12</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Variação</th><th>Conta</th><th>Valor</th></tr></thead><tbody><tr><td><b>Quantidade</b></td><td>1 kg a mais × preço <b>padrão</b> 10</td><td>10</td></tr><tr><td><b>Preço</b></td><td>R$ 2 a mais × quantidade <b>padrão</b> 2</td><td>4</td></tr><tr><td><b>Mista</b></td><td>1 × 2</td><td>2</td></tr><tr><td><b>Total</b></td><td>36 − 20</td><td><b>16</b></td></tr></tbody></table></div>
+      <p>Na <b>mão de obra</b>, a conta é igual. Os nomes mudam: <b>eficiência</b> (horas) e <b>taxa</b> (valor da hora).</p>`,
+      av: ['Na quantidade, use o preço <b>padrão</b>. A banca põe o preço real.', 'As três partes somam o <b>total</b>. Use para conferir.', '<b>Eficiência</b> é a variação de quantidade, e <b>taxa</b>, a de preço.'] },
     { t: '🧷 Favorável, desfavorável e mista', ini: 'gastou mais que o padrão? Desfavorável. Gastou menos? Favorável.', h: `
-      <ul><li>Real <b>maior</b> que o padrão: <b>desfavorável</b>.</li><li>Real <b>menor</b> que o padrão: <b>favorável</b>.</li></ul>
+      <div class="ce-cp"><div class="ce-vm"><b>Desfavorável</b>Real <b>maior</b> que o padrão</div><div class="ce-vd"><b>Favorável</b>Real <b>menor</b> que o padrão</div></div>
       <p><b>A mista</b> só existe quando <b>quantidade e preço</b> mudam juntos.</p>
-      <p><b>Leia o enunciado:</b> algumas questões, inclusive do <b>Cebraspe</b>, juntam a mista à de <b>preço</b>. Nesse caso:</p>
-      <p>variação de preço = diferença de preço × quantidade <b>real</b>.</p>
-      <p>No exemplo anterior: 2 × 3 = <b>6</b>, que é 4 + 2.</p>` },
+      <div class="ce-cx ce-am"><b>📖 Leia o enunciado</b>Algumas questões, inclusive do <b>Cebraspe</b>, juntam a mista à de <b>preço</b>. Aí a conta é: diferença de preço × quantidade <b>real</b>. No exemplo: 2 × 3 = <b>6</b>, que é 4 + 2.</div>`,
+      av: ['Gastar <b>menos</b> que o padrão é <b>favorável</b>, por se tratar de custo.', 'A questão deu só <b>duas</b> variações? A mista está dentro da de preço.', 'Mudou só o preço ou só a quantidade? <b>Não há</b> mista.'] },
     { t: '🚧 Fator limitante', ini: 'faltam horas de máquina? Escolha o produto que dá mais dinheiro por hora, e não por unidade.', h: `
-      <p><b>Margem de contribuição</b> = preço − custos e despesas variáveis.</p>
-      <ul><li><b>Sem limitação:</b> prioridade à maior margem <b>por unidade</b>.</li><li><b>Com limitação:</b> maior margem <b>por unidade do recurso escasso</b>.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Produto</th><th>Margem</th><th>Horas</th><th>Por hora</th></tr></thead><tbody>
-      <tr><td>A</td><td>60</td><td>3</td><td>20</td></tr><tr><td>B</td><td>40</td><td>1</td><td><b>40</b></td></tr></tbody></table></div>
-      <p>Com poucas horas, o <b>B</b> vem primeiro, até o limite da <b>demanda</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Margem de contribuição</b>preço − custos e despesas variáveis</div>
+      <div class="ce-cp"><div class="ce-vd"><b>Sem limitação</b>Prioridade à maior margem <b>por unidade</b></div><div class="ce-am"><b>Com limitação</b>Maior margem <b>por unidade do recurso escasso</b></div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Produto</th><th>Margem</th><th>Horas</th><th>Por hora</th></tr></thead><tbody><tr><td>A</td><td>60</td><td>3</td><td>20</td></tr><tr><td>B</td><td>40</td><td>1</td><td><b>40</b></td></tr></tbody></table></div>
+      <p>Com poucas horas, o <b>B</b> vem primeiro, até o limite da <b>demanda</b>.</p>`,
+      av: ['Com fator limitante, o produto de maior margem <b>por unidade</b> pode perder.', 'Divida a margem pelo recurso que <b>falta</b>, e não por outro.', 'Atendida a demanda do primeiro, o que sobra vai para o <b>segundo</b>.'] },
     { t: '🏷️ Preço e decisões', ini: 'para decidir, olhe só o que muda com a decisão. O custo fixo que continua existindo não entra.', h: `
-      <p><b>Preço pelo markup:</b> custo ÷ (1 − percentuais sobre o <b>preço</b>).</p>
+      <div class="ce-cx ce-az"><b>Preço pelo markup</b>custo ÷ (1 − percentuais sobre o <b>preço</b>)</div>
       <p><b>Exemplo:</b> custo de 60; tributos, comissão e lucro somam 40% do preço. 60 ÷ 0,60 = <b>R$ 100</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Decisão</th><th>Compare</th></tr></thead><tbody>
-      <tr><td><b>Fabricar ou comprar</b></td><td>Preço do fornecedor × custos <b>que deixam de existir</b></td></tr>
-      <tr><td><b>Pedido especial</b>, com capacidade sobrando</td><td>Preço oferecido × custos <b>variáveis</b></td></tr></tbody></table></div>
-      <p>O custo fixo <b>que continua</b> é <b>irrelevante</b> para a decisão.</p>` }
+      <h4>Decisões</h4>
+      <div class="ce-cp"><div><b>Fabricar ou comprar</b>Preço do fornecedor × custos <b>que deixam de existir</b></div><div><b>Pedido especial, com capacidade sobrando</b>Preço oferecido × custos <b>variáveis</b></div></div>`,
+      av: ['Percentual sobre o <b>preço</b> não se soma ao custo: <b>divida</b>. 60 + 40% dá 84, e está errado.', 'O custo fixo <b>que continua</b> é <b>irrelevante</b> para a decisão.', 'O raciocínio do pedido especial só vale com <b>capacidade sobrando</b>.'] }
   ],
   bizus: ['Ideal é sonho; corrente é meta.', 'Muda um, segura o outro no padrão.', 'Mista: só quando os dois mudam.', 'Faltou recurso? Margem por recurso.', 'Só decide o custo que muda.'],
   jogos: [

@@ -4,50 +4,34 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-receita', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 179 e 187, conferidos no Planalto; CPC 47 e CPC 06 (NBC TG 47 e 06), em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '👣 Cinco passos da receita', ini: 'a receita nasce quando a empresa entrega o que prometeu, e não quando recebe.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Passo</th><th>Pergunta</th></tr></thead><tbody>
-      <tr><td><b>1. Contrato</b></td><td>Há acordo, e é <b>provável</b> receber?</td></tr>
-      <tr><td><b>2. Promessas</b></td><td>O que será entregue? São coisas <b>separadas</b>?</td></tr>
-      <tr><td><b>3. Preço</b></td><td>Quanto a empresa espera ter <b>direito</b> a receber?</td></tr>
-      <tr><td><b>4. Divisão</b></td><td>Quanto do preço cabe a <b>cada promessa</b>?</td></tr>
-      <tr><td><b>5. Receita</b></td><td>A promessa foi <b>cumprida</b>?</td></tr></tbody></table></div>
-      <p><b>A norma chama</b> cada promessa de <b>obrigação de performance</b>.</p>
-      <p><b>O contrato pode ser</b> escrito, verbal ou de costume.</p>
-      <p><b>Cliente pagou antes?</b> Ainda não há receita. É <b>passivo</b>: a empresa deve a entrega.</p>` },
+      <div class="ce-pa"><div><b>Contrato:</b> há acordo, e é provável receber?</div><div><b>Promessas:</b> o que será entregue? São coisas separadas?</div><div><b>Preço:</b> quanto a empresa espera ter direito a receber?</div><div><b>Divisão:</b> quanto do preço cabe a cada promessa?</div><div><b>Receita:</b> a promessa foi cumprida?</div></div>
+      <p>A norma chama cada promessa de <b>obrigação de performance</b>.</p>`,
+      av: ['O contrato pode ser escrito, <b>verbal</b> ou de costume.', 'Cliente pagou antes? Ainda não há receita: é <b>passivo</b>.', 'A receita vem quando a promessa é <b>cumprida</b>, e não quando o contrato é assinado.'] },
     { t: '⏱️ De uma vez ou aos poucos', ini: 'a promessa é cumprida quando o cliente passa a ter o controle.', h: `
-      <p><b>Aos poucos</b>, se ocorrer <b>um</b> destes casos:</p>
-      <ul><li>o cliente <b>recebe e usa</b> enquanto a empresa trabalha, como na limpeza;</li><li>a empresa melhora algo que <b>já é do cliente</b>, como obra no terreno dele;</li><li>o item <b>não serve para outro</b> cliente, e a empresa pode cobrar pelo que já fez.</li></ul>
-      <p><b>Fora disso</b>, a receita vem <b>de uma vez</b>, na entrega.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Exemplo de obra</th><th>Valor</th></tr></thead><tbody>
-      <tr><td>Preço</td><td>500.000</td></tr>
-      <tr><td>Custo total previsto</td><td>400.000</td></tr>
-      <tr><td>Custo até agora</td><td>100.000</td></tr>
-      <tr><td><b>Andamento</b></td><td>25%</td></tr>
-      <tr><td><b>Receita</b></td><td><b>125.000</b></td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Aos poucos</b>Se ocorrer <b>um</b> dos casos abaixo</div><div><b>De uma vez</b>Fora disso, na <b>entrega</b></div></div>
+      <h4>Os três casos</h4>
+      <ul><li>O cliente <b>recebe e usa</b> enquanto a empresa trabalha, como na limpeza.</li><li>A empresa melhora algo que <b>já é do cliente</b>, como obra no terreno dele.</li><li>O item <b>não serve para outro</b> cliente, e a empresa pode cobrar pelo que já fez.</li></ul>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Exemplo de obra</th><th>Valor</th></tr></thead><tbody><tr><td>Preço</td><td>500.000</td></tr><tr><td>Custo total previsto</td><td>400.000</td></tr><tr><td>Custo até agora</td><td>100.000</td></tr><tr><td><b>Andamento</b></td><td>25%</td></tr><tr><td><b>Receita</b></td><td><b>125.000</b></td></tr></tbody></table></div>`,
+      av: ['Basta <b>um</b> dos três casos. O item exige todos.', 'O andamento usa o custo até agora sobre o custo <b>total previsto</b>, e não sobre o preço.', 'No terceiro caso, são duas exigências: não servir para outro <b>e</b> poder cobrar pelo feito.'] },
     { t: '🧾 Qual é o valor', ini: 'a receita é o que a empresa espera ganhar por conta própria.', h: `
       <p><b>Pacote com várias promessas:</b> divida pelo preço de cada uma <b>em separado</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Preço sozinho</th><th>No pacote de 900</th></tr></thead><tbody>
-      <tr><td>Máquina</td><td>800 (80%)</td><td><b>720</b></td></tr>
-      <tr><td>Suporte</td><td>200 (20%)</td><td><b>180</b></td></tr></tbody></table></div>
-      <p><b>Outros casos:</b></p>
-      <ul><li><b>Bônus ou multa incerta:</b> estime, e só conte o que for <b>altamente provável</b> não perder.</li><li><b>Devolução esperada:</b> <b>não</b> é receita. Fica no passivo.</li><li><b>Prazo longo:</b> separe os <b>juros</b>.</li><li><b>Intermediário:</b> a receita é só a <b>comissão</b>.</li></ul>
-      <p><b>Comissão do vendedor</b> paga só porque o contrato saiu: vira <b>ativo</b>, se puder ser recuperada. Se durar até <b>1 ano</b>, pode ir direto para despesa.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Item</th><th>Preço sozinho</th><th>No pacote de 900</th></tr></thead><tbody><tr><td>Máquina</td><td>800 (80%)</td><td><b>720</b></td></tr><tr><td>Suporte</td><td>200 (20%)</td><td><b>180</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Bônus ou multa incerta</b>Estime, e só conte o que for <b>altamente provável</b> não perder.</div><div class="ce-vm"><b>Devolução esperada</b><b>Não</b> é receita. Fica no passivo.</div><div><b>Prazo longo</b>Separe os <b>juros</b>.</div><div><b>Intermediário</b>A receita é só a <b>comissão</b>.</div></div>`,
+      av: ['O desconto do pacote é dividido <b>em proporção</b>, e não só no item mais caro.', 'Quem só <b>intermedeia</b> não registra o preço cheio.', '<b>Comissão</b> paga só porque o contrato saiu vira <b>ativo</b>, se for recuperável. Até <b>1 ano</b>, pode ir direto para despesa.'] },
     { t: '🔑 Quem aluga para usar', ini: 'em regra, o contrato de aluguel de um bem vai para o balanço.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>No início</th><th>Depois</th></tr></thead><tbody>
-      <tr><td>Ativo: <b>direito de uso</b></td><td><b>Depre&shy;ciação</b></td></tr>
-      <tr><td>Passivo: parcelas a <b>valor presente</b></td><td><b>Juros</b> somam, paga&shy;mentos reduzem</td></tr></tbody></table></div>
-      <p><b>Custo do direito de uso:</b></p>
-      <ul><li>o valor do <b>passivo</b>;</li><li>+ o que foi <b>pago até o início</b>;</li><li>+ custos <b>diretos</b> do contrato;</li><li>+ gasto previsto para <b>devolver</b> o bem como combinado;</li><li>− <b>incentivos</b> recebidos.</li></ul>
-      <p><b>Pode ficar fora do balanço:</b> contrato de até <b>12 meses</b>, sem opção de compra, ou bem de <b>baixo valor</b>. Aí é só <b>despesa</b>.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>Ativo</b><span><b>Direito de uso</b></span><small>depois: depreciação</small></div><div class="ce-vm"><b>Passivo</b><span>Parcelas a <b>valor presente</b></span><small>juros somam, pagamentos reduzem</small></div></div>
+      <h4>Custo do direito de uso</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>Soma</b><ul><li>Valor do <b>passivo</b></li><li>O que foi <b>pago até o início</b></li><li>Custos <b>diretos</b> do contrato</li><li>Gasto previsto para <b>devolver</b> o bem como combinado</li></ul></div><div class="ce-vm"><b>Diminui</b><b>Incentivos</b> recebidos</div></div>
+      <div class="ce-cx ce-am"><b>Pode ficar fora do balanço</b>Contrato de até <b>12 meses</b>, sem opção de compra, ou bem de <b>baixo valor</b>. Aí é só <b>despesa</b>.</div>`,
+      av: ['Para quem <b>usa</b>, em regra, tudo vai ao balanço. A divisão em financeiro e operacional é do <b>dono</b>.', 'A parcela não é toda despesa: uma parte reduz o <b>passivo</b>.', 'Contrato de até 12 meses com <b>opção de compra</b> não entra na dispensa.'] },
     { t: '🏠 Quem é o dono do bem', ini: 'o dono, chamado arrendador, ainda separa dois tipos.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Riscos e benefícios</th><th>No balanço do dono</th></tr></thead><tbody>
-      <tr><td><b>Finan&shy;ceiro</b></td><td><b>Passam</b> ao outro</td><td>Valor a <b>receber</b></td></tr>
-      <tr><td><b>Opera&shy;cional</b></td><td><b>Ficam</b> com o dono</td><td>O <b>próprio bem</b></td></tr></tbody></table></div>
-      <p><b>Sinais de financeiro:</b></p>
-      <ul><li>o bem <b>passa</b> para quem usa no fim;</li><li>há opção de compra <b>barata</b>;</li><li>o prazo cobre a <b>maior parte</b> da vida do bem;</li><li>as parcelas somam <b>quase todo</b> o valor justo;</li><li>o bem é <b>feito sob medida</b>.</li></ul>
-      <p><b>Vale a essência</b>, e não o nome do contrato.</p>
-      <p><b>No operacional</b>, o dono registra a <b>receita</b> do aluguel e a <b>depreciação</b> do bem.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Financeiro</b>Riscos e benefícios <b>passam</b> ao outro. O dono registra um valor a <b>receber</b>.</div><div><b>Operacional</b>Riscos e benefícios <b>ficam</b> com o dono. Ele mantém o <b>próprio bem</b>.</div></div>
+      <h4>Sinais de financeiro</h4>
+      <ul><li>O bem <b>passa</b> para quem usa no fim.</li><li>Há opção de compra <b>barata</b>.</li><li>O prazo cobre a <b>maior parte</b> da vida do bem.</li><li>As parcelas somam <b>quase todo</b> o valor justo.</li><li>O bem é <b>feito sob medida</b>.</li></ul>`,
+      av: ['Vale a <b>essência</b>, e não o nome do contrato.', 'No operacional, quem deprecia o bem é o <b>dono</b>.', 'No financeiro, o bem <b>sai</b> do balanço do dono e entra um valor a receber.'] }
   ],
   bizus: ['Entregou, reconheceu. Recebeu antes, deve.', 'Usa enquanto faz: receita aos poucos.', 'Intermediário só ganha a comissão.', 'Alugou para usar: ativo de um lado, passivo do outro.', 'Dono: quem ficou com o risco?'],
   jogos: [

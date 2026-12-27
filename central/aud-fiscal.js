@@ -4,41 +4,29 @@ const L9 = 'https://www.planalto.gov.br/ccivil_03/leis/l9430.htm', DL = 'https:/
 centralAdd({
   id: 'aud-fiscal', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'Decreto-Lei 1.598/1977, art. 12, e Lei 9.430/1996, arts. 40 a 42, conferidos no Planalto; testes nas contas, doutrina consagrada; exemplos e contas próprios',
+  novo: 1,
   resumo: [
     { t: '💸 Caixa estourado', ini: 'ninguém tira da gaveta mais dinheiro do que há nela. Se o livro mostra isso, faltou registrar alguma entrada.', h: `
-      <p><b>Saldo credor de caixa</b> = pagamentos registrados <b>maiores</b> que o dinheiro disponível.</p>
-      <p><b>Exemplo:</b> saldo inicial de 50 + entradas de 120 − pagamentos de 200 = <b>30 credor</b>.</p>
-      <p>A lei <b>presume omissão de receita</b>. A presunção é <b>relativa</b>: o contribuinte pode provar o contrário.</p>
-      <p><b>Cuidado com a conta:</b> em uma série contínua, <b>não some</b> os saldos credores. O <b>maior</b> deles mostra a falta mínima acumulada.</p>` },
+      <div class="ce-cx ce-vm"><b>Saldo credor de caixa</b>Pagamentos registrados <b>maiores</b> que o dinheiro disponível. A lei <b>presume omissão de receita</b>.</div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo</b>Saldo inicial de 50 + entradas de 120 − pagamentos de 200 = <b>30 credor</b>.</div>`,
+      av: ['A presunção é <b>relativa</b>: o contribuinte pode provar o contrário.', 'Em uma série contínua, <b>não some</b> os saldos credores.', 'O <b>maior</b> deles mostra a falta mínima acumulada.'] },
     { t: '🙈 Pagamento e passivo', ini: 'para o caixa não estourar no papel, a empresa pode esconder pagamentos ou fingir que ainda deve.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>O que aparece</th></tr></thead><tbody>
-      <tr><td><b>Pagamento não escriturado</b></td><td>Compra ou bem <b>fora</b> dos registros</td></tr>
-      <tr><td><b>Passivo fictício</b></td><td>Dívida <b>já paga</b> ou <b>sem comprovação</b>, ainda no passivo</td></tr></tbody></table></div>
-      <p>Os dois casos também fazem <b>presumir</b> omissão de receita.</p>
-      <p><b>Não confunda:</b></p>
-      <ul><li>passivo <b>fictício:</b> registrado, mas <b>não existe</b>;</li><li>passivo <b>oculto:</b> existe, mas <b>não foi registrado</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Pagamento não escriturado</b>Compra ou bem <b>fora</b> dos registros</div><div class="ce-am"><b>Passivo fictício</b>Dívida <b>já paga</b> ou <b>sem comprovação</b>, ainda no passivo</div></div>
+      <p>Os dois casos também fazem <b>presumir</b> omissão de receita.</p>`,
+      av: ['Passivo <b>fictício</b>: registrado, mas <b>não existe</b>.', 'Passivo <b>oculto</b>: existe, mas <b>não foi registrado</b>.', 'Dívida <b>já paga</b> e mantida no passivo é fictícia.'] },
     { t: '🏦 Depósitos e suprimentos', ini: 'entrou dinheiro no banco? O Fisco pergunta de onde veio. Sem prova, a lei trata como receita.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Regra</th></tr></thead><tbody>
-      <tr><td><b>Depósito sem origem</b></td><td>Presume omissão, se o titular, <b>intimado</b>, não comprovar a <b>origem</b></td></tr>
-      <tr><td><b>Dinheiro posto por sócio</b></td><td><b>Provada</b> a omissão, pode servir para <b>arbitrar</b> a receita, sem prova da <b>entrega</b> e da <b>origem</b></td></tr></tbody></table></div>
-      <ul><li>Os créditos são vistos <b>um a um</b>.</li><li><b>Transferências</b> entre contas da mesma pessoa <b>não contam</b>.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Depósito sem origem</b><b>Presume</b> omissão, se o titular, <b>intimado</b>, não comprovar a <b>origem</b></div><div class="ce-am"><b>Dinheiro posto por sócio</b><b>Provada</b> a omissão, pode servir para <b>arbitrar</b> a receita, sem prova da <b>entrega</b> e da <b>origem</b></div></div>`,
+      av: ['Sem <b>intimação</b> do titular, o depósito não gera a presunção.', 'Os créditos são vistos <b>um a um</b>.', '<b>Transferências</b> entre contas da mesma pessoa <b>não contam</b>.'] },
     { t: '📦 Contar mercadorias', ini: 'some o que havia com o que entrou. Tire o que sobrou. O resto só pode ter saído.', h: `
-      <p><b>Saídas esperadas</b> = estoque inicial + compras − estoque final.</p>
-      <p><b>Exemplo:</b> 200 + 900 − 150 = <b>950</b> saídas. Vendas registradas: 870. Diferença: <b>80</b>.</p>
-      <p>Receita omitida = diferença <b>×</b> preço <b>médio</b>. Com preço de R$ 50: 80 × 50 = <b>R$ 4.000</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Contagem física</th><th>Primeira suspeita</th></tr></thead><tbody>
-      <tr><td><b>Menor</b> que a esperada</td><td><b>Venda</b> sem registro</td></tr>
-      <tr><td><b>Maior</b> que a esperada</td><td><b>Compra</b> sem registro</td></tr></tbody></table></div>
-      <p>Antes de concluir, verifique perdas, devoluções e bens de terceiros.</p>` },
+      <div class="ce-cx ce-az"><b>🧮 Saídas esperadas = estoque inicial + compras − estoque final</b>200 + 900 − 150 = <b>950</b>. Vendas registradas: 870. Diferença: <b>80</b>. Com preço médio de R$ 50: 80 × 50 = <b>R$ 4.000</b> de receita omitida.</div>
+      <div class="ce-cp"><div class="ce-vm"><b>Contagem menor que a esperada</b>Primeira suspeita: <b>venda</b> sem registro</div><div class="ce-am"><b>Contagem maior que a esperada</b>Primeira suspeita: <b>compra</b> sem registro</div></div>`,
+      av: ['<b>Faltou</b> mercadoria: venda. <b>Sobrou</b>: compra.', 'A diferença se multiplica pelo preço <b>médio</b>.', 'Antes de concluir, verifique <b>perdas, devoluções</b> e bens de terceiros.'] },
     { t: '🔎 Testes nas contas', ini: 'em geral, o risco do ativo é estar inflado. O do passivo é estar escondido. Por isso, os testes têm direção.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Teste típico</th></tr></thead><tbody>
-      <tr><td><b>Caixa</b></td><td><b>Contagem</b> física</td></tr>
-      <tr><td><b>Bancos</b></td><td><b>Confirmação</b> externa e conciliação</td></tr>
-      <tr><td><b>Clientes</b></td><td><b>Confirmação</b> e recebimentos posteriores</td></tr>
-      <tr><td><b>Estoques</b></td><td><b>Acompanhar</b> o inventário</td></tr>
-      <tr><td><b>Fornecedores</b></td><td>Pagamentos <b>posteriores</b> ao balanço</td></tr></tbody></table></div>
-      <p><b>Direção do teste:</b></p>
-      <ul><li>do <b>registro</b> ao documento: vê se o registrado <b>existe</b>;</li><li>do <b>documento</b> ao registro: vê se <b>falta</b> algo.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Conta</th><th>Teste típico</th></tr></thead><tbody><tr><td><b>Caixa</b></td><td><b>Contagem</b> física</td></tr><tr><td><b>Bancos</b></td><td><b>Confirmação</b> externa e conciliação</td></tr><tr><td><b>Clientes</b></td><td><b>Confirmação</b> e recebimentos posteriores</td></tr><tr><td><b>Estoques</b></td><td><b>Acompanhar</b> o inventário</td></tr><tr><td><b>Fornecedores</b></td><td>Pagamentos <b>posteriores</b> ao balanço</td></tr></tbody></table></div>
+      <h4>Direção do teste</h4>
+      <div class="ce-fx"><div class="ce-am"><b>Registro</b></div><div><b>Documento</b><span>O registrado <b>existe</b>?</span></div></div>
+      <div class="ce-fx"><div class="ce-am"><b>Documento</b></div><div><b>Registro</b><span><b>Falta</b> algo?</span></div></div>`,
+      av: ['<b>Fornecedores</b>: pagamentos <b>posteriores</b> ao balanço ajudam a achar passivo oculto.', '<b>Caixa</b> se conta. <b>Banco</b> se confirma.', 'No <b>estoque</b>, o auditor <b>acompanha</b> o inventário.'] }
   ],
   bizus: ['Caixa nunca fica negativo.', 'Fictício está no papel; oculto está fora dele.', 'Depósito sem origem, depois de intimado: receita.', 'Inicial mais compras menos final.', 'Do livro ao papel: existe? Do papel ao livro: falta?'],
   jogos: [

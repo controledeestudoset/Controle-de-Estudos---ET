@@ -4,37 +4,26 @@ const L = 'https://www.planalto.gov.br/ccivil_03/leis/l4320.htm';
 centralAdd({
   id: 'afo-despesa', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 4.320/1964, arts. 12 e 58 a 64, conferidos no Planalto; classificações institucional, funcional e programática (MTO e Portaria 42/1999), em resumo nosso, conferidas em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🏢 Quem gasta e em que área', ini: 'cada gasto tem um endereço. Ele diz quem gasta e em que assunto.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Classificação</th><th>Responde</th><th>Partes</th></tr></thead><tbody>
-      <tr><td><b>Institucional</b></td><td><b>Quem</b> é o responsável?</td><td>Órgão e unidade orçamentária</td></tr>
-      <tr><td><b>Funcional</b></td><td>Em que <b>área</b>?</td><td>Função e subfunção</td></tr></tbody></table></div>
-      <p><b>Função:</b> a área maior, como Saúde. <b>Subfunção:</b> uma parte dela, como Atenção Básica.</p>
-      <p><b>A funcional é igual</b> para União, Estados, DF e Municípios. Assim, dá para somar os gastos do país todo.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Classificação</th><th>Responde</th><th>Partes</th></tr></thead><tbody><tr><td><b>Institucional</b></td><td><b>Quem</b> é o responsável?</td><td>Órgão e unidade orçamentária</td></tr><tr><td><b>Funcional</b></td><td>Em que <b>área</b>?</td><td>Função e subfunção</td></tr></tbody></table></div>
+      <div class="ce-fx"><div class="ce-az"><b>Função</b><span>A área maior. Ex.: Saúde.</span></div><div><b>Subfunção</b><span>Uma parte dela. Ex.: Atenção Básica.</span></div></div>`,
+      av: ['<b>Institucional</b> diz <b>quem</b> gasta. <b>Funcional</b> diz em que <b>área</b>.', 'A funcional é <b>igual</b> para União, Estados, DF e Municípios.', 'Por isso dá para <b>somar</b> os gastos do país todo.'] },
     { t: '🎯 Programa e ações', ini: 'programa é um conjunto de ações para resolver um problema.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ação</th><th>Marca</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Projeto</b></td><td>Tem <b>fim</b>; cria ou melhora algo</td><td>Construir uma escola</td></tr>
-      <tr><td><b>Atividade</b></td><td>É <b>contínua</b>; mantém o serviço</td><td>Limpar as escolas</td></tr>
-      <tr><td><b>Operação especial</b></td><td><b>Não gera</b> produto nem serviço</td><td>Pagar dívida e sentença judicial</td></tr></tbody></table></div>` },
+      <div class="ce-cp"><div class="ce-az"><b>Projeto</b><small>Construir uma escola</small>Tem <b>fim</b>. Cria ou melhora algo.</div><div class="ce-vd"><b>Atividade</b><small>Limpar as escolas</small>É <b>contínua</b>. Mantém o serviço.</div><div><b>Operação especial</b><small>Pagar dívida e sentença judicial</small><b>Não gera</b> produto nem serviço</div></div>`,
+      av: ['<b>Tem fim?</b> Projeto. <b>Não para?</b> Atividade.', 'Pagar <b>dívida</b> é operação especial, e não atividade.', '<b>Construir</b> a escola é projeto. <b>Manter</b> a escola é atividade.'] },
     { t: '🧾 Natureza da despesa', ini: 'aqui se pergunta o que se compra e que efeito isso tem.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Corrente</th><th>De capital</th></tr></thead><tbody>
-      <tr><td>Pessoal e encargos</td><td><b>Investimentos</b></td></tr>
-      <tr><td><b>Juros</b> da dívida</td><td><b>Inversões financeiras</b></td></tr>
-      <tr><td>Material de consumo e serviços</td><td><b>Amortização</b> da dívida</td></tr></tbody></table></div>
-      <p><b>Investimento:</b> cria algo <b>novo</b>. Ex.: obra, equipamento.</p>
-      <p><b>Inversão financeira:</b> compra o que <b>já existe</b>. Ex.: prédio já em uso.</p>
-      <p><b>Cuidado:</b> o imóvel necessário para fazer uma <b>obra</b> é <b>investimento</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Corrente</th><th>De capital</th></tr></thead><tbody><tr><td>Pessoal e encargos</td><td><b>Investimentos</b></td></tr><tr><td><b>Juros</b> da dívida</td><td><b>Inversões financeiras</b></td></tr><tr><td>Material de consumo e serviços</td><td><b>Amortização</b> da dívida</td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-az"><b>Investimento</b>Cria algo <b>novo</b>. Ex.: obra, equipamento.</div><div class="ce-am"><b>Inversão financeira</b>Compra o que <b>já existe</b>. Ex.: prédio já em uso.</div></div>`,
+      av: ['O imóvel necessário para fazer uma <b>obra</b> é <b>investimento</b>.', '<b>Juros</b> da dívida são correntes. A <b>amortização</b> é de capital.', 'Prédio <b>já em uso</b> é inversão financeira.'] },
     { t: '🪜 Estágios', ini: 'o gasto também dá passos: reservar, conferir e pagar.', h: `
-      <ul><li><b>1. Fixação:</b> a lei autoriza o gasto.</li><li><b>2. Empenho:</b> a autoridade <b>cria a obrigação</b> de pagamento.</li><li><b>3. Liquidação:</b> confere-se se o credor <b>tem direito</b>, com contrato, nota de empenho e prova da entrega.</li><li><b>4. Pagamento:</b> o credor recebe.</li></ul>
-      <p><b>Ordem de pagamento:</b> é o <b>despacho</b> da autoridade que manda pagar.</p>
-      <p><b>Nunca:</b> despesa <b>sem prévio empenho</b>, nem pagamento <b>antes da liquidação</b>.</p>` },
+      <div class="ce-fx"><div><b>Fixação</b><span>A lei autoriza o gasto</span></div><div class="ce-az"><b>Empenho</b><span>A autoridade <b>cria a obrigação</b> de pagamento</span></div><div class="ce-am"><b>Liquidação</b><span>Confere-se se o credor <b>tem direito</b></span></div><div class="ce-vd"><b>Pagamento</b><span>O credor recebe</span></div></div>
+      <ul><li><b>Liquidação:</b> usa contrato, nota de empenho e prova da entrega.</li><li><b>Ordem de pagamento:</b> é o <b>despacho</b> da autoridade que manda pagar.</li></ul>`,
+      av: ['Nunca há despesa <b>sem prévio empenho</b>.', 'Nunca há pagamento <b>antes da liquidação</b>.', 'Conferir a <b>entrega</b> é liquidação, e não empenho.'] },
     { t: '📌 Tipos de empenho', ini: 'empenhar é separar parte do dinheiro autorizado para uma conta que virá.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Quando</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Ordinário</b></td><td>Valor certo, pago de <b>uma vez</b></td><td>Compra de uma mesa</td></tr>
-      <tr><td><b>Estimativa</b></td><td>Valor <b>não se sabe</b> antes</td><td>Conta de luz</td></tr>
-      <tr><td><b>Global</b></td><td>Valor certo, pago em <b>parcelas</b></td><td>Aluguel do ano</td></tr></tbody></table></div>
-      <p><b>Limite:</b> o empenho não passa do <b>crédito concedido</b>.</p>
-      <p><b>Nota de empenho</b> é o documento. A lei pode dispensar a <b>nota</b> em casos especiais; o <b>empenho</b>, não.</p>` }
+      <div class="ce-cp"><div class="ce-az"><b>Ordinário</b><small>Compra de uma mesa</small>Valor certo, pago de <b>uma vez</b></div><div class="ce-am"><b>Estimativa</b><small>Conta de luz</small>Valor que <b>não se sabe</b> antes</div><div class="ce-vd"><b>Global</b><small>Aluguel do ano</small>Valor certo, pago em <b>parcelas</b></div></div>`,
+      av: ['O empenho não passa do <b>crédito concedido</b>.', 'A lei pode dispensar a <b>nota</b> de empenho em casos especiais. O <b>empenho</b>, não.', 'Aluguel do ano é <b>global</b>. Conta de luz é <b>estimativa</b>.'] }
   ],
   bizus: ['Institucional: quem. Funcional: onde.', 'Projeto acaba; atividade continua.', 'Novo é investimento; pronto é inversão.', 'Empenha, liquida, paga.', 'Dispensa-se a nota, não o empenho.'],
   jogos: [

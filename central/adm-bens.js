@@ -4,50 +4,30 @@ const B = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm',
 centralAdd({
   id: 'adm-bens', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 98 a 103; Constituição, arts. 20, 26 e 183; e Lei 14.133/2021, art. 76, conferidos no Planalto; formas de uso por particular e Súmulas 340 do STF e 619 do STJ em resumo nosso; casos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏞️ O que é bem público', ini: 'rua, praça, escola pública e terreno vazio da prefeitura são bens públicos, cada um de um tipo.', h: `
-      <p><b>É público</b> o bem que pertence a pessoa jurídica de <b>direito público</b>: União, estados, DF, municípios, autarquias e fundações públicas de direito público.</p>
-      <p><b>Todos os outros são particulares.</b> Por isso, os bens de <b>empresa pública</b> e de <b>economia mista</b> são <b>privados</b>.</p>
-      <p><b>Exceção na prática:</b> se a estatal presta <b>serviço público</b>, os bens <b>usados no serviço</b> têm a mesma proteção dos públicos.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Para que serve</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Uso comum</b></td><td><b>Todos</b> usam</td><td>Rua, praça, praia</td></tr>
-      <tr><td><b>Uso especial</b></td><td>Um <b>serviço</b></td><td>Escola, fórum</td></tr>
-      <tr><td><b>Dominical</b></td><td><b>Nenhum</b> uso público</td><td>Terreno sem uso</td></tr></tbody></table></div>
-      <p><b>O uso comum pode ser pago?</b> <b>Sim</b>, se a lei permitir. Exemplo: estacionamento rotativo na rua.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>É público</b>O que pertence a pessoa jurídica de <b>direito público</b>: União, estados, DF, municípios, autarquias e fundações públicas de direito público</div><div><b>É particular</b><b>Todos os outros</b>. Por isso, os de <b>empresa pública</b> e de <b>economia mista</b> são <b>privados</b>.</div></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Tipo</th><th>Para que serve</th><th>Exemplo</th></tr></thead><tbody><tr><td><b>Uso comum</b></td><td><b>Todos</b> usam</td><td>Rua, praça, praia</td></tr><tr><td><b>Uso especial</b></td><td>Um <b>serviço</b></td><td>Escola, fórum</td></tr><tr><td><b>Dominical</b></td><td><b>Nenhum</b> uso público</td><td>Terreno sem uso</td></tr></tbody></table></div>`,
+      av: ['Se a estatal presta <b>serviço público</b>, os bens <b>usados no serviço</b> têm a mesma proteção dos públicos.', 'O uso comum <b>pode ser pago</b>, se a lei permitir. Ex.: estacionamento rotativo na rua.', '<b>Escola e fórum</b> são de uso <b>especial</b>, e não comum.'] },
     { t: '🔁 Afetação e desafetação', ini: 'o mesmo bem pode mudar de tipo. Um terreno vazio vira escola, por exemplo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Afetação</th><th>Desafetação</th></tr></thead><tbody>
-      <tr><td><b>O que faz</b></td><td><b>Dá</b> um uso público</td><td><b>Tira</b> o uso público</td></tr>
-      <tr><td><b>O bem vira</b></td><td>Uso comum ou especial</td><td><b>Dominical</b></td></tr></tbody></table></div>
-      <p><b>Por que importa?</b> O bem <b>afetado não pode ser vendido</b> enquanto tiver esse uso. Só o <b>dominical</b> pode.</p>
-      <p><b>Só parar de usar basta?</b> <b>Não</b>, em regra. O simples <b>abandono</b> do prédio não desafeta o bem: é preciso um ato do poder público ou uma lei.</p>` },
+      <div class="ce-fx"><div class="ce-am"><b>Dominical</b></div><div class="ce-az"><b>Afetação</b><span><b>Dá</b> um uso público</span></div><div class="ce-vd"><b>Uso comum ou especial</b></div></div>
+      <div class="ce-fx"><div class="ce-vd"><b>Uso comum ou especial</b></div><div class="ce-vm"><b>Desafetação</b><span><b>Tira</b> o uso público</span></div><div class="ce-am"><b>Dominical</b></div></div>
+      <div class="ce-cx ce-az"><b>Por que importa?</b>O bem <b>afetado não pode ser vendido</b> enquanto tiver esse uso. Só o <b>dominical</b> pode.</div>`,
+      av: ['O simples <b>abandono</b> do prédio não desafeta o bem, em regra: é preciso um ato do poder público ou uma lei.', '<b>Dominical</b> é o que não tem uso público.', 'Para vender um bem de uso especial, primeiro se <b>desafeta</b>.'] },
     { t: '🛡️ Quatro proteções', ini: 'o bem público não pode ser tomado como um bem comum. Ele tem proteções especiais.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Proteção</th><th>Significa</th></tr></thead><tbody>
-      <tr><td><b>Impenhora&shy;bilidade</b></td><td>Não é tomado para pagar dívida: usa-se o <b>precatório</b></td></tr>
-      <tr><td><b>Imprescri&shy;tibilidade</b></td><td>Não há <b>usucapião</b></td></tr>
-      <tr><td><b>Não onera&shy;bilidade</b></td><td>Não serve de <b>garantia</b>, como hipoteca</td></tr>
-      <tr><td><b>Inaliena&shy;bilidade</b></td><td>Não se vende <b>enquanto afetado</b></td></tr></tbody></table></div>
-      <p><b>Usucapião</b> é virar dono pelo tempo de posse. Ela não atinge <b>nenhum</b> bem público, <b>nem o dominical</b>.</p>
-      <p><b>A inalienabilidade é relativa:</b> o bem <b>dominical</b> pode ser vendido, se a lei for seguida.</p>
-      <p><b>Ocupou bem público sem autorização?</b> Não há posse, só <b>mera detenção</b>. Quem ocupou <b>não recebe</b> pelas benfeitorias (Súmula 619 do STJ).</p>
-      <p><b>Venda de imóvel do poder público:</b> em regra, exige <b>interesse público justificado</b>, <b>avaliação</b>, <b>autorização da lei</b> e <b>leilão</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Proteção</th><th>Significa</th></tr></thead><tbody><tr><td><b>Impenhora&shy;bilidade</b></td><td>Não é tomado para pagar dívida: usa-se o <b>precatório</b></td></tr><tr><td><b>Imprescri&shy;tibilidade</b></td><td>Não há <b>usucapião</b></td></tr><tr><td><b>Não onera&shy;bilidade</b></td><td>Não serve de <b>garantia</b>, como hipoteca</td></tr><tr><td><b>Inaliena&shy;bilidade</b></td><td>Não se vende <b>enquanto afetado</b></td></tr></tbody></table></div>
+      <p><b>Venda de imóvel do poder público:</b> em regra, exige <b>interesse público justificado</b>, <b>avaliação</b>, <b>autorização da lei</b> e <b>leilão</b>.</p>
+      <div class="ce-cx ce-vm"><b>Ocupou bem público sem autorização?</b>Não há posse, só <b>mera detenção</b>. Quem ocupou <b>não recebe</b> pelas benfeitorias (Súmula 619 do STJ).</div>`,
+      av: ['<b>Usucapião</b> não atinge <b>nenhum</b> bem público, <b>nem o dominical</b>.', 'A <b>inalienabilidade é relativa</b>: o dominical pode ser vendido, se a lei for seguida.', '<b>Imprescritibilidade</b> aqui é não sofrer usucapião.'] },
     { t: '🪧 Uso por particular', ini: 'uma pessoa pode usar um bem público só para ela, como uma banca de jornal na calçada. Mas precisa de permissão do Estado.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Autori&shy;zação</th><th>Permissão</th><th>Concessão</th></tr></thead><tbody>
-      <tr><td><b>É</b></td><td><b>Ato</b></td><td><b>Ato</b></td><td><b>Contrato</b></td></tr>
-      <tr><td><b>Interesse</b></td><td>Do <b>particular</b></td><td>Também <b>público</b></td><td>Mais forte e duradouro</td></tr>
-      <tr><td><b>Precário?</b></td><td><b>Sim</b></td><td><b>Sim</b></td><td><b>Não</b></td></tr>
-      <tr><td><b>Exemplo</b></td><td>Festa na rua</td><td>Banca de jornal</td><td>Box em mercado municipal</td></tr></tbody></table></div>
-      <p><b>Precário:</b> pode ser <b>encerrado</b> a qualquer momento, em regra, sem indenização.</p>
-      <p><b>Se houver prazo certo</b> na autorização ou na permissão, a retirada antes da hora pode gerar <b>indenização</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Autorização</b><b>Ato</b> precário. Interesse do <b>particular</b>. Ex.: festa na rua.</div><div class="ce-am"><b>Permissão</b><b>Ato</b> precário. Interesse também <b>público</b>. Ex.: banca de jornal.</div><div class="ce-vd"><b>Concessão</b><b>Contrato</b>, não precário. Mais forte e duradouro. Ex.: box em mercado municipal.</div></div>
+      <p><b>Precário:</b> pode ser <b>encerrado</b> a qualquer momento, em regra, sem indenização.</p>`,
+      av: ['Só a <b>concessão</b> é contrato.', 'Havia <b>prazo certo</b> na autorização ou na permissão? A retirada antes da hora pode gerar <b>indenização</b>.', 'Permissão de uso de <b>bem</b> é ato. Não confunda com a de <b>serviço</b> público, que tem contrato.'] },
     { t: '🗺️ De quem é o bem?', ini: 'a Constituição diz quais bens são da União e quais são dos estados.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>União</th><th>Estados</th></tr></thead><tbody>
-      <tr><td>Rio que <b>banha mais de um estado</b> ou faz divisa com outro país</td><td>Rio que fica <b>só</b> no estado</td></tr>
-      <tr><td><b>Mar territorial</b> e praias marítimas</td><td>Água <b>subterrânea</b></td></tr>
-      <tr><td>Terrenos de <b>marinha</b></td><td>Ilhas de rio e lago que <b>não</b> são da União</td></tr>
-      <tr><td><b>Minérios</b>, mesmo no subsolo</td><td>Terras devolutas <b>restantes</b></td></tr>
-      <tr><td>Terras dos <b>indígenas</b></td><td>—</td></tr></tbody></table></div>
-      <p><b>Terra devoluta</b> é terra pública <b>sem uso definido</b>. Em regra, é do <b>estado</b>.</p>
-      <p><b>É da União só se for necessária</b> à defesa das <b>fronteiras</b>, das construções militares, das <b>vias federais</b> ou à preservação <b>ambiental</b>.</p>
-      <p><b>Dono do terreno × minério:</b> o minério do subsolo é da <b>União</b>, mesmo embaixo de terreno particular.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>União</th><th>Estados</th></tr></thead><tbody><tr><td>Rio que <b>banha mais de um estado</b> ou faz divisa com outro país</td><td>Rio que fica <b>só</b> no estado</td></tr><tr><td><b>Mar territorial</b> e praias marítimas</td><td>Água <b>subterrânea</b></td></tr><tr><td>Terrenos de <b>marinha</b></td><td>Ilhas de rio e lago que <b>não</b> são da União</td></tr><tr><td><b>Minérios</b>, mesmo no subsolo</td><td>Terras devolutas <b>restantes</b></td></tr><tr><td>Terras dos <b>indígenas</b></td><td>—</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>Terra devoluta</b>Terra pública <b>sem uso definido</b>. Em regra, é do <b>estado</b>. É da <b>União</b> só se for necessária à defesa das <b>fronteiras</b>, das construções militares, das <b>vias federais</b> ou à preservação <b>ambiental</b>.</div>`,
+      av: ['O <b>minério</b> do subsolo é da <b>União</b>, mesmo embaixo de terreno particular.', 'Água <b>subterrânea</b> é do estado. Mar e praias marítimas, da União.', 'Rio que fica <b>só</b> em um estado é dele. Banhou <b>mais de um</b>, é da União.'] }
   ],
   bizus: ['Uso comum: todos. Especial: serviço. Dominical: sem uso.', 'Afetado não se vende; dominical, sim.', 'Usucapião de bem público? Nunca.', 'Autorização e permissão são atos; concessão é contrato.', 'Terra devoluta: regra é do estado.'],
   jogos: [

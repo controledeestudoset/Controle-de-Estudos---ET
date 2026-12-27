@@ -4,43 +4,33 @@ const NF = 'https://www1.cfc.org.br/sisweb/SRE/docs/NBCTA240(R2).pdf';
 centralAdd({
   id: 'aud-fraude', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'NBC TA 240 (R2), publicada no DOU de 25/09/2026, conferida em reprodução do texto; triângulo da fraude, doutrina consagrada; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🎭 Fraude × erro', ini: 'nos dois casos, o número sai errado. A diferença é a intenção.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fraude</th><th>Erro</th></tr></thead><tbody>
-      <tr><td><b>Intencional</b></td><td><b>Não</b> intencional</td></tr>
-      <tr><td>Busca <b>vantagem</b> injusta ou ilegal</td><td>Desatenção ou má interpretação</td></tr></tbody></table></div>
-      <p><b>Quem pode cometer fraude:</b> administração, governança, empregados ou <b>terceiros</b>.</p>
-      <p><b>Dois tipos que importam ao auditor:</b></p>
-      <ul><li><b>informações financeiras fraudulentas:</b> maquiar os números;</li><li><b>apropriação indevida de ativos:</b> desviar bens ou dinheiro.</li></ul>
-      <p>O auditor <b>não decide juridicamente</b> se houve fraude.</p>
-      <p><b>Norma nova:</b> a NBC TA 240 (R2) vale para períodos iniciados <b>a partir de 1º/1/2027</b>. As ideias centrais deste resumo já existiam na versão anterior.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Fraude</b><b>Intencional</b>. Busca <b>vantagem</b> injusta ou ilegal.</div><div class="ce-am"><b>Erro</b><b>Não</b> intencional. Desatenção ou má interpretação.</div></div>
+      <h4>Dois tipos que importam ao auditor</h4>
+      <div class="ce-cp"><div><b>Informações financeiras fraudulentas</b><b>Maquiar</b> os números</div><div><b>Apropriação indevida de ativos</b><b>Desviar</b> bens ou dinheiro</div></div>
+      <div class="ce-cx ce-am"><b>🆕 NBC TA 240 (R2)</b>Vale para períodos iniciados <b>a partir de 1º/1/2027</b>. As ideias centrais deste resumo já existiam na versão anterior.</div>`,
+      av: ['O auditor <b>não decide juridicamente</b> se houve fraude.', '<b>Terceiros</b> também podem cometer fraude, além de administração, governança e empregados.', 'O que separa os dois é a <b>intenção</b>.'] },
     { t: '👥 De quem é a responsabilidade', ini: 'quem deve evitar a fraude é a própria empresa. O auditor procura distorções grandes nos números.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Administração e governança</th><th>Auditor</th></tr></thead><tbody>
-      <tr><td>Responsabilidade <b>primária</b> de <b>prevenir e detectar</b></td><td>Obter <b>segurança razoável</b> de que não há distorção <b>relevante</b></td></tr></tbody></table></div>
-      <p><b>O risco de não detectar é maior:</b></p>
-      <ul><li>na <b>fraude</b> do que no <b>erro</b>, porque ela é escondida;</li><li>na fraude da <b>administração</b> do que na de <b>empregados</b>, porque ela pode burlar os controles.</li></ul>
-      <p>Isso <b>não diminui</b> o dever de planejar e executar bem a auditoria.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Administração e governança</b>Responsabilidade <b>primária</b> de <b>prevenir e detectar</b></div><div class="ce-vd"><b>Auditor</b><b>Segurança razoável</b> de que não há distorção <b>relevante</b></div></div>
+      <h4>O risco de não detectar é maior</h4>
+      <ul><li>Na <b>fraude</b> do que no <b>erro</b>, porque ela é escondida.</li><li>Na fraude da <b>administração</b> do que na de <b>empregados</b>, porque ela pode burlar os controles.</li></ul>`,
+      av: ['A responsabilidade <b>primária</b> não é do auditor.', 'O risco maior <b>não diminui</b> o dever de planejar e executar bem a auditoria.', 'A fraude da <b>administração</b> é a mais difícil de achar.'] },
     { t: '🔺 Fatores de risco', ini: 'a fraude costuma juntar três coisas: um motivo, uma chance e uma desculpa.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fator</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td><b>Incentivo ou pressão</b></td><td>Meta impossível, dívida pessoal</td></tr>
-      <tr><td><b>Oportunidade</b></td><td>Controle fraco, cargo de confiança</td></tr>
-      <tr><td><b>Atitude ou racionalização</b></td><td>“Eu mereço, ganho pouco”</td></tr></tbody></table></div>
-      <p>O fator de risco é um <b>sinal</b>. Ele <b>não prova</b> que houve fraude.</p>
-      <p><b>Ceticismo:</b> documento que parece falso ou respostas que não batem devem ser <b>investigados</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Incentivo ou pressão</b>Meta impossível, dívida pessoal</div><div class="ce-am"><b>Oportunidade</b>Controle fraco, cargo de confiança</div><div><b>Atitude ou racionalização</b>“Eu mereço, ganho pouco”</div></div>
+      <p><b>Ceticismo:</b> documento que parece falso ou respostas que não batem devem ser <b>investigados</b>.</p>`,
+      av: ['O fator de risco é um <b>sinal</b>. Ele <b>não prova</b> a fraude.', '<b>Controle fraco</b> é oportunidade, e não pressão.', 'A <b>desculpa</b> que a pessoa dá a si mesma é a racionalização.'] },
     { t: '🎲 Resposta aos riscos', ini: 'se o auditor fizer sempre os mesmos testes, o fraudador se prepara. Por isso, é preciso surpreender.', h: `
-      <ul><li>Risco de distorção relevante por fraude = risco <b>significativo</b>.</li>
-      <li>Usar procedimentos com um elemento de <b>imprevisibilidade</b>.</li>
-      <li>Presumir que há risco de fraude no <b>reconhecimento de receita</b>. Se a presunção não se aplicar, <b>documentar</b> as razões.</li></ul>
-      <p><b>A administração pode burlar controles em qualquer empresa.</b> Por isso, o auditor sempre:</p>
-      <ol><li>testa <b>lançamentos contábeis</b> e ajustes;</li><li>procura tendência nas <b>estimativas</b>;</li><li>avalia a razão de negócio de transações <b>não usuais</b>.</li></ol>` },
+      <ul><li>Risco de distorção relevante por fraude é risco <b>significativo</b>.</li><li>Usam-se procedimentos com um elemento de <b>imprevisibilidade</b>.</li><li><b>Presume-se</b> risco de fraude no <b>reconhecimento de receita</b>.</li></ul>
+      <h4>O auditor sempre</h4>
+      <div class="ce-pa"><div>Testa <b>lançamentos contábeis</b> e ajustes</div><div>Procura tendência nas <b>estimativas</b></div><div>Avalia a razão de negócio de transações <b>não usuais</b></div></div>`,
+      av: ['A administração pode burlar controles em <b>qualquer</b> empresa.', 'A presunção sobre a receita pode ser <b>afastada</b>, desde que se <b>documentem</b> as razões.', 'A <b>imprevisibilidade</b> evita que a empresa saiba o que será testado.'] },
     { t: '📢 Achou fraude. E agora?', ini: 'primeiro, entender o que houve. Depois, avisar as pessoas certas, sem demora.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Comunicar</th></tr></thead><tbody>
-      <tr><td>Fraude ou suspeita</td><td>Nível <b>apropriado da administração</b></td></tr>
-      <tr><td>Envolve a <b>administração</b></td><td><b>Responsáveis pela governança</b></td></tr>
-      <tr><td>Lei, regulamento ou ética <b>exige</b></td><td><b>Autoridade externa</b></td></tr></tbody></table></div>
-      <p>Não se comunica quando lei ou regulamento <b>proíbe</b>.</p>
-      <p><b>Caso excepcional</b>, que põe em dúvida a continuidade do trabalho: o auditor avalia <b>retirar-se</b>, se a lei permitir. Se for proibido sair, considera a <b>abstenção de opinião</b>.</p>
-      <p>A administração deve declarar, em <b>representação formal</b>, que reconhece sua responsabilidade e que revelou o que sabe.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Situação</th><th>Comunicar</th></tr></thead><tbody><tr><td>Fraude ou suspeita</td><td>Nível <b>apropriado da administração</b></td></tr><tr><td>Envolve a <b>administração</b></td><td><b>Responsáveis pela governança</b></td></tr><tr><td>Lei, regulamento ou ética <b>exige</b></td><td><b>Autoridade externa</b></td></tr></tbody></table></div>
+      <p><b>A administração declara</b>, em <b>representação formal</b>, que reconhece sua responsabilidade e que revelou o que sabe.</p>
+      <div class="ce-cx ce-am"><b>Caso excepcional</b>Se há dúvida sobre continuar o trabalho, o auditor avalia <b>retirar-se</b>, se a lei permitir. Se for proibido sair, considera a <b>abstenção de opinião</b>.</div>`,
+      av: ['Envolve a <b>administração</b>? Vai à <b>governança</b>.', 'Autoridade externa só quando lei, regulamento ou ética <b>exige</b>.', 'Não se comunica quando lei ou regulamento <b>proíbe</b>.'] }
   ],
   bizus: ['Tem intenção? É fraude.', 'Quem previne é a empresa.', 'Motivo, chance e desculpa.', 'Contra fraude, surpresa.', 'Chefe envolvido? Suba para a governança.'],
   jogos: [

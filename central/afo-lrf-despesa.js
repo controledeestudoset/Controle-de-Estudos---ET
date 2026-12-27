@@ -4,43 +4,32 @@ const R = 'https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp101.htm';
 centralAdd({
   id: 'afo-lrf-despesa', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'LRF (LC 101/2000), arts. 16 a 23, conferidos no Planalto, com as mudanças da LC 173/2020 e da LC 178/2021; limite de alerta de 90% e decisão do STF na ADI 2.238 sobre o art. 23, conferidos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '➕ Criar ou aumentar despesa', ini: 'antes de assumir um gasto novo, o governo precisa mostrar que ele cabe no orçamento.', h: `
-      <p><b>Ação nova, ampliada ou melhorada, com aumento de despesa.</b> Exige:</p>
-      <ul><li><b>estimativa do impacto</b> no ano de início e nos <b>2 seguintes</b>;</li><li><b>declaração do ordenador</b> de que cabe na LOA e combina com PPA e LDO.</li></ul>
-      <p><b>Quando?</b> <b>Antes</b> do empenho e da licitação.</p>
-      <p><b>Dispensa:</b> despesa <b>irrelevante</b>, como definida na LDO.</p>` },
+      <p><b>Vale para</b> ação nova, ampliada ou melhorada, <b>com aumento de despesa</b>.</p>
+      <div class="ce-pa"><div><b>Estimativa do impacto</b> no ano de início e nos <b>2 seguintes</b></div><div><b>Declaração do ordenador</b> de que cabe na LOA e combina com PPA e LDO</div></div>`,
+      av: ['Tudo isso vem <b>antes</b> do empenho e da licitação.', 'Despesa <b>irrelevante</b>, como definida na LDO, é dispensada.', 'Quem declara é o <b>ordenador de despesas</b>.'] },
     { t: '🔁 Despesa obrigatória continuada', ini: 'alguns gastos, depois de criados, se repetem por anos. Por isso, a lei pede mais cuidado.', h: `
-      <p><b>O que é:</b> despesa <b>corrente</b>, criada por lei, medida provisória ou ato normativo, com obrigação por <b>mais de 2 exercícios</b>.</p>
-      <p><b>Para criar ou aumentar:</b></p>
-      <ul><li>estimar o impacto;</li><li>mostrar a <b>origem dos recursos</b>;</li><li>provar que <b>não afeta as metas</b>;</li><li>compensar com aumento <b>permanente</b> de receita ou redução <b>permanente</b> de despesa.</li></ul>
-      <p><b>Prorrogar</b> despesa com prazo certo também é <b>aumento</b>.</p>
-      <p><b>A regra da origem e da compensação não vale para:</b> serviço da dívida e <b>revisão geral anual</b> dos salários.</p>
-      <p><b>Novo (EC 143/2026):</b> a estimativa e a compensação agora também estão na <b>Constituição</b> (art. 164-B), com exceções. A norma que não cumprir é <b>nula</b>.</p>` },
+      <div class="ce-cx ce-az"><b>O que é</b>Despesa <b>corrente</b>, criada por lei, medida provisória ou ato normativo, com obrigação por <b>mais de 2 exercícios</b>.</div>
+      <h4>Para criar ou aumentar</h4>
+      <div class="ce-pa"><div>Estimar o impacto</div><div>Mostrar a <b>origem dos recursos</b></div><div>Provar que <b>não afeta as metas</b></div><div>Compensar com aumento <b>permanente</b> de receita ou redução <b>permanente</b> de despesa</div></div>
+      <div class="ce-cx ce-am"><b>🆕 EC 143/2026</b>A estimativa e a compensação agora também estão na <b>Constituição</b> (art. 164-B), com exceções. A norma que não cumprir é <b>nula</b>.</div>`,
+      av: ['<b>Prorrogar</b> despesa com prazo certo também é <b>aumento</b>.', 'A origem e a compensação não se exigem para <b>serviço da dívida</b> e <b>revisão geral anual</b> dos salários.', 'Despesa de <b>capital</b> não é obrigatória continuada.'] },
     { t: '📏 Limites de pessoal', ini: 'há um teto para gastar com salários. Ele é uma parte da receita corrente líquida (RCL).', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>União</th><th>Estado</th><th>Município</th></tr></thead><tbody>
-      <tr><td><b>Total</b></td><td><b>50%</b></td><td><b>60%</b></td><td><b>60%</b></td></tr>
-      <tr><td><b>Executivo</b></td><td>40,9%</td><td>49%</td><td>54%</td></tr>
-      <tr><td><b>Legislativo*</b></td><td>2,5%</td><td>3%</td><td>6%</td></tr>
-      <tr><td><b>Judiciário</b></td><td>6%</td><td>6%</td><td>–</td></tr>
-      <tr><td><b>Ministério Público</b></td><td>0,6%</td><td>2%</td><td>–</td></tr></tbody></table></div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>União</th><th>Estado</th><th>Município</th></tr></thead><tbody><tr><td><b>Total</b></td><td><b>50%</b></td><td><b>60%</b></td><td><b>60%</b></td></tr><tr><td><b>Executivo</b></td><td>40,9%</td><td>49%</td><td>54%</td></tr><tr><td><b>Legislativo*</b></td><td>2,5%</td><td>3%</td><td>6%</td></tr><tr><td><b>Judiciário</b></td><td>6%</td><td>6%</td><td>–</td></tr><tr><td><b>Ministério Público</b></td><td>0,6%</td><td>2%</td><td>–</td></tr></tbody></table></div>
       <p>* Inclui o <b>Tribunal de Contas</b>.</p>
-      <p><b>Período:</b> 12 meses, por <b>competência</b>, mesmo sem empenho.</p>
-      <p><b>Entra na conta:</b> ativos, inativos, pensionistas e a <b>terceirização que substitui servidor</b>.</p>
-      <p><b>Não entra:</b> indenização por demissão e incentivo à <b>demissão voluntária</b>.</p>` },
+      <div class="ce-cp"><div class="ce-vd"><b>Entra na conta</b>Ativos, inativos, pensionistas e a <b>terceirização que substitui servidor</b></div><div><b>Não entra</b>Indenização por demissão e incentivo à <b>demissão voluntária</b></div></div>`,
+      av: ['União é <b>50%</b>. Estado e Município, <b>60%</b>.', 'O período é de 12 meses, por <b>competência</b>, mesmo sem empenho.', '<b>Tribunal de Contas</b> conta no limite do <b>Legislativo</b>.'] },
     { t: '🚦 Alerta, prudencial e excesso', ini: 'a lei avisa antes de o limite estourar. São três sinais.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Sinal</th><th>Do limite</th><th>O que acontece</th></tr></thead><tbody>
-      <tr><td><b>Alerta</b></td><td>Mais de 90%</td><td>O Tribunal de Contas <b>avisa</b></td></tr>
-      <tr><td><b>Prudencial</b></td><td>Mais de <b>95%</b></td><td>Começam as <b>proibições</b></td></tr>
-      <tr><td><b>Excesso</b></td><td>Mais de 100%</td><td>É preciso <b>reduzir</b></td></tr></tbody></table></div>
-      <p><b>Proibições no prudencial:</b> dar aumento, criar cargo, contratar pessoal e pagar hora extra, com exceções. Uma delas: <b>repor</b> quem se aposentou ou morreu em <b>educação, saúde e segurança</b>.</p>
-      <p><b>Verificação:</b> ao fim de cada <b>quadrimestre</b>.</p>` },
+      <div class="ce-fx"><div class="ce-am"><b>Alerta: mais de 90%</b><span>O Tribunal de Contas <b>avisa</b></span></div><div class="ce-vm"><b>Prudencial: mais de 95%</b><span>Começam as <b>proibições</b></span></div><div class="ce-vm"><b>Excesso: mais de 100%</b><span>É preciso <b>reduzir</b></span></div></div>
+      <div class="ce-cx ce-vm"><b>Proibições no prudencial, com exceções</b><ul><li>Dar aumento</li><li>Criar cargo</li><li>Contratar pessoal</li><li>Pagar hora extra</li></ul></div>`,
+      av: ['Pode <b>repor</b> quem se aposentou ou morreu em <b>educação, saúde e segurança</b>.', 'Os percentuais são sobre o <b>limite</b>, e não sobre a RCL.', 'A verificação é ao fim de cada <b>quadrimestre</b>.'] },
     { t: '↩️ Volta ao limite e fim de mandato', ini: 'quem passou do limite tem prazo para voltar. E, no fim do mandato, a regra aperta.', h: `
       <p><b>Prazo:</b> 2 quadrimestres. Pelo menos <b>1/3</b> do excesso sai no <b>primeiro</b>.</p>
-      <p><b>Não reduziu?</b> O Poder ou órgão não pode:</p>
-      <ul><li>receber <b>transferência voluntária</b>;</li><li>obter <b>garantia</b> de outro ente;</li><li>contratar <b>operação de crédito</b>, com exceções.</li></ul>
-      <p><b>Cortar salário e jornada do servidor efetivo para voltar ao limite?</b> O <b>STF</b> não permite.</p>
-      <p><b>Fim de mandato:</b> é <b>nulo</b> o aumento de despesa com pessoal nos últimos <b>180 dias</b>, ou com parcelas para depois do mandato.</p>` }
+      <div class="ce-cx ce-vm"><b>Não reduziu? O Poder ou órgão não pode</b><ul><li>Receber <b>transferência voluntária</b></li><li>Obter <b>garantia</b> de outro ente</li><li>Contratar <b>operação de crédito</b>, com exceções</li></ul></div>
+      <div class="ce-cx ce-am"><b>Fim de mandato</b>É <b>nulo</b> o aumento de despesa com pessoal nos últimos <b>180 dias</b>, ou com parcelas para depois do mandato.</div>`,
+      av: ['Cortar <b>salário e jornada</b> do efetivo para voltar ao limite: o <b>STF</b> não permite.', 'Pessoal: <b>2 quadrimestres</b>, com 1/3 no primeiro.', 'São <b>180 dias</b> para pessoal. Não confunda com os 2 quadrimestres da despesa sem caixa.'] }
   ],
   bizus: ['Gasto novo: impacto e declaração.', 'Passou de dois exercícios, é continuada.', 'União 50; os outros, 60.', '90 avisa, 95 proíbe, 100 corta.', 'Um terço já no primeiro quadrimestre.'],
   jogos: [

@@ -4,50 +4,34 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-pl', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 182 e 193 a 202, conferidos no Planalto; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🏛️ De onde veio o dinheiro', ini: 'as reservas têm duas origens: os sócios ou o lucro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Reserva de capital</th><th>Reserva de lucros</th></tr></thead><tbody>
-      <tr><td><b>Origem</b></td><td>Paga&shy;mento de <b>inves&shy;tidores</b></td><td><b>Lucro</b> da empresa</td></tr>
-      <tr><td><b>Passou pelo resultado?</b></td><td><b>Não</b></td><td><b>Sim</b></td></tr></tbody></table></div>
-      <p><b>São reservas de capital:</b></p>
-      <ul><li><b>ágio</b> na emissão de ações: o que se pagou <b>acima</b> do valor nominal;</li><li>venda de <b>partes beneficiárias</b>;</li><li>venda de <b>bônus de subscrição</b>.</li></ul>
-      <p><b>Exemplo:</b> a ação de R$ 1 foi vendida por R$ 3. Vai R$ 1 para o <b>capital</b> e R$ 2 para a <b>reserva de capital</b>.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Reserva de capital</b><small>não passa pelo resultado</small>Vem do pagamento de <b>investidores</b></div><div class="ce-vd"><b>Reserva de lucros</b><small>passa pelo resultado</small>Vem do <b>lucro</b> da empresa</div></div>
+      <h4>São reservas de capital</h4>
+      <ul><li><b>Ágio</b> na emissão de ações: o que se pagou <b>acima</b> do valor nominal.</li><li>Venda de <b>partes beneficiárias</b>.</li><li>Venda de <b>bônus de subscrição</b>.</li></ul>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: ação de R$ 1 vendida por R$ 3</b>R$ 1 para o <b>capital</b> e R$ 2 para a <b>reserva de capital</b>.</div>`,
+      av: ['Ágio na emissão de ações <b>não é receita</b>: não passa pelo resultado.', '<b>Reserva legal</b> é de lucros, e não de capital.', 'Só o valor <b>acima</b> do nominal vai para a reserva.'] },
     { t: '⚖️ Reserva legal', ini: 'é a única reserva de lucros que a lei obriga a formar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Número</th><th>Para quê</th></tr></thead><tbody>
-      <tr><td><b>5%</b> do lucro líquido</td><td>Vai para a reserva, <b>antes</b> de tudo</td></tr>
-      <tr><td><b>20%</b> do capital</td><td><b>Limite</b> obrigatório</td></tr>
-      <tr><td><b>30%</b> do capital</td><td>Limite <b>opcional</b>: soma com as reservas de capital</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> capital de 100.000, reserva legal já em 19.000 e lucro de 40.000. Seriam 2.000, mas o limite é 20.000. Entram só <b>1.000</b>.</p>
-      <p><b>Para que serve:</b> só para cobrir <b>prejuízo</b> ou aumentar o <b>capital</b>. <b>Nunca</b> paga dividendo.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>5% do lucro líquido</b>Vai para a reserva, <b>antes</b> de tudo</div><div class="ce-vm"><b>20% do capital</b>Limite <b>obrigatório</b></div><div class="ce-am"><b>30% do capital</b>Limite <b>opcional</b>: soma com as reservas de capital</div></div>
+      <div class="ce-cx ce-az"><b>🧮 Exemplo: capital de 100.000, reserva em 19.000 e lucro de 40.000</b><ul><li>5% do lucro: 2.000</li><li>Limite: 20.000</li><li>Entram só <b>1.000</b></li></ul></div>`,
+      av: ['Calculou os 5%? Confira o <b>limite de 20%</b> antes de responder.', 'A reserva legal serve só para cobrir <b>prejuízo</b> ou aumentar o <b>capital</b>.', 'Ela <b>nunca</b> paga dividendo.'] },
     { t: '🗃️ As outras reservas de lucros', ini: 'cada uma tem um motivo. Todas saem do lucro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Reserva</th><th>Motivo</th></tr></thead><tbody>
-      <tr><td><b>Estatu&shy;tária</b></td><td>O <b>estatuto</b> diz a finalidade, o critério e o limite</td></tr>
-      <tr><td><b>Contin&shy;gências</b></td><td>Perda <b>futura</b> provável, de valor estimável</td></tr>
-      <tr><td><b>Incentivos fiscais</b></td><td>Doação ou subvenção do <b>governo</b> para investir</td></tr>
-      <tr><td><b>Retenção</b> de lucros</td><td>Investir, com <b>orçamento</b> aprovado</td></tr>
-      <tr><td><b>Lucros a realizar</b></td><td>O lucro ainda <b>não virou dinheiro</b></td></tr></tbody></table></div>
-      <p><b>Quem não pode prejudicar o dividendo obrigatório:</b> a <b>estatutária</b> e a <b>retenção</b>.</p>
-      <p><b>Lucros a realizar:</b> só servem para pagar o <b>dividendo obrigatório</b> depois.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Reserva</th><th>Motivo</th></tr></thead><tbody><tr><td><b>Estatu&shy;tária</b></td><td>O <b>estatuto</b> diz a finalidade, o critério e o limite</td></tr><tr><td><b>Contin&shy;gências</b></td><td>Perda <b>futura</b> provável, de valor estimável</td></tr><tr><td><b>Incentivos fiscais</b></td><td>Doação ou subvenção do <b>governo</b> para investir</td></tr><tr><td><b>Retenção</b> de lucros</td><td>Investir, com <b>orçamento</b> aprovado</td></tr><tr><td><b>Lucros a realizar</b></td><td>O lucro ainda <b>não virou dinheiro</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-am"><b>Não podem prejudicar o dividendo obrigatório</b>A <b>estatutária</b> e a <b>retenção</b></div><div><b>Lucros a realizar</b>Servem só para pagar o <b>dividendo obrigatório</b> depois</div></div>`,
+      av: ['Contingências cobre perda <b>futura</b>. Se a obrigação já existe, é provisão.', 'A <b>retenção</b> exige <b>orçamento</b> aprovado.', 'Na de lucros a realizar, o lucro existe, mas ainda <b>não virou dinheiro</b>.'] },
     { t: '💸 Dividendo obrigatório', ini: 'todo ano, uma parte do lucro é dos sócios. Quem define é o estatuto.', h: `
-      <p><b>E se o estatuto não disser nada?</b> Vale <b>metade</b> do lucro ajustado.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lucro ajustado</th><th>Exemplo</th></tr></thead><tbody>
-      <tr><td>Lucro líquido</td><td>100.000</td></tr>
-      <tr><td>− Reserva <b>legal</b></td><td>− 5.000</td></tr>
-      <tr><td>− Reserva de <b>contin&shy;gências</b></td><td>− 15.000</td></tr>
-      <tr><td>= <b>Base</b></td><td>80.000</td></tr>
-      <tr><td>Dividendo: <b>50%</b></td><td><b>40.000</b></td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>E se o estatuto não disser nada?</b>Vale <b>metade</b> do lucro ajustado.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Lucro ajustado</th><th>Exemplo</th></tr></thead><tbody><tr><td>Lucro líquido</td><td>100.000</td></tr><tr><td>− Reserva <b>legal</b></td><td>− 5.000</td></tr><tr><td>− Reserva de <b>contin&shy;gências</b></td><td>− 15.000</td></tr><tr><td>= <b>Base</b></td><td>80.000</td></tr><tr><td>Dividendo: <b>50%</b></td><td><b>40.000</b></td></tr></tbody></table></div>
       <p><b>Reverteu contingência antiga?</b> O valor é <b>somado</b> à base.</p>
-      <p><b>25%:</b> é o mínimo se o estatuto era <b>omisso</b> e a assembleia resolve criar a regra.</p>
-      <p><b>Lucro sem destino</b> deve ser <b>distribuído</b> como dividendo.</p>` },
+      <p><b>Lucro sem destino</b> deve ser <b>distribuído</b> como dividendo.</p>`,
+      av: ['Estatuto omisso: <b>50%</b>, e não 25%.', 'Os <b>25%</b> são o mínimo quando o estatuto era omisso e a assembleia resolve <b>criar a regra</b>.', 'A base é o lucro <b>ajustado</b>, já sem a reserva legal.'] },
     { t: '🚧 Limites e usos', ini: 'a lei não deixa guardar lucro sem fim nem usar a reserva para qualquer coisa.', h: `
-      <p><b>Teto geral:</b> as reservas de lucros não podem passar do <b>capital social</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Entram na conta</th><th>Ficam fora</th></tr></thead><tbody>
-      <tr><td><b>Legal</b></td><td><b>Contin&shy;gências</b></td></tr>
-      <tr><td><b>Estatu&shy;tária</b></td><td><b>Incentivos</b> fiscais</td></tr>
-      <tr><td><b>Retenção</b></td><td><b>Lucros a realizar</b></td></tr></tbody></table></div>
-      <p><b>Passou do teto?</b> O excesso vai para o <b>capital</b> ou para <b>dividendos</b>.</p>
-      <p><b>A reserva de capital só pode:</b></p>
-      <ul><li>cobrir prejuízo que <b>passou</b> dos lucros e das reservas de lucros;</li><li>virar <b>capital</b>;</li><li>comprar, resgatar ou reembolsar <b>ações</b>;</li><li>resgatar <b>partes beneficiárias</b>;</li><li>pagar dividendo de ação <b>preferencial</b> que tenha essa vantagem.</li></ul>` }
+      <div class="ce-cx ce-vm"><b>Teto geral</b>As reservas de lucros não podem passar do <b>capital social</b>. O excesso vai para o <b>capital</b> ou para <b>dividendos</b>.</div>
+      <div class="ce-cp"><div class="ce-az"><b>Entram na conta</b><ul><li><b>Legal</b></li><li><b>Estatutária</b></li><li><b>Retenção</b></li></ul></div><div><b>Ficam fora</b><ul><li><b>Contingências</b></li><li><b>Incentivos</b> fiscais</li><li><b>Lucros a realizar</b></li></ul></div></div>
+      <h4>A reserva de capital só pode</h4>
+      <ul><li>Cobrir prejuízo que <b>passou</b> dos lucros e das reservas de lucros.</li><li>Virar <b>capital</b>.</li><li>Comprar, resgatar ou reembolsar <b>ações</b>.</li><li>Resgatar <b>partes beneficiárias</b>.</li><li>Pagar dividendo de ação <b>preferencial</b> que tenha essa vantagem.</li></ul>`,
+      av: ['Nem toda reserva de lucros entra no teto: <b>três</b> ficam fora.', 'Reserva de capital só paga dividendo de ação <b>preferencial</b> com essa vantagem.', 'No prejuízo, a reserva de capital vem <b>depois</b> das de lucros.'] }
   ],
   bizus: ['Veio de investidor: capital. Veio do lucro: lucros.', 'Legal: 5% do lucro, até 20% do capital.', 'Contingência é perda futura; lucro a realizar é dinheiro futuro.', 'Estatuto calado: metade do lucro ajustado.', 'Fora do teto: contingências, incentivos e a realizar.'],
   jogos: [

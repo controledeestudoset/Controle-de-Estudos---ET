@@ -4,42 +4,37 @@ const C = 'https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm',
 centralAdd({
   id: 'civil-familia', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Código Civil, arts. 1.511 a 1.728, nos dispositivos citados, e Constituição, art. 226, conferidos no Planalto; decisões do STF sobre união homoafetiva e separação obrigatória conferidas em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '💍 Casamento', ini: 'a lei diz quem pode casar, quem não pode e quem deve esperar.', h: `
-      <p><b>Idade:</b> a partir dos <b>16 anos</b>. Até os 18, exige autorização dos pais. Antes dos 16, <b>nunca</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th></th><th>Impedimento</th><th>Causa suspensiva</th></tr></thead><tbody>
-      <tr><td><b>A lei diz</b></td><td><b>Não podem</b> casar</td><td><b>Não devem</b> casar</td></tr>
-      <tr><td><b>Exemplo</b></td><td>Irmãos; quem já é casado</td><td>Divorciado sem partilha decidida</td></tr>
-      <tr><td><b>Se casar</b></td><td>Casamento <b>nulo</b></td><td>Vale, com <b>separação obrigatória</b></td></tr></tbody></table></div>
-      <p><b>Anulável:</b> por exemplo, o casamento por vício da vontade ou do menor de 16 a 18 anos sem autorização.</p>` },
+      <div class="ce-fx"><div class="ce-vm"><b>Antes dos 16</b><span><b>Nunca</b></span></div><div class="ce-am"><b>De 16 a 18</b><span>Com autorização dos pais</span></div><div class="ce-vd"><b>A partir dos 18</b><span><b>Livre</b></span></div></div>
+      <div class="ce-cp"><div class="ce-vm"><b>Impedimento</b><b>Não podem</b> casar. Ex.: irmãos; quem já é casado. O casamento é <b>nulo</b>.</div><div class="ce-am"><b>Causa suspensiva</b><b>Não devem</b> casar. Ex.: divorciado sem partilha decidida. Vale, com <b>separação obrigatória</b>.</div></div>
+      <p><b>Anulável:</b> por exemplo, o casamento por vício da vontade ou do menor de 16 a 18 anos sem autorização.</p>`,
+      av: ['<b>Causa suspensiva</b> não anula: só impõe a <b>separação obrigatória</b>.', '<b>Impedimento</b> gera casamento <b>nulo</b>, e não anulável.', 'Menor de <b>16</b> não casa, nem com autorização.'] },
     { t: '💼 Regimes de bens', ini: 'o regime define o que é do casal e o que é de cada um.', h: `
       <p><b>Não escolheram?</b> Vale a <b>comunhão parcial</b>. Para escolher outro, é preciso <b>pacto antenupcial</b> por escritura pública.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Regime</th><th>O que se divide</th></tr></thead><tbody>
-      <tr><td><b>Comunhão parcial</b></td><td>O que foi <b>comprado</b> durante o casamento</td></tr>
-      <tr><td><b>Comunhão universal</b></td><td>Bens <b>presentes e futuros</b>, com exceções</td></tr>
-      <tr><td><b>Separação</b></td><td>Cada um fica com o seu</td></tr>
-      <tr><td><b>Participação final nos aquestos</b></td><td>Cada um tem o seu. <b>No fim</b>, divide-se o que foi comprado durante o casamento</td></tr></tbody></table></div>
-      <p><b>Herança de um só cônjuge:</b> fica <b>fora</b> da comunhão parcial.</p>
-      <p><b>Mudar o regime:</b> pode, com autorização do <b>juiz</b> e pedido dos <b>dois</b>.</p>
-      <p><b>Separação obrigatória:</b> para maior de <b>70 anos</b>, por exemplo. O STF permite que o casal a afaste por <b>escritura pública</b>.</p>
-      <p><b>Vender imóvel ou ser fiador:</b> exige autorização do outro, salvo na separação absoluta.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Regime</th><th>O que se divide</th></tr></thead><tbody><tr><td><b>Comunhão parcial</b></td><td>O que foi <b>comprado</b> durante o casamento</td></tr><tr><td><b>Comunhão universal</b></td><td>Bens <b>presentes e futuros</b>, com exceções</td></tr><tr><td><b>Separação</b></td><td>Cada um fica com o seu</td></tr><tr><td><b>Participação final nos aquestos</b></td><td>Cada um tem o seu. <b>No fim</b>, divide-se o que foi comprado durante o casamento</td></tr></tbody></table></div>
+      <ul><li><b>Mudar o regime:</b> pode, com autorização do <b>juiz</b> e pedido dos <b>dois</b>.</li><li><b>Vender imóvel ou ser fiador:</b> exige autorização do outro, salvo na separação absoluta.</li></ul>
+      <div class="ce-cx ce-am"><b>Separação obrigatória</b>Para maior de <b>70 anos</b>, por exemplo. O STF permite que o casal a afaste por <b>escritura pública</b>.</div>`,
+      av: ['<b>Herança</b> de um só cônjuge fica <b>fora</b> da comunhão parcial.', 'Mudar o regime exige <b>juiz</b>: não basta escritura.', 'Na participação final, a divisão só ocorre <b>no fim</b>.'] },
     { t: '🤝 União estável', ini: 'é família mesmo sem casamento no papel.', h: `
-      <p><b>Requisitos:</b> convivência <b>pública, contínua e duradoura</b>, com <b>objetivo de formar família</b>.</p>
-      <p><b>Não há prazo mínimo</b>, nem exigência de morar juntos no Código.</p>
-      <ul><li><b>Bens:</b> comunhão parcial, salvo <b>contrato escrito</b>.</li><li><b>Pessoa casada</b> pode ter união estável, se estiver <b>separada de fato</b> ou judicialmente.</li><li><b>Causa suspensiva:</b> não impede a união estável.</li></ul>
-      <p><b>Mesmo sexo:</b> o STF reconhece a união como família (ADI 4.277 e ADPF 132).</p>` },
+      <div class="ce-cx ce-vd"><b>Requisitos</b>Convivência <b>pública, contínua e duradoura</b>, com <b>objetivo de formar família</b>.</div>
+      <ul><li><b>Bens:</b> comunhão parcial, salvo <b>contrato escrito</b>.</li><li><b>Pessoa casada</b> pode ter união estável, se estiver <b>separada de fato</b> ou judicialmente.</li></ul>
+      <p><b>Mesmo sexo:</b> o STF reconhece a união como família (ADI 4.277 e ADPF 132).</p>`,
+      av: ['<b>Não há prazo mínimo</b>, nem exigência de morar juntos no Código.', 'Casado <b>separado de fato</b> pode ter união estável.', '<b>Causa suspensiva</b> não impede a união estável.'] },
     { t: '👧 Divórcio e filhos', ini: 'o fim do casamento não muda os deveres com os filhos.', h: `
       <p><b>Divórcio:</b> não exige prazo nem separação anterior. Pode sair <b>antes da partilha</b> dos bens.</p>
-      <p><b>Guarda:</b></p>
-      <ul><li><b>Unilateral:</b> fica com um só.</li><li><b>Compartilhada:</b> os dois decidem juntos, e o tempo de convívio é <b>equilibrado</b>.</li></ul>
-      <p><b>Sem acordo</b> e com os dois aptos, a regra é a <b>compartilhada</b>. Há duas exceções: um deles diz ao juiz que <b>não quer</b> a guarda, ou há sinais de <b>risco de violência</b> doméstica ou familiar.</p>
-      <p><b>Filhos:</b> têm <b>direitos iguais</b>, sejam ou não do casamento, ou adotados.</p>
-      <p><b>Poder familiar</b> acaba com a maioridade, a emancipação, a adoção, a morte ou por decisão judicial.</p>` },
+      <div class="ce-cp"><div><b>Guarda unilateral</b>Fica com <b>um só</b></div><div class="ce-vd"><b>Guarda compartilhada</b>Os dois decidem juntos, e o convívio é <b>equilibrado</b></div></div>
+      <div class="ce-cx ce-az"><b>Sem acordo e com os dois aptos</b>A regra é a <b>compartilhada</b>. Exceções: um deles diz ao juiz que <b>não quer</b> a guarda, ou há sinais de <b>risco de violência</b> doméstica ou familiar.</div>
+      <p><b>Poder familiar</b> acaba com a maioridade, a emancipação, a adoção, a morte ou por decisão judicial.</p>`,
+      av: ['A <b>falta de acordo</b> não impede a guarda compartilhada.', 'Filhos têm <b>direitos iguais</b>, sejam ou não do casamento, ou adotados.', 'Divórcio <b>não espera</b> a partilha.'] },
     { t: '🍽️ Alimentos e bem de família', ini: 'alimentos são mais que comida: cobrem o necessário para viver, inclusive a educação.', h: `
-      <p><b>Valor:</b> <b>necessidade</b> de quem pede × <b>recursos</b> de quem paga.</p>
-      <p><b>Ordem entre parentes:</b> ascendentes, depois descendentes, depois <b>irmãos</b>.</p>
-      <ul><li>O crédito <b>não</b> pode ser cedido, compensado nem penhorado.</li><li>A situação mudou? Pode-se pedir <b>aumento, redução ou fim</b>.</li><li>Quem recebe <b>casou</b>: o dever acaba.</li><li>Quem paga casou: o dever <b>continua</b>.</li></ul>
-      <p><b>Bem de família voluntário:</b> criado por escritura pública ou testamento, até <b>1/3</b> do patrimônio líquido. Protege contra dívidas <b>posteriores</b>, menos tributos do imóvel e condomínio.</p>` }
+      <div class="ce-cx ce-az"><b>Valor dos alimentos</b><b>Necessidade</b> de quem pede × <b>recursos</b> de quem paga</div>
+      <div class="ce-fx"><div><b>Ascendentes</b></div><div><b>Descendentes</b></div><div><b>Irmãos</b></div></div>
+      <ul><li>O crédito <b>não</b> pode ser cedido, compensado nem penhorado.</li><li>A situação mudou? Pode-se pedir <b>aumento, redução ou fim</b>.</li></ul>
+      <div class="ce-cp"><div class="ce-vm"><b>Quem recebe casou</b>O dever <b>acaba</b></div><div class="ce-vd"><b>Quem paga casou</b>O dever <b>continua</b></div></div>
+      <p><b>Bem de família voluntário:</b> criado por escritura pública ou testamento, até <b>1/3</b> do patrimônio líquido.</p>`,
+      av: ['<b>Tios e primos</b> não estão na ordem dos alimentos: para nos irmãos.', 'O casamento de quem <b>paga</b> não acaba com o dever.', 'O bem de família protege contra dívidas <b>posteriores</b>, menos tributos do imóvel e condomínio.'] }
   ],
   bizus: ['Impedido não pode; suspenso não deve.', 'Silêncio no regime? Comunhão parcial.', 'União estável não tem prazo mínimo.', 'Sem acordo, guarda compartilhada.', 'Alimentos: necessidade de um, recursos do outro.'],
   jogos: [

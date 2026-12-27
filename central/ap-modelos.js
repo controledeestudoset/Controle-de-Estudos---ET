@@ -4,43 +4,31 @@ const CF = 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 centralAdd({
   id: 'ap-modelos', revisado: '2026-12-26', conferido: '2026-12-26',
   fontes: 'CF/88, arts. 37 e 41 · Decreto-Lei 200/1967, arts. 6º e 10 · doutrina e Plano Diretor de 1995 (resumo nosso)',
+  novo: 1,
   resumo: [
     { t: '👑 Patrimonialismo', ini: 'é quando quem governa trata o que é do Estado como se fosse da própria família. Cargo vira presente para amigo, e dinheiro público paga conta particular.', h: `
-      <p>Não há separação clara entre o <b>patrimônio público</b> e o <b>privado</b>.</p>
-      <ul><li>Cargos são vistos como <b>favores</b>.</li>
-      <li>São comuns o <b>nepotismo</b>, a <b>corrupção</b> e o <b>clientelismo</b>.</li></ul>
-      <p><b>Atenção:</b> os modelos <b>se sucederam, mas não se apagaram</b>. Práticas patrimonialistas ainda aparecem hoje, embora o modelo tenha sido superado.</p>` },
+      <div class="ce-cx ce-vm"><b>Marca</b>Não há separação clara entre o <b>patrimônio público</b> e o <b>privado</b>.</div>
+      <ul><li>Cargos são vistos como <b>favores</b>.</li><li>São comuns o <b>nepotismo</b>, a <b>corrupção</b> e o <b>clientelismo</b>.</li></ul>`,
+      av: ['Os modelos <b>se sucederam, mas não se apagaram</b>.', 'Práticas patrimonialistas <b>ainda aparecem hoje</b>.', 'Quem veio combater o patrimonialismo foi a <b>burocracia</b>.'] },
     { t: '📋 Burocracia', ini: 'nasceu para acabar com o favor. Passa a valer a regra escrita, igual para todos, e o cargo é conquistado por mérito.', h: `
       <p>Modelo associado a <b>Max Weber</b>. Combate a corrupção e o nepotismo com <b>autoridade racional-legal</b>.</p>
-      <ul><li><b>Formalidade:</b> regras e registros escritos.</li>
-      <li><b>Impessoalidade:</b> decide o cargo, e não a pessoa.</li>
-      <li><b>Profissionalismo:</b> mérito, carreira e especialização.</li></ul>
-      <p><b>Controle:</b> dos <b>processos</b>, feito <b>antes</b> (<i>a priori</i>).</p>
-      <p><b>Disfunções:</b> excesso de papel, apego à regra, lentidão e pouca atenção ao cidadão. São <b>desvios</b> do modelo, e não o seu objetivo.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Formalidade</b>Regras e registros escritos</div><div class="ce-az"><b>Impessoalidade</b>Decide o cargo, e não a pessoa</div><div class="ce-az"><b>Profissionalismo</b>Mérito, carreira e especialização</div></div>
+      <div class="ce-cx ce-am"><b>Disfunções</b><ul><li>Excesso de papel</li><li>Apego à regra</li><li>Lentidão</li><li>Pouca atenção ao cidadão</li></ul></div>`,
+      av: ['O controle é dos <b>processos</b>, feito <b>antes</b> (<i>a priori</i>).', 'Disfunções são <b>desvios</b> do modelo, e não o seu objetivo.', '<b>Mérito e carreira</b> nascem na burocracia, e não no gerencialismo.'] },
     { t: '📈 Gerencialismo', ini: 'a pergunta deixa de ser só “seguiu a regra?” e passa a ser também “resolveu o problema do cidadão?”. O gestor ganha liberdade e, em troca, presta contas do resultado.', h: `
-      <ul><li>Foco em <b>resultados</b> e no <b>cidadão</b>.</li>
-      <li>Controle <b>posterior</b> (<i>a posteriori</i>), sobre os resultados.</li>
-      <li><b>Descentralização</b> e mais autonomia para o gestor.</li>
-      <li><b>Não rompe</b> com a burocracia: mantém o mérito, a impessoalidade e as carreiras.</li></ul>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Fase</th><th>Ênfase</th><th>Público visto como</th></tr></thead><tbody>
-      <tr><td><b>Gerencialismo puro</b></td><td>Economia e eficiência</td><td>Contribuinte</td></tr>
-      <tr><td><b>Consumerismo</b></td><td>Qualidade</td><td>Cliente</td></tr>
-      <tr><td><b>Serviço orientado ao público</b></td><td>Equidade e participação</td><td>Cidadão</td></tr></tbody></table></div>` },
+      <ul><li>Foco em <b>resultados</b> e no <b>cidadão</b>.</li><li>Controle <b>posterior</b> (<i>a posteriori</i>), sobre os resultados.</li><li><b>Descentralização</b> e mais autonomia para o gestor.</li></ul>
+      <h4>As fases</h4>
+      <div class="ce-fx"><div><b>Gerencialismo puro</b><span>Economia e eficiência</span><small>contribuinte</small></div><div class="ce-az"><b>Consumerismo</b><span>Qualidade</span><small>cliente</small></div><div class="ce-vd"><b>Serviço orientado ao público</b><span>Equidade e participação</span><small>cidadão</small></div></div>`,
+      av: ['<b>Não rompe</b> com a burocracia: mantém o mérito, a impessoalidade e as carreiras.', '<b>Cliente</b> é do consumerismo. <b>Cidadão</b>, do serviço orientado ao público.', 'Controle <b>posterior</b> não é falta de controle.'] },
     { t: '🇧🇷 Reformas no Brasil até 1988', ini: 'o Brasil tentou se modernizar várias vezes. Primeiro criou regras e concursos; depois procurou dar mais liberdade para os órgãos trabalharem.', h: `
-      <ul><li><b>Anos 1930 – DASP (1938):</b> reforma <b>burocrática</b>, no governo Vargas. Mérito, padronização e centralização.</li>
-      <li><b>1967 – Decreto-Lei 200:</b> aposta na <b>descentralização</b> e na administração indireta. É visto como o <b>primeiro ensaio gerencial</b>.</li>
-      <li><b>1979 – Programa de Desburocratização:</b> menos formalidade, mais atenção ao usuário.</li>
-      <li><b>1988 – Constituição:</b> reforçou os controles e o concurso. Parte da doutrina chama isso de <b>retrocesso burocrático</b>.</li></ul>
-      <p><b>Princípios do Decreto-Lei 200:</b> planejamento, coordenação, descentralização, delegação de competência e controle.</p>` },
+      <div class="ce-fx"><div class="ce-az"><b>DASP (1938)</b><span>Reforma <b>burocrática</b>, no governo Vargas</span></div><div class="ce-vd"><b>Decreto-Lei 200 (1967)</b><span><b>Descentralização</b> e administração indireta</span></div><div><b>Desburocratização (1979)</b><span>Menos formalidade, mais atenção ao usuário</span></div><div class="ce-am"><b>Constituição (1988)</b><span>Reforçou os controles e o concurso</span></div></div>
+      <p><b>Princípios do Decreto-Lei 200:</b> planejamento, coordenação, descentralização, delegação de competência e controle.</p>`,
+      av: ['O Decreto-Lei 200 é visto como o <b>primeiro ensaio gerencial</b>.', 'O DASP foi <b>burocrático</b> e centralizador, e não gerencial.', 'Parte da doutrina chama 1988 de <b>retrocesso burocrático</b>.'] },
     { t: '🧩 Plano Diretor de 1995 e EC 19/1998', ini: 'em 1995 o governo separou as atividades do Estado em quatro grupos e perguntou, para cada um: quem deve fazer isto e de que jeito?', h: `
       <p>O Plano Diretor da Reforma do Aparelho do Estado (<b>PDRAE</b>) foi elaborado pelo MARE, com <b>Bresser-Pereira</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Setor</th><th>Exemplo</th><th>Propriedade</th></tr></thead><tbody>
-      <tr><td><b>Núcleo estratégico</b></td><td>Cúpula dos Poderes e MP</td><td>Estatal</td></tr>
-      <tr><td><b>Atividades exclusivas</b></td><td>Polícia, fiscalização</td><td>Estatal</td></tr>
-      <tr><td><b>Serviços não exclusivos</b></td><td>Universidades, hospitais</td><td>Pública não estatal</td></tr>
-      <tr><td><b>Produção para o mercado</b></td><td>Empresas estatais</td><td>Privada</td></tr></tbody></table></div>
-      <ul><li><b>Publicização:</b> passar serviço não exclusivo ao setor <b>público não estatal</b>, como as organizações sociais. <b>Não é privatização.</b></li>
-      <li><b>EC 19/1998:</b> incluiu a <b>eficiência</b> no art. 37, o contrato com <b>metas de desempenho</b> (§ 8º) e a perda do cargo por <b>avaliação de desempenho</b>.</li></ul>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Setor</th><th>Exemplo</th><th>Propriedade</th></tr></thead><tbody><tr><td><b>Núcleo estratégico</b></td><td>Cúpula dos Poderes e MP</td><td>Estatal</td></tr><tr><td><b>Atividades exclusivas</b></td><td>Polícia, fiscalização</td><td>Estatal</td></tr><tr><td><b>Serviços não exclusivos</b></td><td>Universidades, hospitais</td><td>Pública não estatal</td></tr><tr><td><b>Produção para o mercado</b></td><td>Empresas estatais</td><td>Privada</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>EC 19/1998</b><ul><li><b>Eficiência</b> no art. 37</li><li>Contrato com <b>metas de desempenho</b> (§ 8º)</li><li>Perda do cargo por <b>avaliação de desempenho</b></li></ul></div>`,
+      av: ['<b>Publicização</b> é passar serviço não exclusivo ao setor <b>público não estatal</b>, como as organizações sociais. <b>Não é privatização.</b>', 'Universidade e hospital são serviços <b>não exclusivos</b>.', 'Polícia e fiscalização são atividades <b>exclusivas</b>, e não núcleo estratégico.'] }
   ],
   bizus: ['Patrimonialismo: o que é do povo vira do rei.', 'Burocracia olha o CAMINHO; gerencialismo olha a CHEGADA.', 'Contribuinte, cliente, cidadão: três fases, em ordem.', 'DASP organiza; o DL 200 descentraliza.', 'Publicizar não é vender: é passar ao público não estatal.'],
   jogos: [

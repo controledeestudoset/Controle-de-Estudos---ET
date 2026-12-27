@@ -2,41 +2,31 @@
 centralAdd({
   id: 'aud-conceitos', revisado: '2026-12-26',
   fontes: 'NBC TA 200 (R1), do CFC, em resumo nosso, conferida nos trechos transcritos em material de estudo; situações próprias',
+  novo: 1,
   resumo: [
     { t: '🎯 Para que serve a auditoria', ini: 'uma empresa mostra seus números. Quem garante que dá para confiar? Alguém de fora examina e diz o que achou.', h: `
-      <p><b>Objetivo:</b> aumentar o <b>grau de confiança</b> dos usuários nas demonstrações contábeis.</p>
+      <div class="ce-cx ce-az"><b>Objetivo</b>Aumentar o <b>grau de confiança</b> dos usuários nas demonstrações contábeis.</div>
       <p><b>Como:</b> o auditor dá uma <b>opinião</b>. Ela diz se as demonstrações seguem, nos aspectos <b>relevantes</b>, a estrutura de relatório financeiro aplicável.</p>
-      <p><b>Não é papel do auditor:</b></p>
-      <ul><li>garantir o <b>futuro</b> da empresa;</li><li>atestar a <b>eficiência</b> da gestão;</li><li><b>elaborar</b> as demonstrações.</li></ul>` },
+      <div class="ce-cx ce-vm"><b>Não é papel do auditor</b><ul><li>Garantir o <b>futuro</b> da empresa</li><li>Atestar a <b>eficiência</b> da gestão</li><li><b>Elaborar</b> as demonstrações</li></ul></div>`,
+      av: ['Opinião <b>não é garantia</b> de que a empresa vai bem.', 'O auditor opina sobre os aspectos <b>relevantes</b>, e não sobre cada centavo.', 'Quem <b>elabora</b> as demonstrações é a administração.'] },
     { t: '👥 Quem responde pelo quê', ini: 'quem faz os números é a empresa. O auditor só examina e opina. Um não substitui o outro.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Administração</th><th>Auditor</th></tr></thead><tbody>
-      <tr><td><b>Elabora</b> as demonstrações</td><td><b>Opina</b> sobre elas</td></tr>
-      <tr><td>Cuida do <b>controle interno</b></td><td>Obtém <b>evidências</b></td></tr>
-      <tr><td>Dá <b>acesso</b> às informações</td><td>Emite o <b>relatório</b></td></tr></tbody></table></div>
-      <p>Os <b>responsáveis pela governança</b> supervisionam a administração.</p>
-      <p>A auditoria <b>não retira</b> essas responsabilidades da empresa.</p>` },
+      <div class="ce-cp"><div class="ce-az"><b>Administração</b><ul><li><b>Elabora</b> as demonstrações</li><li>Cuida do <b>controle interno</b></li><li>Dá <b>acesso</b> às informações</li></ul></div><div class="ce-vd"><b>Auditor</b><ul><li><b>Opina</b> sobre elas</li><li>Obtém <b>evidências</b></li><li>Emite o <b>relatório</b></li></ul></div></div>
+      <p>Os <b>responsáveis pela governança</b> supervisionam a administração.</p>`,
+      av: ['A auditoria <b>não retira</b> essas responsabilidades da empresa.', 'O controle interno é da <b>administração</b>, e não do auditor.', '<b>Governança</b> supervisiona; não elabora as demonstrações.'] },
     { t: '🛡️ Segurança razoável', ini: 'o auditor chega a um nível alto de certeza, mas nunca a 100%.', h: `
-      <p><b>Segurança razoável</b> = nível <b>elevado</b>, mas <b>não absoluto</b>.</p>
-      <p>Para chegar lá, ele reduz o <b>risco de auditoria</b> a um nível <b>baixo e aceitável</b>. Zerar o risco é impossível.</p>
-      <p><b>De onde vêm os limites:</b></p>
-      <ul><li>a natureza das <b>informações contábeis</b>, que incluem estimativas;</li><li>a natureza dos <b>procedimentos</b>;</li><li>a necessidade de concluir em <b>prazo e custo razoáveis</b>.</li></ul>
-      <p>Por isso, a maior parte das evidências é <b>persuasiva</b>, e não conclusiva.</p>
-      <p><b>Cuidado:</b> dificuldade, pressa ou custo não justificam <b>pular</b> um procedimento sem alternativa.</p>` },
+      <div class="ce-cx ce-az"><b>Segurança razoável</b>Nível <b>elevado</b>, mas <b>não absoluto</b>. O auditor reduz o <b>risco de auditoria</b> a um nível <b>baixo e aceitável</b>.</div>
+      <h4>De onde vêm os limites</h4>
+      <div class="ce-cp"><div><b>Informações</b>Incluem <b>estimativas</b></div><div><b>Procedimentos</b>Têm limites pela sua <b>natureza</b></div><div><b>Prazo e custo</b>A conclusão deve ser <b>razoável</b> nos dois</div></div>`,
+      av: ['<b>Zerar</b> o risco é impossível.', 'A maior parte das evidências é <b>persuasiva</b>, e não conclusiva.', 'Dificuldade, pressa ou custo não justificam <b>pular</b> um procedimento sem alternativa.'] },
     { t: '🧠 Ceticismo e julgamento', ini: 'ceticismo é ficar atento e questionar. Julgamento é usar a experiência para decidir.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Ceticismo</th><th>Julgamento</th></tr></thead><tbody>
-      <tr><td>Mente <b>questionadora</b></td><td>Treinamento, conhecimento e <b>experiência</b></td></tr>
-      <tr><td><b>Alerta</b> a sinais de distorção</td><td>Decisões sobre <b>materialidade</b> e procedimentos</td></tr></tbody></table></div>
-      <p><b>Ceticismo não é</b> supor que todos mentem. Também não é confiar cegamente.</p>
-      <p>Se <b>não há</b> segurança razoável e a ressalva <b>não basta</b>, o auditor se <b>abstém</b> de opinar ou <b>renuncia</b>, quando isso for permitido.</p>` },
+      <div class="ce-cp"><div class="ce-am"><b>Ceticismo</b>Mente <b>questionadora</b> e <b>alerta</b> a sinais de distorção</div><div class="ce-az"><b>Julgamento</b>Treinamento, conhecimento e <b>experiência</b> nas decisões sobre <b>materialidade</b> e procedimentos</div></div>
+      <p><b>Sem segurança razoável e a ressalva não basta?</b> O auditor se <b>abstém</b> de opinar ou <b>renuncia</b>, quando isso for permitido.</p>`,
+      av: ['Ceticismo <b>não é</b> supor que todos mentem.', 'Também não é confiar <b>cegamente</b>.', '<b>Materialidade</b> é decisão de julgamento profissional.'] },
     { t: '⭐ Princípios éticos', ini: 'são cinco regras de conduta que valem para o auditor em qualquer trabalho.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Princípio</th><th>Ideia</th></tr></thead><tbody>
-      <tr><td><b>Integridade</b></td><td>Ser direto e honesto</td></tr>
-      <tr><td><b>Objetividade</b></td><td>Não ceder a conflito de interesse</td></tr>
-      <tr><td><b>Competência e zelo</b></td><td>Manter-se capaz e agir com cuidado</td></tr>
-      <tr><td><b>Confidencialidade</b></td><td>Guardar sigilo</td></tr>
-      <tr><td><b>Comportamento profissional</b></td><td>Cumprir as leis e não manchar a profissão</td></tr></tbody></table></div>
-      <p><b>Independência</b> também é exigida do auditor independente:</p>
-      <ul><li><b>de pensamento:</b> opinar sem influência;</li><li><b>na aparência:</b> não dar motivo para dúvida.</li></ul>` }
+      <div class="ce-cp"><div class="ce-az"><b>Integridade</b>Ser direto e honesto</div><div class="ce-az"><b>Objetividade</b>Não ceder a conflito de interesse</div><div class="ce-az"><b>Competência e zelo</b>Manter-se capaz e agir com cuidado</div><div class="ce-az"><b>Confidencialidade</b>Guardar sigilo</div><div class="ce-az"><b>Comportamento profissional</b>Cumprir as leis e não manchar a profissão</div></div>
+      <h4>Independência também é exigida do auditor independente</h4>
+      <div class="ce-cp"><div class="ce-vd"><b>De pensamento</b>Opinar <b>sem influência</b></div><div class="ce-vd"><b>Na aparência</b><b>Não dar motivo</b> para dúvida</div></div>`,
+      av: ['Não basta <b>ser</b> independente: é preciso também <b>parecer</b>.', 'Ceder a conflito de interesse fere a <b>objetividade</b>.', 'Os princípios são <b>cinco</b>. A independência vem <b>além</b> deles.'] }
   ],
   bizus: ['Auditor dá confiança, não garantia.', 'Empresa faz; auditor opina.', 'Razoável é alto, mas não é 100%.', 'Cético desconfia do dado, não acusa a pessoa.', 'Tem de ser e parecer independente.'],
   jogos: [

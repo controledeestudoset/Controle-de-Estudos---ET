@@ -2,44 +2,28 @@
 centralAdd({
   id: 'aud-amostragem', revisado: '2026-12-26',
   fontes: 'NBC TA 530, do CFC, em resumo nosso, conferida nos trechos transcritos em material de estudo; exemplos e contas próprios',
+  novo: 1,
   resumo: [
     { t: '🍲 Provar a sopa', ini: 'para saber se a sopa está salgada, basta uma colher. Mas a panela precisa estar bem mexida.', h: `
-      <p><b>Amostragem</b> = testar <b>menos de 100%</b> dos itens para concluir sobre <b>todos</b>.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Termo</th><th>O que é</th></tr></thead><tbody>
-      <tr><td><b>População</b></td><td>O <b>conjunto completo</b> de dados</td></tr>
-      <tr><td><b>Unidade de amostragem</b></td><td>Cada <b>item</b> da população</td></tr>
-      <tr><td><b>Estratificação</b></td><td>Dividir em grupos <b>parecidos entre si</b></td></tr>
-      <tr><td><b>Anomalia</b></td><td>Desvio que <b>não representa</b> a população</td></tr></tbody></table></div>
-      <p><b>Estratificar</b> por valor ajuda a olhar mais para os itens <b>maiores</b>.</p>` },
+      <div class="ce-cx ce-az"><b>Amostragem</b>Testar <b>menos de 100%</b> dos itens para concluir sobre <b>todos</b>.</div>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Termo</th><th>O que é</th></tr></thead><tbody><tr><td><b>População</b></td><td>O <b>conjunto completo</b> de dados</td></tr><tr><td><b>Unidade de amostragem</b></td><td>Cada <b>item</b> da população</td></tr><tr><td><b>Estratificação</b></td><td>Dividir em grupos <b>parecidos entre si</b></td></tr><tr><td><b>Anomalia</b></td><td>Desvio que <b>não representa</b> a população</td></tr></tbody></table></div>`,
+      av: ['<b>Anomalia</b> é o desvio que <b>não representa</b> a população.', 'Na estratificação, os itens de cada grupo são <b>parecidos entre si</b>.', 'Estratificar por valor ajuda a olhar mais para os itens <b>maiores</b>.'] },
     { t: '🎲 Estatística ou não', ini: 'na estatística, o sorteio e a conta de probabilidade mandam. Na outra, vale a experiência do auditor.', h: `
-      <p><b>Estatística</b> exige <b>as duas coisas</b>:</p>
-      <ol><li>seleção <b>aleatória</b>;</li><li>teoria das <b>probabilidades</b> para avaliar os resultados e medir o risco.</li></ol>
-      <p>Faltou uma? É <b>não estatística</b>.</p>
-      <ul><li>As duas são <b>aceitas</b> e podem dar evidência suficiente.</li><li>A escolha depende do <b>julgamento</b> do auditor.</li><li>O <b>tamanho</b> da amostra não diferencia uma da outra.</li></ul>` },
+      <div class="ce-cp"><div class="ce-az"><b>Estatística</b>Exige <b>as duas coisas</b>: - Seleção <b>aleatória</b> - Teoria das <b>probabilidades</b> para avaliar os resultados e medir o risco</div><div class="ce-am"><b>Não estatística</b><b>Faltou uma</b> das duas</div></div>`,
+      av: ['As duas são <b>aceitas</b> e podem dar evidência suficiente.', 'O <b>tamanho</b> da amostra não diferencia uma da outra.', 'A escolha depende do <b>julgamento</b> do auditor.'] },
     { t: '🎯 Como escolher os itens', ini: 'há cinco jeitos de pegar os itens. O que muda é como cada um é escolhido.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Método</th><th>Como funciona</th></tr></thead><tbody>
-      <tr><td><b>Aleatória</b></td><td>Sorteio com <b>números aleatórios</b></td></tr>
-      <tr><td><b>Sistemática</b></td><td><b>Intervalo fixo</b>: população ÷ amostra</td></tr>
-      <tr><td><b>Unidade monetária</b></td><td>Cada <b>real</b> é uma unidade: favorece valores altos</td></tr>
-      <tr><td><b>Ao acaso</b></td><td><b>Sem técnica</b>, mas sem tendência</td></tr>
-      <tr><td><b>Bloco</b></td><td>Itens <b>seguidos</b>; raramente é adequada</td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> 1.000 notas e amostra de 50. Intervalo: 1.000 ÷ 50 = <b>20</b>. Começou na 7ª? As próximas são a 27ª e a 47ª.</p>
-      <p><b>Cuidado:</b> ao acaso <b>não é</b> aleatória.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Método</th><th>Como funciona</th></tr></thead><tbody><tr><td><b>Aleatória</b></td><td>Sorteio com <b>números aleatórios</b></td></tr><tr><td><b>Sistemática</b></td><td><b>Intervalo fixo</b>: população ÷ amostra</td></tr><tr><td><b>Unidade monetária</b></td><td>Cada <b>real</b> é uma unidade: favorece valores altos</td></tr><tr><td><b>Ao acaso</b></td><td><b>Sem técnica</b>, mas sem tendência</td></tr><tr><td><b>Bloco</b></td><td>Itens <b>seguidos</b>; raramente é adequada</td></tr></tbody></table></div>
+      <div class="ce-cx ce-az"><b>🧮 Sistemática</b>1.000 notas e amostra de 50. Intervalo: 1.000 ÷ 50 = <b>20</b>. Começou na 7ª? As próximas são a 27ª e a 47ª.</div>`,
+      av: ['<b>Ao acaso</b> não é <b>aleatória</b>: falta a técnica do sorteio.', '<b>Unidade monetária</b> favorece os valores <b>altos</b>.', '<b>Bloco</b> raramente é adequada.'] },
     { t: '⚠️ Risco de amostragem', ini: 'a colher pode enganar. Talvez a parte provada seja diferente do resto da panela.', h: `
       <p><b>Risco de amostragem:</b> concluir pela amostra algo <b>diferente</b> do que mostraria a população inteira.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Engano</th><th>Prejudica</th></tr></thead><tbody>
-      <tr><td>Achar que está <b>tudo bem</b>, mas não está</td><td><b>Eficácia</b>: opinião errada</td></tr>
-      <tr><td>Achar que há <b>problema</b>, mas não há</td><td><b>Eficiência</b>: trabalho a mais</td></tr></tbody></table></div>
-      <p><b>Risco não resultante da amostragem:</b> o erro vem de <b>outra causa</b>. Ex.: usar procedimento errado ou interpretar mal a evidência.</p>` },
+      <div class="ce-cp"><div class="ce-vm"><b>Achar que está tudo bem, mas não está</b>Prejudica a <b>eficácia</b>: opinião errada</div><div class="ce-am"><b>Achar que há problema, mas não há</b>Prejudica a <b>eficiência</b>: trabalho a mais</div></div>`,
+      av: ['<b>Opinião errada</b> é eficácia. <b>Trabalho a mais</b> é eficiência.', 'Usar procedimento errado é risco <b>não resultante</b> da amostragem.', 'Interpretar mal a evidência também <b>não</b> é risco de amostragem.'] },
     { t: '📏 Tamanho e resultado', ini: 'quem quer mais certeza prova mais colheres. Depois, o erro achado na amostra é levado para o todo.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se aumentar…</th><th>A amostra…</th></tr></thead><tbody>
-      <tr><td>Risco <b>aceito</b> pelo auditor</td><td><b>Diminui</b></td></tr>
-      <tr><td>Distorção ou taxa <b>tolerável</b></td><td><b>Diminui</b></td></tr>
-      <tr><td>Distorção ou taxa <b>esperada</b></td><td><b>Aumenta</b></td></tr>
-      <tr><td><b>Segurança</b> desejada</td><td><b>Aumenta</b></td></tr>
-      <tr><td>Tamanho de uma população já <b>grande</b></td><td>Quase <b>não muda</b></td></tr></tbody></table></div>
-      <ul><li><b>Teste de detalhes:</b> <b>projete</b> a distorção para a população.</li><li><b>Teste de controles:</b> não precisa projetar. A taxa da amostra <b>já é</b> a projetada.</li></ul>
-      <p><b>Sem como testar o item?</b> Ex.: documento perdido. Conta como <b>desvio</b> ou <b>distorção</b>.</p>` }
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Se aumentar…</th><th>A amostra…</th></tr></thead><tbody><tr><td>Risco <b>aceito</b> pelo auditor</td><td><b>Diminui</b></td></tr><tr><td>Distorção ou taxa <b>tolerável</b></td><td><b>Diminui</b></td></tr><tr><td>Distorção ou taxa <b>esperada</b></td><td><b>Aumenta</b></td></tr><tr><td><b>Segurança</b> desejada</td><td><b>Aumenta</b></td></tr><tr><td>Tamanho de uma população já <b>grande</b></td><td>Quase <b>não muda</b></td></tr></tbody></table></div>
+      <h4>O que fazer com o resultado</h4>
+      <div class="ce-cp"><div class="ce-az"><b>Teste de detalhes</b><b>Projete</b> a distorção para a população</div><div class="ce-vd"><b>Teste de controles</b>A taxa da amostra <b>já é</b> a projetada</div></div>`,
+      av: ['<b>Tolerável</b> sobe, amostra <b>diminui</b>. <b>Esperada</b> sobe, amostra <b>aumenta</b>.', 'População já <b>grande</b>: aumentar mais quase <b>não muda</b> a amostra.', 'Documento perdido, sem como testar? Conta como <b>desvio</b> ou <b>distorção</b>.'] }
   ],
   bizus: ['Amostra fala pela população.', 'Estatística: sorteio e probabilidade, juntos.', 'Sistemática tem intervalo; bloco vem em fila.', 'Eficácia é opinião; eficiência é trabalho.', 'Tolerável sobe, amostra desce.'],
   jogos: [

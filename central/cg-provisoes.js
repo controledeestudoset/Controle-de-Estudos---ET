@@ -4,51 +4,35 @@ const S = 'https://www.planalto.gov.br/ccivil_03/leis/l6404compilada.htm';
 centralAdd({
   id: 'cg-provisoes', revisado: '2026-12-27', conferido: '2026-12-27',
   fontes: 'Lei 6.404/1976, arts. 184 e 195, conferidos no Planalto; CPC 25 (NBC TG 25), em resumo nosso; exemplos e questões próprios',
+  novo: 1,
   resumo: [
     { t: '🧾 O que é uma provisão', ini: 'é uma dívida real, mas com prazo ou valor incerto.', h: `
-      <p><b>Só se registra se os três testes derem sim:</b></p>
-      <ul><li>já existe uma <b>obrigação</b>, por algo que <b>aconteceu</b>;</li><li>é <b>provável</b> que a empresa tenha de pagar;</li><li>dá para <b>estimar</b> o valor com confiança.</li></ul>
-      <p><b>Provável</b> quer dizer: mais <b>sim</b> do que não.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Dívida</th><th>Prazo e valor</th></tr></thead><tbody>
-      <tr><td><b>Conta a pagar</b></td><td>Certos</td></tr>
-      <tr><td><b>Provisão</b></td><td>Um deles é <b>incerto</b></td></tr></tbody></table></div>
-      <p><b>A obrigação pode não estar escrita.</b> Se a empresa sempre troca produto com defeito e divulga isso, criou uma <b>expectativa</b> nos clientes.</p>` },
+      <h4>Só se registra se os três testes derem sim</h4>
+      <div class="ce-pa"><div>Já existe uma <b>obrigação</b>, por algo que <b>aconteceu</b>?</div><div>É <b>provável</b> que a empresa tenha de pagar?</div><div>Dá para <b>estimar</b> o valor com confiança?</div></div>
+      <div class="ce-cp"><div><b>Conta a pagar</b>Prazo e valor <b>certos</b></div><div class="ce-am"><b>Provisão</b>Prazo ou valor <b>incerto</b></div></div>
+      <p><b>Provável</b> quer dizer: mais <b>sim</b> do que não.</p>`,
+      av: ['A obrigação pode <b>não estar escrita</b>. Se a empresa sempre troca produto com defeito e divulga isso, criou uma <b>expectativa</b>.', 'Provisão é <b>passivo</b>, e não reserva de lucro.', 'Falhou <b>um</b> teste? Não há provisão.'] },
     { t: '🚦 Provável, possível ou remota', ini: 'o que fazer depende da chance de a empresa ter de pagar.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Chance de pagar</th><th>Balanço</th><th>Nota explicativa</th></tr></thead><tbody>
-      <tr><td><b>Provável</b></td><td><b>Registra</b></td><td><b>Sim</b></td></tr>
-      <tr><td><b>Possível</b></td><td>Não</td><td><b>Sim</b></td></tr>
-      <tr><td><b>Remota</b></td><td>Não</td><td>Não</td></tr></tbody></table></div>
-      <p><b>Provável, mas sem estimativa confiável?</b> É <b>raro</b>. Aí não se registra: só vai para a nota.</p>
-      <p><b>Passivo contingente</b> é o que <b>não</b> passou nos testes. Ele nunca vai para o balanço.</p>
-      <p><b>Reveja sempre.</b> O processo que era possível pode virar <b>provável</b>. Nesse momento, nasce a provisão.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Chance de pagar</th><th>Balanço</th><th>Nota explicativa</th></tr></thead><tbody><tr><td><b>Provável</b></td><td><b>Registra</b></td><td><b>Sim</b></td></tr><tr><td><b>Possível</b></td><td>Não</td><td><b>Sim</b></td></tr><tr><td><b>Remota</b></td><td>Não</td><td>Não</td></tr></tbody></table></div>
+      <div class="ce-cx ce-am"><b>🚧 Provável, mas sem estimativa confiável</b>É <b>raro</b>. Não se registra: só vai para a nota.</div>
+      <p><b>Passivo contingente</b> é o que <b>não</b> passou nos testes. Ele nunca vai para o balanço.</p>`,
+      av: ['<b>Possível</b> vai só para a <b>nota</b>. O item manda registrar.', '<b>Remota</b> não vai nem para a nota.', 'O caso muda com o tempo: se virar <b>provável</b>, nasce a provisão.'] },
     { t: '🎁 E quando é um ganho?', ini: 'para ganho incerto, a regra é mais rígida.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Chance de receber</th><th>O que fazer</th></tr></thead><tbody>
-      <tr><td><b>Pratica&shy;mente certa</b></td><td><b>Registra</b> o ativo</td></tr>
-      <tr><td><b>Provável</b></td><td>Só <b>nota</b></td></tr>
-      <tr><td>Possível ou remota</td><td><b>Nada</b></td></tr></tbody></table></div>
-      <p><b>Exemplo:</b> a empresa processa um fornecedor e deve ganhar. Se é só <b>provável</b>, conta na nota. O ativo fica para quando for <b>praticamente certo</b>.</p>
-      <p><b>Compare:</b> com a mesma palavra, <b>provável</b>, a dívida entra no balanço e o ganho <b>não</b>.</p>` },
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Chance de receber</th><th>O que fazer</th></tr></thead><tbody><tr><td><b>Pratica&shy;mente certa</b></td><td><b>Registra</b> o ativo</td></tr><tr><td><b>Provável</b></td><td>Só <b>nota</b></td></tr><tr><td>Possível ou remota</td><td><b>Nada</b></td></tr></tbody></table></div>
+      <h4>A mesma palavra, dois tratamentos</h4>
+      <div class="ce-cp"><div class="ce-vm"><b>Dívida provável</b><b>Entra</b> no balanço</div><div class="ce-vd"><b>Ganho provável</b><b>Não</b> entra: só nota</div></div>`,
+      av: ['Ganho <b>provável</b> não é ativo. Só o <b>praticamente certo</b> é.', 'Dívida e ganho <b>não</b> seguem a mesma régua.', 'Ganho <b>possível</b> não vai nem para a nota.'] },
     { t: '🎯 Por quanto registrar', ini: 'vale a melhor estimativa na data do balanço.', h: `
       <p><b>Muitos itens</b>, como garantias: use o <b>valor esperado</b>. Multiplique cada gasto pela sua chance e some.</p>
-      <p><b>Exemplo:</b> se todos os produtos tivessem defeito leve, o gasto seria de 50.000. Se fosse grave, de 300.000.</p>
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Defeito</th><th>Chance</th><th>Conta</th></tr></thead><tbody>
-      <tr><td>Nenhum</td><td>70%</td><td>0</td></tr>
-      <tr><td>Leve</td><td>20%</td><td>10.000</td></tr>
-      <tr><td>Grave</td><td>10%</td><td>30.000</td></tr>
-      <tr><td><b>Provisão</b></td><td></td><td><b>40.000</b></td></tr></tbody></table></div>
-      <p><b>Seguro vai devolver parte?</b> Só se for <b>praticamente certo</b>. Entra como <b>ativo separado</b>, até o valor da provisão.</p>
-      <p><b>Longo prazo:</b> use o <b>valor presente</b>. O aumento com o tempo é despesa <b>financeira</b>.</p>
-      <p><b>Não é mais provável pagar?</b> A provisão é <b>revertida</b>.</p>` },
+      <h4>Exemplo: gasto de 50.000 se tudo tivesse defeito leve e de 300.000 se fosse grave</h4>
+      <div class="ce-tw"><table class="tbl"><thead><tr><th>Defeito</th><th>Chance</th><th>Conta</th></tr></thead><tbody><tr><td>Nenhum</td><td>70%</td><td>0</td></tr><tr><td>Leve</td><td>20%</td><td>10.000</td></tr><tr><td>Grave</td><td>10%</td><td>30.000</td></tr><tr><td><b>Provisão</b></td><td></td><td><b>40.000</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div><b>Seguro que devolve parte</b>Só se for <b>praticamente certo</b>. Entra como <b>ativo separado</b>, até o valor da provisão.</div><div><b>Longo prazo</b>Use o <b>valor presente</b>. O aumento com o tempo é despesa <b>financeira</b>.</div></div>`,
+      av: ['O seguro <b>não</b> é descontado da provisão no balanço: vira ativo à parte.', 'Deixou de ser provável pagar? A provisão é <b>revertida</b>.', 'No valor esperado, conte também a chance de <b>nenhum</b> defeito.'] },
     { t: '🧪 Casos que mais caem', ini: 'procure o fato que já aconteceu.', h: `
-      <div class="ce-tw"><table class="tbl"><thead><tr><th>Caso</th><th>Provisão?</th></tr></thead><tbody>
-      <tr><td>Garantia de produto <b>já vendido</b></td><td><b>Sim</b></td></tr>
-      <tr><td>Dano ambiental <b>já causado</b> que se deve reparar</td><td><b>Sim</b></td></tr>
-      <tr><td>Contrato <b>oneroso</b>: custa mais do que rende</td><td><b>Sim</b></td></tr>
-      <tr><td>Prejuízo <b>futuro</b> da operação</td><td><b>Não</b></td></tr>
-      <tr><td>Reforma ou equipamento <b>futuro</b></td><td><b>Não</b></td></tr></tbody></table></div>
+      <div class="ce-cp"><div class="ce-vd"><b>Tem provisão</b><ul><li>Garantia de produto <b>já vendido</b></li><li>Dano ambiental <b>já causado</b> que se deve reparar</li><li>Contrato <b>oneroso</b>: custa mais do que rende</li></ul></div><div class="ce-vm"><b>Não tem</b><ul><li>Prejuízo <b>futuro</b> da operação</li><li>Reforma ou equipamento <b>futuro</b></li></ul></div></div>
       <p><b>Fechar uma fábrica:</b> só há provisão com <b>plano detalhado</b> e se os afetados já <b>sabem</b> ou o plano já <b>começou</b>.</p>
-      <p><b>Não confunda:</b></p>
-      <ul><li><b>provisão</b> é passivo e vira <b>despesa</b>;</li><li><b>reserva para contingências</b> é parte do <b>lucro</b> guardada no patrimônio líquido.</li></ul>` }
+      <div class="ce-cp"><div><b>Provisão</b>É passivo e vira <b>despesa</b></div><div><b>Reserva para contingências</b>É parte do <b>lucro</b> guardada no patrimônio líquido</div></div>`,
+      av: ['<b>Prejuízo futuro</b> não gera provisão: a obrigação ainda não existe.', '<b>Reserva</b> para contingências fica no PL. <b>Provisão</b> fica no passivo.', 'Só <b>decidir</b> fechar a fábrica não basta.'] }
   ],
   bizus: ['Aconteceu, é provável, dá para estimar: provisão.', 'Provável registra; possível conta; remota esquece.', 'Ganho só entra se for praticamente certo.', 'Muitos itens: valor esperado.', 'Prejuízo futuro não é provisão.'],
   jogos: [
