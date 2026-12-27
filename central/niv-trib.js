@@ -46,7 +46,7 @@ nivelAdd({
     'trib-suspensao': [
       ['O parcelamento suspende a exigibilidade do crédito tributário.', 'C', 'Enquanto estiver em dia, a Fazenda não pode cobrar.', 'CTN, art. 151'],
       ['O depósito de metade do valor cobrado suspende a exigibilidade de todo o crédito tributário.', 'E', 'O correto seria: só o depósito do montante integral, e em dinheiro, suspende a exigibilidade.', 'CTN, art. 151, II; STJ, Súmula 112'],
-      ['A suspensão da exigibilidade do crédito dispensa o cumprimento das obrigações acessórias ligadas à obrigação principal suspensa.', 'E', 'O correto seria: as obrigações acessórias continuam exigíveis.', 'CTN, art. 151, parágrafo único']
+      ['A suspensão da exigibilidade do crédito dispensa o cumprimento das obrigações acessórias ligadas à obrigação principal suspensa.', 'E', 'O correto seria: as obrigações acessórias continuam exigíveis.', 'CTN, art. 151, § 1º']
     ],
     'trib-extincao': [
       ['O pagamento é causa de suspensão do crédito tributário.', 'E', 'O correto seria: o pagamento extingue o crédito. Suspendem, por exemplo, a moratória e o parcelamento.', 'CTN, arts. 151 e 156'],
