@@ -1651,7 +1651,7 @@ function assuntosAbertos(mat) { const seen = {}; S.diario.filter(e => normA(e.ma
 /* assuntos já usados numa matéria (lista salva + Diário), para sugerir em novos registros */
 function assuntosMat(mat) { const seen = {}, add = n => { n = (n || '').trim(); if (n && !seen[normA(n)]) seen[normA(n)] = n; }; ((S.assuntos || {})[mat] || []).forEach(add); assuntosPlanilha(mat).forEach(add); S.diario.filter(e => normA(e.materia) === normA(mat)).forEach(e => add(e.assunto)); return Object.values(seen).sort((a, b) => a.localeCompare(b, 'pt-BR')); }
 /* nomes de aulas cadastradas na planilha da fase atual (Pré/Pós-edital) */
-function assuntosPlanilha(mat) { const d = (S.fase === 'pos' ? S.pos : S.pre).disc.find(x => normA(x.nome) === normA(mat)); return d ? d.aulas.filter(a => a.t === 'a' && (a.nome || '').trim()).map(a => a.nome.trim()) : []; }
+function assuntosPlanilha(mat) { return fichasDe(mat).reduce((l, d) => l.concat(d.aulas.filter(a => a.t === 'a' && (a.nome || '').trim()).map(a => a.nome.trim())), []); }
 function lembrarAssunto(mat, nome, n) { nome = (nome || '').trim(); if (!mat || !nome) return; const l = S.assuntos[mat] || (S.assuntos[mat] = []); if (!l.some(x => normA(x) === normA(nome))) l.push(nome); if (isNum(n) && n > 0 && !metaAssunto(mat, nome).an) setMetaAssunto(mat, nome, 'an', n); }
 /* total de páginas / videoaulas de uma aula-assunto (só informativo, não gera progresso) */
 const metaKey = (m, n) => m + '|' + normA(n);
@@ -1660,7 +1660,7 @@ function setMetaAssunto(m, n, k, v) { const key = metaKey(m, n), o = S.assuntoMe
 /* Nº da aula de um assunto: o que o usuário definiu → aula da planilha com esse nome → último registro do Diário */
 function numAulaAssunto(m, nome) {
   const mt = metaAssunto(m, nome); if (mt.an !== '' && mt.an != null) return +mt.an; const k = normA(nome); if (!k) return '';
-  for (const st of [S.fase === 'pos' ? S.pos : S.pre, S.fase === 'pos' ? S.pre : S.pos]) { const d = st.disc.find(x => normA(x.nome) === normA(m)); const a = d && d.aulas.find(x => x.t === 'a' && normA(x.nome) === k && isNum(x.n)); if (a) return +a.n; }
+  for (const d of fichasDe(m).concat([S.pre, S.pos].map(st => st.disc.find(x => normA(x.nome) === normA(m))))) { const a = d && d.aulas.find(x => x.t === 'a' && normA(x.nome) === k && isNum(x.n)); if (a) return +a.n; }
   const e = S.diario.filter(x => x.materia === m && normA(x.assunto) === k && parseAulaNum(x.aula) != null).pop(); return e ? parseAulaNum(e.aula) : '';
 }
 function nomeDaAula(m, n) { if (n == null || n === '') return ''; return assuntosMat(m).find(x => { const an = numAulaAssunto(m, x); return an !== '' && +an === +n; }) || ''; }
@@ -1840,12 +1840,114 @@ function questoesMat() {
 function DIA() {
   const a = DIA0(); return UI.relSol && UI.page === 'relatorio' && UI.relSel ? a.filter(e => e.forma === 'Sólido') : a;
 }
+/* a matéria ligada ao Pré-edital aparece com um nome só: o do edital durante o Pós; o da planilha do Pré depois de finalizar */
 function DIA0() {
+  const a = DIAR(), pos = S.fase === 'pos', ed = pos ? ligInfo().ed : null; if (pos ? !ed.size : !a.some(e => e.fic)) return a;
+  return a.map(e => { const m = pos ? ed.get(normA(e.materia)) : e.fic; return m && m !== e.materia ? Object.assign({}, e, { materia: m }) : e; });
+}
+/* os mesmos registros, com o nome de matéria que foi digitado */
+function DIAR() {
   const i = S.fase === 'pos' ? (S.posIni || '') : '', t0 = S.posIniTs || 0; if (!i) return S.diario;
   /* no dia do início, vale a hora: só entram os registros feitos depois de clicar em Iniciar */
   return S.diario.filter(e => { const d = e.data || ''; return d > i || (d === i && (!t0 || (e.ts || 0) >= t0)); });
 }
-function discStore() { return S[S.fase].disc; }
+/* matérias em estudo na fase atual. No Pós-edital: as do Pré que continuam (ligadas ao edital ou estudadas agora) + as que começaram no Pós */
+function discStore() {
+  if (S.fase !== 'pos') return S.pre.disc;
+  const L = ligInfo(), usa = new Set(), visto = new Set(); L.de.forEach(l => l.forEach(n => usa.add(normA(n))));
+  DIAR().forEach(e => { const c = (e.materia || '') + '|' + (e.fic || ''); if (visto.has(c)) return; visto.add(c); const n = L.alvo(e.materia, e.fic); if (n) usa.add(normA(n)); });
+  return S.pre.disc.filter(d => usa.has(normA(d.nome))).concat(S.pos.disc);
+}
+/* ----- o Pós-edital continua a planilha do Pré-edital -----
+   de: matéria do edital → matérias do Pré que ela continua (mesmo nome = automático; pos.edital.lig guarda a escolha da pessoa; lista vazia = começar do zero)
+   ed: matéria do Pré ligada com outro nome → nome dela no edital
+   alvo(matéria, ficha): em qual planilha do Pré o registro entra ('' = planilha própria do Pós) */
+function ligInfo() {
+  const pre = new Map(), de = new Map(), ed = new Map(), nome = new Map(), lig = S.pos.edital.lig || {};
+  S.pre.disc.forEach(d => { if (!pre.has(normA(d.nome))) pre.set(normA(d.nome), d.nome); });
+  if (S.fase === 'pos') S.pos.edital.rows.forEach(r => {
+    const k = normA(r.materia); if (!k || de.has(k)) return;
+    const l = Array.isArray(lig[k]) ? lig[k].map(n => pre.get(normA(n))).filter(Boolean) : pre.has(k) ? [pre.get(k)] : [];
+    de.set(k, l); nome.set(k, r.materia.trim()); l.forEach(n => { if (normA(n) !== k && !ed.has(normA(n))) ed.set(normA(n), r.materia.trim()); });
+  });
+  de.forEach((_, k) => ed.delete(k));
+  const alvo = (m, fic) => { const k = normA(m), l = de.get(k); if (!k) return ''; if (!l) return pre.get(k) || ''; const f = fic && l.find(n => normA(n) === normA(fic)); return f || (l.length === 1 ? l[0] : l.find(n => normA(n) === k) || ''); };
+  return { pre, de, ed, nome, alvo };
+}
+const nomeEd = m => S.fase === 'pos' ? ligInfo().ed.get(normA(m)) || m : m;
+/* planilhas de uma matéria na fase atual (no Pós pode haver mais de uma: "Direito Constitucional e Administrativo" → as duas do Pré) */
+function fichasDe(m) {
+  const k = normA(m); if (S.fase !== 'pos') return S.pre.disc.filter(d => normA(d.nome) === k);
+  const L = ligInfo(), l = new Set((L.de.get(k) || (L.pre.has(k) ? [L.pre.get(k)] : [])).map(normA));
+  return S.pre.disc.filter(d => l.has(normA(d.nome))).concat(S.pos.disc.filter(d => normA(d.nome) === k));
+}
+function fichaVista(m) { const f = fichasDe(m); return f.length < 2 ? f[0] || null : { nome: m, aulas: f.reduce((l, d) => l.concat(d.aulas), []) }; }
+/* planilha de um registro: { st, d, lg } — lg marca a aula que nasceu no Pós dentro da planilha do Pré (permite desfazer a ligação) */
+function fichaReg(e, criar) {
+  const pos = storeDe(e) === 'pos', k = normA(e.materia), L = S.fase === 'pos' ? ligInfo() : null;
+  let nm = L && (pos || !L.pre.has(k)) ? L.alvo(e.materia, e.fic) : ''; const st = pos && !nm ? 'pos' : 'pre';
+  if (!nm) nm = !pos && e.fic && S.pre.disc.some(d => normA(d.nome) === normA(e.fic)) ? e.fic : e.materia;
+  let d = S[st].disc.find(x => normA(x.nome) === normA(nm)), nova = false; if (!d && criar) { d = newDisc(nm); S[st].disc.push(d); nova = true; }
+  return { st, d, nova, lg: st === 'pre' && L && L.de.has(k) ? k : '' };
+}
+/* junta a planilha "pd" (Pós) na planilha "d" (Pré), sempre com a situação mais avançada; k = matéria do edital */
+function fichaJunta(d, pd, k) {
+  const rk = a => Math.max(0, SIT_AULA.indexOf(a.sit)), tem = v => v !== '' && v != null; let n = 0;
+  const cps = S.cpRev.filter(r => r.m === pd.nome && r.f === 'pos'), rgs = S.rgRev.filter(r => r.m === pd.nome && r.f === 'pos'), bl = cpBlocks(pd);
+  const ns = new Map(cps.map(r => [r, (bl[r.k] ? bl[r.k].aulas : []).map(a => num(a.n))]));
+  pd.aulas.forEach(a => {
+    const ex = a.t === 'a' ? d.aulas.find(x => x.t === 'a' && num(x.n) === num(a.n)) : null;
+    if (!ex) { if (k) a.lg = k; d.aulas.push(a); n++; return; }
+    if (rk(a) > rk(ex)) { Object.keys(a).forEach(x => { if (x !== 'lg' && (tem(a[x]) || ex[x] == null)) ex[x] = a[x]; }); n++; }
+    else ['p1', 'pc', 'prg', 'nome'].forEach(x => { if (!tem(ex[x]) && tem(a[x])) ex[x] = a[x]; });
+  });
+  if (pd.fim && !d.fim && aulasOrd(d).every(FIN)) { d.fim = pd.fim; if (k) d.fimLg = k; }
+  const nb = cpBlocks(d), marca = r => { if (k) { r.lg = k; r.k0 = r.k; r.m0 = r.m; } };
+  cps.forEach(r => {
+    const l = ns.get(r), b = l.length && nb.find(b => b.aulas.length === l.length && l.every(x => b.aulas.some(a => num(a.n) === x)));
+    marca(r); if (b && !S.cpRev.some(y => y.m === d.nome && y.k === b.k && (y.f || 'pre') === 'pre')) { r.m = d.nome; r.k = b.k; r.f = 'pre'; } else r.f = 'ant';
+  });
+  rgs.forEach(r => { marca(r); if (d.fim && d.fim === pd.fim) { r.m = d.nome; r.f = 'pre'; } else r.f = 'ant'; });
+  return n;
+}
+/* mantém as planilhas de acordo com as ligações; pode rodar quantas vezes for preciso, em qualquer aparelho, que o resultado é o mesmo */
+function ligAtualizar() {
+  let ch = cpFalsas(); if (S.fase !== 'pos') return ch;
+  const preDe = n => S.pre.disc.find(d => normA(d.nome) === normA(n)); let L = ligInfo();
+  /* ligação desfeita: o que nasceu no Pós sai da planilha do Pré */
+  S.pre.disc.slice().forEach(d => [...new Set(d.aulas.map(a => a.lg).filter(Boolean))].forEach(k => {
+    const l = L.de.get(k); if (!l || l.some(n => normA(n) === normA(d.nome))) return; ch = true;
+    const al = L.alvo(k), mv = d.aulas.filter(a => a.lg === k); d.aulas = d.aulas.filter(a => a.lg !== k);
+    let t = al ? preDe(al) : S.pos.disc.find(x => normA(x.nome) === k); if (!t) { t = newDisc(L.nome.get(k)); S.pos.disc.push(t); }
+    mv.forEach(a => { if (!al) delete a.lg; const ex = t.aulas.find(x => x.t === 'a' && num(x.n) === num(a.n)); if (!ex) t.aulas.push(a); else if (SIT_AULA.indexOf(a.sit) > SIT_AULA.indexOf(ex.sit)) Object.assign(ex, a); });
+    if (d.fimLg === k) { if (!al) t.fim = d.fim; d.fim = ''; delete d.fimLg; }
+    [S.cpRev, S.rgRev].forEach(R => R.forEach(r => { if (r.lg !== k || (r.f !== 'ant' && r.m !== d.nome)) return; if (al) r.f = 'ant'; else { r.f = 'pos'; r.m = t.nome; r.k = r.k0; ['lg', 'k0', 'm0'].forEach(x => delete r[x]); } }));
+  }));
+  /* matéria com planilha própria no Pós que continua uma do Pré: vira uma planilha só */
+  S.pos.disc.slice().forEach(pd => { const al = L.alvo(pd.nome), d = al && preDe(al); if (!d) return; fichaJunta(d, pd, L.de.has(normA(pd.nome)) ? normA(pd.nome) : ''); S.pos.disc = S.pos.disc.filter(x => x !== pd); ch = true; });
+  /* cada registro guarda a planilha a que pertence quando ela tem outro nome (vale também depois de finalizar o Pós) */
+  L = ligInfo(); const vis = new Map();
+  S.diario.forEach(e => {
+    if (!e.materia || storeDe(e) !== 'pos') return; const c = e.materia + '|' + (e.fic || ''); if (!vis.has(c)) vis.set(c, L.alvo(e.materia, e.fic)); const al = vis.get(c), f = al && normA(al) !== normA(e.materia) ? al : '';
+    if (f ? e.fic !== f : e.fic) { if (f) e.fic = f; else delete e.fic; ch = true; }
+  });
+  return ch;
+}
+/* o registro de um checkpoint não é uma aula: tira das planilhas as aulas falsas ("Checkpoint 1", "Revisão geral") que ele criava */
+function cpFalsas() {
+  const rev = S.diario.filter(e => e.cpId), vazia = a => /^checkpoint \d+$/i.test(a.nome.trim()) && !FIN(a) && !['p1', 'pc', 'prg'].some(k => isNum(a[k])); let ch = false;
+  [S.pre, S.pos].forEach(st => st.disc.forEach(d => {
+    const nd = normA(d.nome), ns = new Set(rev.filter(e => normA(e.materia) === nd).map(e => normA(e.assunto))), falsa = a => a.t === 'a' && ehAssuntoRev(a.nome) && (ns.has(normA(a.nome)) || vazia(a));
+    if (!d.aulas.some(falsa)) return; ch = true;
+    d.aulas = d.aulas.filter(a => {
+      if (!falsa(a)) return true;
+      /* se uma aula de verdade ficou com o número da falsa, ela permanece, com o nome certo */
+      const rs = S.diario.filter(e => !ehAssuntoRev(e) && normA(e.materia) === nd && parseAulaNum(e.aula) === num(a.n) && (e.assunto || '').trim()), r = rs.find(e => e.fim) || rs[0]; if (!r) return false;
+      a.nome = r.assunto.trim(); if (!r.fim && a.sit === 'Revisar Checkpoint') { a.sit = 'Estudar'; delete a.fd; } return true;
+    });
+  }));
+  return ch;
+}
 /* a qual planilha (pre/pos) um registro pertence: só o que foi estudado depois de iniciar o Pós-edital conta para o Pós */
 function storeDe(e) {
   if (S.fase !== 'pos') return 'pre'; const i = S.posIni || ''; if (!i) return 'pos';
@@ -2092,7 +2194,7 @@ function exportJSON() {
 
 /* ---------- Finalizar Pós-edital ---------- */
 function posResumo() {
-  const ds = S.pos.disc, aulas = ds.reduce((n, d) => n + d.aulas.filter(a => a.t === 'a').length, 0);
+  const ds = S.pos.disc, aulas = ds.reduce((n, d) => n + d.aulas.filter(a => a.t === 'a').length, 0) + S.pre.disc.reduce((n, d) => n + d.aulas.filter(a => a.lg).length, 0);
   return { mats: S.pos.edital.rows.filter(r => r.materia).length, discs: ds.length, aulas, reg: S.diario.length, h: S.diario.reduce((s, e) => s + num(e.min), 0) / 60 };
 }
 function posTemDadosAntigos() {
@@ -2102,22 +2204,17 @@ function posTemDadosAntigos() {
   return r.mats > 0 || r.aulas > 0 || emT > 0 || !!(e.horas || e.prova);
 }
 function posTransferirEZerar(irInicio = true) {
-  const rk = a => Math.max(0, SIT_AULA.indexOf(a.sit)), st = { novas: 0, mescl: 0 };
+  ligAtualizar(); const r = posResumo(), st = { novas: 0, mescl: S.pre.disc.reduce((n, d) => n + d.aulas.filter(a => a.lg).length, 0) };
   S.pos.disc.forEach(pd => {
-    let d = S.pre.disc.find(x => (x.nome || '').trim().toLowerCase() === (pd.nome || '').trim().toLowerCase());
-    if (!d) { S.pre.disc.push(pd); st.novas++; return; }
-    pd.aulas.forEach(a => {
-      const ex = a.t === 'a' ? d.aulas.find(x => x.t === 'a' && num(x.n) === num(a.n)) : null;
-      if (!ex) { d.aulas.push(a); st.mescl++; return; }
-      if (rk(a) > rk(ex)) { Object.assign(ex, a); st.mescl++; }
-      else ['p1', 'pc', 'prg', 'nome'].forEach(k => { if ((ex[k] === '' || ex[k] == null) && a[k] !== '' && a[k] != null) ex[k] = a[k]; });
-    });
+    const d = S.pre.disc.find(x => normA(x.nome) === normA(pd.nome));
+    if (!d) { S.pre.disc.push(pd); st.novas++; } else st.mescl += fichaJunta(d, pd, '');
   });
+  S.pre.disc.forEach(d => { delete d.fimLg; d.aulas.forEach(a => { delete a.lg; }); });
+  S.cpRev.concat(S.rgRev).forEach(x => ['lg', 'k0', 'm0'].forEach(k => delete x[k]));
   S.cpRev.forEach(x => { if (x.f === 'pos' && !S.cpRev.some(y => y !== x && y.m === x.m && y.k === x.k && (y.f || 'pre') === 'pre')) x.f = 'pre'; });
   S.cpRev = S.cpRev.filter(x => x.f !== 'pos');
   S.rgRev.forEach(x => { if (x.f === 'pos') x.f = 'pre'; });
   if (typeof rxPromoverPos === 'function') rxPromoverPos();
-  const r = posResumo();
   if (r.mats || r.aulas) S.posFim = (S.posFim || []).concat([{ nome: posEditalNome(), data: todayISO(), mats: r.mats, aulas: r.aulas }]);
   S.pos = newState().pos; S.fase = 'pre'; S.posIni = ''; S.posIniTs = 0; UI.cpSel = ''; UI.edSel = -1; UI.posEmPrev = null; UI.posEmViewMat = '';
   save();
@@ -2150,11 +2247,11 @@ function posDescartarPreparo() {
 }
 function posFinalizarAsk() {
   const r = posResumo();
-  confirmar(`<b>Finalizar o Pós-edital e zerar para o próximo concurso?</b><br><br>Ao finalizar:<br>• o menu <b>Pós-edital</b> será <b>zerado por completo</b> (Edital, matérias, pesos, ementas e estimativas: ${r.mats} matéria(s));<br>• as aulas, o andamento da <b>Revisão Checkpoint</b> (${r.aulas} aula(s)) e suas marcações de tópicos vistos serão <b>transferidos para o Pré-edital</b> (dados gerais);<br>• o <b>Desempenho</b> volta a somar <b>todos</b> os registros (antes e durante o Pós-edital);<br><br>Esta ação <b>não pode ser desfeita</b>. Baixe uma cópia de segurança antes, se quiser.`, posFinalizar, 'Sim, finalizar e zerar', 'Finalizar Pós-edital');
+  confirmar(`<b>Finalizar o Pós-edital e zerar para o próximo concurso?</b><br><br>Ao finalizar:<br>• o menu <b>Pós-edital</b> será <b>zerado por completo</b> (Edital, matérias, pesos, ementas e estimativas: ${r.mats} matéria(s));<br>• as aulas estudadas neste Pós-edital (${r.aulas}), os checkpoints e suas marcações de tópicos vistos <b>ficam no Pré-edital</b> (dados gerais);<br>• o <b>Desempenho</b> volta a somar <b>todos</b> os registros (antes e durante o Pós-edital);<br><br>Esta ação <b>não pode ser desfeita</b>. Baixe uma cópia de segurança antes, se quiser.`, posFinalizar, 'Sim, finalizar e zerar', 'Finalizar Pós-edital');
 }
 function posIniciarAsk() {
   const r = posResumo();
-  confirmar(`<b>Ativar o Pós-edital hoje (${fmtDate(todayISO())})?</b><br><br>Ao ativar:<br>• a fase passa para <b>Pós-edital</b> (o indicador no rodapé do menu muda);<br>• o <b>Desempenho</b> e as métricas passam a mostrar <b>somente o que você estudar a partir de hoje</b>;<br>• o Planejamento, o Controle e a Revisão Checkpoint passam a usar as matérias e aulas deste <b>Pós-edital</b> (hoje: ${r.mats} matéria(s) no Edital);<br>• o que você registrou antes <b>não é apagado</b>: volta a aparecer quando você finalizar o Pós-edital.`, () => { S.fase = 'pos'; S.pos.preparando = false; S.posIni = todayISO(); S.posIniTs = Date.now(); UI.tab.pos = posDefaultTab(); save(); nav('pos'); toast('🎯 Pós-edital ativado! Bons estudos!'); }, 'Sim, ativar Pós-edital', 'Ativar Pós-edital');
+  confirmar(`<b>Ativar o Pós-edital hoje (${fmtDate(todayISO())})?</b><br><br>Ao ativar:<br>• a fase passa para <b>Pós-edital</b> (o indicador no rodapé do menu muda);<br>• o <b>Desempenho</b> e as métricas passam a mostrar <b>somente o que você estudar a partir de hoje</b>;<br>• o Planejamento e o Controle passam a usar as matérias deste <b>Pós-edital</b> (hoje: ${r.mats} matéria(s) no Edital);<br>• as matérias que você já estudava <b>continuam de onde pararam</b>, com as aulas, os checkpoints e as revisões do Pré-edital;<br>• o que você registrou antes <b>não é apagado</b>: volta a aparecer quando você finalizar o Pós-edital.`, () => { S.fase = 'pos'; S.pos.preparando = false; S.posIni = todayISO(); S.posIniTs = Date.now(); UI.tab.pos = posDefaultTab(); reconcileFim(); save(); nav('pos'); toast('🎯 Pós-edital ativado! Bons estudos!'); if (ligPendentes().length) setTimeout(ligAbrir, 350); }, 'Sim, ativar Pós-edital', 'Ativar Pós-edital');
 }
 function pageFinPos() {
   const r = posResumo(), hist = S.posFim || [], pos = S.fase === 'pos';
@@ -2319,8 +2416,12 @@ function openHelpKey(key) {
       <p>Prefira sessões de <b>30 min a 2 h</b>, várias sessões da mesma matéria espaçadas na semana e sem colocar matérias parecidas (“primos”) coladas no mesmo dia.</p>`],
     simulados: ['📝 Como funcionam os Simulados', `
       <h4>📚 Por matéria</h4>
-      <p>Uma prova com questões de todos os assuntos da matéria, misturadas. Escolha o estilo: <b>Cebraspe</b>, <b>FGV</b> ou <b>FCC</b>. Trocar o estilo troca as questões, e cada estilo guarda a sua prova e as suas notas. O gabarito só aparece depois de entregar. As respostas contam em <b>Meu desempenho</b>, na Central de Estudos.</p>
+      <p>A <b>Rodada 1</b> traz todas as questões da matéria no estilo escolhido. O que você acerta e marca como <b>Tinha certeza</b> sai. A rodada seguinte fica com as erradas, as que você chutou ou sabia em parte e as sem resposta. Em <b>Ver funil</b> estão a análise, as questões dominadas e o botão <b>Recomeçar do zero</b>. Escolha o estilo: <b>Cebraspe</b>, <b>FGV</b> ou <b>FCC</b>. Trocar o estilo troca as questões, e cada estilo guarda a sua prova e as suas notas. O gabarito só aparece depois de entregar. As respostas contam em <b>Meu desempenho</b>, na Central de Estudos.</p>
       <p>As questões são inéditas, criadas com apoio de IA no estilo de cada banca. Não são questões de provas anteriores. Na dúvida, confira a fonte indicada na correção.</p>
+      <h4>🧾 Meu edital</h4>
+      <p>Monta um simulado com a divisão da sua prova. Ele usa o que está no <b>Pós-edital</b>: matérias, quantidade de questões, tópicos e pesos. A tela mostra o que ainda não tem questão na Central.</p>
+      <h4>🧠 O quanto você sabia</h4>
+      <p>Nesses dois simulados, depois de responder, marque <b>Tinha certeza</b>, <b>Sabia em parte</b> ou <b>Chutei</b>. No resultado aparecem os erros com certeza, que pedem revisão primeiro, e os acertos no chute, que ainda não são domínio.</p>
       <h4>🎯 Específicos</h4>
       <p>Treinos de um recorte, como jurisprudência ou TI. Eles não entram no desempenho da Central. As ferramentas abaixo são deles.</p>
       <h4>🎯 Rodadas em Funil</h4>
@@ -2391,12 +2492,14 @@ function openHelpKey(key) {
       <ul>
         <li>Preencha antes o <b>1. Edital</b> (matérias, questões, pesos) e a <b>2. Estimativa de Tempo</b>.</li>
         <li>A fase muda para <b>Pós-edital</b> e o Desempenho, Início, Relatório e Metas passam a mostrar <b>apenas o que você estudar a partir da data de início</b>.</li>
-        <li>Seus dados anteriores do Pré-edital não são apagados: ficam guardados no Diário.</li>
+        <li>As matérias que você já estudava <b>continuam de onde pararam</b>: mesmas aulas, checkpoints e revisões, até a “Teoria ok”.</li>
+        <li>Se a matéria tem outro nome no edital, use <b>🔗 Ligar ao Pré-edital</b> para dizer qual matéria ela continua. Pode ser mais de uma.</li>
+        <li>As matérias do Pré-edital que não estão no edital ficam guardadas no menu <b>Pré-edital</b>.</li>
       </ul>
       <h4>Ao finalizar o Pós-edital</h4>
       <ul>
         <li>O Desempenho volta a somar <b>todos os registros</b> (antes e durante o Pós).</li>
-        <li>As matérias e o andamento das aulas do Pós são <b>transferidos e mesclados ao Pré-edital</b> (mantendo sempre a situação mais avançada).</li>
+        <li>As aulas, os checkpoints e as revisões feitos no Pós <b>ficam no Pré-edital</b> (mantendo sempre a situação mais avançada).</li>
         <li>Os dados específicos do edital (pesos, mínimos, estimativas) são zerados para o próximo concurso.</li>
       </ul>`]
   };
@@ -2631,12 +2734,13 @@ function dsDiagnostico() {
   const novoFlags = Object.values(novoMap).filter(o => o.q >= 10 && (o.a / o.q * 100) < 70).map(o => ({ ...o, pct: o.a / o.q * 100 }));
   const flaggedKeys = new Set(novoFlags.map(o => normA(o.m) + '|' + (o.n != null ? '#' + o.n : '@' + normA(o.ass))));
   discStore().forEach(d => {
+    const dn = nomeEd(d.nome);
     d.aulas.forEach(a => {
       if (a.t !== 'a' || !isNum(a.pc) || num(a.pc) >= 70) return;
-      const nA = parseAulaNum(a.n), k1 = normA(d.nome) + '|#' + nA, k2 = normA(d.nome) + '|@' + normA(a.nome);
+      const nA = parseAulaNum(a.n), k1 = normA(dn) + '|#' + nA, k2 = normA(dn) + '|@' + normA(a.nome);
       if (flaggedKeys.has(k1) || (a.nome && flaggedKeys.has(k2))) return;
       flaggedKeys.add(k1);
-      novoFlags.push({ m: d.nome, n: nA, ass: a.nome || '', q: 0, a: 0, pct: num(a.pc), src: 'Checkpoint' });
+      novoFlags.push({ m: dn, n: nA, ass: a.nome || '', q: 0, a: 0, pct: num(a.pc), src: 'Checkpoint' });
     });
   });
   novoFlags.sort((a, b) => a.pct - b.pct);
@@ -2940,8 +3044,9 @@ function pageDesempenho() {
   const ds = discStore(), cps = revisoesPend(), cpH = cps.filter(x => x.st === 'today' || x.st === 'rg').length, cpL = cps.filter(x => x.st === 'late').length;
   const pc = cur.q ? cur.ac / cur.q * 100 : null;
   const nivel = pc == null ? ['Sem questões', 'n'] : pc >= 89 ? ['Excelente', 'b'] : pc >= 79 ? ['Bom', 'g'] : pc >= 68 ? ['Regular', 'y'] : ['Precisa melhorar', 'r'];
-  const mats = new Set([...DIA().map(e => e.materia), ...(S.fase === 'pos' ? S.pos.edital.rows : S.controle.ciclo.rows).map(r => r.materia), ...ds.map(d => d.nome)].filter(Boolean));
-  const rows = [...mats].map(m => { const g = dsAgg(a, b, m), d = ds.find(x => x.nome === m), r = d ? discResumo(d) : null, pa2 = progAs(m); return { m, g, r, pa: pa2, rh: cps.filter(x => x.m === m && x.st === 'today').length, rl: cps.filter(x => x.m === m && x.st === 'late').length }; })
+  cps.forEach(x => { x.me = nomeEd(x.m); });
+  const mats = new Set([...DIA().map(e => e.materia), ...(S.fase === 'pos' ? S.pos.edital.rows : S.controle.ciclo.rows).map(r => r.materia), ...ds.map(d => nomeEd(d.nome))].filter(Boolean));
+  const rows = [...mats].map(m => { const g = dsAgg(a, b, m), d = fichaVista(m), r = d ? discResumo(d) : null, pa2 = progAs(m); return { m, g, r, pa: pa2, rh: cps.filter(x => x.me === m && x.st === 'today').length, rl: cps.filter(x => x.me === m && x.st === 'late').length }; })
     .filter(x => (!UI.dsMat || !UI.dsMat.length || UI.dsMat.includes(x.m)) && (x.g.min || x.g.q || x.pa.n || x.rh || x.rl)).sort((x, y) => (x.g.q ? 0 : 1) - (y.g.q ? 0 : 1) || (x.g.q ? x.g.ac / x.g.q - y.g.ac / y.g.q : y.g.min - x.g.min)), tot = rows.reduce((s, x) => s + x.g.min, 0) || 1;
   const aulasT = rows.reduce((s, x) => s + x.pa.n, 0), aulasE = rows.reduce((s, x) => s + x.pa.est, 0);
   const tr = x => { const p = x.g.q ? x.g.ac / x.g.q * 100 : null; return `<tr class="ds-row" data-m="${esc(x.m)}" onclick="relOpen(this.dataset.m)" title="Abrir relatório da matéria"><td><b>${esc(x.m)}</b></td>
@@ -3681,11 +3786,24 @@ function ctlLista() {
 
 /* ---------- DISCIPLINAS (Pré e Pós-edital) ---------- */
 function discOverview(store) {
-  const L = S[store].disc;
+  const at = S.fase === 'pos' ? discStore() : [], L = store === 'pos' && at.length ? at : S[store].disc;
   if (!L.length) return '<div class="empty"><p>Nenhuma matéria ainda. Ela é criada sozinha quando você registra o primeiro estudo dela.</p><button class="btn-primary" onclick="nav(\'checkpoint\')">Ir para Revisão Checkpoint</button></div>';
-  return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Matéria</th><th>Finalizadas</th><th>Progresso</th><th>Em revisão</th><th>% 1ª resol.</th><th>% Checkpoint</th><th>% Rev. geral</th><th>Horas</th><th></th></tr></thead><tbody>${L.map((d, i) => { const r = discResumo(d); return `<tr><td>${esc(d.nome)}</td><td class="calc">${r.fin}/${r.total}</td><td style="min-width:100px">${bar(r.fin, r.total)}</td><td class="calc">${r.rev}</td><td class="calc">${pctPill(r.p1)}</td><td class="calc">${pctPill(r.pc)}</td><td class="calc">${pctPill(r.prg)}</td><td class="calc">${fmt(horasMat(d.nome), 1)}h</td><td><button class="btn-sec" data-m="${esc(d.nome)}" onclick="cpOpen(this.dataset.m)">Abrir</button></td></tr>`; }).join('')}</tbody></table></div>`;
+  return `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Matéria</th><th>Finalizadas</th><th>Progresso</th><th>Em revisão</th><th>% 1ª resol.</th><th>% Checkpoint</th><th>% Rev. geral</th><th>Horas</th><th></th></tr></thead><tbody>${L.map((d, i) => { const r = discResumo(d); return `<tr><td>${esc(d.nome)}</td><td class="calc">${r.fin}/${r.total}</td><td style="min-width:100px">${bar(r.fin, r.total)}</td><td class="calc">${r.rev}</td><td class="calc">${pctPill(r.p1)}</td><td class="calc">${pctPill(r.pc)}</td><td class="calc">${pctPill(r.prg)}</td><td class="calc">${fmt(horasTot(d.nome, store === 'pos'), 1)}h</td><td><button class="btn-sec" data-m="${esc(d.nome)}" onclick="${store === 'pre' && S.fase === 'pos' && !at.includes(d) ? 'preAbrir' : 'cpOpen'}(this.dataset.m)">Abrir</button></td></tr>`; }).join('')}</tbody></table></div>`;
+}
+/* horas da planilha da matéria: todo o histórico (a página Pré-edital não depende da fase) ou só o Pós-edital */
+function horasTot(m, soPos) { return (soPos ? DIAR() : S.diario).reduce((s, e) => s + ((e.fic || e.materia) === m ? num(e.min) : 0), 0) / 60; }
+/* com o Pós-edital ativo, a matéria do Pré que não está no edital abre aqui mesmo, só para consulta; as que continuam abrem em Revisões */
+UI.preSel = '';
+function preAbrir(m) { UI.preSel = m; render(); animPage(); window.scrollTo(0, 0); }
+function preConsulta(d) {
+  const r = discResumo(d), as = aulasOrd(d);
+  return `<div class="container">${head(esc(d.nome), 'Esta matéria não está no edital: a planilha do <b>Pré-edital</b> fica guardada, só para consulta, enquanto o Pós-edital estiver ativo.')}
+  <div class="head-actions" style="margin-bottom:14px"><button class="btn-sec" onclick="preAbrir('')">← Todas as matérias do Pré-edital</button></div>
+  <div class="kpi-grid">${kpi('Aulas finalizadas', `${r.fin} / ${r.total}`, r.total ? Math.round(r.fin / r.total * 100) + '%' : '')}${kpi('Horas', fmtH(horasTot(d.nome)), 'todo o histórico')}${kpi('% 1ª resolução', r.p1 == null ? '—' : fmt(r.p1, 0) + '%')}${kpi('% Checkpoint', r.pc == null ? '—' : fmt(r.pc, 0) + '%')}${kpi('% Revisão geral', r.prg == null ? '—' : fmt(r.prg, 0) + '%')}</div>
+  <div class="card"><h3>📚 Aulas/assuntos da matéria</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aula</th><th>Aula/Assunto</th><th>Situação</th><th>% 1ª resolução</th><th>% Checkpoint</th><th>% Revisão geral</th></tr></thead><tbody>${as.map(a => `<tr><td class="calc">${esc(String(a.n))}</td><td style="min-width:200px">${esc(a.nome || '—')}</td><td>${esc(a.sit === 'Revisão Geral' ? 'Aguardando Revisão Geral' : a.sit || 'Estudar')}</td>${['p1', 'pc', 'prg'].map(k => `<td class="calc">${pctPill(isNum(a[k]) ? num(a[k]) : null)}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="6"><div class="empty" style="padding:14px">Nenhuma aula nesta matéria.</div></td></tr>'}</tbody></table></div></div></div>`;
 }
 function pagePre() {
+  if (UI.preSel) { const d = S.fase === 'pos' && S.pre.disc.find(x => x.nome === UI.preSel); if (d) return preConsulta(d); UI.preSel = ''; }
   const t = UI.tab.pre;
   return `<div class="container">${head('Pré-edital', 'Registre seu progresso em cada matéria: o que já foi estudado/revisado e os % de acerto em cada aula/assunto.')}${discOverview('pre')}</div>`;
 }
@@ -3698,6 +3816,42 @@ function posRenameModal() {
     toast(S.pos.edital.nome ? '✅ Pós-edital renomeado para: ' + S.pos.edital.nome : 'Nome do Pós-edital limpo.');
   }, 'Salvar nome', '✏️ Nomear Pós-edital');
   setTimeout(() => { const i = $('posNmIn'); if (i) { i.focus(); i.select(); } }, 40);
+}
+/* ----- escolher qual matéria do Pré-edital cada matéria do edital continua ----- */
+function ligPendentes() {
+  if (S.fase !== 'pos') return []; const L = ligInfo(), lig = S.pos.edital.lig || {}, usa = new Set(); L.de.forEach(l => l.forEach(n => usa.add(normA(n))));
+  if (!S.pre.disc.some(d => !usa.has(normA(d.nome)) && d.aulas.some(a => a.t === 'a'))) return [];
+  return [...L.de.keys()].filter(k => !Array.isArray(lig[k]) && !L.pre.has(k));
+}
+function ligPalavras(s) { return semAcento(s).split(/[^a-z0-9]+/).filter(w => w.length > 2 && !['nocoes', 'das', 'dos', 'geral', 'gerais', 'basico', 'basica', 'conhecimentos', 'com', 'para'].includes(w)); }
+function ligAbrir() {
+  const L = ligInfo(), pend = new Set(ligPendentes()), usa = new Set(); L.de.forEach(l => l.forEach(n => usa.add(normA(n))));
+  UI.lig = {}; UI.ligSug = {};
+  L.de.forEach((l, k) => {
+    UI.lig[k] = l.slice(); if (!pend.has(k)) return; const pk = ligPalavras(k);
+    const sug = S.pre.disc.filter(d => { const pd = ligPalavras(d.nome); return !usa.has(normA(d.nome)) && pd.length && pk.length && (pd.every(w => pk.includes(w)) || pk.every(w => pd.includes(w))); }).map(d => d.nome);
+    sug.forEach(n => usa.add(normA(n))); UI.lig[k] = sug; UI.ligSug[k] = sug.length > 0;
+  });
+  UI.ligOrd = [...L.de.keys()].sort((a, b) => pend.has(b) - pend.has(a)); UI.ligNm = L.nome;
+  confirmar('<div id="ligCx"></div>', ligSalvar, 'Salvar', '🔗 Continuar o que já estudei'); ligDesenha();
+}
+function ligDesenha() {
+  const cx = $('ligCx'); if (!cx) return; const pre = uniqSorted(S.pre.disc.map(d => d.nome)), dono = n => UI.ligOrd.find(k => UI.lig[k].some(x => normA(x) === normA(n)));
+  const sel = (k, i) => { const v = UI.lig[k][i] || ''; return `<select class="cell" style="margin-top:6px" data-k="${esc(k)}" onchange="ligTroca(this.dataset.k,${i},this.value)"><option value="">${i ? '— nenhuma —' : 'Começar do zero'}</option>${pre.filter(n => n === v || !dono(n)).map(n => `<option value="${esc(n)}"${n === v ? ' selected' : ''}>Continuar ${esc(n)}</option>`).join('')}</select>`; };
+  cx.innerHTML = `<p style="margin:0 0 10px">Para cada matéria do edital, escolha qual matéria do Pré-edital ela continua. As aulas, os checkpoints e as revisões seguem de onde você parou.</p>
+  <div style="max-height:46vh;overflow:auto;padding-right:4px">${UI.ligOrd.map(k => { const l = UI.lig[k], livre = pre.some(n => !dono(n)); return `<div style="padding:10px 0;border-top:1px solid var(--border)"><b>${esc(UI.ligNm.get(k))}</b>${UI.ligSug[k] && l.length ? ' <span class="pill b">sugestão</span>' : ''}${(l.length ? l : ['']).map((_, i) => sel(k, i)).join('')}${l.length && l.every(Boolean) && livre ? `<button type="button" class="btn-mini" style="margin-top:6px" data-k="${esc(k)}" onclick="UI.lig[this.dataset.k].push('');ligDesenha()">➕ Continua mais uma</button>` : ''}</div>`; }).join('')}</div>
+  <p class="hint" style="margin:10px 0 0">Nada é apagado, e você pode mudar depois em Pós-edital › Ligar ao Pré-edital.</p>`;
+}
+function ligTroca(k, i, v) { const l = UI.lig[k]; if (v) l[i] = v; else l.splice(i, 1); UI.ligSug[k] = false; ligDesenha(); }
+function ligSalvar() {
+  const L = ligInfo(), e = S.pos.edital, lig = Object.assign({}, e.lig);
+  UI.ligOrd.forEach(k => { const l = UI.lig[k].filter(Boolean); if (!Array.isArray(lig[k]) && L.pre.has(k) && l.length === 1 && normA(l[0]) === k) return; lig[k] = l; });
+  e.lig = lig; reconcileFim(); save(); render(); const n = [...ligInfo().de.values()].filter(l => l.length).length;
+  toast(n ? `🔗 Pronto: ${n} matéria(s) do edital continuam do Pré-edital. Veja em Revisões.` : 'Pronto: as matérias do edital começam do zero.');
+}
+function ligAviso() {
+  if (!ligPendentes().length) return '';
+  return `<div class="av-bar"><span>🔗 <b>Continue de onde parou.</b> Algumas matérias que você estudou no Pré-edital não aparecem com o mesmo nome no edital. Diga quais continuam.</span><button class="btn-primary" onclick="ligAbrir()">Ligar matérias</button></div>`;
 }
 function posDefaultTab() {
   return (S.fase === 'pos' && S.pos && S.pos.edital && Array.isArray(S.pos.edital.rows) && S.pos.edital.rows.some(r => String(r.materia || '').trim())) ? 'visao' : 'edital';
@@ -3724,14 +3878,14 @@ function pagePos() {
   const body = { edital: posEdital, estimativa: posEstimativa, visao: posDossie }[t]();
   const ptabs = [['edital', '📋 1. Edital'], ['estimativa', '⏱️ 2. Estimativa de Tempo'], ['visao', '🎯 3. Dossiê & Visão Geral']];
   const actBtn = ativo
-    ? `<button class="btn-danger" onclick="posFinalizarAsk()">🏁 Finalizar Pós-edital</button>`
+    ? `${S.pre.disc.length && S.pos.edital.rows.some(r => r.materia) ? '<button class="btn-sec" onclick="ligAbrir()">🔗 Ligar ao Pré-edital</button>' : ''}<button class="btn-danger" onclick="posFinalizarAsk()">🏁 Finalizar Pós-edital</button>`
     : `<button class="btn-primary" onclick="posIniciarAsk()">▶️ Ativar Pós-edital</button><button class="btn-sec" onclick="posDescartarPreparo()">🗑️ Zerar</button>`;
   const prepBar = prep ? `<div class="pos-prep-bar"><div><b>🛠️ Montando novo Pós-edital</b><div style="font-size:.8rem;color:var(--text-muted)">Cadastre somente as matérias, pesos e ementas deste concurso. Quando terminar, clique em <b>Ativar Pós-edital</b>.</div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn-primary" onclick="posIniciarAsk()">▶️ Ativar Pós-edital</button><button class="btn-sec" onclick="posDescartarPreparo()">🗑️ Cancelar e zerar</button></div></div>` : '';
   const posNm = posEditalNome();
   const posTitle = posNm
     ? `Pós-edital — ${esc(posNm)} <button type="button" class="btn-icon-edit" title="Renomear Pós-edital" onclick="posRenameModal()">✎</button>`
     : `Pós-edital <button type="button" class="btn-mini" style="vertical-align:middle;margin-left:6px" onclick="posRenameModal()">✏️ Dar nome (ex: SEFAZ AL)</button>`;
-  return `<div class="container">${head(posTitle, ativo ? 'Pós-edital ativo' + (S.posIni ? ' desde ' + fmtDate(S.posIni) : '') + ' · ao finalizar, o progresso vai para o Pré-edital e esta área zera novamente.' : 'Preparando novo Pós-edital.', actBtn, 'finpos')}${prepBar}<div class="ds-toolbar"><div class="ds-tabs">${ptabs.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="UI.tab.pos='${k}';UI.edSel=-1;render()">${l}</button>`).join('')}</div></div>${body}</div>`;
+  return `<div class="container">${head(posTitle, ativo ? 'Pós-edital ativo' + (S.posIni ? ' desde ' + fmtDate(S.posIni) : '') + ' · ao finalizar, o progresso fica no Pré-edital e esta área zera novamente.' : 'Preparando novo Pós-edital.', actBtn, 'finpos')}${ligAviso()}${prepBar}<div class="ds-toolbar"><div class="ds-tabs">${ptabs.map(([k, l]) => `<button class="${k === t ? 'on' : ''}" onclick="UI.tab.pos='${k}';UI.edSel=-1;render()">${l}</button>`).join('')}</div></div>${body}</div>`;
 }
 UI.edSel = -1;
 UI.posMatView = 'tbl';
@@ -4893,7 +5047,7 @@ function posDossie() {
     </div>
     <div class="rel-grid">${cardsHtml}</div>
   </div>
-  ${S.pos.disc.length ? `<div class="card"><h3>📈 Acompanhamento de Aulas no Pós-edital</h3>${discOverview('pos')}</div>` : ''}`;
+  ${S.pos.disc.length || (S.fase === 'pos' && discStore().length) ? `<div class="card"><h3>📈 Acompanhamento de Aulas no Pós-edital</h3>${discOverview('pos')}</div>` : ''}`;
 }
 UI.posAttOpen = null;
 function posAttSet(path, val) { UI.posAttOpen = true; setValP(path, val); }
@@ -4964,7 +5118,7 @@ function estPuxarAulasEdital() {
     const ext = Math.round(num(r.ext));
     if (!r.materia || ext <= 0) return;
     matsComExt++;
-    const dd = S.pos.disc.find(d => normA(d.nome) === normA(r.materia));
+    const dd = S.fase === 'pos' ? fichaVista(r.materia) : S.pos.disc.find(d => normA(d.nome) === normA(r.materia));
     const fin = dd ? discResumo(dd).fin : 0;
     rest += Math.max(0, ext - fin);
   });
@@ -5140,10 +5294,10 @@ function pageImportar() {
 UI.relQ = ''; UI.relSort = 'h'; UI.relSel = '';
 function relDados() {
   const q = questoesMat(), ds = discStore(), ev = evolucao(), ini7 = addDaysISO(todayISO(), -dowIdx(todayISO()));
-  const mats = new Set([...DIA().map(e => e.materia), ...(S.fase === 'pos' ? S.pos.edital.rows : S.controle.ciclo.rows).map(r => r.materia), ...ds.map(d => d.nome)].filter(Boolean));
-  const meta = {}, cps = checkpointsPend(); planMaterias(true).forEach(x => { meta[x.m] = x.def; });
+  const mats = new Set([...DIA().map(e => e.materia), ...(S.fase === 'pos' ? S.pos.edital.rows : S.controle.ciclo.rows).map(r => r.materia), ...ds.map(d => nomeEd(d.nome))].filter(Boolean));
+  const meta = {}, cps = checkpointsPend(); cps.forEach(x => { x.m = nomeEd(x.m); }); planMaterias(true).forEach(x => { meta[x.m] = x.def; });
   return [...mats].map(m => {
-    const es = DIA().filter(e => e.materia === m), d = ds.find(x => x.nome === m), r = d ? discResumo(d) : null, qq = q[m] || { q: 0, a: 0 }, o = ev.mats[m] || { novo: 0, rev: 0, q: 0, av: 0 };
+    const es = DIA().filter(e => e.materia === m), d = fichaVista(m), r = d ? discResumo(d) : null, qq = q[m] || { q: 0, a: 0 }, o = ev.mats[m] || { novo: 0, rev: 0, q: 0, av: 0 };
     const fim = new Set(es.filter(e => e.fim && e.assunto).map(e => normA(e.assunto))).size;
     const rv = cps.filter(x => x.m === m).length;
     const ult = es.reduce((mx, e) => e.data > mx ? e.data : mx, '');
@@ -5175,9 +5329,10 @@ function relAssuntos(m) {
   (S.assuntos[m] || []).forEach(nm => { if (normA(nm) && !ehAssuntoRev(nm)) add(nm, normA(nm)); });
   assuntosPlanilha(m).forEach(nm => { if (!ehAssuntoRev(nm)) add(nm, normA(nm)); });
   DIA().filter(e => e.materia === m && !ehAssuntoRev(e)).forEach(e => { const k = normA(e.assunto) || '~'; const o = add(e.assunto ? e.assunto.trim() : '(sem assunto)', k); o.n++; o.min += num(e.min); o.q += num(e.q); o.a += num(e.a); if (e.fim) o.fim = true; });
+  if (S.fase === 'pos') fichasDe(m).forEach(d => d.aulas.forEach(x => { if (x.t === 'a' && FIN(x) && normA(x.nome) && !ehAssuntoRev(x.nome)) add(x.nome.trim(), normA(x.nome)).fim = true; }));
   return Object.values(map).map(a => { Object.assign(a, metaAssunto(m, a.nome)); a.an = numAulaAssunto(m, a.nome); return a; }).sort((a, b) => (a.an !== '' && a.an != null ? +a.an : 1e9) - (b.an !== '' && b.an != null ? +b.an : 1e9) || b.min - a.min || a.nome.localeCompare(b.nome, 'pt-BR'));
 }
-const progAs = m => { const as = relAssuntos(m).filter(a => a.nome !== '(sem assunto)'); return { n: as.length, est: as.filter(a => a.n > 0).length, fim: as.filter(a => a.fim).length }; };
+const progAs = m => { const as = relAssuntos(m).filter(a => a.nome !== '(sem assunto)'); return { n: as.length, est: as.filter(a => a.n > 0 || a.fim).length, fim: as.filter(a => a.fim).length }; };
 function relSolidoBtn(m) { const tem = DIA0().some(e => e.materia === m && e.forma === 'Sólido'); if (!ehSolida(m) && !tem) return ''; return `<button class="btn-sec ${UI.relSol ? 'active' : ''}" onclick="UI.relSol=!UI.relSol;render()">${UI.relSol ? '📊 Ver todos os registros' : '📘 Ver só o Estudo Sólido'}</button>`; }
 function relDetalheSolido(m, x) {
   const es = DIA().filter(e => e.materia === m).sort((a, b) => (b.data || '').localeCompare(a.data || '') || (b.ts || 0) - (a.ts || 0)), p = x.q ? x.a / x.q * 100 : null, hoje = todayISO();
@@ -5214,7 +5369,7 @@ function relDetalhe(m) {
   const pctAv = Math.round(x.av / tt * 100);
 
   /* Progresso segmentado das aulas */
-  const d = discStore().find(z => z.nome.toLowerCase() === m.toLowerCase());
+  const d = fichaVista(m);
   const aulasTotais = d ? d.aulas.filter(a => a.t === 'a') : [];
   const nAulas = aulasTotais.length || x.pa.n || 0;
   const nTeoriaOk = d ? d.aulas.filter(a => a.t === 'a' && a.sit === 'Teoria ok').length : (x.r ? x.r.ok : 0);
@@ -5472,7 +5627,7 @@ function saveEditAssunto(oldName) {
     lembrarAssunto(m, nv);
     if (typeof rxGetAulaSumario === 'function') { const sm = rxGetAulaSumario(m, oldName); if (sm.length) { rxSetAulaSumario(m, nv, sm); rxSetAulaSumario(m, oldName, []); } }
     S.diario.forEach(e => { if (e.materia === m && normA(e.assunto) === normA(oldName)) e.assunto = nv; });
-    [S.pre, S.pos].forEach(st => st.disc.forEach(d => { if (normA(d.nome) === normA(m)) d.aulas.forEach(a => { if (a.t === 'a' && normA(a.nome) === normA(oldName)) a.nome = nv; }); }));
+    { const fs = fichasDe(m); [S.pre, S.pos].forEach(st => st.disc.forEach(d => { if (normA(d.nome) === normA(m) || fs.includes(d)) d.aulas.forEach(a => { if (a.t === 'a' && normA(a.nome) === normA(oldName)) a.nome = nv; }); })); }
   }
   setMetaAssunto(m, nv, 'an', nu === '' ? '' : nu);
   setMetaAssunto(m, nv, 'pag', pag);
@@ -5582,22 +5737,22 @@ function renAssunto(el) {
   S.assuntos[m] = (S.assuntos[m] || []).filter(x => normA(x) !== normA(old)); lembrarAssunto(m, nv); if (mt.an) setMetaAssunto(m, nv, 'an', mt.an); if (mt.pag) setMetaAssunto(m, nv, 'pag', mt.pag); if (mt.vid) setMetaAssunto(m, nv, 'vid', mt.vid);
   if (typeof rxGetAulaSumario === 'function') { const sm = rxGetAulaSumario(m, old); if (sm.length) { rxSetAulaSumario(m, nv, sm); rxSetAulaSumario(m, old, []); } }
   S.diario.forEach(e => { if (e.materia === m && normA(e.assunto) === normA(old)) e.assunto = nv; });
-  [S.pre, S.pos].forEach(st => st.disc.forEach(d => { if (normA(d.nome) === normA(m)) d.aulas.forEach(a => { if (a.t === 'a' && normA(a.nome) === normA(old)) a.nome = nv; }); }));
+  { const fs = fichasDe(m); [S.pre, S.pos].forEach(st => st.disc.forEach(d => { if (normA(d.nome) === normA(m) || fs.includes(d)) d.aulas.forEach(a => { if (a.t === 'a' && normA(a.nome) === normA(old)) a.nome = nv; }); })); }
   save(); render(); toast('Aula/assunto renomeado (Diário e planilhas Pré/Pós-edital).');
 }
 
 /* status das matérias (Ciclo e Edital pós) acompanha os registros: Pendente → Iniciada → Finalizada → Teoria ok (após a revisão geral) */
 function syncStatus() {
-  const sync = (rows, ini, st) => rows.forEach(r => {
+  const ed = ligInfo().ed, sync = (rows, ini, st) => rows.forEach(r => {
     if (!r.materia) return;
     if (r.fase === 'Sólido') {
       if (r.status !== 'Teoria ok' && r.status !== 'Finalizada') r.status = 'Teoria ok';
       return;
     }
     /* matéria finalizada na Revisão Checkpoint (d.fim) => Finalizada no Ciclo/Edital */
-    const dd = S[st].disc.find(x => normA(x.nome) === normA(r.materia));
-    if (dd && dd.fim) { r.status = rgInfo(dd).st === 'done' ? 'Teoria ok' : 'Finalizada'; return; }
-    if (!S.diario.some(e => e.materia === r.materia && (!ini || e.data >= ini))) return;
+    const fs = st === 'pos' ? fichasDe(r.materia) : S.pre.disc.filter(x => normA(x.nome) === normA(r.materia)).slice(0, 1);
+    if (fs.length && fs.every(d => d.fim)) { r.status = fs.every(d => rgInfo(d).st === 'done') ? 'Teoria ok' : 'Finalizada'; return; }
+    if (!(st === 'pos' && fs.some(d => d.aulas.some(FIN))) && !S.diario.some(e => (e.materia === r.materia || (st === 'pos' && ed.get(normA(e.materia)) === r.materia)) && (!ini || e.data >= ini))) return;
     const pa = progAs(r.materia);
     if (!r.status || r.status === 'Pendente' || ((r.status === 'Finalizada' || r.status === 'Teoria ok') && pa.n)) r.status = 'Iniciada';
   });
@@ -5659,7 +5814,7 @@ function doSoft() {
   window.scrollTo(0, sy);
 }
 function animPage() { const m = document.querySelector('main'); if (!m) return; m.classList.remove('page-enter'); void m.offsetWidth; m.classList.add('page-enter'); clearTimeout(UI._animT); UI._animT = setTimeout(() => m.classList.remove('page-enter'), 260); }
-function nav(p, sub) { if (typeof CE !== 'undefined' && CE.sm) ceSimSolta(); if (p === 'importar' || p === 'exportar') { UI.ie = p; p = 'impexp'; } if (p === 'sync' && SYNC_BLOQ) { toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.'); return; } if (p !== 'plano') UI.tab.plano = 'hoje'; UI.page = p; if (p !== 'controle') UI.ctlOpen = false; if (p !== 'pos' && p !== 'finpos') { UI.posOpen = false; UI.edSel = -1; } if (p !== 'plano') UI.planOpen = false; UI.impOpen = p === 'impexp'; UI.cfgOpen = ['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(p); if (sub) UI.impKind = sub; document.body.classList.remove('menu-open'); render(); animPage(); window.scrollTo(0, 0); }
+function nav(p, sub) { if (typeof CE !== 'undefined' && CE.sm) ceSimSolta(); if (p === 'importar' || p === 'exportar') { UI.ie = p; p = 'impexp'; } if (p === 'sync' && SYNC_BLOQ) { toast('☁️ Sincronização em preparação. Por enquanto, use o backup em “Backup e dados”.'); return; } if (p !== 'plano') UI.tab.plano = 'hoje'; UI.preSel = ''; UI.page = p; if (p !== 'controle') UI.ctlOpen = false; if (p !== 'pos' && p !== 'finpos') { UI.posOpen = false; UI.edSel = -1; } if (p !== 'plano') UI.planOpen = false; UI.impOpen = p === 'impexp'; UI.cfgOpen = ['sync', 'impexp', 'backup', 'tema', 'aviso', 'guia'].includes(p); if (sub) UI.impKind = sub; document.body.classList.remove('menu-open'); render(); animPage(); window.scrollTo(0, 0); }
 function goCtl(t) { UI.tab.controle = t; UI.ctlOpen = true; nav('controle'); }
 const GRP = { controle: 'ctlOpen', plano: 'planOpen', pos: 'posOpen' };
 const POS_TABS = [['edital', '1. Edital'], ['estimativa', '2. Estimativa de Tempo'], ['visao', '3. Dossiê & Visão Geral']];
@@ -5712,7 +5867,7 @@ document.addEventListener('change', e => {
   let v = el.value; if (el.type === 'checkbox') v = el.checked; else if (el.dataset.t === 'm') { const m = parseHM(el.value); v = isNaN(m) ? '' : m; } else if (el.dataset.t === 'n') v = v === '' ? '' : (isNaN(parseFloat(v)) ? '' : parseFloat(v)); else v = v.trim();
   if (el.closest && el.closest('.pos-att')) UI.posAttOpen = true;
   setP(el.dataset.p, v); if (el.dataset.h && HOOKS[el.dataset.h]) HOOKS[el.dataset.h](el.dataset.p, v);
-  if (el.dataset.p.startsWith('diario.')) { if (/\.forma$/.test(el.dataset.p)) { const de = S.diario[+el.dataset.p.split('.')[1]]; if (de && de.fim && semAula(de.forma)) { de.fim = false; desfazFim(de); cpSyncFd(); toast('Este tipo de estudo não finaliza aula nem entra nas revisões Checkpoint/Geral.'); render(); } } syncStatus(); if (/\.(aula|assunto|materia|data)$/.test(el.dataset.p)) reconcileFim(); }
+  if (el.dataset.p.startsWith('diario.')) { if (/\.materia$/.test(el.dataset.p)) { const de = S.diario[+el.dataset.p.split('.')[1]]; if (de) delete de.fic; } if (/\.forma$/.test(el.dataset.p)) { const de = S.diario[+el.dataset.p.split('.')[1]]; if (de && de.fim && semAula(de.forma)) { de.fim = false; desfazFim(de); cpSyncFd(); toast('Este tipo de estudo não finaliza aula nem entra nas revisões Checkpoint/Geral.'); render(); } } syncStatus(); if (/\.(aula|assunto|materia|data)$/.test(el.dataset.p)) reconcileFim(); }
   if (el.dataset.p.includes('.aulas.')) cpSyncFd();
   if (el.dataset.p === 'pos.edital.prova' || el.dataset.p === 'pos.edital.inicio') { const as = posSemanasAuto(); if (as) S.pos.est.disp.semanas = as.sem; }
   if (el.dataset.p === 'pos.edital.horas' && isNum(v) && num(v) > 0) { S.pos.est.disp.realista = num(v); }
@@ -5912,7 +6067,7 @@ function impApply(k) {
 }
 function importJSON(input) {
   const f = input.files[0]; if (!f) return; const rd = new FileReader();
-  rd.onload = () => { try { const novo = normalize(JSON.parse(rd.result)), keep = S.sync, dl = S.delD.concat(S.diario.map(e => e.id).filter(Boolean)); S = novo; S.sync = keep; S.delD = Array.from(new Set((novo.delD || []).concat(dl.filter(id => !novo.diario.some(e => e.id === id))))).slice(-8000); kjInit(); S.updK = {}; Object.keys(KJ).forEach(k => S.updK[k] = Date.now()); save(); render(); toast('Backup restaurado.'); } catch (e) { alert('Arquivo de backup inválido.'); } }; rd.readAsText(f); input.value = '';
+  rd.onload = () => { try { const novo = normalize(JSON.parse(rd.result)), keep = S.sync, dl = S.delD.concat(S.diario.map(e => e.id).filter(Boolean)); S = novo; S.sync = keep; S.delD = Array.from(new Set((novo.delD || []).concat(dl.filter(id => !novo.diario.some(e => e.id === id))))).slice(-8000); kjInit(); S.updK = {}; Object.keys(KJ).forEach(k => S.updK[k] = Date.now()); reconcileFim(); save(); render(); toast('Backup restaurado.'); } catch (e) { alert('Arquivo de backup inválido.'); } }; rd.readAsText(f); input.value = '';
 }
 function resetAll2() { const keep = S.sync, dl = S.diario.map(e => e.id).filter(Boolean).concat(S.delD); S = newState(); S.sync = keep; S.delD = dl.slice(-8000); kjInit(); Object.keys(KJ).forEach(k => S.updK[k] = Date.now()); DR = dr0(); drSave(); save(); render(); toast('Dados zerados.'); }
 function resetAll() { resetAsk(); }
@@ -5920,7 +6075,7 @@ document.addEventListener('dragover', e => { const d = e.target.closest && e.tar
 document.addEventListener('dragleave', e => { const d = e.target.closest && e.target.closest('.drop'); if (d) d.classList.remove('over'); });
 document.addEventListener('drop', e => { const d = e.target.closest && e.target.closest('.drop'); if (d) { e.preventDefault(); d.classList.remove('over'); if (e.dataTransfer.files[0]) impFile(d.dataset.kind, e.dataTransfer.files[0]); } });
 
-window.addEventListener('DOMContentLoaded', () => { initAcesso(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); carregarTema(); load(); drLoad(); if (!avLido() && !S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'aviso'; else if (!S.guia.visto) { S.guia.visto = 1; if (!S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'guia'; save(); } if (sitMigrar() | reconcileFim() | plNorm() | (typeof simMigrateLocalToState === 'function' ? simMigrateLocalToState() : 0)) save(); render(); tmTick(); focoWakeSync(); if (S.sync.on) setTimeout(() => syncNow(false), 800); const rgA = rgPend().filter(x => x.ag); if (UI.posIniAviso) setTimeout(() => toast(`Pós-edital já ativo: o Desempenho agora mostra só os dados desde ${fmtDate(S.posIni)}. Ajuste a data em Finalizar Pós-edital, se precisar.`), 300); if (rgA.length) setTimeout(() => toast(`🏆 Chegou o dia da Revisão Geral: ${rgA.map(x => x.m).join(', ')}. Faça e registre em Revisão Checkpoint.`), 600); });
+window.addEventListener('DOMContentLoaded', () => { initAcesso(); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); carregarTema(); load(); drLoad(); if (ligAtualizar()) { /* ajuste automático, igual em todos os aparelhos: não conta como alteração, para não passar por cima de dados mais novos na sincronização */ ensureIds(); kjInit(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { storageOk = false; } } if (!avLido() && !S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'aviso'; else if (!S.guia.visto) { S.guia.visto = 1; if (!S.diario.length && !S.controle.ciclo.rows.length) UI.page = 'guia'; save(); } if (sitMigrar() | reconcileFim() | plNorm() | (typeof simMigrateLocalToState === 'function' ? simMigrateLocalToState() : 0)) save(); render(); tmTick(); focoWakeSync(); if (S.sync.on) setTimeout(() => syncNow(false), 800); const rgA = rgPend().filter(x => x.ag); if (UI.posIniAviso) setTimeout(() => toast(`Pós-edital já ativo: o Desempenho agora mostra só os dados desde ${fmtDate(S.posIni)}. Ajuste a data em Finalizar Pós-edital, se precisar.`), 300); if (rgA.length) setTimeout(() => toast(`🏆 Chegou o dia da Revisão Geral: ${rgA.map(x => x.m).join(', ')}. Faça e registre em Revisão Checkpoint.`), 600); });
 /* ================= REGISTRAR ESTUDO (cronômetro + lançamento integrado) ================= */
 const DKEY = 'estudo_rascunho_v1';
 const dr0 = () => ({ materia: '', aula: '', assunto: '', forma: 'PDF', fim: false, formaManual: false, pi: '', pf: '', vi: '', vf: '', vmin: '', ac: '', er: '', ec: '', obs: '', data: '', minManual: '', sit: 'auto', pctCampo: 'p1', chkRev: true, chkAula: true, t: { run: false, start: 0, acc: 0 }, pomo: { on: false, min: 50, run: false, start: 0, acc: 0, done: false } });
@@ -6293,29 +6448,33 @@ function drFimToggle() {
 function drHintUpdate() {
   const pills = $('drFormaPills'); if (pills) { const m0 = canonMateria(DR.materia), op = formasPara(m0, DR.forma); if (pills.children.length !== op.length) pills.innerHTML = drFormaPillsHtml(m0, DR.forma); }
   const el = $('drHint'); if (!el) return; if (DR.forma === 'Sólido') { el.innerHTML = ''; return; } const m = canonMateria(DR.materia), sa = semAula(DR.forma); let h = '';
-  const mr = $('drMicro'); if (mr) { const u = m ? S.diario.filter(e => e.materia === m && e.assunto && !e.taskId).sort((a, b) => (a.data || '').localeCompare(b.data || '')).pop() : null; mr.innerHTML = u ? `Última sessão de <b>${esc(m)}</b>: <b>${esc(u.assunto)}</b> (${fmtDate(u.data).slice(0, 5)}).` : ''; }
-  const dl = $('dlAss'); if (dl) dl.innerHTML = m ? assuntosMat(m).map(x => `<option value="${esc(x)}">`).join('') : '';
+  /* no Pós, a aula entra na planilha do Pré que a matéria do edital continua; se forem várias, a pessoa diz qual */
+  const lgs = drLigadas(m), mf = lgs.length > 1 ? (lgs.includes(DR.fic) ? DR.fic : m) : lgs[0] || m;
+  const mr = $('drMicro'); if (mr) { const u = m ? S.diario.filter(e => (e.materia === m || (e.fic || e.materia) === mf) && e.assunto && !e.taskId).sort((a, b) => (a.data || '').localeCompare(b.data || '')).pop() : null; mr.innerHTML = u ? `Última sessão de <b>${esc(m)}</b>: <b>${esc(u.assunto)}</b> (${fmtDate(u.data).slice(0, 5)}).` : ''; }
+  const dl = $('dlAss'); if (dl) dl.innerHTML = m ? uniqSorted(assuntosMat(m).concat(mf !== m ? assuntosMat(mf) : [])).map(x => `<option value="${esc(x)}">`).join('') : '';
   if (!m) { el.innerHTML = ''; return; }
+  if (lgs.length > 1 && !sa) h += `<div class="match-hint ${lgs.includes(DR.fic) ? 'ok' : 'no'}">🔗 Esta aula é de qual matéria? ${lgs.map(n => `<button type="button" class="chip ${n === DR.fic ? 'on' : ''}" data-n="${esc(n)}" onclick="DR.fic=this.dataset.n;drSave();render()">${esc(n)}</button>`).join(' ')}</div>`;
   const ai = assuntoInfo(m, DR.assunto);
   if (ai.n && !sa) h += `<div class="match-hint ${ai.fim ? 'no' : 'ok'}">📌 Aula/assunto já registrado: ${ai.n} bloco(s), ${fmtHM(ai.min, false)} no total${ai.fim ? ` · <b>finalizado em ${fmtDate(ai.fimData)}</b>` : ' · em andamento'}</div>`;
-  if (!sa) { const as0 = (DR.assunto || '').trim(), nn0 = parseAulaNum(DR.aula), an0 = as0 ? numAulaAssunto(m, as0) : '', nm0 = nn0 != null ? nomeDaAula(m, nn0) : '';
+  if (!sa) { const as0 = (DR.assunto || '').trim(), nn0 = parseAulaNum(DR.aula), an0 = as0 ? numAulaAssunto(mf, as0) : '', nm0 = nn0 != null ? nomeDaAula(mf, nn0) : '';
     if (as0 && an0 && nn0 == null) h += `<div class="match-hint ok">🔢 Na sua lista, <b>${esc(as0)}</b> é a <b>aula ${an0}</b> <button class="btn-mini" onclick="drUsaNum(${an0})">usar nº ${an0}</button></div>`;
     else if (as0 && an0 && nn0 != null && +an0 !== nn0) h += `<div class="match-hint no">⚠️ Na sua lista, <b>${esc(as0)}</b> é a <b>aula ${an0}</b>, mas você digitou a aula ${nn0}. <button class="btn-mini" onclick="drUsaNum(${an0})">usar nº ${an0}</button></div>`;
     if (nn0 != null && nm0 && !as0) h += `<div class="match-hint ok">🔢 A <b>aula ${nn0}</b> desta matéria é <b>${esc(nm0)}</b> <button class="btn-mini" data-n="${esc(nm0)}" onclick="drUsaNome(this.dataset.n)">usar este assunto</button></div>`;
     else if (nn0 != null && nm0 && as0 && normA(nm0) !== normA(as0)) h += `<div class="match-hint no">⚠️ Na sua lista, a <b>aula ${nn0}</b> é <b>${esc(nm0)}</b>, não “${esc(as0)}”. <button class="btn-mini" data-n="${esc(nm0)}" onclick="drUsaNome(this.dataset.n)">usar ${esc(nm0)}</button></div>`; }
   const n = parseAulaNum(DR.aula);
   if (!sa && n == null) {
-    const st = S.fase === 'pos' ? 'pos' : 'pre';
-    const d = S[st].disc.find(x => x.nome.toLowerCase() === m.toLowerCase());
-    const nx = d && d.aulas.find(a => a.t === 'a' && a.sit === 'Estudar');
-    if (nx) h += `<div class="match-hint ok">📘 Próxima aula pendente: <button class="btn-mini" onclick="drNext('${st}')">usar aula ${nx.n}${nx.nome ? ' — ' + esc(nx.nome) : ''}</button></div>`;
+    const nx = drProxima(mf);
+    if (nx) h += `<div class="match-hint ok">📘 Próxima aula pendente: <button class="btn-mini" data-m="${esc(mf)}" onclick="drNext(this.dataset.m)">usar aula ${nx.n}${nx.nome ? ' — ' + esc(nx.nome) : ''}</button></div>`;
   }
   el.innerHTML = h;
 }
 function drUsaNum(n) { DR.aula = String(n); drSave(); render(); }
 function drUsaNome(nm) { DR.assunto = nm; drSave(); render(); }
-function drNext(st) {
-  const d = S[st].disc.find(x => x.nome.toLowerCase() === canonMateria(DR.materia).toLowerCase()), a = d && d.aulas.find(x => x.t === 'a' && x.sit === 'Estudar'); if (!a) return;
+/* matérias do Pré que a matéria do edital continua (vazio fora do Pós) */
+function drLigadas(m) { return S.fase === 'pos' && m ? ligInfo().de.get(normA(m)) || [] : []; }
+function drProxima(m) { for (const d of fichasDe(m)) { const a = aulasOrd(d).find(x => x.t === 'a' && x.sit === 'Estudar'); if (a) return a; } return null; }
+function drNext(m) {
+  const a = drProxima(m); if (!a) return;
   DR.aula = String(a.n); if (!DR.assunto) DR.assunto = a.nome || ''; drSave(); render();
 }
 function drClear() { confirmar('Limpar o formulário e o cronômetro?', () => { const keep = { chkRev: DR.chkRev, chkAula: DR.chkAula }; DR = Object.assign(dr0(), keep); drSave(); render(); }, 'Limpar'); }
@@ -6334,6 +6493,7 @@ function saveEstudo() {
   const sol = d.forma === 'Sólido', sa = semAula(d.forma);
   if (!sa && parseAulaNum(d.aula) == null) { toast('Preencha o Nº da aula (obrigatório) — ele liga o estudo à Revisão Checkpoint.'); return; }
   if (!sa && !d.assunto.trim()) { toast('Preencha o Aula/Assunto (obrigatório) — ele liga o estudo à Revisão Checkpoint.'); return; }
+  const lgs = sa ? [] : drLigadas(materia); if (lgs.length > 1 && !lgs.includes(d.fic)) { toast('Diga de qual matéria é esta aula: ' + lgs.join(' ou ') + '.'); return; }
   const min = drMinutos(), q = num(d.ac) + num(d.er);
   if (num(d.ac) < 0 || num(d.er) < 0) { toast('Acertos e erros não podem ser negativos.'); return; }
   if (min > 1440) { toast('O tempo lançado passa de 24 horas. Confira o cronômetro ou o tempo manual.'); return; }
@@ -6343,7 +6503,7 @@ function saveEstudo() {
   if (isNum(d.vi) && isNum(d.vf) && num(d.vf) < num(d.vi)) { toast('A videoaula final é menor que a inicial.'); return; }
   if (materia) ensureMateria(materia);
   const e = sol ? { materia, aula: '', assunto: '', forma: 'Sólido', pi: '', pf: '', vi: '', vf: '', vmin: '', data: d.data || todayISO(), min, q: q || '', a: q ? num(d.ac) : '', obs: d.obs.trim(), taskId: null, fim: false } : { materia, aula: String(d.aula || '').trim(), assunto: d.assunto.trim(), forma: d.forma, pi: d.pi, pf: d.pf, vi: d.vi, vf: d.vf, vmin: d.vmin, data: d.data || todayISO(), min, q: q || '', a: q ? num(d.ac) : '', obs: d.obs.trim(), taskId: null, fim: sa ? false : !!d.fim };
-  if (num(d.er) > 0 && d.ec) e.ec = d.ec;
+  if (num(d.er) > 0 && d.ec) e.ec = d.ec; if (lgs.length > 1) e.fic = d.fic;
   e.ts = Date.now(); e.id = uid(); S.diario.push(e); if (!sa) lembrarAssunto(materia, e.assunto, parseAulaNum(e.aula));
   const fx = ['Diário e Evolução'];
   const cr = materia ? S.controle.ciclo.rows.find(r => r.materia === materia) : null;
@@ -6359,15 +6519,14 @@ function saveEstudo() {
 }
 function aplicarNasPlanilhas(e, d, q) {
   const fx = [], n0 = parseAulaNum(e.aula), nome = x => x === 'pre' ? 'Pré-edital' : 'Pós-edital';
-  const st0 = storeDe(e), targets = [st0].map(st => ({ st, dd: S[st].disc.find(x => x.nome.toLowerCase() === e.materia.toLowerCase()) })).filter(x => x.dd);
-  if (!targets.length) { const dd = newDisc(e.materia); S[st0].disc.push(dd); targets.push({ st: st0, dd }); fx.push('matéria criada em Revisão Checkpoint' + (st0 === 'pos' ? ' (Pós-edital)' : '')); }
+  const fr = fichaReg(e, true), targets = [{ st: fr.st, dd: fr.d }]; if (fr.nova) fx.push('matéria criada em Revisão Checkpoint' + (fr.st === 'pos' ? ' (Pós-edital)' : ''));
   targets.forEach(({ st, dd }) => {
     let a = null;
-    if (n0 != null) { a = dd.aulas.find(x => x.t === 'a' && +x.n === n0); if (!a) { a = { t: 'a', u: 1, n: n0, nome: '', sit: 'Estudar', p1: '', pc: '', prg: '' }; dd.aulas.push(a); } }
+    if (n0 != null) { a = dd.aulas.find(x => x.t === 'a' && +x.n === n0); if (!a) { a = { t: 'a', u: 1, n: n0, nome: '', sit: 'Estudar', p1: '', pc: '', prg: '' }; if (fr.lg) a.lg = fr.lg; dd.aulas.push(a); } }
     else if (e.assunto) {
       a = dd.aulas.find(x => x.t === 'a' && normA(x.nome) === normA(e.assunto));
       if (!a && e.fim) {
-        const ns = dd.aulas.filter(x => x.t === 'a').map(x => num(x.n)); a = { t: 'a', u: 1, n: ns.length ? Math.max(...ns) + 1 : 1, nome: '', sit: 'Estudar', p1: '', pc: '', prg: '' }; dd.aulas.push(a);
+        const ns = dd.aulas.filter(x => x.t === 'a').map(x => num(x.n)); a = { t: 'a', u: 1, n: ns.length ? Math.max(...ns) + 1 : 1, nome: '', sit: 'Estudar', p1: '', pc: '', prg: '' }; if (fr.lg) a.lg = fr.lg; dd.aulas.push(a);
       }
     }
     if (!a) return;
@@ -6659,7 +6818,7 @@ function cpAbrir(m, k) {
   $('cpData').value = todayISO(); $('cpMin').value = ''; $('cpObs').value = ''; cpPctLive(); $('cpModal').classList.add('active');
 }
 function rgRecomenda(m) {
-  const q = questoesMat()[m] || { q: 0, a: 0 }, p = q.q ? q.a / q.q * 100 : null;
+  const q = { q: 0, a: 0 }; S.diario.forEach(e => { if (!e.taskId && (e.fic || e.materia) === m) { q.q += num(e.q); q.a += num(e.a); } }); const p = q.q ? q.a / q.q * 100 : null;
   if (p == null) return `<div class="rg-box">📌 Ainda não há questões registradas desta matéria. Na dúvida, refaça <b>todas as questões marcadas</b>.</div>`;
   return `<div class="rg-box">📌 Seu percentual de acertos total nesta matéria (1ª resolução + revisões checkpoint) foi <b>${fmt(p, 1)}%</b> (${q.a} de ${q.q}).<br>${p < 70 ? '👉 Como ficou <b>abaixo de 70%</b>: refaça <b>todas as questões marcadas</b>.' : '👉 Como ficou <b>igual ou acima de 70%</b>: refaça apenas as questões que <b>errou</b> e as marcadas como <b>“dúvida”</b>.'}</div>`;
 }
@@ -6674,10 +6833,10 @@ function cpSalvar() {
   const pct = q ? Math.round(ac / q * 1000) / 10 : '', id = uid(), rot = geral ? 'Revisão geral' : 'Checkpoint ' + (k + 1);
   const por = L.map(l => ({ n: cpCtx.aulas[l.i].n, ac: l.ac, er: l.er, pct: l.pct })).filter(x => x.pct !== '');
   if (geral) {
-    S.rgRev.push({ id, m, f: S.fase, data, pct, ac, er, min, obs, aulas: por });
+    S.rgRev.push({ id, m, f: discFase(d), data, pct, ac, er, min, obs, aulas: por });
     L.forEach(l => { if (l.pct !== '') cpCtx.aulas[l.i].prg = l.pct; }); aulasOrd(d).forEach(a => { a.sit = 'Teoria ok'; });
   } else {
-    S.cpRev.push({ id, m, k, f: S.fase, data, pct, ac, er, min, obs, pcSet: por.length > 0, aulas: por });
+    S.cpRev.push({ id, m, k, f: discFase(d), data, pct, ac, er, min, obs, pcSet: por.length > 0, aulas: por });
     L.forEach(l => { if (l.pct !== '') cpCtx.aulas[l.i].pc = l.pct; }); b.aulas.forEach(a => { if (a.sit === 'Revisar Checkpoint') a.sit = 'Revisão Geral'; });
   }
   if (min > 0 || q > 0) { S.diario.push({ materia: m, aula: '', assunto: rot, forma: 'Revisão Teórica', pi: '', pf: '', vi: '', vf: '', vmin: '', data, min, q: q || '', a: q ? ac : '', obs, fim: true, cpId: id, ts: Date.now() }); syncStatus(); }
@@ -6687,7 +6846,7 @@ function cpSalvar() {
 }
 function cpDesfazer(m, k) {
   confirmar('Desfazer o registro desta revisão? O checkpoint volta a ficar pendente e as aulas voltam para “Revisar Checkpoint”.', () => {
-    const r = S.cpRev.find(x => x.m === m && x.k === k && (x.f || 'pre') === S.fase); const d = discStore().find(x => x.nome === m);
+    const d = discStore().find(x => x.nome === m), r = S.cpRev.find(x => x.m === m && x.k === k && (x.f || 'pre') === (d ? discFase(d) : S.fase));
     if (d) { const bl = cpBlocks(d)[k]; if (bl) bl.aulas.forEach(a => { if (a.sit === 'Revisão Geral') a.sit = 'Revisar Checkpoint'; if (!r || (r.pcSet && (!r.aulas || r.aulas.some(x => String(x.n) === String(a.n))))) a.pc = ''; }); }
     if (r) { S.diario.filter(e => e.cpId === r.id).forEach(tomb); S.diario = S.diario.filter(e => e.cpId !== r.id); S.cpRev = S.cpRev.filter(x => x !== r); }
     syncStatus(); save(); render();
@@ -6695,7 +6854,7 @@ function cpDesfazer(m, k) {
 }
 function rgDesfazer(m) {
   confirmar('Desfazer a revisão geral? As aulas da matéria voltam para “Revisão Geral” (pendente).', () => {
-    const r = S.rgRev.filter(x => x.m === m && (x.f || 'pre') === S.fase).pop(), d = discStore().find(x => x.nome === m);
+    const d = discStore().find(x => x.nome === m), r = S.rgRev.filter(x => x.m === m && (x.f || 'pre') === (d ? discFase(d) : S.fase)).pop();
     if (d) aulasOrd(d).forEach(a => { if (a.sit === 'Teoria ok') a.sit = 'Revisão Geral'; if (r && r.pct !== '' && (!r.aulas || r.aulas.some(x => String(x.n) === String(a.n)))) a.prg = ''; });
     if (r) { S.diario.filter(e => e.cpId === r.id).forEach(tomb); S.diario = S.diario.filter(e => e.cpId !== r.id); S.rgRev = S.rgRev.filter(x => x !== r); }
     syncStatus(); save(); render();
@@ -6724,7 +6883,11 @@ function matReabrir(i) {
   confirmar('Reabrir a matéria? Ela volta a ficar “em andamento” e a revisão geral some até você finalizá-la de novo.', () => { d.fim = ''; syncStatus(); save(); render(); }, 'Reabrir');
 }
 function cpOpen(m) { UI.cpSel = m; nav('checkpoint'); }
-function cpDelDisc(i) { delDisc(S.fase, i); UI.cpSel = ''; }
+function cpDelDisc(i) {
+  const d = discStore()[i], st = discFase(d);
+  if (S.fase === 'pos' && st === 'pre') confirmar(`Excluir <b>${esc(d.nome)}</b> e todo o progresso dela?<br><br>Isso apaga também o que veio do <b>Pré-edital</b>.`, () => { S.pre.disc = S.pre.disc.filter(x => x !== d); UI.cpSel = ''; save(); render(); }, 'Excluir');
+  else { delDisc(st, S[st].disc.indexOf(d)); UI.cpSel = ''; }
+}
 
 /* ----- página ----- */
 function pageCheckpoint() {
@@ -6734,7 +6897,7 @@ function pageCheckpoint() {
   const pend = revisoesPend(), hoje = pend.filter(x => x.st === 'today'), atr = pend.filter(x => x.st === 'late'), rgs = pend.filter(x => x.st === 'rg');
   const fut = all.map(x => ({ d: x.d, b: cpFuturo(x.d, x.bl) })).filter(x => x.b);
   const fase = S.fase === 'pos' ? 'Pós-edital' : 'Pré-edital';
-  return `<div class="container">${head('Revisões', `A cada <b>${CPN} aulas finalizadas</b> chega um checkpoint. Fase atual: <b>${fase}</b>.`, '', 'checkpoint')}
+  return `<div class="container">${head('Revisões', `A cada <b>${CPN} aulas finalizadas</b> chega um checkpoint. Fase atual: <b>${fase}</b>.`, '', 'checkpoint')}${ligAviso()}
   <div class="card"><h3>🏁 Situação dos checkpoints</h3>
     <div class="kpi-grid" style="margin-bottom:${pend.length ? 14 : 0}px">${kpi('Para hoje', hoje.length, hoje.length ? 'checkpoint(s) liberado(s) hoje' : 'nenhum hoje', hoje.length ? 'warn' : 'good')}${kpi('Atrasadas', atr.length, atr.length ? 'liberado(s) e ainda não revisado(s)' : 'nenhuma atrasada', atr.length ? 'bad' : 'good')}${kpi('Revisão geral', rgs.length, rgs.length ? 'matéria(s) pronta(s) para a revisão geral' : 'nenhuma pendente', rgs.length ? 'warn' : 'good')}${kpi('Futuras', fut.length, 'próximo(s) checkpoint(s) em andamento')}</div>
     ${pend.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Matéria</th><th>Checkpoint</th><th>Aulas</th><th>Situação</th><th></th></tr></thead><tbody>${(UI.cpTodas ? revUrg(pend) : revUrg(pend).slice(0, REV_MAX_CP)).map(x => `<tr><td style="font-weight:600">${esc(x.m)}</td><td class="calc">${x.st === 'rg' ? 'Revisão geral' : 'Checkpoint ' + (x.k + 1)}</td><td class="calc">${x.st === 'rg' ? 'matéria inteira' : x.de + ' a ' + x.ate}</td><td>${cpPill({ st: x.st, due: x.due, ag: x.ag })}</td><td><button class="btn-primary" data-m="${esc(x.m)}" onclick="${x.st === 'rg' ? 'rgAbrir' : 'cpAbrir'}(this.dataset.m${x.st === 'rg' ? '' : ',' + x.k})">✔ Registrar revisão</button></td></tr>`).join('')}</tbody></table></div>${pend.length > REV_MAX_CP ? `<div class="hint" style="margin-top:8px">${UI.cpTodas ? `Mostrando as ${pend.length} revisões. <button class="btn-mini" onclick="cpTodas(false)">Mostrar só as mais urgentes</button>` : `Mostrando as ${REV_MAX_CP} mais urgentes (hoje e revisão geral primeiro) de ${pend.length}. <button class="btn-mini" onclick="cpTodas(true)">Mostrar todas</button>`}</div>` : ''}` : '<div class="empty" style="padding:16px">Nenhuma revisão pendente. 🎉</div>'}
@@ -6747,13 +6910,13 @@ function pageCheckpoint() {
     ${nx && nx.st === 'wait' ? `<div class="rel-meta">${bar(nx.ok, CPN)}<span>próximo checkpoint: ${nx.ok} de ${CPN} aulas</span></div>` : ''}</button>`; }).join('')}</div>` : '<div class="card"><div class="empty">Nenhuma matéria ainda. Registre um estudo em <b>Registrar estudo</b> e a matéria aparece aqui automaticamente.</div></div>'}</div>`;
 }
 function cpDetalhe(i) {
-  const store = S.fase, d = discStore()[i], bl = cpBlocks(d), r = discResumo(d), p = `${store}.disc.${i}`;
+  const d = discStore()[i], store = discFase(d), si = S[store].disc.indexOf(d), bl = cpBlocks(d), r = discResumo(d), p = `${store}.disc.${si}`;
   const feitos = bl.filter(b => b.st === 'done').length, pend = bl.filter(b => b.st === 'late' || b.st === 'today').length;
   const as = d.aulas.map((a, j) => [a, j]).filter(([a]) => aulaUsada(a)).sort((x, y) => num(x[0].n) - num(y[0].n));
   const rows = as.map(([a, j], idx) => {
     const tr = `<tr><td class="w-aula">${NIN(`${p}.aulas.${j}.n`, { cls: 'num', min: 0 })}</td><td style="min-width:200px">${IN(`${p}.aulas.${j}.nome`, { ph: 'Aula/Assunto' })}</td><td>${SEL(`${p}.aulas.${j}.sit`, SIT_AULA, { blank: false })}</td>
     ${['p1', 'pc', 'prg'].map(k => `<td class="pct" style="${pctStyle(a[k])}">${NIN(`${p}.aulas.${j}.${k}`, { max: 100, h: 'pct' }).replace('class="cell num"', 'class="cell num" style="background:transparent;border-color:transparent;max-width:none"')}</td>`).join('')}
-    <td><button class="btn-x" onclick="delAula('${store}',${i},${j})">✕</button></td></tr>`;
+    <td><button class="btn-x" onclick="delAula('${store}',${si},${j})">✕</button></td></tr>`;
     const b = (idx + 1) % CPN === 0 ? bl[(idx + 1) / CPN - 1] : null;
     return tr + (b ? `<tr class="cp"><td colspan="7">🏁 CHECKPOINT ${b.k + 1} — ${cpPill(b).replace(/<[^>]+>/g, '')}</td></tr>` : '');
   }).join('');
@@ -6763,7 +6926,7 @@ function cpDetalhe(i) {
   ${rgCard(d, i, store)}
   <div class="card"><h3>🏁 Checkpoints</h3><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Checkpoint</th><th>Aulas</th><th>Situação</th><th>Liberado em</th><th>Feito em</th><th>% acerto</th><th></th></tr></thead><tbody>${bl.map(b => `<tr><td style="font-weight:600">Checkpoint ${b.k + 1}</td><td class="calc">${b.de} a ${b.ate}</td><td>${cpPill(b)}</td><td class="calc">${b.due ? fmtDate(b.due).slice(0, 5) : '—'}</td><td class="calc">${b.rec ? fmtDate(b.rec.data).slice(0, 5) : '—'}</td><td>${b.rec && b.rec.pct !== '' ? pctPill(b.rec.pct) : '—'}</td><td>${b.rec ? `<button class="btn-sec" data-m="${esc(d.nome)}" onclick="cpDesfazer(this.dataset.m,${b.k})">↩ Desfazer</button>` : (b.st === 'late' || b.st === 'today' || b.st === 'future') ? `<button class="btn-primary" data-m="${esc(d.nome)}" onclick="cpAbrir(this.dataset.m,${b.k})">✔ Registrar revisão</button>` : ''}</td></tr>`).join('')}</tbody></table></div></div>
   ${S.cpRev.some(x => x.m === d.nome && (x.f || 'pre') === store && x.obs) ? `<div class="card"><h3>📝 Observações das revisões</h3>${S.cpRev.filter(x => x.m === d.nome && (x.f || 'pre') === store && x.obs).map(x => `<div class="hint"><b>Checkpoint ${x.k + 1}</b> (${fmtDate(x.data)}): ${esc(x.obs)}</div>`).join('')}</div>` : ''}
-  <div class="card"><h3>📚 Aulas/assuntos da matéria</h3><div class="head-actions" style="margin-bottom:10px"><button class="btn-sec" onclick="addAula('${store}',${i})">➕ Aula</button><button class="btn-sec" onclick="cpDelDisc(${i})">🗑️ Excluir matéria daqui</button></div>
+  <div class="card"><h3>📚 Aulas/assuntos da matéria</h3><div class="head-actions" style="margin-bottom:10px"><button class="btn-sec" onclick="addAula('${store}',${si})">➕ Aula</button><button class="btn-sec" onclick="cpDelDisc(${i})">🗑️ Excluir matéria daqui</button></div>
   <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Aula</th><th>Aula/Assunto</th><th>Situação</th><th>% 1ª resolução</th><th>% Checkpoint</th><th>% Revisão geral</th><th></th></tr></thead><tbody>${rows || '<tr><td colspan="7"><div class="empty" style="padding:14px">Nenhuma aula ainda. Elas aparecem conforme você registra estudos (ou use ➕ Aula).</div></td></tr>'}</tbody></table></div>
   <div class="legend-calc">Situação: <b>Estudar</b> → <b>Revisar Checkpoint</b> (aula finalizada) → <b>Aguardando Revisão Geral</b> (checkpoint feito) → <b>Teoria ok</b> (após a revisão geral da matéria). Registrar um estudo com a mesma matéria e o mesmo nº da aula atualiza esta tabela.</div></div></div>`;
 }
@@ -6771,13 +6934,12 @@ function cpDetalhe(i) {
 /* ----- Finalizado no Diário/Registrar → aula "Revisar Checkpoint" nas planilhas (alimenta o Checkpoint) ----- */
 function aulaDoRegistro(e, criar) {
   const n0 = parseAulaNum(e.aula), nm = String(e.assunto || '').trim(), out = [];
-  if (!e.materia || (n0 == null && !nm)) return out;
-  const st0 = storeDe(e); let dds = [S[st0].disc.find(x => x.nome.toLowerCase() === e.materia.toLowerCase())].filter(Boolean);
-  if (!dds.length && criar) { const dd = newDisc(e.materia); S[st0].disc.push(dd); dds = [dd]; }
-  dds.forEach(dd => {
+  if (!e.materia || (n0 == null && !nm) || ehAssuntoRev(e)) return out; /* registro de checkpoint não é aula */
+  const fr = fichaReg(e, criar);
+  [fr.d].filter(Boolean).forEach(dd => {
     let a = n0 != null ? dd.aulas.find(x => x.t === 'a' && +x.n === n0) : null;
     if (!a && nm) a = dd.aulas.find(x => x.t === 'a' && normA(x.nome) === normA(nm));
-    if (!a && criar) { const ns = dd.aulas.filter(x => x.t === 'a').map(x => num(x.n)); a = { t: 'a', u: 1, n: n0 != null ? n0 : (ns.length ? Math.max(...ns) + 1 : 1), nome: '', sit: 'Estudar', p1: '', pc: '', prg: '' }; dd.aulas.push(a); }
+    if (!a && criar) { const ns = dd.aulas.filter(x => x.t === 'a').map(x => num(x.n)); a = { t: 'a', u: 1, n: n0 != null ? n0 : (ns.length ? Math.max(...ns) + 1 : 1), nome: '', sit: 'Estudar', p1: '', pc: '', prg: '' }; if (fr.lg) a.lg = fr.lg; dd.aulas.push(a); }
     if (a) out.push(a);
   });
   return out;
@@ -6796,7 +6958,7 @@ function desfazFim(e) {
   if (outro) return;
   aulaDoRegistro(e, false).forEach(a => { if (a.sit === 'Revisar Checkpoint') { a.sit = 'Estudar'; delete a.fd; } });
 }
-function reconcileFim() { let ch = false; S.diario.forEach(e => { if (fimAula(e)) ch = true; }); if (cpSyncFd()) ch = true; syncStatus(); return ch; }
+function reconcileFim() { let ch = ligAtualizar(); S.diario.forEach(e => { if (fimAula(e)) ch = true; }); if (cpSyncFd()) ch = true; syncStatus(); return ch; }
 const FIM_OK = e => !semAula(e.forma) && parseAulaNum(e.aula) != null && String(e.assunto || '').trim() !== '';
 function diaFim(i, el) {
   const e = S.diario[i];
@@ -6870,8 +7032,9 @@ function planGrupo() {
 
 /* ---------- informações auxiliares por matéria ---------- */
 function plProxAula(m) {
-  const d = discStore().find(x => x.nome.toLowerCase() === m.toLowerCase()); if (!d) return '';
-  const a = aulasOrd(d).find(x => !FIN(x)); return a ? `Próxima aula: <b>${esc(String(a.n))}</b>${a.nome ? ' — ' + esc(a.nome) : ''}` : (d.fim ? '' : 'Sem aula pendente cadastrada');
+  const fs = fichasDe(m); if (!fs.length) return '';
+  const d = fs.find(x => aulasOrd(x).some(a => !FIN(a))) || fs[0], a = aulasOrd(d).find(x => !FIN(x));
+  return a ? `Próxima aula: <b>${esc(String(a.n))}</b>${a.nome ? ' — ' + esc(a.nome) : ''}${normA(d.nome) !== normA(m) ? ' (' + esc(d.nome) + ')' : ''}` : (fs.every(x => x.fim) ? '' : 'Sem aula pendente cadastrada');
 }
 function plMicroToggle(m) {
   const t = todayISO();
@@ -6880,7 +7043,7 @@ function plMicroToggle(m) {
   save(); render();
 }
 function plMicro(m) {
-  const u = S.diario.filter(e => e.materia === m && e.assunto && !e.taskId).sort((a, b) => (a.data || '').localeCompare(b.data || '')).pop();
+  const fs = new Set(fichasDe(m).map(d => d.nome)), u = S.diario.filter(e => (e.materia === m || fs.has(e.fic || e.materia)) && e.assunto && !e.taskId).sort((a, b) => (a.data || '').localeCompare(b.data || '')).pop();
   if (!u) return '';
   const ok = !!(S.plan.microMats && S.plan.microMats.data === todayISO() && S.plan.microMats.mats && S.plan.microMats.mats[m]);
   return `<span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap"><button type="button" class="btn-sec" style="padding:1px 6px;font-size:.72rem;${ok ? 'border-color:var(--ok);color:var(--ok)' : ''}" data-m="${esc(m)}" onclick="event.stopPropagation();plMicroToggle(this.dataset.m)" title="Marcar microrrevisão desta matéria como feita hoje">${ok ? '✔' : '☐'}</button><span style="${ok ? 'text-decoration:line-through;opacity:.72' : ''}">🧠 Microrrevisão (10%): <b>${esc(u.assunto)}</b></span></span>`;
@@ -7249,12 +7412,12 @@ function plRetaFinal() {
 function plPosDiffResumo() {
   const ed = S.pos.edital.rows.filter(r => r.materia).map(r => r.materia);
   const ci = S.controle.ciclo.rows.filter(r => r.materia).map(r => r.materia);
-  const inN = (a, m) => a.some(x => normA(x) === normA(m));
+  const inN = (a, m) => a.some(x => normA(x) === normA(m)), liga = m => fichasDe(m).some(d => S.pre.disc.includes(d));
   return {
     ed,
-    fora: ci.filter(m => !inN(ed, m)),
-    nov: ed.filter(m => !inN(ci, m)),
-    cont: ed.filter(m => inN(ci, m))
+    fora: ci.filter(m => !inN(ed, nomeEd(m))),
+    nov: ed.filter(m => !inN(ci, m) && !liga(m)),
+    cont: ed.filter(m => inN(ci, m) || liga(m))
   };
 }
 function plPosBanner() {
@@ -7283,7 +7446,7 @@ function plPosBanner() {
 function plPosTab() {
   const { ed, fora, nov, cont } = plPosDiffResumo();
   if (!ed.length) return '<div class="empty" style="padding:14px">Preencha as matérias do Edital para comparar com o Pré-edital.</div>';
-  const prog = m => { const d = S.pre.disc.find(x => normA(x.nome) === normA(m)); if (!d) return ''; const r = discResumo(d); return r.total ? `${r.ok}/${r.total} Teoria ok` : ''; };
+  const prog = m => { const d = fichaVista(m); if (!d) return ''; const r = discResumo(d); return r.total ? `${r.ok}/${r.total} Teoria ok` : ''; };
   const li = (a, f) => a.length ? a.map(m => `<span class="chip" style="cursor:default">${esc(m)}${f && f(m) ? ' · ' + f(m) : ''}</span>`).join(' ') : '<small>Nenhuma.</small>';
   return `<div style="display:flex;flex-direction:column;gap:8px">
     <div class="pl-note"><b>🟢 Continuam do Pré-edital (${cont.length})</b><div class="pl-chips" style="margin-top:6px">${li(cont, prog)}</div></div>
@@ -7878,7 +8041,7 @@ function restaurarAsk(input) {
 }
 function restaurarAplica(novo) {
   const keep = S.sync, dl = S.delD.concat(S.diario.map(e => e.id).filter(Boolean));
-  S = novo; S.sync = keep; S.delD = Array.from(new Set((novo.delD || []).concat(dl.filter(id => !novo.diario.some(e => e.id === id))))).slice(-8000); kjInit(); S.updK = {}; Object.keys(KJ).forEach(k => S.updK[k] = Date.now()); save(); render(); toast('Backup restaurado.');
+  S = novo; S.sync = keep; S.delD = Array.from(new Set((novo.delD || []).concat(dl.filter(id => !novo.diario.some(e => e.id === id))))).slice(-8000); kjInit(); S.updK = {}; Object.keys(KJ).forEach(k => S.updK[k] = Date.now()); reconcileFim(); save(); render(); toast('Backup restaurado.');
 }
 /* ================= SINCRONIZAÇÃO (Google Drive, pasta privada do app) =================
    Cada pessoa entra com a PRÓPRIA conta Google. Os dados ficam num arquivo escondido (appDataFolder)
@@ -13613,16 +13776,16 @@ function simRenderSummary(sim) {
 function pageSimulados() {
   const ger = typeof ceSimHub === 'function', sim = simGet(); if (ger && CE.sm) return ceSimTela(); if (sim) UI.simAba = 'esp';
   if (!sim) {
-    const mat = ger && UI.simAba !== 'esp';
+    const ab = !ger ? 'esp' : UI.simAba === 'esp' || UI.simAba === 'ed' ? UI.simAba : 'mat';
     return `
       <div class="page-head">
         <div>
           <h2>📝 Simulados <span class="qm" onclick="openHelpKey('simulados')" title="Ajuda sobre Simulados">?</span></h2>
-          <p class="sub">${mat ? 'Uma prova por matéria, com questões de todos os assuntos, no estilo da banca que você escolher.' : 'Questões comentadas padrão Cebraspe (Certo/Errado) com rodadas em funil, favoritos, BI Analytics e verificação jurisprudencial por IA.'}</p>
+          <p class="sub">${ab === 'mat' ? 'Todas as questões da matéria, em rodadas: o que você domina sai, o que é difícil volta.' : ab === 'ed' ? 'Um simulado com as matérias, os tópicos e as quantidades do seu Pós-edital.' : 'Questões comentadas padrão Cebraspe (Certo/Errado) com rodadas em funil, favoritos, BI Analytics e verificação jurisprudencial por IA.'}</p>
         </div>
       </div>
-      ${ger ? `<div class="ds-toolbar"><div class="ds-tabs"><button type="button" class="${mat ? 'on' : ''}" onclick="UI.simAba='mat';render()">📚 Por matéria</button><button type="button" class="${mat ? '' : 'on'}" onclick="UI.simAba='esp';render()">🎯 Específicos</button></div></div>` : ''}
-      ${mat ? ceSimHub() : `<div class="sim-grid">
+      ${ger ? `<div class="ds-toolbar"><div class="ds-tabs">${[['mat', '📚 Por matéria'], ['ed', '🧾 Meu edital'], ['esp', '🎯 Específicos']].map(([k, n]) => `<button type="button" class="${ab === k ? 'on' : ''}" onclick="UI.simAba='${k}';render()">${n}</button>`).join('')}</div></div>` : ''}
+      ${ab === 'mat' ? ceSimHub() : ab === 'ed' ? ceEdHub() : `<div class="sim-grid">
         ${SIM_CATALOG.filter(s => !s.arquivado || UI.simArq).map(s => {
           const R = simLoadRounds(s), fav = simLoadFav(s), lastR = R[R.length - 1];
           const ks = simRoundStats(s, lastR);
@@ -13943,5 +14106,5 @@ if (typeof checkAcessoLiberado === 'function' && checkAcessoLiberado()) {
   try { guiaBotLoad(); guiaBotSyncVis(true); } catch (e) { }
 }
 </script>
-<script src="central/indice.js?v=82"></script>
-<script src="central/central.js?v=18"></script></body></html>
+<script src="central/indice.js?v=84"></script>
+<script src="central/central.js?v=21"></script></body></html>
