@@ -32,17 +32,15 @@ centralAdd({
   ],
   bizus: ['Força é resistência; não fazer é desobediência; ofender é desacato.', 'Ofereceu? Já consumou, mesmo com recusa.', 'Descaminho engana o Fisco; contrabando traz o proibido.', 'Confessou antes da ação fiscal: extingue.', 'Mandou-se no cargo alheio: usurpação.'],
   jogos: [
-    { id: 'pp-j1', tipo: 'liga', t: 'Qual crime?', op: ['Resistência', 'Desobediência', 'Desacato'], itens: [
-      { q: 'Empurra o fiscal para impedir a apreensão legal', r: 0, e: 'Houve violência contra ato legal.' }, { q: 'Xinga o fiscal por causa do trabalho dele', r: 2, e: 'Ofendeu em razão da função.' }, { q: 'Ignora ordem legal, sem ameaça nem força', r: 1, e: 'Apenas não cumpriu.' }] },
-    { id: 'pp-j2', tipo: 'liga', t: 'Qual crime?', op: ['Corrupção ativa', 'Tráfico de influência', 'Exploração de prestígio'], itens: [
-      { q: 'Oferece dinheiro ao auditor para não ser autuado', r: 0, e: 'Oferecer vantagem.' }, { q: 'Cobra dizendo que convencerá um servidor da prefeitura', r: 1, e: 'Pretexto de influir em funcionário.' }, { q: 'Cobra dizendo que influirá no juiz da causa', r: 2, e: 'O alvo é da Justiça.' }] },
-    { id: 'pp-j3', tipo: 'liga', t: 'Descaminho ou contrabando?', op: ['Descaminho', 'Contrabando'], itens: [
-      { q: 'Traz celulares permitidos sem pagar o imposto', r: 0, e: 'O produto é lícito.' }, { q: 'Importa mercadoria proibida', r: 1, e: 'O produto é proibido.' }, { q: 'Importa às escondidas produto que depende de registro', r: 1, e: 'Art. 334-A, § 1º, II.' }] },
-    { id: 'pp-j4', tipo: 'separa', t: 'Extingue a punibilidade na sonegação previdenciária?', op: ['Extingue', 'Não extingue'], itens: [
-      { q: 'Confessa espontaneamente antes da ação fiscal', r: 0, e: 'Art. 337-A, § 1º.' }, { q: 'Confessa depois de iniciada a ação fiscal', r: 1, e: 'Passou do momento.' }, { q: 'Confessa antes, mas é devedor contumaz declarado e inscrito no Cadin', r: 1, e: 'Art. 337-A, § 5º.' }] },
-    { id: 'pp-j5', tipo: 'liga', t: 'Qual crime?', op: ['Usurpação de função', 'Inutilização de sinal', 'Subtração de documento'], itens: [
-      { q: 'Rompe o lacre colocado pela fiscalização', r: 1, e: 'Violou selo oficial.' }, { q: 'Aplica multas sem ser servidor', r: 0, e: 'Exerceu função que não tem.' }, { q: 'O advogado leva e destrói folhas do processo do cartório', r: 2, e: 'O processo estava confiado a funcionário.' }] }
-  ],
+    { id: 'pp-j1', itens: [
+      { q: 'Quem se opõe à execução de ato legal sem violência nem ameaça não comete resistência, mas pode, conforme o caso, responder por desobediência.', gab: 'C', com: 'A resistência exige <b>violência ou ameaça</b>.' },
+      { q: 'Se da resistência resultar lesão corporal no funcionário, a pena da lesão é absorvida pela pena da resistência.', gab: 'E', x: ['é absorvida pela', 'é aplicada com a'], com: 'A lei manda aplicar as penas <b>sem prejuízo</b> das correspondentes à violência.' }] },
+    { id: 'pp-j2' },
+    { id: 'pp-j3' },
+    { id: 'pp-j4' },
+    { id: 'pp-j5', itens: [
+      { q: 'O funcionário que extravia documento de que tem a guarda em razão do cargo responde pelo mesmo crime do particular que o inutiliza.', gab: 'E', x: ['mesmo crime do particular que o inutiliza', 'crime do art. 314, e o particular que o inutiliza, pelo do art. 337'], com: 'O mesmo dano tem <b>tipos diferentes</b> para funcionário e particular.' },
+      { q: 'A obtenção de vantagem pelo agente é elemento indispensável do crime de usurpação de função pública.', gab: 'E', x: ['elemento indispensável do crime de', 'circunstância que aumenta a pena no crime de'], com: 'O crime já existe com o exercício indevido da função.' }] }],
   fonte: {
     a329: { r: 'Código Penal, art. 329', u: CP, t: 'Opor-se à execução de <b>ato legal</b>, mediante <b>violência ou ameaça</b> a funcionário competente para executá-lo ou a quem lhe esteja prestando <b>auxílio</b>:<br>Pena - detenção, de dois meses a dois anos.<br>§ 1º - Se o ato, em razão da resistência, <b>não se executa</b>:<br>Pena - reclusão, de um a três anos.<br>§ 2º - As penas deste artigo são aplicáveis <b>sem prejuízo das correspondentes à violência</b>.' },
     a330: { r: 'Código Penal, arts. 330 e 331', u: CP, t: 'Art. 330 - <b>Desobedecer</b> a ordem legal de funcionário público.<br>Art. 331 - <b>Desacatar</b> funcionário público <b>no exercício da função ou em razão dela</b>.' },
@@ -148,14 +146,14 @@ centralAdd({
       alt: ['é inconstitucional.', 'foi revogada em 1988.', 'é compatível com a Constituição.', 'só vale para militares.', 'depende de nova lei.'], gab: 2, com: 'Ela foi <b>recepcionada</b> pela Constituição.', ex: ['O STF decidiu o contrário.', 'Ela foi recepcionada.', '', 'O STF não fez essa limitação.', 'Ela já está no Código Penal.'] },
     { id: 'pp-fcc11', b: 'FCC', tipo: 'ME', s: 'corr', d: 1, k: 'pp-c3', l: ['a333'], pg: 'x-xxx', q: 'O crime de corrupção ativa consuma-se com',
       alt: ['o recebimento da vantagem.', 'o oferecimento ou a promessa da vantagem indevida.', 'a aceitação do funcionário.', 'a omissão do ato.', 'a condenação do funcionário.'], gab: 1, com: 'É crime <b>formal</b>.', ex: ['Isso não é exigido.', '', 'Isso não é exigido.', 'Isso só aumenta a pena.', 'Isso não é exigido.'] },
-    { id: 'pp-fcc12', b: 'FCC', tipo: 'ME', s: 'adu', d: 1, k: 'pp-c6', l: ['a334'], pg: 'xxx-x', q: 'A pena do descaminho aplica-se em dobro se o crime for praticado',
-      alt: ['à noite.', 'em transporte rodoviário.', 'por comerciante.', 'em transporte aéreo, marítimo ou fluvial.', 'em área rural.'], gab: 3, com: 'O <b>contrabando</b> tem regra igual.', ex: ['A lei não prevê isso.', 'A lei não o inclui.', 'A lei não prevê isso.', '', 'A lei não prevê isso.'] },
+    { id: 'pp-fcc12', b: 'FCC', tipo: 'ME', s: 'adu', d: 1, k: 'pp-c6', l: ['a334'], pg: 'ccc-c', q: 'A pena do descaminho aplica-se em dobro se o crime for praticado',
+      alt: ['por dois ou mais agentes.', 'em transporte rodoviário interestadual.', 'por comerciante, em sua atividade.', 'em transporte aéreo, marítimo ou fluvial.', 'por quem já foi condenado por contrabando.'], gab: 3, com: 'O <b>contrabando</b> tem regra igual.', ex: ['O concurso de pessoas não dobra essa pena.', 'O transporte rodoviário não está na lista.', 'A atividade comercial aparece nas figuras equiparadas, sem dobrar a pena.', '', 'A reincidência não dobra essa pena.'] },
     { id: 'pp-fcc13', b: 'FCC', tipo: 'ME', s: 'adu', d: 1, k: 'pp-c8', pg: 'cc-cc', q: 'Para tributos federais, o STJ admite a insignificância no descaminho quando o débito não ultrapassa',
       alt: ['R$ 1 mil.', 'R$ 10 mil.', 'R$ 20 mil.', 'R$ 50 mil.', 'R$ 100 mil.'], gab: 2, com: 'O limite vem do valor mínimo para a <b>cobrança judicial</b>.', ex: ['O limite é maior.', 'Esse valor foi superado.', '', 'O limite é menor.', 'O limite é menor.'] },
     { id: 'pp-fcc14', b: 'FCC', tipo: 'ME', s: 'doc', d: 1, k: 'pp-c9', l: ['a336'], pg: '-ccxx', q: 'Romper lacre colocado por ordem de funcionário público para fechar um objeto configura',
       alt: ['inutilização de edital ou de sinal.', 'desacato.', 'desobediência.', 'usurpação de função pública.', 'resistência.'], gab: 0, com: 'O lacre é o <b>sinal</b> de que fala a lei.', ex: ['', 'Não houve ofensa.', 'Há crime próprio para o lacre.', 'Ele não se passou por funcionário.', 'Não houve violência a funcionário.'] },
-    { id: 'pp-fcc15', b: 'FCC', tipo: 'ME', s: 'doc', d: 1, k: 'pp-c10', l: ['a328'], pg: 'xxxx-', q: 'Na usurpação de função pública, a pena é de reclusão, de dois a cinco anos, se o agente',
-      alt: ['usa uniforme.', 'é primário.', 'confessa.', 'age sozinho.', 'aufere vantagem.'], gab: 4, com: 'Sem vantagem, a pena é de <b>detenção</b>.', ex: ['A lei não prevê isso.', 'A lei não prevê isso.', 'Isso é atenuante.', 'A lei não prevê isso.', ''] },
+    { id: 'pp-fcc15', b: 'FCC', tipo: 'ME', s: 'doc', d: 1, k: 'pp-c10', l: ['a328'], pg: 'cccc-', q: 'Na usurpação de função pública, a pena é de reclusão, de dois a cinco anos, se o agente',
+      alt: ['age com outra pessoa.', 'é servidor de outro órgão.', 'usa uniforme ou distintivo oficial.', 'pratica mais de um ato.', 'aufere vantagem.'], gab: 4, com: 'Sem vantagem, a pena é de <b>detenção</b>.', ex: ['O concurso de pessoas não muda essa pena.', 'O cargo em outro órgão não qualifica o crime.', 'O uso do uniforme não qualifica o crime.', 'O número de atos não qualifica o crime.', ''] },
     { id: 'pp-fcc16', b: 'FCC', tipo: 'ME', s: 'corr', d: 1, k: 'pp-c11', l: ['a333'], pg: 'xxxx-', q: 'A pena da corrupção ativa é aumentada de um terço se, em razão da vantagem, o funcionário',
       alt: ['recusa a oferta.', 'pede exoneração.', 'pratica o ato conforme a lei.', 'comunica o fato ao chefe.', 'retarda ou omite ato de ofício.'], gab: 4, com: 'Também se pratica o ato <b>infringindo dever funcional</b>.', ex: ['Aí não há aumento.', 'A lei não prevê isso.', 'Aí não há aumento.', 'Aí não há aumento.', ''] },
     { id: 'pp-fcc17', b: 'FCC', tipo: 'ME', s: 'doc', d: 1, k: 'pp-c12', l: ['a336'], pg: 'c-cxx', q: 'O particular que subtrai processo confiado à custódia de funcionário público comete',

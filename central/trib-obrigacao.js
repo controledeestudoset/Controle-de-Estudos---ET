@@ -39,18 +39,13 @@ centralAdd({
   ],
   bizus: ['Multa não é tributo, mas pagar multa é obrigação PRINCIPAL.', 'SUSpensiva SUSpende: só nasce quando a condição acontece.', 'Contribuinte tem RELAÇÃO; responsável tem LEI.', 'Contrato entre particulares não assusta o Fisco.', 'Bebê, interditado e camelô: todos podem dever tributo.'],
   jogos: [
-    { id: 'ob-j1', tipo: 'separa', t: 'Principal ou acessória?', op: ['Principal', 'Acessória'], itens: [
-      { q: 'Pagar multa por atraso', r: 0, e: 'Penalidade pecuniária é objeto da principal.' }, { q: 'Emitir nota fiscal', r: 1, e: 'É obrigação de fazer.' }, { q: 'Pagar o IPVA', r: 0, e: 'É pagamento de tributo.' }, { q: 'Guardar os livros fiscais', r: 1, e: 'Ajuda a fiscalização.' }] },
-    { id: 'ob-j2', tipo: 'separa', t: 'Quando ocorre o fato gerador?', op: ['Já na celebração', 'Quando a condição acontece'], itens: [
-      { q: 'Doação com condição suspensiva', r: 1, e: 'CTN, art. 117, I.' }, { q: 'Doação com condição resolutória', r: 0, e: 'CTN, art. 117, II.' }] },
-    { id: 'ob-j3', tipo: 'separa', t: 'Contribuinte ou responsável?', op: ['Contribuinte', 'Responsável'], itens: [
-      { q: 'Dono do carro, quanto ao IPVA', r: 0, e: 'Tem relação pessoal e direta com o fato.' }, { q: 'Empresa que retém o IR do empregado', r: 1, e: 'Quem ganha a renda é o empregado; a lei manda a empresa recolher.' }, { q: 'Quem aufere a renda, quanto ao IR', r: 0, e: 'Pratica o próprio fato gerador.' }] },
-    { id: 'ob-j4', tipo: 'separa', t: 'O efeito alcança os demais solidários?', op: ['Alcança', 'Não alcança'], itens: [
-      { q: 'Pagamento feito por um deles', r: 0, e: 'CTN, art. 125, I.' }, { q: 'Isenção pessoal de um deles', r: 1, e: 'Os demais respondem pelo saldo.' }, { q: 'Prescrição interrompida contra um deles', r: 0, e: 'Prejudica os demais.' }] },
-    { id: 'ob-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'A capacidade tributária passiva [depende] da capacidade civil das pessoas naturais.', c: 'independe', e: 'CTN, art. 126, I.' },
-      { q: 'A solidariedade tributária [comporta] benefício de ordem.', c: 'não comporta', e: 'CTN, art. 124, parágrafo único.' }] }
-  ],
+    { id: 'ob-j1' },
+    { id: 'ob-j2' },
+    { id: 'ob-j3', itens: [
+      { q: 'A cláusula do contrato de locação que atribui ao inquilino o pagamento do IPTU é nula de pleno direito.', gab: 'E', x: ['nula de pleno direito', 'válida entre as partes, mas, em regra, não pode ser oposta à Fazenda Pública'], com: 'O contrato vale entre quem o assinou. Só não muda o <b>sujeito passivo</b>.' },
+      { q: 'Diz-se responsável o sujeito passivo que, sem ser contribuinte, tem obrigação decorrente de lei ou de contrato.', gab: 'E', x: ['de lei ou de contrato', 'de disposição expressa de lei'], com: 'Contrato entre particulares <b>não cria</b> responsável tributário.' }] },
+    { id: 'ob-j4' },
+    { id: 'ob-j5' }],
   fonte: {
     a113: { r: 'CTN, art. 113', u: CTN, t: 'A obrigação tributária é <b>principal ou acessória</b>.<br>§ 1º A obrigação <b>principal</b> surge com a ocorrência do <b>fato gerador</b>, tem por objeto o <b>pagamento de tributo ou penalidade pecuniária</b> e extingue-se juntamente com o crédito dela decorrente.<br>§ 2º A obrigação <b>acessória</b> decorre da <b>legislação tributária</b> e tem por objeto as prestações, <b>positivas ou negativas</b>, nela previstas no interêsse da arrecadação ou da fiscalização dos tributos.<br>§ 3º A obrigação acessória, pelo simples fato da sua <b>inobservância</b>, <b>converte-se em obrigação principal</b> relativamente à penalidade pecuniária.' },
     a113a: { r: 'CTN, art. 113-A, § 1º (LC 236/2026)', u: CTN, t: '§ 1º A multa cominada pela legislação em razão do disposto no caput deste artigo, <b>exceto as multas isoladas</b> desvinculadas de valor de crédito ou tributo, não poderá exceder os seguintes percentuais […]:<br>I – <b>75%</b> (setenta e cinco por cento);<br>II – <b>100%</b> (cem por cento) nos casos em que se verifique a prática <b>dolosa</b> de fraude, sonegação ou conluio pelo sujeito passivo; e<br>III – <b>150%</b> (cento e cinquenta por cento) nos casos em que se verifique a <b>reincidência</b> do sujeito passivo.' },

@@ -29,18 +29,7 @@ centralAdd({
       av: ['O <b>próprio inidôneo</b> que participa ou contrata recebe a <b>mesma pena</b>.', '<b>Contratar</b> é mais grave que só <b>admitir</b>.', 'Multa: segue o cálculo do Código Penal, mas nunca é menor que <b>2% do contrato</b>.'] }
   ],
   bizus: ['Faltou papel não é crime; faltou hipótese, é.', 'Afastar ou tentar afastar: dá na mesma.', 'Entregou pior, fraudou.', 'Fatura tem fila; furar a fila é crime.', 'Admitir é menos grave que contratar.'],
-  jogos: [
-    { id: 'xl-j1', tipo: 'liga', t: 'É contratação direta ilegal?', op: ['É', 'Não é'], itens: [
-      { q: 'Contratar direto sem hipótese na lei, para lesar o erário', r: 0, e: 'Faltou a autorização legal.' }, { q: 'Hipótese legal existe, mas faltou uma formalidade', r: 1, e: 'Para o STJ, isso deixou de ser crime.' }] },
-    { id: 'xl-j2', tipo: 'liga', t: 'Qual é o crime?', op: ['Caráter competitivo', 'Violação de sigilo', 'Afastamento de licitante'], itens: [
-      { q: 'Combinar propostas para uma empresa vencer', r: 0, e: 'A disputa foi simulada.' }, { q: 'Abrir a proposta do concorrente antes da hora', r: 1, e: 'A proposta é sigilosa.' }, { q: 'Pagar para o rival desistir', r: 2, e: 'Oferecer vantagem já basta.' }] },
-    { id: 'xl-j3', tipo: 'liga', t: 'É fraude em licitação ou contrato?', op: ['É', 'Não é'], itens: [
-      { q: 'Entregar remédio vencido como se fosse bom', r: 0, e: 'A mercadoria é imprópria.' }, { q: 'Atrasar a entrega e avisar o motivo real', r: 1, e: 'Não há fraude, só atraso.' }] },
-    { id: 'xl-j4', tipo: 'liga', t: 'Qual é o crime?', op: ['Pagamento irregular', 'Patrocínio de contratação'], itens: [
-      { q: 'Pagar uma fatura nova antes da antiga', r: 0, e: 'Quebrou a ordem cronológica.' }, { q: 'Defender empresa e causar contrato depois invalidado pelo juiz', r: 1, e: 'A lei exige a invalidação judicial.' }] },
-    { id: 'xl-j5', tipo: 'liga', t: 'Qual é a pena com inidôneo?', op: ['1 a 3 anos', '3 a 6 anos'], itens: [
-      { q: 'Admitir na licitação', r: 0, e: 'É a conduta menos grave.' }, { q: 'Celebrar o contrato', r: 1, e: 'É a conduta mais grave.' }] }
-  ],
+  jogos: [{ id: 'xl-j1' }, { id: 'xl-j2' }, { id: 'xl-j3' }, { id: 'xl-j4' }, { id: 'xl-j5' }],
   fonte: {
     e: { r: 'Código Penal, art. 337-E', u: P, t: 'Artigo 337-E. <b>Admitir, possibilitar ou dar causa</b> à contratação direta <b>fora das hipóteses previstas em lei</b>: Pena - reclusão, de <b>4 (quatro) a 8 (oito) anos</b>, e multa.' },
     f: { r: 'Código Penal, arts. 337-F, 337-I e 337-J', u: P, t: 'Artigo 337-F. Frustrar ou fraudar, com o intuito de obter para si ou para outrem <b>vantagem decorrente da adjudicação</b> do objeto da licitação, o <b>caráter competitivo</b> do processo licitatório: […]<br>Artigo 337-I. Impedir, perturbar ou fraudar a realização de <b>qualquer ato</b> de processo licitatório: […]<br>Artigo 337-J. <b>Devassar o sigilo de proposta</b> apresentada em processo licitatório ou proporcionar a terceiro o ensejo de devassá-lo: […]' },

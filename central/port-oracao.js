@@ -27,18 +27,7 @@ centralAdd({
       av: ['<b>Aposto</b> explica. <b>Vocativo</b> chama.', 'Aposto <b>sem vírgula</b> dá o nome próprio: “O rio <b>Amazonas</b>”, “a cidade <b>de Recife</b>”.', '<b>Agente da passiva</b> faz a ação, mas não é o sujeito.'] }
   ],
   bizus: ['Preposição antes, núcleo do sujeito não é.', 'Ser e estar com característica: predicativo.', 'Existem problemas: sujeito. Há problemas: objeto.', 'Recebe a ação: complemento. Faz: adjunto.', 'Aposto explica; vocativo chama.'],
-  jogos: [
-    { id: 'ys-j1', tipo: 'liga', t: 'Qual é o sujeito?', op: ['Oculto', 'Indeterminado', 'Não há'], itens: [
-      { q: 'Nevou na serra.', r: 2, e: 'É fenômeno da natureza.' }, { q: 'Viajaremos amanhã.', r: 0, e: 'O verbo mostra: nós.' }, { q: 'Quebraram a janela.', r: 1, e: 'Não se sabe quem.' }] },
-    { id: 'ys-j2', tipo: 'liga', t: 'Qual predicado?', op: ['Verbal', 'Nominal'], itens: [
-      { q: 'O dia parece longo.', r: 1, e: 'Diz como o dia é.' }, { q: 'O trem partiu.', r: 0, e: 'O centro é a ação.' }] },
-    { id: 'ys-j3', tipo: 'liga', t: 'Objeto direto ou indireto?', op: ['Direto', 'Indireto'], itens: [
-      { q: 'Preciso de ajuda.', r: 1, e: 'Vem com a preposição “de”.' }, { q: 'Li o jornal.', r: 0, e: 'Vem sem preposição.' }] },
-    { id: 'ys-j4', tipo: 'liga', t: 'Complemento ou adjunto?', op: ['Complemento nominal', 'Adjunto adnominal'], itens: [
-      { q: 'A leitura do livro', r: 0, e: 'O livro é lido: recebe.' }, { q: 'A capa do livro', r: 1, e: 'Capa é nome concreto.' }] },
-    { id: 'ys-j5', tipo: 'liga', t: 'Aposto ou vocativo?', op: ['Aposto', 'Vocativo'], itens: [
-      { q: 'Paulo, feche a porta.', r: 1, e: 'Chama Paulo.' }, { q: 'Paulo, meu vizinho, viajou.', r: 0, e: '“Meu vizinho” explica quem é Paulo.' }] }
-  ],
+  jogos: [{ id: 'ys-j1' }, { id: 'ys-j2' }, { id: 'ys-j3' }, { id: 'ys-j4' }, { id: 'ys-j5' }],
   fonte: {},
   lei: [],
   subs: [['suj', 'Sujeito'], ['pre', 'Predicado e predicativo'], ['com', 'Complementos do verbo'], ['nom', 'Complemento nominal e adjunto adnominal'], ['adv', 'Adjunto adverbial, aposto e vocativo']],

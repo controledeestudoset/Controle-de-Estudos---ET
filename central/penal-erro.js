@@ -34,18 +34,7 @@ centralAdd({
       av: ['Atingiu a visada <b>e</b> outra: <b>concurso formal</b>.', 'Quis a coisa e atingiu <b>pessoa</b>: responde por <b>culpa</b>, se prevista em lei.', 'Errou a <b>mira</b>? É execução. Errou <b>quem era</b>? É erro sobre a pessoa.'] }
   ],
   bizus: ['Tipo: não sabe o que faz. Proibição: não sabe que é proibido.', 'Imaginou com razão? Isento. Com descuido? Culpa.', 'Proibição inevitável isenta; evitável, só reduz.', 'Vale quem ele queria, não quem ele acertou.', 'Confundiu, é pessoa. Errou a mira, é execução.'],
-  jogos: [
-    { id: 'pn-j1', tipo: 'liga', t: 'O que o erro de tipo exclui?', op: ['Dolo e culpa', 'Só o dolo'], itens: [
-      { q: 'Erro inevitável', r: 0, e: 'Nem com cuidado ele seria percebido.' }, { q: 'Erro evitável', r: 1, e: 'A culpa ainda pode ser punida, se prevista.' }] },
-    { id: 'pn-j2', tipo: 'liga', t: 'Que tipo de engano?', op: ['Sobre a situação', 'Sobre os limites'], itens: [
-      { q: 'Achou que seria atacado', r: 0, e: 'O ataque não existia.' }, { q: 'Achou que podia matar para defender um objeto barato', r: 1, e: 'Ele conhecia o fato, mas errou o limite da defesa.' }] },
-    { id: 'pn-j3', tipo: 'liga', t: 'Tipo ou proibição?', op: ['Erro de tipo', 'Erro de proibição'], itens: [
-      { q: 'Levou o celular alheio achando que era o seu', r: 0, e: 'Enganou-se sobre o fato.' }, { q: 'Sabia o que fazia, mas achava permitido', r: 1, e: 'Enganou-se sobre a proibição.' }] },
-    { id: 'pn-j4', tipo: 'liga', t: 'O erro acidental faz o quê?', op: ['Verdadeiro', 'Falso'], itens: [
-      { q: 'O agente continua respondendo pelo crime', r: 0, e: 'O dolo permanece.' }, { q: 'O agente fica isento de pena', r: 1, e: 'Erro acidental não isenta.' }] },
-    { id: 'pn-j5', tipo: 'liga', t: 'Qual foi o erro?', op: ['Sobre a pessoa', 'Na execução'], itens: [
-      { q: 'Confundiu a vítima com um sósia', r: 0, e: 'O golpe saiu como ele queria.' }, { q: 'Mirou certo, mas o tiro desviou', r: 1, e: 'A falha foi no uso do meio.' }] }
-  ],
+  jogos: [{ id: 'pn-j1' }, { id: 'pn-j2' }, { id: 'pn-j3' }, { id: 'pn-j4' }, { id: 'pn-j5' }],
   fonte: {
     a20: { r: 'Código Penal, art. 20, caput e §§ 1º e 2º', u: P, t: 'Artigo 20 - O erro sobre <b>elemento constitutivo do tipo legal de crime</b> exclui o <b>dolo</b>, mas permite a punição por <b>crime culposo</b>, se previsto em lei.<br>§ 1º - É <b>isento de pena</b> quem, por erro <b>plenamente justificado</b> pelas circunstâncias, supõe situação de fato que, se existisse, tornaria a ação legítima. Não há isenção de pena quando o erro <b>deriva de culpa</b> e o fato é punível como crime culposo.<br>§ 2º - Responde pelo crime o <b>terceiro que determina o erro</b>.' },
     a21: { r: 'Código Penal, art. 21', u: P, t: 'Artigo 21 - O <b>desconhecimento da lei é inescusável</b>. O erro sobre a ilicitude do fato, se <b>inevitável, isenta de pena</b>; se <b>evitável</b>, poderá diminuí-la de <b>um sexto a um terço</b>.<br>Parágrafo único - Considera-se evitável o erro se o agente atua ou se omite sem a consciência da ilicitude do fato, quando lhe era <b>possível</b>, nas circunstâncias, ter ou atingir essa consciência.' },

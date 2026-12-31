@@ -30,18 +30,7 @@ centralAdd({
       av: ['Ele <b>interveio</b>, e não “interviu”. Ele <b>manteve</b>, e não “manteu”.', 'Quando eu <b>vir</b> (ver). Quando eu <b>vier</b> (vir).', '<b>Reaver</b> só tem as formas em que “haver” tem <b>v</b>: ele <b>reouve</b> o dinheiro.'] }
   ],
   bizus: ['Estudei acabou; estudava se repetia.', 'Que eu faça, se eu fizesse, quando eu fizer.', 'SSE combina com RIA.', 'A passiva tem um verbo a mais.', 'Quando eu o vir: do verbo ver.'],
-  jogos: [
-    { id: 'yr-j1', tipo: 'liga', t: 'Qual ideia?', op: ['Acabou', 'Se repetia', 'Não é certo'], itens: [
-      { q: 'O ministro teria pedido demissão.', r: 2, e: 'Quem fala não garante.' }, { q: 'Ele viajava todo mês.', r: 1, e: 'É hábito no passado.' }, { q: 'Ela vendeu a casa.', r: 0, e: 'É fato concluído.' }] },
-    { id: 'yr-j2', tipo: 'liga', t: 'Indicativo ou subjuntivo?', op: ['Indicativo', 'Subjuntivo'], itens: [
-      { q: 'Tomara que chova.', r: 1, e: 'É desejo.' }, { q: 'Choveu ontem.', r: 0, e: 'É tratado como certo.' }] },
-    { id: 'yr-j3', tipo: 'liga', t: 'Se eu soubesse, eu ___. Qual forma?', op: ['direi', 'diria'], itens: [
-      { q: 'Se eu soubesse', r: 1, e: 'SSE combina com RIA.' }, { q: 'Se eu souber', r: 0, e: 'É futuro possível.' }] },
-    { id: 'yr-j4', tipo: 'liga', t: 'Ativa ou passiva?', op: ['Ativa', 'Passiva'], itens: [
-      { q: 'O muro foi pintado.', r: 1, e: 'O muro recebe a ação.' }, { q: 'Rui pintou o muro.', r: 0, e: 'Rui faz a ação.' }, { q: 'Consertam-se relógios.', r: 1, e: 'Relógios são consertados.' }] },
-    { id: 'yr-j5', tipo: 'liga', t: 'A forma está certa?', op: ['Certa', 'Errada'], itens: [
-      { q: 'Quando ele propor', r: 1, e: 'O certo é “propuser”.' }, { q: 'A polícia interveio', r: 0, e: 'Segue o verbo vir.' }] }
-  ],
+  jogos: [{ id: 'yr-j1' }, { id: 'yr-j2' }, { id: 'yr-j3' }, { id: 'yr-j4' }, { id: 'yr-j5' }],
   fonte: {},
   lei: [],
   subs: [['ind', 'Tempos do indicativo'], ['sbj', 'Subjuntivo e imperativo'], ['cor', 'Correlação verbal'], ['voz', 'Vozes do verbo'], ['irr', 'Verbos que enganam']],

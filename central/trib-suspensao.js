@@ -34,18 +34,7 @@ centralAdd({
       av: ['<b>Seguro e fiança</b> não são depósito. São um caso à parte.', 'A transação suspende com a proposta já <b>aceita</b> pelo Fisco, e não com o simples pedido.', 'Seguro ou fiança precisa ser <b>aceito</b> pelo credor na execução fiscal.'] }
   ],
   bizus: ['Suspender é pausar, não apagar.', 'Moratória é prazo; quem descumpre perde.', 'Parcelar não perdoa: juros e multa ficam.', 'Depósito: tudo e em dinheiro.', 'Liminar, tutela, acordo e garantia aceita: cobrança parada.'],
-  jogos: [
-    { id: 'zz-j1', tipo: 'liga', t: 'Com o crédito suspenso, pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'O Fisco cobrar na Justiça', r: 1, e: 'A exigibilidade está parada.' }, { q: 'O Fisco lançar para evitar a decadência', r: 0, e: 'Lançar não é cobrar.' }] },
-    { id: 'zz-j2', tipo: 'liga', t: 'Moratória geral ou individual?', op: ['Geral', 'Individual'], itens: [
-      { q: 'Depende de despacho da autoridade', r: 1, e: 'E de lei que a autorize.' }, { q: 'A lei já alcança todos de uma região', r: 0, e: 'A lei pode limitar a uma região.' }] },
-    { id: 'zz-j3', tipo: 'liga', t: 'Sobre o parcelamento', op: ['Certo', 'Errado'], itens: [
-      { q: 'Em regra, elimina os juros', r: 1, e: 'Juros e multas continuam.' }, { q: 'Precisa de lei específica', r: 0, e: 'Está no artigo 155-A.' }] },
-    { id: 'zz-j4', tipo: 'liga', t: 'Suspende?', op: ['Suspende', 'Não suspende'], itens: [
-      { q: 'Depósito de 70% da dívida', r: 1, e: 'Precisa ser integral.' }, { q: 'Recurso administrativo sem garantia', r: 0, e: 'A garantia não pode ser exigida.' }] },
-    { id: 'zz-j5', tipo: 'liga', t: 'É caso novo, da LC 236/2026?', op: ['Novo', 'Antigo'], itens: [
-      { q: 'Proposta de transação aceita', r: 0, e: 'É o inciso VIII.' }, { q: 'Liminar em mandado de segurança', r: 1, e: 'É o inciso IV.' }] }
-  ],
+  jogos: [{ id: 'zz-j1' }, { id: 'zz-j2' }, { id: 'zz-j3' }, { id: 'zz-j4' }, { id: 'zz-j5' }],
   fonte: {
     z151: { r: 'CTN, art. 151, I a VI', u: C, t: '<b>Suspendem a exigibilidade</b> do crédito tributário: I - <b>moratória</b>; II - o <b>depósito do seu montante integral</b>; III – as <b>impugnações, os recursos</b> e a manifestação de inconformidade, nos termos das leis reguladoras do processo tributário administrativo; IV - a concessão de medida <b>liminar em mandado de segurança</b>. V – a concessão de medida liminar ou de <b>tutela provisória, em outras espécies</b> de ação judicial; VI – o <b>parcelamento</b>.' },
     z151b: { r: 'CTN, art. 151, VII a X (LC 236/2026)', u: C, t: 'VII – a instituição da <b>arbitragem</b> especial tributária e aduaneira […]; VIII – a proposta de <b>transação aceita</b> pela administração […]; IX – o acordo decorrente de <b>mediação</b>, até a sua eventual <b>dissolução</b> […]; X – a <b>aceitação, pelo credor</b>, […] de apólice de <b>seguro garantia</b> ou de carta de <b>fiança bancária</b> oferecidas em <b>execução fiscal</b> […], enquanto estiverem em conformidade com as normas que regem sua aceitação e enquanto não caracterizada hipótese de sinistro.' },

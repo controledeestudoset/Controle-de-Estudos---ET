@@ -30,18 +30,7 @@ centralAdd({
       av: ['<b>Estudando</b>, passará = <b>se estudar</b>: é condição, e não só tempo.', 'O <b>“se”</b> integrante cabe em “isso”.', 'Olhe o <b>sentido</b>, e não a palavra decorada.'] }
   ],
   bizus: ['Coordenada anda sozinha.', 'Cabe “isso”: substantiva.', 'Com vírgula, todos; sem vírgula, parte.', 'Tanto que: consequência.', 'Sem conjunção e com -ndo: reduzida.'],
-  jogos: [
-    { id: 'yt-j1', tipo: 'liga', t: 'Qual coordenada?', op: ['Aditiva', 'Adversativa', 'Conclusiva'], itens: [
-      { q: 'Correu, porém não alcançou.', r: 1, e: 'Há oposição.' }, { q: 'Chegou e sentou.', r: 0, e: 'Há soma.' }, { q: 'É menor; portanto, não vota.', r: 2, e: 'Há conclusão.' }] },
-    { id: 'yt-j2', tipo: 'liga', t: 'Sujeito ou objeto direto?', op: ['Subjetiva', 'Objetiva direta'], itens: [
-      { q: 'Convém que todos leiam.', r: 0, e: 'Isso convém: é sujeito.' }, { q: 'Notei que todos leram.', r: 1, e: 'Notei isso: é objeto.' }] },
-    { id: 'yt-j3', tipo: 'liga', t: 'Restritiva ou explicativa?', op: ['Restritiva', 'Explicativa'], itens: [
-      { q: 'A água, que é um bem comum, deve ser poupada.', r: 1, e: 'Há vírgulas: fala de toda a água.' }, { q: 'A água que sobrou foi guardada.', r: 0, e: 'Só a parte que sobrou.' }] },
-    { id: 'yt-j4', tipo: 'liga', t: 'Qual adverbial?', op: ['Causal', 'Temporal', 'Consecutiva'], itens: [
-      { q: 'Comeu tanto que passou mal.', r: 2, e: 'Passar mal é o resultado.' }, { q: 'Visto que atrasou, perdeu o voo.', r: 0, e: 'O atraso é o motivo.' }, { q: 'Logo que acordou, saiu.', r: 1, e: 'Marca o momento.' }] },
-    { id: 'yt-j5', tipo: 'liga', t: 'Reduzida ou desenvolvida?', op: ['Reduzida', 'Desenvolvida'], itens: [
-      { q: 'Feitas as contas, sobrou pouco.', r: 0, e: 'Particípio, sem conjunção.' }, { q: 'Quando fez as contas, sobrou pouco.', r: 1, e: 'Tem conjunção.' }] }
-  ],
+  jogos: [{ id: 'yt-j1' }, { id: 'yt-j2' }, { id: 'yt-j3' }, { id: 'yt-j4' }, { id: 'yt-j5' }],
   fonte: {},
   lei: [],
   subs: [['coo', 'Coordenação'], ['sbs', 'Orações substantivas'], ['adj', 'Orações adjetivas'], ['adv', 'Orações adverbiais'], ['red', 'Reduzidas e palavras de vários usos']],

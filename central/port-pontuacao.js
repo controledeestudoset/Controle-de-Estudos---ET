@@ -27,17 +27,13 @@ centralAdd({
   ],
   bizus: ['Entre sujeito e verbo, ou nenhuma vírgula ou duas.', 'Começou com “quando” ou “se”? Procure a vírgula.', 'Com vírgula, todos. Sem vírgula, só alguns.', 'PORÉM no meio da frase anda com duas vírgulas.', 'Dois-pontos anunciam; travessões isolam.'],
   jogos: [
-    { id: 'vg-j1', tipo: 'separa', t: 'A vírgula está certa?', op: ['Certa', 'Errada'], itens: [
-      { q: 'Os alunos da turma, chegaram cedo.', r: 1, e: 'Separou sujeito e verbo.' }, { q: 'Os alunos, porém, chegaram cedo.', r: 0, e: 'O par isola “porém”.' }, { q: 'Ele disse, que viria.', r: 1, e: 'Separou o verbo do complemento.' }] },
-    { id: 'vg-j2', tipo: 'separa', t: 'A vírgula é…', op: ['Obrigatória', 'Facultativa'], itens: [
-      { q: 'Quando choveu, a rua alagou.', r: 0, e: 'Oração antes da principal.' }, { q: 'Hoje, a rua alagou.', r: 1, e: 'Advérbio curto.' }, { q: 'Depois de dois dias de chuva, a rua alagou.', r: 0, e: 'Expressão longa.' }] },
-    { id: 'vg-j3', tipo: 'liga', t: 'O que o trecho faz?', op: ['Explica', 'Restringe', 'Chama alguém'], itens: [
-      { q: 'Os fiscais, que viajaram, voltaram.', r: 0, e: 'Com vírgulas: todos viajaram.' }, { q: 'Os fiscais que viajaram voltaram.', r: 1, e: 'Sem vírgulas: só os que viajaram.' }, { q: 'Fiscais, voltem ao setor.', r: 2, e: 'É vocativo.' }] },
-    { id: 'vg-j4', tipo: 'separa', t: 'A pontuação está certa?', op: ['Certa', 'Errada'], itens: [
-      { q: 'Estudou, mas faltou.', r: 0, e: 'Vírgula antes de “mas”.' }, { q: 'O prazo, porém acabou.', r: 1, e: 'Faltou a segunda vírgula.' }, { q: 'Ana, e Bia saíram.', r: 1, e: 'O “e” liga dois núcleos do mesmo sujeito.' }] },
-    { id: 'vg-j5', tipo: 'liga', t: 'O que os dois-pontos anunciam?', op: ['Lista', 'Explicação', 'Fala'], itens: [
-      { q: 'Levou três itens: lápis, papel e régua.', r: 0, e: 'São os itens.' }, { q: 'Não veio: estava doente.', r: 1, e: 'Equivale a “pois”.' }, { q: 'Ele pediu: “Fique aqui.”', r: 2, e: 'São as palavras dele.' }] }
-  ],
+    { id: 'vg-j1', itens: [
+      { q: 'Em “Os servidores que concluíram o curso, receberam o certificado”, a vírgula está correta, por separar um sujeito longo.', gab: 'E', x: ['correta, por separar um sujeito longo', 'incorreta, por separar o sujeito do verbo'], com: 'O tamanho do sujeito <b>não muda</b> a regra.' },
+      { q: 'Em “O secretário informou, que o prazo seria prorrogado”, a vírgula é facultativa, por anteceder uma oração.', gab: 'E', x: ['facultativa, por anteceder uma oração', 'proibida, por separar o verbo do seu complemento'], com: 'A oração iniciada por “que” é o <b>objeto</b> de “informou”.' }] },
+    { id: 'vg-j2' },
+    { id: 'vg-j3' },
+    { id: 'vg-j4' },
+    { id: 'vg-j5' }],
   lei: [],
   subs: [['proib', 'Onde a vírgula é proibida'], ['adv', 'Termo fora do lugar'], ['expl', 'Explicar × restringir'], ['con', 'Vírgula e conectivos'], ['out', 'Dois-pontos, travessão e outros']],
   tec: [],

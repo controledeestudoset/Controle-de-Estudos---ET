@@ -28,18 +28,7 @@ centralAdd({
       av: ['Advérbio <b>com vírgula</b> não puxa.', '<b>Infinitivo</b>: mesmo com negação, vale antes ou depois: “para não <b>o</b> ferir” ou “para não feri-<b>lo</b>”.', '<b>Mesóclise</b> só com verbo no futuro.'] }
   ],
   bizus: ['Tem verbo depois e eu faço: eu. Senão: mim.', 'Sem preposição, o; com a, lhe.', 'Este é meu; esse é seu; aquele está longe.', 'Onde, só lugar.', 'Não, nunca, que e quando puxam o pronome.'],
-  jogos: [
-    { id: 'yq-j1', tipo: 'liga', t: 'Eu ou mim?', op: ['eu', 'mim'], itens: [
-      { q: 'Isto é para ___ assinar.', r: 0, e: 'Eu assino.' }, { q: 'Fez isso por ___.', r: 1, e: 'Não há ação minha depois.' }] },
-    { id: 'yq-j2', tipo: 'liga', t: 'O ou lhe?', op: ['o', 'lhe'], itens: [
-      { q: 'Encontrei o diretor.', r: 0, e: 'Encontrei-o: sem preposição.' }, { q: 'Respondi ao diretor.', r: 1, e: 'Respondi-lhe: com “a”.' }] },
-    { id: 'yq-j3', tipo: 'liga', t: 'Este, esse ou aquele?', op: ['este', 'esse', 'aquele'], itens: [
-      { q: 'O livro na minha mão', r: 0, e: 'Perto de quem fala.' }, { q: 'O prédio lá longe', r: 2, e: 'Longe dos dois.' }, { q: 'O casaco que você veste', r: 1, e: 'Perto de quem ouve.' }] },
-    { id: 'yq-j4', tipo: 'liga', t: 'Qual relativo completa?', op: ['onde', 'cujo', 'a que'], itens: [
-      { q: 'O autor ___ livro li', r: 1, e: 'O livro é do autor.' }, { q: 'A cidade ___ nasci', r: 0, e: 'É um lugar.' }, { q: 'O filme ___ assisti', r: 2, e: 'Quem assiste, assiste a algo.' }] },
-    { id: 'yq-j5', tipo: 'liga', t: 'Certo ou errado na norma-padrão?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Me empreste a caneta.', r: 1, e: 'Não se começa com o pronome.' }, { q: 'Nunca se atrasa.', r: 0, e: '“Nunca” puxa o pronome.' }] }
-  ],
+  jogos: [{ id: 'yq-j1' }, { id: 'yq-j2' }, { id: 'yq-j3' }, { id: 'yq-j4' }, { id: 'yq-j5' }],
   fonte: {},
   lei: [],
   subs: [['pes', 'Eu ou mim'], ['lhe', 'O, a ou lhe'], ['dem', 'Este, esse e aquele'], ['rel', 'Pronomes relativos'], ['col', 'Colocação do pronome']],

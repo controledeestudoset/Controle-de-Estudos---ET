@@ -26,18 +26,7 @@ centralAdd({
       av: ['Para trás, <b>divida</b>: tirar 10% de 13.200 daria outro valor.', 'Reajuste com ganho real é <b>produto</b>, e não soma.', 'Só compare valores a preços da <b>mesma data</b>.'] }
   ],
   bizus: ['Aparente é o dinheiro; real é o que ele compra.', 'Taxa real: divida, não subtraia.', 'Inflação se acumula multiplicando.', 'Perdeu 20%? Precisa de 25%.', 'Para a frente, multiplica; para trás, divide.'],
-  jogos: [
-    { id: 'ir-j1', tipo: 'liga', t: 'Qual taxa?', op: ['Aparente', 'Inflação', 'Real'], itens: [
-      { q: 'Quanto o saldo da aplicação cresceu', r: 0, e: 'Mede o dinheiro.' }, { q: 'Quanto os preços subiram', r: 1, e: 'Mede os preços.' }, { q: 'Quanto a pessoa pode comprar a mais', r: 2, e: 'Mede o poder de compra.' }] },
-    { id: 'ir-j2', tipo: 'separa', t: 'A taxa real é positiva ou negativa?', op: ['Positiva', 'Negativa'], itens: [
-      { q: 'Rendeu 12%, com inflação de 5%', r: 0, e: 'Rendeu mais que a inflação.' }, { q: 'Rendeu 6%, com inflação de 9%', r: 1, e: 'Rendeu menos que a inflação.' }] },
-    { id: 'ir-j3', tipo: 'separa', t: 'Inflação de 10% e depois de 10%. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A acumulada é de 21%', r: 0, e: '1,1 × 1,1 = 1,21.' }, { q: 'A acumulada é de 20%', r: 1, e: 'As taxas não se somam.' }] },
-    { id: 'ir-j4', tipo: 'separa', t: 'Os preços dobraram. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A perda do poder de compra foi de 50%', r: 0, e: '1 ÷ 2 = 0,5.' }, { q: 'Um reajuste de 50% repõe a perda', r: 1, e: 'É preciso reajuste de 100%.' }] },
-    { id: 'ir-j5', tipo: 'liga', t: 'O que fazer?', op: ['Multiplicar', 'Dividir'], itens: [
-      { q: 'Levar um preço antigo para hoje', r: 0, e: 'É corrigir pela inflação.' }, { q: 'Trazer um valor de hoje para preços antigos', r: 1, e: 'É deflacionar.' }] }
-  ],
+  jogos: [{ id: 'ir-j1' }, { id: 'ir-j2' }, { id: 'ir-j3' }, { id: 'ir-j4' }, { id: 'ir-j5' }],
   fonte: {},
   lei: [],
   subs: [['con', 'As três taxas'], ['rea', 'Cálculo da taxa real'], ['acu', 'Inflação acumulada'], ['per', 'Poder de compra'], ['cor', 'Correção e deflação']],

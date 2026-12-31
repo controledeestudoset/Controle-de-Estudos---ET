@@ -30,18 +30,7 @@ centralAdd({
       av: ['“A lei <b>pode</b> ajudar” é diferente de “A lei <b>vai</b> ajudar”.', '<b>Ironia</b>: dizer uma coisa para sugerir o <b>contrário</b>, como “Que pontualidade!”, para quem chegou tarde.', 'Um <b>adjetivo</b> de valor já traz opinião.'] }
   ],
   bizus: ['Segundo o texto: volte e ache. Infere-se: conclua.', 'Tema é o assunto; tese é a opinião defendida.', 'Pressuposto está na palavra; subentendido, na situação.', 'Mais que o texto: extrapolou.', 'Pode não é vai.'],
-  jogos: [
-    { id: 'yk-j1', tipo: 'liga', t: 'O comando pede o quê?', op: ['Compreender', 'Interpretar'], itens: [
-      { q: 'De acordo com o texto', r: 0, e: 'Procure o que está escrito.' }, { q: 'Infere-se do texto', r: 1, e: 'Conclua a partir do que está escrito.' }] },
-    { id: 'yk-j2', tipo: 'liga', t: 'Tema, tese ou argumento?', op: ['Tema', 'Tese', 'Argumento'], itens: [
-      { q: 'As escolas devem ter hortas', r: 1, e: 'É o que se defende.' }, { q: 'Hortas em escolas', r: 0, e: 'É o assunto.' }, { q: 'Quem planta come melhor', r: 2, e: 'É a razão dada.' }] },
-    { id: 'yk-j3', tipo: 'liga', t: 'Pressuposto ou subentendido?', op: ['Pressuposto', 'Subentendido'], itens: [
-      { q: '“Ele voltou a estudar”: já tinha estudado', r: 0, e: 'A marca é “voltou a”.' }, { q: '“Tem água aí?”: a pessoa quer beber', r: 1, e: 'Vem da situação.' }] },
-    { id: 'yk-j4', tipo: 'liga', t: 'Texto: “Alguns voos atrasaram”. Qual erro?', op: ['Extrapola', 'Contradiz'], itens: [
-      { q: 'Nenhum voo atrasou', r: 1, e: 'É o contrário do texto.' }, { q: 'Os voos atrasaram por causa da chuva', r: 0, e: 'O texto não dá a causa.' }] },
-    { id: 'yk-j5', tipo: 'liga', t: 'O que a palavra mostra?', op: ['Certeza', 'Dúvida', 'Sentimento'], itens: [
-      { q: 'Infelizmente', r: 2, e: 'O autor lamenta.' }, { q: 'Talvez', r: 1, e: 'O autor não garante.' }, { q: 'Sem dúvida', r: 0, e: 'O autor garante.' }] }
-  ],
+  jogos: [{ id: 'yk-j1' }, { id: 'yk-j2' }, { id: 'yk-j3' }, { id: 'yk-j4' }, { id: 'yk-j5' }],
   fonte: {},
   lei: [],
   subs: [['com', 'Compreender e interpretar'], ['ide', 'Ideia central'], ['pre', 'Pressuposto e subentendido'], ['err', 'Erros das alternativas'], ['opi', 'Fato, opinião e certeza']],

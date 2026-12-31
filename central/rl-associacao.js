@@ -28,18 +28,7 @@ centralAdd({
       av: ['Não é sorte: é o <b>pior caso</b>.', 'Par da mesma cor <b>qualquer</b>: conta o número de <b>cores</b>.', 'Cor <b>específica</b>: conta quantas são as <b>outras</b>.'] }
   ],
   bizus: ['Um sim traz vários nãos.', 'Falas contrárias: uma é mentira.', 'Frente mais trás, menos um.', 'Dividiu por 7, ande o resto.', 'Pense no azar e some 1.'],
-  jogos: [
-    { id: 'xc-j1', tipo: 'liga', t: 'Léo, Mia e Nil têm gato, cão e peixe', op: ['Gato', 'Cão', 'Peixe'], itens: [
-      { q: 'Léo tem o cão. Qual é o dele?', r: 1, e: 'A pista já diz.' }, { q: 'Mia não tem gato. Qual é o dela?', r: 2, e: 'O cão é de Léo, e o gato foi excluído.' }, { q: 'Sobrou para Nil', r: 0, e: 'É a única opção que restou.' }] },
-    { id: 'xc-j2', tipo: 'liga', t: 'Só um mente', op: ['Pode ser o mentiroso', 'Diz a verdade'], itens: [
-      { q: 'Ana: “Foi hoje”. Bia: “Não foi hoje”. E Ana?', r: 0, e: 'Ela e Bia se contradizem.' }, { q: 'Caio, que falou de outro assunto', r: 1, e: 'O mentiroso está entre Ana e Bia.' }] },
-    { id: 'xc-j3', tipo: 'liga', t: 'Quantos há na fila?', op: ['9', '10'], itens: [
-      { q: '4º pela frente e 6º por trás', r: 0, e: '4 + 6 − 1 = 9.' }, { q: '7º pela frente e 4º por trás', r: 1, e: '7 + 4 − 1 = 10.' }] },
-    { id: 'xc-j4', tipo: 'liga', t: 'Hoje é segunda. Que dia será?', op: ['Segunda', 'Terça', 'Quarta'], itens: [
-      { q: 'Daqui a 14 dias', r: 0, e: 'O resto é 0.' }, { q: 'Daqui a 15 dias', r: 1, e: 'O resto é 1.' }, { q: 'Daqui a 30 dias', r: 2, e: 'O resto é 2.' }] },
-    { id: 'xc-j5', tipo: 'liga', t: 'Quantas tirar para ter certeza?', op: ['3', '6'], itens: [
-      { q: 'Duas meias iguais, entre 2 cores', r: 0, e: '2 + 1 = 3.' }, { q: 'Uma bola preta, com 5 brancas na urna', r: 1, e: '5 + 1 = 6.' }] }
-  ],
+  jogos: [{ id: 'xc-j1' }, { id: 'xc-j2' }, { id: 'xc-j3' }, { id: 'xc-j4' }, { id: 'xc-j5' }],
   fonte: {},
   lei: [],
   subs: [['tab', 'Tabela de associação'], ['ver', 'Verdades e mentiras'], ['ord', 'Ordem e filas'], ['cal', 'Calendário'], ['pom', 'Casa dos pombos']],

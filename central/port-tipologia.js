@@ -27,18 +27,7 @@ centralAdd({
       av: ['<b>Nenhuma variedade é errada em si.</b>', 'A norma-padrão é a pedida em <b>situações formais</b>, como a redação oficial.', '<b>Preconceito linguístico</b>: julgar alguém inferior pelo jeito de falar.'] }
   ],
   bizus: ['Pergunte: para que o texto foi escrito?', 'Tipos são poucos; gêneros são muitos.', 'Emotiva, eu; apelativa, você; fática, alô.', 'No indireto, o presente vira passado.', 'Lugar, tempo, grupo ou ocasião.'],
-  jogos: [
-    { id: 'yl-j1', tipo: 'liga', t: 'Qual tipo de texto?', op: ['Narração', 'Descrição', 'Injunção'], itens: [
-      { q: 'Misture os ovos e leve ao forno.', r: 2, e: 'Orienta o que fazer.' }, { q: 'A sala era pequena, clara e silenciosa.', r: 1, e: 'Mostra como é.' }, { q: 'O menino correu, tropeçou e caiu.', r: 0, e: 'Conta fatos em sequência.' }] },
-    { id: 'yl-j2', tipo: 'liga', t: 'Tipo ou gênero?', op: ['Tipo', 'Gênero'], itens: [
-      { q: 'Notícia', r: 1, e: 'É um texto que circula na vida.' }, { q: 'Descrição', r: 0, e: 'É uma forma de escrever.' }] },
-    { id: 'yl-j3', tipo: 'liga', t: 'Qual função?', op: ['Emotiva', 'Apelativa', 'Fática'], itens: [
-      { q: 'Oi, tudo bem?', r: 2, e: 'Abre o contato.' }, { q: 'Vacine o seu filho!', r: 1, e: 'Tenta convencer quem ouve.' }, { q: 'Que saudade eu sinto!', r: 0, e: 'Mostra o sentimento de quem fala.' }] },
-    { id: 'yl-j4', tipo: 'liga', t: 'Direto ou indireto?', op: ['Direto', 'Indireto'], itens: [
-      { q: 'Ele avisou que chegaria tarde.', r: 1, e: 'O narrador conta a fala.' }, { q: 'Ele avisou: — Chegarei tarde.', r: 0, e: 'A fala aparece como foi dita.' }] },
-    { id: 'yl-j5', tipo: 'liga', t: 'Qual variação?', op: ['Regional', 'Histórica', 'Situacional'], itens: [
-      { q: 'Falar de um jeito com amigos e de outro com o juiz', r: 2, e: 'Muda com a ocasião.' }, { q: 'Dizer “bergamota” ou “mexerica”', r: 0, e: 'Muda com o lugar.' }, { q: 'Escrever “pharmacia”, como há cem anos', r: 1, e: 'Muda com o tempo.' }] }
-  ],
+  jogos: [{ id: 'yl-j1' }, { id: 'yl-j2' }, { id: 'yl-j3' }, { id: 'yl-j4' }, { id: 'yl-j5' }],
   fonte: {},
   lei: [],
   subs: [['tip', 'Os tipos de texto'], ['gen', 'Tipo e gênero'], ['fun', 'Funções da linguagem'], ['dis', 'Discurso direto e indireto'], ['var', 'Variação linguística']],

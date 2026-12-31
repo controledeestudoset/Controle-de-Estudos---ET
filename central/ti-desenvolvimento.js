@@ -34,18 +34,7 @@ centralAdd({
       av: ['O contribuinte continua obrigado a <b>guardar</b> os livros e documentos.', '<b>Apuração</b> é o bloco E. <b>Inventário</b>, o H.', 'ECD é <b>anual</b>. EFD ICMS/IPI é <b>mensal</b>.'] }
   ],
   bizus: ['Cascata entrega no fim; ágil entrega aos poucos.', 'Review vê o produto; Retrospective vê o time.', 'Kanban limita o que está em andamento.', 'DANFE acompanha; NF-e é o documento.', 'H de inventário; K de produção.'],
-  jogos: [
-    { id: 'wi-j1', tipo: 'liga', t: 'Cascata ou ágil?', op: ['Cascata', 'Ágil'], itens: [
-      { q: 'Uma etapa só começa quando a outra acaba', r: 0, e: 'É a sequência fixa.' }, { q: 'Uma parte pronta a cada duas semanas', r: 1, e: 'A entrega é aos poucos.' }] },
-    { id: 'wi-j2', tipo: 'liga', t: 'Qual é o evento do Scrum?', op: ['Daily', 'Review', 'Retrospective'], itens: [
-      { q: 'Mostrar o resultado às partes interessadas', r: 1, e: 'Avalia o produto.' }, { q: 'Conversar sobre como trabalhar melhor', r: 2, e: 'Avalia o modo de trabalho.' }, { q: 'Ajustar o trabalho do dia', r: 0, e: 'Dura 15 minutos.' }] },
-    { id: 'wi-j3', tipo: 'liga', t: 'Qual método combina?', op: ['Kanban', 'XP', 'DevOps'], itens: [
-      { q: 'Limitar as tarefas em andamento', r: 0, e: 'É o WIP.' }, { q: 'Programar em par', r: 1, e: 'É prática do XP.' }, { q: 'Unir desenvolvimento e operação', r: 2, e: 'Está no próprio nome.' }] },
-    { id: 'wi-j4', tipo: 'liga', t: 'A carta de correção resolve?', op: ['Resolve', 'Não resolve'], itens: [
-      { q: 'Alíquota errada', r: 1, e: 'Muda o valor do imposto.' }, { q: 'Erro na descrição do volume transportado', r: 0, e: 'Não muda imposto, partes nem data.' }] },
-    { id: 'wi-j5', tipo: 'liga', t: 'Qual é o bloco da EFD ICMS/IPI?', op: ['C', 'H', 'K'], itens: [
-      { q: 'Notas de mercadorias', r: 0, e: 'É o bloco dos documentos de mercadorias.' }, { q: 'Inventário', r: 1, e: 'É a lista do estoque em certa data.' }, { q: 'Produção da indústria', r: 2, e: 'É o bloco da produção e do estoque.' }] }
-  ],
+  jogos: [{ id: 'wi-j1' }, { id: 'wi-j2' }, { id: 'wi-j3' }, { id: 'wi-j4' }, { id: 'wi-j5' }],
   fonte: {
     n1: { r: 'Ajuste SINIEF 7/2005, cláusula 1ª, § 1º', u: N, t: '§ 1º Considera-se Nota Fiscal Eletrônica - NF-e - o documento emitido e armazenado eletronicamente, de <b>existência apenas digital</b>, com o intuito de documentar operações e prestações, cuja validade jurídica é garantida por uma <b>assinatura eletrônica qualificada</b> e pela <b>autorização de uso</b> por parte da administração tributária da unidade federada do contribuinte, antes da ocorrência do fato gerador.' },
     n9: { r: 'Ajuste SINIEF 7/2005, cláusula 9ª, caput e § 1º', u: N, t: 'Cláusula nona Fica instituído o <b>Documento Auxiliar</b> da NF-e - DANFE, conforme leiaute estabelecido no MOC, para <b>acompanhar o trânsito das mercadorias</b> acobertado por NF-e ou para facilitar a consulta prevista na cláusula décima quinta.<br>§ 1º O DANFE somente poderá ser utilizado para transitar com as mercadorias <b>após a concessão da Autorização de Uso</b> da NF-e […], ou na hipótese prevista na cláusula décima primeira.' },

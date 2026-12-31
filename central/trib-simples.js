@@ -34,18 +34,7 @@ centralAdd({
       av: ['Quem cobra, em regra, é a <b>PGFN</b>, até a parte estadual e municipal.', 'Ações contra o Simples também são movidas, em regra, contra a <b>União</b>.', 'Exclusão <b>de ofício</b> é feita pelo Fisco. Por opção, pela empresa.'] }
   ],
   bizus: ['81 mil, 360 mil, 4,8 milhões.', 'Guia única tem ICMS e ISS; não tem IOF nem FGTS.', 'Entrou, fica o ano todo.', 'Sócio empresa ou sócio no exterior: porta fechada.', 'Quem cobra é a Fazenda Nacional.'],
-  jogos: [
-    { id: 'hv-j1', tipo: 'liga', t: 'Microempresa ou pequeno porte?', op: ['Microempresa', 'Pequeno porte'], itens: [
-      { q: 'Receita de R$ 300 mil no ano', r: 0, e: 'Fica até R$ 360 mil.' }, { q: 'Receita de R$ 2 milhões no ano', r: 1, e: 'Fica até R$ 4,8 milhões.' }] },
-    { id: 'hv-j2', tipo: 'liga', t: 'Está na guia única?', op: ['Está', 'Não está'], itens: [
-      { q: 'ISS', r: 0, e: 'Até o limite de R$ 3,6 milhões.' }, { q: 'IOF', r: 1, e: 'É pago à parte.' }] },
-    { id: 'hv-j3', tipo: 'liga', t: 'Sobre a opção', op: ['Certo', 'Errado'], itens: [
-      { q: 'A empresa pode desistir em qualquer mês', r: 1, e: 'A opção vale para o ano todo.' }, { q: 'O MEI paga valor fixo por mês', r: 0, e: 'Está no artigo 18-A.' }] },
-    { id: 'hv-j4', tipo: 'liga', t: 'Pode ficar no Simples?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Padaria com dívida fiscal parcelada', r: 0, e: 'A exigibilidade está suspensa.' }, { q: 'Loja com sócio domiciliado no exterior', r: 1, e: 'É uma das proibições.' }] },
-    { id: 'hv-j5', tipo: 'liga', t: 'Como ocorre a saída?', op: ['Comunicação', 'De ofício'], itens: [
-      { q: 'A empresa quis sair', r: 0, e: 'Ela mesma avisa.' }, { q: 'Foi criada com sócio de fachada', r: 1, e: 'O Fisco a retira.' }] }
-  ],
+  jogos: [{ id: 'hv-j1' }, { id: 'hv-j2' }, { id: 'hv-j3' }, { id: 'hv-j4' }, { id: 'hv-j5' }],
   fonte: {
     s3: { r: 'LC 123/2006, art. 3º, I, II e §§ 1º e 2º', u: S, t: 'I - no caso da <b>microempresa</b>, aufira, em cada ano-calendário, receita bruta igual ou inferior a <b>R$ 360.000,00</b> […]; e II - no caso de <b>empresa de pequeno porte</b>, aufira, em cada ano-calendário, receita bruta superior a R$ 360.000,00 […] e igual ou inferior a <b>R$ 4.800.000,00</b> […]. § 1º […] não incluídas as vendas <b>canceladas</b> e os descontos <b>incondicionais</b> concedidos. § 2º No caso de <b>início de atividade</b> no próprio ano-calendário, o limite a que se refere o caput deste artigo será <b>proporcional</b> ao número de meses em que a microempresa ou a empresa de pequeno porte houver exercido atividade, inclusive as frações de meses.' },
     s18: { r: 'LC 123/2006, art. 18-A, caput e § 1º', u: S, t: 'O <b>Microempreendedor Individual - MEI</b> poderá optar pelo recolhimento dos impostos e contribuições abrangidos pelo Simples Nacional em <b>valores fixos mensais</b>, independentemente da receita bruta por ele auferida no mês […]. § 1º […] considera-se MEI quem tenha auferido receita bruta, no ano-calendário anterior, de até <b>R$ 81.000,00</b> (oitenta e um mil reais) […].' },

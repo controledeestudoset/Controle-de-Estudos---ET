@@ -25,18 +25,17 @@ centralAdd({
   ],
   bizus: ['Pergunta, ordem, exclamação e “x” solto não são proposição.', '“Mas” em lógica é “e”.', 'Só a promessa quebrada é falsa: V → F.', 'A seta sai do suficiente e chega ao necessário.', 'Conte as letras diferentes e faça 2 elevado a elas.'],
   jogos: [
-    { id: 'pr-j1', tipo: 'separa', t: 'É proposição?', op: ['É', 'Não é'], itens: [
-      { q: 'A Lua é um planeta.', r: 0, e: 'É falsa, mas é proposição.' }, { q: 'Entregue a prova!', r: 1, e: 'É uma ordem.' }, { q: 'x é maior que 2.', r: 1, e: 'Sentença aberta.' }, { q: 'O Brasil fica na América do Sul.', r: 0, e: 'Dá para dizer que é verdadeira.' }] },
-    { id: 'pr-j2', tipo: 'liga', t: 'Qual é o conectivo?', op: ['∧', '∨', '→'], itens: [
-      { q: 'Estudo, mas trabalho', r: 0, e: '“Mas” vale como “e”.' }, { q: 'Estudo ou trabalho', r: 1, e: 'Disjunção.' }, { q: 'Se estudo, então trabalho', r: 2, e: 'Condicional.' }] },
-    { id: 'pr-j3', tipo: 'separa', t: 'Verdadeira ou falsa?', op: ['Verdadeira', 'Falsa'], itens: [
-      { q: 'V e F', r: 1, e: 'O “e” precisa das duas.' }, { q: 'V ou F', r: 0, e: 'Para o “ou”, uma basta.' }, { q: 'Se V, então F', r: 1, e: 'É o único caso falso.' }, { q: 'Se F, então F', r: 0, e: 'Começou com F: é verdadeira.' }] },
-    { id: 'pr-j4', tipo: 'separa', t: '“Se é gato, então é animal”', op: ['Suficiente', 'Necessária'], itens: [
-      { q: 'Ser gato é condição… para ser animal', r: 0, e: 'Vem antes da seta.' }, { q: 'Ser animal é condição… para ser gato', r: 1, e: 'Vem depois da seta.' }] },
-    { id: 'pr-j5', tipo: 'liga', t: 'Como se classifica?', op: ['Tautologia', 'Contradição', 'Contingência'], itens: [
-      { q: 'P ou não P', r: 0, e: 'Sempre verdadeira.' }, { q: 'P e não P', r: 1, e: 'Sempre falsa.' }, { q: 'P e Q', r: 2, e: 'Depende dos valores.' }] }
-  ],
+    { id: 'pr-j1', itens: [
+      { q: 'A sentença “Dois mais dois são cinco” não é proposição, por ser falsa.', gab: 'E', x: ['não é proposição, por ser falsa', 'é proposição, embora falsa'], com: 'Basta poder ser classificada como <b>verdadeira ou falsa</b>.' },
+      { q: 'A sentença “x + 1 = 5” é proposição, pois é verdadeira para x = 4.', gab: 'E', x: ['é proposição, pois é verdadeira para x = 4', 'não é proposição, pois o seu valor lógico depende de x'], com: 'É uma sentença <b>aberta</b>.' }] },
+    { id: 'pr-j2' },
+    { id: 'pr-j3' },
+    { id: 'pr-j4', itens: [
+      { q: 'Em “Se Ana é auditora, então Ana é concursada”, ser concursada é condição suficiente para ser auditora.', gab: 'E', x: ['suficiente', 'necessária'], com: 'Quem vem depois do “então” é <b>necessária</b>.' },
+      { q: 'A frase “O prazo é prorrogado somente se há pedido” equivale a “Se há pedido, então o prazo é prorrogado”.', gab: 'E', x: ['há pedido, então o prazo é prorrogado', 'o prazo é prorrogado, então há pedido'], com: '“p somente se q” é “se <b>p</b>, então <b>q</b>”.' }] },
+    { id: 'pr-j5' }],
   lei: [],
+  blk: [['pr-c1', 'pr-c2'], ['pr-c3'], ['pr-c4', 'pr-c9'], ['pr-c6'], ['pr-c5', 'pr-c7', 'pr-c8']],
   subs: [['prop', 'O que é proposição'], ['con', 'Conectivos e condições'], ['tab', 'Tabela-verdade'], ['tau', 'Tautologia e contradição']],
   tec: [],
   cards: [

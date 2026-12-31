@@ -33,18 +33,7 @@ centralAdd({
       av: ['<b>Emoção e paixão</b> não excluem a imputabilidade.', 'Quem é <b>inteiramente</b> incapaz é isento. <b>Não inteiramente</b> capaz tem pena reduzida.', 'Embriaguez <b>voluntária</b> não livra ninguém.'] }
   ],
   bizus: ['Crime é TIC: típico, ilícito, culpável.', 'Dolo eventual: “dane-se”. Culpa consciente: “vai dar certo”.', 'Parou porque quis? Só o que já fez.', 'Agressão, defesa. Perigo, necessidade.', 'Bebeu porque quis, responde.'],
-  jogos: [
-    { id: 'qx-j1', tipo: 'liga', t: 'Crime ou contravenção?', op: ['Crime', 'Contravenção'], itens: [
-      { q: 'Pena de detenção', r: 0, e: 'Reclusão e detenção são penas de crime.' }, { q: 'Pena de prisão simples', r: 1, e: 'É pena própria da contravenção.' }] },
-    { id: 'qx-j2', tipo: 'liga', t: 'Dolo eventual ou culpa consciente?', op: ['Dolo eventual', 'Culpa consciente'], itens: [
-      { q: 'Prevê e não se importa', r: 0, e: 'O agente assume o risco.' }, { q: 'Prevê, mas confia que não ocorrerá', r: 1, e: 'O agente não aceita o resultado.' }] },
-    { id: 'qx-j3', tipo: 'liga', t: 'Tentativa ou desistência?', op: ['Tentativa', 'Desistência voluntária'], itens: [
-      { q: 'A polícia chegou e impediu o furto', r: 0, e: 'O fator é alheio à vontade do agente.' }, { q: 'O agente desistiu no meio e foi embora', r: 1, e: 'Ele podia continuar e não quis.' }] },
-    { id: 'qx-j4', tipo: 'liga', t: 'Qual excludente?', op: ['Legítima defesa', 'Estado de necessidade'], itens: [
-      { q: 'Reação a um soco', r: 0, e: 'Há agressão injusta.' }, { q: 'Arrombar uma porta para fugir de incêndio', r: 1, e: 'Há perigo atual.' }] },
-    { id: 'qx-j5', tipo: 'liga', t: 'Responde pelo crime?', op: ['Responde', 'Não responde'], itens: [
-      { q: 'Quem bebeu por vontade própria', r: 0, e: 'Essa embriaguez não exclui a imputabilidade.' }, { q: 'Quem sofreu coação moral irresistível', r: 1, e: 'Só responde quem coagiu.' }] }
-  ],
+  jogos: [{ id: 'qx-j1' }, { id: 'qx-j2' }, { id: 'qx-j3' }, { id: 'qx-j4' }, { id: 'qx-j5' }],
   fonte: {
     li1: { r: 'Lei de Introdução ao Código Penal (DL 3.914/1941), art. 1º', u: I, t: 'Artigo 1º Considera-se <b>crime</b> a infração penal que a lei comina pena de <b>reclusão ou de detenção</b>, quer isoladamente, quer alternativa ou cumulativamente com a pena de multa; <b>contravenção</b>, a infração penal a que a lei comina, isoladamente, pena de <b>prisão simples ou de multa</b>, ou ambas, alternativa ou cumulativamente.' },
     p13: { r: 'Código Penal, art. 13, §§ 1º e 2º', u: P, t: 'Artigo 13 […] § 1º - A superveniência de <b>causa relativamente independente</b> exclui a imputação quando, <b>por si só</b>, produziu o resultado; os <b>fatos anteriores</b>, entretanto, imputam-se a quem os praticou.<br>§ 2º - A omissão é penalmente relevante quando o omitente <b>devia e podia agir</b> para evitar o resultado. O dever de agir incumbe a quem: a) tenha por <b>lei</b> obrigação de cuidado, proteção ou vigilância; b) de outra forma, <b>assumiu a responsabilidade</b> de impedir o resultado; c) com seu comportamento anterior, <b>criou o risco</b> da ocorrência do resultado.' },

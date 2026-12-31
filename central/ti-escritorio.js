@@ -30,18 +30,7 @@ centralAdd({
       av: ['O <b>FALSO</b> pede valor <b>exato</b>.', '<b>#N/D</b> é valor não encontrado. <b>#REF!</b> é célula que não existe mais.', 'Filtrar <b>não apaga</b> os dados.'] }
   ],
   bizus: ['Mesmo disco move; outro disco copia.', 'Ler 4, escrever 2, executar 1.', 'O cifrão trava o que vem depois.', 'CONT.SE conta; SOMASE soma.', 'PROCV só olha para a direita.'],
-  jogos: [
-    { id: 'we-j1', tipo: 'liga', t: 'O que acontece?', op: ['Move', 'Copia'], itens: [
-      { q: 'Arrastar de uma pasta a outra, no mesmo disco', r: 0, e: 'É o mesmo disco.' }, { q: 'Arrastar do disco para o pendrive', r: 1, e: 'São discos diferentes.' }] },
-    { id: 'we-j2', tipo: 'liga', t: 'Qual é o comando do Linux?', op: ['ls', 'mv', 'rm'], itens: [
-      { q: 'Listar arquivos', r: 0, e: 'Vem de “list”.' }, { q: 'Renomear arquivo', r: 1, e: 'Vem de “move”.' }, { q: 'Apagar arquivo', r: 2, e: 'Vem de “remove”.' }] },
-    { id: 'we-j3', tipo: 'liga', t: 'O que está travado?', op: ['Só a coluna', 'Só a linha', 'Coluna e linha'], itens: [
-      { q: 'C$5', r: 1, e: 'O cifrão está antes do 5.' }, { q: '$C5', r: 0, e: 'O cifrão está antes do C.' }, { q: '$C$5', r: 2, e: 'Há cifrão antes dos dois.' }] },
-    { id: 'we-j4', tipo: 'liga', t: 'Qual função usar?', op: ['CONT.SE', 'SOMASE'], itens: [
-      { q: 'Quantas vendas foram feitas em Recife', r: 0, e: 'Pede quantidade.' }, { q: 'Total em reais das vendas de Recife', r: 1, e: 'Pede soma de valores.' }] },
-    { id: 'we-j5', tipo: 'liga', t: 'Qual é o erro?', op: ['#DIV/0!', '#N/D', '#NOME?'], itens: [
-      { q: 'Dividir 10 por zero', r: 0, e: 'Não há divisão por zero.' }, { q: 'O código procurado não está na tabela', r: 1, e: 'O valor não foi encontrado.' }, { q: 'Digitar SOMMA', r: 2, e: 'O Excel não conhece esse nome.' }] }
-  ],
+  jogos: [{ id: 'we-j1' }, { id: 'we-j2' }, { id: 'we-j3' }, { id: 'we-j4' }, { id: 'we-j5' }],
   fonte: {},
   lei: [],
   subs: [['win', 'Windows'], ['lin', 'Linux'], ['cel', 'Células e referências'], ['fun', 'Fórmulas e funções'], ['pro', 'Procurar, resumir e erros']],

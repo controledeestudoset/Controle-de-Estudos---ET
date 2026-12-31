@@ -26,18 +26,7 @@ centralAdd({
       av: ['<b>Indutivo</b> não dá certeza, mesmo com premissas verdadeiras.', '<b>Vir antes</b> não é causar.', 'Popularidade <b>não prova</b> que a ideia é verdadeira.'] }
   ],
   bizus: ['Argumento é válido; proposição é verdadeira.', 'Afirma o começo ou nega o fim.', 'Rua molhada não prova chuva.', 'Comece pela certeza.', 'Dedução garante; indução sugere.'],
-  jogos: [
-    { id: 'xa-j1', tipo: 'liga', t: 'Qual palavra combina?', op: ['Válido', 'Verdadeira'], itens: [
-      { q: 'O argumento é…', r: 0, e: 'Argumento é válido ou inválido.' }, { q: 'A premissa é…', r: 1, e: 'Proposição é verdadeira ou falsa.' }] },
-    { id: 'xa-j2', tipo: 'liga', t: 'Se p, então q. O que se conclui?', op: ['q', 'não p'], itens: [
-      { q: 'Ocorreu p', r: 0, e: 'É o modus ponens.' }, { q: 'Não ocorreu q', r: 1, e: 'É o modus tollens.' }] },
-    { id: 'xa-j3', tipo: 'liga', t: 'Se estudo, passo. Dá para concluir?', op: ['Dá', 'Não dá'], itens: [
-      { q: 'Não passei. Logo, não estudei', r: 0, e: 'Negou o fim.' }, { q: 'Passei. Logo, estudei', r: 1, e: 'Afirmou o fim.' }, { q: 'Não estudei. Logo, não passei', r: 1, e: 'Negou o começo.' }] },
-    { id: 'xa-j4', tipo: 'liga', t: 'Por onde começar?', op: ['Comece por ela', 'Deixe para depois'], itens: [
-      { q: '“Ana saiu e Bia ficou”', r: 0, e: 'O “e” dá as duas certezas.' }, { q: '“Se Ana saiu, então Caio ficou”', r: 1, e: 'Sozinha, ela não diz o que ocorreu.' }] },
-    { id: 'xa-j5', tipo: 'liga', t: 'Qual é a falácia?', op: ['Ataque à pessoa', 'Generalização apressada', 'Apelo à multidão'], itens: [
-      { q: '“Ele é antipático, logo sua conta está errada”', r: 0, e: 'Critica quem fala.' }, { q: '“Vi dois atrasos, logo todos se atrasam”', r: 1, e: 'Dois casos viraram regra.' }, { q: '“Todos compram, logo é bom”', r: 2, e: 'A maioria não é prova.' }] }
-  ],
+  jogos: [{ id: 'xa-j1' }, { id: 'xa-j2' }, { id: 'xa-j3' }, { id: 'xa-j4' }, { id: 'xa-j5' }],
   fonte: {},
   lei: [],
   subs: [['val', 'Argumento válido'], ['for', 'Formas válidas'], ['arm', 'Armadilhas do “se… então”'], ['met', 'Como resolver'], ['fal', 'Indução e falácias']],

@@ -27,17 +27,13 @@ centralAdd({
   ],
   bizus: ['Nominal é no vencimento; atual é hoje.', 'Por fora: a taxa incide sobre o nominal.', 'Por dentro: a taxa incide sobre o atual.', 'Efetiva: desconto sobre o que você recebeu.', 'Racional divide; comercial multiplica.'],
   jogos: [
-    { id: 'dc-j1', tipo: 'liga', t: 'Qual valor?', op: ['Nominal', 'Atual', 'Desconto'], itens: [
-      { q: 'O que se paga no vencimento', r: 0, e: 'É o valor escrito no título.' }, { q: 'O que se recebe hoje', r: 1, e: 'É o valor já descontado.' }, { q: 'A diferença entre os dois', r: 2, e: 'N − A.' }] },
-    { id: 'dc-j2', tipo: 'separa', t: 'Título de R$ 1.000, 2% ao mês, 5 meses, comercial simples. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O desconto é de R$ 100', r: 0, e: '1.000 × 0,10.' }, { q: 'O valor atual é de R$ 980', r: 1, e: 'É de R$ 900: são 5 meses.' }] },
-    { id: 'dc-j3', tipo: 'liga', t: 'A taxa incide sobre qual valor?', op: ['Atual', 'Nominal'], itens: [
-      { q: 'Desconto racional', r: 0, e: 'É “por dentro”.' }, { q: 'Desconto comercial', r: 1, e: 'É “por fora”.' }] },
-    { id: 'dc-j4', tipo: 'separa', t: 'Mesma taxa e mesmo prazo. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O comercial desconta mais que o racional', r: 0, e: 'Incide sobre um valor maior.' }, { q: 'A taxa efetiva do comercial é menor que a anunciada', r: 1, e: 'É maior: recebe-se menos.' }] },
-    { id: 'dc-j5', tipo: 'liga', t: 'Qual desconto composto?', op: ['Racional', 'Comercial'], itens: [
-      { q: 'Divide por (1 + i)ⁿ', r: 0, e: 'É o inverso dos juros compostos.' }, { q: 'Multiplica por (1 − i)ⁿ', r: 1, e: 'Tira a taxa mês a mês.' }] }
-  ],
+    { id: 'dc-j1', itens: [
+      { q: 'No desconto racional simples, a taxa incide sobre o valor nominal do título.', gab: 'E', x: ['racional', 'comercial'], com: 'O <b>racional</b> é por dentro: usa o valor atual.' },
+      { q: 'Com mesma taxa e mesmo prazo, o desconto comercial simples é menor que o racional, por incidir sobre o valor atual.', gab: 'E', x: ['menor que o racional, por incidir sobre o valor atual', 'maior que o racional, por incidir sobre o valor nominal'], com: 'O nominal é <b>maior</b> que o atual, então o desconto também é.' }] },
+    { id: 'dc-j2' },
+    { id: 'dc-j3' },
+    { id: 'dc-j4' },
+    { id: 'dc-j5' }],
   fonte: {},
   lei: [],
   subs: [['con', 'Nominal, atual e desconto'], ['com', 'Comercial simples'], ['rac', 'Racional simples'], ['efe', 'Comparação e taxa efetiva'], ['cmp', 'Descontos compostos']],

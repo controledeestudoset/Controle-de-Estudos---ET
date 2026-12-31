@@ -30,18 +30,7 @@ centralAdd({
       av: ['<b>Alucinação</b> é resposta falsa, mas <b>convincente</b>.', 'A <b>conferência humana</b> continua necessária.', 'Dado <b>sigiloso</b> no pedido pode vazar.'] }
   ],
   bizus: ['IA é o todo; aprendizado é uma parte.', 'Reforço: prêmio e castigo.', 'Overfitting decora; underfitting nem aprende.', 'Precisão olha o que apontou; recall, o que existia.', 'Convincente não é o mesmo que verdadeiro.'],
-  jogos: [
-    { id: 'wa-j1', tipo: 'liga', t: 'É aprendizado de máquina?', op: ['É', 'Não é'], itens: [
-      { q: 'Filtro que aprende com e-mails já marcados', r: 0, e: 'Aprende com dados.' }, { q: 'Regra fixa escrita por um especialista', r: 1, e: 'Não houve aprendizado com dados.' }] },
-    { id: 'wa-j2', tipo: 'liga', t: 'Como a máquina aprende?', op: ['Supervisionado', 'Não supervisionado', 'Por reforço'], itens: [
-      { q: 'Jogo em que ganha ou perde pontos', r: 2, e: 'Há recompensa e punição.' }, { q: 'Imóveis com o preço informado', r: 0, e: 'Há resposta nos exemplos.' }, { q: 'Clientes sem nenhuma marcação', r: 1, e: 'Não há resposta.' }] },
-    { id: 'wa-j3', tipo: 'liga', t: 'Qual é o problema?', op: ['Overfitting', 'Underfitting'], itens: [
-      { q: 'Acerta 99% no treino e 60% no teste', r: 0, e: 'Decorou o treino.' }, { q: 'Acerta 55% no treino e 54% no teste', r: 1, e: 'Não aprendeu nem o treino.' }] },
-    { id: 'wa-j4', tipo: 'liga', t: 'Que erro ou acerto foi?', op: ['VP', 'FP', 'FN'], itens: [
-      { q: 'Era fraude, e o modelo não viu', r: 2, e: 'Disse negativo e errou.' }, { q: 'Não era fraude, e o modelo acusou', r: 1, e: 'Foi alarme falso.' }, { q: 'Era fraude, e o modelo acusou', r: 0, e: 'Acertou o positivo.' }] },
-    { id: 'wa-j5', tipo: 'liga', t: 'Qual é o risco?', op: ['Alucinação', 'Vazamento'], itens: [
-      { q: 'A ferramenta inventou uma lei', r: 0, e: 'É resposta falsa e convincente.' }, { q: 'O servidor colou dados sigilosos no pedido', r: 1, e: 'O sigilo ficou exposto.' }] }
-  ],
+  jogos: [{ id: 'wa-j1' }, { id: 'wa-j2' }, { id: 'wa-j3' }, { id: 'wa-j4' }, { id: 'wa-j5' }],
   fonte: {},
   lei: [],
   subs: [['con', 'IA, aprendizado e redes'], ['apr', 'Formas de aprender'], ['aju', 'Treino, teste e ajuste'], ['med', 'Medir o acerto'], ['gen', 'IA generativa']],

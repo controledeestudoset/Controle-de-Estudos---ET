@@ -35,17 +35,13 @@ centralAdd({
   ],
   bizus: ['Contribuinte pratica; responsável é indicado pela lei.', 'Herdeiro não paga mais do que herdou.', 'Vendedor parou, comprador paga tudo; vendedor voltou, comprador espera.', 'Não pagar é uma coisa; fraudar é outra.', 'Confessou antes, pagou com juros: multa, não.'],
   jogos: [
-    { id: 'zy-j1', tipo: 'liga', t: 'Contribuinte ou responsável?', op: ['Contribuinte', 'Responsável'], itens: [
-      { q: 'Empresa que desconta o IR do salário do empregado', r: 1, e: 'A renda é do empregado.' }, { q: 'Dona de um carro, no IPVA', r: 0, e: 'Ela pratica o fato gerador.' }] },
-    { id: 'zy-j2', tipo: 'liga', t: 'Quem responde?', op: ['Comprador', 'Espólio', 'O preço pago'], itens: [
-      { q: 'IPTU atrasado de casa vendida, sem prova de quitação', r: 0, e: 'A dívida segue o imóvel.' }, { q: 'IPTU atrasado de casa arrematada em leilão', r: 2, e: 'Sai do valor do lance.' }, { q: 'Tributos do falecido até a morte', r: 1, e: 'Está no artigo 131, III.' }] },
-    { id: 'zy-j3', tipo: 'liga', t: 'O comprador do negócio responde como?', op: ['Por tudo', 'Só depois do vendedor'], itens: [
-      { q: 'O vendedor se aposentou e parou', r: 0, e: 'Responde integralmente.' }, { q: 'O vendedor abriu outra loja em três meses', r: 1, e: 'Voltou em menos de seis meses.' }] },
-    { id: 'zy-j4', tipo: 'liga', t: 'O sócio-gerente pode responder?', op: ['Pode', 'Não, só por isso'], itens: [
-      { q: 'A empresa apenas não pagou', r: 1, e: 'Súmula 430 do STJ.' }, { q: 'A empresa fechou sem avisar os órgãos', r: 0, e: 'Súmula 435 do STJ.' }] },
-    { id: 'zy-j5', tipo: 'liga', t: 'A denúncia espontânea vale?', op: ['Vale', 'Não vale'], itens: [
-      { q: 'Confessou e pagou antes da fiscalização', r: 0, e: 'Exclui a multa.' }, { q: 'Confessou depois de começar a fiscalização', r: 1, e: 'Já não é espontânea.' }] }
-  ],
+    { id: 'zy-j1', itens: [
+      { q: 'A lei pode atribuir de modo expresso a responsabilidade pelo crédito tributário a terceiro sem vínculo com o fato gerador.', gab: 'E', x: ['sem vínculo com o fato gerador', 'vinculado ao fato gerador da obrigação'], com: 'São duas exigências: <b>lei expressa</b> e <b>vínculo</b> com o fato gerador.' },
+      { q: 'Ao atribuir a responsabilidade a terceiro, a lei deve excluir a responsabilidade do contribuinte, que também pode ser mantido na dívida em caráter supletivo.', gab: 'E', x: ['deve', 'pode'], com: 'O CTN deixa a escolha para a <b>lei</b> (art. 128).' }] },
+    { id: 'zy-j2' },
+    { id: 'zy-j3' },
+    { id: 'zy-j4' },
+    { id: 'zy-j5' }],
   fonte: {
     y128: { r: 'CTN, art. 128', u: C, t: '[…] a <b>lei</b> pode atribuir <b>de modo expresso</b> a responsabilidade pelo crédito tributário a <b>terceira pessoa, vinculada ao fato gerador</b> da respectiva obrigação, <b>excluindo</b> a responsabilidade do contribuinte ou atribuindo-a a êste em <b>caráter supletivo</b> do cumprimento total ou parcial da referida obrigação.' },
     y130: { r: 'CTN, art. 130', u: C, t: 'Os créditos tributários relativos a impostos cujo fato gerador seja a <b>propriedade</b>, o domínio útil ou a posse de bens <b>imóveis</b>, e bem assim os relativos a taxas pela prestação de serviços referentes a tais bens, ou a contribuições de melhoria, sub-rogam-se na pessoa dos respectivos <b>adquirentes</b>, salvo quando conste do <b>título a prova de sua quitação</b>. Parágrafo único. No caso de arrematação em <b>hasta pública</b>, a sub-rogação ocorre sôbre o respectivo <b>preço</b>.' },

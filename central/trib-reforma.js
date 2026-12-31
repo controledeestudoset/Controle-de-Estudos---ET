@@ -34,18 +34,7 @@ centralAdd({
       av: ['Os percentuais de 2029 a 2032 são o que <b>resta</b> da alíquota antiga, e não o que foi cortado.', 'A CBS fica plena em <b>2027</b>. O IBS ainda fica em <b>0,1%</b> em 2027 e 2028: 0,05% estadual e 0,05% municipal.', 'ICMS e ISS só acabam em <b>2033</b>.'] }
   ],
   bizus: ['CBS da União; IBS dos outros três.', 'Crédito do que comprou, imposto só no que acrescentou.', 'Comitê: a União fica fora da mesa.', 'Cesta zero, saúde 60, advogado 30.', '26 testa, 27 a CBS vale, 33 acaba o ICMS.'],
-  jogos: [
-    { id: 'hk-j1', tipo: 'liga', t: 'O que substitui?', op: ['CBS', 'IBS'], itens: [
-      { q: 'ICMS e ISS', r: 1, e: 'É dos Estados, DF e Municípios.' }, { q: 'PIS e Cofins', r: 0, e: 'É da União.' }] },
-    { id: 'hk-j2', tipo: 'liga', t: 'Sobre o IBS', op: ['Certo', 'Errado'], itens: [
-      { q: 'Ele fica com o lugar de destino', r: 0, e: 'É o lugar do consumo.' }, { q: 'Ele entra na própria base', r: 1, e: 'Ele é cobrado por fora.' }] },
-    { id: 'hk-j3', tipo: 'liga', t: 'É tarefa do Comitê Gestor?', op: ['É', 'Não é'], itens: [
-      { q: 'Editar o regulamento único do IBS', r: 0, e: 'Está no artigo 156-B.' }, { q: 'Administrar a CBS', r: 1, e: 'A CBS fica com a União.' }] },
-    { id: 'hk-j4', tipo: 'liga', t: 'Qual é a redução?', op: ['30%', '60%', '100%'], itens: [
-      { q: 'Serviço de saúde', r: 1, e: 'Está na lista dos 60%.' }, { q: 'Arroz da cesta básica nacional', r: 2, e: 'A alíquota é zero.' }, { q: 'Honorários de advogado', r: 0, e: 'Profissão com conselho.' }] },
-    { id: 'hk-j5', tipo: 'liga', t: 'Em que ano?', op: ['2027', '2033'], itens: [
-      { q: 'Fim do ICMS e do ISS', r: 1, e: 'É o fim da transição.' }, { q: 'Fim do PIS e da Cofins', r: 0, e: 'A CBS assume o lugar.' }] }
-  ],
+  jogos: [{ id: 'hk-j1' }, { id: 'hk-j2' }, { id: 'hk-j3' }, { id: 'hk-j4' }, { id: 'hk-j5' }],
   fonte: {
     h149: { r: 'CF, art. 149-B, caput', u: F, t: 'Os tributos previstos nos artigos <b>156-A e 195, V</b>, observarão as <b>mesmas regras</b> em relação a: I - fatos geradores, bases de cálculo, hipóteses de não incidência e sujeitos passivos; II - imunidades; III - regimes específicos, diferenciados ou favorecidos de tributação; IV - regras de não cumulatividade e de creditamento.' },
     h156: { r: 'CF, art. 156-A, caput e § 1º, I a VI', u: F, t: '[…] imposto sobre bens e serviços de <b>competência compartilhada</b> entre Estados, Distrito Federal e Municípios. § 1º […] I - incidirá sobre operações com bens materiais ou <b>imateriais, inclusive direitos</b>, ou com serviços; II - incidirá também sobre a <b>importação</b> […]; III - <b>não incidirá sobre as exportações</b> […]; IV - terá <b>legislação única</b> e uniforme em todo o território nacional, ressalvado o disposto no inciso V; V - <b>cada ente</b> federativo fixará sua <b>alíquota própria</b> por lei específica; VI - a alíquota fixada pelo ente federativo […] será a <b>mesma para todas as operações</b> […], ressalvadas as hipóteses previstas nesta Constituição;' },

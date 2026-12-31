@@ -24,18 +24,17 @@ centralAdd({
   ],
   bizus: ['TODO tem só passagem de ida.', 'NENHUM e ALGUM têm ida e volta.', 'ALGUM é “pelo menos um”, e pode ser todos.', 'Se um desenho possível derruba a conclusão, ela não vale.', 'Para todo, seta. Para existe, “e”.'],
   jogos: [
-    { id: 'qt-j1', tipo: 'separa', t: 'Todo gato é animal. Dá para concluir?', op: ['Dá', 'Não dá'], itens: [
-      { q: 'Quem não é animal não é gato', r: 0, e: 'É a contrapositiva.' }, { q: 'Todo animal é gato', r: 1, e: 'O “todo” não tem volta.' }, { q: 'Quem não é gato não é animal', r: 1, e: 'O cão não é gato e é animal.' }] },
-    { id: 'qt-j2', tipo: 'separa', t: 'Nenhum atleta é fumante. Dá para concluir?', op: ['Dá', 'Não dá'], itens: [
-      { q: 'Nenhum fumante é atleta', r: 0, e: 'O “nenhum” tem volta.' }, { q: 'Quem não é atleta é fumante', r: 1, e: 'Pode não ser nenhum dos dois.' }] },
-    { id: 'qt-j3', tipo: 'separa', t: 'Algum fiscal é músico. Dá para concluir?', op: ['Dá', 'Não dá'], itens: [
-      { q: 'Algum músico é fiscal', r: 0, e: 'O “algum” tem volta.' }, { q: 'Algum fiscal não é músico', r: 1, e: 'Pode ser que todos sejam.' }, { q: 'Existe fiscal músico', r: 0, e: '“Existe” é o mesmo que “algum”.' }] },
-    { id: 'qt-j4', tipo: 'liga', t: 'O que se conclui sobre A e C?', op: ['Todo A é C', 'Nenhum A é C', 'Nada'], itens: [
-      { q: 'Todo A é B. Todo B é C.', r: 0, e: 'Um círculo dentro do outro.' }, { q: 'Todo A é B. Nenhum B é C.', r: 1, e: 'A está em B, que está longe de C.' }, { q: 'Todo A é B. Algum B é C.', r: 2, e: 'O “algum” pode ficar fora de A.' }] },
-    { id: 'qt-j5', tipo: 'liga', t: 'Qual é o símbolo?', op: ['∀ com →', '∃ com ∧'], itens: [
-      { q: 'Todo fiscal é atento', r: 0, e: '“Todo” anda com seta.' }, { q: 'Algum fiscal é atento', r: 1, e: '“Algum” anda com “e”.' }, { q: 'Nenhum fiscal é distraído', r: 0, e: 'Para todo fiscal, ele não é distraído.' }] }
-  ],
+    { id: 'qt-j1' },
+    { id: 'qt-j2', itens: [
+      { q: 'Se nenhum auditor é advogado, conclui-se que quem não é auditor é advogado.', gab: 'E', x: ['quem não é auditor é', 'quem não é auditor pode ou não ser'], com: 'Pode haver quem esteja <b>fora dos dois</b> conjuntos.' },
+      { q: '“Nenhum fiscal é sócio” equivale a “Todo sócio não é fiscal”.', gab: 'C', com: 'O “nenhum” vale nos <b>dois sentidos</b>.' }] },
+    { id: 'qt-j3', itens: [
+      { q: 'Da proposição “Algum servidor é professor” conclui-se que algum servidor não é professor.', gab: 'E', x: ['servidor não é professor', 'professor é servidor'], com: '“Algum é” <b>não garante</b> que algum não seja.' },
+      { q: 'Sendo verdadeira a proposição “Algum A é B”, ainda é possível que todo A seja B.', gab: 'C', com: '“Algum” quer dizer <b>pelo menos um</b>, e pode ser todos.' }] },
+    { id: 'qt-j4' },
+    { id: 'qt-j5' }],
   lei: [],
+  blk: [['qt-c1', 'qt-c2'], ['qt-c3'], ['qt-c4'], ['qt-c5', 'qt-c6', 'qt-c7', 'qt-c8', 'qt-c11'], ['qt-c9', 'qt-c10']],
   subs: [['todo', 'Todo'], ['nen', 'Nenhum e algum'], ['conc', 'O que dá para concluir'], ['dia', 'Diagramas e símbolos']],
   tec: [],
   cards: [

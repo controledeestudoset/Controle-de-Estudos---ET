@@ -27,18 +27,7 @@ centralAdd({
       av: ['1 m² são <b>10.000</b> cm², e não 100.', '1,75 h <b>não é</b> 1h75.', 'Somou horários e passou de 60 minutos? Tire 60 e some <b>1 hora</b>.'] }
   ],
   bizus: ['Vezes e dividir antes de mais e menos.', 'O 1 não é primo.', 'Coincidir pede MMC.', 'Cortar pede MDC.', 'Um metro cúbico, mil litros.'],
-  jogos: [
-    { id: 'xd-j1', tipo: 'liga', t: 'O que se faz primeiro?', op: ['Soma', 'Multiplicação'], itens: [
-      { q: '5 + 3 × 2', r: 1, e: '3 × 2 = 6, e 5 + 6 = 11.' }, { q: '(5 + 3) × 2', r: 0, e: 'Os parênteses vêm antes: 8 × 2 = 16.' }] },
-    { id: 'xd-j2', tipo: 'liga', t: 'É primo?', op: ['Primo', 'Não é primo'], itens: [
-      { q: '2', r: 0, e: 'É o único primo par.' }, { q: '1', r: 1, e: 'Só tem um divisor.' }, { q: '21', r: 1, e: '21 = 3 × 7.' }] },
-    { id: 'xd-j3', tipo: 'liga', t: 'Qual é o MMC?', op: ['12', '24'], itens: [
-      { q: 'De 4 e 6', r: 0, e: '12 é o primeiro múltiplo comum.' }, { q: 'De 3 e 8', r: 1, e: 'Não há primo comum: 3 × 8.' }] },
-    { id: 'xd-j4', tipo: 'liga', t: 'MMC ou MDC?', op: ['MMC', 'MDC'], itens: [
-      { q: 'Cortar cordas em pedaços iguais, os maiores possíveis', r: 1, e: 'Cortar sem sobra pede MDC.' }, { q: 'Saber quando dois ônibus sairão juntos de novo', r: 0, e: 'Coincidir pede MMC.' }] },
-    { id: 'xd-j5', tipo: 'liga', t: 'Quanto vale?', op: ['1h15', '1h30'], itens: [
-      { q: '1,5 hora', r: 1, e: '0,5 × 60 = 30 minutos.' }, { q: '1,25 hora', r: 0, e: '0,25 × 60 = 15 minutos.' }] }
-  ],
+  jogos: [{ id: 'xd-j1' }, { id: 'xd-j2' }, { id: 'xd-j3' }, { id: 'xd-j4' }, { id: 'xd-j5' }],
   fonte: {},
   lei: [],
   subs: [['ope', 'Operações'], ['div', 'Divisores e primos'], ['mmc', 'MMC'], ['mdc', 'MDC'], ['uni', 'Unidades de medida']],

@@ -28,17 +28,17 @@ centralAdd({
   ],
   bizus: ['Boa-fé na entrada, má-fé na saída: pena menor, mas é crime.', 'Material: papel falso. Ideológica: papel verdadeiro que mente.', 'Cheque é público; cartão é particular.', 'Mentiu o nome: 307. Usou documento alheio: 308.', 'Selo e guia falsos? Papéis públicos, art. 293.'],
   jogos: [
-    { id: 'fp-j1', tipo: 'liga', t: 'Qual a consequência?', op: ['Pena de 3 a 12 anos', 'Pena de 6 meses a 2 anos', 'Não é crime'], itens: [
-      { q: 'Guarda notas que sabe serem falsas', r: 0, e: 'Mesma pena de quem falsifica.' }, { q: 'Recebeu sem saber, descobriu e repassou', r: 1, e: 'Art. 289, § 2º.' }, { q: 'Recebeu e gastou a nota sem nunca desconfiar', r: 2, e: 'Não houve dolo.' }] },
-    { id: 'fp-j2', tipo: 'separa', t: 'A falsidade é material ou ideológica?', op: ['Material', 'Ideológica'], itens: [
-      { q: 'Fabrica um diploma', r: 0, e: 'O próprio documento é falso.' }, { q: 'Insere renda falsa em declaração assinada por ele mesmo, para criar um direito', r: 1, e: 'O documento é autêntico; o conteúdo mente.' }, { q: 'Troca a data de nascimento em certidão verdadeira', r: 0, e: 'Alterou documento verdadeiro.' }] },
-    { id: 'fp-j3', tipo: 'separa', t: 'Para fins penais, a que se equipara?', op: ['Documento público', 'Documento particular'], itens: [
-      { q: 'Cheque', r: 0, e: 'É transmissível por endosso.' }, { q: 'Cartão de crédito', r: 1, e: 'Art. 298, parágrafo único.' }, { q: 'Testamento particular', r: 0, e: 'Art. 297, § 2º.' }, { q: 'Livro mercantil', r: 0, e: 'Art. 297, § 2º.' }] },
-    { id: 'fp-j4', tipo: 'liga', t: 'Qual crime?', op: ['Uso de documento falso', 'Falsa identidade', 'Uso de identidade alheia'], itens: [
-      { q: 'Diz ao policial que se chama outra pessoa, sem mostrar documento', r: 1, e: 'Atribuiu-se identidade falsa.' }, { q: 'Entrega ao policial uma CNH falsificada', r: 0, e: 'Usou o papel falso.' }, { q: 'Apresenta como seu o passaporte verdadeiro do irmão', r: 2, e: 'O documento é verdadeiro, mas de outro.' }] },
-    { id: 'fp-j5', tipo: 'liga', t: 'Qual crime?', op: ['Papéis públicos', 'Fraude em certame', 'Sinal de veículo'], itens: [
-      { q: 'Falsifica guia de recolhimento de tributo', r: 0, e: 'Art. 293, V.' }, { q: 'Vende o gabarito sigiloso de um concurso', r: 1, e: 'Art. 311-A.' }, { q: 'Troca a numeração do chassi', r: 2, e: 'Art. 311.' }] }
-  ],
+    { id: 'fp-j1' },
+    { id: 'fp-j2', itens: [
+      { q: 'Quem insere declaração falsa em documento público verdadeiro, para alterar a verdade sobre fato juridicamente relevante, comete falsificação de documento público.', gab: 'E', x: ['falsificação de documento público', 'falsidade ideológica'], com: 'O papel é verdadeiro. Falso é o <b>conteúdo</b>.' },
+      { q: 'Na falsidade ideológica, a pena é aumentada de sexta parte se a falsificação é de assentamento de registro civil, ainda que o agente não seja funcionário público.', gab: 'C', com: 'O aumento tem <b>duas</b> hipóteses independentes: o cargo ou o registro civil.' }] },
+    { id: 'fp-j3', itens: [
+      { q: 'Para fins penais, o testamento particular é equiparado a documento particular, e o cartão de crédito, a documento particular.', gab: 'E', x: ['documento particular', 'documento público'], com: 'O nome engana: a lei dá ao testamento particular a proteção de <b>documento público</b>.' },
+      { q: 'O cheque é equiparado a documento público por ser emitido por instituição financeira.', gab: 'E', x: ['emitido por instituição financeira', 'título transmissível por endosso'], com: 'É o <b>endosso</b> que justifica a equiparação (art. 297, § 2º).' }] },
+    { id: 'fp-j4' },
+    { id: 'fp-j5', itens: [
+      { q: 'O médico que, no exercício da profissão, dá atestado falso responde por certidão ou atestado ideologicamente falso.', gab: 'E', x: ['certidão ou atestado ideologicamente falso', 'falsidade de atestado médico'], com: 'O art. 301 é de quem atesta em razão de <b>função pública</b>.' },
+      { q: 'No crime de fraudes em certames de interesse público, a pena é aumentada de um terço se o fato é cometido por funcionário público.', gab: 'C', com: 'É o § 3º do art. 311-A.' }] }],
   fonte: {
     a289: { r: 'Código Penal, art. 289, caput e §§ 1º e 2º', u: CP, t: '<b>Falsificar</b>, fabricando-a ou alterando-a, moeda metálica ou papel-moeda de curso legal <b>no país ou no estrangeiro</b>:<br>Pena - reclusão, de <b>três a doze anos</b>, e multa.<br>§ 1º - Nas mesmas penas incorre quem, por conta própria ou alheia, importa ou exporta, adquire, vende, troca, cede, empresta, <b>guarda ou introduz na circulação</b> moeda falsa.<br>§ 2º - Quem, tendo recebido de <b>boa-fé</b>, como verdadeira, moeda falsa ou alterada, a <b>restitui à circulação, depois de conhecer a falsidade</b>, é punido com detenção, de <b>seis meses a dois anos</b>, e multa.' },
     a291: { r: 'Código Penal, art. 291', u: CP, t: 'Fabricar, adquirir, fornecer, a título oneroso ou gratuito, <b>possuir ou guardar</b> maquinismo, aparelho, instrumento ou qualquer objeto <b>especialmente destinado à falsificação de moeda</b>.' },

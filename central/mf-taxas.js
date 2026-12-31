@@ -26,18 +26,15 @@ centralAdd({
   ],
   bizus: ['Proporcional: só divide ou multiplica.', 'Equivalente: do menor para o maior, eleve; do maior para o menor, tire a raiz.', 'Unidades diferentes na mesma frase? É nominal.', 'Nominal: primeiro divide, depois eleva.', 'Capitaliza mais vezes, rende mais.'],
   jogos: [
-    { id: 'tx-j1', tipo: 'liga', t: 'Qual a taxa proporcional a 24% ao ano?', op: ['2%', '6%', '12%'], itens: [
-      { q: 'Ao mês', r: 0, e: '24 ÷ 12.' }, { q: 'Ao trimestre', r: 1, e: '24 ÷ 4.' }, { q: 'Ao semestre', r: 2, e: '24 ÷ 2.' }] },
-    { id: 'tx-j2', tipo: 'liga', t: 'Juros compostos: qual a equivalente?', op: ['21%', '44%', '10%'], itens: [
-      { q: '10% ao mês → ao bimestre', r: 0, e: '1,1² = 1,21.' }, { q: '20% ao mês → ao bimestre', r: 1, e: '1,2² = 1,44.' }, { q: '21% ao bimestre → ao mês', r: 2, e: '√1,21 = 1,1.' }] },
-    { id: 'tx-j3', tipo: 'separa', t: 'Nominal ou efetiva?', op: ['Nominal', 'Efetiva'], itens: [
-      { q: '12% ao ano, capitalização mensal', r: 0, e: 'Unidades diferentes.' }, { q: '3% ao mês, capitalização mensal', r: 1, e: 'Mesma unidade.' }, { q: '18% ao ano, capitalização semestral', r: 0, e: 'Unidades diferentes.' }] },
-    { id: 'tx-j4', tipo: 'liga', t: 'Qual a efetiva por período de capitalização?', op: ['1%', '5%', '10%'], itens: [
-      { q: '12% ao ano, capitalização mensal', r: 0, e: '12 ÷ 12.' }, { q: '20% ao ano, capitalização trimestral', r: 1, e: '20 ÷ 4.' }, { q: '20% ao ano, capitalização semestral', r: 2, e: '20 ÷ 2.' }] },
-    { id: 'tx-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'Com mais capitalizações no ano, a taxa efetiva é [menor].', c: 'maior', e: 'Há mais juros sobre juros.' }, { q: 'Com capitalização anual, as taxas nominal e efetiva anuais são [diferentes].', c: 'iguais', e: 'Só há uma capitalização no ano.' }] }
-  ],
+    { id: 'tx-j1' },
+    { id: 'tx-j2' },
+    { id: 'tx-j3', itens: [
+      { q: 'A taxa de 36% ao ano, com capitalização mensal, é efetiva e equivale a 36% ao fim de um ano.', gab: 'E', x: ['efetiva e equivale a 36% ao fim de um ano', 'nominal e corresponde a 3% efetivos ao mês'], com: 'A unidade da taxa e a da capitalização são <b>diferentes</b>.' },
+      { q: 'A taxa de 2% ao mês, com capitalização mensal, é nominal, pois a unidade da taxa coincide com o período de capitalização.', gab: 'E', x: ['nominal', 'efetiva'], com: 'Unidades <b>iguais</b>: efetiva.' }] },
+    { id: 'tx-j4' },
+    { id: 'tx-j5' }],
   lei: [],
+  blk: [['tx-c1', 'tx-c8'], ['tx-c4', 'tx-c5'], ['tx-c2'], ['tx-c3'], ['tx-c6', 'tx-c7']],
   subs: [['prop', 'Proporcionais'], ['eqv', 'Equivalentes'], ['nom', 'Nominal e efetiva'], ['cap', 'Frequência da capitalização']],
   tec: [],
   cards: [

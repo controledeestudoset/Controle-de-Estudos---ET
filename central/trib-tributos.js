@@ -39,18 +39,7 @@ centralAdd({
       av: ['Estados e Municípios só criam a contribuição de <b>previdência</b> dos seus servidores e, no caso dos Municípios e do DF, a de <b>iluminação</b>.', 'Iluminação pública não admite taxa, mas admite <b>contribuição</b>.', 'A regra da exportação não vale para a <b>importação</b>.'] }
   ],
   bizus: ['Multa é castigo; tributo, não.', 'Imposto não espera nada do Estado; taxa espera.', 'Lixo de casa, taxa; rua e poste, não.', 'Melhoria: gasto total e ganho de cada um.', 'Contribuição é da União, salvo previdência e luz.'],
-  jogos: [
-    { id: 'jy-j1', tipo: 'liga', t: 'É tributo?', op: ['É', 'Não é'], itens: [
-      { q: 'Multa de trânsito', r: 1, e: 'Pune um ato ilícito.' }, { q: 'Taxa de alvará', r: 0, e: 'É obrigatória, criada por lei e não pune.' }] },
-    { id: 'jy-j2', tipo: 'liga', t: 'Qual espécie?', op: ['Imposto', 'Taxa', 'Empréstimo'], itens: [
-      { q: 'Paga porque houve fiscalização', r: 1, e: 'O Estado agiu para aquele contribuinte.' }, { q: 'Paga por ter um carro', r: 0, e: 'O fato é só do contribuinte.' }, { q: 'O valor será devolvido', r: 2, e: 'A devolução é a sua marca.' }] },
-    { id: 'jy-j3', tipo: 'liga', t: 'Pode ser pago por taxa?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Iluminação das ruas', r: 1, e: 'Não dá para dividir por usuário.' }, { q: 'Coleta do lixo de cada casa', r: 0, e: 'É específica e divisível.' }] },
-    { id: 'jy-j4', tipo: 'liga', t: 'Limite na contribuição de melhoria', op: ['Total', 'Individual'], itens: [
-      { q: 'Valorização do imóvel', r: 1, e: 'Vale para cada dono.' }, { q: 'Gasto com a obra', r: 0, e: 'Vale para a soma cobrada.' }] },
-    { id: 'jy-j5', tipo: 'liga', t: 'Quem pode criar?', op: ['União', 'Municípios e DF'], itens: [
-      { q: 'Contribuição de iluminação pública', r: 1, e: 'Está no artigo 149-A.' }, { q: 'CIDE', r: 0, e: 'Está no artigo 149.' }] }
-  ],
+  jogos: [{ id: 'jy-j1' }, { id: 'jy-j2' }, { id: 'jy-j3' }, { id: 'jy-j4' }, { id: 'jy-j5' }],
   fonte: {
     y3: { r: 'CTN, art. 3º', u: C, t: 'Tributo é toda prestação <b>pecuniária compulsória</b>, em moeda ou cujo valor nela se possa exprimir, que <b>não constitua sanção de ato ilícito</b>, <b>instituída em lei</b> e cobrada mediante atividade administrativa <b>plenamente vinculada</b>.' },
     y4: { r: 'CTN, arts. 4º, 5º e 16', u: C, t: 'Artigo 4º A natureza jurídica específica do tributo é determinada pelo <b>fato gerador</b> da respectiva obrigação, sendo <b>irrelevantes</b> para qualificá-la: I - a <b>denominação</b> e demais características formais adotadas pela lei; II - a <b>destinação legal</b> do produto da sua arrecadação. Artigo 5º Os tributos são impostos, taxas e contribuições de melhoria. […] Artigo 16. Imposto é o tributo cuja obrigação tem por fato gerador uma situação <b>independente de qualquer atividade estatal específica</b>, relativa ao contribuinte.' },

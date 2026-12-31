@@ -27,18 +27,7 @@ centralAdd({
       av: ['<b>Há</b> é passado. <b>A</b> é futuro.', '<b>Ao encontro de</b> é a favor. <b>De encontro a</b> é contra.', '<b>Aonde</b> só com verbo de movimento: lugar a que se <b>vai</b>.'] }
   ],
   bizus: ['Proparoxítona leva acento sempre.', 'Ideia perdeu o acento; herói ficou com ele.', 'Iguais se separam; diferentes se juntam.', 'Porquê com artigo é motivo.', 'Mal, bem; mau, bom.'],
-  jogos: [
-    { id: 'yo-j1', tipo: 'liga', t: 'Qual é a sílaba forte?', op: ['Última', 'Penúltima', 'Antepenúltima'], itens: [
-      { q: 'árvore', r: 2, e: 'ÁR-vo-re.' }, { q: 'jacaré', r: 0, e: 'Ja-ca-RÉ.' }, { q: 'fácil', r: 1, e: 'FÁ-cil.' }] },
-    { id: 'yo-j2', tipo: 'liga', t: 'Leva acento?', op: ['Leva', 'Não leva'], itens: [
-      { q: 'plateia', r: 1, e: 'O ditongo está na penúltima sílaba.' }, { q: 'viúva', r: 0, e: 'O U está sozinho na sílaba.' }, { q: 'enjoo', r: 1, e: 'O acento foi abolido.' }] },
-    { id: 'yo-j3', tipo: 'liga', t: 'Com ou sem hífen?', op: ['Com hífen', 'Sem hífen'], itens: [
-      { q: 'anti + inflamatório', r: 0, e: 'Encontro de duas letras I.' }, { q: 'auto + estima', r: 1, e: 'Vogais diferentes.' }, { q: 'super + homem', r: 0, e: 'Antes de H.' }] },
-    { id: 'yo-j4', tipo: 'liga', t: 'Qual porquê?', op: ['por que', 'porque', 'porquê'], itens: [
-      { q: 'Faltei ___ adoeci.', r: 1, e: 'Cabe “pois”.' }, { q: 'Diga o ___ da demora.', r: 2, e: 'Cabe “motivo”.' }, { q: '___ você faltou?', r: 0, e: 'Cabe “por qual razão”.' }] },
-    { id: 'yo-j5', tipo: 'liga', t: 'Mal ou mau?', op: ['mal', 'mau'], itens: [
-      { q: 'Dormi ___.', r: 0, e: 'Contrário: dormi bem.' }, { q: 'Que ___ exemplo!', r: 1, e: 'Contrário: bom exemplo.' }] }
-  ],
+  jogos: [{ id: 'yo-j1' }, { id: 'yo-j2' }, { id: 'yo-j3' }, { id: 'yo-j4' }, { id: 'yo-j5' }],
   fonte: {},
   lei: [],
   subs: [['ace', 'Regras de acento'], ['hia', 'Hiato, ditongo e diferencial'], ['hif', 'Hífen'], ['por', 'Os quatro porquês'], ['par', 'Pares que confundem']],

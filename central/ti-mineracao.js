@@ -30,18 +30,7 @@ centralAdd({
       av: ['<b>Esquema flexível</b>: os registros podem ter campos diferentes.', '<b>Consistência eventual</b>: as cópias ficam iguais <b>depois de um tempo</b>.', '<b>Ligações</b> entre itens pedem banco de <b>grafo</b>.'] }
   ],
   bizus: ['Negócio vem antes dos dados.', 'Classe classifica; número pede regressão.', 'Suporte olha o total; confiança olha só quem tem A.', 'Cinco Vs: volume, velocidade, variedade, veracidade, valor.', 'Ligação entre pessoas? Pense em grafo.'],
-  jogos: [
-    { id: 'wm-j1', tipo: 'liga', t: 'O que vem antes?', op: ['Vem antes', 'Vem depois'], itens: [
-      { q: 'Preparar os dados, em relação a modelar', r: 0, e: 'O modelo usa dados já preparados.' }, { q: 'Implantar, em relação a avaliar', r: 1, e: 'Só se implanta o que foi avaliado.' }] },
-    { id: 'wm-j2', tipo: 'liga', t: 'Qual é a tarefa?', op: ['Classificação', 'Regressão', 'Agrupamento'], itens: [
-      { q: 'Dizer se o e-mail é spam', r: 0, e: 'Escolhe entre classes.' }, { q: 'Prever a temperatura de amanhã', r: 1, e: 'O resultado é um número.' }, { q: 'Separar lojas parecidas, sem rótulo', r: 2, e: 'Junta por semelhança.' }] },
-    { id: 'wm-j3', tipo: 'liga', t: 'Qual algoritmo combina?', op: ['K-means', 'Apriori'], itens: [
-      { q: 'Formar 4 grupos de municípios', r: 0, e: 'Agrupa em k grupos.' }, { q: 'Achar produtos comprados juntos', r: 1, e: 'Busca associações.' }] },
-    { id: 'wm-j4', tipo: 'liga', t: 'Que tipo de dado é?', op: ['Estruturado', 'Semiestruturado', 'Não estruturado'], itens: [
-      { q: 'Arquivo XML da nota fiscal', r: 1, e: 'Tem marcações.' }, { q: 'Vídeo de uma câmera', r: 2, e: 'Não tem campos.' }, { q: 'Tabela de um banco relacional', r: 0, e: 'Tem campos fixos.' }] },
-    { id: 'wm-j5', tipo: 'liga', t: 'Qual tipo de banco NoSQL?', op: ['Documento', 'Chave-valor', 'Grafo'], itens: [
-      { q: 'Rede de amigos', r: 2, e: 'O que importa é a ligação.' }, { q: 'Cadastro em JSON', r: 0, e: 'Guarda documentos.' }, { q: 'Código da sessão e seu conteúdo', r: 1, e: 'Uma chave leva a um valor.' }] }
-  ],
+  jogos: [{ id: 'wm-j1' }, { id: 'wm-j2' }, { id: 'wm-j3' }, { id: 'wm-j4' }, { id: 'wm-j5' }],
   fonte: {},
   lei: [],
   subs: [['min', 'O que é minerar dados'], ['tar', 'Tarefas de mineração'], ['alg', 'Algoritmos e medidas'], ['big', 'Big Data'], ['nos', 'NoSQL']],

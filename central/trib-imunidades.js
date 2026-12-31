@@ -37,18 +37,7 @@ centralAdd({
       av: ['A <b>replicação industrial</b> de discos lidos a laser <b>paga</b> imposto.', '<b>Livro digital</b> e leitor próprio são imunes, mesmo com funções extras.', 'A imunidade é do livro, e não da <b>editora</b>: sobre o lucro, há imposto de renda.'] }
   ],
   bizus: ['Imunidade mora na Constituição; isenção, na lei.', 'Governo não cobra IMPOSTO de governo; taxa, pode.', 'Templo é o culto inteiro, não só o prédio.', 'Sindicato: do trabalhador, sim; do patrão, não.', 'O livro é imune; o lucro da editora, não.'],
-  jogos: [
-    { id: 'jm-j1', tipo: 'liga', t: 'Imunidade ou isenção?', op: ['Imunidade', 'Isenção'], itens: [
-      { q: 'Lei estadual dispensa um grupo do IPVA', r: 1, e: 'Vem de lei.' }, { q: 'A Constituição proíbe imposto sobre livros', r: 0, e: 'Vem da Constituição.' }] },
-    { id: 'jm-j2', tipo: 'liga', t: 'Há imunidade recíproca?', op: ['Há', 'Não há'], itens: [
-      { q: 'IPTU sobre a sede de uma secretaria estadual', r: 0, e: 'Um ente não cobra imposto do outro.' }, { q: 'Imposto sobre loja do Estado que concorre com as privadas', r: 1, e: 'É atividade econômica.' }] },
-    { id: 'jm-j3', tipo: 'liga', t: 'O templo paga?', op: ['Paga', 'Não paga'], itens: [
-      { q: 'IPTU do salão de celebrações', r: 1, e: 'É imposto ligado à finalidade essencial.' }, { q: 'Taxa de coleta de lixo', r: 0, e: 'A imunidade é só de impostos.' }] },
-    { id: 'jm-j4', tipo: 'liga', t: 'Tem a imunidade?', op: ['Tem', 'Não tem'], itens: [
-      { q: 'Sindicato de empregadores', r: 1, e: 'A Constituição cita os trabalhadores.' }, { q: 'Fundação de partido político', r: 0, e: 'Está no texto.' }] },
-    { id: 'jm-j5', tipo: 'liga', t: 'É imune?', op: ['É', 'Não é'], itens: [
-      { q: 'Papel destinado a imprimir jornal', r: 0, e: 'Está no artigo 150, VI, d.' }, { q: 'Lucro de uma editora', r: 1, e: 'A proteção é do livro, e não da empresa.' }] }
-  ],
+  jogos: [{ id: 'jm-j1' }, { id: 'jm-j2' }, { id: 'jm-j3' }, { id: 'jm-j4' }, { id: 'jm-j5' }],
   fonte: {
     m6: { r: 'Constituição, art. 150, VI', u: F, t: '[É vedado] VI - instituir <b>impostos</b> sobre: a) patrimônio, renda ou serviços, <b>uns dos outros</b>; b) <b>entidades religiosas e templos</b> de qualquer culto, inclusive suas organizações <b>assistenciais e beneficentes</b>; c) patrimônio, renda ou serviços dos <b>partidos políticos</b>, inclusive suas fundações, das entidades sindicais <b>dos trabalhadores</b>, das instituições de <b>educação</b> e de <b>assistência social</b>, sem fins lucrativos, atendidos os requisitos da lei; […]' },
     m6d: { r: 'Constituição, art. 150, VI, “d” e “e”', u: F, t: '[É vedado instituir impostos sobre:] d) <b>livros, jornais, periódicos</b> e o <b>papel</b> destinado a sua impressão. e) <b>fonogramas e videofonogramas musicais produzidos no Brasil</b> contendo obras musicais ou literomusicais de <b>autores brasileiros</b> e/ou obras em geral interpretadas por <b>artistas brasileiros</b> bem como os suportes materiais ou arquivos digitais que os contenham, <b>salvo</b> na etapa de <b>replicação industrial</b> de mídias ópticas de leitura a laser.' },

@@ -28,18 +28,15 @@ centralAdd({
   ],
   bizus: ['Contrapositiva: volta negando.', 'De Morgan: nega tudo e troca E por OU.', 'MANÉ: MAntém a primeira E NEga a segunda.', 'Nega o TODO com PEA + NÃO: Pelo menos um, Existe ou Algum que NÃO.', '“Se e somente se” nega com “ou… ou”.'],
   jogos: [
-    { id: 'eq-j1', tipo: 'separa', t: 'Equivale a “Se estudo, então passo”?', op: ['Equivale', 'Não equivale'], itens: [
-      { q: 'Se não passo, então não estudo', r: 0, e: 'Contrapositiva.' }, { q: 'Se passo, então estudo', r: 1, e: 'Só inverteu.' }, { q: 'Não estudo ou passo', r: 0, e: 'Nega a primeira ou mantém a segunda.' }, { q: 'Se não estudo, então não passo', r: 1, e: 'Só negou.' }] },
-    { id: 'eq-j2', tipo: 'separa', t: 'A negação está certa?', op: ['Certa', 'Errada'], itens: [
-      { q: '“Leio e escrevo” → “Não leio ou não escrevo”', r: 0, e: 'Negou as duas e trocou o conectivo.' }, { q: '“Leio ou escrevo” → “Não leio ou não escrevo”', r: 1, e: 'Faltou trocar “ou” por “e”.' }, { q: '“Leio ou escrevo” → “Não leio e não escrevo”', r: 0, e: 'De Morgan.' }] },
-    { id: 'eq-j3', tipo: 'separa', t: 'É a negação de “Se chove, então alaga”?', op: ['É a negação', 'Não é'], itens: [
-      { q: 'Chove e não alaga', r: 0, e: 'Mantém a primeira e nega a segunda.' }, { q: 'Se não chove, então não alaga', r: 1, e: 'A negação da condicional não tem “se”.' }, { q: 'Não chove ou alaga', r: 1, e: 'Essa é uma equivalência.' }] },
-    { id: 'eq-j4', tipo: 'liga', t: 'Qual é a negação?', op: ['Algum A não é B', 'Algum A é B', 'Nenhum A é B'], itens: [
-      { q: 'Todo A é B', r: 0, e: 'Basta uma exceção.' }, { q: 'Nenhum A é B', r: 1, e: 'Basta um caso.' }, { q: 'Algum A é B', r: 2, e: 'Se não há nenhum, a frase é falsa.' }] },
-    { id: 'eq-j5', tipo: 'separa', t: 'Verdadeira ou falsa?', op: ['Verdadeira', 'Falsa'], itens: [
-      { q: 'V se e somente se F', r: 1, e: 'Valores diferentes.' }, { q: 'F se e somente se F', r: 0, e: 'Mesmo valor.' }, { q: 'Ou V, ou V', r: 1, e: 'A exclusiva exige valores diferentes.' }, { q: 'Se F, então V', r: 0, e: 'Só é falsa em V → F.' }] }
-  ],
+    { id: 'eq-j1' },
+    { id: 'eq-j2', itens: [
+      { q: 'A negação de “O fiscal não autuou ou o prazo venceu” é “O fiscal autuou ou o prazo não venceu”.', gab: 'E', x: ['O fiscal autuou ou', 'O fiscal autuou e'], com: 'Negou as duas partes, mas faltou <b>trocar o conectivo</b>.' },
+      { q: 'A negação de “Caio é auditor e Bia não é contadora” é “Caio não é auditor ou Bia é contadora”.', gab: 'C', com: 'Negar “Bia não é” dá “Bia <b>é</b>”, e o “e” vira “<b>ou</b>”.' }] },
+    { id: 'eq-j3' },
+    { id: 'eq-j4' },
+    { id: 'eq-j5' }],
   lei: [],
+  blk: [['eq-c1'], ['eq-c2', 'eq-c3'], ['eq-c4', 'eq-c8'], ['eq-c5', 'eq-c6'], ['eq-c7']],
   subs: [['eqv', 'Equivalências'], ['neg', 'Negação de e, ou e se… então'], ['quant', 'Todo, algum e nenhum']],
   tec: [],
   cards: [

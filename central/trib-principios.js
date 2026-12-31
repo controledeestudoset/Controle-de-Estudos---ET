@@ -30,23 +30,7 @@ centralAdd({
       av: ['A uniformidade admite exceção: <b>incentivo</b> para equilibrar o desenvolvimento entre as regiões.', '<b>Pedágio</b> não viola a liberdade de tráfego.', 'Isentar tributo <b>alheio</b> é proibido à União, mesmo por lei.'] }
   ],
   bizus: ['O Executivo mexe na alíquota do quarteto II, IE, IPI e IOF.', 'Virou o ano E passaram 90 dias: vale o que terminar por último.', 'IPI espera 90; IR espera o ano. Um é o contrário do outro.', 'Capacidade contributiva fala em IMPOSTOS; confisco fala em TRIBUTO.', 'Cada um isenta o que é seu.'],
-  jogos: [
-    { id: 'tp-j1', tipo: 'separa', t: 'O Executivo pode alterar a alíquota, nos limites da lei?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'IPI', r: 0, e: 'Está no art. 153, § 1º.' }, { q: 'Imposto de Renda', r: 1, e: 'Depende de lei.' },
-      { q: 'IOF', r: 0, e: 'Está no art. 153, § 1º.' }, { q: 'ITR', r: 1, e: 'Não está na lista.' }, { q: 'Imposto de Importação', r: 0, e: 'Função regulatória do comércio exterior.' }] },
-    { id: 'tp-j2', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'A anterioridade conta da data da [vigência] da lei que instituiu ou aumentou o tributo.', c: 'publicação', e: 'CF, art. 150, III, b e c.' },
-      { q: 'As contribuições da seguridade social se sujeitam apenas à anterioridade [anual].', c: 'nonagesimal', e: 'CF, art. 195, § 6º.' },
-      { q: 'As duas anterioridades são, em regra, [alternativas].', c: 'cumulativas', e: 'Vale o prazo que terminar por último.' }] },
-    { id: 'tp-j3', tipo: 'liga', t: 'O aumento precisa esperar o quê?', op: ['Nada', 'Só os 90 dias', 'Só o ano seguinte'], itens: [
-      { q: 'IOF', r: 0, e: 'Exceção às duas anterioridades.' }, { q: 'IPI', r: 1, e: 'Exceção só à anual.' },
-      { q: 'Imposto de Renda', r: 2, e: 'Exceção só à nonagesimal.' }, { q: 'Base de cálculo do IPTU', r: 2, e: 'Exceção só à nonagesimal.' }, { q: 'Imposto extraordinário de guerra', r: 0, e: 'A urgência dispensa os dois prazos.' }] },
-    { id: 'tp-j4', tipo: 'separa', t: 'O texto da CF fala em imposto ou em tributo?', op: ['Impostos', 'Tributo'], itens: [
-      { q: 'Caráter pessoal, sempre que possível', r: 0, e: 'Art. 145, § 1º.' }, { q: 'Vedação de efeito de confisco', r: 1, e: 'Art. 150, IV.' }, { q: 'Exigência de lei para instituir ou aumentar', r: 1, e: 'Art. 150, I.' }] },
-    { id: 'tp-j5', tipo: 'separa', t: 'A Constituição permite?', op: ['Permite', 'Não permite'], itens: [
-      { q: 'Lei da União isentar ISS', r: 1, e: 'Isenção heterônoma é vedada (art. 151, III).' }, { q: 'Cobrar pedágio em via conservada pelo Poder Público', r: 0, e: 'Ressalva do art. 150, V.' },
-      { q: 'Incentivo da União para região menos desenvolvida', r: 0, e: 'Ressalva do art. 151, I.' }, { q: 'Estado tributar mais o produto por vir de outro Estado', r: 1, e: 'Vedado pelo art. 152.' }] }
-  ],
+  jogos: [{ id: 'tp-j1' }, { id: 'tp-j2' }, { id: 'tp-j3' }, { id: 'tp-j4' }, { id: 'tp-j5' }],
   fonte: {
     i: { r: 'CF, art. 150, I', u: CF, t: '[é vedado] exigir ou <b>aumentar</b> tributo <b>sem lei</b> que o estabeleça;' },
     a153: { r: 'CF, art. 153, § 1º', u: CF, t: 'É <b>facultado ao Poder Executivo</b>, atendidas as condições e os limites estabelecidos em lei, <b>alterar as alíquotas</b> dos impostos enumerados nos incisos I, II, IV e V. [importação, exportação, produtos industrializados e operações de crédito, câmbio e seguro]' },
@@ -63,6 +47,7 @@ centralAdd({
     sv50: { r: 'Súmula Vinculante 50', u: 'https://portal.stf.jus.br/jurisprudencia/sumariosumulas.asp?base=26&sumula=2604', t: 'Norma legal que altera o prazo de recolhimento de obrigação tributária <b>não se sujeita</b> ao princípio da anterioridade.' }
   },
   lei: [['i', 'a153', 'a177', 'sv50'], ['iii', 'a195'], ['p1', 'a148'], ['ii', 'a145'], ['v', 'a151', 'a152']],
+  blk: [['tp-c1', 'tp-c8', 'tp-c11'], ['tp-c2', 'tp-c5'], ['tp-c3', 'tp-c4', 'tp-c6'], ['tp-c9', 'tp-c10', 'tp-c13', 'tp-c14'], ['tp-c7', 'tp-c12', 'tp-c15']],
   subs: [['leg', 'Legalidade'], ['ant', 'Anterioridade'], ['irr', 'Irretroatividade, igualdade e confisco'], ['fed', 'Limites entre os entes']],
   tec: [],
   cards: [

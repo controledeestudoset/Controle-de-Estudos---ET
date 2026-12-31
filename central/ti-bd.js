@@ -30,18 +30,7 @@ centralAdd({
       av: ['<b>Parcial</b> é 2FN. <b>Transitiva</b> é 3FN.', 'Sem chave <b>composta</b>, não há dependência parcial.', 'Ganho: menos redundância e menos erro. Custo: <b>mais junções</b> nas consultas.'] }
   ],
   bizus: ['ACID: tudo ou nada, regra, separação e permanência.', 'Conceitual é a ideia; lógico é a tabela; físico é o disco.', 'N:N pede tabela no meio.', 'Primária identifica; estrangeira aponta.', '1 atômico, 2 sem parcial, 3 sem transitiva.'],
-  jogos: [
-    { id: 'bd-j1', tipo: 'liga', t: 'Qual propriedade ACID?', op: ['Atomicidade', 'Isolamento', 'Durabilidade'], itens: [
-      { q: 'Tudo ou nada', r: 0, e: 'A transação não fica pela metade.' }, { q: 'O que foi confirmado permanece', r: 2, e: 'Mesmo após uma falha.' }, { q: 'Uma transação não atrapalha a outra', r: 1, e: 'Importa no uso simultâneo.' }] },
-    { id: 'bd-j2', tipo: 'liga', t: 'Qual modelo?', op: ['Conceitual', 'Lógico', 'Físico'], itens: [
-      { q: 'Índices e armazenamento', r: 2, e: 'Depende do SGBD específico.' }, { q: 'Entidades e relacionamentos', r: 0, e: 'Não depende de tecnologia.' }, { q: 'Tabelas, colunas e chaves', r: 1, e: 'Depende do tipo de SGBD.' }] },
-    { id: 'bd-j3', tipo: 'liga', t: 'Qual cardinalidade?', op: ['1:1', '1:N', 'N:N'], itens: [
-      { q: 'Alunos e cursos', r: 2, e: 'Muitos dos dois lados.' }, { q: 'Setor e seus servidores', r: 1, e: 'Um setor, vários servidores.' }, { q: 'Servidor e seu crachá único', r: 0, e: 'Um para cada um.' }] },
-    { id: 'bd-j4', tipo: 'separa', t: 'Chave primária ou estrangeira?', op: ['Primária', 'Estrangeira'], itens: [
-      { q: 'Identifica cada linha', r: 0, e: 'Não se repete.' }, { q: 'Aponta para outra tabela', r: 1, e: 'Faz a ligação.' }, { q: 'Nunca pode ser nula', r: 0, e: 'É a integridade de entidade.' }] },
-    { id: 'bd-j5', tipo: 'liga', t: 'O que cada forma normal resolve?', op: ['1FN', '2FN', '3FN'], itens: [
-      { q: 'Três telefones na mesma célula', r: 0, e: 'O valor precisa ser atômico.' }, { q: 'Atributo depende de outro que não é chave', r: 2, e: 'É dependência transitiva.' }, { q: 'Atributo depende só de parte da chave', r: 1, e: 'É dependência parcial.' }] }
-  ],
+  jogos: [{ id: 'bd-j1' }, { id: 'bd-j2' }, { id: 'bd-j3' }, { id: 'bd-j4' }, { id: 'bd-j5' }],
   lei: [],
   subs: [['sgbd', 'SGBD e transações'], ['mod', 'Níveis de modelagem'], ['mer', 'Entidade e relacionamento'], ['rel', 'Relacional e chaves'], ['nor', 'Normalização']],
   tec: [],

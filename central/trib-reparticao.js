@@ -36,18 +36,7 @@ centralAdd({
       av: ['Condicionar a entrega é <b>permitido</b> nesses dois casos.', 'O <b>TCU</b> calcula; a <b>lei complementar</b> fixa os critérios.', 'Os entes divulgam os valores até o <b>último dia do mês seguinte</b> ao da arrecadação.'] }
   ],
   bizus: ['O dinheiro desce; nunca sobe.', 'IPVA metade, ICMS um quarto, ITR metade ou tudo.', 'ICMS segue a produção; IBS segue a população.', 'Metade do IR vai embora: 21,5 e 25,5 e 3.', 'Não pode segurar, salvo dívida e saúde.'],
-  jogos: [
-    { id: 'hq-j1', tipo: 'liga', t: 'É repartido com o Município?', op: ['É', 'Não é'], itens: [
-      { q: 'IPVA', r: 0, e: 'Metade vai ao Município.' }, { q: 'ITCMD', r: 1, e: 'Fica todo com o Estado.' }] },
-    { id: 'hq-j2', tipo: 'liga', t: 'Qual é a parte do Município?', op: ['25%', '50%'], itens: [
-      { q: 'ICMS', r: 0, e: 'É um quarto.' }, { q: 'IPVA', r: 1, e: 'É a metade.' }] },
-    { id: 'hq-j3', tipo: 'liga', t: 'De qual imposto é o critério principal?', op: ['ICMS', 'IBS'], itens: [
-      { q: 'População', r: 1, e: 'Vale 80%.' }, { q: 'Valor adicionado', r: 0, e: 'Vale ao menos 65%.' }] },
-    { id: 'hq-j4', tipo: 'liga', t: 'Entra na conta dos fundos de participação?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Imposto de renda', r: 0, e: 'Está no artigo 159, I.' }, { q: 'Imposto de importação', r: 1, e: 'A União fica com ele.' }] },
-    { id: 'hq-j5', tipo: 'liga', t: 'A União pode condicionar a entrega?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Ao apoio político do prefeito', r: 1, e: 'A Constituição não permite.' }, { q: 'Ao pagamento de dívida com a União', r: 0, e: 'Está no artigo 160, § 1º.' }] }
-  ],
+  jogos: [{ id: 'hq-j1' }, { id: 'hq-j2' }, { id: 'hq-j3' }, { id: 'hq-j4' }, { id: 'hq-j5' }],
   fonte: {
     q157: { r: 'CF, arts. 157, I, e 158, I', u: F, t: 'Artigo 157. Pertencem aos <b>Estados e ao Distrito Federal</b>: I - o produto da arrecadação do imposto da União sobre renda e proventos de qualquer natureza, incidente <b>na fonte</b>, sobre rendimentos <b>pagos, a qualquer título, por eles, suas autarquias e pelas fundações</b> que instituírem e mantiverem; […] Artigo 158. Pertencem aos <b>Municípios</b>: I - o produto da arrecadação do imposto da União sobre renda […] incidente na fonte, sobre rendimentos pagos, a qualquer título, por eles, suas autarquias e pelas fundações […];' },
     q158: { r: 'CF, art. 158, II a IV', u: F, t: 'II - <b>cinqüenta por cento</b> do produto da arrecadação do imposto da União sobre a propriedade territorial <b>rural</b> […], cabendo a <b>totalidade</b> na hipótese da opção a que se refere o artigo 153, § 4º, III; III - <b>50%</b> (cinquenta por cento) do produto da arrecadação do imposto do Estado sobre a propriedade de <b>veículos automotores licenciados</b> em seus territórios e, em relação a veículos aquáticos e aéreos, cujos proprietários sejam <b>domiciliados</b> em seus territórios; IV - <b>25%</b> (vinte e cinco por cento): a) do produto da arrecadação do imposto do Estado sobre operações relativas à <b>circulação de mercadorias</b> […]; b) do produto da arrecadação do imposto previsto no <b>artigo 156-A</b> distribuída aos Estados.' },
@@ -118,7 +107,7 @@ centralAdd({
     { id: 'hq-fcc07', b: 'FCC', tipo: 'ME', s: 'ide', d: 2, k: 'hq-c1', pg: 'cc-cc', q: 'Na repartição constitucional de receitas, é correto afirmar que os Municípios',
       alt: ['entregam metade do IPTU ao Estado.', 'entregam parte do ISS à União.', 'não repartem os seus impostos com outros entes.', 'só recebem recursos da União.', 'só recebem recursos do Estado.'], gab: 2, com: 'Eles estão no <b>fim</b> do caminho do dinheiro.', ex: ['Eles ficam com todo o IPTU.', 'O ISS não é repartido.', '', 'Eles também recebem do Estado.', 'Eles também recebem da União.'] },
     { id: 'hq-fcc08', b: 'FCC', tipo: 'ME', s: 'gar', d: 2, k: 'hq-c14', l: ['q160'], pg: '-cccc', q: 'A entrega dos recursos repartidos pode ser condicionada',
-      alt: ['ao pagamento de créditos do ente que faz a entrega.', 'à aprovação do orçamento da União.', 'à criação de novos impostos.', 'ao número de servidores.', 'ao partido do governador.'], gab: 0, com: 'A regra geral é a <b>proibição</b> de reter.', ex: ['', 'A Constituição não prevê isso.', 'A Constituição não prevê isso.', 'A Constituição não prevê isso.', 'Isso é proibido.'] },
+      alt: ['ao pagamento de créditos do ente que faz a entrega.', 'à aprovação das contas do ente pelo Tribunal de Contas.', 'à instituição de todos os impostos do ente que recebe.', 'à aplicação dos recursos em obras.', 'à regularidade em convênios anteriores.'], gab: 0, com: 'A regra geral é a <b>proibição</b> de reter.', ex: ['', 'A aprovação das contas não está entre as condições.', 'Essa exigência é da LRF, para as transferências voluntárias.', 'A Constituição veda restringir o emprego dos recursos, salvo as suas exceções.', 'Essa exigência é das transferências voluntárias.'] },
     { id: 'hq-ce10', b: 'Cebraspe', tipo: 'CE', s: 'ide', d: 1, k: 'hq-c1', pg: 'i', q: 'O Município deve entregar ao Estado parte da arrecadação do IPTU.', gab: 'E', x: ['deve entregar', 'não entrega'], com: '<b>O correto seria:</b> os Municípios só <b>recebem</b> na repartição.' },
     { id: 'hq-ce11', b: 'Cebraspe', tipo: 'CE', s: 'ide', d: 2, k: 'hq-c3', q: 'O fato de o Município receber parte do IPVA não lhe dá competência para legislar sobre esse imposto.', gab: 'C', com: 'Quem legisla é o <b>Estado</b>.' },
     { id: 'hq-ce12', b: 'Cebraspe', tipo: 'CE', s: 'mun', d: 1, k: 'hq-c5', l: ['q158'], pg: 'c', q: 'Pertencem aos Municípios 25% da arrecadação do IPVA dos veículos licenciados em seus territórios.', gab: 'E', x: ['25%', '50%'], com: '<b>O correto seria:</b> os <b>25%</b> são do ICMS.' },

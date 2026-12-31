@@ -33,18 +33,7 @@ centralAdd({
       av: ['<b>Drill down</b> desce: mais detalhe. <b>Roll up</b> sobe: menos detalhe.', '<b>Slice</b> fixa um valor. <b>Dice</b> filtra várias dimensões.', '<b>Pivot</b> só gira: não muda o detalhe.'] }
   ],
   bizus: ['OLTP opera; OLAP analisa.', 'Inmon desce; Kimball sobe.', 'No ETL, arruma antes de guardar.', 'Fato mede; dimensão descreve.', 'Down detalha; up resume.'],
-  jogos: [
-    { id: 'wb-j1', tipo: 'liga', t: 'OLTP ou OLAP?', op: ['OLTP', 'OLAP'], itens: [
-      { q: 'Registrar o pagamento de uma guia', r: 0, e: 'É operação do dia a dia.' }, { q: 'Comparar a arrecadação de dez anos', r: 1, e: 'É análise de histórico.' }] },
-    { id: 'wb-j2', tipo: 'liga', t: 'Qual característica do DW?', op: ['Integrado', 'Não volátil', 'Variável no tempo'], itens: [
-      { q: '“M” e “Masc.” viram um só código', r: 0, e: 'As fontes seguem um padrão.' }, { q: 'O dado carregado não é apagado', r: 1, e: 'Ele permanece estável.' }, { q: 'Guarda dados de vários anos', r: 2, e: 'Mantém o histórico.' }] },
-    { id: 'wb-j3', tipo: 'liga', t: 'Qual é a etapa do ETL?', op: ['Extrair', 'Transformar', 'Carregar'], itens: [
-      { q: 'Ler os dados do sistema de vendas', r: 0, e: 'Busca na fonte.' }, { q: 'Padronizar as datas', r: 1, e: 'Arruma o dado.' }, { q: 'Gravar no DW', r: 2, e: 'Põe no destino.' }] },
-    { id: 'wb-j4', tipo: 'liga', t: 'Vai no fato ou na dimensão?', op: ['Fato', 'Dimensão'], itens: [
-      { q: 'Quantidade vendida', r: 0, e: 'É uma medida.' }, { q: 'Cor do produto', r: 1, e: 'É uma descrição.' }] },
-    { id: 'wb-j5', tipo: 'liga', t: 'Qual é a operação?', op: ['Drill down', 'Roll up', 'Pivot'], itens: [
-      { q: 'De trimestre para dia', r: 0, e: 'Ganhou detalhe.' }, { q: 'De dia para ano', r: 1, e: 'Perdeu detalhe.' }, { q: 'Trocar linhas por colunas', r: 2, e: 'Girou os eixos.' }] }
-  ],
+  jogos: [{ id: 'wb-j1' }, { id: 'wb-j2' }, { id: 'wb-j3' }, { id: 'wb-j4' }, { id: 'wb-j5' }],
   fonte: {},
   lei: [],
   subs: [['sis', 'BI e tipos de sistema'], ['dw', 'Data Warehouse e Data Mart'], ['etl', 'ETL, ELT e Data Lake'], ['fat', 'Fatos, dimensões e esquemas'], ['ola', 'Operações OLAP']],

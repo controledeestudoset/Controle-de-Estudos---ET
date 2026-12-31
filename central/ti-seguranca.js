@@ -30,17 +30,15 @@ centralAdd({
   ],
   bizus: ['CID: Confidencialidade, Integridade e Disponibilidade.', 'Vírus pega carona; worm vai sozinho.', 'Firewall é porteiro; antivírus é médico.', 'Sigilo: PÚBLICA de quem recebe. Assinatura: PRIVADA de quem envia.', 'Diferencial: só o último. Incremental: todos.'],
   jogos: [
-    { id: 'si-j1', tipo: 'liga', t: 'Qual princípio foi atingido?', op: ['Confidencialidade', 'Integridade', 'Disponibilidade'], itens: [
-      { q: 'O site saiu do ar', r: 2, e: 'Não está acessível.' }, { q: 'Um estranho leu o relatório sigiloso', r: 0, e: 'Acesso não autorizado.' }, { q: 'Alguém trocou os valores da planilha', r: 1, e: 'Alteração indevida.' }] },
-    { id: 'si-j2', tipo: 'liga', t: 'Qual malware?', op: ['Vírus', 'Worm', 'Ransomware'], itens: [
-      { q: 'Bloqueia os arquivos e pede pagamento', r: 2, e: 'Resgate.' }, { q: 'Espalha-se sozinho pela rede', r: 1, e: 'Não precisa de hospedeiro.' }, { q: 'Insere cópias em outros arquivos', r: 0, e: 'Precisa de hospedeiro.' }] },
-    { id: 'si-j3', tipo: 'liga', t: 'O que é?', op: ['Phishing', 'Firewall', 'Antivírus'], itens: [
-      { q: 'Filtra o tráfego da rede', r: 1, e: 'Controla o que entra e sai.' }, { q: 'E-mail falso do banco pedindo senha', r: 0, e: 'Tenta obter dados.' }, { q: 'Detecta e remove malware', r: 2, e: 'Precisa estar atualizado.' }] },
-    { id: 'si-j4', tipo: 'separa', t: 'Ana envia mensagem a Beto. Qual chave?', op: ['De Ana', 'De Beto'], itens: [
-      { q: 'Chave pública para cifrar com sigilo', r: 1, e: 'A pública do destinatário.' }, { q: 'Chave privada para assinar', r: 0, e: 'A privada do remetente.' }, { q: 'Chave pública para conferir a assinatura', r: 0, e: 'A pública de quem assinou.' }, { q: 'Chave privada para abrir a mensagem sigilosa', r: 1, e: 'A privada do destinatário.' }] },
-    { id: 'si-j5', tipo: 'liga', t: 'Qual backup?', op: ['Completo', 'Incremental', 'Diferencial'], itens: [
-      { q: 'Copia tudo', r: 0, e: 'Restaura sozinho.' }, { q: 'Copia o que mudou desde o último completo', r: 2, e: 'Cresce até o próximo completo.' }, { q: 'Para restaurar, exige todos os da sequência', r: 1, e: 'Cada um guarda só um pedaço.' }] }
-  ],
+    { id: 'si-j1', itens: [
+      { q: 'Um ataque que tira do ar o portal de um órgão, sem acesso aos dados, compromete principalmente a integridade.', gab: 'E', x: ['integridade', 'disponibilidade'], com: 'Nada foi alterado nem lido: o serviço só <b>deixou de responder</b>.' },
+      { q: 'A assinatura digital, por si só, garante a autenticidade, a integridade e a confidencialidade do documento assinado.', gab: 'E', x: ['a confidencialidade', 'o não repúdio'], com: 'O documento assinado continua <b>legível</b> por qualquer pessoa.' }] },
+    { id: 'si-j2', itens: [
+      { q: 'O vírus se propaga sozinho pela rede, explorando vulnerabilidades, sem depender da execução de arquivo hospedeiro.', gab: 'E', x: ['vírus', 'worm'], com: 'O <b>vírus</b> precisa que alguém execute o arquivo infectado.' },
+      { q: 'O rootkit é o código malicioso que cifra os arquivos e pede resgate.', gab: 'E', x: ['cifra os arquivos e pede resgate', 'esconde a presença do invasor no computador'], com: 'Quem pede resgate é o <b>ransomware</b>.' }] },
+    { id: 'si-j3' },
+    { id: 'si-j4' },
+    { id: 'si-j5' }],
   fonte: {
     mp1: { r: 'MP 2.200-2/2001, art. 1º', u: MP, t: 'Fica instituída a Infra-Estrutura de Chaves Públicas Brasileira - ICP-Brasil, para garantir a <b>autenticidade, a integridade e a validade jurídica</b> de documentos em forma eletrônica […], bem como a realização de transações eletrônicas seguras.' },
     mp6: { r: 'MP 2.200-2/2001, arts. 5º e 6º, parágrafos únicos', u: MP, t: 'Art. 5º, parágrafo único. É <b>vedado à AC Raiz</b> emitir certificados para o <b>usuário final</b>.<br>Art. 6º, parágrafo único. O par de chaves criptográficas será gerado sempre pelo <b>próprio titular</b> e sua <b>chave privada</b> de assinatura será de seu <b>exclusivo controle, uso e conhecimento</b>.' },

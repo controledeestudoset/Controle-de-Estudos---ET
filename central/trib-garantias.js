@@ -32,18 +32,7 @@ centralAdd({
       av: ['Para <b>contratar</b> com o governo, a prova é só da Fazenda <b>interessada</b>. Não é de todos os tributos.', 'Uma lei pode <b>dispensar</b> a prova no contrato com o governo.', 'Na <b>partilha</b>, os tributos são os dos bens e rendas do <b>espólio</b>.'] }
   ],
   bizus: ['Só a lei salva o bem; hipoteca, não.', 'Inscreveu e vendeu tudo? Presume-se fraude.', 'Trabalhador na frente; tributo logo atrás.', 'Na falência, garantia real passa; multa vai para o fim.', 'Recuperação, partilha e contrato pedem certidão.'],
-  jogos: [
-    { id: 'jz-j1', tipo: 'liga', t: 'O bem responde pelo tributo?', op: ['Responde', 'Não responde'], itens: [
-      { q: 'Imóvel hipotecado a um banco', r: 0, e: 'O ônus real não protege.' }, { q: 'Bem absolutamente impenhorável por lei', r: 1, e: 'É a única exceção.' }] },
-    { id: 'jz-j2', tipo: 'liga', t: 'Presume-se fraude?', op: ['Sim', 'Não'], itens: [
-      { q: 'Vendeu o único bem depois da inscrição', r: 0, e: 'Nada sobrou para pagar.' }, { q: 'Vendeu um bem, mas guardou outros suficientes', r: 1, e: 'Há reserva para a dívida.' }] },
-    { id: 'jz-j3', tipo: 'liga', t: 'Fora da falência, vem antes ou depois do tributo?', op: ['Antes', 'Depois'], itens: [
-      { q: 'Salários', r: 0, e: 'É crédito trabalhista.' }, { q: 'Dívida com fornecedor', r: 1, e: 'O tributo prefere.' }] },
-    { id: 'jz-j4', tipo: 'liga', t: 'Na falência, onde fica?', op: ['Antes do tributo', 'Depois do tributo'], itens: [
-      { q: 'Garantia real, até o valor do bem', r: 0, e: 'Está em segundo na ordem.' }, { q: 'Multa tributária', r: 1, e: 'Só passa dos subordinados.' }] },
-    { id: 'jz-j5', tipo: 'liga', t: 'Exige prova de quitação?', op: ['Exige', 'Não exige'], itens: [
-      { q: 'Sentença de partilha', r: 0, e: 'É o artigo 192.' }, { q: 'Compra de roupas em uma loja', r: 1, e: 'Não está nos casos do CTN.' }] }
-  ],
+  jogos: [{ id: 'jz-j1' }, { id: 'jz-j2' }, { id: 'jz-j3' }, { id: 'jz-j4' }, { id: 'jz-j5' }],
   fonte: {
     g184: { r: 'CTN, arts. 183 e 184', u: C, t: 'Artigo 183. A enumeração das garantias atribuídas neste Capítulo ao crédito tributário <b>não exclui outras</b> que sejam expressamente previstas em <b>lei</b> […]. Artigo 184. […] responde pelo pagamento do crédito tributário a <b>totalidade dos bens e das rendas</b>, de qualquer origem ou natureza, do sujeito passivo, seu espólio ou sua massa falida, <b>inclusive os gravados por ônus real</b> ou cláusula de inalienabilidade ou impenhorabilidade, <b>seja qual for a data</b> da constituição do ônus ou da cláusula, excetuados unicamente os bens e rendas que a <b>lei declare absolutamente impenhoráveis</b>.' },
     g185: { r: 'CTN, art. 185', u: C, t: '<b>Presume-se fraudulenta</b> a alienação ou oneração de bens ou rendas, ou seu comêço, por sujeito passivo em débito para com a Fazenda Pública, por crédito tributário regularmente <b>inscrito como dívida ativa</b>. Parágrafo único. O disposto neste artigo não se aplica na hipótese de terem sido <b>reservados</b>, pelo devedor, bens ou rendas <b>suficientes ao total pagamento</b> da dívida inscrita.' },
@@ -113,7 +102,7 @@ centralAdd({
     { id: 'jz-fcc06', b: 'FCC', tipo: 'ME', s: 'qui', d: 2, k: 'jz-c15', l: ['g191'], pg: 'cccc-', q: 'Salvo autorização expressa em lei, quem contrata com a administração pública deve provar a quitação dos tributos devidos',
       alt: ['a Estados estrangeiros.', 'a todos os Municípios do país.', 'por seus empregados.', 'por seus concorrentes.', 'à Fazenda Pública interessada, relativos à atividade contratada.'], gab: 4, com: 'Só conta o que se liga à <b>atividade</b> contratada.', ex: ['O CTN não exige isso.', 'A prova é para a Fazenda interessada.', 'A prova é do contratante.', 'A prova é do contratante.', ''] },
     { id: 'jz-fcc07', b: 'FCC', tipo: 'ME', s: 'qui', d: 2, k: 'jz-c13', l: ['g191'], pg: 'cc-cc', q: 'A concessão da recuperação judicial depende da apresentação de prova',
-      alt: ['de aumento do lucro.', 'de venda de todos os bens.', 'de quitação de todos os tributos.', 'de demissão dos empregados.', 'de filiação a sindicato.'], gab: 2, com: 'A dívida <b>suspensa</b> não impede a concessão.', ex: ['O CTN não exige isso.', 'O CTN não exige isso.', '', 'O CTN não exige isso.', 'O CTN não exige isso.'] },
+      alt: ['de regularidade trabalhista.', 'de inexistência de protestos.', 'de quitação de todos os tributos.', 'de pagamento dos credores sem garantia.', 'de garantia real oferecida à Fazenda.'], gab: 2, com: 'A dívida <b>suspensa</b> não impede a concessão.', ex: ['A exigência do CTN é sobre tributos.', 'O CTN não trata dos protestos.', '', 'Esses credores são pagos na forma do plano.', 'O CTN pede quitação, e não garantia.'] },
     { id: 'jz-fcc08', b: 'FCC', tipo: 'ME', s: 'ben', d: 1, k: 'jz-c2', l: ['g184'], pg: '-cccc', q: 'Respondem pelo crédito tributário, inclusive, os bens do devedor',
       alt: ['gravados por ônus real.', 'que pertencem ao vizinho.', 'vendidos antes de qualquer dívida.', 'que a lei torna absolutamente impenhoráveis.', 'alugados de terceiros.'], gab: 0, com: 'O credor da <b>hipoteca</b> não afasta o Fisco.', ex: ['', 'Só respondem os bens do devedor.', 'Eles já não são do devedor.', 'Eles são a exceção.', 'Eles não são do devedor.'] },
     { id: 'jz-ce10', b: 'Cebraspe', tipo: 'CE', s: 'ben', d: 2, k: 'jz-c1', l: ['g184'], q: 'Os bens que a lei declara absolutamente impenhoráveis não respondem pelo crédito tributário.', gab: 'C', com: 'É a <b>única</b> exceção do artigo 184.' },

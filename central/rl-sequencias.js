@@ -28,18 +28,7 @@ centralAdd({
       av: ['Na soma, o expoente é <b>n</b>. No termo geral, é n − 1.', 'A soma infinita só existe com razão <b>entre −1 e 1</b>.', 'Infinitos termos podem ter soma <b>finita</b>.'] }
   ],
   bizus: ['Primeiro, olhe as diferenças.', 'Do primeiro ao décimo, nove passos.', 'Primeiro mais último, vezes metade.', 'PA soma; PG multiplica.', 'Soma infinita só com razão pequena.'],
-  jogos: [
-    { id: 'xu-j1', tipo: 'liga', t: 'Qual é o próximo?', op: ['16', '21'], itens: [
-      { q: '1, 2, 4, 7, 11, …', r: 0, e: 'Soma 1, 2, 3, 4 e 5.' }, { q: '3, 5, 8, 13, …', r: 1, e: 'Soma os dois anteriores: 8 + 13.' }] },
-    { id: 'xu-j2', tipo: 'liga', t: 'PA que começa em 10, com razão 5', op: ['30', '55'], itens: [
-      { q: '5º termo', r: 0, e: '10 + 4 × 5.' }, { q: '10º termo', r: 1, e: '10 + 9 × 5.' }] },
-    { id: 'xu-j3', tipo: 'liga', t: 'Quanto dá a soma?', op: ['25', '55'], itens: [
-      { q: '1 + 2 + 3 + … + 10', r: 1, e: '11 × 10 ÷ 2.' }, { q: '1 + 3 + 5 + 7 + 9', r: 0, e: 'São 5 ímpares: 5².' }] },
-    { id: 'xu-j4', tipo: 'liga', t: 'PA ou PG?', op: ['PA', 'PG'], itens: [
-      { q: '4, 12, 36, 108', r: 1, e: 'Multiplica por 3.' }, { q: '20, 17, 14, 11', r: 0, e: 'Soma −3.' }] },
-    { id: 'xu-j5', tipo: 'liga', t: 'Dá para somar infinitos termos?', op: ['Dá', 'Não dá'], itens: [
-      { q: 'PG 9, 3, 1, …', r: 0, e: 'A razão é 1/3.' }, { q: 'PG 1, 2, 4, …', r: 1, e: 'A razão é 2, e a soma cresce sem parar.' }] }
-  ],
+  jogos: [{ id: 'xu-j1' }, { id: 'xu-j2' }, { id: 'xu-j3' }, { id: 'xu-j4' }, { id: 'xu-j5' }],
   fonte: {},
   lei: [],
   subs: [['pad', 'Padrões'], ['pat', 'PA: termo geral'], ['pas', 'Soma da PA'], ['pgt', 'PG: termo geral'], ['pgs', 'Soma da PG']],

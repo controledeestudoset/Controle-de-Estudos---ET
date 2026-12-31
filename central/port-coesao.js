@@ -27,18 +27,7 @@ centralAdd({
       av: ['“Vi <b>só</b> Ana” e “<b>Só</b> eu vi Ana”: as duas certas, sentidos <b>diferentes</b>.', 'Leia se a questão pede <b>correção</b>, <b>sentido</b> ou os dois.', 'Voz ativa para passiva, em regra, <b>mantém</b> o sentido.'] }
   ],
   bizus: ['Esse retoma; este anuncia.', 'Primeiro o gato, depois o animal.', 'Embora pede subjuntivo.', 'Coesão liga; coerência faz sentido.', 'Reescrita: veja a gramática e o sentido.'],
-  jogos: [
-    { id: 'ym-j1', tipo: 'liga', t: 'Aponta para trás, para a frente ou para fora?', op: ['Trás', 'Frente', 'Fora do texto'], itens: [
-      { q: 'Só peço isto: respeito.', r: 1, e: '“Isto” anuncia “respeito”.' }, { q: 'Li o livro e o devolvi.', r: 0, e: '“O” retoma “livro”.' }, { q: 'Estou aqui desde ontem.', r: 2, e: 'Depende de onde e quando se fala.' }] },
-    { id: 'ym-j2', tipo: 'liga', t: 'Qual recurso evita a repetição?', op: ['Hiperônimo', 'Elipse', 'Nome da ação'], itens: [
-      { q: 'Venderam a casa. A venda foi rápida.', r: 2, e: '“Vender” virou “venda”.' }, { q: 'Plantei uma rosa. A flor morreu.', r: 0, e: '“Flor” é mais amplo que “rosa”.' }, { q: 'Bia chegou. Trouxe pão.', r: 1, e: '“Bia” foi omitida.' }] },
-    { id: 'ym-j3', tipo: 'liga', t: 'Qual relação?', op: ['Causa', 'Condição', 'Concessão'], itens: [
-      { q: 'Ainda que chova, irei.', r: 2, e: 'A chuva não impede.' }, { q: 'Já que chove, fico.', r: 0, e: 'A chuva é o motivo.' }, { q: 'Caso chova, fico.', r: 1, e: 'Depende de chover.' }] },
-    { id: 'ym-j4', tipo: 'liga', t: 'O que falhou?', op: ['Coesão', 'Coerência'], itens: [
-      { q: 'O aluno faltou todos os dias e nunca perdeu aula.', r: 1, e: 'As ideias se contradizem.' }, { q: 'Vi o filme cujo gostei.', r: 0, e: 'O pronome foi mal usado.' }] },
-    { id: 'ym-j5', tipo: 'liga', t: 'O sentido muda?', op: ['Muda', 'Não muda'], itens: [
-      { q: 'Porém → contudo', r: 1, e: 'Os dois indicam oposição.' }, { q: 'Porque → embora', r: 0, e: 'Causa virou concessão.' }] }
-  ],
+  jogos: [{ id: 'ym-j1' }, { id: 'ym-j2' }, { id: 'ym-j3' }, { id: 'ym-j4' }, { id: 'ym-j5' }],
   fonte: {},
   lei: [],
   subs: [['ref', 'Retomar e anunciar'], ['sub', 'Outras formas de não repetir'], ['con', 'Conectores'], ['coe', 'Coesão e coerência'], ['ree', 'Reescrita']],

@@ -31,17 +31,13 @@ centralAdd({
   ],
   bizus: ['Switch: mesma rede. Roteador: redes diferentes.', 'DNS é a agenda: nome vira número.', 'SMTP: S de sai. É ele que envia.', 'INTRAnet é INTERNA.', 'I-P-S: do mais cru (IaaS) ao pronto (SaaS).'],
   jogos: [
-    { id: 'rd-j1', tipo: 'liga', t: 'Que equipamento faz isso?', op: ['Hub', 'Switch', 'Roteador'], itens: [
-      { q: 'Liga redes diferentes', r: 2, e: 'Usa o endereço IP.' }, { q: 'Repete para todos', r: 0, e: 'Não escolhe o destino.' }, { q: 'Envia só ao destino, na mesma rede', r: 1, e: 'Usa o endereço MAC.' }] },
-    { id: 'rd-j2', tipo: 'liga', t: 'Que serviço faz isso?', op: ['DNS', 'DHCP', 'NAT'], itens: [
-      { q: 'Nome do site vira IP', r: 0, e: 'É a agenda da internet.' }, { q: 'Dá um IP ao aparelho que entrou', r: 1, e: 'Configura sozinho.' }, { q: 'Troca IP privado por público', r: 2, e: 'Permite que a rede interna saia para a internet.' }] },
-    { id: 'rd-j3', tipo: 'liga', t: 'Qual protocolo de e-mail?', op: ['SMTP', 'POP3', 'IMAP'], itens: [
-      { q: 'Envia a mensagem', r: 0, e: 'É o de saída.' }, { q: 'Sincroniza em vários aparelhos', r: 2, e: 'A mensagem fica no servidor.' }, { q: 'Em regra, baixa para um aparelho', r: 1, e: 'Costuma tirar do servidor.' }] },
-    { id: 'rd-j4', tipo: 'separa', t: 'Internet, intranet ou extranet?', op: ['Internet', 'Intranet', 'Extranet'], itens: [
-      { q: 'Portal só para servidores do órgão', r: 1, e: 'É interno.' }, { q: 'Área para fornecedores autorizados', r: 2, e: 'Abre parte da rede a parceiros.' }, { q: 'Rede mundial pública', r: 0, e: 'Aberta a todos.' }] },
-    { id: 'rd-j5', tipo: 'liga', t: 'Que serviço de nuvem?', op: ['IaaS', 'PaaS', 'SaaS'], itens: [
-      { q: 'Alugar uma máquina virtual', r: 0, e: 'É infraestrutura.' }, { q: 'Usar e-mail pronto na web', r: 2, e: 'É software pronto.' }, { q: 'Publicar o próprio aplicativo sem cuidar do servidor', r: 1, e: 'É plataforma.' }] }
-  ],
+    { id: 'rd-j1', itens: [
+      { q: 'Dentro da mesma rede local, o roteador encaminha os quadros com base no endereço MAC do destino.', gab: 'E', x: ['roteador', 'switch'], com: 'O <b>roteador</b> liga redes diferentes, pelo endereço IP.' },
+      { q: 'Em uma rede com topologia estrela, o rompimento do cabo de uma estação interrompe toda a rede.', gab: 'E', x: ['interrompe toda a rede', 'isola apenas essa estação'], com: 'A rede inteira só para se falhar o <b>equipamento central</b>.' }] },
+    { id: 'rd-j2' },
+    { id: 'rd-j3' },
+    { id: 'rd-j4' },
+    { id: 'rd-j5' }],
   lei: [],
   subs: [['rede', 'Redes e equipamentos'], ['end', 'Endereços'], ['prot', 'Protocolos'], ['net', 'Internet e navegação'], ['nuv', 'Nuvem']],
   tec: [],

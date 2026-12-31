@@ -35,18 +35,7 @@ centralAdd({
       av: ['A banca troca os nomes: na <b>bitributação</b> são <b>dois</b> entes.', 'Bitributação é, em regra, <b>proibida</b>. O imposto de <b>guerra</b> é uma exceção.', 'O conflito se resolve por lei <b>complementar</b>, e não por decreto.'] }
   ],
   bizus: ['A Constituição reparte; a lei cria.', 'Criar não se passa; cobrar, sim.', 'Doou, Estado; vendeu, Município.', 'Residual é novo; guerra pode repetir.', 'Bi: dois entes. Bis: de novo, o mesmo.'],
-  jogos: [
-    { id: 'jo-j1', tipo: 'liga', t: 'Quem faz?', op: ['Constituição', 'Lei do ente'], itens: [
-      { q: 'Diz quem pode criar cada imposto', r: 0, e: 'Ela reparte o poder.' }, { q: 'Cria o imposto', r: 1, e: 'É a lei que institui.' }] },
-    { id: 'jo-j2', tipo: 'liga', t: 'Pode ser passado a outro ente?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Fiscalizar o tributo', r: 0, e: 'É função delegável.' }, { q: 'Criar o tributo', r: 1, e: 'A competência é indelegável.' }] },
-    { id: 'jo-j3', tipo: 'liga', t: 'De quem é o imposto?', op: ['União', 'Estados', 'Municípios'], itens: [
-      { q: 'Venda de um apartamento', r: 2, e: 'É o ITBI.' }, { q: 'Doação de um apartamento', r: 1, e: 'É o ITCMD.' }, { q: 'Propriedade de uma fazenda em área rural', r: 0, e: 'É o ITR.' }] },
-    { id: 'jo-j4', tipo: 'liga', t: 'Residual ou de guerra?', op: ['Residual', 'De guerra'], itens: [
-      { q: 'Precisa de lei complementar', r: 0, e: 'Está no artigo 154, I.' }, { q: 'Pode usar fato de imposto estadual', r: 1, e: 'Está no artigo 154, II.' }] },
-    { id: 'jo-j5', tipo: 'liga', t: 'Qual é o nome?', op: ['Bitributação', 'Bis in idem'], itens: [
-      { q: 'Dois Estados cobram pelo mesmo fato', r: 0, e: 'São entes diferentes.' }, { q: 'A União cobra duas vezes pelo mesmo fato', r: 1, e: 'É o mesmo ente.' }] }
-  ],
+  jogos: [{ id: 'jo-j1' }, { id: 'jo-j2' }, { id: 'jo-j3' }, { id: 'jo-j4' }, { id: 'jo-j5' }],
   fonte: {
     o6: { r: 'CTN, art. 6º', u: C, t: 'A atribuição constitucional de competência tributária compreende a <b>competência legislativa plena</b>, ressalvadas as limitações contidas na Constituição Federal […]. Parágrafo único. Os tributos cuja <b>receita seja distribuída</b>, no todo ou em parte, a outras pessoas jurídicas de direito público pertencerá à competência legislativa <b>daquela a que tenham sido atribuídos</b>.' },
     o7: { r: 'CTN, art. 7º', u: C, t: 'A competência tributária é <b>indelegável</b>, salvo atribuição das funções de <b>arrecadar ou fiscalizar</b> tributos, ou de <b>executar</b> leis, serviços, atos ou decisões administrativas em matéria tributária, conferida por uma pessoa jurídica de direito <b>público</b> a outra […]. § 1º A atribuição compreende as <b>garantias e os privilégios processuais</b> […]. § 2º A atribuição pode ser <b>revogada, a qualquer tempo, por ato unilateral</b> […]. § 3º <b>Não constitui delegação</b> de competência o cometimento, a pessoas de direito <b>privado</b>, do encargo ou da função de arrecadar tributos.' },

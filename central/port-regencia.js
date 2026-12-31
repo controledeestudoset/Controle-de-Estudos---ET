@@ -25,18 +25,21 @@ centralAdd({
   ],
   bizus: ['Trocou por masculino e deu AO? Crase.', 'Hora certa, crase certa.', 'Antes de verbo e de “ele”, crase nem pensar.', 'Facultativa em três: minha, Maria e até.', 'Quem prefere, prefere isto A aquilo.'],
   jogos: [
-    { id: 'cs-j1', tipo: 'separa', t: 'Há crase?', op: ['à', 'a'], itens: [
-      { q: 'Vou __ Bahia', r: 0, e: 'Volto da Bahia.' }, { q: 'Vou __ Brasília', r: 1, e: 'Volto de Brasília.' }, { q: 'Refiro-me __ lei', r: 0, e: 'Refiro-me ao decreto.' }, { q: 'Li __ lei', r: 1, e: 'Li o decreto.' }] },
-    { id: 'cs-j2', tipo: 'separa', t: 'Qual forma completa?', op: ['às', 'à'], itens: [
-      { q: 'A prova começa __ oito horas', r: 0, e: 'Hora determinada, no plural.' }, { q: 'Estuda __ noite', r: 1, e: 'Locução feminina.' }, { q: 'Saiu __ pressas', r: 0, e: 'Locução feminina, no plural.' }] },
-    { id: 'cs-j3', tipo: 'separa', t: 'O acento está certo?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Começou à estudar', r: 1, e: 'Não há crase antes de verbo.' }, { q: 'Entreguei à senhora', r: 0, e: '“Senhora” aceita artigo.' }, { q: 'Pagou à prazo', r: 1, e: '“Prazo” é masculino.' }, { q: 'Ficaram cara à cara', r: 1, e: 'Palavras repetidas não levam crase.' }] },
-    { id: 'cs-j4', tipo: 'separa', t: 'Obrigatória ou facultativa?', op: ['Obrigatória', 'Facultativa'], itens: [
-      { q: 'Fui até à porta', r: 1, e: 'Depois de “até”.' }, { q: 'Pedi à minha irmã', r: 1, e: 'Possessivo feminino singular.' }, { q: 'Obedeceu à ordem', r: 0, e: 'Obedeceu ao comando.' }] },
-    { id: 'cs-j5', tipo: 'separa', t: 'A regência está de acordo com a norma-padrão?', op: ['Sim', 'Não'], itens: [
-      { q: 'Prefiro café do que chá', r: 1, e: 'Prefiro café a chá.' }, { q: 'O atraso implica multa', r: 0, e: 'Implicar, no sentido de acarretar, sem “em”.' }, { q: 'Assistimos ao filme', r: 0, e: 'Ver: assistir a.' }, { q: 'O cargo que aspiro', r: 1, e: 'O cargo a que aspiro.' }] }
-  ],
+    { id: 'cs-j1', itens: [
+      { q: 'Em “O auditor visitou a Bahia e, depois, foi a Brasília”, falta acento grave em “a Brasília”.', gab: 'E', x: ['falta acento grave em “a Brasília”', 'não cabe acento grave em nenhum dos dois “a”'], com: '“Visitar” não pede preposição, e Brasília não aceita artigo: volto <b>de</b> Brasília.' },
+      { q: 'Em “A equipe concluiu a auditoria”, não há crase, embora o “a” anteceda palavra feminina.', gab: 'C', com: 'Falta a <b>preposição</b>: no masculino, seria “concluiu o relatório”.' }] },
+    { id: 'cs-j2', itens: [
+      { q: 'Em “móveis à Luís XV”, o acento grave é incorreto, por anteceder nome masculino.', gab: 'E', x: ['incorreto, por anteceder nome masculino', 'correto, por estar subentendida a expressão “à moda de”'], com: 'A palavra feminina <b>moda</b> está oculta.' },
+      { q: 'Em “O parecer refere-se àquele processo”, o acento grave é incorreto, pois “processo” é palavra masculina.', gab: 'E', x: ['incorreto, pois “processo” é palavra masculina', 'correto, pois a preposição se funde com o “a” de “aquele”'], com: 'Troque: refere-se <b>a este</b> processo. A preposição aparece.' }] },
+    { id: 'cs-j3', itens: [
+      { q: 'Em “O servidor dirigiu-se a pessoas estranhas ao órgão”, o acento grave no “a” antes de “pessoas” é obrigatório.', gab: 'E', x: ['obrigatório', 'proibido'], com: 'O “a” no <b>singular</b> antes de plural é só preposição.' },
+      { q: 'Em “Encaminho o relatório a Vossa Senhoria”, não se emprega o acento grave.', gab: 'C', com: 'Pronomes de tratamento, em regra, <b>não aceitam artigo</b>.' }] },
+    { id: 'cs-j4', itens: [
+      { q: 'Em “Entregou o documento às suas colegas”, o acento grave é facultativo, por anteceder pronome possessivo.', gab: 'E', x: ['facultativo, por anteceder pronome possessivo', 'obrigatório, pois o plural “às” revela o artigo'], com: 'Seria facultativo no <b>singular</b>: “a/à sua colega”.' },
+      { q: 'Em “O fiscal foi até a divisa do estado”, o emprego do acento grave em “a divisa” é facultativo.', gab: 'C', com: 'Depois de <b>até</b>, as duas formas estão certas.' }] },
+    { id: 'cs-j5' }],
   lei: [],
+  blk: [['cs-c1'], ['cs-c4', 'cs-c9'], ['cs-c2'], ['cs-c3'], ['cs-c5', 'cs-c6', 'cs-c7', 'cs-c8']],
   subs: [['ob', 'Crase obrigatória e proibida'], ['fac', 'Crase facultativa'], ['reg', 'Regência verbal']],
   tec: [],
   cards: [

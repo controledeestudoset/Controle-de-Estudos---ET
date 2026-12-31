@@ -155,17 +155,17 @@ function pageCentral() {
 /* ----- níveis: mudam a ordem das questões e a forma do resumo, sem esconder conteúdo. Guardados por matéria em S.central['niv-<id>'].j.nivel ----- */
 /* ícone, nome, para quem é, o que muda no resumo, o que muda nas questões */
 const CE_NIVEIS = [null,
-  ['🌱', 'Iniciante', 'Para quem está vendo o assunto pela primeira vez.', 'Cada bloco começa com uma explicação em palavras simples.', 'As fáceis vêm primeiro.'],
-  ['📘', 'Intermediário', 'Para quem já estudou o assunto e quer fixar.', 'Vai direto ao resumo, sem a explicação inicial.', 'As médias vêm primeiro.'],
-  ['🎯', 'Experiente', 'Para quem já domina a base e está treinando para a prova.', 'O resumo vem com a lei seca aberta.', 'As difíceis vêm primeiro.']];
-function ceNivelTxt(v, db) { return `<b>${CE_NIVEIS[v][2]}</b><ul><li><b>Resumo:</b> ${v === 3 && db && db.novo ? 'Cada bloco traz também o que mais derruba na prova, com a lei seca aberta.' : CE_NIVEIS[v][3]}</li><li><b>Questões:</b> ${CE_NIVEIS[v][4]}</li></ul>`; }
+  ['🌱', 'Iniciante', 'Para quem está vendo o assunto pela primeira vez.', 'cada bloco começa com uma explicação em palavras simples.', 'as fáceis vêm primeiro.'],
+  ['📘', 'Intermediário', 'Para quem já estudou o assunto e quer fixar.', 'vai direto ao ponto e mostra o que mais derruba na prova.', 'as médias vêm primeiro.'],
+  ['🎯', 'Experiente', 'Para quem já domina a base e está treinando para a prova.', 'traz o que mais derruba na prova e a lei seca aberta.', 'as difíceis vêm primeiro.']];
+function ceNivelTxt(v) { return `<b>${CE_NIVEIS[v][2]}</b> Resumo: ${CE_NIVEIS[v][3]} Fixar agora e questões: ${CE_NIVEIS[v][4]}`; }
 const CE_DIF = ['', 'Fácil', 'Média', 'Difícil'];
 /* resultado do nivelamento por assunto (r): 0 errou médio e fácil · 1 só acertou o fácil · 2 acertou o médio · 3 acertou médio e difícil */
 const CE_RES = [['Estudar do começo', 'bad'], ['Reforçar', 'warn'], ['Vai bem', 'hi'], ['Ponto forte', 'ok']];
 function ceMat(id) { return CENTRAL_INDICE.find(m => m.id === id) || null; }
 function ceMatDe(top) { return CENTRAL_INDICE.find(m => m.topicos.some(t => t.id === top)) || null; }
 function ceNivel(m) { return (ceVer('niv-' + m).j.nivel || {}).v || 2; }
-function ceSetNivel(m, v) { const a = ceVer('niv-' + m).j.nivel; if (a && a.v === +v) return; ceProg('niv-' + m).j.nivel = { v: +v, t: Date.now() }; save(); simRenderKeepScroll(); }
+function ceSetNivel(m, v) { const a = ceVer('niv-' + m).j.nivel; if (a && a.v === +v) return; ceProg('niv-' + m).j.nivel = { v: +v, t: Date.now() }; save(); if (CE.jg) ceJogar(CE.jg.i); else simRenderKeepScroll(); }
 /* ----- subir de nível: vale o desempenho nas últimas CE_SOBE.n questões do nível, em pelo menos CE_SOBE.a assuntos, contando só o que foi respondido depois de entrar no nível.
    Questão mais difícil que o nível: acertar conta, errar não atrapalha. Nunca desce sozinho e só sobe com o toque da pessoa. ----- */
 const CE_SOBE = { n: 20, min: 16, a: 3 };
@@ -271,43 +271,90 @@ function ceNivLancar() {
   S.diario.push({ materia, aula: '', assunto: 'Nivelamento', forma: 'Avulso', pi: '', pf: '', vi: '', vf: '', vmin: '', data: todayISO(), min, q: f.q, a: f.ok, obs: 'Central de Estudos · nivelamento', taskId: null, fim: false, ts: Date.now(), id: uid() });
   syncStatus(); CE.nvFim = null; save(); simRenderKeepScroll(); toast('✅ Nivelamento lançado no Diário.');
 }
-/* ----- "Fixar agora": uma pergunta por vez, um toque só. O texto do bloco fica escondido para a pessoa lembrar em vez de só ler.
-   Acertou: segue sozinho. Errou: mostra o porquê e a pergunta volta no fim da fila. O placar conta só a primeira tentativa. ----- */
-const CE_SEGUE_MS = 1500;
-function ceJFrase(q) { const m = q.match(/^(.*?)\[(.+?)\]([^\s]*)(.*)$/), sp = s => s.trim().split(/\s+/).filter(Boolean); const a = sp(m[1]), f = sp(m[4]); return { w: a.concat(m[2] + m[3], f), k: a.length, alvo: m[2], pt: m[3] }; } /* pt: pontuação colada, para não denunciar a palavra */
-function ceJCerta(g, it) { return g.tipo === 'caca' ? ceJFrase(it.q).k : it.r; }
+/* ----- "Fixar agora": afirmações de prova para julgar Certo ou Errado. O texto do bloco fica escondido para a pessoa lembrar em vez de só ler.
+   Saem do banco de questões do assunto: o item de Certo/Errado entra como está; na múltipla escolha, o enunciado + uma alternativa vira a afirmação.
+   O nível escolhe quais entram: Iniciante começa pelas mais diretas, Experiente pelas mais difíceis. "Mais perguntas" segue para as próximas.
+   Não entra no desempenho: aqui é treino de memória. Guarda só o placar do bloco e a rodada de cada nível (rd). ----- */
+const CE_FX_N = 4;
+/* questões do bloco i: db.blk[i] = flashcards do bloco; sem blk, cada bloco do resumo é o subtópico da mesma posição.
+   Entram também os itens difíceis escritos só para o Fixar agora: jogos[i].itens = [{ q, gab, x, com }], que não aparecem na aba Questões */
+function ceFxBloco(db, i) {
+  const b = db.blk && db.blk[i], s = !db.blk && db.subs && db.subs.length === db.resumo.length && db.subs[i][0], g = (db.jogos || [])[i];
+  const l = b && b.length ? db.questoes.filter(q => b.includes(q.k)) : s ? db.questoes.filter(q => q.s === s) : [], pr = ((g && g.itens) || []).map((q, n) => Object.assign({ id: g.id + n, tipo: 'CE', d: 3, k: g.id + n }, q));
+  return l.length + pr.length ? l.concat(pr) : db.questoes;
+}
+/* da mais fácil para a mais difícil; na mesma dificuldade, pesam o estilo (FCC cobra a regra; FGV, o caso) e o tamanho.
+   Iniciante começa numa ponta, Experiente na outra e Intermediário no meio: assim, trocar o nível troca as perguntas */
+function ceFxPeso(q) { return (q.d || 2) * 10 + (q.b === 'FGV' ? .6 : q.tipo === 'CE' ? .3 : 0) + Math.min(q.q.length, 400) / 1000; }
+function ceFxOrdem(l, nv) {
+  const o = l.slice().sort((a, b) => ceFxPeso(a) - ceFxPeso(b)), m = (o.length - 1) / 2; if (nv === 1) return o; if (nv === 3) return o.reverse();
+  return o.map((q, k) => [q, Math.abs(k - m)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+}
+/* palavras do assunto (enunciados, gabaritos, comentários e resumo), pelo começo de cada uma: alternativa com palavra de fora do assunto não engana ninguém */
+function ceFxPal(s) { return (String(s).replace(/<[^>]+>/g, ' ').toLowerCase().match(/[a-zà-ú]{4,}/g) || []).map(w => w.slice(0, 6)); }
+function ceFxVoc(db) { return db.voc || (db.voc = new Set(ceFxPal(db.questoes.map(q => q.q + ' ' + (q.alt ? q.alt[q.gab] : '') + ' ' + q.com).join(' ') + ' ' + JSON.stringify(db.resumo)))); }
+/* quanto a alternativa v entrega que está errada: 0 = engana de verdade */
+function ceFxNota(q, v, voc) {
+  const boba = /concord|quis|quer\b|inteir|qualquer|sozinh|sem limite|nunca|jamais|nenhum|sorte|vontade|pedir\b|gost/i, vaga = /não (prev|exig|import|usa|decide|existe|participa)|exigid[oa]\.$/i, p = ceFxPal(q.alt[v]);
+  return (vaga.test(q.ex[v]) ? 2 : 0) + (boba.test(q.alt[v]) && !boba.test(q.alt[q.gab]) ? 2 : 0) + ((q.pg || '')[v] === 'r' ? 1 : 0) + (p.length ? 4 * p.filter(w => !voc.has(w)).length / p.length : 0);
+}
+/* alternativa errada que engana de verdade: termo trocado, regra invertida ou alcance errado, e não a que inventa algo sem relação */
+function ceFxErrada(q, voc) {
+  const l = q.alt.map((_, v) => v).filter(v => v !== q.gab), m = Math.min(...l.map(v => ceFxNota(q, v, voc)));
+  return ceEmbaralha(l.filter(v => ceFxNota(q, v, voc) <= m + .3))[0];
+}
+/* pode virar uma afirmação certa: a múltipla escolha, com o gabarito, e o item errado, já com a correção (menos quando o comentário fala do erro) */
+function ceFxVira(q) { return q.tipo !== 'CE' || (q.gab === 'E' && !!q.x && !/\berr[oa]|faltou|engana|pegadinha|trocad|\bOs \d|\bO 1\/3|costuma/i.test(q.com)); }
+function ceFxItem(q, certo, voc) { return q.tipo === 'CE' ? { q, v: null, r: certo || q.gab === 'C', vira: certo && q.gab === 'E' } : { q, v: certo ? q.gab : ceFxErrada(q, voc), r: certo }; }
+function ceFxTxt(it, foi) {
+  const q = it.q; if (it.v === null) return it.vira ? q.q.replace(q.x[0], () => q.x[1]) : ceEnun(q, foi);
+  const lim = v => q.alt[v].replace(/[.;]\s*$/, ''), dois = /:\s*$/.test(q.q), a = lim(it.v), fim = /[?!…]$/.test(a) ? '' : '.';
+  return `${q.q} ${foi && !it.r ? `<s>${a}</s> <b class="ce-cor">${lim(q.gab)}</b>` : dois ? `<b>${a}</b>` : a}${fim}`;
+}
+function ceFxPorque(it) {
+  const c = it.vira ? it.q.com.replace(/^<b>O correto seria:<\/b>\s*(<b>)?(.)/, (_, b, l) => (b || '') + l.toUpperCase()) : it.q.com; return it.v !== null && !it.r ? `<span class="ce-mt nao">${it.q.ex[it.v]}</span><span class="ce-mt sim">${c}</span>` : c;
+}
+/* evita dois seguidos do mesmo ponto quando há outro logo adiante, sem sair muito da ordem de dificuldade */
+function ceFxVaria(l) {
+  const r = l.slice(), e = []; while (r.length) { const u = e.slice(-3), k = r.slice(0, 3).findIndex(q => !u.some(x => x.k === q.k)); e.push(r.splice(Math.max(0, k), 1)[0]); } return e;
+}
+/* n afirmações, uma por questão; metade certa e metade errada quando o banco permite */
+function ceFxMonta(l, n, db) {
+  const e = l.slice(0, n), voc = ceFxVoc(db);
+  /* vira afirmação certa primeiro quem não tem alternativa errada que engane */
+  const peso = q => (q.tipo === 'CE' ? .5 : Math.min(...q.alt.map((_, v) => v === q.gab ? 9 : ceFxNota(q, v, voc)))) + Math.random();
+  const certos = Math.round(e.length / 2 + (Math.random() - .5)) - e.filter(q => q.tipo === 'CE' && q.gab === 'C').length, sim = e.filter(ceFxVira).map(q => [q, peso(q)]).sort((a, b) => b[1] - a[1]).slice(0, Math.max(0, certos)).map(p => p[0]);
+  return e.map(q => ceFxItem(q, sim.includes(q), voc));
+}
 function ceJogar(i) {
-  const g = CENTRAL_DB[CE.top].jogos[i]; CE.jg = { i, ord: ceEmbaralha(g.itens.map((_, k) => k)), r: {}, v: null, ok: false, fim: false }; CE.jg.fila = CE.jg.ord.slice();
+  const db = CENTRAL_DB[CE.top], g = db.jogos[i], nv = ceNivel(ceMatDe(CE.top).id), o = ceFxVaria(ceFxOrdem(ceFxBloco(db, i), nv)), rd = (((ceVer(CE.top).j[g.id] || {}).rd || {})[nv] || 0) * CE_FX_N % o.length;
+  CE.jg = { i, nv, its: ceFxMonta(o.slice(rd).concat(o.slice(0, rd)), Math.min(CE_FX_N, o.length), db), k: 0, r: [], v: null, fim: false };
   simRenderKeepScroll(); ceJVai(i);
 }
-function ceJVai(i) { const el = document.getElementById('ceBl' + i); if (el) el.scrollIntoView({ block: el.offsetHeight < window.innerHeight ? 'center' : 'start' }); }
-function ceJFechar(prox) { const i = CE.jg.i; CE.jg = null; simRenderKeepScroll(); ceJVai(prox ? i + 1 : i); }
-function ceJResp(v) {
-  const j = CE.jg; if (!j || j.fim || j.v !== null) return;
-  const g = CENTRAL_DB[CE.top].jogos[j.i], k = j.fila[0]; j.v = v; j.ok = v === ceJCerta(g, g.itens[k]); if (!j.r[k]) j.r[k] = { ok: j.ok };
-  simRenderKeepScroll();
-  if (j.ok) setTimeout(() => { if (UI.page === 'central' && CE.jg === j && j.v !== null && j.fila[0] === k) ceJSegue(); }, CE_SEGUE_MS);
-}
+function ceJVai(i) { const el = document.getElementById('ceBl' + i); if (el) el.scrollIntoView({ block: 'start' }); }
+function ceJFechar(prox) { if (!CE.jg) return; const i = CE.jg.i; CE.jg = null; simRenderKeepScroll(); ceJVai(prox ? i + 1 : i); }
+function ceJResp(v) { const j = CE.jg; if (!j || j.fim || j.v !== null) return; j.v = v; j.r[j.k] = v === j.its[j.k].r; simRenderKeepScroll(); }
 function ceJSegue() {
-  const j = CE.jg; if (!j || j.v === null) return;
-  const g = CENTRAL_DB[CE.top].jogos[j.i], k = j.fila.shift(); if (!j.ok) j.fila.push(k); j.v = null;
-  if (!j.fila.length) { j.fim = true; ceProg(CE.top).j[g.id] = { ok: j.ord.filter(x => j.r[x].ok).length, n: j.ord.length, t: Date.now() }; save(); }
-  simRenderKeepScroll();
-}
-function ceJogo(g, ultimo) {
-  const j = CE.jg, n = j.ord.length, pontos = `<div class="ce-pts">${j.ord.map(k => `<i class="${j.r[k] ? (j.r[k].ok ? 'ok' : 'bad') : ''}"></i>`).join('')}</div>`;
-  if (j.fim) {
-    const err = j.ord.filter(k => !j.r[k].ok), oks = n - err.length, resp = it => g.tipo === 'caca' ? it.q.replace(/\[.+?\]/, `<b>${it.c}</b>`) : `${it.q}: <b>${esc(g.op[it.r])}</b>`;
-    return `<div class="ce-palco">${pontos}<div class="ce-gic">${err.length ? '👍' : '🏆'}</div><p class="ce-rq" style="margin-bottom:6px">${err.length ? `${oks} de ${n} de primeira` : 'Tudo certo de primeira!'}</p>
-    ${err.length ? `<div class="ce-rever"><b>Vale guardar:</b>${err.map(k => `<p>${resp(g.itens[k])}<small>${g.itens[k].e}</small></p>`).join('')}</div>` : '<p class="mu">Este bloco está na memória.</p>'}
-    <div class="ce-pes">${ultimo ? `<button class="btn-primary" onclick="ceAba('questoes')">Ir para as questões →</button>` : '<button class="btn-primary" onclick="ceJFechar(true)">Próximo bloco →</button>'}<button class="btn-sec" onclick="ceJogar(${j.i})">Refazer</button><button class="btn-sec" onclick="ceJFechar()">Rever o texto</button></div></div>`;
+  const j = CE.jg; if (!j || j.fim || j.v === null) return; j.v = null; j.k++;
+  if (j.k >= j.its.length) {
+    const p = ceProg(CE.top).j, id = CENTRAL_DB[CE.top].jogos[j.i].id, rd = Object.assign({}, (p[id] || {}).rd); rd[j.nv] = (rd[j.nv] || 0) + 1;
+    j.fim = true; p[id] = { ok: j.r.filter(Boolean).length, n: j.its.length, t: Date.now(), rd }; save();
   }
-  const it = g.itens[j.fila[0]], foi = j.v !== null, certa = ceJCerta(g, it), cls = x => !foi ? '' : x === certa ? 'ok' : x === j.v ? 'bad' : 'off'; let meio;
-  if (g.tipo === 'caca') { const f = ceJFrase(it.q); meio = `<p class="ce-rq ce-fr">${f.w.map((w, x) => foi ? (x === f.k ? `<s>${f.alvo}</s> <b>${it.c}</b>${f.pt}` : x === j.v ? `<u>${w}</u>` : w) : `<button type="button" onclick="ceJResp(${x})">${w}</button>`).join(' ')}</p>`; }
-  else meio = `<p class="ce-rq">${it.q}</p><div class="ce-tiles ${g.op.length === 2 ? 'duas' : ''}">${g.op.map((o, x) => `<button type="button" class="ce-tile ${cls(x)}" ${foi ? 'disabled' : ''} onclick="ceJResp(${x})">${esc(o)}</button>`).join('')}</div>`;
-  return `<div class="ce-palco">${pontos}<p class="mu">${g.t}</p>${meio}
-  <div class="ce-fb" aria-live="polite">${foi ? `<p>${j.ok ? '<b class="ok">✅ Isso!</b>' : `<b class="bad">Resposta: ${esc(g.tipo === 'caca' ? it.c : g.op[it.r])}.</b>`} ${it.e}</p>${j.ok ? '' : '<button class="btn-primary" onclick="ceJSegue()">Entendi →</button>'}` : ''}</div>
-  <button type="button" class="ce-link" onclick="ceJFechar()">← Voltar ao texto</button></div>`;
+  simRenderKeepScroll(); ceJVai(j.i);
+}
+function ceJogo(ultimo) {
+  const j = CE.jg, n = j.its.length, volta = '<button type="button" class="ce-volta" onclick="ceJFechar()">← Voltar ao resumo</button>';
+  const topo = `<div class="ce-jt">${volta}<span>${j.fim ? 'Resultado' : `Pergunta <b>${j.k + 1}</b> de ${n}`} · ${CE_NIVEIS[j.nv][1]}</span></div><div class="ce-pts">${j.its.map((_, k) => `<i class="${k in j.r ? (j.r[k] ? 'ok' : 'bad') : k === j.k ? 'on' : ''}"></i>`).join('')}</div>`;
+  if (j.fim) {
+    const err = j.its.filter((_, k) => !j.r[k]);
+    return `<div class="ce-palco">${topo}<p class="ce-jr">${err.length ? `Você acertou <b>${n - err.length} de ${n}</b>.` : `🏆 <b>Acertou as ${n}.</b> Este bloco está na memória.`}</p>
+    ${err.length ? `<div class="ce-rever"><b>Vale guardar:</b>${err.map(it => `<div>${ceFxTxt(it, true)}<small>${ceFxPorque(it)}</small></div>`).join('')}</div>` : ''}
+    <div class="ce-pes">${ultimo ? `<button class="btn-primary" onclick="ceAba('questoes')">Ir para as questões →</button>` : '<button class="btn-primary" onclick="ceJFechar(true)">Próximo bloco →</button>'}<button class="btn-sec" onclick="ceJogar(${j.i})">Mais perguntas</button></div></div>`;
+  }
+  const it = j.its[j.k], foi = j.v !== null, ok = foi && j.v === it.r;
+  return `<div class="ce-palco">${topo}<div class="ce-jq">${ceFxTxt(it, foi)}</div>
+  <div class="ce-tiles duas">${[[true, 'Certo'], [false, 'Errado']].map(([v, l]) => `<button type="button" class="ce-tile ${!foi ? '' : v === it.r ? 'ok' : v === j.v ? 'bad' : 'off'}" ${foi ? 'disabled' : ''} onclick="ceJResp(${v})">${l}</button>`).join('')}</div>
+  ${foi ? `<div class="ce-fb" aria-live="polite"><p><b class="${ok ? 'ok' : 'bad'}">${ok ? '✅ Isso!' : '❌ Não foi dessa vez.'} A afirmação está ${it.r ? 'certa' : 'errada'}.</b> ${ceFxPorque(it)}</p><button class="btn-primary" onclick="ceJSegue()">${j.k + 1 < n ? 'Próxima →' : 'Ver resultado →'}</button></div>` : ''}</div>`;
 }
 /* teclado: número (ou letra, nas questões) escolhe a resposta; Enter confirma ou segue */
 document.addEventListener('keydown', ev => {
@@ -327,24 +374,19 @@ document.addEventListener('keydown', ev => {
     if (seg) { if (s.resp === null) ceConfirmar(); else ceProx(); } else if (k >= 0 && k < (ce ? 2 : q.alt.length)) ceMarcar(ce ? 'CE'[k] : k);
   }
   else if (r && !r.fim) { if (seg) ceRaioSegue(); else if (d >= 0 && r.erro === null && d < r.l[r.i].op.length) ceRaioResp(d); }
-  else if (j && !j.fim) { const g = CENTRAL_DB[CE.top].jogos[j.i]; if (seg) ceJSegue(); else if (d >= 0 && g.tipo !== 'caca' && d < g.op.length) ceJResp(d); }
+  else if (j && ev.key === 'Escape') ceJFechar();
+  else if (j && !j.fim) { const k = d >= 0 ? d : ev.key.length === 1 ? 'ce'.indexOf(ev.key.toLowerCase()) : -1; if (seg) ceJSegue(); else if (k === 0 || k === 1) ceJResp(!k); }
 });
+/* resumo: índice com a ideia central de cada bloco (ao lado, em tela larga) e os blocos em uma folha só. Em cada bloco, av = [o que mais derruba na prova] */
 function ceResumo(db) {
-  const p = ceVer(CE.top).j, jg = db.jogos || [], feitos = jg.filter(g => p[g.id]).length, nv = ceNivel(ceMatDe(CE.top).id);
-  if (db.novo) return ceResumoNovo(db, p, jg, feitos, nv);
-  return `${jg.length ? `<div class="card"><p>🧠 Leia um bloco e toque em <b>Fixar agora</b>: o texto se esconde e você responde de memória, um toque por pergunta.</p><div class="sim-prog" style="margin:10px 0"><div style="width:${Math.round(feitos / jg.length * 100)}%"></div></div><small class="mu">Blocos fixados: <b>${feitos} de ${jg.length}</b></small></div>` : ''}
-  ${db.resumo.map((s, i) => { const g = jg[i], r = g && p[g.id], b = (db.bizus || [])[i], on = g && CE.jg && CE.jg.i === i;
-    return `<div class="card ce-txt" id="ceBl${i}"><h3>${s.t}${r ? ` <span class="sim-chip ${r.ok === r.n ? 'ok' : 'warn'}">${r.ok === r.n ? '🏆' : '🧠'} ${r.ok}/${r.n}</span>` : ''}</h3>${on ? ceJogo(g, i === db.resumo.length - 1) : `${nv === 1 && s.ini ? `<div class="ce-ini">🌱 <b>Em palavras simples:</b> ${s.ini}</div>` : ''}${s.h}${b ? `<div class="ce-bizu">💡 <b>Bizu:</b> ${b}</div>` : ''}${ceLei(db, i, nv === 3)}${g ? `<button type="button" class="ce-fixar" onclick="ceJogar(${i})"><span>🧠</span><span><b>${r ? 'Fixar de novo' : 'Fixar agora'}</b><small>${g.itens.length} perguntas de um toque, sem olhar o texto</small></span><span>→</span></button>` : ''}`}</div>`; }).join('')}
-  <p class="hint">Fontes: ${esc(db.fontes)}. Confira sempre a lei e a jurisprudência atualizadas antes da prova.</p><button class="btn-primary" onclick="ceAba('questoes')">📝 Testar com questões</button>`;
-}
-/* resumo esquematizado (db.novo): visão geral, blocos numerados e, em cada bloco, av = [o que mais derruba na prova] */
-function ceResumoNovo(db, p, jg, feitos, nv) {
-  const tit = s => s.t.replace(/^\S+\s/, ''), ico = s => s.t.split(' ')[0];
-  return `<div class="card ce-geral"><h3>⚡ O essencial em 1 minuto</h3>${db.resumo.map((s, i) => `<button type="button" onclick="ceJVai(${i})"><i>${i + 1}</i><span><b>${tit(s)}</b><small>${(db.bizus || [])[i] || ''}</small></span><em>${jg[i] && p[jg[i].id] ? '🧠' : '↓'}</em></button>`).join('')}
-  ${jg.length ? `<div class="sim-prog" style="margin:14px 0 8px"><div style="width:${Math.round(feitos / jg.length * 100)}%"></div></div><small class="mu">Blocos fixados: <b>${feitos} de ${jg.length}</b>. Leia o bloco e toque em Fixar agora para responder de memória.</small>` : ''}</div>
-  ${db.resumo.map((s, i) => { const g = jg[i], r = g && p[g.id], b = (db.bizus || [])[i], on = g && CE.jg && CE.jg.i === i;
-    return `<div class="card ce-txt ce-nb" id="ceBl${i}"><h3><i>${i + 1}</i><span>${tit(s)}</span><em>${ico(s)}</em></h3><div class="ce-nbc">${r ? `<p><span class="sim-chip ${r.ok === r.n ? 'ok' : 'warn'}">${r.ok === r.n ? '🏆' : '🧠'} Fixado: ${r.ok}/${r.n}</span></p>` : ''}${on ? ceJogo(g, i === db.resumo.length - 1) : `${nv === 1 && s.ini ? `<div class="ce-ini">🌱 <b>Em palavras simples:</b> ${s.ini}</div>` : ''}${s.h}${s.av ? (nv === 3 ? `<div class="ce-av"><b>🎯 O que mais derruba na prova</b><ul>${s.av.map(x => `<li>${x}</li>`).join('')}</ul></div>` : `<details class="ce-av"><summary><b>🎯 O que mais derruba na prova</b></summary><ul>${s.av.map(x => `<li>${x}</li>`).join('')}</ul></details>`) : ''}${b ? `<div class="ce-bizu">💡 <b>Bizu:</b> ${b}</div>` : ''}${ceLei(db, i, nv === 3)}${g ? `<button type="button" class="ce-fixar" onclick="ceJogar(${i})"><span>🧠</span><span><b>${r ? 'Fixar de novo' : 'Fixar agora'}</b><small>${g.itens.length} perguntas de um toque, sem olhar o texto</small></span><span>→</span></button>` : ''}`}</div></div>`; }).join('')}
-  <p class="hint">Fontes: ${esc(db.fontes)}. Confira sempre a lei e a jurisprudência atualizadas antes da prova.</p><button class="btn-primary" onclick="ceAba('questoes')">📝 Testar com questões</button>`;
+  const p = ceVer(CE.top).j, jg = db.jogos || [], feitos = jg.filter(g => p[g.id]).length, nv = ceNivel(ceMatDe(CE.top).id), n = db.resumo.length, tit = s => s.t.replace(/^\S+\s/, ''), ico = s => s.t.split(' ')[0];
+  const av = s => { const l = `<ul>${s.av.map(x => `<li>${x}</li>`).join('')}</ul>`, t = '<b>🎯 O que mais derruba na prova</b>'; return nv === 1 ? `<details class="ce-av"><summary>${t}</summary>${l}</details>` : `<div class="ce-av">${t}${l}</div>`; };
+  const bloco = (s, i) => { const g = jg[i], b = (db.bizus || [])[i];
+    return `${nv === 1 && s.ini ? `<p class="ce-ini">🌱 <b>Em palavras simples:</b> ${s.ini}</p>` : ''}${s.h}${s.av ? av(s) : ''}${b ? `<p class="ce-bizu">💡 <b>Bizu:</b> ${b}</p>` : ''}<div class="ce-pe">${g ? `<button type="button" class="ce-fixar" onclick="ceJogar(${i})">🧠 <b>${p[g.id] ? 'Fixar de novo' : 'Fixar agora'}</b><small>${Math.min(CE_FX_N, ceFxBloco(db, i).length)} afirmações de prova</small></button>` : ''}${ceLei(db, i, nv === 3)}</div>`; };
+  return `<div class="ce-res"><nav class="ce-ind" aria-label="Blocos do resumo"><b>⚡ O essencial em 1 minuto</b>${db.resumo.map((s, i) => `<button type="button" onclick="ceJVai(${i})"><i class="${jg[i] && p[jg[i].id] ? 'ok' : ''}">${jg[i] && p[jg[i].id] ? '✓' : i + 1}</i><span><b>${tit(s)}</b><small>${(db.bizus || [])[i] || ''}</small></span></button>`).join('')}<small class="mu">Blocos fixados: <b>${feitos} de ${jg.length}</b></small></nav>
+  <div><div class="card ce-txt ce-folha">${db.resumo.map((s, i) => { const r = jg[i] && p[jg[i].id];
+    return `<section class="ce-nb" id="ceBl${i}"><h3><i>${i + 1}</i><span>${tit(s)}</span>${r ? `<span class="sim-chip ${r.ok === r.n ? 'ok' : 'warn'}">${r.ok}/${r.n}</span>` : ''}<em>${ico(s)}</em></h3>${CE.jg && CE.jg.i === i ? ceJogo(i === n - 1) : bloco(s, i)}</section>`; }).join('')}</div>
+  <p class="hint">Fontes: ${esc(db.fontes)}. Confira sempre a lei e a jurisprudência atualizadas antes da prova.</p><button class="btn-primary" onclick="ceAba('questoes')">📝 Testar com questões</button></div></div>`;
 }
 /* lei seca do bloco, para abrir só quando quiser */
 function ceLei(db, i, aberta) { const l = (db.lei || [])[i] || []; return l.length ? `<details class="ce-lei" ${aberta ? 'open' : ''}><summary>📜 <b>Lei seca</b> <small>${l.length} ${l.length === 1 ? 'dispositivo' : 'dispositivos'}</small></summary>${l.map(k => ceFonte(db, k)).join('')}<small class="mu">Negritos nossos · conferido em ${fmtDate(db.conferido)}</small></details>` : ''; }
@@ -800,20 +842,16 @@ async function ceIaRun(k) {
 /* ================= ABA RELÂMPAGO ================= */
 function ceJogos(db) {
   if (CE.rl) return ceRaio(db);
-  const rec = ceVer(CE.top).j[CE.top + '-raio'];
-  return `<div class="card ce-rl"><div class="ce-gic">⚡</div><h3>Relâmpago</h3><p style="margin:8px auto 14px;max-width:440px;line-height:1.6">60 segundos, uma decisão por vez. Errou? O relógio para e você vê o porquê.</p><p class="mu" style="margin-bottom:16px">${rec ? `🏆 Seu recorde: <b>${rec.ok} acerto${rec.ok === 1 ? '' : 's'}</b>` : 'Ainda sem recorde'}</p><button class="btn-primary" onclick="ceRaioIni()">Começar →</button></div>`;
+  const rec = ceVer(CE.top).j[CE.top + '-raio2'];
+  return `<div class="card ce-rl"><div class="ce-gic">⚡</div><h3>Relâmpago</h3><p style="margin:8px auto 14px;max-width:440px;line-height:1.6">60 segundos para julgar afirmações de prova, no seu nível. Errou? O relógio para e você vê o porquê.</p><p class="mu" style="margin-bottom:16px">${rec ? `🏆 Seu recorde: <b>${rec.ok} acerto${rec.ok === 1 ? '' : 's'}</b>` : 'Ainda sem recorde'}</p><button class="btn-primary" onclick="ceRaioIni()">Começar →</button></div>`;
 }
 
-/* ----- Relâmpago: reaproveita os itens dos jogos do resumo ----- */
+/* ----- Relâmpago: as mesmas afirmações do Fixar agora, do assunto inteiro; só as curtas, que dá para ler com o relógio correndo ----- */
 const CE_RAIO_MS = 60000; let ceRaioTmr = 0;
 function ceEmbaralha(a) { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
 function ceRaioItens(db) {
-  const l = [];
-  (db.jogos || []).forEach(g => g.itens.forEach(it => {
-    if (g.op && g.op.length < 4) l.push({ t: g.t, q: it.q, op: g.op, r: it.r, e: it.e });
-    if (g.tipo === 'caca') { const certa = Math.random() < .5; l.push({ t: 'Certo ou errado?', q: certa ? it.q.replace(/\[.+?\]/, it.c) : it.q.replace(/[\[\]]/g, ''), op: ['Certo', 'Errado'], r: certa ? 0 : 1, e: it.e }); }
-  }));
-  return ceEmbaralha(l);
+  const l = ceFxOrdem(db.questoes.filter(q => q.q.replace(/<[^>]+>/g, '').length + (q.alt ? Math.max(...q.alt.map(a => a.length)) : 0) <= 190), ceNivel(ceMatDe(CE.top).id)).slice(0, 24);
+  return ceEmbaralha(ceFxMonta(l, l.length, db)).map(it => ({ q: ceFxTxt(it, false), f: ceFxTxt(it, true), op: ['Certo', 'Errado'], r: it.r ? 0 : 1, e: ceFxPorque(it) }));
 }
 function ceRaioIni() { CE.rl = { l: ceRaioItens(CENTRAL_DB[CE.top]), i: 0, ok: 0, n: 0, seq: 0, melhor: 0, resta: CE_RAIO_MS, t0: Date.now(), erro: null, fim: false }; clearInterval(ceRaioTmr); ceRaioTmr = setInterval(ceRaioTick, 200); render(); }
 function ceRaioResta() { const r = CE.rl; return Math.max(0, r.resta - (r.erro === null && !r.fim ? Date.now() - r.t0 : 0)); }
@@ -825,7 +863,7 @@ function ceRaioTick() {
 }
 function ceRaioFim() {
   const r = CE.rl; r.resta = ceRaioResta(); r.fim = true; clearInterval(ceRaioTmr);
-  const p = ceProg(CE.top).j, k = CE.top + '-raio', ant = (p[k] || {}).ok || 0; r.novo = r.ok > ant;
+  const p = ceProg(CE.top).j, k = CE.top + '-raio2', ant = (p[k] || {}).ok || 0; r.novo = r.ok > ant;
   if (r.n) { p[k] = { ok: Math.max(ant, r.ok), n: r.n, t: Date.now() }; save(); }
   render();
 }
@@ -843,38 +881,38 @@ function ceRaio() {
   if (r.fim) return `<div class="card ce-rl"><div class="ce-gic">${r.novo ? '🏆' : '⚡'}</div><h3>${r.novo ? 'Novo recorde!' : 'Fim da rodada!'}</h3><p class="ce-rq">${r.ok} acerto${r.ok === 1 ? '' : 's'} em ${r.n} resposta${r.n === 1 ? '' : 's'}</p><p>🔥 Maior sequência: <b>${r.melhor}</b></p><div class="head-actions" style="justify-content:center;flex-wrap:wrap"><button class="btn-primary" onclick="ceRaioIni()">Mais uma rodada</button><button class="btn-sec" onclick="CE.rl=null;render()">Voltar</button></div></div>`;
   const it = r.l[r.i], ms = ceRaioResta(), er = r.erro !== null;
   return `<div class="card ce-rl"><div class="ce-sesh"><span>✅ <b>${r.ok}</b> · 🔥 <b>${r.seq}</b></span><b id="ceRt">${Math.ceil(ms / 1000)}s</b></div><div class="sim-prog"><div id="ceRb" style="width:${ms / CE_RAIO_MS * 100}%"></div></div>
-  <p class="mu" style="margin-top:22px">${it.t}</p><p class="ce-rq">${it.q}</p><div class="ce-r2">${it.op.map((o, x) => `<button type="button" class="ce-op ${er ? (x === it.r ? 'ok' : 'bad') : ''}" ${er ? 'disabled' : ''} onclick="ceRaioResp(${x})">${esc(o)}</button>`).join('')}</div>
+  <div class="ce-jq">${er ? it.f : it.q}</div><div class="ce-r2">${it.op.map((o, x) => `<button type="button" class="ce-op ${er ? (x === it.r ? 'ok' : 'bad') : ''}" ${er ? 'disabled' : ''} onclick="ceRaioResp(${x})">${esc(o)}</button>`).join('')}</div>
   ${er ? `<div class="ce-com bad" style="text-align:left"><b>❌ Resposta: ${esc(it.op[it.r])}.</b><p>${it.e}</p></div><button class="btn-primary" onclick="ceRaioSegue()">Continuar ▶️</button>` : ''}</div>`;
 }
 
 (() => {
   const st = document.createElement('style');
   st.textContent = `.ce-banca{display:flex;align-items:center;gap:8px;font-size:.84rem;font-weight:600;white-space:nowrap}.ce-banca select{width:auto;min-width:170px}
-.ce-txt{line-height:1.6;font-size:.92rem}.ce-txt h3{margin-bottom:10px}.ce-txt ul,.ce-txt ol{padding-left:22px;margin:6px 0 10px}.ce-txt li{margin-bottom:6px}.ce-txt p{margin:6px 0}.ce-tw{overflow-x:auto;margin:8px 0}.ce-tw th{white-space:normal}@media(max-width:700px){.ce-tw table{font-size:.78rem}.ce-tw th,.ce-tw td{padding:8px 4px;hyphens:auto}.ce-tw th{letter-spacing:0;font-size:.64rem}}.ce-tw td{vertical-align:top;white-space:normal}
-.ce-nbar{margin:0 0 18px;padding:14px 18px 16px;border:1px solid var(--border);border-radius:16px;background:var(--bg-card)}.ce-nbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:13px;background:var(--bg-input)}.ce-nbs button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:11px 6px;border:0;border-radius:9px;background:none;color:var(--text-muted);font:inherit;font-size:.94rem;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}.ce-nbs button:hover{color:var(--text-main)}.ce-nbs .on,.ce-nbs .on:hover{background:var(--primary);color:var(--on-primary)}.ce-nbx{margin-top:12px;padding:0 4px;font-size:.9rem;line-height:1.55}.ce-nbx ul{display:flex;flex-wrap:wrap;gap:2px 28px;margin:4px 0 0;padding:0;list-style:none;color:var(--text-muted)}.ce-nbx li b{color:var(--text-main)}
+.ce-txt{line-height:1.6;font-size:.92rem}.ce-txt h3{margin-bottom:10px}.ce-txt ul,.ce-txt ol{padding-left:20px;margin:3px 0 6px}.ce-txt li{margin-bottom:2px}.ce-txt p{margin:6px 0}.ce-tw{overflow-x:auto;margin:8px 0}.ce-folha .tbl td,.ce-folha .tbl th{padding-top:6px;padding-bottom:6px}.ce-tw th{white-space:normal}@media(max-width:700px){.ce-tw table{font-size:.78rem}.ce-tw th,.ce-tw td{padding:8px 4px;hyphens:auto}.ce-tw th{letter-spacing:0;font-size:.64rem}}.ce-tw td{vertical-align:top;white-space:normal}
+.ce-nbar{margin:0 0 12px}.ce-nbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:5px;border-radius:13px;background:var(--bg-input)}.ce-nbs button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;padding:8px 6px;border:0;border-radius:9px;background:none;color:var(--text-muted);font:inherit;font-size:.94rem;font-weight:600;cursor:pointer;transition:background-color .15s,color .15s}.ce-nbs button:hover{color:var(--text-main)}.ce-nbs .on,.ce-nbs .on:hover{background:var(--primary);color:var(--on-primary)}.ce-nbx{margin-top:7px;padding:0 4px;color:var(--text-muted);font-size:.86rem;line-height:1.5}.ce-nbx b{color:var(--text-main)}
 .ce-esc.duas{grid-template-columns:repeat(2,1fr)}.ce-esc.ce-escn button{align-items:flex-start}.ce-escn small+small{margin-top:6px}.ce-qh>strong sub{display:block;margin-top:3px;font-size:.68rem;font-weight:600;color:var(--text-muted);vertical-align:0;white-space:nowrap}.ce-pts i.ja{opacity:.4}
 .ce-dl{display:block;width:100%;padding:13px 4px;border:0;border-top:1px solid var(--border);background:none;color:var(--text-main);font:inherit;text-align:left;cursor:pointer}.ce-dl:hover b{color:var(--accent)}.ce-dl1{display:flex;align-items:center;justify-content:space-between;gap:12px}.ce-dl1 em{font-style:normal;white-space:nowrap}.ce-dl .sim-bi-track{display:block;margin:8px 0 6px}.ce-dl small{display:block;color:var(--text-muted);font-size:.82rem;line-height:1.45}h3+.ce-dl{margin-top:10px}.ce-dg{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:800px){.ce-dg{grid-template-columns:1fr;gap:0}}
-.ce-geral button{display:flex;align-items:center;gap:14px;width:100%;padding:11px 4px;border:0;border-top:1px solid var(--border);background:none;color:var(--text-main);font:inherit;text-align:left;cursor:pointer}.ce-geral h3{margin-bottom:12px}.ce-geral button:hover b{color:var(--accent)}.ce-geral button span{flex:1;min-width:0}.ce-geral button small{display:block;color:var(--text-muted);font-size:.86rem;line-height:1.45}.ce-geral em{font-style:normal;color:var(--text-muted)}.ce-geral i,.ce-nb h3 i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--primary);color:var(--on-primary);font-style:normal;font-size:.9rem;font-weight:700}
-.ce-nb.card{padding:0;overflow:hidden}.ce-nb>h3{display:flex;align-items:center;gap:14px;margin:0;padding:15px 22px;border-bottom:1px solid var(--border);background:color-mix(in srgb,var(--primary) 13%,var(--bg-card));font-size:1.12rem}.ce-nb>h3 span{flex:1}.ce-nb>h3 em{font-style:normal}.ce-nbc{padding:18px 22px 22px;font-size:.96rem}.ce-nbc h4{margin:22px 0 10px;font-size:.98rem}.ce-nbc h4:first-child{margin-top:0}
-.ce-cp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-wrap:break-word;gap:12px;margin:10px 0 16px}.ce-cp>div{border:1px solid var(--border);border-top:4px solid var(--c,var(--primary));border-radius:12px;padding:14px 16px;background:var(--bg-input)}.ce-cp>div>b:first-child{display:block;font-size:1.02rem}.ce-cp>div>small{display:block;margin-bottom:8px;color:var(--text-muted)}.ce-txt .ce-cp ul{margin:0;padding-left:18px}.ce-cp li:last-child{margin-bottom:0}
+.ce-res{display:grid;grid-template-columns:280px minmax(0,1fr);gap:22px;align-items:start}.ce-ind{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto}.ce-ind>b{display:block;margin:4px 6px 8px}.ce-ind button{display:flex;gap:10px;width:100%;padding:7px 6px;border:0;border-radius:9px;background:none;color:var(--text-main);font:inherit;font-size:.88rem;line-height:1.4;text-align:left;cursor:pointer}.ce-ind button:hover{background:color-mix(in srgb,var(--primary) 10%,transparent)}.ce-ind button span{flex:1;min-width:0}.ce-ind button small{display:block;color:var(--text-muted);font-size:.8rem}.ce-ind>small{display:block;margin:8px 6px 0}.ce-ind i,.ce-nb h3 i{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--primary);color:var(--on-primary);font-style:normal;font-size:.84rem;font-weight:700}.ce-ind i{width:22px;height:22px;background:color-mix(in srgb,var(--text-main) 12%,transparent);color:var(--text-main);font-size:.76rem}.ce-ind i.ok{background:var(--primary);color:var(--on-primary)}
+.ce-folha.card{padding:4px 24px;margin-bottom:12px;font-size:.96rem;line-height:1.55}.ce-nb{padding:16px 0 18px;scroll-margin-top:8px}.ce-nb+.ce-nb{border-top:1px solid var(--border)}.ce-nb>h3{display:flex;align-items:center;gap:11px;margin:0 0 8px;font-size:1.1rem}.ce-nb>h3 span:not(.sim-chip){flex:1}.ce-nb>h3 em{font-style:normal}.ce-nb h4{margin:12px 0 4px;font-size:.96rem}
+.ce-cp{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));overflow-wrap:break-word;gap:8px 24px;margin:8px 0}.ce-cp>div{border-top:3px solid var(--c,var(--primary));padding:6px 0 0;min-width:0}.ce-cp>div>b:first-child{display:block}.ce-cp>div>small{display:block;margin-bottom:4px;color:var(--text-muted)}.ce-txt .ce-cp ul{margin:0;padding-left:18px}.ce-cp li:last-child{margin-bottom:0}
 .ce-az{--c:#4a90d9}.ce-vd{--c:var(--ok)}.ce-vm{--c:var(--danger)}.ce-am{--c:var(--warning)}
-.ce-fx{display:flex;align-items:stretch;overflow-wrap:break-word;gap:30px;margin:10px 0}.ce-fx>div{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:12px 14px;border:1.5px solid color-mix(in srgb,var(--c,var(--text-main)) 40%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c,var(--text-main)) 9%,var(--bg-card));text-align:center;line-height:1.45}.ce-fx>div+div::before{content:'→';position:absolute;left:-30px;top:50%;width:28px;transform:translateY(-50%);color:var(--text-muted);font-size:1.15rem;text-align:center}.ce-fx small{display:block;color:var(--text-muted);font-size:.8rem}
-.ce-pa{counter-reset:p;margin:10px 0 14px}.ce-pa>div{position:relative;padding:0 0 14px 46px;line-height:1.55}.ce-pa>div::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:-3px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--primary);font-size:.86rem;font-weight:700}.ce-pa>div:not(:last-child)::after{content:'';position:absolute;left:15px;top:31px;bottom:5px;border-left:1.5px solid var(--border)}.ce-pa>div:last-child{padding-bottom:0}
-.ce-cx{margin:14px 0;padding:12px 16px;border-left:4px solid var(--c,var(--accent));border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--c,var(--accent)) 9%,var(--bg-card))}.ce-cx>b:first-child{display:block;margin-bottom:4px}.ce-cx p:last-child,.ce-txt .ce-cx ul:last-child{margin-bottom:0}.ce-nbc .tbl td:first-child{background:color-mix(in srgb,var(--text-main) 5%,transparent)}
-.ce-av{margin:14px 0;padding:12px 16px;border:1px solid color-mix(in srgb,var(--danger) 40%,transparent);border-radius:12px;background:color-mix(in srgb,var(--danger) 7%,var(--bg-card))}.ce-av summary{cursor:pointer}.ce-txt .ce-av ul{margin:8px 0 0;padding-left:20px}.ce-av li:last-child{margin-bottom:0}.ce-nbc .ce-lei{margin-bottom:0}
-@media(max-width:700px){.ce-fx+.ce-fx{margin-top:26px}.ce-nbar{padding:10px 12px 14px}.ce-nbs button{flex-direction:column;gap:2px;padding:9px 2px;font-size:.8rem}.ce-nbx ul{display:block}.ce-esc.duas{grid-template-columns:1fr}.ce-nb>h3{padding:13px 16px}.ce-nbc{padding:16px}.ce-cp{grid-template-columns:minmax(0,1fr)}.ce-fx{flex-direction:column;gap:26px}.ce-fx>div+div::before{content:'↓';left:50%;top:-14px;transform:translate(-50%,-50%)}}
+.ce-fx{display:flex;align-items:stretch;overflow-wrap:break-word;gap:30px;margin:8px 0}.ce-fx>div{position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;min-width:0;padding:7px 12px;border:1.5px solid color-mix(in srgb,var(--c,var(--text-main)) 40%,transparent);border-radius:12px;background:color-mix(in srgb,var(--c,var(--text-main)) 9%,var(--bg-card));text-align:center;line-height:1.45}.ce-fx>div+div::before{content:'→';position:absolute;left:-30px;top:50%;width:28px;transform:translateY(-50%);color:var(--text-muted);font-size:1.15rem;text-align:center}.ce-fx small{display:block;color:var(--text-muted);font-size:.8rem}
+.ce-pa{counter-reset:p;margin:6px 0 10px}.ce-pa>div{position:relative;padding:0 0 6px 32px;line-height:1.5}.ce-pa>div::before{counter-increment:p;content:counter(p);position:absolute;left:0;top:1px;display:grid;place-items:center;width:21px;height:21px;border-radius:50%;border:1.5px solid var(--primary);font-size:.74rem;font-weight:700}.ce-pa>div:last-child{padding-bottom:0}
+.ce-cx{margin:10px 0;padding:1px 0 1px 13px;border-left:3px solid var(--c,var(--accent))}.ce-cx>b:first-child{display:block}.ce-cx p:last-child,.ce-txt .ce-cx ul:last-child{margin-bottom:0}.ce-nb .tbl td:first-child{background:color-mix(in srgb,var(--text-main) 5%,transparent)}
+.ce-av{margin:12px 0 8px;padding:9px 14px;border-radius:10px;background:color-mix(in srgb,var(--danger) 8%,var(--bg-card))}.ce-av summary{cursor:pointer}.ce-txt .ce-av ul{margin:4px 0 0}
+@media(max-width:700px){.ce-fx+.ce-fx{margin-top:26px}.ce-nbs button{flex-direction:column;gap:2px;padding:9px 2px;font-size:.8rem}.ce-esc.duas{grid-template-columns:1fr}.ce-folha.card{padding:2px 15px}.ce-fx{flex-direction:column;gap:26px}.ce-fx>div+div::before{content:'↓';left:50%;top:-14px;transform:translate(-50%,-50%)}}
 .ce-meu{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--border);font-size:.9rem;line-height:1.55}.ce-meu details{flex:1;min-width:0}.ce-meu summary{cursor:pointer}.ce-meu details>div{margin-top:8px;padding:8px 12px;border-left:3px solid var(--accent)}.ce-meu small{white-space:nowrap;color:var(--text-muted)}
 .ce-sesh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.ce-card{padding:34px 22px;text-align:center;font-size:1.08rem;line-height:1.65}.ce-f,.ce-v{display:table;margin:0 auto;text-align:left}.ce-sesh+.sim-prog{margin-bottom:14px}.container>.hint{margin:0 0 14px}.ce-card hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 .ce-notas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ce-notas button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:10px 4px}.ce-notas small{font-weight:400;opacity:.8}
 .ce-op{display:flex;gap:10px;text-align:left;padding:11px 14px;border:1px solid var(--border);border-radius:10px;background:var(--bg-input);color:var(--text-main);font:inherit;font-size:.92rem;line-height:1.5;cursor:pointer}.ce-op:not(:disabled):hover{border-color:var(--accent)}.ce-op:disabled{cursor:default}.ce-op.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg-card))}.ce-op.bad{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,var(--bg-card))}.ce-op.off{opacity:.8}.ce-op small{display:block;margin-top:4px;color:var(--text-muted)}
 .ce-com{border-left:3px solid var(--ok);padding:10px 14px;margin-bottom:14px;background:var(--bg-input);border-radius:0 10px 10px 0;line-height:1.6}.ce-com.bad{border-left-color:var(--danger)}.ce-com p{margin-top:6px}
-.ce-bizu{margin:12px 0;padding:10px 14px;border-radius:10px;border:1px solid color-mix(in srgb,var(--warning) 45%,transparent);background:color-mix(in srgb,var(--warning) 12%,var(--bg-card))}
-.ce-fixar{display:flex;align-items:center;gap:14px;width:100%;max-width:460px;margin-top:14px;padding:12px 16px;border:1px solid color-mix(in srgb,var(--primary) 45%,transparent);border-radius:14px;background:color-mix(in srgb,var(--primary) 9%,var(--bg-card));color:var(--text-main);font:inherit;text-align:left;cursor:pointer;transition:border-color .15s,background-color .15s}.ce-fixar:hover{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 16%,var(--bg-card))}.ce-fixar span:nth-child(1){font-size:1.4rem}.ce-fixar span:nth-child(2){flex:1}.ce-fixar small{display:block;color:var(--text-muted);font-size:.8rem}
-.ce-palco{max-width:640px;margin:0 auto;padding:10px 0 4px;text-align:center}.ce-palco .ce-rq{margin:8px 0 22px;min-height:3em;display:flex;align-items:center;justify-content:center}.ce-pts{display:flex;justify-content:center;gap:7px;margin-bottom:18px}.ce-pts i{width:28px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--text-main) 16%,transparent)}.ce-pts i.ok{background:var(--ok)}.ce-pts i.bad{background:var(--danger)}
-.ce-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.ce-tile{flex:0 1 200px;min-height:58px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:var(--bg-input);color:var(--text-main);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .1s,border-color .15s}.ce-tiles.duas .ce-tile{flex:1 1 0;min-height:68px;font-size:1.05rem}.ce-tile:not(:disabled):hover{border-color:var(--primary);transform:translateY(-2px)}.ce-tile:disabled{cursor:default}.ce-tile.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--bg-card))}.ce-tile.bad{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 20%,var(--bg-card))}.ce-tile.off{opacity:.35}
-.ce-fb{min-height:104px;padding-top:16px}.ce-fb p{margin-bottom:12px}.ce-fb .ok{color:var(--ok)}.ce-fb .bad{color:var(--danger)}.ce-link{border:0;background:none;color:var(--text-muted);font:inherit;font-size:.82rem;cursor:pointer;padding:6px}.ce-link:hover{color:var(--text-main)}
-.ce-rever{text-align:left;margin:14px 0;padding:12px 16px;border-radius:12px;background:var(--bg-input)}.ce-rever small{display:block;color:var(--text-muted)}.ce-pes{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
-.ce-palco .ce-fr{display:block;line-height:2}.ce-fr button{background:none;border:0;border-radius:6px;color:inherit;font:inherit;padding:1px 3px;cursor:pointer}.ce-fr button:hover{background:color-mix(in srgb,var(--primary) 28%,transparent)}.ce-fr s{color:var(--danger)}.ce-fr u{text-decoration-color:var(--danger)}.ce-fr b{color:var(--ok)}@media(max-width:560px){.ce-tile{flex:1 1 42%}}
+.ce-txt .ce-bizu{margin:8px 0 12px}.ce-bizu>b{color:var(--warning)}
+.ce-pe{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.ce-fixar,.ce-volta{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:0;border-radius:10px;background:var(--primary);color:var(--on-primary);font:inherit;cursor:pointer}.ce-fixar small{font-size:.8rem;opacity:.9}.ce-volta{font-weight:700}.ce-fixar:hover,.ce-volta:hover{filter:brightness(1.08)}.ce-pe .ce-lei{margin:0;padding:0;border:0}.ce-pe .ce-lei[open]{flex:1 1 100%}
+.ce-palco{max-width:760px}.ce-jt{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-bottom:12px;font-size:.9rem;color:var(--text-muted)}.ce-jt .ce-volta{font-size:.95rem}.ce-jt b{color:var(--text-main)}.ce-palco .ce-pts i{flex:1}.ce-palco .ce-pts i.on{background:var(--primary)}.ce-jq{margin:14px 0;font-size:1.08rem;line-height:1.65;text-align:left}.ce-jq s,.ce-rever s{color:var(--danger)}.ce-cor{color:var(--ok)}.ce-jr{font-size:1.1rem}.ce-pts{display:flex;justify-content:center;gap:7px;margin-bottom:12px}.ce-pts i{width:28px;height:5px;border-radius:9px;background:color-mix(in srgb,var(--text-main) 16%,transparent)}.ce-pts i.ok{background:var(--ok)}.ce-pts i.bad{background:var(--danger)}
+.ce-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.ce-tile{flex:0 1 200px;min-height:58px;padding:10px 12px;border:1.5px solid var(--border);border-radius:14px;background:var(--bg-input);color:var(--text-main);font:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:transform .1s,border-color .15s}.ce-tiles.duas .ce-tile{flex:1 1 0;min-height:50px;font-size:1.02rem}.ce-tile:not(:disabled):hover{border-color:var(--primary);transform:translateY(-2px)}.ce-tile:disabled{cursor:default}.ce-tile.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 22%,var(--bg-card))}.ce-tile.bad{border-color:var(--danger);background:color-mix(in srgb,var(--danger) 20%,var(--bg-card))}.ce-tile.off{opacity:.35}
+.ce-fb{padding-top:10px}.ce-fb p{margin-bottom:12px}.ce-fb .ok{color:var(--ok)}.ce-fb .bad{color:var(--danger)}.ce-link{border:0;background:none;color:var(--text-muted);font:inherit;font-size:.82rem;cursor:pointer;padding:6px}.ce-link:hover{color:var(--text-main)}
+.ce-rever{margin:10px 0}.ce-rever>div{padding:8px 0;border-top:1px solid var(--border)}.ce-rever>b{display:block;margin-bottom:6px}.ce-rever small{display:block;margin-top:3px;color:var(--text-muted);font-size:.86rem}.ce-pes{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+@media(max-width:560px){.ce-tile{flex:1 1 42%}}
 .ce-gic{font-size:2.2rem;line-height:1.2}
 .ce-num{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}.ce-num button{width:36px;height:34px;padding:0;border:1.5px solid var(--border);border-radius:9px;background:var(--bg-input);color:var(--text-muted);font:inherit;font-size:.84rem;font-weight:600;cursor:pointer}.ce-num .feita{background:color-mix(in srgb,var(--primary) 26%,var(--bg-card));color:var(--text-main)}.ce-num .ok{background:color-mix(in srgb,var(--ok) 26%,var(--bg-card));color:var(--text-main)}.ce-num .bad{background:color-mix(in srgb,var(--danger) 26%,var(--bg-card));color:var(--text-main)}.ce-num .on{border-color:var(--primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--primary) 45%,transparent);color:var(--text-main)}
 .ce-est{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap}.ce-q>.ce-est{margin-bottom:12px}
@@ -893,11 +931,12 @@ function ceRaio() {
 .ce-pq{margin:0 24px 20px;padding:14px 18px;border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--bg-card));line-height:1.65}.ce-pq.bad{background:color-mix(in srgb,var(--warning) 11%,var(--bg-card))}.ce-pq>b{display:block;margin-bottom:4px}.ce-pq.ok>b{color:var(--ok)}
 .ce-qf{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 24px;border-top:1px solid var(--border)}.ce-qf button:disabled,.ce-esc+button:disabled{opacity:.45;cursor:not-allowed}
 .ce-pg{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--text-main) 12%,transparent)}.ce-fts{margin:0 24px 20px;font-size:.9rem}.ce-fts>b{font-size:.86rem}.ce-ft{margin:8px 0;padding:10px 16px;border-left:3px solid color-mix(in srgb,var(--text-main) 28%,transparent);background:color-mix(in srgb,var(--text-main) 4%,transparent);border-radius:0 10px 10px 0;line-height:1.65}.ce-ft p{margin:0 0 4px}.ce-ft a{color:var(--accent)}.ce-ft small{font-size:.8rem;color:var(--text-muted)}.ce-fts summary,.ce-lei summary{cursor:pointer}.ce-fts summary{font-size:.84rem;color:var(--text-muted);padding:4px 0}
-.ce-sb{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);line-height:1.6}.ce-sb p{margin:0 0 10px}.ce-sb small{display:block;margin-top:8px}.ce-sb.ok{padding:14px 16px;margin-bottom:16px;border:1px solid var(--ok);border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--bg-card))}.ce-sels{display:flex;flex-wrap:wrap;gap:10px 16px}.ce-subs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ce-ini{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--bg-card))}
+.ce-sb{margin-top:16px;padding-top:14px;border-top:1px solid var(--border);line-height:1.6}.ce-sb p{margin:0 0 10px}.ce-sb small{display:block;margin-top:8px}.ce-sb.ok{padding:14px 16px;margin-bottom:16px;border:1px solid var(--ok);border-radius:12px;background:color-mix(in srgb,var(--ok) 10%,var(--bg-card))}.ce-sels{display:flex;flex-wrap:wrap;gap:10px 16px}.ce-subs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.ce-txt .ce-ini{margin:0 0 10px;padding:8px 14px;border-radius:10px;background:color-mix(in srgb,var(--ok) 9%,var(--bg-card))}
 .ce-tp{display:flex;align-items:center;gap:12px;width:100%;padding:13px 8px;border:0;border-top:1px solid var(--border);background:none;color:var(--text-main);font:inherit;text-align:left}.ce-tp:first-of-type{margin-top:8px}button.ce-tp{cursor:pointer}button.ce-tp:hover{background:color-mix(in srgb,var(--primary) 9%,transparent)}.ce-tp>span{flex:1;min-width:0}.ce-tp small{display:block;color:var(--text-muted);font-size:.82rem;line-height:1.45}.ce-tp em,.ce-tp i{font-style:normal;white-space:nowrap}.ce-tp i{font-size:.82rem;color:var(--text-muted)}button.ce-tp i{color:var(--primary);font-weight:600}div.ce-tp>span b{font-weight:500;color:var(--text-soft)}
 .ce-nvc{border-color:color-mix(in srgb,var(--primary) 55%,var(--border))}.ce-nvc>p{margin:8px 0 14px;line-height:1.6;max-width:760px}.ce-nvc>.hint{margin:10px 0 0}.ce-nvr{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}.ce-nvr>div{padding:12px 14px;border-radius:12px;border-top:3px solid var(--accent);background:var(--bg-input);font-size:.88rem;line-height:1.55}.ce-nvr>.ok{border-color:var(--ok)}.ce-nvr>.warn{border-color:var(--warning)}.ce-nvr>.bad{border-color:var(--danger)}.ce-nvr b span{color:var(--text-muted)}.ce-nvr ul{list-style:none;margin:6px 0 0;padding:0}.ce-nvr li{padding:3px 0}.ce-nvr button{border:0;padding:0;background:none;color:var(--accent);font:inherit;text-align:left;cursor:pointer}
 .ce-nvq{text-align:center;font-size:1.2rem;font-weight:600;min-height:9.5em;display:flex;align-items:center;justify-content:center}.ce-nvb{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 24px}.ce-nvb .ce-tile{min-height:68px;font-size:1.05rem}.ce-nvn{display:block;margin:12px auto 18px;font-size:.92rem;padding:8px 18px}
 .ce-lei{margin:12px 0;padding:10px 16px;border:1px solid var(--border);border-radius:10px}.ce-lei summary small{color:var(--text-muted);margin-left:4px}.ce-pt{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--border)}.ce-pt:first-of-type{margin-top:8px}.ce-pt span{flex:1}.ce-pt small{display:block;color:var(--text-muted);font-size:.82rem}.ce-pt strong{white-space:nowrap}
+.ce-mt{display:block;margin-top:4px}.ce-mt.nao::before{content:"✗ ";font-weight:700;color:var(--danger)}.ce-mt.sim::before{content:"✓ ";font-weight:700;color:var(--ok)}@media(max-width:1050px){.ce-res{grid-template-columns:minmax(0,1fr);gap:12px}.ce-ind{position:static;max-height:none}.ce-ind button{padding:4px 6px}}@media(max-width:640px){.ce-ind button small{display:none}.ce-jt .ce-volta{width:100%;justify-content:center;padding:12px}.ce-fixar{width:100%;justify-content:center}.ce-fb .btn-primary,.ce-pes button{width:100%;justify-content:center}}
 @media(max-width:640px){.ce-tp{flex-wrap:wrap;gap:6px 10px}.ce-tp>span{flex:1 1 100%}.ce-nvb{padding:0 16px}.ce-nvq{font-size:1.08rem}.ce-fts{margin:0 16px 16px}.ce-esc{grid-template-columns:1fr}.ce-qh{padding:12px 16px;gap:10px;flex-wrap:wrap}.ce-enun{padding:18px 16px 14px;font-size:1rem}.ce-ops{padding:0 6px 14px}.ce-ops.duas{padding:0 16px 18px}.ce-pq{margin:0 16px 16px}.ce-qf{padding:12px 16px}.ce-qf>:nth-child(2):not(:last-child){order:3;flex:1 1 100%;justify-content:center}}`;
   document.head.appendChild(st);
   PAGES.central = pageCentral;

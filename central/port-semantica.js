@@ -27,18 +27,7 @@ centralAdd({
       av: ['Com <b>“como”</b> é comparação. Sem ele, <b>metáfora</b>.', '<b>Antítese</b>: opostos lado a lado. <b>Paradoxo</b>: opostos ao mesmo tempo.', 'A personificação também se chama <b>prosopopeia</b>.'] }
   ],
   bizus: ['Denotação: dicionário.', 'Fruta é o hiperônimo; banana, o hipônimo.', 'Ratificar confirma; retificar corrige.', 'Polissemia é da palavra; ambiguidade é da frase.', 'Tem “como”: comparação. Não tem: metáfora.'],
-  jogos: [
-    { id: 'yn-j1', tipo: 'liga', t: 'Sentido real ou figurado?', op: ['Real', 'Figurado'], itens: [
-      { q: 'A cidade dormia.', r: 1, e: 'Cidade não dorme.' }, { q: 'O bebê dormia.', r: 0, e: 'É o sentido do dicionário.' }] },
-    { id: 'yn-j2', tipo: 'liga', t: 'Hiperônimo ou hipônimo de “cachorro”?', op: ['Hiperônimo', 'Hipônimo'], itens: [
-      { q: 'Animal', r: 0, e: 'É mais amplo.' }, { q: 'Poodle', r: 1, e: 'É mais específico.' }] },
-    { id: 'yn-j3', tipo: 'liga', t: 'Qual palavra completa?', op: ['sessão', 'seção', 'cessão'], itens: [
-      { q: 'A ___ do filme começa às 20h.', r: 0, e: 'É o tempo do filme.' }, { q: 'A ___ de direitos foi assinada.', r: 2, e: 'Vem de ceder.' }, { q: 'Procure a ___ de brinquedos.', r: 1, e: 'É um setor.' }] },
-    { id: 'yn-j4', tipo: 'liga', t: 'A frase é clara ou ambígua?', op: ['Clara', 'Ambígua'], itens: [
-      { q: 'Ana encontrou Bia feliz.', r: 1, e: 'Quem estava feliz?' }, { q: 'Feliz, Ana encontrou Bia.', r: 0, e: 'Ana estava feliz.' }] },
-    { id: 'yn-j5', tipo: 'liga', t: 'Qual figura?', op: ['Metáfora', 'Hipérbole', 'Eufemismo'], itens: [
-      { q: 'Já te disse isso um milhão de vezes.', r: 1, e: 'É um exagero.' }, { q: 'Ele faltou com a verdade.', r: 2, e: 'Suaviza “mentiu”.' }, { q: 'Meu irmão é uma enciclopédia.', r: 0, e: 'Compara sem usar “como”.' }] }
-  ],
+  jogos: [{ id: 'yn-j1' }, { id: 'yn-j2' }, { id: 'yn-j3' }, { id: 'yn-j4' }, { id: 'yn-j5' }],
   fonte: {},
   lei: [],
   subs: [['den', 'Denotação e conotação'], ['sin', 'Sinônimos, antônimos e hiperônimos'], ['hom', 'Homônimos e parônimos'], ['amb', 'Polissemia e ambiguidade'], ['fig', 'Figuras de linguagem']],

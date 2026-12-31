@@ -27,18 +27,7 @@ centralAdd({
       av: ['Mínimo <b>nunca é negativo</b>.', 'O máximo é o <b>menor</b> conjunto, e não o maior.', 'O enunciado não diz quantos falam os dois: por isso há <b>mínimo e máximo</b>.'] }
   ],
   bizus: ['Elemento pertence; conjunto está contido.', '“Ou” junta; “e” cruza.', 'Contou duas vezes, tire uma.', 'Comece pelo centro.', 'Passou do total? O excesso se repete.'],
-  jogos: [
-    { id: 'xh-j1', tipo: 'liga', t: 'Qual palavra completa?', op: ['pertence', 'está contido'], itens: [
-      { q: 'O número 2 … no conjunto dos pares', r: 0, e: 'É elemento e conjunto.' }, { q: 'O conjunto dos gatos … no dos animais', r: 1, e: 'É conjunto e conjunto.' }] },
-    { id: 'xh-j2', tipo: 'liga', t: 'Qual é a operação?', op: ['União', 'Interseção', 'Diferença'], itens: [
-      { q: 'Quem joga e canta', r: 1, e: '“E” é interseção.' }, { q: 'Quem joga ou canta', r: 0, e: '“Ou” é união.' }, { q: 'Quem joga e não canta', r: 2, e: 'Tira os que cantam.' }] },
-    { id: 'xh-j3', tipo: 'liga', t: '20 leem, 15 pintam e 5 fazem os dois', op: ['15', '30'], itens: [
-      { q: 'Quantos leem ou pintam?', r: 1, e: '20 + 15 − 5 = 30.' }, { q: 'Quantos só leem?', r: 0, e: '20 − 5 = 15.' }] },
-    { id: 'xh-j4', tipo: 'liga', t: '9 fazem A e B; 4 fazem os três', op: ['4', '5'], itens: [
-      { q: 'Quantos fazem só A e B?', r: 1, e: '9 − 4 = 5.' }, { q: 'Que número vai no centro?', r: 0, e: 'O centro são os três.' }] },
-    { id: 'xh-j5', tipo: 'liga', t: 'De 10 pessoas, 8 correm e 6 nadam', op: ['4', '6'], itens: [
-      { q: 'Mínimo que faz os dois', r: 0, e: '8 + 6 − 10 = 4.' }, { q: 'Máximo que faz os dois', r: 1, e: 'É o menor dos conjuntos.' }] }
-  ],
+  jogos: [{ id: 'xh-j1' }, { id: 'xh-j2' }, { id: 'xh-j3' }, { id: 'xh-j4' }, { id: 'xh-j5' }],
   fonte: {},
   lei: [],
   subs: [['sim', 'Símbolos e subconjuntos'], ['ope', 'Operações'], ['doi', 'Dois conjuntos'], ['tre', 'Três conjuntos'], ['min', 'Mínimo e máximo em comum']],

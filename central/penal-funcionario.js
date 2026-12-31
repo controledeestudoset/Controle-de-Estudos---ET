@@ -32,17 +32,17 @@ centralAdd({
   ],
   bizus: ['Mesário não recebe, mas é funcionário para o Direito Penal.', 'Reparou antes, apaga; depois, metade. Só no culposo.', 'Concussão EXIGE; passiva PEDE; ativa OFERECE.', 'Prevarica por si; condescende com o subordinado.', 'Exação: cobrou o indevido ou cobrou humilhando.'],
   jogos: [
-    { id: 'pf-j1', tipo: 'separa', t: 'É funcionário público para fins penais?', op: ['É', 'Não é'], itens: [
-      { q: 'Mesário em dia de eleição, sem salário', r: 0, e: 'Função transitória e não remunerada também conta.' }, { q: 'Empregado de entidade paraestatal', r: 0, e: 'Equiparado pelo § 1º.' }, { q: 'Empregado de loja que vende material de escritório ao Município', r: 1, e: 'Não executa atividade típica da Administração.' }] },
-    { id: 'pf-j2', tipo: 'liga', t: 'Qual peculato?', op: ['Apropriação', 'Furto', 'Culposo'], itens: [
-      { q: 'Tesoureiro fica com o dinheiro que guardava pelo cargo', r: 0, e: 'Já tinha a posse.' }, { q: 'Servidor usa o crachá para entrar e levar um computador de outro setor', r: 1, e: 'Não tinha a posse, mas usou a facilidade do cargo.' }, { q: 'Vigia esquece o portão aberto e um ladrão leva os bens', r: 2, e: 'Contribuiu por descuido.' }] },
-    { id: 'pf-j3', tipo: 'liga', t: 'Qual crime?', op: ['Concussão', 'Corrupção passiva', 'Corrupção ativa'], itens: [
-      { q: 'O fiscal exige dinheiro', r: 0, e: 'Exigir.' }, { q: 'O motorista oferece dinheiro ao fiscal', r: 2, e: 'Oferecer.' }, { q: 'O fiscal pede dinheiro', r: 1, e: 'Solicitar.' }, { q: 'O fiscal aceita promessa de presente', r: 1, e: 'Aceitar promessa.' }] },
-    { id: 'pf-j4', tipo: 'liga', t: 'Qual crime?', op: ['Prevaricação', 'Condescendência criminosa', 'Advocacia administrativa'], itens: [
-      { q: 'Atrasa processo por ódio ao interessado', r: 0, e: 'Sentimento pessoal.' }, { q: 'Por pena, não pune o subordinado', r: 1, e: 'Indulgência.' }, { q: 'Defende interesse de um amigo em outra repartição, usando o cargo', r: 2, e: 'Patrocina interesse privado.' }] },
-    { id: 'pf-j5', tipo: 'separa', t: 'É excesso de exação?', op: ['Sim', 'Não'], itens: [
-      { q: 'Cobrar imposto que sabe ser indevido', r: 0, e: 'Art. 316, § 1º.' }, { q: 'Cobrar imposto devido expondo o contribuinte a vexame', r: 0, e: 'O meio vexatório também configura.' }, { q: 'Exigir propina para si', r: 1, e: 'É concussão.' }] }
-  ],
+    { id: 'pf-j1', itens: [
+      { q: 'O mesário, por atuar de forma transitória e sem remuneração, não é considerado funcionário público para efeitos penais.', gab: 'E', x: ['não é considerado', 'é considerado'], com: 'A lei diz: “<b>ainda que</b> transitoriamente ou sem remuneração”.' },
+      { q: 'Equipara-se a funcionário público quem trabalha para empresa contratada para executar qualquer serviço de interesse da administração pública.', gab: 'E', x: ['qualquer serviço de interesse', 'atividade típica'], com: 'Quem apenas fornece um bem ou serviço de apoio não entra.' }] },
+    { id: 'pf-j2', itens: [
+      { q: 'No peculato doloso, a reparação do dano antes da sentença irrecorrível extingue a punibilidade.', gab: 'E', x: ['doloso', 'culposo'], com: 'No doloso, reparar pode reduzir a pena, mas <b>não extingue</b> a punibilidade.' },
+      { q: 'O servidor que, sem ter a posse do bem, o subtrai valendo-se da facilidade que o cargo lhe proporciona comete furto qualificado.', gab: 'E', x: ['furto qualificado', 'peculato'], com: 'É o <b>peculato-furto</b> (art. 312, § 1º).' }] },
+    { id: 'pf-j3', itens: [
+      { q: 'O servidor que solicita vantagem indevida em razão da função, mas não chega a recebê-la, responde por corrupção passiva tentada.', gab: 'E', x: ['tentada', 'consumada'], com: 'O verbo <b>solicitar</b> já consuma o crime.' },
+      { q: 'O funcionário que deixa de praticar ato de ofício, com infração de dever funcional, cedendo a pedido de outra pessoa, comete prevaricação.', gab: 'E', x: ['prevaricação', 'corrupção passiva privilegiada'], com: 'Na <b>prevaricação</b>, o motivo é interesse ou sentimento pessoal.' }] },
+    { id: 'pf-j4' },
+    { id: 'pf-j5' }],
   fonte: {
     a327: { r: 'Código Penal, art. 327', u: CP, t: 'Considera-se funcionário público, para os efeitos penais, quem, embora <b>transitoriamente ou sem remuneração</b>, exerce cargo, emprego ou função pública.<br>§ 1º - Equipara-se a funcionário público quem exerce cargo, emprego ou função em entidade <b>paraestatal</b>, e quem trabalha para empresa prestadora de serviço contratada ou conveniada para a execução de <b>atividade típica</b> da Administração Pública.' },
     a312: { r: 'Código Penal, art. 312, caput e § 1º', u: CP, t: '<b>Apropriar-se</b> o funcionário público de dinheiro, valor ou qualquer outro bem móvel, <b>público ou particular</b>, de que tem a <b>posse em razão do cargo</b>, ou <b>desviá-lo</b>, em proveito próprio ou alheio […].<br>§ 1º - Aplica-se a mesma pena, se o funcionário público, embora <b>não tendo a posse</b> […], o <b>subtrai</b>, ou concorre para que seja subtraído, em proveito próprio ou alheio, <b>valendo-se de facilidade</b> que lhe proporciona a qualidade de funcionário.' },

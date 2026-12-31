@@ -33,18 +33,7 @@ centralAdd({
       av: ['Os prazos são em dias <b>úteis</b>.', 'Ação judicial com o <b>mesmo pedido</b> encerra a discussão administrativa.', 'Nem todo ente precisa de duas instâncias: só acima de <b>100 mil</b> habitantes.'] }
   ],
   bizus: ['Imune não paga, mas é fiscalizado.', 'Devedor inscrito pode aparecer na lista; a renda dele, não.', 'Dívida ativa: certeza que admite prova em contrário.', 'Não vencida, penhorada ou suspensa: certidão que salva.', 'Vinte dias úteis para impugnar e para recorrer.'],
-  jogos: [
-    { id: 'hb-j1', tipo: 'liga', t: 'Deve informar o Fisco, se intimado por escrito?', op: ['Deve', 'Não deve'], itens: [
-      { q: 'Banco, sobre bens de um cliente', r: 0, e: 'Está no artigo 197.' }, { q: 'Advogado, sobre fato coberto por segredo', r: 1, e: 'O segredo profissional é a exceção.' }] },
-    { id: 'hb-j2', tipo: 'liga', t: 'O Fisco pode divulgar?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Nome de quem está na dívida ativa', r: 0, e: 'Está no artigo 198, § 3º.' }, { q: 'O lucro de uma empresa', r: 1, e: 'É situação econômica protegida.' }] },
-    { id: 'hb-j3', tipo: 'liga', t: 'Sobre a dívida ativa', op: ['Certo', 'Errado'], itens: [
-      { q: 'A presunção não admite prova em contrário', r: 1, e: 'Ela é relativa.' }, { q: 'O erro na certidão pode ser corrigido', r: 0, e: 'Até a decisão de primeira instância.' }] },
-    { id: 'hb-j4', tipo: 'liga', t: 'A certidão vale como negativa?', op: ['Vale', 'Não vale'], itens: [
-      { q: 'Dívida parcelada em dia', r: 0, e: 'A exigibilidade está suspensa.' }, { q: 'Dívida declarada, vencida e não paga', r: 1, e: 'A recusa é legítima.' }] },
-    { id: 'hb-j5', tipo: 'liga', t: 'Qual é o prazo, em dias úteis?', op: ['5', '20'], itens: [
-      { q: 'Impugnar o auto de infração', r: 1, e: 'Está no artigo 208-D, I.' }, { q: 'Embargos de declaração', r: 0, e: 'Está no artigo 208-D, IV.' }] }
-  ],
+  jogos: [{ id: 'hb-j1' }, { id: 'hb-j2' }, { id: 'hb-j3' }, { id: 'hb-j4' }, { id: 'hb-j5' }],
   fonte: {
     b194: { r: 'CTN, art. 194, § 1º', u: C, t: 'A legislação a que se refere êste artigo aplica-se às pessoas naturais ou jurídicas, <b>contribuintes ou não, inclusive</b> às que gozem de <b>imunidade</b> tributária ou de <b>isenção</b> de caráter pessoal.' },
     b196: { r: 'CTN, art. 196, § 2º (LC 236/2026)', u: C, t: 'O procedimento de fiscalização será <b>precedido de emissão de documento</b> que preveja o início da fiscalização, o qual deverá conter as seguintes informações: I – a <b>identificação</b> da autoridade […] e do contribuinte […]; II – os trabalhos a serem desenvolvidos […], com a identificação do <b>objeto</b> da fiscalização, o <b>período</b> a ser examinado e o rol de documentos fiscais […]; III – a forma de confirmação de sua <b>autenticidade</b> pelo contribuinte; e IV – o <b>prazo de duração</b> do procedimento.' },
@@ -148,8 +137,8 @@ centralAdd({
       alt: ['responde pessoalmente;', 'só responde a processo disciplinar;', 'não responde, pois não é o contribuinte;', 'só responde se o contribuinte morrer;', 'responde só pelos juros.'], gab: 0, com: 'Ele também pode responder na área <b>penal</b> e na <b>disciplinar</b>.', ex: ['', 'Ele também responde pelo crédito.', 'O CTN cria essa responsabilidade.', 'O CTN não exige isso.', 'O crédito também entra.'] },
     { id: 'hb-fgv17', b: 'FGV', tipo: 'ME', s: 'pro', d: 2, k: 'hb-c16', l: ['b208c'], pg: 'x-xxx', q: 'Uma empresa recorreu no Fisco contra um auto de infração. Antes do julgamento, entrou na Justiça com ação sobre o mesmo objeto. O recurso administrativo:',
       alt: ['continua normalmente;', 'fica prejudicado, pois houve renúncia à via administrativa;', 'deve ser julgado antes da ação;', 'impede a ação judicial;', 'será decidido pelo juiz e pelo Fisco, juntos.'], gab: 1, com: 'A decisão da <b>Justiça</b> prevalece.', ex: ['A ação importa desistência.', '', 'Não há essa ordem.', 'O acesso à Justiça é livre.', 'Não há decisão conjunta.'] },
-    { id: 'hb-fcc09', b: 'FCC', tipo: 'ME', s: 'fis', d: 2, k: 'hb-c3', l: ['b197'], pg: 'xx-xx', q: 'Os tabeliães, bancos e corretores são obrigados a prestar informações sobre bens de terceiros mediante',
-      alt: ['pedido verbal.', 'autorização do terceiro.', 'intimação escrita.', 'pagamento de taxa.', 'publicação em jornal.'], gab: 2, com: 'A exceção é o fato coberto por <b>segredo</b> legal.', ex: ['O CTN exige forma escrita.', 'O CTN não exige isso.', '', 'O CTN não prevê isso.', 'O CTN não prevê isso.'] },
+    { id: 'hb-fcc09', b: 'FCC', tipo: 'ME', s: 'fis', d: 2, k: 'hb-c3', l: ['b197'], pg: 'cc-cc', q: 'Os tabeliães, bancos e corretores são obrigados a prestar informações sobre bens de terceiros mediante',
+      alt: ['ordem judicial.', 'autorização do terceiro.', 'intimação escrita.', 'requisição do Ministério Público.', 'convênio com o fisco.'], gab: 2, com: 'A exceção é o fato coberto por <b>segredo</b> legal.', ex: ['A própria autoridade administrativa pode exigir as informações.', 'A autorização do interessado é dispensada.', '', 'A iniciativa é da autoridade administrativa.', 'O convênio serve à troca de dados entre os fiscos.'] },
     { id: 'hb-fcc10', b: 'FCC', tipo: 'ME', s: 'fis', d: 2, k: 'hb-c4', l: ['b200'], pg: 'xx-xx', q: 'O auxílio da força pública pode ser requisitado pela autoridade fiscal quando',
       alt: ['houver crime já julgado.', 'o contribuinte atrasar o tributo.', 'houver embaraço ou desacato no exercício de suas funções.', 'o contribuinte pedir parcelamento.', 'houver autorização do contribuinte.'], gab: 2, com: 'Pode ser a força <b>federal, estadual ou municipal</b>.', ex: ['O CTN não exige crime.', 'O atraso não basta.', '', 'Isso não é embaraço.', 'O CTN não exige isso.'] },
     { id: 'hb-fcc11', b: 'FCC', tipo: 'ME', s: 'sig', d: 2, k: 'hb-c6', l: ['b198'], pg: 'x-xxx', q: 'Não é vedada ao Fisco a divulgação de informações relativas',

@@ -37,18 +37,7 @@ centralAdd({
       av: ['<b>Lançamento</b> separa as duas: antes, decadência; depois, prescrição.', 'É o <b>despacho</b> que manda citar que interrompe, e não a citação.', 'No tributo, a prescrição apaga o próprio <b>crédito</b>, e não só a ação.'] }
   ],
   bizus: ['Pagou, acertou, perdoou, perdeu o prazo ou decidiu: acabou.', 'Multa paga não quita tributo.', 'Pedir de volta: 5 anos. Negaram: 2 anos.', 'Transação, os dois cedem; remissão, só o Fisco.', 'Decadência é de lançar; prescrição é de cobrar.'],
-  jogos: [
-    { id: 'ju-j1', tipo: 'liga', t: 'O que acontece com o crédito?', op: ['Extingue', 'Suspende', 'Exclui'], itens: [
-      { q: 'Remissão', r: 0, e: 'É o perdão da dívida.' }, { q: 'Parcelamento', r: 1, e: 'A cobrança para, mas a dívida continua.' }, { q: 'Anistia', r: 2, e: 'É caso de exclusão.' }] },
-    { id: 'ju-j2', tipo: 'liga', t: 'Verdade sobre pagamento?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Pagar a multa quita o tributo', r: 1, e: 'São dívidas diferentes.' }, { q: 'Sem prazo na lei, vence em 30 dias da notificação', r: 0, e: 'É o artigo 160.' }] },
-    { id: 'ju-j3', tipo: 'liga', t: 'Qual é o prazo?', op: ['2 anos', '5 anos'], itens: [
-      { q: 'Pedir a restituição', r: 1, e: 'É o artigo 168.' }, { q: 'Anular a decisão que negou a restituição', r: 0, e: 'É o artigo 169.' }] },
-    { id: 'ju-j4', tipo: 'liga', t: 'Qual é a forma?', op: ['Compensação', 'Transação', 'Remissão'], itens: [
-      { q: 'Fisco e contribuinte cedem um pouco', r: 1, e: 'São concessões mútuas.' }, { q: 'A lei permite perdoar dívida pequena', r: 2, e: 'É perdão.' }, { q: 'Cada um deve ao outro', r: 0, e: 'É encontro de contas.' }] },
-    { id: 'ju-j5', tipo: 'liga', t: 'Decadência ou prescrição?', op: ['Decadência', 'Prescrição'], itens: [
-      { q: 'O Fisco não lançou a tempo', r: 0, e: 'Perdeu o direito de constituir.' }, { q: 'O Fisco lançou, mas não cobrou a tempo', r: 1, e: 'Perdeu a cobrança.' }] }
-  ],
+  jogos: [{ id: 'ju-j1' }, { id: 'ju-j2' }, { id: 'ju-j3' }, { id: 'ju-j4' }, { id: 'ju-j5' }],
   fonte: {
     j156: { r: 'CTN, art. 156', u: C, t: '<b>Extinguem</b> o crédito tributário: I - o <b>pagamento</b>; II - a <b>compensação</b>; III - a <b>transação</b>; IV - <b>remissão</b>; V - a <b>prescrição e a decadência</b>; VI - a conversão de depósito em renda; VII - o pagamento antecipado e a homologação do lançamento […]; VIII - a consignação em pagamento […]; IX - a decisão administrativa irreformável […]; X - a decisão judicial passada em julgado. XI – a <b>dação em pagamento em bens imóveis</b>, na forma e condições estabelecidas em lei. XII – a <b>sentença arbitral</b>, […] <b>favorável ao sujeito passivo</b> transitada em julgado; XIII – o <b>cumprimento do acordo de mediação</b>.' },
     j157: { r: 'CTN, arts. 157, 158, 160 e 161, § 1º', u: C, t: 'Artigo 157. A imposição de penalidade <b>não ilide</b> o pagamento integral do crédito tributário. Artigo 158. O pagamento de um crédito <b>não importa em presunção</b> de pagamento: I - quando parcial, das prestações em que se decomponha; II - quando total, de outros créditos […]. Artigo 160. Quando a legislação tributária não fixar o tempo do pagamento, o vencimento do crédito ocorre <b>trinta dias depois</b> da data em que se considera o sujeito passivo <b>notificado</b> do lançamento. […] Artigo 161, § 1º Se a lei não dispuser de modo diverso, os juros de mora são calculados à taxa de <b>um por cento ao mês</b>.' },

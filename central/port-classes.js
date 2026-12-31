@@ -29,18 +29,7 @@ centralAdd({
       av: ['<b>Bastantes</b> = muitas, varia. <b>Bastante</b> = muito, não varia.', '<b>Um</b> é artigo quando é “um qualquer”; <b>numeral</b> quando conta: “Só <b>um</b> aluno faltou”.', 'O <b>“a”</b> pode ser artigo, preposição ou pronome.'] }
   ],
   bizus: ['O artigo faz virar substantivo.', 'Verbo no composto não varia.', 'Foi para o plural e não mudou: advérbio.', 'Causa, posse ou matéria: o “de” muda de sentido.', 'Cabe “o qual”: pronome. Cabe “isso”: conjunção.'],
-  jogos: [
-    { id: 'yp-j1', tipo: 'liga', t: 'A palavra “jovem” é o quê?', op: ['Substantivo', 'Adjetivo'], itens: [
-      { q: 'O jovem saiu cedo.', r: 0, e: 'Dá nome e tem artigo.' }, { q: 'Contrataram um médico jovem.', r: 1, e: 'Caracteriza “médico”.' }] },
-    { id: 'yp-j2', tipo: 'liga', t: 'Qual parte vai para o plural?', op: ['As duas', 'Só a primeira', 'Só a segunda'], itens: [
-      { q: 'saca-rolha', r: 2, e: '“Saca” é verbo.' }, { q: 'pão de ló', r: 1, e: 'Há preposição no meio.' }, { q: 'segunda-feira', r: 0, e: 'Número e nome variam.' }] },
-    { id: 'yp-j3', tipo: 'liga', t: 'Advérbio ou adjetivo?', op: ['Advérbio', 'Adjetivo'], itens: [
-      { q: 'O carro custou caro.', r: 0, e: 'Modifica “custou”.' }, { q: 'O carro caro sumiu.', r: 1, e: 'Caracteriza “carro”.' }] },
-    { id: 'yp-j4', tipo: 'liga', t: 'Qual é o sentido da preposição?', op: ['Causa', 'Posse', 'Companhia'], itens: [
-      { q: 'O carro de Paulo', r: 1, e: 'O carro pertence a Paulo.' }, { q: 'Chorou de alegria', r: 0, e: 'A alegria foi o motivo.' }, { q: 'Viajou com a irmã', r: 2, e: 'A irmã foi junto.' }] },
-    { id: 'yp-j5', tipo: 'liga', t: 'O “que” é pronome ou conjunção?', op: ['Pronome', 'Conjunção'], itens: [
-      { q: 'Espero que volte.', r: 1, e: 'Espero isso.' }, { q: 'A casa que comprei', r: 0, e: 'A casa a qual comprei.' }] }
-  ],
+  jogos: [{ id: 'yp-j1' }, { id: 'yp-j2' }, { id: 'yp-j3' }, { id: 'yp-j4' }, { id: 'yp-j5' }],
   fonte: {},
   lei: [],
   subs: [['sub', 'Substantivo e adjetivo'], ['plu', 'Plural dos compostos'], ['adv', 'Advérbio'], ['pre', 'Preposição'], ['mes', 'A mesma palavra, outra classe']],

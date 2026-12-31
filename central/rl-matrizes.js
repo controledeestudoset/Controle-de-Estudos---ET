@@ -29,18 +29,7 @@ centralAdd({
       av: ['<b>Hipotenusa</b> é o lado maior, em frente ao ângulo reto.', 'Seno de 30° é <b>1/2</b>. Cosseno de 60°, também.', 'Procurou um <b>cateto</b>? Subtraia os quadrados.'] }
   ],
   bizus: ['Linha vezes coluna.', 'Cruz e menos.', 'Triângulo é metade do retângulo.', 'Dobrou tudo: área 4, volume 8.', 'Seno é oposto sobre hipotenusa.'],
-  jogos: [
-    { id: 'xw-j1', tipo: 'liga', t: 'Dá para multiplicar?', op: ['Dá', 'Não dá'], itens: [
-      { q: '3 × 2 com 2 × 4', r: 0, e: 'O 2 e o 2 coincidem.' }, { q: '3 × 2 com 3 × 2', r: 1, e: 'São 2 colunas e 3 linhas.' }] },
-    { id: 'xw-j2', tipo: 'liga', t: 'Qual é o determinante?', op: ['0', '7'], itens: [
-      { q: 'Linhas (3, 1) e (2, 3)', r: 1, e: '9 − 2 = 7.' }, { q: 'Linhas (1, 2) e (3, 6)', r: 0, e: 'As linhas são proporcionais: 6 − 6.' }] },
-    { id: 'xw-j3', tipo: 'liga', t: 'Qual é a área?', op: ['12', '24'], itens: [
-      { q: 'Triângulo de base 6 e altura 4', r: 0, e: '6 × 4 ÷ 2.' }, { q: 'Retângulo de 6 por 4', r: 1, e: '6 × 4.' }] },
-    { id: 'xw-j4', tipo: 'liga', t: 'Quantas vezes aumenta?', op: ['4', '8'], itens: [
-      { q: 'A área, quando os lados dobram', r: 0, e: '2 × 2.' }, { q: 'O volume, quando todas as medidas dobram', r: 1, e: '2 × 2 × 2.' }] },
-    { id: 'xw-j5', tipo: 'liga', t: 'Triângulo 3-4-5: ângulo oposto ao lado 3', op: ['3/5', '4/5', '3/4'], itens: [
-      { q: 'Seno', r: 0, e: 'Oposto ÷ hipotenusa.' }, { q: 'Cosseno', r: 1, e: 'Adjacente ÷ hipotenusa.' }, { q: 'Tangente', r: 2, e: 'Oposto ÷ adjacente.' }] }
-  ],
+  jogos: [{ id: 'xw-j1' }, { id: 'xw-j2' }, { id: 'xw-j3' }, { id: 'xw-j4' }, { id: 'xw-j5' }],
   fonte: {},
   lei: [],
   subs: [['mat', 'Matrizes'], ['det', 'Determinante'], ['are', 'Áreas'], ['vol', 'Volumes'], ['tri', 'Triângulo retângulo']],

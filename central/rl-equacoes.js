@@ -31,18 +31,7 @@ centralAdd({
       av: ['O log é o <b>expoente</b>.', 'Log do produto é <b>soma</b>, e não produto dos logs.', 'Crescimento que dobra: valor inicial × 2 elevado ao <b>número de dobras</b>.'] }
   ],
   bizus: ['Mudou de lado, trocou de sinal.', 'Delta negativo, nenhuma raiz real.', 'O fixo é b; o que varia é a.', 'a negativo, curva triste, ponto máximo.', 'Logaritmo é expoente.'],
-  jogos: [
-    { id: 'xq-j1', tipo: 'liga', t: 'Quanto vale x?', op: ['3', '5'], itens: [
-      { q: '2x + 1 = 11', r: 1, e: '2x = 10.' }, { q: '4x − 2 = 10', r: 0, e: '4x = 12.' }] },
-    { id: 'xq-j2', tipo: 'liga', t: 'Quantas raízes reais?', op: ['Nenhuma', 'Duas diferentes'], itens: [
-      { q: 'Δ = 16', r: 1, e: 'Delta positivo.' }, { q: 'Δ = −4', r: 0, e: 'Delta negativo.' }] },
-    { id: 'xq-j3', tipo: 'liga', t: 'A reta sobe ou desce?', op: ['Sobe', 'Desce'], itens: [
-      { q: 'f(x) = −3x + 20', r: 1, e: 'O número do x é negativo.' }, { q: 'f(x) = 2x − 50', r: 0, e: 'O número do x é positivo.' }] },
-    { id: 'xq-j4', tipo: 'liga', t: 'Máximo ou mínimo?', op: ['Máximo', 'Mínimo'], itens: [
-      { q: 'f(x) = −2x² + 8x', r: 0, e: 'a negativo: a curva abre para baixo.' }, { q: 'f(x) = x² − 9', r: 1, e: 'a positivo: a curva abre para cima.' }] },
-    { id: 'xq-j5', tipo: 'liga', t: 'Quanto vale?', op: ['2', '4'], itens: [
-      { q: 'log₃ 9', r: 0, e: '3² = 9.' }, { q: 'x, em 2ˣ = 16', r: 1, e: '16 = 2⁴.' }] }
-  ],
+  jogos: [{ id: 'xq-j1' }, { id: 'xq-j2' }, { id: 'xq-j3' }, { id: 'xq-j4' }, { id: 'xq-j5' }],
   fonte: {},
   lei: [],
   subs: [['pri', 'Primeiro grau e sistemas'], ['seg', 'Segundo grau'], ['fun', 'Função do primeiro grau'], ['par', 'Função do segundo grau'], ['exp', 'Exponencial e logaritmo']],

@@ -45,18 +45,7 @@ centralAdd({
       av: ['A regra é o lugar do <b>prestador</b>, e não o do cliente.', '<b>Obra</b> e limpeza de vias: lugar da <b>execução</b>.', 'Benefício que leve a carga a menos de <b>2%</b> é proibido, salvo exceções como a construção civil.'] }
   ],
   bizus: ['Zona urbana: lei municipal e dois melhoramentos.', 'Valor pode, local e uso podem; tamanho não.', 'Vivos, oneroso e imóvel: ITBI.', 'Locar coisa móvel não é serviço.', 'ISS: piso de 2, teto de 5.'],
-  jogos: [
-    { id: 'hg-j1', tipo: 'liga', t: 'Qual é o imposto?', op: ['IPTU', 'ITR'], itens: [
-      { q: 'Casa em bairro com água e calçamento', r: 0, e: 'Está na zona urbana.' }, { q: 'Horta comercial comprovada, dentro da cidade', r: 1, e: 'O uso é rural.' }] },
-    { id: 'hg-j2', tipo: 'liga', t: 'A alíquota do IPTU pode variar por isso?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Localização do imóvel', r: 0, e: 'Está no artigo 156, § 1º.' }, { q: 'Tamanho da área construída', r: 1, e: 'O STF não admite.' }] },
-    { id: 'hg-j3', tipo: 'liga', t: 'ITBI ou ITCMD?', op: ['ITBI', 'ITCMD'], itens: [
-      { q: 'Venda de um apartamento', r: 0, e: 'É ato oneroso entre vivos.' }, { q: 'Doação de um terreno', r: 1, e: 'Não há pagamento.' }] },
-    { id: 'hg-j4', tipo: 'liga', t: 'Há ISS?', op: ['Há', 'Não há'], itens: [
-      { q: 'Trabalho do empregado para o patrão', r: 1, e: 'É relação de emprego.' }, { q: 'Conserto feito por oficina', r: 0, e: 'É serviço da lista.' }] },
-    { id: 'hg-j5', tipo: 'liga', t: 'A alíquota de ISS é válida?', op: ['Válida', 'Inválida'], itens: [
-      { q: '3%', r: 0, e: 'Está entre 2% e 5%.' }, { q: '6%', r: 1, e: 'Passa do teto de 5%.' }] }
-  ],
+  jogos: [{ id: 'hg-j1' }, { id: 'hg-j2' }, { id: 'hg-j3' }, { id: 'hg-j4' }, { id: 'hg-j5' }],
   fonte: {
     g32: { r: 'CTN, art. 32, caput e § 1º', u: C, t: 'O impôsto, de competência dos Municípios, sôbre a propriedade predial e territorial urbana tem como fato gerador a <b>propriedade, o domínio útil ou a posse</b> de bem imóvel por natureza ou por acessão física […], localizado na <b>zona urbana</b> do Município. § 1º […] entende-se como zona urbana a definida em <b>lei municipal</b>; observado o requisito mínimo da existência de melhoramentos indicados em pelo menos <b>2 (dois)</b> dos incisos seguintes […]: I - meio-fio ou <b>calçamento</b>, com canalização de águas pluviais; II - abastecimento de <b>água</b>; III - sistema de <b>esgotos</b> sanitários; IV - rêde de <b>iluminação</b> pública […]; V - <b>escola</b> primária ou pôsto de saúde a uma distância máxima de <b>3 (três) quilômetros</b> do imóvel considerado.' },
     g33: { r: 'CTN, art. 33', u: C, t: 'A base do cálculo do impôsto é o <b>valor venal</b> do imóvel. Parágrafo único. Na determinação da base de cálculo, <b>não se considera o valor dos bens móveis</b> mantidos, em caráter permanente ou temporário, no imóvel […].' },

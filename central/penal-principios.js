@@ -34,18 +34,7 @@ centralAdd({
       av: ['Crime contra o Presidente só entra se for contra a <b>vida</b> ou a <b>liberdade</b>.', 'Crime praticado por <b>brasileiro</b> é hipótese <b>condicionada</b>.', 'Na incondicionada, <b>não importa</b> ter sido absolvido ou condenado lá.'] }
   ],
   bizus: ['Só lei, antes e clara.', 'Insignificância é MARI: mínima, ausência, reduzido, inexpressiva.', 'Melhorou, volta. Piorou, só daqui para a frente.', 'LUTA: lugar, ubiquidade; tempo, atividade.', 'Idêntica desconta; diversa atenua.'],
-  jogos: [
-    { id: 'lx-j1', tipo: 'liga', t: 'Pode no direito penal?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Analogia que ajuda o réu', r: 0, e: 'Ela não cria crime nem aumenta pena.' }, { q: 'Medida provisória que cria crime', r: 1, e: 'Só a lei cria crime.' }] },
-    { id: 'lx-j2', tipo: 'liga', t: 'Passa para os herdeiros?', op: ['Passa', 'Não passa'], itens: [
-      { q: 'Reparação do dano', r: 0, e: 'Vale até o valor da herança recebida.' }, { q: 'Pena de multa', r: 1, e: 'Multa é pena.' }] },
-    { id: 'lx-j3', tipo: 'liga', t: 'A lei nova alcança o fato anterior?', op: ['Alcança', 'Não alcança'], itens: [
-      { q: 'Lei que reduz a pena', r: 0, e: 'Ela favorece o réu.' }, { q: 'Lei que aumenta a pena', r: 1, e: 'Vale só para fatos futuros.' }] },
-    { id: 'lx-j4', tipo: 'liga', t: 'Qual teoria?', op: ['Atividade', 'Ubiquidade'], itens: [
-      { q: 'Tempo do crime', r: 0, e: 'Vale o momento da conduta.' }, { q: 'Lugar do crime', r: 1, e: 'Valem o lugar da conduta e o do resultado.' }] },
-    { id: 'lx-j5', tipo: 'liga', t: 'Depende de condições?', op: ['Não depende', 'Depende'], itens: [
-      { q: 'Crime contra a vida do Presidente, no exterior', r: 0, e: 'É extraterritorialidade incondicionada.' }, { q: 'Furto cometido por brasileiro no exterior', r: 1, e: 'É extraterritorialidade condicionada.' }] }
-  ],
+  jogos: [{ id: 'lx-j1' }, { id: 'lx-j2' }, { id: 'lx-j3' }, { id: 'lx-j4' }, { id: 'lx-j5' }],
   fonte: {
     c39: { r: 'Constituição, art. 5º, XXXIX e XL', u: C, t: 'Artigo 5º […] XXXIX - não há crime <b>sem lei anterior</b> que o defina, nem pena <b>sem prévia cominação legal</b>;<br>XL - a lei penal <b>não retroagirá</b>, salvo para <b>beneficiar o réu</b>;' },
     c62: { r: 'Constituição, art. 62, § 1º, I, “b”', u: C, t: 'Artigo 62. […] § 1º É <b>vedada</b> a edição de <b>medidas provisórias</b> sobre matéria:<br>I - relativa a: […]<br>b) <b>direito penal</b>, processual penal e processual civil;' },
@@ -180,8 +169,8 @@ centralAdd({
       alt: ['do resultado.', 'da denúncia.', 'da sentença.', 'da ação ou omissão, ainda que outro seja o do resultado.', 'da prisão.'], gab: 3, com: 'É a teoria da <b>atividade</b>.', ex: ['O Código não adotou esse critério.', 'Ela é ato do processo.', 'Ela é ato do processo.', '', 'Ela não define o tempo do crime.'] },
     { id: 'lx-fcc19', b: 'FCC', tipo: 'ME', s: 'lug', d: 2, k: 'lx-c17', l: ['p5'], pg: 'x-xxx', q: 'A embarcação brasileira de propriedade privada é extensão do território nacional quando se achar',
       alt: ['em qualquer lugar do mundo.', 'em alto-mar.', 'em porto estrangeiro.', 'em mar territorial estrangeiro.', 'em rio de outro país.'], gab: 1, com: 'A <b>pública</b> é que o é onde quer que esteja.', ex: ['Isso vale para a pública.', '', 'Ali vale a lei do outro país.', 'Ali vale a lei do outro país.', 'Ali vale a lei do outro país.'] },
-    { id: 'lx-fcc20', b: 'FCC', tipo: 'ME', s: 'ext', d: 2, k: 'lx-c19', l: ['p7'], pg: 'xx-xx', q: 'A aplicação da lei brasileira ao crime cometido por brasileiro no estrangeiro depende, entre outras condições, de',
-      alt: ['ser o agente réu primário.', 'ter a vítima perdoado.', 'entrar o agente no território nacional.', 'ser a vítima brasileira.', 'ter havido confissão.'], gab: 2, com: 'O fato deve também ser <b>punível</b> no país onde ocorreu.', ex: ['O Código não exige isso.', 'O Código não exige isso.', '', 'O Código não exige isso.', 'O Código não exige isso.'] }
+    { id: 'lx-fcc20', b: 'FCC', tipo: 'ME', s: 'ext', d: 2, k: 'lx-c19', l: ['p7'], pg: 'cc-cc', q: 'A aplicação da lei brasileira ao crime cometido por brasileiro no estrangeiro depende, entre outras condições, de',
+      alt: ['ser o agente reincidente.', 'haver requisição do ministro da Justiça.', 'entrar o agente no território nacional.', 'ser a vítima brasileira.', 'haver tratado de extradição com o país.'], gab: 2, com: 'O fato deve também ser <b>punível</b> no país onde ocorreu.', ex: ['A reincidência não é condição.', 'A requisição vale para o crime de estrangeiro contra brasileiro.', '', 'O crime contra brasileiro é outra hipótese (art. 7º, § 3º).', 'O crime deve estar entre os que admitem extradição, mas não se exige tratado.'] }
   ]
 });
 })();

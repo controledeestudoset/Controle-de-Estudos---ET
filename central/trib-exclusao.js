@@ -34,17 +34,13 @@ centralAdd({
   ],
   bizus: ['Isenção é do tributo; anistia é da multa.', 'Contrato promete, mas só a lei isenta.', 'Prazo certo E condição: aí a isenção fica firme.', 'Anistia olha para trás e não perdoa fraude.', 'Perdoou dívida lançada? Remissão.'],
   jogos: [
-    { id: 'jv-j1', tipo: 'liga', t: 'Isenção ou anistia?', op: ['Isenção', 'Anistia'], itens: [
-      { q: 'A lei perdoa multas de atraso já aplicáveis', r: 1, e: 'Perdoa a infração.' }, { q: 'A lei dispensa o IPVA de táxis', r: 0, e: 'Dispensa o tributo.' }] },
-    { id: 'jv-j2', tipo: 'liga', t: 'Sobre a isenção', op: ['Certo', 'Errado'], itens: [
-      { q: 'Um contrato pode criá-la sem lei', r: 1, e: 'Ela sempre vem de lei.' }, { q: 'Pode valer só em uma região', r: 0, e: 'É o artigo 176, parágrafo único.' }] },
-    { id: 'jv-j3', tipo: 'liga', t: 'A lei pode revogar livremente?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Isenção sem prazo e sem condição', r: 0, e: 'É a regra.' }, { q: 'Isenção por dez anos, sob condições já cumpridas', r: 1, e: 'Tem prazo certo e condições.' }] },
-    { id: 'jv-j4', tipo: 'liga', t: 'A anistia alcança?', op: ['Alcança', 'Não alcança'], itens: [
-      { q: 'Atraso cometido antes da lei, sem fraude', r: 0, e: 'É infração anterior.' }, { q: 'Uso de nota falsa para esconder venda', r: 1, e: 'Houve fraude.' }] },
-    { id: 'jv-j5', tipo: 'liga', t: 'Qual é o nome?', op: ['Imunidade', 'Isenção', 'Remissão'], itens: [
-      { q: 'Lei perdoa imposto já lançado', r: 2, e: 'Extingue o crédito.' }, { q: 'Lei dispensa o tributo de um grupo', r: 1, e: 'Exclui o crédito.' }, { q: 'Constituição proíbe imposto sobre livros', r: 0, e: 'Está na Constituição.' }] }
-  ],
+    { id: 'jv-j1', itens: [
+      { q: 'A exclusão do crédito tributário dispensa o cumprimento das obrigações acessórias ligadas à obrigação principal excluída.', gab: 'E', x: ['dispensa', 'não dispensa'], com: 'O isento não paga, mas pode ter de <b>declarar</b>.' },
+      { q: 'A remissão exclui o crédito tributário relativo às penalidades decorrentes de infração à lei.', gab: 'E', x: ['remissão', 'anistia'], com: 'A <b>remissão</b> é perdão da dívida e <b>extingue</b> o crédito.' }] },
+    { id: 'jv-j2' },
+    { id: 'jv-j3' },
+    { id: 'jv-j4' },
+    { id: 'jv-j5' }],
   fonte: {
     v175: { r: 'CTN, art. 175', u: C, t: '<b>Excluem</b> o crédito tributário: I - a <b>isenção</b>; II - a <b>anistia</b>. Parágrafo único. a exclusão do crédito tributário <b>não dispensa</b> o cumprimento das <b>obrigações acessórias</b> dependentes da obrigação principal cujo crédito seja excluído, ou dela conseqüentes.' },
     v176: { r: 'CTN, art. 176', u: C, t: 'A isenção, <b>ainda quando prevista em contrato</b>, é sempre decorrente de <b>lei</b> que especifique as condições e requisitos exigidos para a sua concessão, os <b>tributos</b> a que se aplica e, sendo caso, o <b>prazo</b> de sua duração. Parágrafo único. a isenção pode ser restrita a determinada <b>região</b> do território da entidade tributante, em função de condições a ela peculiares.' },
@@ -110,7 +106,7 @@ centralAdd({
     { id: 'jv-fcc05', b: 'FCC', tipo: 'ME', s: 'ani', d: 2, k: 'jv-c9', l: ['v180'], pg: 'cccc-', q: 'A anistia abrange exclusivamente as infrações cometidas',
       alt: ['por servidores públicos.', 'com dolo ou simulação.', 'por empresas em falência.', 'nos cinco anos seguintes à lei.', 'anteriormente à vigência da lei que a concede.'], gab: 4, com: 'O texto usa a palavra <b>exclusivamente</b>.', ex: ['Não há esse limite.', 'Essas ficam fora.', 'Não há esse limite.', 'Ela não olha para a frente.', ''] },
     { id: 'jv-fcc06', b: 'FCC', tipo: 'ME', s: 'ani', d: 2, k: 'jv-c12', l: ['v181'], pg: 'cc-cc', q: 'A anistia pode ser concedida limitadamente, sob condição de',
-      alt: ['apoio político ao governo.', 'mudança de ramo da empresa.', 'pagamento do tributo no prazo fixado pela lei.', 'confissão de crime.', 'venda de um imóvel.'], gab: 2, com: 'É a <b>alínea d</b> do artigo 181.', ex: ['Isso fere a impessoalidade.', 'O CTN não prevê isso.', '', 'O CTN não prevê isso.', 'O CTN não prevê isso.'] },
+      alt: ['parcelamento prévio da dívida.', 'inexistência de infrações anteriores.', 'pagamento do tributo no prazo fixado pela lei.', 'desistência de recursos administrativos.', 'oferecimento de garantia real.'], gab: 2, com: 'É a <b>alínea d</b> do artigo 181.', ex: ['O CTN fala em pagamento, e não em parcelamento.', 'Os antecedentes não estão entre as limitações do art. 181.', '', 'A desistência não está entre as limitações do art. 181.', 'A garantia não está entre as limitações do art. 181.'] },
     { id: 'jv-fcc07', b: 'FCC', tipo: 'ME', s: 'ise', d: 2, k: 'jv-c16', l: ['v111'], pg: '-cccc', q: 'A legislação tributária que dispõe sobre outorga de isenção interpreta-se',
       alt: ['literalmente.', 'por equidade.', 'sempre a favor do contribuinte.', 'por analogia.', 'segundo os costumes.'], gab: 0, com: 'Não cabe <b>ampliar</b> o benefício.', ex: ['', 'Ela não dispensa tributo devido.', 'Essa regra é para infrações, na dúvida.', 'Ela ampliaria o benefício.', 'O CTN não prevê isso.'] },
     { id: 'jv-fcc08', b: 'FCC', tipo: 'ME', s: 'ise', d: 2, k: 'jv-c7', l: ['v176'], pg: 'ccc-c', q: 'Em função de condições peculiares, a isenção pode ser restrita a',

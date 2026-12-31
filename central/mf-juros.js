@@ -27,19 +27,15 @@ centralAdd({
   ],
   bizus: ['Simples: sempre sobre o começo.', 'Se aparecer 1,331, pense em 10% por 3 períodos.', 'Bancário é misto: conta dias reais, mas ano de 360.', 'Menos de um período, o simples ganha.', 'Linear dá mais que exponencial.'],
   jogos: [
-    { id: 'mj-j1', tipo: 'liga', t: 'Juros simples sobre R$ 1.000. Quanto rende?', op: ['R$ 60', 'R$ 100', 'R$ 120'], itens: [
-      { q: '2% ao mês, 3 meses', r: 0, e: '1.000 × 0,02 × 3.' }, { q: '1% ao mês, 1 ano', r: 2, e: '1.000 × 0,01 × 12.' }, { q: '5% ao mês, 2 meses', r: 1, e: '1.000 × 0,05 × 2.' }] },
-    { id: 'mj-j2', tipo: 'liga', t: 'Juros compostos sobre R$ 100. Qual o montante?', op: ['R$ 121', 'R$ 144', 'R$ 133,10'], itens: [
-      { q: '10% ao mês, 2 meses', r: 0, e: '1,1² = 1,21.' }, { q: '20% ao mês, 2 meses', r: 1, e: '1,2² = 1,44.' }, { q: '10% ao mês, 3 meses', r: 2, e: '1,1³ = 1,331.' }] },
-    { id: 'mj-j3', tipo: 'liga', t: 'Qual contagem de dias?', op: ['Exatos', 'Comerciais', 'Bancários'], itens: [
-      { q: 'Dias do calendário e ano de 365', r: 0, e: 'Tudo real.' }, { q: 'Meses de 30 dias e ano de 360', r: 1, e: 'Tudo arredondado.' }, { q: 'Dias do calendário e ano de 360', r: 2, e: 'Mistura os dois.' }] },
-    { id: 'mj-j4', tipo: 'liga', t: 'Mesma taxa mensal: qual rende mais?', op: ['Simples', 'Compostos', 'Iguais'], itens: [
-      { q: '15 dias', r: 0, e: 'Prazo menor que um período.' }, { q: '1 mês', r: 2, e: 'Um período exato.' }, { q: '2 meses', r: 1, e: 'Prazo maior que um período.' }] },
-    { id: 'mj-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'Na convenção linear, aplicam-se juros [compostos] à parte fracionária do prazo.', c: 'simples', e: 'Compostos só na parte inteira.' },
-      { q: 'O montante pela convenção linear é [menor] que pela exponencial.', c: 'maior', e: 'Na fração de período, o simples rende mais.' }] }
-  ],
+    { id: 'mj-j1' },
+    { id: 'mj-j2' },
+    { id: 'mj-j3' },
+    { id: 'mj-j4', itens: [
+      { q: 'Para o mesmo capital e a mesma taxa mensal, o montante composto supera o simples em qualquer prazo.', gab: 'E', x: ['supera o simples em qualquer prazo', 'é menor que o simples em prazos inferiores a um mês'], com: 'Antes de completar um período, o <b>simples</b> rende mais.' },
+      { q: 'Um capital aplicado a 10% ao mês, por exatamente um mês, produz montantes iguais nos juros simples e nos compostos.', gab: 'C', com: 'No <b>primeiro</b> período não há juros sobre juros.' }] },
+    { id: 'mj-j5' }],
   lei: [],
+  blk: [['mj-c1', 'mj-c7'], ['mj-c2'], ['mj-c4', 'mj-c6'], ['mj-c3'], ['mj-c5']],
   subs: [['simples', 'Juros simples'], ['comp', 'Juros compostos'], ['prazo', 'Taxa, prazo e convenções'], ['compara', 'Simples × compostos']],
   tec: [],
   cards: [

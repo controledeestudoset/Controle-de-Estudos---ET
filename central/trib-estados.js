@@ -39,18 +39,7 @@ centralAdd({
       av: ['<b>Imóvel</b> segue o lugar onde fica, na herança e na doação.', 'Bem móvel: domicílio do <b>falecido</b> ou do <b>doador</b>, e não de quem recebe.', 'A progressividade é <b>obrigatória</b>.'] }
   ],
   bizus: ['Mudou de dono, ICMS; só mudou de galpão, não.', 'Comprador contribuinte paga a diferença; se não é, paga o vendedor.', 'Vendeu por menos que o presumido? Peça de volta.', 'IPVA tem piso do Senado; ITCMD tem teto.', 'Imóvel, onde está; móvel, onde morava quem deu.'],
-  jogos: [
-    { id: 'hf-j1', tipo: 'liga', t: 'Há ICMS?', op: ['Há', 'Não há'], itens: [
-      { q: 'Pessoa física importa um carro', r: 0, e: 'Não precisa ser comerciante.' }, { q: 'Loja envia estoque à sua filial', r: 1, e: 'O dono é o mesmo.' }] },
-    { id: 'hf-j2', tipo: 'liga', t: 'Quem recolhe a diferença de alíquota?', op: ['Comprador', 'Vendedor'], itens: [
-      { q: 'Comprador é pessoa física não contribuinte', r: 1, e: 'Cabe ao remetente.' }, { q: 'Comprador é empresa contribuinte', r: 0, e: 'Cabe ao destinatário.' }] },
-    { id: 'hf-j3', tipo: 'liga', t: 'Para trás ou para a frente?', op: ['Para trás', 'Para a frente'], itens: [
-      { q: 'A fábrica recolhe pelas vendas futuras', r: 1, e: 'O fato ainda vai ocorrer.' }, { q: 'O laticínio recolhe pelo leite já vendido pelos produtores', r: 0, e: 'O fato já ocorreu.' }] },
-    { id: 'hf-j4', tipo: 'liga', t: 'Paga IPVA?', op: ['Paga', 'Não paga'], itens: [
-      { q: 'Lancha de passeio', r: 0, e: 'O imposto alcança os aquáticos.' }, { q: 'Trator agrícola', r: 1, e: 'Está nas exceções.' }] },
-    { id: 'hf-j5', tipo: 'liga', t: 'Qual Estado cobra o ITCMD?', op: ['Onde está o bem', 'Domicílio do doador'], itens: [
-      { q: 'Doação de dinheiro', r: 1, e: 'É bem móvel.' }, { q: 'Doação de uma casa', r: 0, e: 'É bem imóvel.' }] }
-  ],
+  jogos: [{ id: 'hf-j1' }, { id: 'hf-j2' }, { id: 'hf-j3' }, { id: 'hf-j4' }, { id: 'hf-j5' }],
   fonte: {
     f155: { r: 'CF, art. 155, caput e § 2º, IX, a, e X, a e d', u: F, t: 'Compete aos <b>Estados e ao Distrito Federal</b> instituir impostos sobre: I - transmissão <b>causa mortis e doação</b>, de quaisquer bens ou direitos; II - operações relativas à <b>circulação de mercadorias</b> e sobre prestações de serviços de transporte <b>interestadual e intermunicipal</b> e de <b>comunicação</b> […]; III - propriedade de <b>veículos automotores</b>. […] IX - incidirá também: a) sobre a entrada de bem ou mercadoria <b>importados</b> do exterior por pessoa física ou jurídica, <b>ainda que não seja contribuinte habitual</b> […]; X - não incidirá: a) sobre operações que destinem mercadorias para o <b>exterior</b> […], assegurada a <b>manutenção</b> e o aproveitamento do montante do imposto cobrado nas operações e prestações anteriores; […] d) nas prestações de serviço de comunicação nas modalidades de radiodifusão sonora e de sons e imagens de <b>recepção livre e gratuita</b>;' },
     f49: { r: 'STF, ADC 49, e LC 87/1996, art. 12, I', u: N, t: 'Em resumo nosso: o STF decidiu que <b>não há ICMS</b> no envio de mercadoria entre estabelecimentos do <b>mesmo titular</b>, porque o bem não muda de dono. A LC 87/1996 foi ajustada e hoje fala só em <b>saída de mercadoria de estabelecimento de contribuinte</b>.' },

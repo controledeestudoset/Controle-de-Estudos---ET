@@ -29,18 +29,7 @@ centralAdd({
       av: ['No R, a contagem começa no <b>1</b>. No Python, no <b>0</b>.', '<b>mean(x, na.rm = TRUE)</b> calcula a média sem os ausentes. Sem isso, o resultado é <b>NA</b>.', 'No R, o bloco vai entre <b>chaves</b>, e não pelo recuo.'] }
   ],
   bizus: ['O recuo faz parte do código.', 'Tupla é trancada; lista é livre.', 'Começa no zero, e o fim não entra.', 'pandas para tabela; Matplotlib para gráfico.', 'No R, o primeiro é o 1.'],
-  jogos: [
-    { id: 'wf-j1', tipo: 'liga', t: 'Quanto dá em Python?', op: ['3', '1', '9'], itens: [
-      { q: '10 // 3', r: 0, e: 'É a divisão arredondada para baixo.' }, { q: '10 % 3', r: 1, e: 'É o resto.' }, { q: '3 ** 2', r: 2, e: 'É a potência.' }] },
-    { id: 'wf-j2', tipo: 'liga', t: 'Qual coleção usar?', op: ['Tupla', 'Conjunto', 'Dicionário'], itens: [
-      { q: 'Valores que não podem mudar', r: 0, e: 'Tupla é imutável.' }, { q: 'Tirar os repetidos', r: 1, e: 'Conjunto não repete.' }, { q: 'Achar o nome pelo CPF', r: 2, e: 'O CPF é a chave.' }] },
-    { id: 'wf-j3', tipo: 'liga', t: 'x = [7, 8, 9]. Quanto vale?', op: ['7', '8', '9'], itens: [
-      { q: 'x[0]', r: 0, e: 'O zero é o primeiro.' }, { q: 'x[1]', r: 1, e: 'O um é o segundo.' }, { q: 'x[-1]', r: 2, e: 'O menos um é o último.' }] },
-    { id: 'wf-j4', tipo: 'liga', t: 'Qual biblioteca?', op: ['pandas', 'Matplotlib', 'scikit-learn'], itens: [
-      { q: 'Fazer um gráfico de linhas', r: 1, e: 'Ela desenha gráficos.' }, { q: 'Ler uma tabela de arquivo CSV', r: 0, e: 'Usa read_csv().' }, { q: 'Treinar um classificador', r: 2, e: 'É de aprendizado de máquina.' }] },
-    { id: 'wf-j5', tipo: 'liga', t: 'É do Python ou do R?', op: ['Python', 'R'], itens: [
-      { q: 'A primeira posição é a 1', r: 1, e: 'No Python, é a 0.' }, { q: 'O bloco é marcado pelo recuo', r: 0, e: 'No R, usam-se chaves.' }] }
-  ],
+  jogos: [{ id: 'wf-j1' }, { id: 'wf-j2' }, { id: 'wf-j3' }, { id: 'wf-j4' }, { id: 'wf-j5' }],
   fonte: {},
   lei: [],
   subs: [['bas', 'Python: o básico'], ['col', 'Coleções'], ['pos', 'Posições, laços e funções'], ['bib', 'Bibliotecas do Python'], ['r', 'Linguagem R']],

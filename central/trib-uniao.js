@@ -34,18 +34,7 @@ centralAdd({
       av: ['IPI <b>seletivo</b> é uma característica. <b>Imposto Seletivo</b> é outro imposto.', 'Os <b>bens</b> vêm por lei complementar; as <b>alíquotas</b>, por lei ordinária.', 'Não incide sobre <b>energia elétrica</b> e telecomunicações.'] }
   ],
   bizus: ['II, IE, IPI e IOF: o Executivo gira o botão da alíquota.', 'Generalidade são pessoas; universalidade são rendas.', 'IPI deve ser seletivo; é obrigação, não escolha.', 'ITR castiga a terra parada.', 'Seletivo cobra uma vez só e não vai na exportação.'],
-  jogos: [
-    { id: 'hd-j1', tipo: 'liga', t: 'O Executivo pode mudar a alíquota?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'IOF', r: 0, e: 'Está na lista do artigo 153, § 1º.' }, { q: 'Imposto de renda', r: 1, e: 'Depende de lei.' }] },
-    { id: 'hd-j2', tipo: 'liga', t: 'Qual é o critério do IR?', op: ['Generalidade', 'Universalidade', 'Progressividade'], itens: [
-      { q: 'Quem ganha mais tem alíquota maior', r: 2, e: 'A alíquota sobe com a renda.' }, { q: 'Alcança todas as pessoas', r: 0, e: 'Olha para quem paga.' }, { q: 'Alcança todas as rendas', r: 1, e: 'Olha para o que se ganha.' }] },
-    { id: 'hd-j3', tipo: 'liga', t: 'Há IPI?', op: ['Há', 'Não há'], itens: [
-      { q: 'Venda de geladeira para outro país', r: 1, e: 'A exportação não paga.' }, { q: 'Desembaraço de máquina importada', r: 0, e: 'É um dos momentos do CTN.' }] },
-    { id: 'hd-j4', tipo: 'liga', t: 'Sobre o ITR', op: ['Certo', 'Errado'], itens: [
-      { q: 'O Município pode optar por cobrá-lo', r: 0, e: 'Sem reduzir o imposto.' }, { q: 'Toda terra rural é isenta', r: 1, e: 'Só a pequena gleba, com condições.' }] },
-    { id: 'hd-j5', tipo: 'liga', t: 'O Imposto Seletivo incide?', op: ['Incide', 'Não incide'], itens: [
-      { q: 'Energia elétrica', r: 1, e: 'A Constituição a exclui.' }, { q: 'Produto nocivo à saúde listado em lei complementar', r: 0, e: 'É o alvo do imposto.' }] }
-  ],
+  jogos: [{ id: 'hd-j1' }, { id: 'hd-j2' }, { id: 'hd-j3' }, { id: 'hd-j4' }, { id: 'hd-j5' }],
   fonte: {
     d153: { r: 'CF, art. 153, caput e § 1º', u: F, t: 'Compete à <b>União</b> instituir impostos sobre: I - <b>importação</b> de produtos estrangeiros; II - <b>exportação</b>, para o exterior, de produtos nacionais ou nacionalizados; III - <b>renda</b> e proventos de qualquer natureza; IV - produtos <b>industrializados</b>; V - operações de <b>crédito, câmbio e seguro</b>, ou relativas a títulos ou valores mobiliários; VI - propriedade territorial <b>rural</b>; VII - grandes fortunas, nos termos de lei complementar. VIII - produção, extração, comercialização ou importação de bens e serviços <b>prejudiciais à saúde ou ao meio ambiente</b>, nos termos de lei complementar. § 1º É facultado ao <b>Poder Executivo</b>, atendidas as condições e os limites estabelecidos em lei, <b>alterar as alíquotas</b> dos impostos enumerados nos incisos <b>I, II, IV e V</b>.' },
     d1535: { r: 'CF, art. 153, § 5º', u: F, t: 'O <b>ouro</b>, quando definido em lei como <b>ativo financeiro</b> ou instrumento cambial, sujeita-se <b>exclusivamente</b> à incidência do imposto de que trata o inciso V do caput deste artigo, devido na operação de origem; a alíquota mínima será de <b>um por cento</b> […].' },

@@ -29,18 +29,7 @@ centralAdd({
       av: ['A <b>27001</b> certifica. A <b>27002</b> orienta.', 'Versão 2022: <b>93 controles</b>, em <b>4 temas</b>: organizacionais, de pessoas, físicos e tecnológicos.', 'O limite de R$ 50 milhões é <b>por infração</b>.'] }
   ],
   bizus: ['Saúde e biometria: dado sensível.', 'Controlador decide; operador executa.', 'Necessidade é o mínimo.', 'Consentimento não é o único caminho.', '27001 exige; 27002 orienta.'],
-  jogos: [
-    { id: 'wh-j1', tipo: 'liga', t: 'O dado pessoal é sensível?', op: ['Sensível', 'Comum'], itens: [
-      { q: 'Impressão digital', r: 0, e: 'É dado biométrico.' }, { q: 'Endereço de casa', r: 1, e: 'Não está na lista dos sensíveis.' }] },
-    { id: 'wh-j2', tipo: 'liga', t: 'Quem é?', op: ['Controlador', 'Operador', 'Encarregado'], itens: [
-      { q: 'Loja que decide usar os dados dos clientes', r: 0, e: 'Ela toma as decisões.' }, { q: 'Empresa contratada que processa os dados da loja', r: 1, e: 'Age em nome da loja.' }, { q: 'Quem recebe as reclamações dos titulares', r: 2, e: 'É o canal de comunicação.' }] },
-    { id: 'wh-j3', tipo: 'liga', t: 'Qual princípio foi violado?', op: ['Necessidade', 'Qualidade'], itens: [
-      { q: 'Pedir a religião para vender um sapato', r: 0, e: 'Pediu mais do que o preciso.' }, { q: 'Manter endereço errado, mesmo avisado', r: 1, e: 'O dado precisa ser exato.' }] },
-    { id: 'wh-j4', tipo: 'liga', t: 'É hipótese válida para dado sensível?', op: ['É', 'Não é'], itens: [
-      { q: 'Proteger a vida do titular', r: 0, e: 'Está na lista do dado sensível.' }, { q: 'Proteger o crédito', r: 1, e: 'Só vale para o dado comum.' }] },
-    { id: 'wh-j5', tipo: 'liga', t: 'ISO 27001 ou 27002?', op: ['27001', '27002'], itens: [
-      { q: 'Certificar o sistema de gestão', r: 0, e: 'Traz os requisitos.' }, { q: 'Orientar como aplicar um controle', r: 1, e: 'É guia de controles.' }] }
-  ],
+  jogos: [{ id: 'wh-j1' }, { id: 'wh-j2' }, { id: 'wh-j3' }, { id: 'wh-j4' }, { id: 'wh-j5' }],
   fonte: {
     h4: { r: 'LGPD, art. 4º, I a III', u: L, t: 'Artigo 4º Esta Lei <b>não se aplica</b> ao tratamento de dados pessoais: I - realizado por pessoa natural para fins exclusivamente <b>particulares e não econômicos</b>; II - realizado para fins exclusivamente: a) <b>jornalístico e artísticos</b>; ou b) acadêmicos, aplicando-se a esta hipótese os artigos 7º e 11 desta Lei; III - realizado para fins exclusivos de: a) <b>segurança pública</b>; b) defesa nacional; c) segurança do Estado; ou d) atividades de investigação e repressão de infrações penais; […]' },
     h5: { r: 'LGPD, art. 5º, I a III', u: L, t: 'Artigo 5º […] I - dado pessoal: informação relacionada a pessoa natural <b>identificada ou identificável</b>; II - dado pessoal <b>sensível</b>: dado pessoal sobre origem racial ou étnica, convicção religiosa, opinião política, filiação a sindicato ou a organização de caráter religioso, filosófico ou político, dado referente à <b>saúde</b> ou à vida sexual, dado genético ou <b>biométrico</b>, quando vinculado a uma pessoa natural; III - dado <b>anonimizado</b>: dado relativo a titular que não possa ser identificado, considerando a utilização de meios técnicos razoáveis e disponíveis na ocasião de seu tratamento; […]' },

@@ -27,19 +27,9 @@ centralAdd({
       av: ['<b>Menos</b> e <b>alerta</b> nunca variam.', '“<b>Anexas</b> as notas”, mas “<b>em anexo</b>” não varia.', 'Adjetivo depois de dois nomes: plural ou o mais próximo. “Contrato e nota <b>antigos</b>/<b>antiga</b>.”'] }
   ],
   bizus: ['Pergunte ao verbo: quem? A palavra principal da resposta manda.', 'Sujeito depois do verbo: dois jeitos certos.', 'QUE olha para trás; QUEM prefere o singular.', 'HAVER de existir não vai ao plural, nem leva o auxiliar.', 'Troque BASTANTE por MUITO: se virar “muitos”, vira “bastantes”.'],
-  jogos: [
-    { id: 'cn-j1', tipo: 'separa', t: 'A concordância está certa?', op: ['Certa', 'Errada'], itens: [
-      { q: 'A lista dos aprovados foi publicada.', r: 0, e: 'O núcleo é “lista”.' }, { q: 'O preço dos produtos subiram.', r: 1, e: 'O núcleo é “preço”: subiu.' }, { q: 'Faltam dois documentos.', r: 0, e: 'O sujeito é “dois documentos”.' }, { q: 'Cabem aos fiscais conferir as notas.', r: 1, e: 'O sujeito é a oração “conferir as notas”: cabe.' }] },
-    { id: 'cn-j2', tipo: 'liga', t: 'Como fica o verbo?', op: ['Só plural', 'Plural ou singular', 'Só singular'], itens: [
-      { q: 'O diretor e a secretária (chegar)', r: 0, e: 'Sujeito composto antes do verbo.' }, { q: '(Chegar) o diretor e a secretária', r: 1, e: 'Depois do verbo, os dois jeitos valem.' }, { q: 'Ana ou Bia (ser) a presidente', r: 2, e: 'Só uma será.' }] },
-    { id: 'cn-j3', tipo: 'liga', t: 'O verbo pode ir para o plural?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'A maioria dos alunos passou', r: 0, e: 'Aceita “passaram”.' }, { q: 'Mais de um aluno passou', r: 1, e: 'Concorda com “um”.' }, { q: 'Grande parte dos fiscais viajou', r: 0, e: 'Aceita “viajaram”.' }] },
-    { id: 'cn-j4', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: '[Haviam] muitas pessoas na fila.', c: 'Havia', e: '“Haver” com sentido de existir fica no singular.' }, { q: '[Fazem] três meses que ele saiu.', c: 'Faz', e: '“Fazer” de tempo fica no singular.' }, { q: '[Tratam-se] de casos antigos.', c: 'Trata-se', e: 'Com preposição depois do “se”, fica no singular.' }] },
-    { id: 'cn-j5', tipo: 'separa', t: 'A concordância está certa?', op: ['Certa', 'Errada'], itens: [
-      { q: 'Ela está meio cansada.', r: 0, e: '“Meio” é advérbio: não varia.' }, { q: 'Seguem anexo as notas.', r: 1, e: 'O certo é “anexas”.' }, { q: 'Havia bastantes erros.', r: 0, e: 'Equivale a “muitos”.' }, { q: 'É proibido a entrada.', r: 1, e: 'Com artigo, varia: proibida.' }] }
-  ],
+  jogos: [{ id: 'cn-j1' }, { id: 'cn-j2' }, { id: 'cn-j3' }, { id: 'cn-j4' }, { id: 'cn-j5' }],
   lei: [],
+  blk: [['cn-c1', 'cn-c2'], ['cn-c3', 'cn-c12'], ['cn-c4', 'cn-c7'], ['cn-c5', 'cn-c6'], ['cn-c8', 'cn-c9', 'cn-c10', 'cn-c11']],
   subs: [['suj', 'Sujeito e verbo'], ['esp', 'Partes, porcentagens, “que” e “quem”'], ['imp', 'Haver, fazer e verbos com “se”'], ['nom', 'Concordância nominal']],
   tec: [],
   cards: [

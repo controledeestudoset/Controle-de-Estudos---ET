@@ -29,18 +29,7 @@ centralAdd({
       av: ['Formal: <b>1/6 até metade</b>. Continuado: <b>1/6 a 2/3</b>.', 'No continuado há <b>várias</b> ações. No formal, <b>uma só</b>.', 'O <b>triplo</b> exige dolo, violência ou grave ameaça e vítimas <b>diferentes</b>.'] }
   ],
   bizus: ['Sem vínculo, sem concurso.', 'Coautor faz junto; partícipe dá força.', 'Pessoal fica; elementar passa.', 'Várias ações, soma. Uma ação, aumenta.', 'Continuado vai a 2/3; formal para na metade.'],
-  jogos: [
-    { id: 'te-j1', tipo: 'liga', t: 'Há concurso de pessoas?', op: ['Há', 'Não há'], itens: [
-      { q: 'Um adere, na hora, ao furto do outro', r: 0, e: 'Não precisa de acordo prévio.' }, { q: 'Dois atiram na vítima sem saber um do outro', r: 1, e: 'É autoria colateral.' }] },
-    { id: 'te-j2', tipo: 'liga', t: 'Qual é a figura?', op: ['Coautor', 'Partícipe', 'Autor mediato'], itens: [
-      { q: 'Segura a vítima enquanto o outro leva o dinheiro', r: 0, e: 'Ele executa parte do roubo.' }, { q: 'Empresta a arma', r: 1, e: 'É auxílio material.' }, { q: 'Usa um doente mental sem discernimento para matar', r: 2, e: 'O executor foi só instrumento.' }] },
-    { id: 'te-j3', tipo: 'liga', t: 'Passa para o comparsa?', op: ['Passa', 'Não passa'], itens: [
-      { q: 'Condição de funcionário, conhecida, no peculato', r: 0, e: 'É elementar do crime.' }, { q: 'Reincidência', r: 1, e: 'É condição pessoal.' }] },
-    { id: 'te-j4', tipo: 'liga', t: 'Soma ou aumenta?', op: ['Soma', 'Aumenta'], itens: [
-      { q: 'Dois crimes, com duas ações independentes', r: 0, e: 'É concurso material.' }, { q: 'Duas lesões culposas, com uma só ação', r: 1, e: 'É concurso formal próprio.' }] },
-    { id: 'te-j5', tipo: 'liga', t: 'Qual é o aumento?', op: ['1/6 até metade', '1/6 a 2/3'], itens: [
-      { q: 'Concurso formal próprio', r: 0, e: 'Há uma só ação.' }, { q: 'Crime continuado comum', r: 1, e: 'Há várias ações em sequência.' }] }
-  ],
+  jogos: [{ id: 'te-j1' }, { id: 'te-j2' }, { id: 'te-j3' }, { id: 'te-j4' }, { id: 'te-j5' }],
   fonte: {
     a29: { r: 'Código Penal, art. 29', u: P, t: 'Artigo 29 - Quem, <b>de qualquer modo</b>, concorre para o crime incide nas penas a este cominadas, <b>na medida de sua culpabilidade</b>.<br>§ 1º - Se a participação for de <b>menor importância</b>, a pena pode ser diminuída de <b>um sexto a um terço</b>.<br>§ 2º - Se algum dos concorrentes quis participar de <b>crime menos grave</b>, ser-lhe-á aplicada a <b>pena deste</b>; essa pena será aumentada <b>até metade</b>, na hipótese de ter sido <b>previsível</b> o resultado mais grave.' },
     a30: { r: 'Código Penal, arts. 30 e 31', u: P, t: 'Artigo 30 - Não se comunicam as circunstâncias e as condições de <b>caráter pessoal</b>, salvo quando <b>elementares do crime</b>.<br>Artigo 31 - O ajuste, a determinação ou instigação e o auxílio, salvo disposição expressa em contrário, <b>não são puníveis</b>, se o crime não chega, <b>pelo menos, a ser tentado</b>.' },

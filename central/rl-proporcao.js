@@ -27,18 +27,7 @@ centralAdd({
       av: ['<b>Não some</b> as taxas seguidas.', 'Para voltar ao preço antigo, <b>divida</b>: somar 30% a 70 não dá 100.', 'Variação é a diferença ÷ valor <b>inicial</b>.'] }
   ],
   bizus: ['Inversa: menor número, maior parte.', 'Mais gente, menos dias.', 'Conte o trabalho total.', 'Por cento de por cento, multiplique.', 'Aumentos seguidos não se somam.'],
-  jogos: [
-    { id: 'xg-j1', tipo: 'liga', t: 'R$ 100,00 divididos na proporção de 1 e 4', op: ['R$ 20,00', 'R$ 80,00'], itens: [
-      { q: 'Divisão direta: parte do número 1', r: 0, e: '100 ÷ 5 = 20.' }, { q: 'Divisão inversa: parte do número 1', r: 1, e: 'O menor número recebe mais.' }] },
-    { id: 'xg-j2', tipo: 'liga', t: 'Direta ou inversa?', op: ['Direta', 'Inversa'], itens: [
-      { q: 'Quilos de arroz e preço pago', r: 0, e: 'O dobro de arroz custa o dobro.' }, { q: 'Velocidade e tempo da mesma viagem', r: 1, e: 'Mais rápido, menos tempo.' }] },
-    { id: 'xg-j3', tipo: 'liga', t: 'Obra de 120 horas de trabalho', op: ['3 dias', '5 dias'], itens: [
-      { q: '4 pessoas, 6 horas por dia', r: 1, e: '120 ÷ 24 = 5.' }, { q: '5 pessoas, 8 horas por dia', r: 0, e: '120 ÷ 40 = 3.' }] },
-    { id: 'xg-j4', tipo: 'liga', t: 'Quanto é?', op: ['5%', '25%'], itens: [
-      { q: '1/4 em porcentagem', r: 1, e: '1 ÷ 4 = 0,25.' }, { q: '10% de 50%', r: 0, e: '0,1 × 0,5 = 0,05.' }] },
-    { id: 'xg-j5', tipo: 'liga', t: 'Por quanto se multiplica?', op: ['1,15', '0,85'], itens: [
-      { q: 'Desconto de 15%', r: 1, e: '1 − 0,15.' }, { q: 'Aumento de 15%', r: 0, e: '1 + 0,15.' }] }
-  ],
+  jogos: [{ id: 'xg-j1' }, { id: 'xg-j2' }, { id: 'xg-j3' }, { id: 'xg-j4' }, { id: 'xg-j5' }],
   fonte: {},
   lei: [],
   subs: [['raz', 'Razão e divisão proporcional'], ['dir', 'Regra de três simples'], ['com', 'Regra de três composta'], ['por', 'Porcentagem'], ['var', 'Aumentos e descontos']],

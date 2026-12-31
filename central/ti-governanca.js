@@ -36,18 +36,7 @@ centralAdd({
       av: ['<b>BPM</b> gere. <b>BPMN</b> desenha.', '<b>Losango</b> divide ou une caminhos. <b>Círculo</b> é evento.', 'Processo de <b>suporte</b> não entrega valor direto ao cliente.'] }
   ],
   bizus: ['Governança dirige; gestão executa.', 'EDM é o único de governança.', 'Incidente é o efeito; problema é a causa.', 'Projeto acaba; processo se repete.', 'AS-IS é hoje; TO-BE é o futuro.'],
-  jogos: [
-    { id: 'wg-j1', tipo: 'liga', t: 'Governança ou gestão?', op: ['Governança', 'Gestão'], itens: [
-      { q: 'Definir a direção da organização', r: 0, e: 'É dirigir.' }, { q: 'Executar o plano de trabalho', r: 1, e: 'É fazer acontecer.' }] },
-    { id: 'wg-j2', tipo: 'liga', t: 'O domínio do COBIT 2019 é de quê?', op: ['Governança', 'Gestão'], itens: [
-      { q: 'EDM', r: 0, e: 'É o único de governança.' }, { q: 'DSS', r: 1, e: 'Cuida da entrega e do suporte.' }] },
-    { id: 'wg-j3', tipo: 'liga', t: 'Incidente ou problema?', op: ['Incidente', 'Problema'], itens: [
-      { q: 'O e-mail parou agora', r: 0, e: 'É a interrupção.' }, { q: 'O defeito que derruba o e-mail toda semana', r: 1, e: 'É a causa.' }] },
-    { id: 'wg-j4', tipo: 'liga', t: 'É projeto ou rotina?', op: ['Projeto', 'Rotina'], itens: [
-      { q: 'Criar um novo aplicativo em seis meses', r: 0, e: 'Tem fim e resultado único.' }, { q: 'Fechar a folha todo mês', r: 1, e: 'Repete-se sempre.' }] },
-    { id: 'wg-j5', tipo: 'liga', t: 'Qual é o símbolo no BPMN?', op: ['Retângulo', 'Círculo', 'Losango'], itens: [
-      { q: 'Início do processo', r: 1, e: 'É um evento.' }, { q: 'Conferir documento', r: 0, e: 'É uma atividade.' }, { q: 'Aprovado ou não?', r: 2, e: 'O caminho se divide.' }] }
-  ],
+  jogos: [{ id: 'wg-j1' }, { id: 'wg-j2' }, { id: 'wg-j3' }, { id: 'wg-j4' }, { id: 'wg-j5' }],
   fonte: {},
   lei: [],
   subs: [['gov', 'Governança e gestão'], ['cob', 'COBIT 2019'], ['iti', 'ITIL 4'], ['prj', 'Projetos e PMBOK 7'], ['bpm', 'Processos: BPM e BPMN']],

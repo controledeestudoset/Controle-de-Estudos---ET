@@ -31,17 +31,13 @@ centralAdd({
   ],
   bizus: ['Mesma data antes de somar.', 'Parcela = financiado ÷ fator.', 'No ato, multiplica; com carência, divide.', 'O último depósito não rende.', 'Para sempre? Parcela dividida pela taxa.'],
   jogos: [
-    { id: 'rr-j1', tipo: 'separa', t: 'A 10% ao ano, compostos. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'R$ 100 hoje equivalem a R$ 110 em 1 ano', r: 0, e: '100 × 1,10.' }, { q: 'R$ 100 hoje equivalem a R$ 120 em 2 anos', r: 1, e: 'São R$ 121: 100 × 1,21.' }] },
-    { id: 'rr-j2', tipo: 'separa', t: 'Na renda postecipada, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A primeira parcela vence no fim do primeiro período', r: 0, e: 'É a definição.' }, { q: 'O valor atual é a soma simples das parcelas', r: 1, e: 'Cada uma deve ser trazida para hoje.' }] },
-    { id: 'rr-j3', tipo: 'liga', t: 'Qual renda?', op: ['Antecipada', 'Diferida', 'Postecipada'], itens: [
-      { q: 'Primeira parcela no ato da compra', r: 0, e: 'Sem espera.' }, { q: 'Compre agora e comece a pagar em 90 dias, com parcelas mensais', r: 1, e: 'Há carência.' }, { q: 'Primeira parcela mensal em 30 dias', r: 2, e: 'No fim do primeiro mês.' }] },
-    { id: 'rr-j4', tipo: 'separa', t: 'Depósitos no fim de cada mês. Logo após o último, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O último depósito ainda não rendeu juros', r: 0, e: 'Acabou de entrar.' }, { q: 'Todos os depósitos renderam o mesmo', r: 1, e: 'O primeiro rendeu mais.' }] },
-    { id: 'rr-j5', tipo: 'liga', t: 'R$ 100 por mês, para sempre, a 1% ao mês. Qual o valor atual?', op: ['R$ 10.000', 'R$ 10.100'], itens: [
-      { q: 'Primeira parcela em 30 dias', r: 0, e: '100 ÷ 0,01.' }, { q: 'Primeira parcela no ato', r: 1, e: '10.000 + 100.' }] }
-  ],
+    { id: 'rr-j1' },
+    { id: 'rr-j2', itens: [
+      { q: 'Duas parcelas mensais de R$ 1.210,00, com a primeira um mês após a compra, a 10% ao mês, têm valor atual de R$ 2.310,00.', gab: 'E', x: ['R$ 2.310,00', 'R$ 2.100,00'], com: '1.210 ÷ 1,10 + 1.210 ÷ 1,21 = 1.100 + 1.000. Os 2.310 supõem a primeira parcela <b>no ato</b>.' },
+      { q: 'Um financiamento de R$ 8.000,00 em parcelas postecipadas iguais, com fator de valor atual igual a 5, tem parcelas de R$ 1.600,00.', gab: 'C', com: 'Parcela = valor financiado <b>÷</b> fator.' }] },
+    { id: 'rr-j3' },
+    { id: 'rr-j4' },
+    { id: 'rr-j5' }],
   fonte: {},
   lei: [],
   subs: [['equ', 'Equivalência de capitais'], ['pos', 'Renda postecipada'], ['ant', 'Antecipada e diferida'], ['fut', 'Valor futuro'], ['per', 'Renda perpétua']],

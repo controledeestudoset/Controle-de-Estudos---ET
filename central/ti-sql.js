@@ -33,18 +33,7 @@ centralAdd({
       av: ['<b>PRIMARY KEY</b> é único <b>e</b> não nulo. <b>UNIQUE</b> garante só a não repetição.', 'Nulo <b>não é</b> zero nem texto vazio.', 'Restrição de <b>condição</b> é CHECK. Valor padrão é DEFAULT.'] }
   ],
   bizus: ['DDL na estrutura; DML nos dados.', 'Sem WHERE, vai em todas.', 'WHERE filtra linha; HAVING filtra grupo.', 'LEFT guarda tudo da esquerda.', 'Nulo se procura com IS NULL.'],
-  jogos: [
-    { id: 'wo-j1', tipo: 'liga', t: 'De qual grupo é o comando?', op: ['DDL', 'DML', 'DCL'], itens: [
-      { q: 'ALTER TABLE', r: 0, e: 'Muda a estrutura.' }, { q: 'UPDATE', r: 1, e: 'Muda os dados.' }, { q: 'GRANT', r: 2, e: 'Dá permissão.' }] },
-    { id: 'wo-j2', tipo: 'liga', t: 'O filtro é BETWEEN 10 AND 20. Entra?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Valor 20', r: 0, e: 'As pontas entram.' }, { q: 'Valor 21', r: 1, e: 'Passou da ponta.' }] },
-    { id: 'wo-j3', tipo: 'liga', t: 'WHERE ou HAVING?', op: ['WHERE', 'HAVING'], itens: [
-      { q: 'Só vendas do ano de 2026', r: 0, e: 'Filtra cada linha.' }, { q: 'Só cidades com soma acima de 1000', r: 1, e: 'Filtra o grupo já somado.' }] },
-    { id: 'wo-j4', tipo: 'liga', t: 'Qual junção usar?', op: ['INNER JOIN', 'LEFT JOIN'], itens: [
-      { q: 'Todos os clientes, mesmo sem pedido', r: 1, e: 'Mantém tudo da esquerda.' }, { q: 'Só clientes que têm pedido', r: 0, e: 'Traz só o que combina.' }] },
-    { id: 'wo-j5', tipo: 'liga', t: 'Qual restrição usar?', op: ['CHECK', 'UNIQUE', 'DEFAULT'], itens: [
-      { q: 'O preço deve ser maior que zero', r: 0, e: 'É uma condição.' }, { q: 'O e-mail não pode repetir', r: 1, e: 'Impede repetição.' }, { q: 'Sem informar, a situação será “ativo”', r: 2, e: 'É o valor padrão.' }] }
-  ],
+  jogos: [{ id: 'wo-j1' }, { id: 'wo-j2' }, { id: 'wo-j3' }, { id: 'wo-j4' }, { id: 'wo-j5' }],
   fonte: {},
   lei: [],
   subs: [['gru', 'Grupos de comandos'], ['con', 'Consultar e filtrar'], ['agr', 'Contar, somar e agrupar'], ['jun', 'Juntar tabelas'], ['nul', 'Nulo, restrições e visões']],

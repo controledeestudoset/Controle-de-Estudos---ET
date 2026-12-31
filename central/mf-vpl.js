@@ -28,18 +28,7 @@ centralAdd({
       av: ['Só cabe um? Fique com o <b>G</b>: maior VPL, mesmo com TIR menor.', '<b>TIR maior</b> não decide entre excludentes.', 'Índice <b>maior que 1</b> equivale a VPL positivo.'] }
   ],
   bizus: ['VPL é dinheiro, TIR é taxa, payback é tempo.', 'VPL zero não é ganho zero: é empate com a TMA.', 'TIR é a taxa que zera o VPL.', 'Payback não olha o que vem depois.', 'Só cabe um? Maior VPL.'],
-  jogos: [
-    { id: 'vp-j1', tipo: 'liga', t: 'Qual critério responde?', op: ['VPL', 'TIR', 'Payback'], itens: [
-      { q: 'Em quanto tempo recupero o dinheiro?', r: 2, e: 'Mede tempo.' }, { q: 'Quanto ganho, em valor de hoje?', r: 0, e: 'Mede dinheiro.' }, { q: 'Qual a taxa de rendimento do projeto?', r: 1, e: 'Mede taxa.' }] },
-    { id: 'vp-j2', tipo: 'separa', t: 'Aceitar ou rejeitar o projeto?', op: ['Aceitar', 'Rejeitar'], itens: [
-      { q: 'VPL de R$ 300 positivos', r: 0, e: 'Rende mais que a TMA.' }, { q: 'VPL de R$ 200 negativos', r: 1, e: 'Rende menos que a TMA.' }] },
-    { id: 'vp-j3', tipo: 'separa', t: 'Investe R$ 100 e recebe R$ 130 em 1 ano. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A TIR é de 30%', r: 0, e: '130 ÷ 100 = 1,30.' }, { q: 'Com TMA de 40%, o projeto é bom', r: 1, e: 'A TIR é menor que a TMA.' }] },
-    { id: 'vp-j4', tipo: 'separa', t: 'Sobre o payback, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O descontado demora mais que o simples', r: 0, e: 'As entradas valem menos hoje.' }, { q: 'Ele considera tudo o que entra até o fim do projeto', r: 1, e: 'Ele para na recuperação.' }] },
-    { id: 'vp-j5', tipo: 'separa', t: 'Só cabe um projeto. Qual escolher?', op: ['Projeto A', 'Projeto B'], itens: [
-      { q: 'A: VPL de 500 e TIR de 15%. B: VPL de 200 e TIR de 30%', r: 0, e: 'Vale o maior VPL.' }, { q: 'A: VPL de 100. B: VPL de 900', r: 1, e: 'Vale o maior VPL.' }] }
-  ],
+  jogos: [{ id: 'vp-j1' }, { id: 'vp-j2' }, { id: 'vp-j3' }, { id: 'vp-j4' }, { id: 'vp-j5' }],
   fonte: {},
   lei: [],
   subs: [['con', 'TMA e interpretação'], ['vpl', 'Cálculo do VPL'], ['tir', 'TIR'], ['pay', 'Payback'], ['esc', 'Escolha entre projetos']],

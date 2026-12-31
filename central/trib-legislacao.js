@@ -39,18 +39,7 @@ centralAdd({
       av: ['A <b>analogia</b> é a primeira, e a <b>equidade</b>, a última.', 'Princípios de direito <b>tributário</b> vêm antes dos de direito <b>público</b>.', 'Os dois limites são trocados: analogia não <b>cria</b>; equidade não <b>dispensa</b>.'] }
   ],
   bizus: ['Seguiu a portaria errada? Paga só o tributo.', 'Ato, no dia; decisão, 30 dias; lei calada, 45.', 'Multa menor volta; alíquota menor, não.', 'Isenção se lê ao pé da letra.', 'A Tia Pública é Equilibrada: analogia, tributário, público, equidade.'],
-  jogos: [
-    { id: 'zx-j1', tipo: 'liga', t: 'É norma complementar?', op: ['É', 'Não é'], itens: [
-      { q: 'Portaria da administração tributária', r: 0, e: 'É ato normativo.' }, { q: 'Lei complementar', r: 1, e: 'É lei, apesar do nome parecido.' }] },
-    { id: 'zx-j2', tipo: 'liga', t: 'Quando começa, se nada disser?', op: ['Na publicação', '30 dias depois', '45 dias depois'], itens: [
-      { q: 'Lei', r: 2, e: 'É a regra geral das leis.' }, { q: 'Portaria', r: 0, e: 'É ato administrativo.' }, { q: 'Decisão com eficácia normativa', r: 1, e: 'Está no artigo 103, II.' }] },
-    { id: 'zx-j3', tipo: 'liga', t: 'A lei nova volta no tempo?', op: ['Volta', 'Não volta'], itens: [
-      { q: 'Reduziu a alíquota', r: 1, e: 'O tributo segue a lei do fato gerador.' }, { q: 'Reduziu a multa, em processo ainda aberto', r: 0, e: 'É penalidade menos severa.' }] },
-    { id: 'zx-j4', tipo: 'liga', t: 'Como interpretar?', op: ['Ao pé da letra', 'A favor do acusado'], itens: [
-      { q: 'Regra que dá isenção', r: 0, e: 'Está no artigo 111.' }, { q: 'Dúvida sobre quem cometeu a infração', r: 1, e: 'Está no artigo 112.' }] },
-    { id: 'zx-j5', tipo: 'liga', t: 'O que cada uma não pode fazer?', op: ['Analogia', 'Equidade'], itens: [
-      { q: 'Criar cobrança sem lei', r: 0, e: 'Está no artigo 108, § 1º.' }, { q: 'Dispensar tributo devido', r: 1, e: 'Está no artigo 108, § 2º.' }] }
-  ],
+  jogos: [{ id: 'zx-j1' }, { id: 'zx-j2' }, { id: 'zx-j3' }, { id: 'zx-j4' }, { id: 'zx-j5' }],
   fonte: {
     z96: { r: 'CTN, arts. 96 e 100', u: C, t: 'Artigo 96. A expressão "legislação tributária" compreende as <b>leis</b>, os <b>tratados</b> e as convenções internacionais, os <b>decretos</b> e as <b>normas complementares</b> […]. Artigo 100. São normas complementares […]: I - os <b>atos normativos</b> expedidos pelas autoridades administrativas; II - as <b>decisões</b> dos órgãos singulares ou coletivos de jurisdição administrativa, a que a lei atribua eficácia normativa; III - as <b>práticas reiteradamente observadas</b> pelas autoridades administrativas; IV - os <b>convênios</b> […]. Parágrafo único. A observância das normas referidas neste artigo <b>exclui</b> a imposição de <b>penalidades</b>, a cobrança de <b>juros de mora</b> e a <b>atualização do valor monetário</b> da base de cálculo do tributo.' },
     z97: { r: 'CTN, art. 97, §§ 1º e 2º', u: C, t: '§ 1º Equipara-se à <b>majoração</b> do tributo a modificação da sua base de cálculo, que importe em torná-lo <b>mais oneroso</b>. § 2º <b>Não constitui majoração</b> de tributo […] a <b>atualização do valor monetário</b> da respectiva base de cálculo.' },

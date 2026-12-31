@@ -33,17 +33,15 @@ centralAdd({
   ],
   bizus: ['O crédito cai, a obrigação fica.', 'Lançar não é escolha: é vinculado e obrigatório.', 'O lançamento olha para trás: vale a lei do fato gerador.', 'Ofício: o Fisco faz. Declaração: os dois. Homologação: você paga, ele confere.', 'Pagou algo sem fraude? Conta do fato. Senão, 1º de janeiro seguinte.'],
   jogos: [
-    { id: 'cl-j1', tipo: 'separa', t: 'Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O crédito tem a mesma natureza da obrigação principal', r: 0, e: 'CTN, art. 139.' }, { q: 'Anulado o lançamento, a obrigação deixa de existir', r: 1, e: 'O art. 140 preserva a obrigação.' }, { q: 'O crédito decorre da obrigação principal', r: 0, e: 'CTN, art. 139.' }] },
-    { id: 'cl-j2', tipo: 'separa', t: 'Faz parte do lançamento?', op: ['Faz', 'Não faz'], itens: [
-      { q: 'Calcular o tributo devido', r: 0, e: 'CTN, art. 142.' }, { q: 'Decidir se vale a pena cobrar', r: 1, e: 'A atividade é vinculada e obrigatória.' }, { q: 'Identificar o sujeito passivo', r: 0, e: 'CTN, art. 142.' }, { q: 'Propor a penalidade cabível', r: 0, e: 'Quando for o caso.' }] },
-    { id: 'cl-j3', tipo: 'separa', t: 'Lançamento em 2026, fato de 2024. Qual lei?', op: ['A de 2024', 'A nova'], itens: [
-      { q: 'Alíquota do tributo', r: 0, e: 'Vale a lei da data do fato gerador.' }, { q: 'Novo processo de fiscalização', r: 1, e: 'CTN, art. 144, § 1º.' }, { q: 'Base de cálculo do tributo', r: 0, e: 'Vale a lei da data do fato gerador.' }] },
-    { id: 'cl-j4', tipo: 'liga', t: 'Qual modalidade?', op: ['De ofício', 'Por declaração', 'Por homologação'], itens: [
-      { q: 'O contribuinte calcula e antecipa o pagamento', r: 2, e: 'CTN, art. 150.' }, { q: 'O Fisco lança com base no que o contribuinte informou', r: 1, e: 'CTN, art. 147.' }, { q: 'O Fisco lavra um auto de infração', r: 0, e: 'CTN, art. 149.' }] },
-    { id: 'cl-j5', tipo: 'separa', t: 'De quando contam os cinco anos?', op: ['Fato gerador', '1º dia do ano seguinte'], itens: [
-      { q: 'Homologação com pagamento parcial, sem fraude', r: 0, e: 'CTN, art. 150, § 6º.' }, { q: 'Homologação com fraude comprovada', r: 1, e: 'CTN, art. 150, § 5º.' }, { q: 'Tributo lançado de ofício', r: 1, e: 'CTN, art. 173, I.' }] }
-  ],
+    { id: 'cl-j1' },
+    { id: 'cl-j2', itens: [
+      { q: 'A atividade administrativa de lançamento é vinculada, mas a autoridade pode deixar de exercê-la por razões de conveniência.', gab: 'E', x: ['vinculada, mas a autoridade pode deixar de exercê-la por razões de conveniência', 'vinculada e obrigatória, sob pena de responsabilidade funcional'], com: 'Não há <b>escolha</b>: ocorrido o fato gerador, a autoridade deve lançar.' },
+      { q: 'A entrega de declaração em que o contribuinte reconhece o débito fiscal constitui o crédito tributário, dispensada qualquer outra providência do fisco.', gab: 'C', com: 'É a <b>Súmula 436</b> do STJ.' }] },
+    { id: 'cl-j3' },
+    { id: 'cl-j4', itens: [
+      { q: 'O arbitramento da base de cálculo, cabível quando os documentos do contribuinte não mereçam fé, é uma modalidade de lançamento, ao lado do lançamento de ofício.', gab: 'E', x: ['modalidade de lançamento, ao lado do lançamento de ofício', 'técnica de apuração da base de cálculo, e não uma modalidade de lançamento'], com: 'As modalidades são três: <b>de ofício</b>, <b>por declaração</b> e <b>por homologação</b>.' },
+      { q: 'A retificação da declaração pelo próprio declarante, para reduzir tributo, só é admissível mediante comprovação do erro e antes do pagamento.', gab: 'E', x: ['do pagamento', 'da notificação do lançamento'], com: 'O marco é a <b>notificação</b> (art. 147, § 1º).' }] },
+    { id: 'cl-j5' }],
   fonte: {
     a139: { r: 'CTN, arts. 139 a 141', u: CTN, t: 'Art. 139. O crédito tributário <b>decorre da obrigação principal</b> e tem a <b>mesma natureza</b> desta.<br>Art. 140. As circunstâncias que modificam o crédito tributário, sua extensão ou seus efeitos, ou as garantias ou os privilégios a êle atribuídos, ou que excluem sua exigibilidade <b>não afetam a obrigação tributária</b> que lhe deu origem.<br>Art. 141. O crédito tributário regularmente constituído sòmente se modifica ou extingue, ou tem sua exigibilidade suspensa ou excluída, <b>nos casos previstos nesta lei</b> […].' },
     a142: { r: 'CTN, art. 142, caput e § 1º', u: CTN, t: 'Compete <b>privativamente à autoridade administrativa</b> constituir o crédito tributário pelo lançamento, assim entendido o <b>procedimento administrativo</b> tendente a verificar a ocorrência do <b>fato gerador</b> da obrigação correspondente, determinar a <b>matéria tributável</b>, calcular o <b>montante</b> do tributo devido, identificar o <b>sujeito passivo</b> e, sendo caso, propor a aplicação da <b>penalidade</b> cabível.<br>§ 1º A atividade administrativa de lançamento é <b>vinculada e obrigatória</b>, sob pena de responsabilidade funcional.' },
