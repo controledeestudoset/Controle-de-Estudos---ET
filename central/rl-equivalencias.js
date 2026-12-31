@@ -34,7 +34,10 @@ centralAdd({
       { q: 'A negação de “Caio é auditor e Bia não é contadora” é “Caio não é auditor ou Bia é contadora”.', gab: 'C', com: 'Negar “Bia não é” dá “Bia <b>é</b>”, e o “e” vira “<b>ou</b>”.' }] },
     { id: 'eq-j3' },
     { id: 'eq-j4' },
-    { id: 'eq-j5' }],
+    { id: 'eq-j5', itens: [
+      { q: 'Se p e q são falsas, é verdadeira a disjunção exclusiva “ou p, ou q”.', gab: 'E', x: ['disjunção exclusiva “ou p, ou q”', 'bicondicional “p se, e somente se, q”'], com: 'A <b>bicondicional</b> pede valores iguais. A exclusiva, valores diferentes.' },
+      { q: 'A proposição “p se, e somente se, q” equivale à disjunção de “se p, então q” com “se q, então p”.', gab: 'E', x: ['disjunção', 'conjunção'], com: 'As <b>duas</b> condicionais precisam ser verdadeiras.' },
+      { q: '“Caio viaja se, e somente se, Davi fica” equivale a “Caio não viaja se, e somente se, Davi não fica”.', gab: 'C', com: 'Negar os <b>dois</b> lados mantém o valor da bicondicional.' }] }],
   lei: [],
   blk: [['eq-c1'], ['eq-c2', 'eq-c3'], ['eq-c4', 'eq-c8'], ['eq-c5', 'eq-c6'], ['eq-c7']],
   subs: [['eqv', 'Equivalências'], ['neg', 'Negação de e, ou e se… então'], ['quant', 'Todo, algum e nenhum']],

@@ -27,7 +27,18 @@ centralAdd({
       av: ['Com <b>“como”</b> é comparação. Sem ele, <b>metáfora</b>.', '<b>Antítese</b>: opostos lado a lado. <b>Paradoxo</b>: opostos ao mesmo tempo.', 'A personificação também se chama <b>prosopopeia</b>.'] }
   ],
   bizus: ['Denotação: dicionário.', 'Fruta é o hiperônimo; banana, o hipônimo.', 'Ratificar confirma; retificar corrige.', 'Polissemia é da palavra; ambiguidade é da frase.', 'Tem “como”: comparação. Não tem: metáfora.'],
-  jogos: [{ id: 'yn-j1' }, { id: 'yn-j2' }, { id: 'yn-j3' }, { id: 'yn-j4' }, { id: 'yn-j5' }],
+  jogos: [
+    { id: 'yn-j1', itens: [
+      { q: 'Em “O orçamento ganhou fôlego com a nova receita”, a palavra “fôlego” tem sentido denotativo.', gab: 'E', x: ['denotativo', 'conotativo'], com: 'Orçamento não <b>respira</b>: trata-se de uma imagem.' },
+      { q: 'Em “As raízes da árvore racharam a calçada”, a palavra “raízes” tem sentido conotativo.', gab: 'E', x: ['conotativo', 'denotativo'], com: 'Refere-se à parte <b>real</b> da planta.' },
+      { q: 'O sentido denotativo ou conotativo de uma palavra é fixado pelo dicionário.', gab: 'E', x: ['é fixado pelo dicionário', 'depende do contexto em que ela é usada'], com: 'A palavra “ponte”, por exemplo, admite os <b>dois</b> usos.' }] },
+    { id: 'yn-j2' },
+    { id: 'yn-j3' },
+    { id: 'yn-j4', itens: [
+      { q: 'A frase “O diretor avisou ao gerente que seu relatório foi rejeitado” é clara, pois “seu” só pode se referir ao diretor.', gab: 'E', x: ['é clara, pois “seu” só pode se referir ao diretor', 'é ambígua, pois “seu” pode se referir ao diretor ou ao gerente'], com: 'A solução é dizer de <b>quem</b> é o relatório.' },
+      { q: 'Os sentidos da palavra “boca” em “boca do fogão” e “boca do túnel” são exemplo de ambiguidade.', gab: 'E', x: ['ambiguidade', 'polissemia'], com: 'A <b>ambiguidade</b> é da frase que permite duas leituras.' },
+      { q: 'A troca de “Vi o acidente da janela” por “Da janela, vi o acidente” reduz a possibilidade de dupla leitura.', gab: 'C', com: 'A nova <b>ordem</b> liga “da janela” a quem viu.' }] },
+    { id: 'yn-j5' }],
   fonte: {},
   lei: [],
   subs: [['den', 'Denotação e conotação'], ['sin', 'Sinônimos, antônimos e hiperônimos'], ['hom', 'Homônimos e parônimos'], ['amb', 'Polissemia e ambiguidade'], ['fig', 'Figuras de linguagem']],

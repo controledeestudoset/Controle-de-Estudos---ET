@@ -30,7 +30,15 @@ centralAdd({
       av: ['O <b>minério</b> do subsolo é da <b>União</b>, mesmo embaixo de terreno particular.', 'Água <b>subterrânea</b> é do estado. Mar e praias marítimas, da União.', 'Rio que fica <b>só</b> em um estado é dele. Banhou <b>mais de um</b>, é da União.'] }
   ],
   bizus: ['Uso comum: todos. Especial: serviço. Dominical: sem uso.', 'Afetado não se vende; dominical, sim.', 'Usucapião de bem público? Nunca.', 'Autorização e permissão são atos; concessão é contrato.', 'Terra devoluta: regra é do estado.'],
-  jogos: [{ id: 'zc-j1' }, { id: 'zc-j2' }, { id: 'zc-j3' }, { id: 'zc-j4' }, { id: 'zc-j5' }],
+  jogos: [
+    { id: 'zc-j1' },
+    { id: 'zc-j2' },
+    { id: 'zc-j3' },
+    { id: 'zc-j4', itens: [
+      { q: 'A permissão de uso de bem público outorgada com prazo certo não pode ser revogada antes do termo.', gab: 'E', x: ['não pode ser revogada antes do termo', 'pode ser revogada antes do termo, com possível indenização ao particular'], com: 'O prazo não transforma o ato em <b>contrato</b>, mas a retirada antecipada pode gerar indenização.' },
+      { q: 'A concessão de uso de bem público dispensa licitação, por envolver bem, e não serviço.', gab: 'E', x: ['dispensa licitação, por envolver bem, e não serviço', 'exige, em regra, licitação, por ser contrato administrativo'], com: 'A Lei nº 14.133/2021 também alcança a <b>concessão de uso</b> de bens públicos.' },
+      { q: 'Na autorização de uso de bem público, predomina o interesse da coletividade, o que ajuda a distingui-la da permissão.', gab: 'E', x: ['da coletividade', 'do particular'], com: 'Na <b>permissão</b>, há também interesse público relevante.' }] },
+    { id: 'zc-j5' }],
   fonte: {
     b98: { r: 'Código Civil, arts. 98 e 99', u: B, t: 'Artigo 98. São públicos os bens do domínio nacional pertencentes às pessoas jurídicas de <b>direito público interno</b>; todos os outros são particulares, seja qual for a pessoa a que pertencerem. Artigo 99. São bens públicos: I - os de <b>uso comum do povo</b>, tais como rios, mares, estradas, ruas e praças; II - os de <b>uso especial</b>, tais como edifícios ou terrenos destinados a serviço ou estabelecimento da administração […]; III - os <b>dominicais</b>, que constituem o patrimônio das pessoas jurídicas de direito público […]' },
     b100: { r: 'Código Civil, arts. 100 e 101', u: B, t: 'Artigo 100. Os bens públicos de uso comum do povo e os de uso especial são <b>inalienáveis, enquanto conservarem a sua qualificação</b>, na forma que a lei determinar. Artigo 101. Os bens públicos <b>dominicais podem ser alienados</b>, observadas as exigências da lei.' },

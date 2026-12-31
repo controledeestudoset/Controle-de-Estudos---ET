@@ -30,7 +30,15 @@ centralAdd({
       av: ['<b>Parcial</b> é 2FN. <b>Transitiva</b> é 3FN.', 'Sem chave <b>composta</b>, não há dependência parcial.', 'Ganho: menos redundância e menos erro. Custo: <b>mais junções</b> nas consultas.'] }
   ],
   bizus: ['ACID: tudo ou nada, regra, separação e permanência.', 'Conceitual é a ideia; lógico é a tabela; físico é o disco.', 'N:N pede tabela no meio.', 'Primária identifica; estrangeira aponta.', '1 atômico, 2 sem parcial, 3 sem transitiva.'],
-  jogos: [{ id: 'bd-j1' }, { id: 'bd-j2' }, { id: 'bd-j3' }, { id: 'bd-j4' }, { id: 'bd-j5' }],
+  jogos: [
+    { id: 'bd-j1' },
+    { id: 'bd-j2', itens: [
+      { q: 'A criação de um índice para acelerar consultas é decisão do modelo lógico.', gab: 'E', x: ['lógico', 'físico'], com: 'O índice trata de <b>como</b> os dados são gravados e acessados.' },
+      { q: 'A inclusão de um novo atributo no esquema, sem afetar as aplicações que não o utilizam, é exemplo de independência física.', gab: 'E', x: ['física', 'lógica'], com: 'A <b>física</b> trata de mudanças no armazenamento.' },
+      { q: 'O modelo conceitual define as tabelas e as chaves estrangeiras, sem depender do SGBD.', gab: 'E', x: ['as tabelas e as chaves estrangeiras', 'as entidades e os seus relacionamentos'], com: 'Tabela e <b>chave estrangeira</b> são do modelo lógico.' }] },
+    { id: 'bd-j3' },
+    { id: 'bd-j4' },
+    { id: 'bd-j5' }],
   lei: [],
   subs: [['sgbd', 'SGBD e transações'], ['mod', 'Níveis de modelagem'], ['mer', 'Entidade e relacionamento'], ['rel', 'Relacional e chaves'], ['nor', 'Normalização']],
   tec: [],

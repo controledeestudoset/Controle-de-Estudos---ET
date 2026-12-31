@@ -36,7 +36,15 @@ centralAdd({
       av: ['Na <b>exportação</b>, <b>não</b> se estorna.', 'Mercadoria <b>furtada ou estragada</b> exige estorno.', 'O prazo para usar o crédito é de <b>5 anos</b> da emissão do documento, que precisa ser <b>idôneo</b>.'] }
   ],
   bizus: ['Desconto com condição entra; sem condição, sai.', 'Importou? Some tudo, até o próprio ICMS.', 'Uso e consumo: só em 2033.', 'Ativo permanente: 48 meses.', 'Perdeu a mercadoria, estorna o crédito.'],
-  jogos: [{ id: 'kb-j1' }, { id: 'kb-j2' }, { id: 'kb-j3' }, { id: 'kb-j4' }, { id: 'kb-j5' }],
+  jogos: [
+    { id: 'kb-j1' },
+    { id: 'kb-j2' },
+    { id: 'kb-j3' },
+    { id: 'kb-j4', itens: [
+      { q: 'Um bem do ativo permanente gerou crédito total de ICMS de R$ 4.800,00. No mês em que 60% das saídas são tributadas, 20% são exportações e 20% são isentas, apropria-se R$ 60,00.', gab: 'E', x: ['R$ 60,00', 'R$ 80,00'], com: '4.800 ÷ 48 = 100, e 100 × 80% = 80. A <b>exportação</b> conta como saída tributada.' },
+      { q: 'A primeira fração do crédito relativo ao ativo permanente é apropriada no mês seguinte ao da entrada do bem no estabelecimento.', gab: 'E', x: ['no mês seguinte ao da', 'no próprio mês da'], com: 'É o art. 20, § 5º, da LC nº 87/1996.' },
+      { q: 'A empresa que só teve saídas isentas em determinado mês apropria normalmente a fração do crédito do ativo permanente relativa a esse mês.', gab: 'E', x: ['apropria normalmente', 'não apropria'], com: 'A fração é <b>proporcional</b> às saídas tributadas.' }] },
+    { id: 'kb-j5' }],
   fonte: {
     b1: { r: 'LC 87/1996, art. 13, § 1º', u: LK, t: 'Integra a base de cálculo do imposto […]:<br>I - o montante do <b>próprio imposto</b>, constituindo o respectivo destaque mera indicação para fins de controle;<br>II - o valor correspondente a:<br>a) <b>seguros, juros</b> e demais importâncias pagas, recebidas ou debitadas, bem como <b>descontos concedidos sob condição</b>;<br>b) <b>frete</b>, caso o transporte seja efetuado pelo <b>próprio remetente ou por sua conta e ordem</b> e seja cobrado em separado.<br>III - a partir de <b>1º de janeiro de 2027</b>, o valor correspondente ao <b>Imposto Seletivo</b> […].' },
     b2: { r: 'LC 87/1996, art. 13, § 2º', u: LK, t: 'Não integra a base de cálculo do imposto o montante do <b>Imposto sobre Produtos Industrializados</b>, quando a operação, realizada <b>entre contribuintes</b> e relativa a produto destinado à <b>industrialização ou à comercialização</b>, configurar <b>fato gerador de ambos</b> os impostos.' },

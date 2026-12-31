@@ -28,7 +28,15 @@ centralAdd({
       av: ['<b>Independentes</b>: nos dois casos, basta <b>somar</b> as variâncias.', 'Trocar metros por centímetros <b>não muda</b> a correlação.', 'Na diferença, V(Y) continua <b>somando</b>.'] }
   ],
   bizus: ['Marginal está na margem: é o total.', 'Condicional: célula dividida pelo total.', 'Independentes: a célula é o produto dos totais.', 'Média do produto menos produto das médias.', 'Correlação nunca passa de 1.'],
-  jogos: [{ id: 'ws-j1' }, { id: 'ws-j2' }, { id: 'ws-j3' }, { id: 'ws-j4' }, { id: 'ws-j5' }],
+  jogos: [
+    { id: 'ws-j1' },
+    { id: 'ws-j2' },
+    { id: 'ws-j3', itens: [
+      { q: 'X e Y assumem três valores cada. Se P(X = 1, Y = 1) é igual ao produto das marginais correspondentes, conclui-se que X e Y são independentes.', gab: 'E', x: ['conclui-se', 'ainda não se conclui'], com: 'A igualdade precisa valer em <b>todas</b> as células.' },
+      { q: 'Se X e Y são independentes, a covariância entre elas é zero, mas a covariância zero também garante a independência.', gab: 'E', x: ['também garante', 'não garante'], com: 'A covariância mede só a relação <b>linear</b>.' },
+      { q: 'Sendo X e Y independentes, com P(X = 1) = 0,3, a probabilidade de X = 1, dado que Y = 2, depende do valor de P(Y = 2).', gab: 'E', x: ['depende do valor de P(Y = 2)', 'também é igual a 0,3'], com: 'Na independência, a <b>condicional</b> é igual à marginal.' }] },
+    { id: 'ws-j4' },
+    { id: 'ws-j5' }],
   fonte: {},
   lei: [],
   subs: [['tab', 'Tabela conjunta e marginais'], ['con', 'Condicional'], ['ind', 'Independência'], ['cov', 'Covariância'], ['cor', 'Correlação e variância da soma']],

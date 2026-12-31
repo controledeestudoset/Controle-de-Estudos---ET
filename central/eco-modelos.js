@@ -30,7 +30,15 @@ centralAdd({
       av: ['<b>Fixo</b>: fiscal funciona. <b>Flutuante</b>: monetária funciona.', 'A conclusão vale com capital <b>livre</b> para entrar e sair.', 'O modelo se chama <b>Mundell-Fleming</b>, ou IS-LM-BP.'] }
   ],
   bizus: ['Clássico: a oferta manda. Keynes: a demanda manda.', 'Multiplicador: um sobre o que se poupa.', 'IS bens e fiscal; LM moeda e monetária.', 'LM deitada: fiscal. LM em pé: monetária.', 'Fixo com fiscal; flutuante com monetária.'],
-  jogos: [{ id: 'yg-j1' }, { id: 'yg-j2' }, { id: 'yg-j3' }, { id: 'yg-j4' }, { id: 'yg-j5' }],
+  jogos: [
+    { id: 'yg-j1' },
+    { id: 'yg-j2' },
+    { id: 'yg-j3' },
+    { id: 'yg-j4' },
+    { id: 'yg-j5', itens: [
+      { q: 'Em uma economia pequena, com câmbio flutuante e livre mobilidade de capital, a expansão fiscal eleva a renda de forma duradoura.', gab: 'E', x: ['eleva a renda de forma duradoura', 'tende a ser anulada pela valorização do câmbio'], com: 'A entrada de capital valoriza a moeda e reduz as <b>exportações líquidas</b>.' },
+      { q: 'Com câmbio fixo e livre mobilidade de capital, o banco central que amplia a oferta de moeda acaba obrigado a comprar divisas para defender a taxa de câmbio.', gab: 'E', x: ['comprar', 'vender'], com: 'A venda <b>recolhe</b> a moeda que tinha sido emitida.' },
+      { q: 'Com livre mobilidade de capital, um país pequeno não consegue manter, ao mesmo tempo, câmbio fixo e política monetária independente.', gab: 'C', com: 'É a chamada <b>trindade impossível</b>.' }] }],
   fonte: {},
   lei: [],
   subs: [['cla', 'Modelo clássico'], ['key', 'Modelo keynesiano'], ['ilm', 'IS-LM'], ['ext', 'Casos extremos'], ['abe', 'Economia aberta']],

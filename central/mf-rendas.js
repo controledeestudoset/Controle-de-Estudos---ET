@@ -36,7 +36,10 @@ centralAdd({
       { q: 'Duas parcelas mensais de R$ 1.210,00, com a primeira um mês após a compra, a 10% ao mês, têm valor atual de R$ 2.310,00.', gab: 'E', x: ['R$ 2.310,00', 'R$ 2.100,00'], com: '1.210 ÷ 1,10 + 1.210 ÷ 1,21 = 1.100 + 1.000. Os 2.310 supõem a primeira parcela <b>no ato</b>.' },
       { q: 'Um financiamento de R$ 8.000,00 em parcelas postecipadas iguais, com fator de valor atual igual a 5, tem parcelas de R$ 1.600,00.', gab: 'C', com: 'Parcela = valor financiado <b>÷</b> fator.' }] },
     { id: 'rr-j3' },
-    { id: 'rr-j4' },
+    { id: 'rr-j4', itens: [
+      { q: 'Três depósitos anuais de R$ 1.000,00, a 10% ao ano, somam R$ 3.310,00 na data do último. Um ano depois, sem novo depósito, o saldo é de R$ 4.310,00.', gab: 'E', x: ['R$ 4.310,00', 'R$ 3.641,00'], com: '3.310 × 1,10 = <b>3.641</b>.' },
+      { q: 'Se os depósitos passarem do fim para o início de cada ano, o saldo ao fim do último ano não muda, pois a quantidade de depósitos é a mesma.', gab: 'E', x: ['não muda, pois a quantidade de depósitos é a mesma', 'fica multiplicado por (1 + i)'], com: 'Cada depósito rende por <b>mais um</b> período.' },
+      { q: 'Dois depósitos anuais de R$ 500,00, a 8% ao ano, somam R$ 1.040,00 imediatamente após o segundo.', gab: 'C', com: '500 × 1,08 + 500. O <b>último</b> ainda não rendeu nada.' }] },
     { id: 'rr-j5' }],
   fonte: {},
   lei: [],

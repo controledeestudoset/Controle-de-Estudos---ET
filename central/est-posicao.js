@@ -34,7 +34,10 @@ centralAdd({
       { q: 'A média dos salários de um grupo é R$ 2.000. Se todos receberem reajuste de 10% e, depois, um acréscimo de R$ 100, a nova média será de R$ 2.100.', gab: 'E', x: ['R$ 2.100', 'R$ 2.300'], com: '2.000 × 1,10 = 2.200. Mais 100, <b>2.300</b>.' },
       { q: 'A média de 20 notas é 7. Retirada uma nota igual a 10,8, a média das 19 restantes é 6,8.', gab: 'C', com: 'Total: 140. Sem a nota: 129,2. Dividido por 19: <b>6,8</b>.' }] },
     { id: 'ep-j3' },
-    { id: 'ep-j4' },
+    { id: 'ep-j4', itens: [
+      { q: 'Em uma distribuição unimodal moderadamente assimétrica, com mediana 20 e média 22, a relação empírica de Pearson indica moda próxima de 18.', gab: 'E', x: ['18', '16'], com: '3 × 20 − 2 × 22 = <b>16</b>.' },
+      { q: 'A igualdade entre a média e a mediana garante que a distribuição seja simétrica.', gab: 'E', x: ['garante', 'não garante'], com: 'Toda distribuição simétrica tem essa igualdade, mas a <b>recíproca</b> nem sempre vale.' },
+      { q: 'Em um conjunto de 15 valores distintos, se o maior deles for trocado por outro ainda maior, a média e a mediana aumentam.', gab: 'E', x: ['e a mediana aumentam', 'aumenta, mas a mediana não muda'], com: 'A mediana depende da <b>posição</b>, e não do tamanho do valor extremo.' }] },
     { id: 'ep-j5', itens: [
       { q: 'Em dados ordenados, a mediana corresponde ao quinto decil e ao terceiro quartil.', gab: 'E', x: ['terceiro', 'segundo'], com: 'O segundo quartil deixa <b>50%</b> dos dados de cada lado.' },
       { q: 'O terceiro quartil é o valor abaixo do qual ficam cerca de 25% dos dados ordenados.', gab: 'E', x: ['25%', '75%'], com: 'Abaixo de <b>Q1</b> é que ficam 25%.' },

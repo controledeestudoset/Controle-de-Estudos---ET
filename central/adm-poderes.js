@@ -39,7 +39,15 @@ centralAdd({
       av: ['Quem tem competência também pode abusar: é o <b>desvio</b> de finalidade.', '<b>Omissão</b>, quando a lei obriga a agir, também pode ser abuso.', 'Remover servidor para punir é <b>desvio</b>, e não excesso.'] }
   ],
   bizus: ['Discricionário escolhe dentro da lei.', 'Hierárquico organiza; disciplinar pune.', 'Decreto comum detalha, mas não inova.', 'Ordem de polícia não se delega.', 'Excesso: competência. Desvio: finalidade.'],
-  jogos: [{ id: 'yx-j1' }, { id: 'yx-j2' }, { id: 'yx-j3' }, { id: 'yx-j4' }, { id: 'yx-j5' }],
+  jogos: [
+    { id: 'yx-j1' },
+    { id: 'yx-j2' },
+    { id: 'yx-j3' },
+    { id: 'yx-j4' },
+    { id: 'yx-j5', itens: [
+      { q: 'O desvio de finalidade pressupõe que o agente seja incompetente para praticar o ato.', gab: 'E', x: ['pressupõe', 'não pressupõe'], com: 'No desvio, o agente <b>pode</b> agir, mas busca outro fim. A falta de competência é do excesso.' },
+      { q: 'A remoção de servidor com o objetivo de puni-lo é inválida, ainda que o chefe seja competente para remover e exista vaga na unidade de destino.', gab: 'C', com: 'O vício está na <b>finalidade</b>: remoção não é pena.' },
+      { q: 'A omissão do agente que tem o dever legal de agir não configura abuso de poder, que exige conduta ativa.', gab: 'E', x: ['não configura abuso de poder, que exige conduta ativa', 'pode configurar abuso de poder'], com: 'O abuso pode ser por ação ou por <b>omissão</b>.' }] }],
   fonte: {
     c84: { r: 'CF, art. 84, IV e VI', u: C, t: 'IV - sancionar, promulgar e fazer publicar as leis, bem como expedir <b>decretos e regulamentos para sua fiel execução</b>; […] VI - dispor, mediante decreto, sobre: a) <b>organização e funcionamento</b> da administração federal, quando não implicar aumento de despesa nem criação ou extinção de órgãos públicos; b) extinção de funções ou cargos públicos, <b>quando vagos</b>;' },
     c49: { r: 'CF, art. 49, V', u: C, t: 'V - <b>sustar os atos normativos</b> do Poder Executivo que exorbitem do poder regulamentar ou dos limites de delegação legislativa;' },

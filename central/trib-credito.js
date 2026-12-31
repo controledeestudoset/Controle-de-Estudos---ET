@@ -33,7 +33,10 @@ centralAdd({
   ],
   bizus: ['O crédito cai, a obrigação fica.', 'Lançar não é escolha: é vinculado e obrigatório.', 'O lançamento olha para trás: vale a lei do fato gerador.', 'Ofício: o Fisco faz. Declaração: os dois. Homologação: você paga, ele confere.', 'Pagou algo sem fraude? Conta do fato. Senão, 1º de janeiro seguinte.'],
   jogos: [
-    { id: 'cl-j1' },
+    { id: 'cl-j1', itens: [
+      { q: 'Ocorrido o fato gerador, mas ainda sem lançamento, não há obrigação tributária, e sim mera expectativa do fisco.', gab: 'E', x: ['não há obrigação tributária, e sim mera expectativa do fisco', 'já há obrigação tributária, embora o crédito não esteja constituído'], com: 'A obrigação principal nasce com o <b>fato gerador</b>.' },
+      { q: 'O crédito tributário regularmente constituído pode ser dispensado pela autoridade fiscal, ainda que sem previsão legal.', gab: 'E', x: ['pode ser dispensado pela autoridade fiscal, ainda que sem previsão legal', 'só se modifica ou se extingue nos casos previstos no CTN'], com: 'Fora desses casos, a dispensa gera <b>responsabilidade funcional</b> (art. 141).' },
+      { q: 'As circunstâncias que alteram a extensão ou as garantias do crédito tributário não atingem a obrigação que lhe deu origem.', gab: 'C', com: 'É o art. 140 do CTN.' }] },
     { id: 'cl-j2', itens: [
       { q: 'A atividade administrativa de lançamento é vinculada, mas a autoridade pode deixar de exercê-la por razões de conveniência.', gab: 'E', x: ['vinculada, mas a autoridade pode deixar de exercê-la por razões de conveniência', 'vinculada e obrigatória, sob pena de responsabilidade funcional'], com: 'Não há <b>escolha</b>: ocorrido o fato gerador, a autoridade deve lançar.' },
       { q: 'A entrega de declaração em que o contribuinte reconhece o débito fiscal constitui o crédito tributário, dispensada qualquer outra providência do fisco.', gab: 'C', com: 'É a <b>Súmula 436</b> do STJ.' }] },

@@ -29,7 +29,15 @@ centralAdd({
       av: ['Ocioso <b>normal</b> é custo indireto. Ocioso <b>anormal</b> é perda.', 'Greve longa e acidente <b>não</b> entram no custo do produto.', 'A pequena espera do dia a dia <b>não</b> é mão de obra direta.'] }
   ],
   bizus: ['Volta para você? Não é custo.', 'PEPS: o estoque fica com o preço novo.', 'Preço sobe, PEPS lucra mais.', 'Hora custa mais que o salário.', 'Parada normal é indireto; anormal é perda.'],
-  jogos: [{ id: 'mm-j1' }, { id: 'mm-j2' }, { id: 'mm-j3' }, { id: 'mm-j4' }, { id: 'mm-j5' }],
+  jogos: [
+    { id: 'mm-j1' },
+    { id: 'mm-j2' },
+    { id: 'mm-j3' },
+    { id: 'mm-j4' },
+    { id: 'mm-j5', itens: [
+      { q: 'O salário pago durante as pequenas esperas normais entre uma ordem e outra é custo direto do próximo produto.', gab: 'E', x: ['custo direto do próximo produto', 'custo indireto de fabricação'], com: 'A ociosidade <b>normal</b> faz parte do processo e é rateada.' },
+      { q: 'Uma fábrica pagou 200 horas de operários a R$ 25 cada: 180 no produto, 14 de espera normal e 6 de parada por incêndio. O valor que não integra o custo de produção é de R$ 500.', gab: 'E', x: ['R$ 500', 'R$ 150'], com: 'Só a parada <b>anormal</b> vai direto para o resultado: 6 × 25.' },
+      { q: 'O tratamento da ociosidade anormal como perda do período evita que um fato incomum aumente o custo unitário do produto.', gab: 'C', com: 'A perda vai direto para o <b>resultado</b>.' }] }],
   fonte: {},
   lei: [],
   subs: [['aqu', 'Custo de aquisição'], ['cri', 'PEPS e média'], ['inf', 'Efeito dos preços e UEPS'], ['mod', 'Mão de obra direta'], ['oci', 'Tempo ocioso']],

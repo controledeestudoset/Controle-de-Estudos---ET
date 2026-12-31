@@ -32,7 +32,15 @@ centralAdd({
       av: ['O controle interno comprova a legalidade <b>e</b> avalia os resultados quanto à <b>eficácia e eficiência</b> (CF, art. 74, II).', 'Os órgãos <b>devem</b> avaliar as políticas públicas e <b>divulgar</b> os resultados (CF, art. 37, § 16).', 'Monitorar é <b>contínuo</b>. Avaliar é em <b>momentos definidos</b>.'] }
   ],
   bizus: ['Mais liberdade em troca de metas.', 'Eficiência: meios. Eficácia: metas. Efetividade: mudança.', 'Indicador é a régua; meta é a marca.', 'BSC traduz a estratégia; PDCA gira a melhoria.', 'Monitorar é sempre; avaliar é em momentos.'],
-  jogos: [{ id: 'rs-j1' }, { id: 'rs-j2' }, { id: 'rs-j3' }, { id: 'rs-j4' }, { id: 'rs-j5' }],
+  jogos: [
+    { id: 'rs-j1' },
+    { id: 'rs-j2' },
+    { id: 'rs-j3' },
+    { id: 'rs-j4' },
+    { id: 'rs-j5', itens: [
+      { q: 'O exame da minuta do edital antes da publicação é exemplo de controle concomitante.', gab: 'E', x: ['concomitante', 'prévio'], com: 'O <b>concomitante</b> ocorre durante a execução.' },
+      { q: 'Segundo a Constituição, avaliar os resultados da gestão quanto à eficácia e à eficiência é tarefa exclusiva do controle externo.', gab: 'E', x: ['exclusiva do controle externo', 'também do controle interno'], com: 'É o art. 74, II, da Constituição.' },
+      { q: 'O acompanhamento semanal das metas de um programa substitui a sua avaliação, que examina os efeitos com mais profundidade.', gab: 'E', x: ['substitui', 'não substitui'], com: '<b>Monitorar</b> é contínuo. Avaliar é em momentos definidos.' }] }],
   fonte: {
     c8: { r: 'CF, art. 37, § 8º', u: CF, t: 'A <b>autonomia gerencial, orçamentária e financeira</b> dos órgãos e entidades da administração <b>direta e indireta</b> poderá ser ampliada mediante <b>contrato</b>, a ser firmado entre seus administradores e o poder público, que tenha por objeto a fixação de <b>metas de desempenho</b> para o órgão ou entidade […].' },
     c16: { r: 'CF, art. 37, § 16', u: CF, t: 'Os órgãos e entidades da administração pública, individual ou conjuntamente, <b>devem realizar avaliação das políticas públicas</b>, inclusive com <b>divulgação</b> do objeto a ser avaliado e dos resultados alcançados, na forma da lei.' },

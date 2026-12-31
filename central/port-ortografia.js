@@ -27,7 +27,15 @@ centralAdd({
       av: ['<b>Há</b> é passado. <b>A</b> é futuro.', '<b>Ao encontro de</b> é a favor. <b>De encontro a</b> é contra.', '<b>Aonde</b> só com verbo de movimento: lugar a que se <b>vai</b>.'] }
   ],
   bizus: ['Proparoxítona leva acento sempre.', 'Ideia perdeu o acento; herói ficou com ele.', 'Iguais se separam; diferentes se juntam.', 'Porquê com artigo é motivo.', 'Mal, bem; mau, bom.'],
-  jogos: [{ id: 'yo-j1' }, { id: 'yo-j2' }, { id: 'yo-j3' }, { id: 'yo-j4' }, { id: 'yo-j5' }],
+  jogos: [
+    { id: 'yo-j1' },
+    { id: 'yo-j2' },
+    { id: 'yo-j3' },
+    { id: 'yo-j4', itens: [
+      { q: 'Em “Desconheço o motivo por que ele recorreu”, a forma “por que” está incorreta, pois a frase não é uma pergunta.', gab: 'E', x: ['incorreta, pois a frase não é uma pergunta', 'correta, pois equivale a “pelo qual”'], com: 'A forma separada não depende de haver <b>pergunta</b>.' },
+      { q: 'Em “O relatório atrasou, e ninguém explicou por quê”, a forma “por quê” está incorreta, pois não há ponto de interrogação.', gab: 'E', x: ['incorreta, pois não há ponto de interrogação', 'correta, pois aparece no fim da frase'], com: 'No <b>fim</b> da frase, o “quê” é tônico e recebe acento.' },
+      { q: 'Em “Não participou porque estava doente”, a troca de “porque” por “já que” mantém a correção e o sentido.', gab: 'C', com: '“Porque”, junto, indica <b>causa ou explicação</b>.' }] },
+    { id: 'yo-j5' }],
   fonte: {},
   lei: [],
   subs: [['ace', 'Regras de acento'], ['hia', 'Hiato, ditongo e diferencial'], ['hif', 'Hífen'], ['por', 'Os quatro porquês'], ['par', 'Pares que confundem']],

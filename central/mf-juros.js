@@ -33,7 +33,10 @@ centralAdd({
     { id: 'mj-j4', itens: [
       { q: 'Para o mesmo capital e a mesma taxa mensal, o montante composto supera o simples em qualquer prazo.', gab: 'E', x: ['supera o simples em qualquer prazo', 'é menor que o simples em prazos inferiores a um mês'], com: 'Antes de completar um período, o <b>simples</b> rende mais.' },
       { q: 'Um capital aplicado a 10% ao mês, por exatamente um mês, produz montantes iguais nos juros simples e nos compostos.', gab: 'C', com: 'No <b>primeiro</b> período não há juros sobre juros.' }] },
-    { id: 'mj-j5' }],
+    { id: 'mj-j5', itens: [
+      { q: 'Um capital de R$ 1.000,00, a 20% ao mês, por 1 mês e 15 dias, gera, pela convenção linear, montante de R$ 1.300,00.', gab: 'E', x: ['R$ 1.300,00', 'R$ 1.320,00'], com: '1.000 × 1,20 × 1,10 = <b>1.320</b>. O valor de 1.300 seria o de juros simples em todo o prazo.' },
+      { q: 'Pela convenção exponencial, aplicam-se juros compostos na parte inteira do prazo e simples na parte fracionária.', gab: 'E', x: ['exponencial', 'linear'], com: 'A <b>exponencial</b> usa juros compostos em todo o prazo.' },
+      { q: 'Se o prazo tem número inteiro de períodos, as convenções linear e exponencial produzem o mesmo montante.', gab: 'C', com: 'A diferença só existe na <b>fração</b> do período.' }] }],
   lei: [],
   blk: [['mj-c1', 'mj-c7'], ['mj-c2'], ['mj-c4', 'mj-c6'], ['mj-c3'], ['mj-c5']],
   subs: [['simples', 'Juros simples'], ['comp', 'Juros compostos'], ['prazo', 'Taxa, prazo e convenções'], ['compara', 'Simples × compostos']],

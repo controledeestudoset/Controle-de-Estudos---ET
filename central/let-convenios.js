@@ -33,7 +33,15 @@ centralAdd({
       av: ['O quórum de 2/3 vale só para essa <b>regularização</b>. A regra geral continua a <b>unanimidade</b>.', 'São os <b>dois</b> quóruns juntos, e não um ou outro.', 'Quem <b>recebeu</b> a mercadoria também perde: o crédito fica ineficaz.'] }
   ],
   bizus: ['Benefício de ICMS: só com acordo.', 'Mudou o nome, reduziu o ônus? Precisa de convênio.', 'Dar: todos. Tirar: quatro quintos.', 'Quem cala, ratifica.', 'LC 160: dois terços do país e um terço de cada região.'],
-  jogos: [{ id: 'cz-j1' }, { id: 'cz-j2' }, { id: 'cz-j3' }, { id: 'cz-j4' }, { id: 'cz-j5' }],
+  jogos: [
+    { id: 'cz-j1', itens: [
+      { q: 'A existência de convênio que autorize a isenção de ICMS dispensa a edição de lei específica pelo Estado.', gab: 'E', x: ['dispensa', 'não dispensa'], com: 'São <b>duas</b> exigências: o convênio e a lei (CF, art. 150, § 6º).' },
+      { q: 'Segundo a LC nº 24/1975, a concessão de benefício fiscal de ICMS depende de decisão da maioria absoluta dos Estados representados.', gab: 'E', x: ['da maioria absoluta', 'unânime'], com: 'Para a <b>revogação</b>, a lei exige a aprovação de quatro quintos dos representantes presentes.' },
+      { q: 'A concessão de isenções de ICMS cabe à União, por meio do Confaz.', gab: 'E', x: ['à União, por meio do Confaz', 'aos Estados e ao Distrito Federal, por deliberação conjunta'], com: 'O Confaz é o <b>lugar</b> em que os Estados decidem.' }] },
+    { id: 'cz-j2' },
+    { id: 'cz-j3' },
+    { id: 'cz-j4' },
+    { id: 'cz-j5' }],
   fonte: {
     g: { r: 'CF, art. 155, § 2º, XII, “g”', u: CF, t: 'cabe à <b>lei complementar</b>: […]<br>g) regular a forma como, mediante <b>deliberação dos Estados e do Distrito Federal</b>, isenções, incentivos e benefícios fiscais serão <b>concedidos e revogados</b>.' },
     p6: { r: 'CF, art. 150, § 6º', u: CF, t: 'Qualquer subsídio ou isenção, redução de base de cálculo, concessão de crédito presumido, anistia ou remissão, relativos a impostos, taxas ou contribuições, só poderá ser concedido mediante <b>lei específica</b>, federal, estadual ou municipal, que regule exclusivamente as matérias acima enumeradas ou o correspondente tributo ou contribuição, <b>sem prejuízo do disposto no art. 155, § 2.º, XII, g</b>.' },

@@ -35,7 +35,10 @@ centralAdd({
       { q: 'A inclusão de um valor muito maior que os demais tende a afetar mais a amplitude interquartílica do que a amplitude total.', gab: 'E', x: ['afetar mais', 'afetar menos'], com: 'A interquartílica olha só os <b>50% centrais</b>.' },
       { q: 'Os valores 4, 9, 15 e 22 foram multiplicados por 3. A amplitude total passou de 18 para 21.', gab: 'E', x: ['21', '54'], com: 'Multiplicar todos por 3 <b>multiplica</b> a amplitude por 3.' }] },
     { id: 'ds-j2' },
-    { id: 'ds-j3' },
+    { id: 'ds-j3', itens: [
+      { q: 'A média dos quadrados de uma população é 50, e a variância é 14. A média, em valor absoluto, é igual a 36.', gab: 'E', x: ['36', '6'], com: '50 − 14 = 36 é o quadrado da média. A raiz é <b>6</b>.' },
+      { q: 'Em uma população de 4 valores, a soma é 20, e a soma dos quadrados é 116. O desvio padrão é igual a 4.', gab: 'E', x: ['igual a 4', 'igual a 2'], com: '29 − 25 = 4 é a <b>variância</b>. O desvio padrão é a raiz.' },
+      { q: 'A média dos quadrados de um conjunto de números reais nunca é menor que o quadrado da média desses números.', gab: 'C', com: 'A diferença entre eles é a variância, que <b>não pode ser negativa</b>.' }] },
     { id: 'ds-j4' },
     { id: 'ds-j5' }],
   lei: [],

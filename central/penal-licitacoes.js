@@ -29,7 +29,15 @@ centralAdd({
       av: ['O <b>próprio inidôneo</b> que participa ou contrata recebe a <b>mesma pena</b>.', '<b>Contratar</b> é mais grave que só <b>admitir</b>.', 'Multa: segue o cálculo do Código Penal, mas nunca é menor que <b>2% do contrato</b>.'] }
   ],
   bizus: ['Faltou papel não é crime; faltou hipótese, é.', 'Afastar ou tentar afastar: dá na mesma.', 'Entregou pior, fraudou.', 'Fatura tem fila; furar a fila é crime.', 'Admitir é menos grave que contratar.'],
-  jogos: [{ id: 'xl-j1' }, { id: 'xl-j2' }, { id: 'xl-j3' }, { id: 'xl-j4' }, { id: 'xl-j5' }],
+  jogos: [
+    { id: 'xl-j1' },
+    { id: 'xl-j2' },
+    { id: 'xl-j3', itens: [
+      { q: 'O fornecedor que entrega ao órgão mercadoria diversa da contratada, com prejuízo à administração, comete perturbação de processo licitatório.', gab: 'E', x: ['perturbação de processo licitatório', 'fraude em licitação ou contrato'], com: 'A <b>perturbação</b> atinge o andamento da disputa. Aqui, a fraude é na execução.' },
+      { q: 'O crime de fraude em licitação ou contrato é punido com detenção de quatro a oito anos e multa.', gab: 'E', x: ['detenção', 'reclusão'], com: 'É a pena do art. 337-L do Código Penal.' },
+      { q: 'A entrega fraudulenta de produtos em quantidade menor que a contratada, com prejuízo à administração, é mero descumprimento contratual, sem relevância penal.', gab: 'E', x: ['é mero descumprimento contratual, sem relevância penal', 'é crime, além de infração contratual'], com: 'A lei cita a <b>qualidade</b> e a <b>quantidade</b> diversas das previstas.' }] },
+    { id: 'xl-j4' },
+    { id: 'xl-j5' }],
   fonte: {
     e: { r: 'Código Penal, art. 337-E', u: P, t: 'Artigo 337-E. <b>Admitir, possibilitar ou dar causa</b> à contratação direta <b>fora das hipóteses previstas em lei</b>: Pena - reclusão, de <b>4 (quatro) a 8 (oito) anos</b>, e multa.' },
     f: { r: 'Código Penal, arts. 337-F, 337-I e 337-J', u: P, t: 'Artigo 337-F. Frustrar ou fraudar, com o intuito de obter para si ou para outrem <b>vantagem decorrente da adjudicação</b> do objeto da licitação, o <b>caráter competitivo</b> do processo licitatório: […]<br>Artigo 337-I. Impedir, perturbar ou fraudar a realização de <b>qualquer ato</b> de processo licitatório: […]<br>Artigo 337-J. <b>Devassar o sigilo de proposta</b> apresentada em processo licitatório ou proporcionar a terceiro o ensejo de devassá-lo: […]' },

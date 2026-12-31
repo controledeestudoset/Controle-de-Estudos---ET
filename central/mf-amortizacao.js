@@ -28,7 +28,18 @@ centralAdd({
       av: ['SAC: <b>1ª prestação maior</b> e <b>menos juros</b> no total.', 'Os <b>juros</b> caem nos dois sistemas.', 'O <b>SAM</b> fica sempre entre os dois, para a mesma dívida, taxa e prazo.'] }
   ],
   bizus: ['O saldo cai pela amortização, nunca pela prestação.', 'SAC: o A constante é o da Amortização.', 'PRICE: PREÇO fixo todo mês.', 'SAM: some, ache a metade.', 'SAC dói no começo e alivia no fim.'],
-  jogos: [{ id: 'am-j1' }, { id: 'am-j2' }, { id: 'am-j3' }, { id: 'am-j4' }, { id: 'am-j5' }],
+  jogos: [
+    { id: 'am-j1' },
+    { id: 'am-j2' },
+    { id: 'am-j3' },
+    { id: 'am-j4', itens: [
+      { q: 'No SAM, as prestações são constantes, como no sistema Price.', gab: 'E', x: ['constantes, como no sistema Price', 'decrescentes, como no SAC'], com: 'A média entre uma prestação que cai e uma que não muda também <b>cai</b>.' },
+      { q: 'Na mesma dívida, a última prestação é de R$ 900,00 no SAC e de R$ 1.100,00 no sistema Price. No SAM, ela é igual à do sistema Price.', gab: 'E', x: ['igual à do sistema Price', 'de R$ 1.000,00'], com: 'Faz-se a média da <b>mesma</b> prestação: (900 + 1.100) ÷ 2.' },
+      { q: 'Em uma dívida com várias parcelas, à mesma taxa e no mesmo prazo, o total de juros pago no SAM fica entre o do SAC e o do sistema Price.', gab: 'C', com: 'É a <b>média</b> dos dois totais.' }] },
+    { id: 'am-j5', itens: [
+      { q: 'No sistema Price, os juros contidos em cada prestação são constantes, pois a prestação não muda.', gab: 'E', x: ['são constantes, pois a prestação não muda', 'diminuem, enquanto a amortização cresce'], com: 'Os juros incidem sobre o <b>saldo devedor</b>, que diminui.' },
+      { q: 'Uma dívida de R$ 12.000,00, em 12 parcelas mensais pelo SAC, a 2% ao mês, tem a segunda prestação igual a R$ 1.240,00.', gab: 'E', x: ['R$ 1.240,00', 'R$ 1.220,00'], com: 'Amortização de 1.000 mais 2% do saldo de <b>11.000</b>.' },
+      { q: 'Para a mesma dívida, em várias parcelas e à mesma taxa, o SAC tem a primeira prestação maior e a última menor que a do sistema Price.', gab: 'C', com: 'No SAC, a dívida cai <b>mais cedo</b>.' }] }],
   lei: [],
   blk: [['am-c1', 'am-c2'], ['am-c3', 'am-c4', 'am-c9'], ['am-c5', 'am-c6', 'am-c10'], ['am-c7'], ['am-c8']],
   subs: [['comum', 'Prestação, juros e saldo'], ['sac', 'SAC'], ['price', 'Price'], ['sam', 'SAM e comparação']],

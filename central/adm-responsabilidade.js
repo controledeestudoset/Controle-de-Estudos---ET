@@ -34,7 +34,15 @@ centralAdd({
       av: ['A vítima <b>não</b> processa o servidor direto (STF). A ação é contra o <b>Estado</b> ou a <b>empresa</b> prestadora.', 'O regresso exige <b>dolo ou culpa</b> do servidor.', 'No cartório, quem responde de forma objetiva é o <b>Estado</b>.'] }
   ],
   bizus: ['Risco administrativo aceita defesa; integral, não.', 'Conduta, dano e nexo: culpa não entra.', 'Culpa exclusiva afasta; concorrente reduz.', 'Preso e aluno: o Estado cuida e responde.', 'Vítima cobra do Estado; Estado cobra do servidor culpado.'],
-  jogos: [{ id: 'zf-j1' }, { id: 'zf-j2' }, { id: 'zf-j3' }, { id: 'zf-j4' }, { id: 'zf-j5' }],
+  jogos: [
+    { id: 'zf-j1' },
+    { id: 'zf-j2' },
+    { id: 'zf-j3', itens: [
+      { q: 'Na responsabilidade objetiva do Estado, cabe à vítima provar que não teve culpa no evento.', gab: 'E', x: ['à vítima provar que não teve culpa no evento', 'ao Estado provar a culpa exclusiva da vítima'], com: 'Quem alega a <b>excludente</b> deve prová-la.' },
+      { q: 'A culpa exclusiva da vítima afasta a responsabilidade do Estado por eliminar o dano.', gab: 'E', x: ['eliminar o dano', 'romper o nexo causal'], com: 'O dano continua a existir. O que falta é a <b>ligação</b> com a conduta estatal.' },
+      { q: 'Ainda que a responsabilidade do Estado seja objetiva, a culpa concorrente da vítima repercute no valor da indenização.', gab: 'C', com: 'A culpa não é exigida para responsabilizar, mas é considerada no <b>valor</b>.' }] },
+    { id: 'zf-j4' },
+    { id: 'zf-j5' }],
   fonte: {
     c6: { r: 'CF, art. 37, § 6º', u: C, t: '§ 6º As pessoas jurídicas de <b>direito público</b> e as de direito privado <b>prestadoras de serviços públicos</b> responderão pelos danos que seus agentes, <b>nessa qualidade</b>, causarem a terceiros, assegurado o direito de <b>regresso</b> contra o responsável nos casos de <b>dolo ou culpa</b>.' },
     c75: { r: 'CF, art. 5º, LXXV', u: C, t: 'LXXV - o Estado indenizará o condenado por <b>erro judiciário</b>, assim como o que ficar preso <b>além do tempo fixado na sentença</b>;' },

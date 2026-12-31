@@ -28,7 +28,10 @@ centralAdd({
     { id: 'pr-j1', itens: [
       { q: 'A sentença “Dois mais dois são cinco” não é proposição, por ser falsa.', gab: 'E', x: ['não é proposição, por ser falsa', 'é proposição, embora falsa'], com: 'Basta poder ser classificada como <b>verdadeira ou falsa</b>.' },
       { q: 'A sentença “x + 1 = 5” é proposição, pois é verdadeira para x = 4.', gab: 'E', x: ['é proposição, pois é verdadeira para x = 4', 'não é proposição, pois o seu valor lógico depende de x'], com: 'É uma sentença <b>aberta</b>.' }] },
-    { id: 'pr-j2' },
+    { id: 'pr-j2', itens: [
+      { q: 'Sendo p “Ana é fiscal” e q “Beto é analista”, a frase “Ana não é fiscal, embora Beto seja analista” é representada por ¬p → q.', gab: 'E', x: ['¬p → q', '¬p ∧ q'], com: '“<b>Embora</b>” tem, na lógica, o valor de “e”.' },
+      { q: 'A frase “Lia não só estuda, como também trabalha” corresponde a uma disjunção.', gab: 'E', x: ['disjunção', 'conjunção'], com: 'As <b>duas</b> partes são afirmadas.' },
+      { q: 'Se p ∨ q é verdadeira e p ⊻ q é falsa, então, entre p e q, uma é verdadeira, e a outra é falsa.', gab: 'E', x: ['uma é verdadeira, e a outra é falsa', 'as duas são verdadeiras'], com: 'A exclusiva é falsa quando as duas têm o <b>mesmo valor</b>.' }] },
     { id: 'pr-j3' },
     { id: 'pr-j4', itens: [
       { q: 'Em “Se Ana é auditora, então Ana é concursada”, ser concursada é condição suficiente para ser auditora.', gab: 'E', x: ['suficiente', 'necessária'], com: 'Quem vem depois do “então” é <b>necessária</b>.' },

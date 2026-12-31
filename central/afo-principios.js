@@ -41,7 +41,10 @@ centralAdd({
       { q: 'O estado que arrecada imposto do qual parte pertence aos municípios deve registrar em seu orçamento apenas a parcela que lhe cabe.', gab: 'E', x: ['apenas a parcela que lhe cabe', 'a receita total e, como despesa, a cota dos municípios'], com: 'Registrar só o líquido fere o <b>orçamento bruto</b>.' },
       { q: 'A proibição de dotação global para atender indiferentemente a várias despesas decorre do princípio do orçamento bruto.', gab: 'E', x: ['do orçamento bruto', 'da especificação'], com: '<b>Bruto</b> é não descontar. <b>Especificação</b> é detalhar.' }] },
     { id: 'po-j4' },
-    { id: 'po-j5' }],
+    { id: 'po-j5', itens: [
+      { q: 'De um crédito especial de R$ 10 milhões, autorizado em novembro, R$ 4 milhões foram usados até 31 de dezembro. No exercício seguinte, ele pode ser reaberto por até R$ 10 milhões.', gab: 'E', x: ['por até R$ 10 milhões', 'por até R$ 6 milhões'], com: 'Reabre-se só o <b>saldo</b>: 10 − 4.' },
+      { q: 'O crédito suplementar aberto em dezembro pode ser reaberto no exercício seguinte, no limite do seu saldo.', gab: 'E', x: ['pode ser reaberto', 'não pode ser reaberto'], com: 'Ele reforça dotação da própria lei orçamentária e se encerra com o <b>exercício</b>.' },
+      { q: 'A reabertura de créditos especiais e extraordinários no exercício seguinte é apontada como exceção ao princípio da universalidade.', gab: 'E', x: ['universalidade', 'anualidade'], com: 'A vigência do crédito ultrapassa o <b>exercício</b> em que foi autorizado.' }] }],
   fonte: {
     a2: { r: 'Lei 4.320/1964, art. 2º', u: L4, t: 'A Lei do Orçamento conterá a discriminação da receita e despesa de forma a evidenciar a política econômica financeira e o programa de trabalho do Govêrno, obedecidos os princípios de <b>unidade universalidade e anualidade</b>.' },
     a34: { r: 'Lei 4.320/1964, art. 34', u: L4, t: 'O exercício financeiro coincidirá com o <b>ano civil</b>.' },

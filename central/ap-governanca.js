@@ -33,7 +33,10 @@ centralAdd({
     { id: 'gv-j1', itens: [
       { q: 'A dificuldade do governo para formar maioria parlamentar e aprovar seus projetos revela crise de governança.', gab: 'E', x: ['governança', 'governabilidade'], com: 'Falta <b>apoio político</b>, e não capacidade técnica.' },
       { q: 'A falta de pessoal qualificado e de recursos para executar políticas já aprovadas revela deficiência de governabilidade.', gab: 'E', x: ['governabilidade', 'governança'], com: 'A <b>governança</b> é a capacidade de executar.' }] },
-    { id: 'gv-j2' },
+    { id: 'gv-j2', itens: [
+      { q: 'A reforma que profissionaliza os quadros e moderniza a gestão financeira atua diretamente sobre a governabilidade do Estado.', gab: 'E', x: ['governabilidade', 'governança'], com: 'Ela melhora a capacidade de <b>executar</b>.' },
+      { q: 'Em um governo com corpo técnico qualificado, a perda da base de apoio no parlamento compromete diretamente a governança.', gab: 'E', x: ['governança', 'governabilidade'], com: 'Apoio e legitimidade são a dimensão <b>política</b>.' },
+      { q: 'Embora os conceitos sejam distintos, a falta continuada de resultados pode enfraquecer a legitimidade do governo e, com isso, a sua governabilidade.', gab: 'C', com: 'As duas capacidades se <b>influenciam</b>.' }] },
     { id: 'gv-j3' },
     { id: 'gv-j4' },
     { id: 'gv-j5' }],

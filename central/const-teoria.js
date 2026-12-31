@@ -37,7 +37,15 @@ centralAdd({
       av: ['Lei antiga incompatível é <b>revogada</b>, e não declarada inconstitucional.', '<b>Repristinação:</b> lei já revogada <b>não volta sozinha</b>. Só com previsão <b>expressa</b>.', 'Na interpretação <b>conforme</b>, quem tem vários sentidos é a <b>lei</b>, e não a Constituição.'] }
   ],
   bizus: ['Lassalle, poder real; Schmitt, decisão; Kelsen, norma.', 'A de 1988: promulgada, escrita, dogmática, rígida, analítica e formal.', 'Contida: a lei reduz. Limitada: a lei completa.', 'Originário cria sem limite; derivado reforma com limite.', 'Recepção olha o conteúdo, e não a forma.'],
-  jogos: [{ id: 'zi-j1' }, { id: 'zi-j2' }, { id: 'zi-j3' }, { id: 'zi-j4' }, { id: 'zi-j5' }],
+  jogos: [
+    { id: 'zi-j1', itens: [
+      { q: 'Para Carl Schmitt, tudo o que consta do texto constitucional tem o valor de decisão política fundamental.', gab: 'E', x: ['tudo o que consta do texto constitucional tem', 'nem tudo o que consta do texto constitucional tem'], com: 'O que fica fora dessa decisão é mera <b>lei constitucional</b>.' },
+      { q: 'Na concepção de Lassalle, a Constituição escrita que contraria os fatores reais de poder prevalece sobre eles, por ser norma suprema.', gab: 'E', x: ['prevalece sobre eles, por ser norma suprema', 'não passa de uma folha de papel'], com: 'A supremacia da <b>norma</b> é ideia de Kelsen.' },
+      { q: 'A supremacia formal da Constituição decorre da importância política dos temas de que ela trata.', gab: 'E', x: ['da importância política dos temas de que ela trata', 'do processo mais difícil exigido para alterá-la'], com: 'Ela existe nas Constituições <b>rígidas</b>. A importância do tema é da supremacia material.' }] },
+    { id: 'zi-j2' },
+    { id: 'zi-j3' },
+    { id: 'zi-j4' },
+    { id: 'zi-j5' }],
   fonte: {
     p1: { r: 'CF, art. 5º, § 1º', u: C, t: '§ 1º As normas definidoras dos direitos e garantias fundamentais têm <b>aplicação imediata</b>.' },
     p60: { r: 'CF, art. 60, §§ 1º, 2º e 4º', u: C, t: '§ 1º A Constituição não poderá ser emendada na vigência de <b>intervenção federal, de estado de defesa ou de estado de sítio</b>. § 2º A proposta será discutida e votada em <b>cada Casa</b> do Congresso Nacional, em <b>dois turnos</b>, considerando-se aprovada se obtiver, em ambos, <b>três quintos</b> dos votos dos respectivos membros. […] § 4º Não será objeto de deliberação a proposta de emenda <b>tendente a abolir</b>: I - a forma federativa de Estado; II - o voto direto, secreto, universal e periódico; III - a separação dos Poderes; IV - os direitos e garantias individuais.' }

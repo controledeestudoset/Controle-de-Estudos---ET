@@ -33,7 +33,15 @@ centralAdd({
       av: ['<b>Drill down</b> desce: mais detalhe. <b>Roll up</b> sobe: menos detalhe.', '<b>Slice</b> fixa um valor. <b>Dice</b> filtra várias dimensões.', '<b>Pivot</b> só gira: não muda o detalhe.'] }
   ],
   bizus: ['OLTP opera; OLAP analisa.', 'Inmon desce; Kimball sobe.', 'No ETL, arruma antes de guardar.', 'Fato mede; dimensão descreve.', 'Down detalha; up resume.'],
-  jogos: [{ id: 'wb-j1' }, { id: 'wb-j2' }, { id: 'wb-j3' }, { id: 'wb-j4' }, { id: 'wb-j5' }],
+  jogos: [
+    { id: 'wb-j1', itens: [
+      { q: 'A normalização, típica dos sistemas OLAP, reduz a redundância e favorece as gravações frequentes.', gab: 'E', x: ['OLAP', 'OLTP'], com: 'Os sistemas de análise costumam usar modelo <b>multidimensional</b>.' },
+      { q: 'Executar consultas analíticas pesadas no próprio banco transacional é o mais indicado, por usar dados atuais.', gab: 'E', x: ['é o mais indicado, por usar dados atuais', 'pode prejudicar o desempenho da operação diária'], com: 'Por isso, os dados costumam ser levados a um <b>Data Warehouse</b>.' },
+      { q: 'O registro de cada nota fiscal emitida é operação típica de OLTP, e a comparação do faturamento por região ao longo de cinco anos, de OLAP.', gab: 'C', com: 'O dia a dia é <b>transação</b>. A comparação é análise.' }] },
+    { id: 'wb-j2' },
+    { id: 'wb-j3' },
+    { id: 'wb-j4' },
+    { id: 'wb-j5' }],
   fonte: {},
   lei: [],
   subs: [['sis', 'BI e tipos de sistema'], ['dw', 'Data Warehouse e Data Mart'], ['etl', 'ETL, ELT e Data Lake'], ['fat', 'Fatos, dimensões e esquemas'], ['ola', 'Operações OLAP']],

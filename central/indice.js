@@ -4,7 +4,7 @@
    Ao editar um conteúdo, aumente o "v" dele (evita versão antiga no navegador). Os ids nunca mudam: o progresso depende deles. */
 const CENTRAL_INDICE = [
   { id: 'const', nome: 'Direito Constitucional', ico: '⚖️', niv: 1, topicos: [
-    { g: 'Base', id: 'const-teoria', titulo: 'Teoria da Constituição', sub: 'Classificações, eficácia das normas e poder constituinte', v: 4, nq: 54, p: [18, 18, 18], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Base', id: 'const-teoria', titulo: 'Teoria da Constituição', sub: 'Classificações, eficácia das normas e poder constituinte', v: 5, nq: 54, p: [18, 18, 18], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Base', id: 'const-principios', titulo: 'Princípios fundamentais', sub: 'Fundamentos, objetivos e relações internacionais (arts. 1º a 4º)', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Direitos e garantias', id: 'const-individuais', titulo: 'Direitos e deveres individuais e coletivos', sub: 'Igualdade, liberdades, domicílio, associação e processo (art. 5º)', v: 6, nq: 46, p: [15, 16, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Direitos e garantias', id: 'const-remedios', titulo: 'Remédios Constitucionais', sub: 'HC, HD, MS, MI e ação popular (art. 5º)', v: 15, nq: 63, p: [22, 20, 21], bancas: ['Cebraspe', 'FGV', 'FCC'] },
@@ -26,19 +26,19 @@ const CENTRAL_INDICE = [
     { g: 'Base', id: 'adm-regime', titulo: 'Regime jurídico e princípios', sub: 'Supremacia, indisponibilidade, princípios expressos e implícitos', v: 4, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Base', id: 'adm-organizacao', titulo: 'Organização administrativa', sub: 'Administração direta e indireta, autarquias, fundações e estatais', v: 4, nq: 43, p: [14, 14, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Base', id: 'adm-terceiro', titulo: 'Terceiro setor', sub: 'Serviços sociais autônomos, OS, OSCIP e parcerias', v: 4, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Atuação da Administração', id: 'adm-poderes', titulo: 'Poderes e deveres', sub: 'Hierárquico, disciplinar, regulamentar, de polícia e abuso de poder', v: 4, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Atuação da Administração', id: 'adm-poderes', titulo: 'Poderes e deveres', sub: 'Hierárquico, disciplinar, regulamentar, de polícia e abuso de poder', v: 5, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Atuação da Administração', id: 'adm-atos', titulo: 'Atos administrativos', sub: 'Elementos, atributos, vícios, anulação, revogação e convalidação', v: 5, nq: 44, p: [15, 15, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Atuação da Administração', id: 'adm-processo', titulo: 'Processo administrativo federal', sub: 'Lei 9.784/1999', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Contratações e serviços', id: 'adm-licitacoes', titulo: 'Licitações', sub: 'Modalidades, critérios, fases e contratação direta (Lei 14.133/2021)', v: 5, nq: 48, p: [16, 15, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Contratações e serviços', id: 'adm-contratos', titulo: 'Contratos administrativos', sub: 'Cláusulas exorbitantes, alteração, extinção e sanções', v: 4, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Contratações e serviços', id: 'adm-servicos', titulo: 'Serviços públicos e PPP', sub: 'Concessão, permissão e parcerias (Leis 8.987/1995 e 11.079/2004)', v: 5, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Agentes, bens e controle', id: 'adm-agentes', titulo: 'Agentes públicos e Lei 8.112/1990', sub: 'Provimento, vacância, direitos e regime disciplinar', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Agentes, bens e controle', id: 'adm-bens', titulo: 'Bens públicos', sub: 'Classificação, características e uso', v: 4, nq: 46, p: [15, 15, 16], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Agentes, bens e controle', id: 'adm-bens', titulo: 'Bens públicos', sub: 'Classificação, características e uso', v: 5, nq: 46, p: [15, 15, 16], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Agentes, bens e controle', id: 'adm-intervencao', titulo: 'Intervenção na propriedade', sub: 'Desapropriação, servidão, requisição e tombamento', v: 4, nq: 46, p: [15, 15, 16], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Agentes, bens e controle', id: 'adm-responsabilidade', titulo: 'Responsabilidade civil do Estado', sub: 'Risco administrativo, omissão e direito de regresso', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Agentes, bens e controle', id: 'adm-responsabilidade', titulo: 'Responsabilidade civil do Estado', sub: 'Risco administrativo, omissão e direito de regresso', v: 5, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Agentes, bens e controle', id: 'adm-controle', titulo: 'Controle da Administração', sub: 'Administrativo, legislativo e judicial', v: 5, nq: 46, p: [15, 16, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Agentes, bens e controle', id: 'adm-improbidade', titulo: 'Improbidade administrativa', sub: 'Lei 8.429/1992, com a reforma de 2021', v: 5, nq: 49, p: [16, 16, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Agentes, bens e controle', id: 'adm-lai', titulo: 'Acesso à informação', sub: 'Lei 12.527/2011', v: 5, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] }
+    { g: 'Agentes, bens e controle', id: 'adm-lai', titulo: 'Acesso à informação', sub: 'Lei 12.527/2011', v: 6, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] }
   ] },
   { id: 'trib', nome: 'Direito Tributário', ico: '🧾', niv: 2, topicos: [
     { g: 'Base constitucional', id: 'trib-tributos', titulo: 'Conceito e espécies de tributos', sub: 'Impostos, taxas, contribuições e empréstimos', v: 4, nq: 49, p: [16, 16, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
@@ -48,7 +48,7 @@ const CENTRAL_INDICE = [
     { g: 'Normas gerais (CTN)', id: 'trib-legislacao', titulo: 'Legislação tributária', sub: 'Vigência, aplicação, interpretação e integração', v: 4, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Normas gerais (CTN)', id: 'trib-obrigacao', titulo: 'Obrigação tributária', sub: 'Fato gerador, sujeitos, solidariedade e domicílio', v: 5, nq: 49, p: [16, 16, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Normas gerais (CTN)', id: 'trib-responsabilidade', titulo: 'Responsabilidade tributária', sub: 'Sucessores, terceiros e infrações', v: 4, nq: 52, p: [17, 17, 18], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Normas gerais (CTN)', id: 'trib-credito', titulo: 'Crédito tributário e lançamento', sub: 'Modalidades e revisão do lançamento', v: 5, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Normas gerais (CTN)', id: 'trib-credito', titulo: 'Crédito tributário e lançamento', sub: 'Modalidades e revisão do lançamento', v: 6, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Normas gerais (CTN)', id: 'trib-suspensao', titulo: 'Suspensão do crédito', sub: 'Moratória, depósito, recursos, liminares e parcelamento', v: 4, nq: 52, p: [17, 17, 18], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Normas gerais (CTN)', id: 'trib-extincao', titulo: 'Extinção do crédito', sub: 'Pagamento, prescrição, decadência e outras formas', v: 4, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Normas gerais (CTN)', id: 'trib-exclusao', titulo: 'Exclusão do crédito', sub: 'Isenção e anistia', v: 4, nq: 49, p: [16, 17, 16], bancas: ['Cebraspe', 'FGV', 'FCC'] },
@@ -96,11 +96,11 @@ const CENTRAL_INDICE = [
     { g: 'Parte especial', id: 'penal-funcionario', titulo: 'Crimes de funcionário público', sub: 'Peculato, concussão, corrupção e prevaricação', v: 5, nq: 45, p: [15, 14, 16], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Parte especial', id: 'penal-particular', titulo: 'Crimes de particular contra a Administração', sub: 'Resistência, desacato, corrupção ativa e descaminho', v: 5, nq: 50, p: [16, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Parte especial', id: 'penal-justica', titulo: 'Crimes contra a administração da Justiça', sub: 'Denunciação, falso testemunho e outros', v: 4, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Parte especial', id: 'penal-licitacoes', titulo: 'Crimes em licitações e contratos', sub: 'Arts. 337-E e seguintes do Código Penal', v: 4, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] }
+    { g: 'Parte especial', id: 'penal-licitacoes', titulo: 'Crimes em licitações e contratos', sub: 'Arts. 337-E e seguintes do Código Penal', v: 5, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] }
   ] },
   { id: 'afo', nome: 'Administração Financeira e Orçamentária (AFO)', ico: '💰', niv: 1, topicos: [
     { g: 'Orçamento', id: 'afo-planejamento', titulo: 'PPA, LDO e LOA', sub: 'Planejamento e orçamento na Constituição', v: 5, nq: 54, p: [18, 17, 19], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Orçamento', id: 'afo-principios', titulo: 'Princípios orçamentários', sub: 'Unidade, universalidade, anualidade e exceções', v: 5, nq: 36, p: [13, 12, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Orçamento', id: 'afo-principios', titulo: 'Princípios orçamentários', sub: 'Unidade, universalidade, anualidade e exceções', v: 6, nq: 36, p: [13, 12, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Orçamento', id: 'afo-ciclo', titulo: 'Ciclo e tipos de orçamento', sub: 'Elaboração, aprovação, execução e controle', v: 5, nq: 60, p: [20, 20, 20], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Orçamento', id: 'afo-creditos', titulo: 'Créditos adicionais', sub: 'Suplementares, especiais e extraordinários', v: 5, nq: 42, p: [15, 14, 13], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Receita e despesa', id: 'afo-receita', titulo: 'Receita pública', sub: 'Classificações e estágios', v: 4, nq: 57, p: [19, 19, 19], bancas: ['Cebraspe', 'FGV', 'FCC'] },
@@ -136,7 +136,7 @@ const CENTRAL_INDICE = [
   { id: 'cc', nome: 'Contabilidade de Custos', ico: '🏭', niv: 1, topicos: [
     { g: 'Fundamentos', id: 'cc-conceitos', titulo: 'Conceitos e classificações', sub: 'Gasto, custo, despesa, fixo e variável', v: 4, nq: 31, p: [10, 10, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Fundamentos', id: 'cc-apuracao', titulo: 'Apuração do custo de produção', sub: 'CPP, CPA e CPV', v: 5, nq: 30, p: [11, 10, 9], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Fundamentos', id: 'cc-materiais', titulo: 'Materiais e mão de obra', sub: 'Critérios de avaliação e encargos', v: 4, nq: 31, p: [11, 10, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Fundamentos', id: 'cc-materiais', titulo: 'Materiais e mão de obra', sub: 'Critérios de avaliação e encargos', v: 5, nq: 31, p: [11, 10, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Custeio', id: 'cc-absorcao', titulo: 'Custeio por absorção e variável', sub: 'Diferenças no resultado e no estoque', v: 5, nq: 30, p: [9, 11, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Custeio', id: 'cc-abc', titulo: 'Custeio ABC e departamentalização', sub: 'Direcionadores e rateio', v: 4, nq: 32, p: [11, 10, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Custeio', id: 'cc-producao', titulo: 'Produção por ordem, processo e conjunta', sub: 'Equivalente de produção e coprodutos', v: 4, nq: 33, p: [12, 11, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
@@ -175,38 +175,38 @@ const CENTRAL_INDICE = [
     { g: 'Microeconomia', id: 'eco-mercados', titulo: 'Estruturas de mercado', sub: 'Concorrência, monopólio e oligopólio', v: 4, nq: 52, p: [17, 17, 18], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Macroeconomia', id: 'eco-contas', titulo: 'Contas nacionais e balanço de pagamentos', sub: 'PIB, identidades e contas externas', v: 4, nq: 52, p: [18, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Macroeconomia', id: 'eco-moeda', titulo: 'Moeda e política monetária', sub: 'Oferta, multiplicador e instrumentos', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Macroeconomia', id: 'eco-modelos', titulo: 'Modelos clássico, keynesiano e IS-LM', sub: 'Equilíbrio e efeitos das políticas', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Macroeconomia', id: 'eco-modelos', titulo: 'Modelos clássico, keynesiano e IS-LM', sub: 'Equilíbrio e efeitos das políticas', v: 5, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Macroeconomia', id: 'eco-inflacao', titulo: 'Inflação, câmbio e crescimento', sub: 'Curva de Phillips, regimes e Solow', v: 4, nq: 48, p: [16, 16, 16], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Finanças públicas', id: 'eco-falhas', titulo: 'Falhas de mercado e funções do governo', sub: 'Bens públicos, externalidades e informação', v: 4, nq: 32, p: [11, 11, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Finanças públicas', id: 'eco-tributacao', titulo: 'Tributação ótima e gasto público', sub: 'Equidade, eficiência, curva de Laffer e deficit', v: 4, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Finanças públicas', id: 'eco-federalismo', titulo: 'Federalismo fiscal', sub: 'Descentralização e transferências', v: 4, nq: 43, p: [15, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] }
   ] },
   { id: 'est', nome: 'Estatística', ico: '📊', niv: 1, topicos: [
-    { g: 'Descritiva', id: 'est-posicao', titulo: 'Medidas de posição', sub: 'Média, mediana, moda e quartis', v: 4, nq: 32, p: [11, 11, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Descritiva', id: 'est-dispersao', titulo: 'Medidas de dispersão', sub: 'Variância, desvio padrão e coeficiente de variação', v: 4, nq: 28, p: [9, 10, 9], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Descritiva', id: 'est-posicao', titulo: 'Medidas de posição', sub: 'Média, mediana, moda e quartis', v: 5, nq: 32, p: [11, 11, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Descritiva', id: 'est-dispersao', titulo: 'Medidas de dispersão', sub: 'Variância, desvio padrão e coeficiente de variação', v: 5, nq: 28, p: [9, 10, 9], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Descritiva', id: 'est-forma', titulo: 'Assimetria, curtose e box plot', sub: 'Forma da distribuição e valores discrepantes', v: 4, nq: 43, p: [14, 15, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Probabilidade', id: 'est-combinatoria', titulo: 'Análise combinatória', sub: 'Arranjo, permutação e combinação', v: 4, nq: 41, p: [14, 13, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Probabilidade', id: 'est-probabilidade', titulo: 'Probabilidade', sub: 'Eventos, condicional e Bayes', v: 4, nq: 34, p: [12, 12, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Probabilidade', id: 'est-discretas', titulo: 'Variáveis e distribuições discretas', sub: 'Esperança, Bernoulli, binomial e Poisson', v: 4, nq: 51, p: [18, 16, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Probabilidade', id: 'est-continuas', titulo: 'Distribuições contínuas', sub: 'Uniforme, exponencial e normal', v: 4, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Probabilidade', id: 'est-conjuntas', titulo: 'Distribuições conjuntas', sub: 'Covariância, correlação e independência', v: 4, nq: 37, p: [12, 12, 13], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Probabilidade', id: 'est-conjuntas', titulo: 'Distribuições conjuntas', sub: 'Covariância, correlação e independência', v: 5, nq: 37, p: [12, 12, 13], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Inferência', id: 'est-amostragem', titulo: 'Amostragem', sub: 'Técnicas e distribuição amostral', v: 4, nq: 47, p: [15, 16, 16], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Inferência', id: 'est-estimacao', titulo: 'Estimação', sub: 'Pontual, intervalar e tamanho da amostra', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Inferência', id: 'est-hipoteses', titulo: 'Testes de hipóteses', sub: 'Erros, poder e valor-p', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Inferência', id: 'est-regressao', titulo: 'ANOVA, correlação e regressão', sub: 'Mínimos quadrados e análise de variância', v: 4, nq: 47, p: [16, 15, 16], bancas: ['Cebraspe', 'FGV', 'FCC'] }
   ] },
   { id: 'mf', nome: 'Matemática Financeira', ico: '🧮', niv: 1, topicos: [
-    { g: 'Juros e taxas', id: 'mf-juros', titulo: 'Juros simples e compostos', sub: 'Montante, prazo e convenções', v: 4, nq: 25, p: [9, 8, 8], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Juros e taxas', id: 'mf-juros', titulo: 'Juros simples e compostos', sub: 'Montante, prazo e convenções', v: 5, nq: 25, p: [9, 8, 8], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Juros e taxas', id: 'mf-taxas', titulo: 'Taxas de juros', sub: 'Nominal, efetiva, proporcional e equivalente', v: 4, nq: 30, p: [10, 9, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Juros e taxas', id: 'mf-inflacao', titulo: 'Taxa real e inflação', sub: 'Taxa aparente, real e acumulada', v: 5, nq: 29, p: [10, 9, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Operações', id: 'mf-descontos', titulo: 'Descontos', sub: 'Racional, comercial e taxa efetiva', v: 4, nq: 30, p: [10, 9, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Operações', id: 'mf-rendas', titulo: 'Equivalência de capitais e rendas', sub: 'Séries postecipadas, antecipadas e perpétuas', v: 4, nq: 31, p: [11, 10, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Operações', id: 'mf-amortizacao', titulo: 'Sistemas de amortização', sub: 'Price, SAC e SAM', v: 4, nq: 32, p: [10, 10, 12], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Operações', id: 'mf-rendas', titulo: 'Equivalência de capitais e rendas', sub: 'Séries postecipadas, antecipadas e perpétuas', v: 5, nq: 31, p: [11, 10, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Operações', id: 'mf-amortizacao', titulo: 'Sistemas de amortização', sub: 'Price, SAC e SAM', v: 5, nq: 32, p: [10, 10, 12], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Operações', id: 'mf-vpl', titulo: 'VPL, TIR e payback', sub: 'Análise de investimentos', v: 4, nq: 33, p: [11, 11, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] }
   ] },
   { id: 'rl', nome: 'Raciocínio Lógico', ico: '🧩', niv: 1, topicos: [
-    { g: 'Lógica', id: 'rl-proposicoes', titulo: 'Proposições e conectivos', sub: 'Tabela-verdade e linguagem simbólica', v: 4, nq: 32, p: [10, 11, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Lógica', id: 'rl-equivalencias', titulo: 'Equivalências e negações', sub: 'Contrapositiva, De Morgan e condicional', v: 4, nq: 29, p: [11, 9, 9], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Lógica', id: 'rl-proposicoes', titulo: 'Proposições e conectivos', sub: 'Tabela-verdade e linguagem simbólica', v: 5, nq: 32, p: [10, 11, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Lógica', id: 'rl-equivalencias', titulo: 'Equivalências e negações', sub: 'Contrapositiva, De Morgan e condicional', v: 5, nq: 29, p: [11, 9, 9], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Lógica', id: 'rl-diagramas', titulo: 'Quantificadores e diagramas', sub: 'Todo, algum e nenhum', v: 4, nq: 34, p: [12, 11, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Lógica', id: 'rl-argumentos', titulo: 'Argumentação', sub: 'Validade, dedução e falácias', v: 4, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Lógica', id: 'rl-associacao', titulo: 'Associação lógica e verdades', sub: 'Problemas de correlação e sequência', v: 4, nq: 36, p: [12, 12, 12], bancas: ['Cebraspe', 'FGV', 'FCC'] },
@@ -220,9 +220,9 @@ const CENTRAL_INDICE = [
   { id: 'port', nome: 'Língua Portuguesa', ico: '✍️', niv: 1, topicos: [
     { g: 'Texto', id: 'port-interpretacao', titulo: 'Compreensão e interpretação', sub: 'Ideia central, inferência e pressupostos', v: 4, nq: 37, p: [13, 12, 12], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Texto', id: 'port-tipologia', titulo: 'Tipologia, gêneros e linguagem', sub: 'Narração, dissertação e variação linguística', v: 4, nq: 40, p: [13, 13, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Texto', id: 'port-coesao', titulo: 'Coesão, coerência e reescrita', sub: 'Conectores, referência e paráfrase', v: 4, nq: 44, p: [15, 15, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Texto', id: 'port-semantica', titulo: 'Semântica', sub: 'Denotação, conotação, sinônimos e figuras', v: 4, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Morfologia', id: 'port-ortografia', titulo: 'Ortografia e acentuação', sub: 'Regras e novo acordo', v: 4, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Texto', id: 'port-coesao', titulo: 'Coesão, coerência e reescrita', sub: 'Conectores, referência e paráfrase', v: 5, nq: 44, p: [15, 15, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Texto', id: 'port-semantica', titulo: 'Semântica', sub: 'Denotação, conotação, sinônimos e figuras', v: 5, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Morfologia', id: 'port-ortografia', titulo: 'Ortografia e acentuação', sub: 'Regras e novo acordo', v: 5, nq: 45, p: [15, 15, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Morfologia', id: 'port-classes', titulo: 'Classes de palavras', sub: 'Substantivo, adjetivo, advérbio, preposição e conjunção', v: 4, nq: 42, p: [14, 14, 14], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Morfologia', id: 'port-pronomes', titulo: 'Pronomes e colocação', sub: 'Próclise, mesóclise e ênclise', v: 4, nq: 39, p: [13, 13, 13], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Morfologia', id: 'port-verbos', titulo: 'Verbos, correlação e vozes', sub: 'Tempos, modos e voz passiva', v: 4, nq: 43, p: [14, 14, 15], bancas: ['Cebraspe', 'FGV', 'FCC'] },
@@ -236,9 +236,9 @@ const CENTRAL_INDICE = [
     { g: 'Informática básica', id: 'ti-redes', titulo: 'Redes, internet e nuvem', sub: 'Protocolos, navegadores, e-mail e computação em nuvem', v: 4, nq: 34, p: [12, 11, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Informática básica', id: 'ti-seguranca', titulo: 'Segurança da informação', sub: 'Princípios, malwares, criptografia e backup', v: 4, nq: 31, p: [10, 11, 10], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Informática básica', id: 'ti-escritorio', titulo: 'Sistemas operacionais e Excel', sub: 'Windows, Linux, planilhas e fórmulas', v: 4, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Dados', id: 'ti-bd', titulo: 'Banco de dados e modelagem', sub: 'Conceitual, relacional e normalização', v: 4, nq: 32, p: [11, 10, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Dados', id: 'ti-bd', titulo: 'Banco de dados e modelagem', sub: 'Conceitual, relacional e normalização', v: 5, nq: 32, p: [11, 10, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Dados', id: 'ti-sql', titulo: 'SQL', sub: 'DDL, DML, junções e agregações', v: 4, nq: 54, p: [18, 18, 18], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Dados', id: 'ti-bi', titulo: 'BI, DW e modelagem multidimensional', sub: 'ETL, OLAP, fatos e dimensões', v: 4, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Dados', id: 'ti-bi', titulo: 'BI, DW e modelagem multidimensional', sub: 'ETL, OLAP, fatos e dimensões', v: 5, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Dados', id: 'ti-mineracao', titulo: 'Mineração de dados e Big Data', sub: 'Tarefas, algoritmos, 5 Vs e NoSQL', v: 4, nq: 52, p: [18, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Dados', id: 'ti-ia', titulo: 'Inteligência artificial e aprendizado de máquina', sub: 'Supervisionado, não supervisionado e avaliação', v: 4, nq: 54, p: [18, 18, 18], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Dados', id: 'ti-python', titulo: 'Python e R', sub: 'Sintaxe, estruturas e bibliotecas', v: 4, nq: 51, p: [17, 17, 17], bancas: ['Cebraspe', 'FGV', 'FCC'] },
@@ -248,17 +248,17 @@ const CENTRAL_INDICE = [
   ] },
   { id: 'ap', nome: 'Administração Pública', ico: '🗳️', niv: 1, topicos: [
     { g: 'Modelos', id: 'ap-modelos', titulo: 'Modelos e reformas administrativas', sub: 'Patrimonialismo, burocracia e gerencialismo', v: 4, nq: 29, p: [11, 9, 9], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Modelos', id: 'ap-governanca', titulo: 'Governança, governabilidade e accountability', sub: 'Conceitos e diferenças', v: 4, nq: 34, p: [12, 11, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'Gestão', id: 'ap-resultados', titulo: 'Gestão por resultados e indicadores', sub: 'Desempenho, controle e avaliação', v: 4, nq: 37, p: [13, 12, 12], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Modelos', id: 'ap-governanca', titulo: 'Governança, governabilidade e accountability', sub: 'Conceitos e diferenças', v: 5, nq: 34, p: [12, 11, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'Gestão', id: 'ap-resultados', titulo: 'Gestão por resultados e indicadores', sub: 'Desempenho, controle e avaliação', v: 5, nq: 37, p: [13, 12, 12], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Gestão', id: 'ap-participacao', titulo: 'Transparência e participação', sub: 'Governo aberto, conselhos e orçamento participativo', v: 4, nq: 35, p: [11, 11, 13], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Gestão', id: 'ap-politicas', titulo: 'Políticas públicas', sub: 'Ciclo, atores e avaliação', v: 4, nq: 31, p: [10, 10, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'Gestão', id: 'ap-etica', titulo: 'Ética e cidadania', sub: 'Conduta do servidor e direitos', v: 4, nq: 36, p: [11, 12, 13], bancas: ['Cebraspe', 'FGV', 'FCC'] }
   ] },
   { id: 'let', nome: 'Legislação Tributária Estadual', ico: '🗂️', niv: 1, topicos: [
     { g: 'ICMS', id: 'let-constituicao', titulo: 'ICMS na Constituição', sub: 'Não cumulatividade, seletividade e alíquotas', v: 4, nq: 30, p: [9, 10, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'ICMS', id: 'let-convenios', titulo: 'Convênios e guerra fiscal', sub: 'LC 24/1975', v: 4, nq: 31, p: [10, 10, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'ICMS', id: 'let-convenios', titulo: 'Convênios e guerra fiscal', sub: 'LC 24/1975', v: 5, nq: 31, p: [10, 10, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'ICMS', id: 'let-kandir-incidencia', titulo: 'Lei Kandir: incidência e sujeitos', sub: 'Fato gerador, local da operação e contribuinte', v: 4, nq: 34, p: [12, 11, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] },
-    { g: 'ICMS', id: 'let-kandir-base', titulo: 'Lei Kandir: base de cálculo e créditos', sub: 'Compensação e estorno', v: 4, nq: 32, p: [10, 10, 12], bancas: ['Cebraspe', 'FGV', 'FCC'] },
+    { g: 'ICMS', id: 'let-kandir-base', titulo: 'Lei Kandir: base de cálculo e créditos', sub: 'Compensação e estorno', v: 5, nq: 32, p: [10, 10, 12], bancas: ['Cebraspe', 'FGV', 'FCC'] },
     { g: 'ICMS', id: 'let-st', titulo: 'Substituição tributária', sub: 'Modalidades, base de cálculo e restituição', v: 4, nq: 35, p: [12, 12, 11], bancas: ['Cebraspe', 'FGV', 'FCC'] }
   ] }
 ];

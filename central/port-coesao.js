@@ -27,7 +27,15 @@ centralAdd({
       av: ['“Vi <b>só</b> Ana” e “<b>Só</b> eu vi Ana”: as duas certas, sentidos <b>diferentes</b>.', 'Leia se a questão pede <b>correção</b>, <b>sentido</b> ou os dois.', 'Voz ativa para passiva, em regra, <b>mantém</b> o sentido.'] }
   ],
   bizus: ['Esse retoma; este anuncia.', 'Primeiro o gato, depois o animal.', 'Embora pede subjuntivo.', 'Coesão liga; coerência faz sentido.', 'Reescrita: veja a gramática e o sentido.'],
-  jogos: [{ id: 'ym-j1' }, { id: 'ym-j2' }, { id: 'ym-j3' }, { id: 'ym-j4' }, { id: 'ym-j5' }],
+  jogos: [
+    { id: 'ym-j1' },
+    { id: 'ym-j2' },
+    { id: 'ym-j3' },
+    { id: 'ym-j4', itens: [
+      { q: 'O trecho “O prazo acabou ontem, portanto ainda dá para recorrer dentro dele” é incoerente por falta de conector.', gab: 'E', x: ['é incoerente por falta de conector', 'tem conector, mas é incoerente'], com: 'O conector liga as frases, mas as ideias se <b>contradizem</b>.' },
+      { q: 'A ausência de conectores entre duas orações torna o texto incoerente.', gab: 'E', x: ['torna o texto incoerente', 'não impede que o texto seja coerente'], com: 'O sentido pode ser percebido pela <b>ordem</b> e pelo contexto.' },
+      { q: 'Em “Comprei o livro e a revista, mas ela estava rasgada”, o pronome “ela” contribui para a coerência, por evitar uma contradição.', gab: 'E', x: ['coerência, por evitar uma contradição', 'coesão, por retomar “a revista”'], com: 'Retomar um termo é um modo de <b>ligar</b> as partes do texto.' }] },
+    { id: 'ym-j5' }],
   fonte: {},
   lei: [],
   subs: [['ref', 'Retomar e anunciar'], ['sub', 'Outras formas de não repetir'], ['con', 'Conectores'], ['coe', 'Coesão e coerência'], ['ree', 'Reescrita']],
