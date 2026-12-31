@@ -30,18 +30,7 @@ centralAdd({
       av: ['O fator de correção multiplica a <b>variância</b>, e não o erro padrão.', 'Para amostra maior que 1, ele é <b>menor que 1</b> e reduz a variância.', 'Pediu <b>erro padrão</b>? Tire a raiz no fim.'] }
   ],
   bizus: ['Parâmetro é da população.', 'Estrato: todos os grupos. Conglomerado: alguns grupos.', 'Cotas não têm sorteio.', 'Metade do erro, quatro vezes a amostra.', 'Sem reposição: use o fator de correção.'],
-  jogos: [
-    { id: 'wu-j1', tipo: 'liga', t: 'Erro amostral ou não amostral?', op: ['Amostral', 'Não amostral'], itens: [
-      { q: 'Diferença por só ver uma parte', r: 0, e: 'Vem do sorteio da amostra.' }, { q: 'Resposta anotada errada', r: 1, e: 'É falha de execução.' }] },
-    { id: 'wu-j2', tipo: 'liga', t: 'Qual é o tipo?', op: ['Sistemática', 'Estratificada', 'Conglomerados'], itens: [
-      { q: 'Uma nota a cada 30', r: 0, e: 'Segue um intervalo fixo.' }, { q: 'Sorteio dentro de cada cargo', r: 1, e: 'Todos os cargos participam.' }, { q: 'Sorteio de 5 escolas inteiras', r: 2, e: 'Só alguns grupos participam.' }] },
-    { id: 'wu-j3', tipo: 'liga', t: 'Há sorteio?', op: ['Há', 'Não há'], itens: [
-      { q: 'Estratificada', r: 0, e: 'Sorteia em cada grupo.' }, { q: 'Cotas', r: 1, e: 'O pesquisador escolhe.' }] },
-    { id: 'wu-j4', tipo: 'liga', t: 'O desvio é 30. Qual é o erro padrão?', op: ['10', '5', '3'], itens: [
-      { q: 'n = 9', r: 0, e: '30 ÷ 3.' }, { q: 'n = 36', r: 1, e: '30 ÷ 6.' }, { q: 'n = 100', r: 2, e: '30 ÷ 10.' }] },
-    { id: 'wu-j5', tipo: 'liga', t: 'Usa o fator de correção?', op: ['Usa', 'Não usa'], itens: [
-      { q: 'População pequena, sem reposição', r: 0, e: 'Cada retirada muda o grupo.' }, { q: 'Sorteio com reposição', r: 1, e: 'O grupo é sempre o mesmo.' }] }
-  ],
+  jogos: [{ id: 'wu-j1' }, { id: 'wu-j2' }, { id: 'wu-j3' }, { id: 'wu-j4' }, { id: 'wu-j5' }],
   fonte: {},
   lei: [],
   subs: [['ini', 'População, amostra e erros'], ['pro', 'Amostragem probabilística'], ['nao', 'Amostragem não probabilística'], ['dis', 'Distribuição da média'], ['prp', 'Proporção e população finita']],

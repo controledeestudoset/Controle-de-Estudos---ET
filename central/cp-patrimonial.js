@@ -30,18 +30,7 @@ centralAdd({
       av: ['Saída <b>possível</b> não vira provisão: vai só para a <b>nota</b>.', '<b>Ativo contingente</b> não vai para o balanço. Se a entrada for <b>provável</b>, vai para a nota.', 'A provisão exige valor <b>estimável</b>, além de ser provável.'] }
   ],
   bizus: ['Quali troca, quanti toca o PL.', 'Estoque: fica sempre o menor.', 'Doou? Valor justo. Transferiu? Valor da origem.', 'Pesquisa é VPD e não volta.', 'Provável, registra. Possível, anota. Remota, ignora.'],
-  jogos: [
-    { id: 'pv-j1', tipo: 'liga', t: 'Muda o patrimônio líquido?', op: ['Muda', 'Não muda'], itens: [
-      { q: 'Depreciação de um prédio', r: 0, e: 'É VPD: o patrimônio líquido diminui.' }, { q: 'Compra de veículo à vista', r: 1, e: 'Sai dinheiro e entra um veículo.' }] },
-    { id: 'pv-j2', tipo: 'liga', t: 'Qual valor se compara ao custo?', op: ['Valor realizável líquido', 'Custo corrente de reposição'], itens: [
-      { q: 'Estoque para venda', r: 0, e: 'Vale o que a venda pode render.' }, { q: 'Alimentos para doação', r: 1, e: 'Não há venda: olha-se o custo de repor.' }] },
-    { id: 'pv-j3', tipo: 'liga', t: 'Por qual valor o bem entra?', op: ['Valor justo', 'Valor contábil líquido'], itens: [
-      { q: 'Terreno doado por empresa', r: 0, e: 'É aquisição sem contraprestação.' }, { q: 'Veículo transferido por outro órgão', r: 1, e: 'Vale o registro da origem.' }] },
-    { id: 'pv-j4', tipo: 'liga', t: 'VPD ou ativo?', op: ['VPD', 'Ativo'], itens: [
-      { q: 'Gasto com pesquisa', r: 0, e: 'Ainda não há ativo demonstrável.' }, { q: 'Desenvolvimento com todos os critérios cumpridos', r: 1, e: 'O benefício futuro já pode ser demonstrado.' }] },
-    { id: 'pv-j5', tipo: 'liga', t: 'O que fazer com a ação judicial?', op: ['Provisão', 'Só nota explicativa', 'Nada'], itens: [
-      { q: 'Perda provável e estimável', r: 0, e: 'É reconhecida no passivo.' }, { q: 'Perda possível', r: 1, e: 'É passivo contingente.' }, { q: 'Perda remota', r: 2, e: 'Não exige registro nem nota.' }] }
-  ],
+  jogos: [{ id: 'pv-j1' }, { id: 'pv-j2' }, { id: 'pv-j3' }, { id: 'pv-j4' }, { id: 'pv-j5' }],
   fonte: {
     v100: { r: 'Lei 4.320/1964, art. 100', u: L, t: 'Artigo 100 As alterações da <b>situação líquida patrimonial</b>, que abrangem os <b>resultados da execução orçamentária</b>, bem como as <b>variações independentes dessa execução</b> e as <b>superveniências e insubsistências</b> ativas e passivas, constituirão elementos da conta patrimonial.' },
     v106: { r: 'Lei 4.320/1964, art. 106, caput e § 3º', u: L, t: 'Artigo 106. A avaliação dos elementos patrimoniais obedecerá as normas seguintes:<br>I) os débitos e créditos, bem como os títulos de renda, pelo seu <b>valor nominal</b>, feita a conversão, quando em moeda estrangeira, à taxa de câmbio vigente na <b>data do balanço</b>;<br>II) os bens móveis e imóveis, pelo <b>valor de aquisição</b> ou pelo <b>custo de produção ou de construção</b>;<br>III) os bens de almoxarifado, pelo <b>preço médio ponderado das compras</b>.<br>§ 3º Poderão ser feitas <b>reavaliações</b> dos bens móveis e imóveis.' },

@@ -34,30 +34,17 @@ centralAdd({
   ],
   bizus: ['LIMPE: legalidade, impessoalidade, moralidade, publicidade e eficiência.', 'Função de confiança é só para efetivo; comissão aceita gente de fora.', 'Vereador é o único que pode manter os dois.', 'Estável em 3 anos; juiz vitalício em 2.', 'Improbidade SUSPENDE direitos políticos; não cassa.'],
   jogos: [
-    { id: 'ca-j1', tipo: 'liga', t: 'Qual princípio foi aplicado?', op: ['Legalidade', 'Impessoalidade', 'Publicidade', 'Eficiência'], itens: [
-      { q: 'Vedado pôr o nome do prefeito na propaganda da obra', r: 1, e: 'O ato é do órgão, e não da pessoa.' },
-      { q: 'A Administração só age quando a lei autoriza', r: 0, e: 'Sem lei, não há atuação.' },
-      { q: 'Divulgação dos atos para controle da sociedade', r: 2, e: 'Transparência é a regra.' },
-      { q: 'Avaliar desempenho para melhorar o serviço', r: 3, e: 'Princípio incluído pela EC 19/1998.' }] },
-    { id: 'ca-j2', tipo: 'separa', t: 'Função de confiança ou cargo em comissão?', op: ['Função de confiança', 'Cargo em comissão', 'Os dois'], itens: [
-      { q: 'Exclusiva de servidor ocupante de cargo efetivo', r: 0, e: 'É a diferença principal.' },
-      { q: 'Pode ser ocupado por quem não é concursado', r: 1, e: 'Respeitado o percentual mínimo para servidores de carreira.' },
-      { q: 'Só para direção, chefia e assessoramento', r: 2, e: 'O limite vale para ambos.' }] },
-    { id: 'ca-j3', tipo: 'separa', t: 'Pode acumular, com horários compatíveis?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Dois cargos de professor', r: 0, e: 'Primeira exceção.' },
-      { q: 'Dois cargos de analista administrativo', r: 1, e: 'Não está entre as exceções.' },
-      { q: 'Professor e auditor fiscal', r: 0, e: 'Professor acumula com outro cargo de qualquer natureza.' },
-      { q: 'Dois cargos de enfermeiro', r: 0, e: 'Profissionais de saúde com profissão regulamentada.' },
-      { q: 'Emprego em empresa pública e cargo de analista', r: 1, e: 'A proibição se estende às estatais.' }] },
-    { id: 'ca-j4', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'São estáveis após [dois] anos de efetivo exercício os servidores nomeados para cargo efetivo.', c: 'três', e: 'CF, art. 41.' },
-      { q: 'Extinto o cargo, o servidor estável fica em disponibilidade com remuneração [integral].', c: 'proporcional', e: 'Proporcional ao tempo de serviço.' },
-      { q: 'O ocupante da vaga do reintegrado será reconduzido [com] direito a indenização.', c: 'sem', e: 'CF, art. 41, § 2º.' }] },
-    { id: 'ca-j5', tipo: 'separa', t: 'Precisa provar dolo ou culpa?', op: ['Precisa', 'Não precisa'], itens: [
-      { q: 'Vítima cobra do Estado', r: 1, e: 'A responsabilidade é objetiva.' },
-      { q: 'Estado cobra do agente', r: 0, e: 'O regresso exige dolo ou culpa.' },
-      { q: 'Vítima cobra de concessionária de ônibus', r: 1, e: 'Prestadora de serviço público também responde objetivamente.' }] }
-  ],
+    { id: 'ca-j1', itens: [
+      { q: 'O princípio da eficiência, presente no texto original da Constituição, alcança também as entidades da administração indireta.', gab: 'E', x: ['presente no texto original da Constituição', 'incluído pela Emenda Constitucional nº 19/1998'], com: 'A parte final está certa. O erro está na <b>origem</b> do princípio.' },
+      { q: 'A proibição do nepotismo na administração pública depende de lei formal de cada ente.', gab: 'E', x: ['depende de lei formal de cada ente', 'decorre dos princípios constitucionais e dispensa lei formal'], com: 'É o fundamento da <b>Súmula Vinculante 13</b>.' }] },
+    { id: 'ca-j2' },
+    { id: 'ca-j3', itens: [
+      { q: 'Havendo compatibilidade de horários, o servidor eleito prefeito recebe as vantagens do seu cargo sem prejuízo da remuneração do mandato.', gab: 'E', x: ['prefeito', 'vereador'], com: 'O <b>prefeito</b> é sempre afastado do cargo e apenas escolhe a remuneração.' },
+      { q: 'Havendo compatibilidade de horários, a Constituição admite a acumulação de um cargo de professor com outro de qualquer natureza, e não apenas com cargo técnico ou científico.', gab: 'C', com: 'É a redação atual, mais ampla que a original.' }] },
+    { id: 'ca-j4' },
+    { id: 'ca-j5', itens: [
+      { q: 'Os atos de improbidade administrativa importarão a perda dos direitos políticos, a perda da função pública, a indisponibilidade dos bens e o ressarcimento ao erário.', gab: 'E', x: ['perda', 'suspensão'], com: 'Função pública se <b>perde</b>. Direitos políticos se <b>suspendem</b>.' },
+      { q: 'A empresa privada prestadora de serviço público responde objetivamente pelos danos causados por seus agentes a terceiros, com direito de regresso contra o responsável independentemente de dolo ou culpa.', gab: 'E', x: ['independentemente de dolo ou culpa', 'nos casos de dolo ou culpa'], com: 'A responsabilidade <b>objetiva</b> é diante da vítima. A do agente é <b>subjetiva</b>.' }] }],
   fonte: {
     caput: { r: 'CF, art. 37, caput', u: CF, t: 'A administração pública <b>direta e indireta de qualquer dos Poderes</b> da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de <b>legalidade, impessoalidade, moralidade, publicidade e eficiência</b> e, também, ao seguinte:' },
     i: { r: 'CF, art. 37, I e II', u: CF, t: 'I - os cargos, empregos e funções públicas são acessíveis aos brasileiros que preencham os requisitos estabelecidos em lei, assim como aos <b>estrangeiros, na forma da lei</b>;<br>II - a investidura em cargo ou emprego público depende de aprovação prévia em <b>concurso público</b> de provas ou de provas e títulos […], ressalvadas as nomeações para <b>cargo em comissão</b> declarado em lei de livre nomeação e exoneração;' },

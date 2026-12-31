@@ -30,18 +30,7 @@ centralAdd({
       av: ['O t dá intervalo <b>mais largo</b> que o z. Com amostra grande, ficam <b>parecidos</b>.', 'Graus de liberdade do t: <b>n − 1</b>.', 'No intervalo da proporção, p é a proporção <b>da amostra</b>, e a amostra deve ser <b>grande</b>.'] }
   ],
   bizus: ['Não viesado: na média, acerta.', 'Erro quadrático: variância mais viés ao quadrado.', 'Mais confiança, intervalo mais largo.', 'Não sabe a proporção? Use meio.', 'Desvio desconhecido: t, com n menos 1.'],
-  jogos: [
-    { id: 'ww-j1', tipo: 'liga', t: 'Estimação pontual ou intervalar?', op: ['Pontual', 'Intervalar'], itens: [
-      { q: 'A renda média é de 3 mil', r: 0, e: 'É um só valor.' }, { q: 'A renda média está entre 2,8 e 3,2 mil', r: 1, e: 'É uma faixa.' }] },
-    { id: 'ww-j2', tipo: 'liga', t: 'Qual é a qualidade?', op: ['Eficiência', 'Consistência'], itens: [
-      { q: 'Tem a menor variância', r: 0, e: 'Entre os não viesados.' }, { q: 'Melhora quando a amostra cresce', r: 1, e: 'Chega mais perto do parâmetro.' }] },
-    { id: 'ww-j3', tipo: 'liga', t: 'O que acontece com o intervalo?', op: ['Alarga', 'Estreita'], itens: [
-      { q: 'Confiança de 90% para 99%', r: 0, e: 'O z fica maior.' }, { q: 'Amostra de 50 para 500', r: 1, e: 'O erro padrão cai.' }] },
-    { id: 'ww-j4', tipo: 'liga', t: 'A conta deu isto. Qual é a amostra?', op: ['97', '98'], itens: [
-      { q: '96,04', r: 0, e: 'Sempre para cima.' }, { q: '97,3', r: 1, e: 'Sempre para cima.' }] },
-    { id: 'ww-j5', tipo: 'liga', t: 'z ou t?', op: ['z', 't'], itens: [
-      { q: 'O desvio da população é conhecido', r: 0, e: 'Usa a normal.' }, { q: 'Só há o desvio da amostra, que é pequena', r: 1, e: 'Usa a t, com dados normais.' }] }
-  ],
+  jogos: [{ id: 'ww-j1' }, { id: 'ww-j2' }, { id: 'ww-j3' }, { id: 'ww-j4' }, { id: 'ww-j5' }],
   fonte: {},
   lei: [],
   subs: [['est', 'Estimador e não viés'], ['qua', 'Qualidades do estimador'], ['ic', 'Intervalo da média'], ['tam', 'Tamanho da amostra'], ['out', 't de Student e proporção']],

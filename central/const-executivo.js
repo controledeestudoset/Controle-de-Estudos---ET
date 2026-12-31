@@ -37,18 +37,7 @@ centralAdd({
       av: ['O presidente <b>ouve</b>, mas não é obrigado a seguir.', '<b>Guerra e paz</b> é só com o Conselho de <b>Defesa</b>.', 'Só o ministro da <b>Defesa</b> precisa ser nato.'] }
   ],
   bizus: ['Brancos e nulos não entram na conta.', 'Primeiros 2 anos, povo em 90; últimos 2, Congresso em 30.', 'Delega DIP: Decreto, Indulto, Prover cargos.', 'Comum é no STF; responsabilidade é no Senado.', 'Conselho aconselha; não manda.'],
-  jogos: [
-    { id: 'zr-j1', tipo: 'liga', t: 'Chefe de Estado ou de governo?', op: ['Estado', 'Governo'], itens: [
-      { q: 'Celebrar um tratado', r: 0, e: 'Ele fala pelo Brasil lá fora.' }, { q: 'Dirigir a administração federal', r: 1, e: 'Ele administra aqui dentro.' }] },
-    { id: 'zr-j2', tipo: 'liga', t: 'Quem elege se os dois cargos vagarem?', op: ['O povo', 'O Congresso'], itens: [
-      { q: 'No terceiro ano do mandato', r: 1, e: 'É a eleição indireta.' }, { q: 'No primeiro ano do mandato', r: 0, e: 'É a eleição direta.' }] },
-    { id: 'zr-j3', tipo: 'liga', t: 'O presidente pode delegar?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Editar medida provisória', r: 1, e: 'Não está entre as três delegáveis.' }, { q: 'Conceder indulto', r: 0, e: 'É o I de DIP.' }] },
-    { id: 'zr-j4', tipo: 'liga', t: 'Quem julga o presidente?', op: ['STF', 'Senado'], itens: [
-      { q: 'Crime de responsabilidade', r: 1, e: 'Com sessão presidida pelo presidente do STF.' }, { q: 'Crime comum', r: 0, e: 'Depois da autorização da Câmara.' }] },
-    { id: 'zr-j5', tipo: 'liga', t: 'Qual conselho?', op: ['Da República', 'De Defesa Nacional'], itens: [
-      { q: 'Opina sobre declarar guerra', r: 1, e: 'Cuida da soberania.' }, { q: 'Tem seis cidadãos natos', r: 0, e: 'O outro não tem cidadãos.' }] }
-  ],
+  jogos: [{ id: 'zr-j1' }, { id: 'zr-j2' }, { id: 'zr-j3' }, { id: 'zr-j4' }, { id: 'zr-j5' }],
   fonte: {
     e77: { r: 'CF, art. 77, §§ 2º a 4º', u: C, t: '§ 2º Será considerado eleito Presidente o candidato que […] obtiver a <b>maioria absoluta de votos, não computados os em branco e os nulos</b>. § 3º Se nenhum candidato alcançar maioria absoluta na primeira votação, far-se-á <b>nova eleição</b> […] concorrendo os dois candidatos mais votados […]. § 4º Se, antes de realizado o segundo turno, ocorrer morte, desistência ou impedimento legal de candidato, <b>convocar-se-á, dentre os remanescentes, o de maior votação</b>.' },
     e78: { r: 'CF, arts. 78, 82 e 83', u: C, t: 'Artigo 78 […] Parágrafo único. Se, decorridos <b>dez dias</b> da data fixada para a posse, o Presidente ou o Vice-Presidente, salvo motivo de força maior, não tiver assumido o cargo, este será declarado <b>vago</b>. […] Artigo 82. O mandato do Presidente da República é de 4 (quatro) anos e terá início em <b>5 de janeiro</b> do ano seguinte ao de sua eleição. Artigo 83. O Presidente e o Vice-Presidente da República não poderão, <b>sem licença do Congresso Nacional</b>, ausentar-se do País por período superior a <b>quinze dias</b>, sob pena de perda do cargo.' },

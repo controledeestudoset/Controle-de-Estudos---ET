@@ -33,18 +33,7 @@ centralAdd({
       av: ['Sem <b>previsão no contrato</b>, a exclusão depende do juiz.', 'Com só <b>dois sócios</b>, a reunião é dispensada.', 'Quem sai ainda responde pelas obrigações anteriores por <b>até 2 anos</b> da averbação.'] }
   ],
   bizus: ['Simples aceita suor; limitada, não.', 'Quota sua, capital de todos.', 'De fora: 2/3 antes, metade e mais depois.', 'Passou de dez, assembleia.', 'Sem cláusula, sem exclusão pela via do contrato.'],
-  jogos: [
-    { id: 'lt-j1', tipo: 'liga', t: 'Aceita contribuição em serviços?', op: ['Aceita', 'Não aceita'], itens: [
-      { q: 'Sociedade simples', r: 0, e: 'O sócio pode entrar com trabalho.' }, { q: 'Sociedade limitada', r: 1, e: 'A lei proíbe.' }] },
-    { id: 'lt-j2', tipo: 'separa', t: 'Sobre a limitada, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Pode ter um único sócio', r: 0, e: 'A lei permite uma ou mais pessoas.' }, { q: 'As quotas devem ser todas iguais', r: 1, e: 'Podem ser desiguais.' }] },
-    { id: 'lt-j3', tipo: 'liga', t: 'Administrador de fora. Qual a aprovação?', op: ['2/3 dos sócios', 'Mais da metade do capital'], itens: [
-      { q: 'Capital ainda não integralizado', r: 0, e: 'É a exigência antes da integralização.' }, { q: 'Capital já integralizado', r: 1, e: 'Depois, conta-se o capital.' }] },
-    { id: 'lt-j4', tipo: 'liga', t: 'Quais votos aprovam?', op: ['Mais da metade do capital', 'Maioria dos presentes'], itens: [
-      { q: 'Mudar o contrato social', r: 0, e: 'Regra em vigor desde 2022.' }, { q: 'Aprovar as contas', r: 1, e: 'Salvo se o contrato exigir mais.' }] },
-    { id: 'lt-j5', tipo: 'separa', t: 'Exclusão sem juiz. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O contrato deve prever a justa causa', r: 0, e: 'Sem previsão, essa via não cabe.' }, { q: 'Basta que o sócio seja antipático', r: 1, e: 'Exige ato de inegável gravidade.' }] }
-  ],
+  jogos: [{ id: 'lt-j1' }, { id: 'lt-j2' }, { id: 'lt-j3' }, { id: 'lt-j4' }, { id: 'lt-j5' }],
   fonte: {
     s997: { r: 'Código Civil, arts. 998 e 999 (trechos)', u: CC, t: 'Artigo 998. Nos <b>trinta dias</b> subseqüentes à sua constituição, a sociedade deverá requerer a inscrição do contrato social no <b>Registro Civil das Pessoas Jurídicas</b> do local de sua sede.<br>Artigo 999. As modificações do contrato social, que tenham por objeto matéria indicada no art. 997, dependem do <b>consentimento de todos os sócios</b>; as demais podem ser decididas por <b>maioria absoluta</b> de votos, se o contrato não determinar a necessidade de deliberação unânime.' },
     s1008: { r: 'Código Civil, arts. 1.008, 1.024 e 1.025', u: CC, t: 'Artigo 1.008. É <b>nula</b> a estipulação contratual que exclua qualquer sócio de participar dos <b>lucros e das perdas</b>.<br>Artigo 1.024. Os bens particulares dos sócios não podem ser executados por dívidas da sociedade, <b>senão depois de executados os bens sociais</b>.<br>Artigo 1.025. O sócio, admitido em sociedade já constituída, <b>não se exime das dívidas sociais anteriores</b> à admissão.' },

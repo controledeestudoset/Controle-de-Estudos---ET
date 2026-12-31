@@ -41,18 +41,15 @@ centralAdd({
   ],
   bizus: ['Importou? Tem ICMS, até para pessoa física.', 'Isenção quebra a corrente do crédito; exportação não.', 'ICMS PODE, IPI DEVE ser seletivo.', 'Compra por contribuinte: ele recolhe. Por não contribuinte: recolhe quem vende.', '9, 8, 7, 6… e acabou em 2033.'],
   jogos: [
-    { id: 'ic-j1', tipo: 'separa', t: 'Tem ICMS?', op: ['Tem', 'Não tem'], itens: [
-      { q: 'Pessoa física importa um carro para uso próprio', r: 0, e: 'Não precisa ser contribuinte habitual.' }, { q: 'Ônibus que circula só dentro do Município', r: 1, e: 'O ICMS exige transporte intermunicipal ou interestadual.' }, { q: 'Transporte de carga entre dois Estados', r: 0, e: 'Transporte interestadual.' }] },
-    { id: 'ic-j2', tipo: 'separa', t: 'O crédito anterior é mantido?', op: ['Mantido', 'Anulado'], itens: [
-      { q: 'Saída isenta, sem regra especial', r: 1, e: 'Regra do art. 155, § 2º, II, “b”.' }, { q: 'Exportação de mercadoria', r: 0, e: 'Manutenção assegurada.' }, { q: 'Saída tributada normalmente', r: 0, e: 'É a não cumulatividade.' }] },
-    { id: 'ic-j3', tipo: 'separa', t: 'No Senado, é dever ou faculdade?', op: ['Estabelecerá', 'É facultado'], itens: [
-      { q: 'Alíquotas interestaduais', r: 0, e: 'Art. 155, § 2º, IV.' }, { q: 'Alíquotas mínimas internas', r: 1, e: 'Art. 155, § 2º, V, “a”.' }, { q: 'Alíquotas máximas internas', r: 1, e: 'Só para resolver conflito específico.' }] },
-    { id: 'ic-j4', tipo: 'separa', t: 'Quem recolhe o DIFAL?', op: ['Remetente', 'Destinatário'], itens: [
-      { q: 'Compra por pessoa física não contribuinte', r: 0, e: 'Art. 155, § 2º, VIII, “b”.' }, { q: 'Compra por indústria contribuinte, para uso próprio', r: 1, e: 'Art. 155, § 2º, VIII, “a”.' }, { q: 'Compra por hospital não contribuinte', r: 0, e: 'O critério é ser ou não contribuinte.' }] },
-    { id: 'ic-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'O ICMS não incide sobre operações que destinem energia elétrica a outros [Municípios].', c: 'Estados', e: 'Dentro do Estado, a energia é tributada.' },
-      { q: 'Em 2029, a alíquota do ICMS corresponderá a [oito] décimos da fixada na legislação.', c: 'nove', e: 'ADCT, art. 128, I.' }] }
-  ],
+    { id: 'ic-j1' },
+    { id: 'ic-j2', itens: [
+      { q: 'Salvo determinação em contrário da legislação, a isenção do ICMS não gera crédito para a operação seguinte e mantém o crédito das operações anteriores.', gab: 'E', x: ['mantém', 'anula'], com: 'A isenção no meio da cadeia atinge os <b>dois lados</b>.' },
+      { q: 'Uma empresa comprou de outro estado, com ICMS de R$ 120, mercadoria que revendeu com débito de R$ 270. Ela deve recolher R$ 270, pois o crédito de outro estado não se aproveita.', gab: 'E', x: ['R$ 270, pois o crédito de outro estado não se aproveita', 'R$ 150, pois o crédito de outro estado também se aproveita'], com: 'Compensa-se o cobrado “pelo <b>mesmo ou outro</b> Estado”.' }] },
+    { id: 'ic-j3' },
+    { id: 'ic-j4', itens: [
+      { q: 'Na venda interestadual a consumidor final não contribuinte do ICMS, a diferença de alíquotas é recolhida pelo destinatário.', gab: 'E', x: ['destinatário', 'remetente'], com: 'O <b>destinatário</b> só recolhe quando é contribuinte.' },
+      { q: 'Em venda de R$ 2.000 a consumidor final de outro estado, com alíquota interestadual de 7%, interna do destino de 19% e mesma base de cálculo, cabem ao estado de destino R$ 380.', gab: 'E', x: ['R$ 380', 'R$ 240'], com: 'O destino fica só com a <b>diferença</b>: 12% de 2.000.' }] },
+    { id: 'ic-j5' }],
   fonte: {
     ii: { r: 'CF, art. 155, II', u: CF, t: 'Compete aos <b>Estados e ao Distrito Federal</b> instituir impostos sobre: […]<br>II - operações relativas à <b>circulação de mercadorias</b> e sobre prestações de serviços de <b>transporte interestadual e intermunicipal</b> e de <b>comunicação</b>, ainda que as operações e as prestações se iniciem no exterior;' },
     ix: { r: 'CF, art. 155, § 2º, IX', u: CF, t: 'incidirá também:<br>a) sobre a <b>entrada de bem ou mercadoria importados do exterior</b> por pessoa física ou jurídica, <b>ainda que não seja contribuinte habitual</b> do imposto, <b>qualquer que seja a sua finalidade</b>, assim como sobre o serviço prestado no exterior, cabendo o imposto ao Estado onde estiver situado o <b>domicílio ou o estabelecimento do destinatário</b> da mercadoria, bem ou serviço;<br>b) sobre o <b>valor total</b> da operação, quando mercadorias forem fornecidas com serviços <b>não compreendidos na competência tributária dos Municípios</b>;' },

@@ -30,18 +30,7 @@ centralAdd({
       av: ['Divide-se pelo <b>esperado</b>, e não pelo observado.', 'H₀ é que <b>são</b> independentes.', '<b>Valor alto</b>: o observado ficou longe do esperado. Isso leva a rejeitar H₀.'] }
   ],
   bizus: ['A igualdade fica na nula.', 'Tipo I: condena inocente. Tipo II: solta culpado.', 'Um lado: 1,64. Dois lados: 1,96.', 'Valor-p pequeno: rejeite a nula.', 'Qui-quadrado: observado contra esperado.'],
-  jogos: [
-    { id: 'wy-j1', tipo: 'liga', t: 'Qual é o lado do teste?', op: ['Direita', 'Esquerda', 'Bilateral'], itens: [
-      { q: 'H₁: média maior que 8', r: 0, e: 'O sinal aponta para valores altos.' }, { q: 'H₁: média menor que 8', r: 1, e: 'O sinal aponta para valores baixos.' }, { q: 'H₁: média diferente de 8', r: 2, e: 'Vale para os dois lados.' }] },
-    { id: 'wy-j2', tipo: 'liga', t: 'Qual é o erro?', op: ['Tipo I', 'Tipo II'], itens: [
-      { q: 'Rejeitar H₀ verdadeira', r: 0, e: 'Condena um inocente.' }, { q: 'Não rejeitar H₀ falsa', r: 1, e: 'Solta um culpado.' }] },
-    { id: 'wy-j3', tipo: 'liga', t: 'Teste bilateral a 5%. Rejeita H₀?', op: ['Rejeita', 'Não rejeita'], itens: [
-      { q: 'z = 2,5', r: 0, e: 'Passou de 1,96.' }, { q: 'z = 1,2', r: 1, e: 'Ficou entre −1,96 e 1,96.' }] },
-    { id: 'wy-j4', tipo: 'liga', t: 'O nível é de 5%. O que fazer com H₀?', op: ['Rejeitar', 'Não rejeitar'], itens: [
-      { q: 'Valor-p de 0,01', r: 0, e: 'É menor que 0,05.' }, { q: 'Valor-p de 0,20', r: 1, e: 'É maior que 0,05.' }] },
-    { id: 'wy-j5', tipo: 'liga', t: 'Quantos graus de liberdade tem a tabela?', op: ['1', '2', '4'], itens: [
-      { q: '2 linhas e 2 colunas', r: 0, e: '1 × 1.' }, { q: '3 linhas e 3 colunas', r: 2, e: '2 × 2.' }, { q: '2 linhas e 3 colunas', r: 1, e: '1 × 2.' }] }
-  ],
+  jogos: [{ id: 'wy-j1' }, { id: 'wy-j2' }, { id: 'wy-j3' }, { id: 'wy-j4' }, { id: 'wy-j5' }],
   fonte: {},
   lei: [],
   subs: [['hip', 'As duas hipóteses'], ['err', 'Erros e poder do teste'], ['med', 'Teste da média'], ['pv', 'Valor-p'], ['qui', 'Qui-quadrado']],

@@ -32,18 +32,7 @@ centralAdd({
       av: ['A DMPL <b>não</b> é obrigatória para todo o setor público.', 'Notas explicativas não são anexo opcional.', 'Mudar o <b>método de avaliação</b> é mudar a <b>política contábil</b>, e não a estimativa.'] }
   ],
   bizus: ['VPA menos VPD: esse é o resultado.', 'Dívida que some, alegria no PL.', 'Dia a dia, bens e dívidas: três fluxos.', 'Dividendo que vem é investimento; o que vai é financiamento.', 'DMPL obriga estatal dependente S.A.'],
-  jogos: [
-    { id: 'vd-j1', tipo: 'liga', t: 'Entra no resultado patrimonial?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Depreciação do período', r: 0, e: 'É VPD.' }, { q: 'Empréstimo obtido', r: 1, e: 'Entra dinheiro e nasce uma dívida: é variação qualitativa.' }] },
-    { id: 'vd-j2', tipo: 'liga', t: 'O que acontece com o PL?', op: ['Aumenta', 'Diminui'], itens: [
-      { q: 'Insubsistência do passivo', r: 0, e: 'Uma dívida desapareceu.' }, { q: 'Insubsistência do ativo', r: 1, e: 'Um bem desapareceu.' }] },
-    { id: 'vd-j3', tipo: 'liga', t: 'Qual é o fluxo?', op: ['Operacional', 'Investimento', 'Financiamento'], itens: [
-      { q: 'Pagamento de pessoal', r: 0, e: 'É a atividade do dia a dia.' }, { q: 'Compra de um prédio', r: 1, e: 'É ativo de longo prazo.' }, { q: 'Amortização da dívida', r: 2, e: 'Mexe com o endividamento.' }] },
-    { id: 'vd-j4', tipo: 'liga', t: 'Qual fluxo no MCASP?', op: ['Operacional', 'Investimento', 'Financiamento'], itens: [
-      { q: 'Juros pagos', r: 0, e: 'Eles entram no resultado do período.' }, { q: 'Dividendos recebidos', r: 1, e: 'São retorno de um investimento.' }, { q: 'Dividendos pagos', r: 2, e: 'São custo de obter recursos.' }] },
-    { id: 'vd-j5', tipo: 'liga', t: 'A DMPL é obrigatória?', op: ['Obrigatória', 'Facultativa'], itens: [
-      { q: 'Estatal dependente que é S.A.', r: 0, e: 'É o único caso obrigatório.' }, { q: 'Autarquia', r: 1, e: 'Ela pode elaborar, se quiser.' }] }
-  ],
+  jogos: [{ id: 'vd-j1' }, { id: 'vd-j2' }, { id: 'vd-j3' }, { id: 'vd-j4' }, { id: 'vd-j5' }],
   fonte: {
     v104: { r: 'Lei 4.320/1964, art. 104', u: L, t: 'Artigo 104. A Demonstração das Variações Patrimoniais evidenciará as <b>alterações verificadas no patrimônio</b>, <b>resultantes ou independentes</b> da execução orçamentária, e indicará o <b>resultado patrimonial</b> do exercício.' },
     v100: { r: 'Lei 4.320/1964, art. 100', u: L, t: 'Artigo 100 As alterações da situação líquida patrimonial, que abrangem os resultados da execução orçamentária, bem como as variações independentes dessa execução e as <b>superveniências e insubsistências ativas e passivas</b>, constituirão elementos da conta patrimonial.' },

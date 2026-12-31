@@ -37,18 +37,15 @@ centralAdd({
   ],
   bizus: ['Sete níveis, uma língua só.', '1 a 4 patrimônio; 5 e 6 orçamento; 7 e 8 controle.', 'Caixa não conversa com receita realizada.', 'A etapa anterior sai no débito; a nova entra no crédito.', 'Intra é dentro de casa: some na conta do ente.'],
   jogos: [
-    { id: 'pc-j1', tipo: 'separa', t: 'Isso é verdade sobre o PCASP?', op: ['Sim', 'Não'], itens: [
-      { q: 'Permite consolidar as contas do país', r: 0, e: 'É um dos objetivos.' }, { q: 'Vale só para a União', r: 1, e: 'Alcança as três esferas.' }, { q: 'O ente pode detalhar mais as contas', r: 0, e: 'Sem alterar os níveis já fixados.' }] },
-    { id: 'pc-j2', tipo: 'separa', t: 'Qual é a natureza da informação?', op: ['Patrimonial', 'Orçamentária', 'Controle'], itens: [
-      { q: 'Classe 3 (VPD)', r: 0, e: 'Classes 1 a 4.' }, { q: 'Classe 6 (execução)', r: 1, e: 'Classes 5 e 6.' }, { q: 'Classe 8', r: 2, e: 'Classes 7 e 8.' }] },
-    { id: 'pc-j3', tipo: 'separa', t: 'O lançamento pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'D classe 3 / C classe 2', r: 0, e: 'As duas são patrimoniais.' }, { q: 'D classe 1 / C classe 6', r: 1, e: 'Mistura patrimonial com orçamentária.' }, { q: 'D classe 7 / C classe 8', r: 0, e: 'As duas são de controle.' }] },
-    { id: 'pc-j4', tipo: 'liga', t: 'O que se credita na natureza orçamentária?', op: ['Empenhado a liquidar', 'Liquidado a pagar', 'Liquidado pago'], itens: [
-      { q: 'No empenho', r: 0, e: 'Sai do crédito disponível.' }, { q: 'Na liquidação', r: 1, e: 'Sai do empenhado a liquidar.' }, { q: 'No pagamento', r: 2, e: 'Sai do liquidado a pagar.' }] },
-    { id: 'pc-j5', tipo: 'separa', t: 'Na consolidação do ente, a conta entra?', op: ['Entra', 'Sai'], itens: [
-      { q: 'Dígito 1 (consolidação)', r: 0, e: 'Sempre entra.' }, { q: 'Dígito 2 (intra)', r: 1, e: 'Operação dentro do próprio ente.' }, { q: 'Dígito 3 (inter, União)', r: 0, e: 'Só sai na consolidação nacional.' }] }
-  ],
+    { id: 'pc-j1', itens: [
+      { q: 'Por ter personalidade jurídica de direito privado, a empresa estatal dependente está dispensada de adotar o PCASP.', gab: 'E', x: ['está dispensada de adotar', 'não está dispensada de adotar'], com: 'O que importa é ser <b>dependente</b> do ente.' },
+      { q: 'Para atender às suas particularidades, o ente pode alterar as contas já detalhadas pela STN.', gab: 'E', x: ['alterar as contas já detalhadas pela STN', 'detalhar as contas além do nível já definido pela STN'], com: 'Acrescentar pode. <b>Mudar o padrão</b>, não.' }] },
+    { id: 'pc-j2' },
+    { id: 'pc-j3' },
+    { id: 'pc-j4' },
+    { id: 'pc-j5' }],
   lei: [],
+  blk: [['pc-c1'], ['pc-c2', 'pc-c3', 'pc-c4'], ['pc-c5'], ['pc-c6', 'pc-c7', 'pc-c8'], ['pc-c9', 'pc-c10']],
   subs: [['base', 'Conceito e níveis'], ['cla', 'Classes e naturezas'], ['lan', 'Lançamentos'], ['con', 'Atributos e consolidação']],
   tec: [],
   cards: [

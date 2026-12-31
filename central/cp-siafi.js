@@ -34,18 +34,7 @@ centralAdd({
       av: ['A conformidade de registros de gestão <b>não analisa a legalidade</b> do ato.', 'A <b>contábil</b> é privativa de contador com CRC. A de gestão, não.', 'O prazo é em dias <b>úteis</b>.'] }
   ],
   bizus: ['STN manda na técnica, não no setorial.', 'Central cria a regra; setorial confere.', 'Unifica o caixa, não apaga o limite.', 'Parcial manda balancete; off-line pede ajuda ao polo.', 'Quem emite não confere.'],
-  jogos: [
-    { id: 'sf-j1', tipo: 'liga', t: 'Central ou setorial?', op: ['Órgão central', 'Órgão setorial'], itens: [
-      { q: 'Secretaria do Tesouro Nacional', r: 0, e: 'Ela coordena o sistema.' }, { q: 'Unidade de gestão interna de um Ministério', r: 1, e: 'Ela acompanha as unidades do Ministério.' }] },
-    { id: 'sf-j2', tipo: 'liga', t: 'De quem é a tarefa?', op: ['Órgão central', 'Órgão setorial'], itens: [
-      { q: 'Manter o PCASP', r: 0, e: 'O plano de contas vale para todos.' }, { q: 'Fazer a conformidade contábil das suas unidades', r: 1, e: 'É tarefa de acompanhamento.' }] },
-    { id: 'sf-j3', tipo: 'liga', t: 'O SIAFI faz isso?', op: ['Faz', 'Não faz'], itens: [
-      { q: 'Dar transparência aos gastos federais', r: 0, e: 'É um dos seus objetivos.' }, { q: 'Tirar do ordenador o controle da unidade', r: 1, e: 'A gestão continua com o ordenador.' }] },
-    { id: 'sf-j4', tipo: 'liga', t: 'Qual é o caso?', op: ['Uso parcial', 'Acesso off-line'], itens: [
-      { q: 'Órgão com contabilidade própria envia balancetes', r: 0, e: 'O SIAFI não substitui a contabilidade dele.' }, { q: 'Outra unidade digita os documentos', r: 1, e: 'É o Polo de Digitação.' }] },
-    { id: 'sf-j5', tipo: 'liga', t: 'Qual conformidade?', op: ['Registros de gestão', 'Contábil', 'De operadores'], itens: [
-      { q: 'O pagamento tem documento que o comprove?', r: 0, e: 'Compara o registro com o documento.' }, { q: 'O balanço segue as normas?', r: 1, e: 'É feita por contador.' }, { q: 'O usuário ainda deve ter acesso?', r: 2, e: 'É confirmada todo mês.' }] }
-  ],
+  jogos: [{ id: 'sf-j1' }, { id: 'sf-j2' }, { id: 'sf-j3' }, { id: 'sf-j4' }, { id: 'sf-j5' }],
   fonte: {
     v15: { r: 'Lei 10.180/2001, arts. 14 e 15 (caput e V)', u: L, t: 'Artigo 14. O Sistema de Contabilidade Federal visa a <b>evidenciar</b> a situação <b>orçamentária, financeira e patrimonial</b> da União.<br>Artigo 15. O Sistema de Contabilidade Federal tem por finalidade <b>registrar os atos e fatos</b> relacionados com a administração orçamentária, financeira e patrimonial da União e evidenciar: […]<br>V - os <b>custos</b> dos programas e das unidades da Administração Pública Federal;' },
     v17: { r: 'Lei 10.180/2001, art. 17, I, II e §§ 1º e 3º', u: L, t: 'Artigo 17. Integram o Sistema de Contabilidade Federal:<br>I - a <b>Secretaria do Tesouro Nacional</b>, como órgão <b>central</b>;<br>II - órgãos <b>setoriais</b>.<br>§ 1º Os órgãos setoriais são as unidades de gestão interna dos <b>Ministérios</b> e da <b>Advocacia-Geral da União</b>.<br>§ 3º Os órgãos setoriais ficam sujeitos à <b>orientação normativa</b> e à <b>supervisão técnica</b> do órgão central do Sistema, sem prejuízo da <b>subordinação ao órgão</b> em cuja estrutura administrativa estiverem integrados.' },

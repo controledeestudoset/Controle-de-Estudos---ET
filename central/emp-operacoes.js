@@ -33,18 +33,7 @@ centralAdd({
       av: ['Código Civil: <b>90 dias</b>. Lei das S.A.: <b>60 dias</b>.', 'Na cisão <b>parcial</b>, o ato pode <b>afastar</b> a solidariedade. O credor anterior pode se opor, avisando em <b>90 dias</b>.', 'Só o credor <b>anterior</b> à operação tem essa ação.'] }
   ],
   bizus: ['Dissolve, liquida, extingue: nessa ordem.', 'Credor antes, sócio depois.', 'Transformar troca a roupa, não a pessoa.', 'Incorporar: uma fica. Fundir: nasce outra.', 'Código, 90; S.A., 60.'],
-  jogos: [
-    { id: 'os-j1', tipo: 'separa', t: 'Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A liquidação vem depois da dissolução', r: 0, e: 'Primeiro surge a causa do fim.' }, { q: 'Na dissolução, a sociedade já deixa de existir', r: 1, e: 'Ela só acaba na extinção.' }] },
-    { id: 'os-j2', tipo: 'liga', t: 'Quem recebe primeiro na liquidação?', op: ['Antes', 'Depois'], itens: [
-      { q: 'Credores', r: 0, e: 'As dívidas são pagas primeiro.' }, { q: 'Sócios', r: 1, e: 'Eles dividem o que sobrar.' }] },
-    { id: 'os-j3', tipo: 'separa', t: 'Sobre a transformação, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A sociedade muda de tipo', r: 0, e: 'Ex.: de limitada para anônima.' }, { q: 'É preciso liquidar a sociedade antes', r: 1, e: 'Não há dissolução nem liquidação.' }] },
-    { id: 'os-j4', tipo: 'liga', t: 'Qual é a operação?', op: ['Incorporação', 'Fusão', 'Cisão'], itens: [
-      { q: 'A absorve B e continua', r: 0, e: 'Só a incorporada se extingue.' }, { q: 'A e B formam C', r: 1, e: 'As duas se extinguem.' }, { q: 'A passa parte do patrimônio para B', r: 2, e: 'O patrimônio é dividido.' }] },
-    { id: 'os-j5', tipo: 'liga', t: 'Prazo para o credor pedir a anulação?', op: ['90 dias', '60 dias'], itens: [
-      { q: 'Código Civil', r: 0, e: 'Vale para incorporação, fusão e cisão.' }, { q: 'Lei das S.A.', r: 1, e: 'Vale para incorporação e fusão.' }] }
-  ],
+  jogos: [{ id: 'os-j1' }, { id: 'os-j2' }, { id: 'os-j3' }, { id: 'os-j4' }, { id: 'os-j5' }],
   fonte: {
     c1033: { r: 'Código Civil, art. 1.033', u: CC, t: 'Artigo 1.033. Dissolve-se a sociedade quando ocorrer: I - o <b>vencimento do prazo</b> de duração, salvo se, vencido este e sem oposição de sócio, não entrar a sociedade em liquidação, caso em que se prorrogará por <b>tempo indeterminado</b>; II - o <b>consenso unânime</b> dos sócios; III - a deliberação dos sócios, por <b>maioria absoluta</b>, na sociedade de prazo indeterminado; IV - (<b>Revogado</b> pela Lei nº 14.195, de 2021); V - a extinção, na forma da lei, de <b>autorização para funcionar</b>.' },
     c1036: { r: 'Código Civil, arts. 1.036 (caput), 1.109 (caput) e 1.110', u: CC, t: 'Artigo 1.036. Ocorrida a dissolução, cumpre aos administradores providenciar imediatamente a investidura do liquidante, e restringir a gestão própria aos <b>negócios inadiáveis, vedadas novas operações</b>, pelas quais responderão <b>solidária e ilimitadamente</b>.<br>Artigo 1.109. Aprovadas as contas, encerra-se a liquidação, e a sociedade <b>se extingue, ao ser averbada</b> no registro próprio a ata da assembléia.<br>Artigo 1.110. Encerrada a liquidação, o <b>credor não satisfeito</b> só terá direito a exigir dos sócios, individualmente, o pagamento do seu crédito, <b>até o limite da soma por eles recebida em partilha</b>, e a propor contra o liquidante ação de perdas e danos.' },

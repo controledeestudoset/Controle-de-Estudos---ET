@@ -56,54 +56,18 @@ centralAdd({
     ''
   ],
   jogos: [
-    { id: 'cr-j1', tipo: 'liga', t: 'Qual remédio protege isto?', op: ['Habeas corpus', 'Habeas data', 'Mandado de segurança', 'Mandado de injunção', 'Ação popular'], itens: [
-      { q: 'Direito líquido e certo não amparado por HC ou HD', r: 2, e: 'O mandado de segurança é residual: só entra quando não cabe HC nem HD.' },
-      { q: 'Liberdade de locomoção', r: 0, e: 'Ir, vir e permanecer: habeas corpus.' },
-      { q: 'Patrimônio público, moralidade administrativa e meio ambiente', r: 4, e: 'São bens de todos, defendidos pelo cidadão na ação popular.' },
-      { q: 'Informação da pessoa do impetrante em banco de dados público', r: 1, e: 'Informação sobre a própria pessoa: habeas data.' },
-      { q: 'Direito constitucional travado por falta de norma regulamentadora', r: 3, e: 'Se falta a norma, cabe mandado de injunção.' }] },
-    { id: 'cr-j2', tipo: 'separa', t: 'Cabe habeas corpus?', op: ['Cabe', 'Não cabe'], itens: [
-      { q: 'Ameaça ilegal de prisão, ainda não cumprida', r: 0, e: 'O habeas corpus também é preventivo.' },
-      { q: 'Reexaminar o mérito de punição disciplinar militar', r: 1, e: 'O mérito fica fora; só a legalidade pode ser examinada.' },
-      { q: 'Punição disciplinar militar aplicada por autoridade incompetente', r: 0, e: 'Competência é questão de legalidade.' },
-      { q: 'Processo por infração em que a multa é a única pena cominada', r: 1, e: 'Não há risco à locomoção (Súmula 693/STF).' },
-      { q: 'Coação ilegal à locomoção praticada por um particular', r: 0, e: 'Cabe contra autoridade pública ou particular.' },
-      { q: 'Empresa como paciente, por responder a ação penal', r: 1, e: 'Pessoa jurídica não tem liberdade de locomoção.' },
-      { q: 'Pena privativa de liberdade já extinta', r: 1, e: 'Já não há restrição à liberdade (Súmula 695/STF).' }] },
-    { id: 'cr-j3', tipo: 'separa', t: 'Cabe habeas data?', op: ['Cabe', 'Não cabe'], itens: [
-      { q: 'Conhecer dados sobre si em banco governamental, após recusa', r: 0, e: 'É a finalidade clássica, e a recusa prévia já ocorreu.' },
-      { q: 'Obter vista de processo administrativo', r: 1, e: 'O caminho é o mandado de segurança.' },
-      { q: 'Corrigir dado pessoal errado em registro público, após recusa', r: 0, e: 'Retificar dados é uma das três finalidades.' },
-      { q: 'Obter informação que nunca foi pedida à autoridade', r: 1, e: 'Sem recusa, não cabe habeas data (Súmula 2/STJ).' },
-      { q: 'Empresa busca seus próprios dados de pagamento de tributos, negados pelo Fisco', r: 0, e: 'O STF admite (Tema 582), e pessoa jurídica pode impetrar.' }] },
-    { id: 'cr-j4', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'O prazo de 120 dias para impetrar mandado de segurança tem natureza [prescricional].', c: 'decadencial', e: 'O prazo é decadencial: não se suspende nem se interrompe.' },
-      { q: 'Controvérsia sobre matéria de [fato] não impede a concessão de mandado de segurança.', c: 'direito', e: 'Súmula 625/STF. Já os fatos precisam estar provados de início.' },
-      { q: 'Não cabe mandado de segurança contra atos de gestão [pública] praticados por administradores de sociedade de economia mista.', c: 'comercial', e: 'A vedação da Lei 12.016/2009 atinge os atos de gestão comercial.' },
-      { q: 'O impetrante pode desistir do mandado de segurança [com] a concordância da outra parte, a qualquer tempo.', c: 'sem', e: 'A desistência não depende da outra parte.' }] },
-    { id: 'cr-j5', tipo: 'separa', t: 'Pode impetrar mandado de segurança coletivo?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Partido político com representação no Congresso Nacional', r: 0, e: 'É a exigência feita aos partidos.' },
-      { q: 'Associação em funcionamento há 8 meses', r: 1, e: 'A associação precisa de pelo menos 1 ano.' },
-      { q: 'Sindicato em funcionamento há 8 meses', r: 0, e: 'O prazo de 1 ano não vale para sindicatos.' },
-      { q: 'Entidade de classe sem autorização dos associados', r: 0, e: 'A autorização é dispensada (Súmula 629/STF).' },
-      { q: 'Cidadão, em nome da coletividade', r: 1, e: 'O instrumento do cidadão é a ação popular.' },
-      { q: 'Entidade de classe defendendo só parte da categoria', r: 0, e: 'É admitido (Súmula 630/STF).' }] },
-    { id: 'cr-j6', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'O mandado de injunção protege as prerrogativas inerentes à nacionalidade, à soberania e à [propriedade].', c: 'cidadania', e: 'Nacionalidade, soberania e cidadania (CF, art. 5º, LXXI).' },
-      { q: 'Em regra, a decisão no mandado de injunção alcança [todos] até a edição da norma.', c: 'as partes', e: 'O alcance maior é exceção, quando inerente ou indispensável ao direito.' },
-      { q: 'A Lei 13.300/2016 permite que o Ministério Público e a Defensoria Pública impetrem mandado de injunção [individual].', c: 'coletivo', e: 'A lei incluiu os dois na lista do mandado de injunção coletivo.' }] },
-    { id: 'cr-j7', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'Qualquer [pessoa] é parte legítima para propor ação popular.', c: 'cidadão', e: 'Pessoa jurídica, por exemplo, não pode (Súmula 365/STF).' },
-      { q: 'O autor da ação popular é isento de custas, salvo comprovada [derrota].', c: 'má-fé', e: 'Perder a ação não gera custas; a má-fé comprovada, sim.' },
-      { q: 'Se o autor desistir da ação popular, o [juiz] poderá assumi-la.', c: 'Ministério Público', e: 'O Ministério Público não propõe, mas pode dar prosseguimento.' },
-      { q: 'A ação popular contra ato do Presidente da República tramita na [última] instância.', c: 'primeira', e: 'Não há foro especial na ação popular.' }] },
-    { id: 'cr-j8', tipo: 'liga', t: 'De qual banca é este estilo?', op: ['Cebraspe', 'FGV', 'FCC'], itens: [
-      { q: 'Personagens, um caso concreto e a pergunta sobre o que fazer', r: 1, e: 'A FGV esconde o direito violado dentro da história.' },
-      { q: '“Nos termos da Constituição Federal, são gratuitas as ações de…”', r: 2, e: 'A FCC gosta da letra da Constituição.' },
-      { q: 'Uma única frase plausível, com um detalhe alterado', r: 0, e: 'No Certo/Errado do Cebraspe, um detalhe derruba o item.' }] }
-  ],
-  /* fontes oficiais. r = referência; t = texto literal (negritos nossos); p: 1 = resumo nosso, sem aspas; u = página oficial onde o texto foi conferido.
-     Cada questão aponta para as suas em l: ['chave']. lei = dispositivos mostrados em cada bloco do resumo (mesma ordem dos blocos). */
+    { id: 'cr-j1', itens: [
+      { q: 'Negado o acesso a informações de interesse geral, não relativas à pessoa do requerente, o remédio constitucional cabível é o habeas data.', gab: 'E', x: ['habeas data', 'mandado de segurança'], com: 'O habeas data serve para informação <b>da própria pessoa</b> do impetrante.' },
+      { q: 'A ação popular, em que o autor é isento de custas, salvo comprovada má-fé, pode ser proposta por associação em funcionamento há pelo menos um ano.', gab: 'E', x: ['associação em funcionamento há pelo menos um ano', 'qualquer cidadão'], com: 'O prazo de um ano é da associação no <b>mandado de segurança coletivo</b>.' }] },
+    { id: 'cr-j2' },
+    { id: 'cr-j3' },
+    { id: 'cr-j4' },
+    { id: 'cr-j5', itens: [
+      { q: 'A exigência de funcionamento há pelo menos um ano, para impetrar mandado de segurança coletivo, aplica-se aos sindicatos e às associações.', gab: 'E', x: ['aos sindicatos e às associações', 'apenas às associações'], com: 'Sindicato e entidade de classe não precisam comprovar esse tempo.' },
+      { q: 'A entidade de classe pode impetrar mandado de segurança coletivo sem autorização dos associados, ainda que a pretensão interesse a apenas parte da categoria.', gab: 'C', com: 'São as Súmulas <b>629</b> e <b>630</b> do STF.' }] },
+    { id: 'cr-j6' },
+    { id: 'cr-j7' },
+    { id: 'cr-j8' }],
   conferido: '2026-12-26',
   fonte: {
     lxviii: { r: 'CF, art. 5º, LXVIII', t: 'conceder-se-á <i>habeas corpus</i> sempre que alguém sofrer ou se achar <b>ameaçado</b> de sofrer violência ou coação em sua <b>liberdade de locomoção</b>, por <b>ilegalidade ou abuso de poder</b>;', u: 'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm' },
@@ -144,6 +108,7 @@ centralAdd({
   },
   lei: [['lxxvii'], ['lxviii', 'a142', 'cpp654', 's693', 's695'], ['lxxii', 'hd7', 'hd8', 'stj2', 't582'], ['lxix', 'ms1', 'ms5', 'ms23', 's266', 's429', 's625'], ['lxx', 'ms21', 's629', 's630'], ['lxxi', 'mi8', 'mi9', 'mi12'], ['lxxiii', 'ap1', 'ap9', 's101', 's365'], []],
   /* subtópicos para o treino direcionado (s em cada questão); d = dificuldade: 1 fácil, 2 média, 3 difícil. ini, no resumo = explicação do nível iniciante */
+  blk: [['cr-c19', 'cr-c01'], ['cr-c02', 'cr-c03', 'cr-c04', 'cr-c05', 'cr-c20'], ['cr-c06', 'cr-c07', 'cr-c08'], ['cr-c09', 'cr-c10', 'cr-c11', 'cr-c12'], ['cr-c13', 'cr-c14'], ['cr-c15', 'cr-c16', 'cr-c17'], ['cr-c18'], []],
   subs: [['geral', 'Visão geral'], ['hc', 'Habeas corpus'], ['hd', 'Habeas data'], ['ms', 'Mandado de segurança'], ['msc', 'MS coletivo'], ['mi', 'Mandado de injunção'], ['ap', 'Ação popular']],
   tec: [
     { b: 'Cebraspe', n: 'Remédios Constitucionais — Cebraspe', u: 'https://www.tecconcursos.com.br/s/Q3wlN8' },

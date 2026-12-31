@@ -30,18 +30,7 @@ centralAdd({
       av: ['<b>Fixo</b>: fiscal funciona. <b>Flutuante</b>: monetária funciona.', 'A conclusão vale com capital <b>livre</b> para entrar e sair.', 'O modelo se chama <b>Mundell-Fleming</b>, ou IS-LM-BP.'] }
   ],
   bizus: ['Clássico: a oferta manda. Keynes: a demanda manda.', 'Multiplicador: um sobre o que se poupa.', 'IS bens e fiscal; LM moeda e monetária.', 'LM deitada: fiscal. LM em pé: monetária.', 'Fixo com fiscal; flutuante com monetária.'],
-  jogos: [
-    { id: 'yg-j1', tipo: 'liga', t: 'Clássico ou keynesiano?', op: ['Clássico', 'Keynesiano'], itens: [
-      { q: 'A oferta cria a sua demanda', r: 0, e: 'É a lei de Say.' }, { q: 'Pode haver equilíbrio com desemprego', r: 1, e: 'Basta faltar demanda.' }, { q: 'Os salários são flexíveis', r: 0, e: 'Eles se ajustam até o pleno emprego.' }] },
-    { id: 'yg-j2', tipo: 'liga', t: 'Quanto vale o multiplicador?', op: ['2', '4', '10'], itens: [
-      { q: 'c = 0,75', r: 1, e: '1 ÷ 0,25.' }, { q: 'c = 0,5', r: 0, e: '1 ÷ 0,5.' }, { q: 'c = 0,9', r: 2, e: '1 ÷ 0,1.' }] },
-    { id: 'yg-j3', tipo: 'liga', t: 'Qual curva se desloca?', op: ['IS', 'LM'], itens: [
-      { q: 'O governo gasta mais', r: 0, e: 'É política fiscal.' }, { q: 'O Banco Central compra títulos', r: 1, e: 'É política monetária.' }] },
-    { id: 'yg-j4', tipo: 'liga', t: 'Qual política funciona?', op: ['Fiscal', 'Monetária'], itens: [
-      { q: 'LM horizontal', r: 0, e: 'É a armadilha da liquidez.' }, { q: 'LM vertical', r: 1, e: 'É o caso clássico.' }] },
-    { id: 'yg-j5', tipo: 'liga', t: 'O capital é livre. Qual política funciona?', op: ['Fiscal', 'Monetária'], itens: [
-      { q: 'Câmbio flutuante', r: 1, e: 'O câmbio ajuda a monetária.' }, { q: 'Câmbio fixo', r: 0, e: 'A monetária perde a força.' }] }
-  ],
+  jogos: [{ id: 'yg-j1' }, { id: 'yg-j2' }, { id: 'yg-j3' }, { id: 'yg-j4' }, { id: 'yg-j5' }],
   fonte: {},
   lei: [],
   subs: [['cla', 'Modelo clássico'], ['key', 'Modelo keynesiano'], ['ilm', 'IS-LM'], ['ext', 'Casos extremos'], ['abe', 'Economia aberta']],

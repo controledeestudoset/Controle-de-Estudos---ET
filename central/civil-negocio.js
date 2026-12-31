@@ -32,17 +32,15 @@ centralAdd({
   ],
   bizus: ['Agente, objeto e forma: faltou um, não vale.', 'Condição é talvez; termo é quando.', 'Perigo é para SALVAR; lesão é necessidade ou inexperiência.', 'Simulou, é NULO. Os outros vícios, anulável.', 'Coação conta de quando CESSA; os demais, do negócio.'],
   jogos: [
-    { id: 'nj-j1', tipo: 'separa', t: 'O negócio atende aos requisitos de validade?', op: ['Atende', 'Não atende'], itens: [
-      { q: 'Adulto capaz vende verbalmente uma bicicleta usada', r: 0, e: 'A forma é livre.' }, { q: 'Contrato para entregar droga proibida', r: 1, e: 'O objeto é ilícito.' }, { q: 'Venda da próxima safra de uma fazenda', r: 0, e: 'O objeto é determinável.' }] },
-    { id: 'nj-j2', tipo: 'liga', t: 'Qual cláusula?', op: ['Condição', 'Termo', 'Encargo'], itens: [
-      { q: 'Dou-lhe o carro se você passar no concurso', r: 0, e: 'O evento é incerto.' }, { q: 'O contrato começa em 1º de março', r: 1, e: 'A data é certa.' }, { q: 'Doo o terreno, e você deve construir nele uma creche', r: 2, e: 'É uma tarefa imposta.' }] },
-    { id: 'nj-j3', tipo: 'liga', t: 'Qual defeito?', op: ['Dolo', 'Estado de perigo', 'Lesão'], itens: [
-      { q: 'O vendedor adultera o hodômetro para convencer o comprador', r: 0, e: 'O comprador foi enganado.' }, { q: 'O pai promete fortuna a quem, sabendo do risco, salvará o filho do afogamento', r: 1, e: 'Precisa salvar a família de dano conhecido.' }, { q: 'Por inexperiência, alguém vende um imóvel por um décimo do valor', r: 2, e: 'Inexperiência e desproporção.' }] },
-    { id: 'nj-j4', tipo: 'liga', t: 'Nulo ou anulável?', op: ['Nulo', 'Anulável'], itens: [
-      { q: 'Contrato feito sozinho por criança de 10 anos', r: 0, e: 'Absolutamente incapaz.' }, { q: 'Contrato assinado sob coação', r: 1, e: 'Vício do consentimento.' }, { q: 'Venda simulada para esconder uma doação', r: 0, e: 'Simulação gera nulidade.' }, { q: 'Contrato feito sozinho por jovem de 17 anos', r: 1, e: 'Relativamente incapaz.' }] },
-    { id: 'nj-j5', tipo: 'liga', t: 'De quando conta o prazo de quatro anos?', op: ['Do dia do negócio', 'Do dia em que cessar'], itens: [
-      { q: 'Coação', r: 1, e: 'Conta de quando ela cessa.' }, { q: 'Dolo', r: 0, e: 'Conta da realização do negócio.' }, { q: 'Lesão', r: 0, e: 'Conta da realização do negócio.' }, { q: 'Ato de incapaz', r: 1, e: 'Conta de quando cessa a incapacidade.' }] }
-  ],
+    { id: 'nj-j1', itens: [
+      { q: 'O silêncio importa anuência sempre que a parte tenha sido regularmente avisada.', gab: 'E', x: ['sempre que a parte tenha sido regularmente avisada', 'quando as circunstâncias ou os usos o autorizarem e não for necessária declaração expressa'], com: 'Quem cala nem sempre consente (art. 111).' },
+      { q: 'A validade do negócio jurídico requer objeto lícito, possível e determinado desde a celebração.', gab: 'E', x: ['determinado desde a celebração', 'determinado ou determinável'], com: 'Basta que o objeto <b>possa ser definido</b> depois.' }] },
+    { id: 'nj-j2', itens: [
+      { q: 'O termo inicial suspende a aquisição e o exercício do direito.', gab: 'E', x: ['a aquisição e o exercício', 'o exercício, mas não a aquisição,'], com: 'Quem suspende a <b>aquisição</b> é a condição suspensiva.' },
+      { q: 'Enquanto não se verificar a condição suspensiva a que o negócio está subordinado, não se terá adquirido o direito a que ele visa.', gab: 'C', com: 'Por isso se diz que há só uma <b>expectativa</b>.' }] },
+    { id: 'nj-j3' },
+    { id: 'nj-j4' },
+    { id: 'nj-j5' }],
   fonte: {
     a104: { r: 'Código Civil, arts. 104 e 107', u: CC, t: 'Art. 104. A validade do negócio jurídico requer:<br>I - agente <b>capaz</b>;<br>II - objeto <b>lícito, possível, determinado ou determinável</b>;<br>III - forma <b>prescrita ou não defesa</b> em lei.<br>Art. 107. A validade da declaração de vontade <b>não dependerá de forma especial</b>, senão quando a lei expressamente a exigir.' },
     a108: { r: 'Código Civil, art. 108', u: CC, t: 'Não dispondo a lei em contrário, a <b>escritura pública</b> é essencial à validade dos negócios jurídicos que visem à constituição, transferência, modificação ou renúncia de direitos reais sobre <b>imóveis de valor superior a trinta vezes</b> o maior salário mínimo vigente no País.' },

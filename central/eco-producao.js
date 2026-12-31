@@ -32,18 +32,7 @@ centralAdd({
       av: ['Lucro econômico <b>zero não é prejuízo</b>: é o lucro <b>normal</b>.', 'É a <b>melhor</b> alternativa, e não a soma de todas.', 'Economia de escala é sobre o custo <b>médio</b>, e não sobre o total.'] }
   ],
   bizus: ['Curto prazo: algo está fixo.', 'Dobrou tudo e mais que dobrou: escala crescente.', 'Fixo total não muda; fixo médio cai.', 'O marginal corta o médio no mínimo.', 'Lucro econômico zero ainda é lucro normal.'],
-  jogos: [
-    { id: 'yb-j1', tipo: 'liga', t: 'Curto ou longo prazo?', op: ['Curto', 'Longo'], itens: [
-      { q: 'O tamanho da fábrica não pode mudar', r: 0, e: 'Há um fator fixo.' }, { q: 'Dá para construir outra fábrica', r: 1, e: 'Todos os fatores mudam.' }] },
-    { id: 'yb-j2', tipo: 'liga', t: 'Os fatores dobraram. Qual é a escala?', op: ['Crescente', 'Constante', 'Decrescente'], itens: [
-      { q: 'A produção foi de 10 para 25', r: 0, e: 'Mais que dobrou.' }, { q: 'A produção foi de 10 para 20', r: 1, e: 'Dobrou.' }, { q: 'A produção foi de 10 para 15', r: 2, e: 'Menos que dobrou.' }] },
-    { id: 'yb-j3', tipo: 'liga', t: 'Fixo ou variável?', op: ['Fixo', 'Variável'], itens: [
-      { q: 'Tecido usado nas camisas', r: 1, e: 'Mais camisas, mais tecido.' }, { q: 'Mensalidade do alarme', r: 0, e: 'Não depende da produção.' }] },
-    { id: 'yb-j4', tipo: 'liga', t: 'O custo médio é 10. O que acontece com ele?', op: ['Sobe', 'Cai'], itens: [
-      { q: 'A próxima unidade custa 14', r: 0, e: 'O marginal está acima.' }, { q: 'A próxima unidade custa 7', r: 1, e: 'O marginal está abaixo.' }] },
-    { id: 'yb-j5', tipo: 'liga', t: 'Entra em qual conta de lucro?', op: ['Contábil e econômico', 'Só no econômico'], itens: [
-      { q: 'Salário pago aos empregados', r: 0, e: 'Foi pago e registrado.' }, { q: 'Aluguel que o dono deixou de receber', r: 1, e: 'É custo de oportunidade.' }] }
-  ],
+  jogos: [{ id: 'yb-j1' }, { id: 'yb-j2' }, { id: 'yb-j3' }, { id: 'yb-j4' }, { id: 'yb-j5' }],
   fonte: {},
   lei: [],
   subs: [['fun', 'Produção no curto prazo'], ['lon', 'Produção no longo prazo'], ['cus', 'Custo fixo e variável'], ['med', 'Custo médio e marginal'], ['ese', 'Custo de oportunidade e escala']],

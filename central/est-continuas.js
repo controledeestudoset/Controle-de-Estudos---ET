@@ -32,18 +32,7 @@ centralAdd({
       av: ['As <b>variâncias sempre somam</b>, até na diferença.', 'O teorema fala da <b>média da amostra</b>, e não dos dados.', '<b>t de Student</b> tem caudas <b>mais pesadas</b> que as da normal.'] }
   ],
   bizus: ['Contínua: probabilidade é área.', 'Uniforme: trecho dividido pelo total.', 'Poisson conta; exponencial cronometra.', '68, 95 e 99,7: um, dois e três desvios.', 'Na diferença, as variâncias também somam.'],
-  jogos: [
-    { id: 'wq-j1', tipo: 'liga', t: 'Quanto vale, na variável contínua?', op: ['0', '1'], itens: [
-      { q: 'A área total da densidade', r: 1, e: 'Reúne todas as chances.' }, { q: 'A chance de um valor exato', r: 0, e: 'Uma linha não tem área.' }] },
-    { id: 'wq-j2', tipo: 'liga', t: 'Uniforme de 0 a 10. Qual é a chance?', op: ['20%', '50%', '70%'], itens: [
-      { q: 'Menor que 2', r: 0, e: '2 ÷ 10.' }, { q: 'Maior que 5', r: 1, e: '5 ÷ 10.' }, { q: 'Maior que 3', r: 2, e: '7 ÷ 10.' }] },
-    { id: 'wq-j3', tipo: 'liga', t: 'Poisson ou exponencial?', op: ['Poisson', 'Exponencial'], itens: [
-      { q: 'Quantos clientes chegam em uma hora', r: 0, e: 'É contagem.' }, { q: 'Quanto tempo até o próximo cliente', r: 1, e: 'É tempo.' }] },
-    { id: 'wq-j4', tipo: 'liga', t: 'Média 20 e desvio 5. Qual é o Z?', op: ['−1', '0', '2'], itens: [
-      { q: 'Valor 30', r: 2, e: '10 ÷ 5.' }, { q: 'Valor 20', r: 1, e: 'É a própria média.' }, { q: 'Valor 15', r: 0, e: '−5 ÷ 5.' }] },
-    { id: 'wq-j5', tipo: 'liga', t: 'Qual é a distribuição?', op: ['Qui-quadrado', 't de Student'], itens: [
-      { q: 'Soma de quadrados de normais padrão', r: 0, e: 'O nome lembra o quadrado.' }, { q: 'Simétrica, com caudas mais pesadas', r: 1, e: 'Lembra a normal, com mais valores extremos.' }] }
-  ],
+  jogos: [{ id: 'wq-j1' }, { id: 'wq-j2' }, { id: 'wq-j3' }, { id: 'wq-j4' }, { id: 'wq-j5' }],
   fonte: {},
   lei: [],
   subs: [['den', 'Densidade e acumulada'], ['uni', 'Uniforme'], ['exp', 'Exponencial'], ['nor', 'Normal'], ['som', 'Somas e outras distribuições']],

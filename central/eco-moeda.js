@@ -27,18 +27,7 @@ centralAdd({
       av: ['<b>Monetária</b> mexe com moeda e juros, pelo Banco Central.', '<b>Fiscal</b> mexe com gastos e tributos, pelo governo.', 'Subir os <b>juros</b> é política contracionista.'] }
   ],
   bizus: ['Troca, conta e reserva.', 'M1 é o dinheiro pronto para uso.', 'Mais reserva, menos multiplicador.', 'Comprou título, pagou: entrou moeda.', 'Contrair a moeda sobe os juros.'],
-  jogos: [
-    { id: 'yf-j1', tipo: 'liga', t: 'Qual função da moeda?', op: ['Meio de troca', 'Unidade de conta', 'Reserva de valor'], itens: [
-      { q: 'Comparar preços de dois carros', r: 1, e: 'A moeda serve de medida.' }, { q: 'Guardar dinheiro para as férias', r: 2, e: 'O poder de compra vai para o futuro.' }, { q: 'Pagar o ônibus', r: 0, e: 'A moeda é entregue em troca.' }] },
-    { id: 'yf-j2', tipo: 'liga', t: 'Em qual grupo entra primeiro?', op: ['M1', 'M2', 'M4'], itens: [
-      { q: 'Saldo na conta-corrente', r: 0, e: 'É depósito à vista.' }, { q: 'Saldo na poupança', r: 1, e: 'Entra a partir do M2.' }, { q: 'Título do governo com alta liquidez', r: 2, e: 'Entra só no M4.' }] },
-    { id: 'yf-j3', tipo: 'liga', t: 'O que ocorre com o multiplicador?', op: ['Sobe', 'Cai'], itens: [
-      { q: 'Os bancos guardam mais reservas', r: 1, e: 'Sobra menos para emprestar.' }, { q: 'As pessoas usam mais a conta do banco', r: 0, e: 'O banco tem mais para emprestar.' }] },
-    { id: 'yf-j4', tipo: 'liga', t: 'A moeda aumenta ou diminui?', op: ['Aumenta', 'Diminui'], itens: [
-      { q: 'O Banco Central vende títulos', r: 1, e: 'Ele recebe o dinheiro.' }, { q: 'O compulsório cai', r: 0, e: 'Os bancos podem emprestar mais.' }, { q: 'A taxa de redesconto sobe', r: 1, e: 'O empréstimo aos bancos fica caro.' }] },
-    { id: 'yf-j5', tipo: 'liga', t: 'Qual política?', op: ['Expansionista', 'Contracionista'], itens: [
-      { q: 'Subir os juros para conter preços', r: 1, e: 'Ela esfria a demanda.' }, { q: 'Baixar os juros para animar as vendas', r: 0, e: 'Ela aquece a demanda.' }] }
-  ],
+  jogos: [{ id: 'yf-j1' }, { id: 'yf-j2' }, { id: 'yf-j3' }, { id: 'yf-j4' }, { id: 'yf-j5' }],
   fonte: {},
   lei: [],
   subs: [['fun', 'Para que serve a moeda'], ['agr', 'Agregados monetários'], ['mul', 'Multiplicador monetário'], ['ins', 'Instrumentos do Banco Central'], ['pol', 'Expandir ou contrair']],

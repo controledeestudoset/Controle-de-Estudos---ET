@@ -30,18 +30,7 @@ centralAdd({
       av: ['<b>Sem reposição</b> é hipergeométrica: a chance da próxima se altera.', '<b>Com reposição</b>, em n tentativas, é binomial.', '<b>Até o primeiro</b> sucesso é geométrica.'] }
   ],
   bizus: ['Valor vezes chance, e depois some.', 'Somar não muda a variância; multiplicar muda ao quadrado.', 'Binomial: média np, variância npq.', 'Poisson: média igual à variância.', 'Sem reposição: hipergeométrica.'],
-  jogos: [
-    { id: 'wn-j1', tipo: 'liga', t: 'É variável discreta?', op: ['É', 'Não é'], itens: [
-      { q: 'Número de notas emitidas no dia', r: 0, e: 'Dá para contar.' }, { q: 'Peso exato de um pacote', r: 1, e: 'É uma medida contínua.' }] },
-    { id: 'wn-j2', tipo: 'liga', t: 'O que acontece com a variância?', op: ['Não muda', 'Fica 4 vezes maior'], itens: [
-      { q: 'Todos os valores somam 10', r: 0, e: 'Os dados só se deslocam.' }, { q: 'Todos os valores são multiplicados por 2', r: 1, e: 'Multiplica por 2 ao quadrado.' }] },
-    { id: 'wn-j3', tipo: 'liga', t: 'Binomial com n = 10 e p = 0,5. Quanto vale?', op: ['5', '2,5'], itens: [
-      { q: 'A média', r: 0, e: '10 × 0,5.' }, { q: 'A variância', r: 1, e: '10 × 0,5 × 0,5.' }] },
-    { id: 'wn-j4', tipo: 'liga', t: 'São 4 chamadas por hora. Qual é a média?', op: ['2', '8', '12'], itens: [
-      { q: 'Em 30 minutos', r: 0, e: 'É a metade.' }, { q: 'Em 2 horas', r: 1, e: 'É o dobro.' }, { q: 'Em 3 horas', r: 2, e: 'É o triplo.' }] },
-    { id: 'wn-j5', tipo: 'liga', t: 'Qual é a distribuição?', op: ['Binomial', 'Geométrica', 'Hipergeométrica'], itens: [
-      { q: 'Tentar até passar pela primeira vez', r: 1, e: 'Conta até o primeiro sucesso.' }, { q: 'Tirar 3 cartas sem devolver', r: 2, e: 'Não há reposição.' }, { q: 'Caras em 8 lançamentos de moeda', r: 0, e: 'São 8 tentativas com a mesma chance.' }] }
-  ],
+  jogos: [{ id: 'wn-j1' }, { id: 'wn-j2' }, { id: 'wn-j3' }, { id: 'wn-j4' }, { id: 'wn-j5' }],
   fonte: {},
   lei: [],
   subs: [['var', 'Variável e esperança'], ['dis', 'Variância e propriedades'], ['ber', 'Bernoulli e binomial'], ['poi', 'Poisson'], ['out', 'Geométrica e hipergeométrica']],

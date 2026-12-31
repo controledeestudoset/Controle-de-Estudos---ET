@@ -38,18 +38,7 @@ centralAdd({
       av: ['O servidor civil <b>pode</b> fazer greve, mesmo sem a lei própria.', 'Quem define a oportunidade são os <b>trabalhadores</b>, e não o sindicato patronal nem o Estado.', 'Representante eleito só em empresa com <b>mais de 200</b> empregados.'] }
   ],
   bizus: ['Mínimo existencial não espera o orçamento.', '40 horas por semana (com transição) e 2 dias de descanso.', 'Aprendiz 14, comum 16, perigoso 18.', 'Sindicato: um por categoria em cada base.', 'Mais de 200 empregados: um representante.'],
-  jogos: [
-    { id: 'zk-j1', tipo: 'liga', t: 'Qual é a ideia?', op: ['Reserva do possível', 'Mínimo existencial'], itens: [
-      { q: 'O básico para viver', r: 1, e: 'Não pode ser negado.' }, { q: 'O limite do dinheiro público', r: 0, e: 'O Estado tem recursos finitos.' }] },
-    { id: 'zk-j2', tipo: 'liga', t: 'Regra antiga ou nova?', op: ['Antiga', 'Nova'], itens: [
-      { q: 'Dois dias de descanso por semana', r: 1, e: 'Veio com a EC 141/2026.' }, { q: '44 horas por semana', r: 0, e: 'Era o limite anterior.' }] },
-    { id: 'zk-j3', tipo: 'liga', t: 'A partir de que idade?', op: ['14', '16', '18'], itens: [
-      { q: 'Trabalho noturno', r: 2, e: 'É proibido ao menor de 18.' }, { q: 'Aprendiz', r: 0, e: 'É a exceção da regra.' }, { q: 'Trabalho comum, de dia', r: 1, e: 'É a regra geral.' }] },
-    { id: 'zk-j4', tipo: 'liga', t: 'Pode ou não pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Obrigar o empregado a se filiar', r: 1, e: 'A filiação é livre.' }, { q: 'O aposentado filiado votar', r: 0, e: 'Ele também pode ser votado.' }] },
-    { id: 'zk-j5', tipo: 'liga', t: 'O direito de greve existe?', op: ['Existe', 'É proibido'], itens: [
-      { q: 'Policial militar', r: 1, e: 'O militar não pode fazer greve.' }, { q: 'Empregado de uma fábrica', r: 0, e: 'É um direito do trabalhador.' }] }
-  ],
+  jogos: [{ id: 'zk-j1' }, { id: 'zk-j2' }, { id: 'zk-j3' }, { id: 'zk-j4' }, { id: 'zk-j5' }],
   fonte: {
     a6: { r: 'CF, art. 6º', u: C, t: 'Artigo 6º São direitos sociais a educação, a saúde, a <b>alimentação</b>, o trabalho, a <b>moradia</b>, o <b>transporte</b>, o lazer, a segurança, a previdência social, a proteção à maternidade e à infância, a assistência aos desamparados, na forma desta Constituição. Parágrafo único. Todo brasileiro em situação de vulnerabilidade social terá direito a uma <b>renda básica familiar</b> […]' },
     j7: { r: 'CF, art. 7º, XIII a XVI (com a EC 141/2026)', u: C, t: 'XIII - duração do trabalho normal não superior a <b>8 (oito) horas diárias e 40 (quarenta) horas semanais</b>, facultada a compensação de horários e a redução da jornada, mediante acordo ou convenção coletiva de trabalho; XIV - jornada de <b>seis horas</b> para o trabalho realizado em turnos ininterruptos de revezamento, salvo negociação coletiva; XV - repouso semanal remunerado de <b>2 (dois) dias</b>, um dos quais preferencialmente aos domingos; XVI - remuneração do serviço extraordinário superior, no mínimo, em <b>cinquenta por cento</b> à do normal;' },

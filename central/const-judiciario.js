@@ -37,18 +37,7 @@ centralAdd({
       av: ['O CNJ <b>não</b> muda sentença nem controla o <b>STF</b>.', '<b>Pequeno valor (RPV)</b> não entra na fila.', 'A primeira preferência tem <b>limite</b> de valor.'] }
   ],
   bizus: ['CNJ fiscaliza; não julga processos.', 'Vitalício em 2 anos; quarentena de 3.', 'Súmula vinculante: 2/3, e não alcança o legislador.', 'Extraordinário é da Constituição; especial é da lei federal.', 'Até 1º de fevereiro, paga no ano seguinte.'],
-  jogos: [
-    { id: 'zs-j1', tipo: 'liga', t: 'É do Poder Judiciário?', op: ['É', 'Não é'], itens: [
-      { q: 'Tribunal de Contas da União', r: 1, e: 'Ele auxilia o Legislativo.' }, { q: 'Conselho Nacional de Justiça', r: 0, e: 'Está no art. 92.' }] },
-    { id: 'zs-j2', tipo: 'liga', t: 'O juiz pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Ser filiado e fazer campanha', r: 1, e: 'Atividade partidária é vedada.' }, { q: 'Dar aulas em uma faculdade', r: 0, e: 'É a exceção do magistério.' }] },
-    { id: 'zs-j3', tipo: 'liga', t: 'A súmula vinculante obriga?', op: ['Obriga', 'Não obriga'], itens: [
-      { q: 'O Congresso, ao fazer uma lei', r: 1, e: 'O legislador é livre.' }, { q: 'Uma prefeitura', r: 0, e: 'Alcança a Administração de todos os entes.' }] },
-    { id: 'zs-j4', tipo: 'liga', t: 'Qual Justiça?', op: ['Federal', 'Estadual'], itens: [
-      { q: 'Ação de cliente contra o Banco do Brasil', r: 1, e: 'É sociedade de economia mista.' }, { q: 'Ação de cliente contra a Caixa', r: 0, e: 'É empresa pública federal.' }] },
-    { id: 'zs-j5', tipo: 'liga', t: 'Quem recebe primeiro?', op: ['Recebe antes', 'Recebe depois'], itens: [
-      { q: 'Dívida de uma obra', r: 1, e: 'Não é alimentar.' }, { q: 'Salário atrasado de servidor', r: 0, e: 'É dívida alimentar.' }] }
-  ],
+  jogos: [{ id: 'zs-j1' }, { id: 'zs-j2' }, { id: 'zs-j3' }, { id: 'zs-j4' }, { id: 'zs-j5' }],
   fonte: {
     j92: { r: 'CF, art. 92, caput', u: C, t: 'Artigo 92. São órgãos do Poder Judiciário: I - o <b>Supremo Tribunal Federal</b>; I-A - o <b>Conselho Nacional de Justiça</b>; II - o <b>Superior Tribunal de Justiça</b>; II-A - o Tribunal Superior do Trabalho; III - os Tribunais Regionais Federais e Juízes Federais; IV - os Tribunais e Juízes do Trabalho; V - os Tribunais e Juízes Eleitorais; VI - os Tribunais e Juízes Militares; VII - os Tribunais e Juízes dos Estados e do Distrito Federal e Territórios.' },
     j93: { r: 'CF, arts. 93, I e IX, 94 e 97', u: C, t: 'I - ingresso na carreira, cujo cargo inicial será o de juiz substituto, mediante concurso público de provas e títulos […], exigindo-se do bacharel em direito, no mínimo, <b>três anos de atividade jurídica</b> […]; IX - todos os julgamentos dos órgãos do Poder Judiciário serão <b>públicos</b>, e <b>fundamentadas</b> todas as decisões, <b>sob pena de nulidade</b> […]. Artigo 94. <b>Um quinto</b> dos lugares dos Tribunais Regionais Federais, dos Tribunais dos Estados, e do Distrito Federal e Territórios será composto de membros, do <b>Ministério Público</b>, com mais de dez anos de carreira, e de <b>advogados</b> […] com mais de dez anos de efetiva atividade profissional […]. Artigo 97. Somente pelo voto da <b>maioria absoluta</b> de seus membros ou dos membros do respectivo órgão especial poderão os tribunais declarar a <b>inconstitucionalidade</b> de lei ou ato normativo do Poder Público.' },

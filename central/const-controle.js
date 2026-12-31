@@ -37,18 +37,7 @@ centralAdd({
       av: ['Decisão final volta no tempo. <b>Liminar</b>, em regra, não.', 'Depois de propor, o autor <b>não pode desistir</b>. Da decisão final, só cabem <b>embargos de declaração</b>.', 'O <b>Legislativo</b> não fica preso: pode fazer nova lei sobre o tema.'] }
   ],
   bizus: ['Formal é o jeito; material é o conteúdo.', 'Difuso: qualquer juiz. Concentrado: só o STF.', 'Lei municipal ou antiga? ADPF.', 'Três pessoas, três mesas, três entidades.', '8 para começar, 6 para decidir, 8 para modular.'],
-  jogos: [
-    { id: 'zu-j1', tipo: 'liga', t: 'Qual é o vício?', op: ['Formal', 'Material'], itens: [
-      { q: 'Lei que permite tortura', r: 1, e: 'O conteúdo fere a Constituição.' }, { q: 'Projeto de iniciativa do presidente, feito por deputado', r: 0, e: 'O erro está no modo de fazer.' }] },
-    { id: 'zu-j2', tipo: 'liga', t: 'Difuso ou concentrado?', op: ['Difuso', 'Concentrado'], itens: [
-      { q: 'O réu alega que a lei é inconstitucional', r: 0, e: 'Surge em um caso concreto.' }, { q: 'O PGR ataca a lei no STF', r: 1, e: 'A própria lei é o assunto.' }] },
-    { id: 'zu-j3', tipo: 'liga', t: 'Qual ação?', op: ['ADI', 'ADC', 'ADPF'], itens: [
-      { q: 'Lei municipal que fere preceito fundamental', r: 2, e: 'A ADI não alcança lei municipal.' }, { q: 'Confirmar lei federal contestada', r: 1, e: 'É a declaratória.' }, { q: 'Derrubar lei estadual atual', r: 0, e: 'É a ação direta.' }] },
-    { id: 'zu-j4', tipo: 'liga', t: 'Pode propor ADI?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Prefeito', r: 1, e: 'Não está na lista.' }, { q: 'Partido com um deputado federal', r: 0, e: 'Basta um representante no Congresso.' }] },
-    { id: 'zu-j5', tipo: 'liga', t: 'Desde quando vale, em regra?', op: ['Desde o início da lei', 'Dali em diante'], itens: [
-      { q: 'Liminar na ADI', r: 1, e: 'É ex nunc.' }, { q: 'Decisão final na ADI', r: 0, e: 'É ex tunc.' }] }
-  ],
+  jogos: [{ id: 'zu-j1' }, { id: 'zu-j2' }, { id: 'zu-j3' }, { id: 'zu-j4' }, { id: 'zu-j5' }],
   fonte: {
     k97: { r: 'CF, art. 97', u: C, t: 'Artigo 97. Somente pelo voto da <b>maioria absoluta</b> de seus membros ou dos membros do respectivo <b>órgão especial</b> poderão os tribunais declarar a inconstitucionalidade de lei ou ato normativo do Poder Público.' },
     k52: { r: 'CF, art. 52, X', u: C, t: 'X - <b>suspender a execução</b>, no todo ou em parte, de lei declarada inconstitucional por decisão definitiva do Supremo Tribunal Federal;' },

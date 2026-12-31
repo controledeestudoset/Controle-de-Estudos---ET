@@ -36,18 +36,7 @@ centralAdd({
       av: ['Na <b>exportação</b>, <b>não</b> se estorna.', 'Mercadoria <b>furtada ou estragada</b> exige estorno.', 'O prazo para usar o crédito é de <b>5 anos</b> da emissão do documento, que precisa ser <b>idôneo</b>.'] }
   ],
   bizus: ['Desconto com condição entra; sem condição, sai.', 'Importou? Some tudo, até o próprio ICMS.', 'Uso e consumo: só em 2033.', 'Ativo permanente: 48 meses.', 'Perdeu a mercadoria, estorna o crédito.'],
-  jogos: [
-    { id: 'kb-j1', tipo: 'separa', t: 'Entra na base do ICMS?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'O próprio ICMS', r: 0, e: 'É o cálculo por dentro.' }, { q: 'Desconto dado sem nenhuma condição', r: 1, e: 'Súmula 457 do STJ.' }, { q: 'Juros cobrados do comprador', r: 0, e: 'Art. 13, § 1º, II.' }] },
-    { id: 'kb-j2', tipo: 'separa', t: 'Soma-se na base da importação?', op: ['Soma', 'Não soma'], itens: [
-      { q: 'Imposto de importação', r: 0, e: 'Art. 13, V.' }, { q: 'Variação do dólar depois do cálculo do II', r: 1, e: 'Não há acréscimo nem devolução.' }, { q: 'IPI da importação', r: 0, e: 'Art. 13, V.' }] },
-    { id: 'kb-j3', tipo: 'separa', t: 'Hoje, dá crédito?', op: ['Dá crédito', 'Não dá'], itens: [
-      { q: 'Matéria-prima de produto exportado', r: 0, e: 'A exportação mantém o crédito.' }, { q: 'Papel usado no escritório', r: 1, e: 'Uso e consumo: só em 2033.' }, { q: 'Mercadoria comprada com isenção', r: 1, e: 'Não houve imposto cobrado.' }] },
-    { id: 'kb-j4', tipo: 'separa', t: 'Ativo permanente: certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O crédito é usado todo no mês da compra', r: 1, e: 'É de 1/48 por mês.' }, { q: 'A exportação conta como saída tributada', r: 0, e: 'Art. 20, § 5º, III.' }] },
-    { id: 'kb-j5', tipo: 'separa', t: 'Estorna o crédito?', op: ['Estorna', 'Mantém'], itens: [
-      { q: 'A mercadoria estragou no estoque', r: 0, e: 'Art. 21, IV.' }, { q: 'A mercadoria foi exportada', r: 1, e: 'Art. 21, § 2º.' }, { q: 'O dono levou a mercadoria para casa', r: 0, e: 'Fim alheio à atividade.' }] }
-  ],
+  jogos: [{ id: 'kb-j1' }, { id: 'kb-j2' }, { id: 'kb-j3' }, { id: 'kb-j4' }, { id: 'kb-j5' }],
   fonte: {
     b1: { r: 'LC 87/1996, art. 13, § 1º', u: LK, t: 'Integra a base de cálculo do imposto […]:<br>I - o montante do <b>próprio imposto</b>, constituindo o respectivo destaque mera indicação para fins de controle;<br>II - o valor correspondente a:<br>a) <b>seguros, juros</b> e demais importâncias pagas, recebidas ou debitadas, bem como <b>descontos concedidos sob condição</b>;<br>b) <b>frete</b>, caso o transporte seja efetuado pelo <b>próprio remetente ou por sua conta e ordem</b> e seja cobrado em separado.<br>III - a partir de <b>1º de janeiro de 2027</b>, o valor correspondente ao <b>Imposto Seletivo</b> […].' },
     b2: { r: 'LC 87/1996, art. 13, § 2º', u: LK, t: 'Não integra a base de cálculo do imposto o montante do <b>Imposto sobre Produtos Industrializados</b>, quando a operação, realizada <b>entre contribuintes</b> e relativa a produto destinado à <b>industrialização ou à comercialização</b>, configurar <b>fato gerador de ambos</b> os impostos.' },

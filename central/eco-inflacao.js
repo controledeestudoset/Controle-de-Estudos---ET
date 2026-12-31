@@ -35,18 +35,7 @@ centralAdd({
       av: ['Poupar mais eleva o <b>nível</b> do produto, e não o ritmo de crescimento no longo prazo.', 'Só a <b>tecnologia</b> traz crescimento contínuo por trabalhador.', '<b>Regra de ouro</b>: a poupança que leva ao maior <b>consumo</b>, e não ao maior produto.'] }
   ],
   bizus: ['Demanda puxa; custo empurra; inércia repete.', 'Phillips: troca só no curto prazo.', 'CMN fixa; Banco Central executa.', 'Dólar caro ajuda quem exporta.', 'Solow: só a tecnologia sustenta o crescimento.'],
-  jogos: [
-    { id: 'yh-j1', tipo: 'liga', t: 'Qual tipo de inflação?', op: ['De demanda', 'De custos', 'Inercial'], itens: [
-      { q: 'A energia ficou mais cara para as fábricas', r: 1, e: 'Subiu o custo de produzir.' }, { q: 'O aluguel subiu pelo índice do ano passado', r: 2, e: 'A inflação passada se repete.' }, { q: 'O crédito farto encheu as lojas', r: 0, e: 'A procura passou da oferta.' }] },
-    { id: 'yh-j2', tipo: 'liga', t: 'Curto ou longo prazo?', op: ['Curto', 'Longo'], itens: [
-      { q: 'A curva de Phillips é vertical', r: 1, e: 'O desemprego volta à taxa natural.' }, { q: 'Mais inflação vem com menos desemprego', r: 0, e: 'É a troca de curto prazo.' }] },
-    { id: 'yh-j3', tipo: 'liga', t: 'Quem faz?', op: ['Conselho Monetário Nacional', 'Banco Central'], itens: [
-      { q: 'Fixa a meta de inflação', r: 0, e: 'Por proposta do Ministro da Fazenda.' }, { q: 'Age para cumprir a meta', r: 1, e: 'Ele executa a política.' }] },
-    { id: 'yh-j4', tipo: 'liga', t: 'O dólar sobe ou cai?', op: ['Sobe', 'Cai'], itens: [
-      { q: 'Entram muitos dólares no país', r: 1, e: 'A oferta de dólares aumenta.' }, { q: 'Investidores tiram dólares do país', r: 0, e: 'A oferta de dólares diminui.' }] },
-    { id: 'yh-j5', tipo: 'liga', t: 'O capital por trabalhador sobe ou cai?', op: ['Sobe', 'Cai'], itens: [
-      { q: 'A população cresce mais rápido', r: 1, e: 'O capital é dividido por mais gente.' }, { q: 'O país passa a poupar mais', r: 0, e: 'Há mais investimento.' }] }
-  ],
+  jogos: [{ id: 'yh-j1' }, { id: 'yh-j2' }, { id: 'yh-j3' }, { id: 'yh-j4' }, { id: 'yh-j5' }],
   fonte: {
     d1: { r: 'Decreto 12.079/2024, art. 1º, parágrafo único', u: D, t: 'Parágrafo único. A meta será representada por variações acumuladas em <b>doze meses</b> de índice de preços de ampla divulgação, apuradas <b>mês a mês</b>.' },
     d2: { r: 'Decreto 12.079/2024, art. 2º', u: D, t: 'Artigo 2º A partir de 1º de janeiro de 2025, será considerado que a meta foi descumprida quando a inflação, medida pela variação acumulada em doze meses do índice de preços a que se refere o artigo 4º, desviar-se por <b>seis meses consecutivos</b> da faixa do respectivo intervalo de tolerância. § 1º A meta e o respectivo intervalo de tolerância serão fixados pelo <b>Conselho Monetário Nacional</b>, mediante proposta do Ministro de Estado da Fazenda, observada a nova sistemática de meta para a inflação estabelecida neste Decreto. § 2º A meta e o intervalo de tolerância poderão ser alterados pelo Conselho Monetário Nacional, mediante proposta do Ministro de Estado da Fazenda, observada a antecedência mínima de <b>trinta e seis meses</b> para o início de sua aplicação.' },

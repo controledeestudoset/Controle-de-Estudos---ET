@@ -32,18 +32,7 @@ centralAdd({
       av: ['<b>Não é banco:</b> usa recursos próprios e não capta dinheiro do público.', 'Não precisa de autorização do <b>Banco Central</b>, mas deve guardar <b>sigilo</b>.', 'Em regra, a faturizadora assume o risco de o cliente <b>não pagar</b>.'] }
   ],
   bizus: ['Entre empresas, vale o combinado.', 'Del credere: comissão aceita, representação rejeita.', 'Circular dez dias antes da caneta e do dinheiro.', 'Fiduciário vende, não fica.', 'Factoring compra crédito; banco capta dinheiro.'],
-  jogos: [
-    { id: 'ko-j1', tipo: 'liga', t: 'Comissão ou agência?', op: ['Comissão', 'Agência'], itens: [
-      { q: 'Vende em nome próprio, por conta de outro', r: 0, e: 'O comissário aparece como contratante.' }, { q: 'Promove negócios de outro em certa zona', r: 1, e: 'O agente aproxima as partes.' }] },
-    { id: 'ko-j2', tipo: 'liga', t: 'Aceita a cláusula del credere?', op: ['Aceita', 'Não aceita'], itens: [
-      { q: 'Comissão', r: 0, e: 'O Código Civil permite.' }, { q: 'Representação comercial', r: 1, e: 'A lei própria proíbe.' }] },
-    { id: 'ko-j3', tipo: 'separa', t: 'Sobre a franquia, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A circular vem antes do contrato', r: 0, e: 'No mínimo, 10 dias antes.' }, { q: 'O franqueado é empregado do franqueador', r: 1, e: 'Não há vínculo de emprego.' }] },
-    { id: 'ko-j4', tipo: 'liga', t: 'Qual contrato?', op: ['Arrendamento mercantil', 'Alienação fiduciária'], itens: [
-      { q: 'No fim, há opção de comprar ou devolver', r: 0, e: 'A compra é uma escolha.' }, { q: 'O bem fica em garantia até a dívida ser paga', r: 1, e: 'A propriedade do credor é temporária.' }] },
-    { id: 'ko-j5', tipo: 'separa', t: 'Sobre a faturização, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A empresa compra créditos de vendas a prazo', r: 0, e: 'Esse é o centro do contrato.' }, { q: 'A faturizadora é um banco', r: 1, e: 'Ela não capta dinheiro do público.' }] }
-  ],
+  jogos: [{ id: 'ko-j1' }, { id: 'ko-j2' }, { id: 'ko-j3' }, { id: 'ko-j4' }, { id: 'ko-j5' }],
   fonte: {
     k421: { r: 'Código Civil, art. 421-A (trechos)', u: CC, t: 'Artigo 421-A. Os contratos civis e empresariais <b>presumem-se paritários e simétricos</b> até a presença de elementos concretos que justifiquem o afastamento dessa presunção […], garantido também que: […] II - a <b>alocação de riscos</b> definida pelas partes deve ser respeitada e observada; e III - a <b>revisão contratual somente ocorrerá de maneira excepcional e limitada</b>.' },
     k693: { r: 'Código Civil, arts. 693, 697 e 698', u: CC, t: 'Artigo 693. O contrato de comissão tem por objeto a compra ou venda de bens ou a realização de mútuo ou outro negócio jurídico de crédito pelo comissário, <b>em seu próprio nome, à conta do comitente</b>.<br>Artigo 697. O comissário <b>não responde pela insolvência</b> das pessoas com quem tratar, exceto em caso de <b>culpa</b> e no do artigo seguinte.<br>Artigo 698. Se do contrato de comissão constar a <b>cláusula del credere</b>, responderá o comissário <b>solidariamente</b> com as pessoas com que houver tratado em nome do comitente, caso em que, salvo estipulação em contrário, o comissário tem direito a <b>remuneração mais elevada</b>, para compensar o ônus assumido.<br>Parágrafo único. A cláusula del credere […] <b>poderá ser parcial</b>.' },

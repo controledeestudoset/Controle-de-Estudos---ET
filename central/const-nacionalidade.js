@@ -32,18 +32,7 @@ centralAdd({
       av: ['Ter <b>outra nacionalidade</b> já não faz perder a brasileira.', 'O pedido não vale se a pessoa fosse ficar <b>sem nenhuma</b> nacionalidade (apátrida).', 'O cancelamento por sentença atinge só o <b>naturalizado</b>.'] }
   ],
   bizus: ['Nasceu aqui: nato, salvo filho de estrangeiro a serviço do seu país.', 'Língua portuguesa, 1 ano; qualquer outro, 15.', 'Português equiparado não vira brasileiro.', 'MP3.COM: cargos só de nato.', 'Outra nacionalidade não tira a brasileira.'],
-  jogos: [
-    { id: 'zl-j1', tipo: 'liga', t: 'É brasileiro nato?', op: ['É', 'Não é'], itens: [
-      { q: 'Nasceu aqui, de pais turistas', r: 0, e: 'Eles não estavam a serviço do seu país.' }, { q: 'Nasceu aqui, de pai e mãe diplomatas estrangeiros', r: 1, e: 'Eles estavam a serviço do seu país.' }] },
-    { id: 'zl-j2', tipo: 'liga', t: 'Quanto tempo de residência?', op: ['1 ano', '15 anos'], itens: [
-      { q: 'Estrangeiro de qualquer país', r: 1, e: 'E sem condenação penal.' }, { q: 'Angolano', r: 0, e: 'Angola fala português.' }] },
-    { id: 'zl-j3', tipo: 'liga', t: 'O português equiparado pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Ser presidente da República', r: 1, e: 'O cargo é só de nato.' }, { q: 'Ter direitos de brasileiro', r: 0, e: 'Se houver reciprocidade.' }] },
-    { id: 'zl-j4', tipo: 'liga', t: 'O cargo é só de nato?', op: ['Só de nato', 'Não'], itens: [
-      { q: 'Senador', r: 1, e: 'Só a presidência do Senado é.' }, { q: 'Diplomata', r: 0, e: 'É a carreira diplomática.' }] },
-    { id: 'zl-j5', tipo: 'liga', t: 'Perde a nacionalidade?', op: ['Perde', 'Não perde'], itens: [
-      { q: 'Virou também cidadão italiano', r: 1, e: 'A regra mudou em 2023.' }, { q: 'Fraudou a naturalização, com sentença', r: 0, e: 'A naturalização é cancelada.' }] }
-  ],
+  jogos: [{ id: 'zl-j1' }, { id: 'zl-j2' }, { id: 'zl-j3' }, { id: 'zl-j4' }, { id: 'zl-j5' }],
   fonte: {
     n1: { r: 'CF, art. 12, I', u: C, t: 'Artigo 12. São brasileiros: I - <b>natos</b>: a) os nascidos na República Federativa do Brasil, ainda que de pais estrangeiros, desde que estes <b>não estejam a serviço de seu país</b>; b) os nascidos no estrangeiro, de pai brasileiro ou mãe brasileira, desde que qualquer deles esteja <b>a serviço da República Federativa do Brasil</b>; c) os nascidos no estrangeiro de pai brasileiro ou de mãe brasileira, desde que sejam <b>registrados</b> em repartição brasileira competente <b>ou</b> venham a residir na República Federativa do Brasil e <b>optem</b>, em qualquer tempo, depois de atingida a <b>maioridade</b>, pela nacionalidade brasileira;' },
     n2: { r: 'CF, art. 12, II', u: C, t: 'II - <b>naturalizados</b>: a) os que, na forma da lei, adquiram a nacionalidade brasileira, exigidas aos originários de países de <b>língua portuguesa</b> apenas residência por <b>um ano ininterrupto</b> e <b>idoneidade moral</b>; b) os estrangeiros de <b>qualquer nacionalidade</b>, residentes na República Federativa do Brasil há mais de <b>quinze anos ininterruptos</b> e <b>sem condenação penal</b>, desde que <b>requeiram</b> a nacionalidade brasileira.' },
@@ -108,7 +97,7 @@ centralAdd({
     { id: 'zl-fcc05', b: 'FCC', tipo: 'ME', s: 'dif', d: 3, k: 'zl-c11', l: ['n51'], pg: '-cccc', q: 'O brasileiro nato, segundo a Constituição,',
       alt: ['não pode ser extraditado.', 'pode ser extraditado por crime cometido no exterior.', 'pode ser extraditado, se houver tratado.', 'pode ser extraditado por tráfico.', 'só não é extraditado se morar no Brasil.'], gab: 0, com: 'A proteção é <b>total</b>.', ex: ['', 'A proteção alcança esse caso.', 'O tratado não afasta a proteção.', 'Essa hipótese é do naturalizado.', 'A residência não é exigida.'] },
     { id: 'zl-fcc06', b: 'FCC', tipo: 'ME', s: 'per', d: 3, k: 'zl-c13', l: ['n5'], pg: 'ccc-c', q: 'Será declarada a perda da nacionalidade do naturalizado que tiver a naturalização cancelada por sentença em virtude de',
-      alt: ['atraso no pagamento de imposto.', 'mudança para outro país.', 'falta de voto em três eleições.', 'fraude no processo de naturalização.', 'casamento com estrangeiro.'], gab: 3, com: 'A redação é a da <b>EC 131/2023</b>.', ex: ['A Constituição não prevê isso.', 'A Constituição não prevê isso.', 'Isso não gera a perda.', '', 'A Constituição não prevê isso.'] },
+      alt: ['condenação por crime comum.', 'aquisição de outra nacionalidade.', 'residência no exterior por mais de dez anos.', 'fraude no processo de naturalização.', 'condenação por improbidade administrativa.'], gab: 3, com: 'A redação é a da <b>EC 131/2023</b>.', ex: ['A condenação por crime comum não leva ao cancelamento.', 'Desde a EC 131/2023, isso não gera a perda.', 'Morar fora não cancela a naturalização.', '', 'A improbidade suspende os direitos políticos, mas não cancela a naturalização.'] },
     { id: 'zl-fcc07', b: 'FCC', tipo: 'ME', s: 'por', d: 3, k: 'zl-c7', l: ['n3'], pg: 'c-ccc', q: 'Aos portugueses com residência permanente no Brasil, havendo reciprocidade, são atribuídos os direitos do',
       alt: ['brasileiro nato, sem exceção.', 'brasileiro, salvo os casos previstos na Constituição.', 'turista.', 'refugiado.', 'diplomata.'], gab: 1, com: 'Há exceções na própria <b>Constituição</b>.', ex: ['Os cargos privativos de nato são vedados.', '', 'O tratamento é mais amplo.', 'O tratamento é outro.', 'O tratamento é outro.'] },
     { id: 'zl-fcc08', b: 'FCC', tipo: 'ME', s: 'nat', d: 1, k: 'zl-c3', l: ['n1'], pg: 'cccc-', q: 'O nascido no exterior, filho de pai brasileiro que não está a serviço do Brasil, será nato se',

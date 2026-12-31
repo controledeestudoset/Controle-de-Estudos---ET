@@ -33,18 +33,7 @@ centralAdd({
       av: ['Cada estabelecimento é <b>autônomo</b>, mas <b>todos</b> os do mesmo titular <b>respondem</b> pelo crédito tributário.', 'Na importação, vale a <b>entrada física</b>, e não o porto do desembaraço.', 'Mercadoria <b>sem nota</b>: imposto do lugar onde ela <b>se encontre</b>.'] }
   ],
   bizus: ['Importou? Pagou, mesmo sendo pessoa física.', 'Leasing fica fora; a venda no final entra.', 'Habitualidade OU volume: basta um.', 'Transporte nasce no início; importação, no desembaraço.', 'Autônomos para apurar, juntos para responder.'],
-  jogos: [
-    { id: 'ki-j1', tipo: 'separa', t: 'O ICMS incide?', op: ['Incide', 'Não incide'], itens: [
-      { q: 'Refeição em restaurante', r: 0, e: 'Art. 2º, I.' }, { q: 'Importação de um carro para uso próprio', r: 0, e: 'Vale para qualquer finalidade.' }, { q: 'Transporte só dentro do Município', r: 1, e: 'A lei fala em interestadual e intermunicipal.' }] },
-    { id: 'ki-j2', tipo: 'separa', t: 'O ICMS incide?', op: ['Incide', 'Não incide'], itens: [
-      { q: 'Exportação de soja', r: 1, e: 'Inclui produto primário.' }, { q: 'Venda do bem ao fim do leasing', r: 0, e: 'É a exceção do arrendamento.' }, { q: 'Venda da loja inteira a outro dono', r: 1, e: 'Transfere o estabelecimento.' }] },
-    { id: 'ki-j3', tipo: 'separa', t: 'Precisa de habitualidade ou volume para ser contribuinte?', op: ['Precisa', 'Não precisa'], itens: [
-      { q: 'Quem vende mercadorias no país', r: 0, e: 'É a regra geral.' }, { q: 'Quem importa', r: 1, e: 'Art. 4º, § 1º, I.' }, { q: 'Quem arremata bem apreendido', r: 1, e: 'Art. 4º, § 1º, III.' }] },
-    { id: 'ki-j4', tipo: 'liga', t: 'Quando ocorre o fato gerador?', op: ['Início', 'Desembaraço', 'Saída'], itens: [
-      { q: 'Transporte entre Estados', r: 0, e: 'Início da prestação.' }, { q: 'Importação', r: 1, e: 'Desembaraço aduaneiro.' }, { q: 'Venda de mercadoria', r: 2, e: 'Saída do estabelecimento.' }] },
-    { id: 'ki-j5', tipo: 'liga', t: 'Qual é o local da operação?', op: ['Onde começa', 'Entrada física', 'Desembarque'], itens: [
-      { q: 'Transporte', r: 0, e: 'Art. 11, II, “a”.' }, { q: 'Importação por empresa', r: 1, e: 'Art. 11, I, “d”.' }, { q: 'Captura de peixes', r: 2, e: 'Art. 11, I, “i”.' }] }
-  ],
+  jogos: [{ id: 'ki-j1' }, { id: 'ki-j2' }, { id: 'ki-j3' }, { id: 'ki-j4' }, { id: 'ki-j5' }],
   fonte: {
     k2: { r: 'LC 87/1996, art. 2º, § 1º, I', u: LK, t: 'O imposto incide também:<br>I – sobre a entrada de mercadoria ou bem <b>importados do exterior</b>, por pessoa física ou jurídica, ainda que <b>não seja contribuinte habitual</b> do imposto, <b>qualquer que seja a sua finalidade</b>;' },
     k3: { r: 'LC 87/1996, art. 3º (trechos)', u: LK, t: 'O imposto não incide sobre: […]<br>II - operações e prestações que destinem ao <b>exterior</b> mercadorias, inclusive produtos primários e produtos industrializados semi-elaborados, ou serviços; […]<br>VI - operações de qualquer natureza de que decorra a transferência de propriedade de <b>estabelecimento</b> industrial, comercial ou de outra espécie;<br>VII - operações decorrentes de <b>alienação fiduciária</b> em garantia […];<br>VIII - operações de <b>arrendamento mercantil</b>, não compreendida a venda do bem arrendado ao arrendatário;' },

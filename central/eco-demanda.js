@@ -28,18 +28,17 @@ centralAdd({
   ],
   bizus: ['Preço próprio anda NA curva; o resto anda COM a curva.', 'Insumo caro empurra a oferta para a esquerda.', 'Substituto sobe junto; complementar vai contra.', 'Duas curvas mexendo, uma resposta fica em aberto.', 'Teto só pega se for baixo; piso só pega se for alto.'],
   jogos: [
-    { id: 'ed-j1', tipo: 'separa', t: 'O que acontece na demanda por café?', op: ['Movimento na curva', 'Deslocamento da curva'], itens: [
-      { q: 'O preço do café sobe', r: 0, e: 'É o preço do próprio bem.' }, { q: 'A renda dos consumidores sobe', r: 1, e: 'Outro fator.' }, { q: 'O preço do chá sobe', r: 1, e: 'É um bem relacionado.' }] },
-    { id: 'ed-j2', tipo: 'separa', t: 'Para onde vai a curva de oferta?', op: ['Direita (aumenta)', 'Esquerda (diminui)'], itens: [
-      { q: 'Tecnologia mais eficiente', r: 0, e: 'Produzir ficou mais barato.' }, { q: 'Insumo mais caro', r: 1, e: 'Produzir ficou mais caro.' }, { q: 'Novo subsídio à produção', r: 0, e: 'Reduz o custo do produtor.' }] },
-    { id: 'ed-j3', tipo: 'liga', t: 'Que tipo de bem?', op: ['Substitutos', 'Complementares', 'Inferior'], itens: [
-      { q: 'A renda sobe e a demanda cai', r: 2, e: 'Reação inversa à renda.' }, { q: 'O preço de A sobe e a demanda de B sobe', r: 0, e: 'B toma o lugar de A.' }, { q: 'O preço de A sobe e a demanda de B cai', r: 1, e: 'São usados juntos.' }] },
-    { id: 'ed-j4', tipo: 'separa', t: 'O preço de equilíbrio sobe ou cai?', op: ['Sobe', 'Cai'], itens: [
-      { q: 'A demanda aumenta', r: 0, e: 'Preço e quantidade sobem.' }, { q: 'A oferta aumenta', r: 1, e: 'Preço cai e quantidade sobe.' }, { q: 'A oferta diminui', r: 0, e: 'Preço sobe e quantidade cai.' }] },
-    { id: 'ed-j5', tipo: 'liga', t: 'O equilíbrio é R$ 20. O que ocorre?', op: ['Escassez', 'Excesso de oferta', 'Nenhum efeito'], itens: [
-      { q: 'Preço máximo de R$ 15', r: 0, e: 'Teto abaixo do equilíbrio.' }, { q: 'Preço máximo de R$ 30', r: 2, e: 'O mercado já fica abaixo do teto.' }, { q: 'Preço mínimo de R$ 25', r: 1, e: 'Piso acima do equilíbrio.' }] }
-  ],
+    { id: 'ed-j1', itens: [
+      { q: 'O aumento do preço de um bem, com o restante constante, desloca a sua curva de demanda para a esquerda.', gab: 'E', x: ['desloca a sua curva de demanda para a esquerda', 'reduz a quantidade demandada, ao longo da mesma curva'], com: 'O preço do <b>próprio bem</b> nunca desloca a curva.' },
+      { q: 'Se manteiga e margarina são bens substitutos, o aumento do preço da margarina desloca para a direita a curva de demanda por manteiga.', gab: 'C', com: 'O preço de <b>outro bem</b> desloca a curva.' }] },
+    { id: 'ed-j2', itens: [
+      { q: 'A alta do preço de um insumo provoca movimento ao longo da curva de oferta do bem.', gab: 'E', x: ['movimento ao longo da', 'deslocamento para a esquerda da'], com: 'Só o preço do <b>próprio bem</b> gera movimento ao longo da curva.' },
+      { q: 'Um avanço tecnológico que reduza o custo de produção desloca para a direita a curva de demanda do bem.', gab: 'E', x: ['demanda', 'oferta'], com: 'Custo e tecnologia mexem com quem <b>vende</b>.' }] },
+    { id: 'ed-j3' },
+    { id: 'ed-j4' },
+    { id: 'ed-j5' }],
   lei: [],
+  blk: [['ed-c1', 'ed-c2'], ['ed-c6'], ['ed-c3', 'ed-c4'], ['ed-c5', 'ed-c9'], ['ed-c7', 'ed-c8']],
   subs: [['dem', 'Demanda e tipos de bens'], ['of', 'Oferta'], ['eq', 'Equilíbrio'], ['ctrl', 'Controle de preços']],
   tec: [],
   cards: [

@@ -34,18 +34,7 @@ centralAdd({
       av: ['O direito de cobrar e o dever de pagar <b>passam aos herdeiros</b>.', 'Uso comercial da <b>imagem</b> sem autorização: não precisa provar prejuízo (Súmula 403 do STJ).', 'Dano <b>estético</b> e <b>moral</b> são coisas diferentes e se somam.'] }
   ],
   bizus: ['Conduta, culpa, dano e nexo.', 'Objetiva: some a culpa, fica o nexo.', 'O patrão paga, mas cobra do empregado.', 'Crime decidiu fato e autor? O cível não rediscute.', 'O dano dá a medida.'],
-  jogos: [
-    { id: 'xr-j1', tipo: 'liga', t: 'Qual é o elemento?', op: ['Conduta', 'Culpa', 'Nexo causal'], itens: [
-      { q: 'O motorista atravessou a rua', r: 0, e: 'É a ação.' }, { q: 'Ele estava desatento', r: 1, e: 'É negligência.' }, { q: 'A batida causou a fratura', r: 2, e: 'Liga a conduta ao dano.' }] },
-    { id: 'xr-j2', tipo: 'liga', t: 'É preciso provar?', op: ['Precisa', 'Não precisa'], itens: [
-      { q: 'O nexo causal, na responsabilidade objetiva', r: 0, e: 'Sem nexo, não há dever de pagar.' }, { q: 'A culpa, na responsabilidade objetiva', r: 1, e: 'É a culpa que se dispensa.' }] },
-    { id: 'xr-j3', tipo: 'liga', t: 'Pode cobrar depois de quem causou?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Empregador que pagou pelo empregado', r: 0, e: 'Ele tem direito de regresso.' }, { q: 'Pai que pagou pelo filho de 10 anos', r: 1, e: 'O filho é descendente incapaz.' }] },
-    { id: 'xr-j4', tipo: 'liga', t: 'Rompe o nexo causal?', op: ['Rompe', 'Não rompe'], itens: [
-      { q: 'Culpa só da vítima', r: 0, e: 'A causa do dano foi a vítima.' }, { q: 'Culpa da vítima e do autor', r: 1, e: 'O valor é ajustado, mas há dever de pagar.' }] },
-    { id: 'xr-j5', tipo: 'liga', t: 'As indenizações se somam?', op: ['Somam-se', 'Não é preciso provar prejuízo'], itens: [
-      { q: 'Dano estético e dano moral', r: 0, e: 'É a Súmula 387 do STJ.' }, { q: 'Imagem usada em propaganda sem autorização', r: 1, e: 'É a Súmula 403 do STJ.' }] }
-  ],
+  jogos: [{ id: 'xr-j1' }, { id: 'xr-j2' }, { id: 'xr-j3' }, { id: 'xr-j4' }, { id: 'xr-j5' }],
   fonte: {
     r186: { r: 'Código Civil, arts. 186, 187 e 206, § 3º, V', u: C, t: 'Artigo 186. Aquele que, por <b>ação ou omissão voluntária, negligência ou imprudência</b>, violar direito e causar <b>dano</b> a outrem, ainda que <b>exclusivamente moral</b>, comete ato ilícito.<br>Artigo 187. Também comete ato ilícito o titular de um direito que, ao exercê-lo, <b>excede manifestamente os limites</b> impostos pelo seu fim econômico ou social, pela boa-fé ou pelos bons costumes.<br>Artigo 206. Prescreve: […] § 3º Em <b>três anos</b>: […] V - a pretensão de <b>reparação civil</b>.' },
     r927: { r: 'Código Civil, arts. 927, 931, 936 e 938', u: C, t: 'Artigo 927. Aquele que, por ato ilícito (arts. 186 e 187), causar dano a outrem, fica obrigado a repará-lo.<br>Parágrafo único. Haverá obrigação de reparar o dano, <b>independentemente de culpa</b>, nos casos especificados em <b>lei</b>, ou quando a atividade normalmente desenvolvida pelo autor do dano implicar, por sua natureza, <b>risco</b> para os direitos de outrem.<br>Artigo 931. Ressalvados outros casos previstos em lei especial, os empresários individuais e as empresas respondem <b>independentemente de culpa</b> pelos danos causados pelos <b>produtos postos em circulação</b>.<br>Artigo 936. O dono, ou detentor, do <b>animal</b> ressarcirá o dano por este causado, se não provar <b>culpa da vítima ou força maior</b>.<br>Artigo 938. Aquele que <b>habitar</b> prédio, ou parte dele, responde pelo dano proveniente das <b>coisas que dele caírem</b> ou forem lançadas em lugar indevido.' },

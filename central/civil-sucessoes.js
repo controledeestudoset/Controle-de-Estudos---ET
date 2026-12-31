@@ -35,18 +35,7 @@ centralAdd({
       av: ['Herdeiros <b>divergiram</b>? A partilha é sempre <b>judicial</b>.', 'Qualquer um pode pedir a partilha, <b>mesmo que o testador a proíba</b>.', 'Colação é <b>igualar</b> os filhos, e não devolver a doação ao Estado ou a terceiros.'] }
   ],
   bizus: ['Morreu, a herança já passou.', 'Quem renuncia não é representado; o indigno é.', 'Descendentes, ascendentes, cônjuge, colaterais.', 'Metade é da lei; metade é sua.', 'Escondeu, perdeu.'],
-  jogos: [
-    { id: 'xs-j1', tipo: 'liga', t: 'Pode herdar?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Bebê já concebido no dia da morte, que nasce com vida', r: 0, e: 'Já estava concebido.' }, { q: 'Neto concebido um ano depois da morte, sem testamento', r: 1, e: 'Ainda não estava concebido.' }] },
-    { id: 'xs-j2', tipo: 'liga', t: 'Os filhos dele o representam?', op: ['Representam', 'Não representam'], itens: [
-      { q: 'Foi excluído por indignidade', r: 0, e: 'É como se já tivesse morrido.' }, { q: 'Renunciou à herança', r: 1, e: 'Ninguém representa o renunciante.' }] },
-    { id: 'xs-j3', tipo: 'liga', t: 'O cônjuge divide com os descendentes?', op: ['Divide', 'Não divide'], itens: [
-      { q: 'Comunhão universal', r: 1, e: 'Ele já tem a meação.' }, { q: 'Comunhão parcial, com bens particulares', r: 0, e: 'Havia bens particulares.' }] },
-    { id: 'xs-j4', tipo: 'liga', t: 'É herdeiro necessário?', op: ['É', 'Não é'], itens: [
-      { q: 'Neto', r: 0, e: 'É descendente.' }, { q: 'Irmão', r: 1, e: 'É colateral.' }] },
-    { id: 'xs-j5', tipo: 'liga', t: 'O que é?', op: ['Colação', 'Sonegação'], itens: [
-      { q: 'Informar a casa recebida em doação do pai', r: 0, e: 'Serve para igualar as partes.' }, { q: 'Esconder joias da herança', r: 1, e: 'Quem esconde perde o direito sobre elas.' }] }
-  ],
+  jogos: [{ id: 'xs-j1' }, { id: 'xs-j2' }, { id: 'xs-j3' }, { id: 'xs-j4' }, { id: 'xs-j5' }],
   fonte: {
     s1784: { r: 'Código Civil, arts. 1.784, 1.785, 1.787, 1.792, 1.793, caput, e 1.798', u: C, t: 'Artigo 1.784. Aberta a sucessão, a herança transmite-se, <b>desde logo</b>, aos herdeiros legítimos e testamentários.<br>Artigo 1.785. A sucessão abre-se no lugar do <b>último domicílio</b> do falecido.<br>Artigo 1.787. Regula a sucessão e a legitimação para suceder a <b>lei vigente ao tempo da abertura</b> daquela.<br>Artigo 1.792. O herdeiro <b>não responde por encargos superiores às forças da herança</b> […].<br>Artigo 1.793. O direito à sucessão aberta, bem como o quinhão de que disponha o co-herdeiro, pode ser objeto de cessão por <b>escritura pública</b>.<br>Artigo 1.798. Legitimam-se a suceder as pessoas nascidas ou <b>já concebidas</b> no momento da abertura da sucessão.' },
     s1806: { r: 'Código Civil, arts. 1.806, 1.808, caput, 1.811 e 1.812', u: C, t: 'Artigo 1.806. A renúncia da herança deve constar <b>expressamente</b> de <b>instrumento público ou termo judicial</b>.<br>Artigo 1.808. Não se pode aceitar ou renunciar a herança <b>em parte, sob condição ou a termo</b>.<br>Artigo 1.811. Ninguém pode suceder, <b>representando herdeiro renunciante</b>. Se, porém, ele for o único legítimo da sua classe, ou se todos os outros da mesma classe renunciarem a herança, poderão os filhos vir à sucessão, por direito próprio, e por cabeça.<br>Artigo 1.812. São <b>irrevogáveis</b> os atos de aceitação ou de renúncia da herança.' },

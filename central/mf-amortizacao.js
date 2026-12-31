@@ -28,19 +28,9 @@ centralAdd({
       av: ['SAC: <b>1ª prestação maior</b> e <b>menos juros</b> no total.', 'Os <b>juros</b> caem nos dois sistemas.', 'O <b>SAM</b> fica sempre entre os dois, para a mesma dívida, taxa e prazo.'] }
   ],
   bizus: ['O saldo cai pela amortização, nunca pela prestação.', 'SAC: o A constante é o da Amortização.', 'PRICE: PREÇO fixo todo mês.', 'SAM: some, ache a metade.', 'SAC dói no começo e alivia no fim.'],
-  jogos: [
-    { id: 'am-j1', tipo: 'liga', t: 'Saldo de R$ 1.000, taxa de 2%, prestação de R$ 120. Quanto é?', op: ['R$ 20', 'R$ 100', 'R$ 900'], itens: [
-      { q: 'Juros', r: 0, e: '1.000 × 2%.' }, { q: 'Amortização', r: 1, e: '120 − 20.' }, { q: 'Saldo novo', r: 2, e: '1.000 − 100.' }] },
-    { id: 'am-j2', tipo: 'liga', t: 'SAC: R$ 1.000 em 10 parcelas, a 5%. Quanto é?', op: ['R$ 100', 'R$ 150', 'R$ 145'], itens: [
-      { q: 'Cada amortização', r: 0, e: '1.000 ÷ 10.' }, { q: '1ª prestação', r: 1, e: '100 + 50 de juros.' }, { q: '2ª prestação', r: 2, e: '100 + 5% de 900.' }] },
-    { id: 'am-j3', tipo: 'liga', t: 'Na Price, o que acontece ao longo do tempo?', op: ['Fica igual', 'Cresce', 'Diminui'], itens: [
-      { q: 'Prestação', r: 0, e: 'É constante.' }, { q: 'Amortização', r: 1, e: 'Cresce a cada parcela.' }, { q: 'Juros', r: 2, e: 'O saldo cai, os juros também.' }] },
-    { id: 'am-j4', tipo: 'liga', t: 'Qual a prestação no SAM?', op: ['R$ 550', 'R$ 700'], itens: [
-      { q: 'SAC 600, Price 500', r: 0, e: '(600 + 500) ÷ 2.' }, { q: 'SAC 800, Price 600', r: 1, e: '(800 + 600) ÷ 2.' }] },
-    { id: 'am-j5', tipo: 'separa', t: 'SAC ou Price?', op: ['SAC', 'Price'], itens: [
-      { q: '1ª prestação maior', r: 0, e: 'Começa pagando mais.' }, { q: 'Total de juros maior', r: 1, e: 'A dívida cai mais devagar.' }, { q: 'Amortização constante', r: 0, e: 'É o próprio nome do sistema.' }] }
-  ],
+  jogos: [{ id: 'am-j1' }, { id: 'am-j2' }, { id: 'am-j3' }, { id: 'am-j4' }, { id: 'am-j5' }],
   lei: [],
+  blk: [['am-c1', 'am-c2'], ['am-c3', 'am-c4', 'am-c9'], ['am-c5', 'am-c6', 'am-c10'], ['am-c7'], ['am-c8']],
   subs: [['comum', 'Prestação, juros e saldo'], ['sac', 'SAC'], ['price', 'Price'], ['sam', 'SAM e comparação']],
   tec: [],
   cards: [

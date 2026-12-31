@@ -33,18 +33,15 @@ centralAdd({
   ],
   bizus: ['Balanço Patrimonial é foto; os outros são filme.', 'Circulante olha o relógio: 12 meses.', 'Financeiro é livre; permanente pede licença.', 'Superavit FINANCEIRO nasce no PATRIMONIAL do ano passado.', 'Almoxarifado: sempre a média ponderada.'],
   jogos: [
-    { id: 'bp-j1', tipo: 'liga', t: 'Qual demonstração?', op: ['Balanço Orçamentário', 'Balanço Financeiro', 'DVP'], itens: [
-      { q: 'Previsto × realizado', r: 0, e: 'Lei 4.320, art. 102.' }, { q: 'Resultado patrimonial do exercício', r: 2, e: 'Lei 4.320, art. 104.' }, { q: 'Movimentos extraorçamentários e saldos em espécie', r: 1, e: 'Lei 4.320, art. 103.' }] },
-    { id: 'bp-j2', tipo: 'separa', t: 'Em 31/12/2026, circulante ou não?', op: ['Circulante', 'Não circulante'], itens: [
-      { q: 'Dívida exigível em junho de 2027', r: 0, e: 'Até doze meses.' }, { q: 'Prédio usado pela secretaria', r: 1, e: 'Não será realizado em doze meses.' }, { q: 'Dinheiro em conta, de uso livre', r: 0, e: 'Caixa e equivalentes.' }] },
-    { id: 'bp-j3', tipo: 'separa', t: 'Financeiro ou permanente?', op: ['Financeiro', 'Permanente'], itens: [
-      { q: 'Saldo em bancos', r: 0, e: 'Valores numerários.' }, { q: 'Imóvel cuja venda exige lei', r: 1, e: 'Depende de autorização legislativa.' }, { q: 'Restos a pagar', r: 0, e: 'O pagamento independe de nova autorização.' }, { q: 'Dívida cujo resgate exige autorização legislativa', r: 1, e: 'Passivo permanente.' }] },
-    { id: 'bp-j4', tipo: 'liga', t: 'Qual é o superavit financeiro?', op: ['R$ 20', 'R$ 30', 'Não há'], itens: [
-      { q: 'Ativo financeiro 80 e passivo financeiro 50', r: 1, e: '80 − 50.' }, { q: 'Ativo financeiro 40 e passivo financeiro 60', r: 2, e: 'A diferença é negativa.' }, { q: 'Ativo total 200, sendo 70 financeiros; passivo financeiro 50', r: 0, e: '70 − 50: só os financeiros entram.' }] },
-    { id: 'bp-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'Os bens de almoxarifado são avaliados pelo [último preço] das compras.', c: 'preço médio ponderado', e: 'Lei 4.320, art. 106, III.' },
-      { q: 'As contas de compensação registram situações que [já afetaram] o patrimônio.', c: 'possam vir a afetar', e: 'Lei 4.320, art. 105, § 5º.' }] }
-  ],
+    { id: 'bp-j1', itens: [
+      { q: 'O resultado patrimonial do exercício é apurado no balanço patrimonial, pelo confronto entre as variações aumentativas e as diminutivas.', gab: 'E', x: ['no balanço patrimonial', 'na demonstração das variações patrimoniais'], com: 'O balanço patrimonial mostra a <b>posição</b>, e não a formação do resultado.' },
+      { q: 'O confronto entre receitas e despesas previstas e realizadas consta do balanço financeiro.', gab: 'E', x: ['financeiro', 'orçamentário'], com: 'O <b>financeiro</b> mostra ingressos, dispêndios e saldos.' }] },
+    { id: 'bp-j2', itens: [
+      { q: 'Para ser classificado no circulante, o ativo deve atender a todos os critérios da NBC TSP 11, como a expectativa de realização em até doze meses.', gab: 'E', x: ['todos os critérios', 'pelo menos um dos critérios'], com: 'Os critérios são <b>alternativos</b>.' },
+      { q: 'Se o ciclo operacional da entidade não puder ser claramente identificado, presume-se que ele dure doze meses.', gab: 'C', com: 'É a presunção da própria <b>norma</b>.' }] },
+    { id: 'bp-j3' },
+    { id: 'bp-j4' },
+    { id: 'bp-j5' }],
   fonte: {
     a102: { r: 'Lei 4.320/1964, arts. 102 a 104', u: L4, t: 'Artigo 102. O Balanço Orçamentário demonstrará as receitas e despesas <b>previstas em confronto com as realizadas</b>.<br>Artigo 103. O Balanço Financeiro demonstrará a receita e a despesa orçamentárias bem como os recebimentos e os pagamentos de natureza <b>extra-orçamentária</b>, conjugados com os <b>saldos em espécie</b> provenientes do exercício anterior, e os que se transferem para o exercício seguinte.<br>Artigo 104. A Demonstração das Variações Patrimoniais evidenciará as <b>alterações verificadas no patrimônio</b> […] e indicará o <b>resultado patrimonial</b> do exercício.' },
     n76: { r: 'NBC TSP 11, item 76', u: N, t: 'O ativo deve ser classificado como <b>circulante</b> quando satisfizer a <b>qualquer</b> dos seguintes critérios:<br>(a) espera-se que esse ativo seja realizado, ou pretende-se que seja mantido com a finalidade de ser vendido ou consumido no decurso normal do <b>ciclo operacional</b> da entidade;<br>(b) o ativo está mantido essencialmente com a finalidade de ser <b>negociado</b>;<br>(c) espera-se que o ativo seja realizado em <b>até doze meses</b> após a data das demonstrações contábeis; ou<br>(d) o ativo seja <b>caixa ou equivalente de caixa</b> […], a menos que sua troca ou uso para pagamento de passivo se encontre <b>vedada</b> durante pelo menos doze meses após a data das demonstrações contábeis.' },

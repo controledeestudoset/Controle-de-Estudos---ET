@@ -30,18 +30,15 @@ centralAdd({
   ],
   bizus: ['O que falta para 1 é o “não”.', 'OU soma, mas desconta o repetido.', 'Depois da barra está o novo total.', '“Pelo menos um”? Calcule “nenhum” e tire de 1.', 'Bayes: um caminho sobre todos os caminhos.'],
   jogos: [
-    { id: 'pb-j1', tipo: 'liga', t: '2 bolas azuis e 8 verdes. Qual a chance?', op: ['20%', '80%'], itens: [
-      { q: 'Sair azul', r: 0, e: '2 ÷ 10.' }, { q: 'Não sair azul', r: 1, e: '100% − 20%.' }] },
-    { id: 'pb-j2', tipo: 'liga', t: 'Quanto vale P(A ou B)?', op: ['0,7', '0,9'], itens: [
-      { q: 'P(A) = 0,5; P(B) = 0,4; os dois = 0,2', r: 0, e: '0,5 + 0,4 − 0,2.' }, { q: 'P(A) = 0,5; P(B) = 0,4; exclusivos', r: 1, e: 'Sem repetição, só soma.' }] },
-    { id: 'pb-j3', tipo: 'liga', t: '20 homens (5 altos) e 30 mulheres (9 altas). Qual a chance?', op: ['25%', '30%', '28%'], itens: [
-      { q: 'Ser alto, sabendo que é homem', r: 0, e: '5 ÷ 20.' }, { q: 'Ser alta, sabendo que é mulher', r: 1, e: '9 ÷ 30.' }, { q: 'Ser alguém alto', r: 2, e: '14 ÷ 50.' }] },
-    { id: 'pb-j4', tipo: 'separa', t: 'Independentes ou exclusivos?', op: ['Independentes', 'Exclusivos'], itens: [
-      { q: 'Cara na moeda e 6 no dado', r: 0, e: 'Um não interfere no outro.' }, { q: 'Par e ímpar no mesmo dado', r: 1, e: 'Não ocorrem juntos.' }, { q: 'P(A e B) = P(A) × P(B)', r: 0, e: 'É a definição.' }] },
-    { id: 'pb-j5', tipo: 'liga', t: 'Caminho A: 0,02. Caminho B: 0,08. Quanto é?', op: ['10%', '80%', '20%'], itens: [
-      { q: 'Probabilidade total', r: 0, e: '0,02 + 0,08.' }, { q: 'Ser B, sabendo que ocorreu', r: 1, e: '0,08 ÷ 0,10.' }, { q: 'Ser A, sabendo que ocorreu', r: 2, e: '0,02 ÷ 0,10.' }] }
-  ],
+    { id: 'pb-j1', itens: [
+      { q: 'Em uma urna com 6 bolas azuis e 18 verdes, a probabilidade de retirar uma bola azul é de 1/3.', gab: 'E', x: ['1/3', '1/4'], com: 'Divida pelo <b>total</b>: 6 ÷ 24. O 1/3 divide pelas verdes.' },
+      { q: 'Se um terço dos processos é deferido e um processo é escolhido ao acaso, a probabilidade de ele não ter sido deferido é o dobro da probabilidade de ter sido.', gab: 'C', com: 'Complementar: 1 − 1/3 = <b>2/3</b>.' }] },
+    { id: 'pb-j2' },
+    { id: 'pb-j3' },
+    { id: 'pb-j4' },
+    { id: 'pb-j5' }],
   lei: [],
+  blk: [['pb-c1', 'pb-c2'], ['pb-c3', 'pb-c4'], ['pb-c5'], ['pb-c6', 'pb-c7', 'pb-c10'], ['pb-c8', 'pb-c9']],
   subs: [['base', 'Conceito e união'], ['cond', 'Condicional'], ['ind', 'Independência'], ['bayes', 'Probabilidade total e Bayes']],
   tec: [],
   cards: [

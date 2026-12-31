@@ -29,23 +29,19 @@ centralAdd({
   ],
   bizus: ['A ≥ G ≥ H: a ordem das médias é a do alfabeto, da maior para a menor.', 'Mexeu em todos, a média mexe igual.', 'Mediana sem ordenar é erro na certa.', 'A média corre atrás da cauda.', 'Q2, D5 e P50 são a mesma coisa: a mediana.'],
   jogos: [
-    { id: 'ep-j1', tipo: 'liga', t: 'Qual média usar?', op: ['Aritmética', 'Ponderada', 'Harmônica'], itens: [
-      { q: 'Velocidade média em ida e volta pela mesma distância', r: 2, e: 'Distâncias iguais: média harmônica das velocidades.' },
-      { q: 'Notas com pesos diferentes', r: 1, e: 'Cada nota conta conforme o peso.' },
-      { q: 'Repartir igualmente o total entre todos', r: 0, e: 'Soma dividida pela quantidade.' },
-      { q: 'Média geral de duas turmas de tamanhos diferentes', r: 1, e: 'O peso é o número de alunos.' }] },
-    { id: 'ep-j2', tipo: 'separa', t: 'A média é 10. Qual é a nova média?', op: ['13', '30', '10'], itens: [
-      { q: 'Somou 3 a todos os valores', r: 0, e: '10 + 3.' }, { q: 'Multiplicou todos por 3', r: 1, e: '10 × 3.' }, { q: 'Incluiu um novo valor igual a 10', r: 2, e: 'Valor igual à média não a altera.' }] },
-    { id: 'ep-j3', tipo: 'liga', t: 'Qual é a mediana?', op: ['4', '5', '6'], itens: [
-      { q: '9, 1, 5, 3, 7', r: 1, e: 'Em ordem: 1, 3, 5, 7, 9.' }, { q: '2, 8, 4, 100, 3', r: 0, e: 'Em ordem: 2, 3, 4, 8, 100. O 100 não interfere.' }, { q: '3, 5, 7, 9', r: 2, e: 'Média dos centrais: (5 + 7) ÷ 2.' }] },
-    { id: 'ep-j4', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'Na assimetria positiva, em regra, a média é [menor] que a mediana.', c: 'maior', e: 'A média é puxada para a cauda da direita.' },
-      { q: 'Uma distribuição [assimétrica] unimodal tem média, mediana e moda iguais.', c: 'simétrica', e: 'A igualdade é própria da simetria.' },
-      { q: 'A [média] é a medida adequada para dados qualitativos nominais.', c: 'moda', e: 'Não há como somar nem ordenar categorias.' }] },
-    { id: 'ep-j5', tipo: 'separa', t: 'É igual à mediana?', op: ['É igual', 'Não é'], itens: [
-      { q: 'Segundo quartil', r: 0, e: 'Deixa 50% até ele.' }, { q: 'Quinto decil', r: 0, e: 'Cinco décimos são metade.' }, { q: 'Percentil 25', r: 1, e: 'É o primeiro quartil.' }, { q: 'Percentil 50', r: 0, e: 'Metade dos dados.' }] }
-  ],
+    { id: 'ep-j1' },
+    { id: 'ep-j2', itens: [
+      { q: 'A média dos salários de um grupo é R$ 2.000. Se todos receberem reajuste de 10% e, depois, um acréscimo de R$ 100, a nova média será de R$ 2.100.', gab: 'E', x: ['R$ 2.100', 'R$ 2.300'], com: '2.000 × 1,10 = 2.200. Mais 100, <b>2.300</b>.' },
+      { q: 'A média de 20 notas é 7. Retirada uma nota igual a 10,8, a média das 19 restantes é 6,8.', gab: 'C', com: 'Total: 140. Sem a nota: 129,2. Dividido por 19: <b>6,8</b>.' }] },
+    { id: 'ep-j3' },
+    { id: 'ep-j4' },
+    { id: 'ep-j5', itens: [
+      { q: 'Em dados ordenados, a mediana corresponde ao quinto decil e ao terceiro quartil.', gab: 'E', x: ['terceiro', 'segundo'], com: 'O segundo quartil deixa <b>50%</b> dos dados de cada lado.' },
+      { q: 'O terceiro quartil é o valor abaixo do qual ficam cerca de 25% dos dados ordenados.', gab: 'E', x: ['25%', '75%'], com: 'Abaixo de <b>Q1</b> é que ficam 25%.' },
+      { q: 'O primeiro quartil e o percentil 25 indicam a mesma posição em um conjunto de dados ordenados.', gab: 'C', com: 'Os dois deixam <b>25%</b> dos dados abaixo.' },
+      { q: 'Entre o primeiro e o terceiro quartis está cerca de um quarto dos dados ordenados.', gab: 'E', x: ['um quarto', 'metade'], com: 'De 25% até 75% são <b>50%</b>.' }] }],
   lei: [],
+  blk: [['ep-c1', 'ep-c7', 'ep-c8', 'ep-c9'], ['ep-c2', 'ep-c3'], ['ep-c4', 'ep-c5', 'ep-c10'], ['ep-c6'], []],
   subs: [['media', 'Médias'], ['prop', 'Propriedades'], ['med', 'Mediana e quartis'], ['moda', 'Moda e forma']],
   tec: [],
   cards: [

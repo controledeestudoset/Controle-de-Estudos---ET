@@ -33,18 +33,7 @@ centralAdd({
       av: ['O regime orçamentário não é de caixa puro: a despesa vale no <b>empenho</b>.', '<b>Valor em uso</b> é base do ativo. <b>Custo de cumprimento</b> é base do passivo.', 'Custo de <b>liberação</b> e preço <b>presumido</b> são do passivo.'] }
   ],
   bizus: ['Dependente deve; independente escolhe.', 'Propósito geral não é sob medida.', 'Fidedigna é CNL: completa, neutra, livre de erro.', 'Controle vale mais que escritura.', 'Orçamento: arrecadou, empenhou. Patrimônio: competência.'],
-  jogos: [
-    { id: 'ec-j1', tipo: 'liga', t: 'Aplicar as NBC TSP é obrigatório?', op: ['Obrigatório', 'Facultativo'], itens: [
-      { q: 'Município', r: 0, e: 'É entidade do setor público.' }, { q: 'Estatal independente', r: 1, e: 'Em regra, ela está fora do alcance.' }] },
-    { id: 'ec-j2', tipo: 'liga', t: 'É usuário primário?', op: ['É', 'Não é'], itens: [
-      { q: 'Quem usa os serviços públicos', r: 0, e: 'O relatório é feito para ele.' }, { q: 'Agência de classificação de risco', r: 1, e: 'Pode usar, mas não é o foco.' }] },
-    { id: 'ec-j3', tipo: 'liga', t: 'Qual característica?', op: ['Tempestividade', 'Verificabilidade'], itens: [
-      { q: 'A informação chega a tempo de ser útil', r: 0, e: 'Dado atrasado perde utilidade.' }, { q: 'Outra pessoa consegue conferir', r: 1, e: 'Observadores podem chegar a um consenso.' }] },
-    { id: 'ec-j4', tipo: 'separa', t: 'É preciso para haver ativo?', op: ['Precisa', 'Não precisa'], itens: [
-      { q: 'Controle do recurso', r: 0, e: 'Faz parte da definição.' }, { q: 'Forma física', r: 1, e: 'Um intangível pode ser ativo.' }] },
-    { id: 'ec-j5', tipo: 'liga', t: 'Base de ativo ou de passivo?', op: ['Ativo', 'Passivo'], itens: [
-      { q: 'Valor em uso', r: 0, e: 'Mede o que o bem ainda oferece.' }, { q: 'Custo de liberação', r: 1, e: 'Mede quanto custa se livrar da obrigação.' }] }
-  ],
+  jogos: [{ id: 'ec-j1' }, { id: 'ec-j2' }, { id: 'ec-j3' }, { id: 'ec-j4' }, { id: 'ec-j5' }],
   fonte: {
     e85: { r: 'Lei 4.320/1964, arts. 85, 86 e 89', u: L, t: 'Artigo 85. Os serviços de contabilidade serão organizados de forma a permitirem o acompanhamento da <b>execução orçamentária</b>, o conhecimento da <b>composição patrimonial</b>, a determinação dos <b>custos dos serviços industriais</b>, o levantamento dos <b>balanços gerais</b>, a análise e a interpretação dos <b>resultados econômicos e financeiros</b>.<br>Artigo 86. A escrituração sintética das operações financeiras e patrimoniais efetuar-se-á pelo método das <b>partidas dobradas</b>.<br>Artigo 89. A contabilidade evidenciará os fatos ligados à administração <b>orçamentária, financeira patrimonial e industrial</b>.' },
     e83: { r: 'Lei 4.320/1964, art. 83', u: L, t: 'Artigo 83. A contabilidade evidenciará perante a Fazenda Pública a situação de <b>todos quantos, de qualquer modo, arrecadem receitas, efetuem despesas, administrem ou guardem bens</b> a ela pertencentes ou confiados.' },

@@ -32,17 +32,15 @@ centralAdd({
   ],
   bizus: ['Estatal não fale.', 'Protestado e acima de 40; execução, qualquer valor.', 'Ilíquida continua onde está.', 'Trabalho, garantia, tributo; multa vem depois do quirografário.', 'Ineficaz: não importa a intenção. Revogável: prove o conluio.'],
   jogos: [
-    { id: 'fa-j1', tipo: 'separa', t: 'A Lei 11.101 se aplica?', op: ['Aplica', 'Não aplica'], itens: [
-      { q: 'Sociedade limitada que explora uma padaria', r: 0, e: 'É sociedade empresária.' }, { q: 'Sociedade de economia mista', r: 1, e: 'Excluída pelo art. 2º, I.' }, { q: 'Seguradora', r: 1, e: 'Excluída pelo art. 2º, II.' }] },
-    { id: 'fa-j2', tipo: 'liga', t: 'Qual motivo do pedido?', op: ['Impontualidade', 'Execução frustrada', 'Ato de falência'], itens: [
-      { q: 'Títulos protestados que somam 60 salários mínimos', r: 0, e: 'Passa de 40 e há protesto.' }, { q: 'Executado, não paga, não deposita nem nomeia bens', r: 1, e: 'Vale qualquer quantia líquida.' }, { q: 'Vende os ativos às pressas por meio ruinoso', r: 2, e: 'É liquidação precipitada.' }] },
-    { id: 'fa-j3', tipo: 'separa', t: 'O que acontece com a decretação?', op: ['Acontece', 'Não acontece'], itens: [
-      { q: 'O devedor perde a administração dos bens', r: 0, e: 'Art. 103.' }, { q: 'Todos os contratos bilaterais se resolvem na hora', r: 1, e: 'Eles não se resolvem pela falência.' }, { q: 'A ação que pede quantia ilíquida prossegue no juízo de origem', r: 0, e: 'Art. 6º, § 1º.' }] },
-    { id: 'fa-j4', tipo: 'liga', t: 'Em qual classe entra?', op: ['Trabalhista', 'Tributária', 'Quirografária', 'Multas'], itens: [
-      { q: 'Salários atrasados de 100 salários mínimos', r: 0, e: 'Está dentro do limite de 150.' }, { q: 'Parte do crédito trabalhista acima de 150 salários mínimos', r: 2, e: 'O excedente vira quirografário.' }, { q: 'Multa tributária', r: 3, e: 'Fica separada do tributo.' }, { q: 'ICMS devido antes da falência', r: 1, e: 'Terceira classe.' }] },
-    { id: 'fa-j5', tipo: 'liga', t: 'Ineficaz ou revogável?', op: ['Ineficaz', 'Revogável'], itens: [
-      { q: 'Doação feita um ano antes da falência', r: 0, e: 'Ato gratuito em até dois anos.' }, { q: 'Venda em conluio com o comprador, com prejuízo provado', r: 1, e: 'Exige fraude e prejuízo.' }, { q: 'Pagamento de dívida não vencida, dentro do termo legal', r: 0, e: 'A intenção não importa.' }] }
-  ],
+    { id: 'fa-j1', itens: [
+      { q: 'É competente para decretar a falência o juízo do local da sede indicada no contrato social.', gab: 'E', x: ['da sede indicada no contrato social', 'do principal estabelecimento do devedor'], com: 'Vale o centro real dos <b>negócios</b>, e não o que está no papel.' },
+      { q: 'A sociedade de economia mista pode falir, se explorar atividade econômica.', gab: 'E', x: ['pode falir, se explorar atividade econômica', 'não se sujeita à falência, ainda que explore atividade econômica'], com: 'A exclusão da Lei nº 11.101/2005 <b>não distingue</b> a atividade.' }] },
+    { id: 'fa-j2' },
+    { id: 'fa-j3', itens: [
+      { q: 'O termo legal da falência não pode retroagir por mais de 180 dias, contados do pedido de falência, do pedido de recuperação judicial ou do primeiro protesto por falta de pagamento.', gab: 'E', x: ['180', '90'], com: 'O número <b>180</b> aparece em outro lugar: a suspensão na recuperação judicial.' },
+      { q: 'Decretada a falência, a ação que demanda quantia ilíquida contra o devedor é remetida ao juízo falimentar.', gab: 'E', x: ['é remetida ao juízo falimentar', 'prossegue no juízo em que está sendo processada'], com: 'O crédito só vai para a falência depois de <b>apurado o valor</b>.' }] },
+    { id: 'fa-j4' },
+    { id: 'fa-j5' }],
   fonte: {
     a1: { r: 'Lei 11.101/2005, arts. 1º e 2º', u: LF, t: 'Art. 1º Esta Lei disciplina a recuperação judicial, a recuperação extrajudicial e a falência do <b>empresário e da sociedade empresária</b> […].<br>Art. 2º Esta Lei <b>não se aplica</b> a:<br>I – <b>empresa pública e sociedade de economia mista</b>;<br>II – instituição financeira pública ou privada, cooperativa de crédito, consórcio, entidade de previdência complementar, sociedade operadora de plano de assistência à saúde, sociedade seguradora, sociedade de capitalização e outras entidades legalmente equiparadas às anteriores.' },
     a3: { r: 'Lei 11.101/2005, art. 3º', u: LF, t: 'É competente para homologar o plano de recuperação extrajudicial, deferir a recuperação judicial ou decretar a falência o juízo do local do <b>principal estabelecimento</b> do devedor ou da filial de empresa que tenha sede fora do Brasil.' },

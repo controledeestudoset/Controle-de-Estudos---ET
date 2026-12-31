@@ -40,18 +40,7 @@ centralAdd({
       av: ['<b>Emenda não tem sanção</b> nem veto.', '<b>Não se emenda</b> durante intervenção <b>federal</b>, estado de defesa ou de sítio.', 'Medida provisória pode abrir crédito <b>extraordinário</b>.'] }
   ],
   bizus: ['Câmara é o povo; Senado são os estados.', 'Câmara autoriza; Senado julga.', 'Decoro: a Casa decide. Faltas: a Mesa declara.', 'O silêncio do presidente é sanção.', 'Emenda: 2 turnos e 3/5, sem sanção.'],
-  jogos: [
-    { id: 'zo-j1', tipo: 'liga', t: 'Câmara ou Senado?', op: ['Câmara', 'Senado'], itens: [
-      { q: 'Mandato de 8 anos', r: 1, e: 'O deputado tem 4.' }, { q: 'Eleição proporcional', r: 0, e: 'Ela representa o povo.' }] },
-    { id: 'zo-j2', tipo: 'liga', t: 'A CPI pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Mandar grampear um telefone', r: 1, e: 'Só o juiz pode.' }, { q: 'Quebrar o sigilo bancário', r: 0, e: 'Com decisão fundamentada.' }] },
-    { id: 'zo-j3', tipo: 'liga', t: 'A perda do mandato é...?', op: ['Decidida pela Casa', 'Declarada pela Mesa'], itens: [
-      { q: 'Falta de decoro', r: 0, e: 'Por maioria absoluta.' }, { q: 'Faltar a 1/3 das sessões', r: 1, e: 'A Mesa só confirma o fato.' }] },
-    { id: 'zo-j4', tipo: 'liga', t: 'E agora, para onde vai o projeto?', op: ['Volta à iniciadora', 'É arquivado', 'Vai ao presidente'], itens: [
-      { q: 'A revisora mudou o texto', r: 0, e: 'Para analisar a mudança.' }, { q: 'A revisora rejeitou', r: 1, e: 'Ele termina ali.' }, { q: 'A revisora aprovou', r: 2, e: 'Para sanção ou veto.' }] },
-    { id: 'zo-j5', tipo: 'liga', t: 'Cabe medida provisória?', op: ['Cabe', 'Não cabe'], itens: [
-      { q: 'Criar um crime', r: 1, e: 'Direito penal é vedado.' }, { q: 'Crédito extraordinário', r: 0, e: 'É a exceção do orçamento.' }] }
-  ],
+  jogos: [{ id: 'zo-j1' }, { id: 'zo-j2' }, { id: 'zo-j3' }, { id: 'zo-j4' }, { id: 'zo-j5' }],
   fonte: {
     l45: { r: 'CF, arts. 45 e 46', u: C, t: 'Artigo 45. A Câmara dos Deputados compõe-se de representantes do <b>povo</b>, eleitos, pelo sistema <b>proporcional</b> […]. § 1º […] nenhuma daquelas unidades da Federação tenha menos de <b>oito</b> ou mais de <b>setenta</b> Deputados. […] Artigo 46. O Senado Federal compõe-se de representantes dos <b>Estados e do Distrito Federal</b>, eleitos segundo o princípio <b>majoritário</b>. § 1º Cada Estado e o Distrito Federal elegerão <b>três</b> Senadores, com mandato de <b>oito anos</b>. § 2º A representação […] será renovada de quatro em quatro anos, alternadamente, por <b>um e dois terços</b>. § 3º Cada Senador será eleito com <b>dois suplentes</b>.' },
     l47: { r: 'CF, arts. 47 e 57, § 2º', u: C, t: 'Artigo 47. Salvo disposição constitucional em contrário, as deliberações de cada Casa e de suas Comissões serão tomadas por <b>maioria dos votos</b>, presente a <b>maioria absoluta</b> de seus membros. Artigo 57 […] § 2º A sessão legislativa <b>não será interrompida</b> sem a aprovação do projeto de lei de diretrizes orçamentárias.' },

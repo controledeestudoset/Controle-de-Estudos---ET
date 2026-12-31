@@ -30,18 +30,7 @@ centralAdd({
       av: ['Pagar pelo <b>uso</b> da marca é serviço. <b>Comprar</b> a marca é conta capital.', 'Deficit em transações correntes: o país usa <b>poupança externa</b>.', '<b>Erros e omissões</b> é o valor que faz as contas <b>fecharem</b>.'] }
   ],
   bizus: ['PIB: final e dentro do país.', 'C mais I mais G, mais o que sai, menos o que entra.', 'Líquido tira depreciação; nacional tira renda enviada.', 'Primária paga fator; secundária é transferência.', 'Usar marca é serviço; comprar marca é capital.'],
-  jogos: [
-    { id: 'yd-j1', tipo: 'liga', t: 'Entra no PIB do Brasil?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Carro feito no Brasil por empresa japonesa', r: 0, e: 'Foi produzido aqui.' }, { q: 'Obra feita por empresa brasileira na África', r: 1, e: 'Foi produzida fora.' }] },
-    { id: 'yd-j2', tipo: 'liga', t: 'Qual letra da despesa?', op: ['C', 'I', 'G'], itens: [
-      { q: 'Família compra comida', r: 0, e: 'É consumo.' }, { q: 'Empresa compra máquina', r: 1, e: 'É investimento.' }, { q: 'Prefeitura compra material escolar', r: 2, e: 'É gasto do governo.' }] },
-    { id: 'yd-j3', tipo: 'liga', t: 'O que se tira?', op: ['Depreciação', 'Renda líquida enviada'], itens: [
-      { q: 'Do bruto para o líquido', r: 0, e: 'Desconta o desgaste.' }, { q: 'Do interno para o nacional', r: 1, e: 'Desconta o que foi para fora.' }] },
-    { id: 'yd-j4', tipo: 'liga', t: 'Qual conta?', op: ['Serviços', 'Renda primária', 'Renda secundária'], itens: [
-      { q: 'Lucro enviado à matriz', r: 1, e: 'Remunera o capital.' }, { q: 'Hospedagem de turista', r: 0, e: 'Faz parte de viagens.' }, { q: 'Dinheiro enviado de presente à família', r: 2, e: 'Não há nada em troca.' }] },
-    { id: 'yd-j5', tipo: 'liga', t: 'Investimento direto ou em carteira?', op: ['Direto', 'Em carteira'], itens: [
-      { q: 'Compra do controle de uma fábrica', r: 0, e: 'Há influência na gestão.' }, { q: 'Compra de títulos do governo', r: 1, e: 'Não há influência na gestão.' }] }
-  ],
+  jogos: [{ id: 'yd-j1' }, { id: 'yd-j2' }, { id: 'yd-j3' }, { id: 'yd-j4' }, { id: 'yd-j5' }],
   fonte: {},
   lei: [],
   subs: [['pib', 'O que é o PIB'], ['des', 'Despesa, poupança e investimento'], ['agr', 'Do PIB aos outros agregados'], ['cor', 'Transações correntes'], ['fin', 'Conta capital e financeira']],

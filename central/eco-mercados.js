@@ -30,17 +30,13 @@ centralAdd({
   ],
   bizus: ['Sônio compra; pólio vende.', 'Concorrência perfeita: preço igual ao custo marginal.', 'Monopólio: ache a quantidade e volte à demanda.', 'Monopolística: lucro zero, mas preço acima do custo marginal.', 'Cournot quantidade; Bertrand preço.'],
   jogos: [
-    { id: 'yc-j1', tipo: 'liga', t: 'Qual é o mercado?', op: ['Monopólio', 'Oligopólio', 'Concorrência perfeita'], itens: [
-      { q: 'Três empresas dominam as vendas', r: 1, e: 'São poucas.' }, { q: 'Uma só empresa vende', r: 0, e: 'É a única.' }, { q: 'Milhares vendem o mesmo grão', r: 2, e: 'São muitos, com produto igual.' }] },
-    { id: 'yc-j2', tipo: 'liga', t: 'O preço é 20. O que a empresa competitiva faz?', op: ['Produz mais', 'Produz menos'], itens: [
-      { q: 'O custo marginal é 15', r: 0, e: 'A próxima unidade dá ganho.' }, { q: 'O custo marginal é 26', r: 1, e: 'A última unidade dá perda.' }] },
-    { id: 'yc-j3', tipo: 'liga', t: 'Monopólio ou concorrência perfeita?', op: ['Monopólio', 'Concorrência perfeita'], itens: [
-      { q: 'Preço maior que o custo marginal', r: 0, e: 'Há poder de mercado.' }, { q: 'Preço igual ao custo marginal', r: 1, e: 'A empresa é tomadora de preço.' }] },
-    { id: 'yc-j4', tipo: 'liga', t: 'É da concorrência monopolística?', op: ['É', 'Não é'], itens: [
-      { q: 'Produto com marca própria', r: 0, e: 'O produto é diferenciado.' }, { q: 'Entrada proibida por lei', r: 1, e: 'Nela, a entrada é livre.' }] },
-    { id: 'yc-j5', tipo: 'liga', t: 'Qual é o modelo?', op: ['Cournot', 'Bertrand', 'Stackelberg'], itens: [
-      { q: 'Disputa por preço', r: 1, e: 'Cada uma escolhe o preço.' }, { q: 'Uma líder escolhe primeiro', r: 2, e: 'As outras seguem.' }, { q: 'Quantidades escolhidas juntas', r: 0, e: 'Ninguém escolhe antes.' }] }
-  ],
+    { id: 'yc-j1', itens: [
+      { q: 'A concorrência monopolística se distingue da concorrência perfeita pelo pequeno número de vendedores.', gab: 'E', x: ['pelo pequeno número de vendedores', 'pela diferenciação do produto'], com: 'Apesar do nome, há <b>muitos</b> vendedores nas duas.' },
+      { q: 'A região em que uma única usina compra a cana de muitos produtores é exemplo de monopólio.', gab: 'E', x: ['monopólio', 'monopsônio'], com: 'O poder está do lado de quem <b>compra</b>.' }] },
+    { id: 'yc-j2' },
+    { id: 'yc-j3' },
+    { id: 'yc-j4' },
+    { id: 'yc-j5' }],
   fonte: {},
   lei: [],
   subs: [['tip', 'Tipos de mercado'], ['con', 'Concorrência perfeita'], ['mon', 'Monopólio'], ['cmp', 'Concorrência monopolística'], ['oli', 'Oligopólio e jogos']],

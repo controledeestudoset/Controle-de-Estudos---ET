@@ -33,17 +33,17 @@ centralAdd({
   ],
   bizus: ['Empresário: profissional, econômico e organizado.', 'Incapaz continua, não começa.', 'Empresa é o que se FAZ; estabelecimento é o que se TEM.', 'Trespasse: 1 ano devendo junto, 5 anos sem concorrer.', 'S.A. não tem firma. Individual não tem denominação.'],
   jogos: [
-    { id: 'em-j1', tipo: 'separa', t: 'Em regra, é empresário?', op: ['É', 'Não é'], itens: [
-      { q: 'Dono de padaria com empregados', r: 0, e: 'Atividade econômica organizada.' }, { q: 'Escritora que trabalha com dois auxiliares', r: 1, e: 'Profissão intelectual, mesmo com auxiliares.' }, { q: 'Produtor rural inscrito na Junta Comercial', r: 0, e: 'Fica equiparado depois da inscrição.' }] },
-    { id: 'em-j2', tipo: 'separa', t: 'Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O incapaz pode iniciar uma empresa com autorização do juiz', r: 1, e: 'A lei só fala em continuar.' }, { q: 'O impedido que atua como empresário responde pelas dívidas', r: 0, e: 'CC, art. 973.' }, { q: 'A inscrição deve vir antes do início da atividade', r: 0, e: 'CC, art. 967.' }] },
-    { id: 'em-j3', tipo: 'liga', t: 'Qual é o conceito?', op: ['Empresa', 'Empresário', 'Estabelecimento'], itens: [
-      { q: 'Complexo de bens organizado', r: 2, e: 'CC, art. 1.142.' }, { q: 'A atividade exercida', r: 0, e: 'É o que se faz.' }, { q: 'Quem exerce a atividade', r: 1, e: 'CC, art. 966.' }] },
-    { id: 'em-j4', tipo: 'liga', t: 'Qual é o prazo?', op: ['30 dias', '1 ano', '5 anos'], itens: [
-      { q: 'Vendedor sem poder concorrer', r: 2, e: 'CC, art. 1.147.' }, { q: 'Vendedor solidário pelas dívidas', r: 1, e: 'CC, art. 1.146.' }, { q: 'Resposta dos credores notificados', r: 0, e: 'CC, art. 1.145.' }] },
-    { id: 'em-j5', tipo: 'liga', t: 'Qual nome pode usar?', op: ['Só firma', 'Só denominação', 'Firma ou denominação'], itens: [
-      { q: 'Empresário individual', r: 0, e: 'CC, art. 1.156.' }, { q: 'Sociedade anônima', r: 1, e: 'CC, art. 1.160.' }, { q: 'Sociedade limitada', r: 2, e: 'CC, art. 1.158.' }] }
-  ],
+    { id: 'em-j1' },
+    { id: 'em-j2', itens: [
+      { q: 'O incapaz, devidamente representado ou assistido e com autorização judicial, pode iniciar o exercício de empresa antes exercida por seus pais.', gab: 'E', x: ['iniciar o exercício de', 'continuar a exercer'], com: 'A palavra-chave é <b>continuar</b>: a lei protege a empresa que já existe.' },
+      { q: 'O empresário casado pode vender, sem outorga conjugal, os imóveis que integrem o patrimônio da empresa, exceto no regime da comunhão universal.', gab: 'E', x: ['exceto no regime da comunhão universal', 'qualquer que seja o regime de bens'], com: 'A dispensa do art. 978 vale para <b>todos</b> os regimes.' }] },
+    { id: 'em-j3', itens: [
+      { q: 'O estabelecimento, por ter personalidade jurídica própria, pode ser objeto unitário de direitos e de negócios jurídicos.', gab: 'E', x: ['ter personalidade jurídica própria', 'ser um complexo de bens organizado'], com: 'A conclusão está certa. O motivo é que estava errado: ele <b>não é pessoa</b>.' },
+      { q: 'O estabelecimento confunde-se com o local onde se exerce a atividade empresarial, o qual pode ser físico ou virtual.', gab: 'E', x: ['confunde-se', 'não se confunde'], com: 'O local é só um dos <b>elementos</b> possíveis.' }] },
+    { id: 'em-j4' },
+    { id: 'em-j5', itens: [
+      { q: 'A inscrição dos atos constitutivos assegura o uso exclusivo do nome empresarial em todo o território nacional.', gab: 'E', x: ['em todo o território nacional', 'nos limites do respectivo estado'], com: 'Para todo o país, é preciso registro na forma de <b>lei especial</b>.' },
+      { q: 'A omissão da palavra “limitada” no nome da sociedade gera responsabilidade solidária e ilimitada de todos os sócios.', gab: 'E', x: ['de todos os sócios', 'dos administradores que assim empregarem o nome'], com: 'A sanção recai sobre <b>quem usou</b> o nome incompleto.' }] }],
   fonte: {
     a966: { r: 'Código Civil, art. 966', u: CC, t: 'Considera-se empresário quem exerce <b>profissionalmente atividade econômica organizada</b> para a produção ou a circulação de bens ou de serviços.<br>Parágrafo único. <b>Não se considera empresário</b> quem exerce profissão intelectual, de natureza científica, literária ou artística, <b>ainda com o concurso de auxiliares</b> ou colaboradores, salvo se o exercício da profissão constituir <b>elemento de empresa</b>.' },
     a971: { r: 'Código Civil, art. 971', u: CC, t: 'O empresário, cuja <b>atividade rural</b> constitua sua principal profissão, <b>pode</b> […] requerer inscrição no Registro Público de Empresas Mercantis da respectiva sede, caso em que, <b>depois de inscrito</b>, ficará <b>equiparado</b>, para todos os efeitos, ao empresário sujeito a registro.' },
@@ -58,6 +58,7 @@ centralAdd({
     n1164: { r: 'Código Civil, arts. 1.164 e 1.166', u: CC, t: 'Art. 1.164. O nome empresarial <b>não pode ser objeto de alienação</b>.<br>Art. 1.166. A inscrição do empresário, ou dos atos constitutivos das pessoas jurídicas […] asseguram o uso exclusivo do nome <b>nos limites do respectivo Estado</b>.' }
   },
   lei: [['a966', 'a971'], ['a967', 'a974', 'a978'], ['e1142'], ['e1144', 'e1146', 'e1147'], ['n1156', 'n1164']],
+  blk: [['em-c1', 'em-c2'], ['em-c3', 'em-c4', 'em-c13', 'em-c14', 'em-c15'], ['em-c5'], ['em-c6', 'em-c7', 'em-c8', 'em-c11'], ['em-c9', 'em-c10', 'em-c12']],
   subs: [['conc', 'Conceito de empresário'], ['cap', 'Registro e capacidade'], ['est', 'Estabelecimento e trespasse'], ['nome', 'Nome empresarial']],
   tec: [],
   cards: [

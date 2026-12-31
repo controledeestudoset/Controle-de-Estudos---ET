@@ -30,18 +30,7 @@ centralAdd({
       av: ['Mesa redonda é <b>(n − 1)!</b>, e não n!.', 'Letra repetida: <b>divida</b> pelo fatorial da repetição.', 'Nos itens iguais, a conta aceita que alguém fique com <b>zero</b>.'] }
   ],
   bizus: ['E multiplica; OU soma.', 'Todos em fila: fatorial.', 'Tem cargo? A ordem importa.', 'Comissão sem cargo: combinação.', 'Mesa redonda: tire um e faça o fatorial.'],
-  jogos: [
-    { id: 'wk-j1', tipo: 'liga', t: 'Multiplica ou soma?', op: ['Multiplica', 'Soma'], itens: [
-      { q: 'Escolher uma blusa e uma saia', r: 0, e: 'Uma escolha e outra.' }, { q: 'Escolher um ônibus ou um trem', r: 1, e: 'Uma escolha ou outra.' }] },
-    { id: 'wk-j2', tipo: 'liga', t: 'Quanto vale?', op: ['1', '6', '24'], itens: [
-      { q: '3!', r: 1, e: '3 × 2 × 1.' }, { q: '4!', r: 2, e: '4 × 3 × 2 × 1.' }, { q: '0!', r: 0, e: 'É uma convenção.' }] },
-    { id: 'wk-j3', tipo: 'liga', t: 'A ordem importa?', op: ['Importa', 'Não importa'], itens: [
-      { q: 'Primeiro, segundo e terceiro lugar', r: 0, e: 'Trocar muda o pódio.' }, { q: 'Três frutas para uma salada', r: 1, e: 'A salada é a mesma.' }] },
-    { id: 'wk-j4', tipo: 'liga', t: 'Como resolver?', op: ['Total menos nenhum', 'Combinação direta'], itens: [
-      { q: 'Grupos com pelo menos uma mulher', r: 0, e: 'Tire os grupos só de homens.' }, { q: 'Grupos de 2 pessoas, sem condição', r: 1, e: 'Basta uma combinação.' }] },
-    { id: 'wk-j5', tipo: 'liga', t: 'Qual é o caso?', op: ['Letras repetidas', 'Mesa redonda', 'Itens iguais'], itens: [
-      { q: 'Anagramas de BANANA', r: 0, e: 'O A e o N se repetem.' }, { q: 'Dividir 5 balas iguais entre 2 crianças', r: 2, e: 'Só importa quantas cada uma recebe.' }, { q: 'Sentar 7 pessoas em círculo', r: 1, e: 'Girar não muda a posição.' }] }
-  ],
+  jogos: [{ id: 'wk-j1' }, { id: 'wk-j2' }, { id: 'wk-j3' }, { id: 'wk-j4' }, { id: 'wk-j5' }],
   fonte: {},
   lei: [],
   subs: [['pfc', 'Princípio da contagem'], ['per', 'Permutação'], ['arr', 'Arranjo'], ['com', 'Combinação'], ['esp', 'Casos especiais']],

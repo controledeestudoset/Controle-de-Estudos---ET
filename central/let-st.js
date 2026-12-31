@@ -37,18 +37,7 @@ centralAdd({
       av: ['Quem pede é o <b>substituído</b>, e não a fábrica.', 'Preço menor que o presumido <b>também</b> dá restituição.', 'ST em operação <b>interestadual</b> depende de <b>acordo específico</b> entre os Estados interessados.'] }
   ],
   bizus: ['Substituto recolhe; substituído não.', 'Para trás, adia. Para frente, antecipa.', 'Preço fixado pelo governo? É a base.', 'Imposto da cadeia menos o imposto próprio.', '90 dias sem resposta: credita. Perdeu? 15 dias: estorna.'],
-  jogos: [
-    { id: 'su-j1', tipo: 'liga', t: 'Quem é?', op: ['Substituto', 'Substituído'], itens: [
-      { q: 'Fábrica que recolhe pelas lojas', r: 0, e: 'Paga por operações alheias.' }, { q: 'Loja que vende o produto já tributado', r: 1, e: 'O imposto dela já foi recolhido.' }] },
-    { id: 'su-j2', tipo: 'liga', t: 'Qual é a modalidade?', op: ['Para trás', 'Concomitante', 'Para frente'], itens: [
-      { q: 'O laticínio paga pelo produtor de leite', r: 0, e: 'A venda do leite já ocorreu.' }, { q: 'A cervejaria paga pelos bares', r: 2, e: 'A venda no bar ainda vai ocorrer.' }, { q: 'A empresa paga o ICMS do frete do autônomo que contratou', r: 1, e: 'Ocorre ao mesmo tempo.' }] },
-    { id: 'su-j3', tipo: 'separa', t: 'Entra na soma da base da ST para frente?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Frete cobrado do comprador', r: 0, e: 'Art. 8º, II, “b”.' }, { q: 'Margem de lucro das vendas seguintes', r: 0, e: 'É a MVA.' }, { q: 'Salário do dono da loja', r: 1, e: 'Não é parcela prevista na lei.' }] },
-    { id: 'su-j4', tipo: 'separa', t: 'No cálculo do ICMS-ST, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Usa-se a alíquota interna do destino', r: 0, e: 'Art. 8º, § 5º.' }, { q: 'O ICMS próprio do substituto é somado de novo', r: 1, e: 'Ele é descontado.' }] },
-    { id: 'su-j5', tipo: 'liga', t: 'Qual prazo?', op: ['90 dias', '15 dias'], itens: [
-      { q: 'Sem decisão sobre o pedido, pode creditar', r: 0, e: 'Art. 10, § 1º.' }, { q: 'Estornar após decisão contrária irrecorrível', r: 1, e: 'Art. 10, § 2º.' }] }
-  ],
+  jogos: [{ id: 'su-j1' }, { id: 'su-j2' }, { id: 'su-j3' }, { id: 'su-j4' }, { id: 'su-j5' }],
   fonte: {
     c7: { r: 'CF, art. 150, § 7º', u: CF, t: 'A lei poderá atribuir a sujeito passivo de obrigação tributária a condição de <b>responsável</b> pelo pagamento de imposto ou contribuição, cujo fato gerador <b>deva ocorrer posteriormente</b>, assegurada a <b>imediata e preferencial restituição</b> da quantia paga, caso <b>não se realize</b> o fato gerador presumido.' },
     cb: { r: 'CF, art. 155, § 2º, XII, “b”', u: CF, t: 'cabe à <b>lei complementar</b>: […]<br>b) dispor sobre <b>substituição tributária</b>;' },

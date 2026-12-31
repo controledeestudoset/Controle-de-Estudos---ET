@@ -28,18 +28,7 @@ centralAdd({
       av: ['<b>Não bastam:</b> falta de bens, simples grupo econômico ou mudança da atividade.', 'A sociedade <b>não acaba</b>. O afastamento vale só para certas obrigações.', 'Não atinge <b>todos</b> os sócios: só o <b>beneficiado</b>.'] }
   ],
   bizus: ['Ações, empresária; cooperativa, simples.', 'Registro certo, pessoa nova.', 'Ostensivo aparece; participante participa.', 'ComanditáRIO: resultado limitado. ComanditaDO: danado, sem limite.', 'Sem abuso, sem desconsideração.'],
-  jogos: [
-    { id: 'so-j1', tipo: 'liga', t: 'Empresária ou simples?', op: ['Empresária', 'Simples'], itens: [
-      { q: 'Uma companhia', r: 0, e: 'Sociedade por ações é sempre empresária.' }, { q: 'Uma cooperativa', r: 1, e: 'É sempre simples.' }] },
-    { id: 'so-j2', tipo: 'separa', t: 'Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A inscrição faz nascer a pessoa jurídica', r: 0, e: 'Deve ser no registro próprio.' }, { q: 'A simples assinatura do contrato já basta', r: 1, e: 'Falta a inscrição.' }] },
-    { id: 'so-j3', tipo: 'liga', t: 'De qual sociedade se trata?', op: ['Em comum', 'Conta de participação'], itens: [
-      { q: 'Funciona sem ter registrado o contrato', r: 0, e: 'O ato não foi inscrito.' }, { q: 'Só um sócio aparece para o público', r: 1, e: 'É o sócio ostensivo.' }] },
-    { id: 'so-j4', tipo: 'liga', t: 'O sócio responde com limite?', op: ['Com limite', 'Sem limite'], itens: [
-      { q: 'Comanditário', r: 0, e: 'Responde só por sua quota.' }, { q: 'Comanditado', r: 1, e: 'Responde solidária e ilimitadamente.' }, { q: 'Sócio de sociedade em nome coletivo', r: 1, e: 'Todos respondem sem limite.' }] },
-    { id: 'so-j5', tipo: 'separa', t: 'Autoriza a desconsideração?', op: ['Autoriza', 'Não autoriza'], itens: [
-      { q: 'Sociedade paga sempre as contas pessoais do sócio', r: 0, e: 'Há confusão patrimonial.' }, { q: 'Existe um grupo econômico, sem abuso', r: 1, e: 'O grupo, sozinho, não basta.' }] }
-  ],
+  jogos: [{ id: 'so-j1' }, { id: 'so-j2' }, { id: 'so-j3' }, { id: 'so-j4' }, { id: 'so-j5' }],
   fonte: {
     a981: { r: 'Código Civil, arts. 981 e 982', u: CC, t: 'Artigo 981. Celebram contrato de sociedade as pessoas que reciprocamente se obrigam a <b>contribuir, com bens ou serviços</b>, para o exercício de <b>atividade econômica</b> e a <b>partilha</b>, entre si, dos resultados. […]<br>Artigo 982. Salvo as exceções expressas, considera-se <b>empresária</b> a sociedade que tem por objeto o exercício de atividade própria de empresário sujeito a registro […]; e, <b>simples</b>, as demais.<br>Parágrafo único. <b>Independentemente de seu objeto</b>, considera-se empresária a sociedade <b>por ações</b>; e, simples, a <b>cooperativa</b>.' },
     a985: { r: 'Código Civil, arts. 985 e 998 (trecho)', u: CC, t: 'Artigo 985. A sociedade adquire <b>personalidade jurídica com a inscrição</b>, no registro próprio e na forma da lei, dos seus atos constitutivos (arts. 45 e 1.150).<br>Artigo 998. Nos trinta dias subseqüentes à sua constituição, a sociedade deverá requerer a inscrição do contrato social no <b>Registro Civil das Pessoas Jurídicas</b> do local de sua sede.' },

@@ -32,18 +32,7 @@ centralAdd({
       av: ['Receita <b>patrimonial</b> aparece no <b>fato gerador</b>. A <b>orçamentária</b>, na arrecadação.', '<b>Operação de crédito</b> não aumenta o patrimônio: entra dinheiro e nasce dívida.', 'Não se registra só o valor <b>líquido</b> das transferências.'] }
   ],
   bizus: ['Entrou para devolver? É extra.', 'Capital: opera, ali, amor, trans, ou.', 'Um, principal; dois, multa e juros; três, dívida ativa.', 'Pre-lan-ar-re: previsão, lançamento, arrecadação, recolhimento.', 'Empréstimo enche o caixa, não a riqueza.'],
-  jogos: [
-    { id: 'rc-j1', tipo: 'liga', t: 'Orçamentária ou extraorçamentária?', op: ['Orçamentária', 'Extraorçamentária'], itens: [
-      { q: 'Imposto arrecadado', r: 0, e: 'O dinheiro é do Estado.' }, { q: 'Caução em dinheiro', r: 1, e: 'O valor poderá ser devolvido.' }] },
-    { id: 'rc-j2', tipo: 'liga', t: 'Corrente ou de capital?', op: ['Corrente', 'De capital'], itens: [
-      { q: 'Aluguel de um imóvel', r: 0, e: 'É receita patrimonial.' }, { q: 'Venda de um imóvel', r: 1, e: 'É alienação de bens.' }] },
-    { id: 'rc-j3', tipo: 'liga', t: 'O que o dígito informa?', op: ['Categoria', 'Origem', 'Tipo'], itens: [
-      { q: 'Primeiro dígito', r: 0, e: 'Separa corrente e capital.' }, { q: 'Segundo dígito', r: 1, e: 'Mostra a procedência.' }, { q: 'Oitavo dígito', r: 2, e: 'Diz se é principal, multa ou dívida ativa.' }] },
-    { id: 'rc-j4', tipo: 'liga', t: 'Qual etapa?', op: ['Arrecadação', 'Recolhimento'], itens: [
-      { q: 'O contribuinte paga no banco', r: 0, e: 'O agente recebe o dinheiro.' }, { q: 'O banco transfere ao Tesouro', r: 1, e: 'O valor chega à conta única.' }] },
-    { id: 'rc-j5', tipo: 'liga', t: 'Muda a situação líquida?', op: ['Aumenta', 'Não muda'], itens: [
-      { q: 'Aluguel recebido, sem registro anterior', r: 0, e: 'Entra dinheiro sem criar dívida.' }, { q: 'Empréstimo obtido', r: 1, e: 'Entra dinheiro e nasce uma dívida.' }] }
-  ],
+  jogos: [{ id: 'rc-j1' }, { id: 'rc-j2' }, { id: 'rc-j3' }, { id: 'rc-j4' }, { id: 'rc-j5' }],
   fonte: {
     v57: { r: 'Lei 4.320/1964, arts. 3º e 57', u: L, t: 'Artigo 3º A Lei de Orçamento compreenderá <b>tôdas as receitas</b>, inclusive as de operações de crédito autorizadas em lei.<br>Parágrafo único. Não se consideram para os fins deste artigo as operações de crédito por <b>antecipação da receita</b>, as emissões de <b>papel-moeda</b> e outras <b>entradas compensatórias</b>, no ativo e passivo financeiros.<br>Artigo 57. Ressalvado o disposto no parágrafo único do artigo 3º desta lei serão classificadas como receita orçamentária, sob as rubricas próprias, <b>tôdas as receitas arrecadadas</b>, inclusive as provenientes de operações de crédito, <b>ainda que não previstas no Orçamento</b>.' },
     v11: { r: 'Lei 4.320/1964, art. 11, §§ 1º a 3º', u: L, t: 'Artigo 11. […] § 1º São <b>Receitas Correntes</b> as receitas tributária, de contribuições, patrimonial, agropecuária, industrial, de serviços e outras e, ainda, as provenientes de recursos financeiros recebidos de outras pessoas de direito público ou privado, quando destinadas a atender despesas classificáveis em <b>Despesas Correntes</b>.<br>§ 2º São <b>Receitas de Capital</b> as provenientes da realização de recursos financeiros oriundos de <b>constituição de dívidas</b>; da <b>conversão, em espécie, de bens e direitos</b>; os recursos recebidos de outras pessoas de direito público ou privado, destinados a atender despesas classificáveis em <b>Despesas de Capital</b> e, ainda, o <b>superavit do Orçamento Corrente</b>.<br>§ 3º O superavit do Orçamento Corrente […] <b>não constituirá item de receita orçamentária</b>.' },

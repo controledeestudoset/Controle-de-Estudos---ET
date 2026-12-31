@@ -30,18 +30,7 @@ centralAdd({
       av: ['Para comparar o custo final entre órgãos, use o custeio <b>pleno</b>.', 'Obra é acumulação por <b>ordem</b>. Atendimento diário é <b>contínua</b>.', 'O método é escolhido na <b>estruturação</b>, e não no planejamento.'] }
   ],
   bizus: ['Custo é consumo, não pagamento.', 'Perda é susto: fica fora do custo.', 'Indireto pede direcionador; rateio é o último recurso.', 'Começou agora? Custeio direto.', 'Plane-estru-implan-gestão.'],
-  jogos: [
-    { id: 'cu-j1', tipo: 'liga', t: 'Quando o custo aparece?', op: ['É custo do mês', 'Ainda não é'], itens: [
-      { q: 'Material usado em maio e pago em junho: em maio…', r: 0, e: 'Vale o mês do consumo.' }, { q: 'Material comprado em maio e guardado: em maio…', r: 1, e: 'Está no estoque.' }] },
-    { id: 'cu-j2', tipo: 'liga', t: 'Qual é o termo?', op: ['Custo', 'Perda', 'Desembolso'], itens: [
-      { q: 'Vacina aplicada', r: 0, e: 'Foi consumida para prestar o serviço.' }, { q: 'Vacina destruída por incêndio', r: 1, e: 'É consumo anormal e imprevisível.' }, { q: 'Pagamento ao fornecedor', r: 2, e: 'É a saída do dinheiro.' }] },
-    { id: 'cu-j3', tipo: 'liga', t: 'Fixo ou variável?', op: ['Fixo', 'Variável'], itens: [
-      { q: 'Aluguel do posto de saúde', r: 0, e: 'Não depende do número de atendimentos.' }, { q: 'Vacina aplicada em cada pessoa', r: 1, e: 'Acompanha o número de pessoas.' }] },
-    { id: 'cu-j4', tipo: 'liga', t: 'Custos fixos entram?', op: ['Entram', 'Não entram'], itens: [
-      { q: 'Custeio variável', r: 1, e: 'Só os variáveis entram.' }, { q: 'Custeio por absorção', r: 0, e: 'Fixos e variáveis entram.' }] },
-    { id: 'cu-j5', tipo: 'liga', t: 'Qual forma de acumulação?', op: ['Por ordem', 'Contínua'], itens: [
-      { q: 'Construção de uma ponte', r: 0, e: 'Tem especificação própria e prazo.' }, { q: 'Atendimento diário em um posto', r: 1, e: 'É demanda permanente.' }] }
-  ],
+  jogos: [{ id: 'cu-j1' }, { id: 'cu-j2' }, { id: 'cu-j3' }, { id: 'cu-j4' }, { id: 'cu-j5' }],
   fonte: {
     v50: { r: 'LC 101/2000 (LRF), art. 50, § 3º', u: F, t: 'Artigo 50. […] § 3º A Administração Pública <b>manterá sistema de custos</b> que permita a <b>avaliação e o acompanhamento</b> da gestão <b>orçamentária, financeira e patrimonial</b>.' },
     v4: { r: 'LC 101/2000 (LRF), art. 4º, I, “e”', u: F, t: 'Artigo 4º A <b>lei de diretrizes orçamentárias</b> atenderá o disposto no § 2º do art. 165 da Constituição e:<br>I - disporá também sobre: […]<br>e) normas relativas ao <b>controle de custos</b> e à <b>avaliação dos resultados</b> dos programas financiados com recursos dos orçamentos;' },

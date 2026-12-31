@@ -30,18 +30,7 @@ centralAdd({
       av: ['<b>Soberania</b> está no art. 1º, como fundamento. <b>Independência nacional</b> está no art. 4º.', 'A integração <b>econômica, política, social e cultural</b> é com a América <b>Latina</b>, e não com o mundo todo.', '<b>Repúdio</b> é ao terrorismo e ao <b>racismo</b>.'] }
   ],
   bizus: ['Federação é o Estado; República é o governo.', 'SO-CI-DI-VA-PLU: os cinco fundamentos.', 'Independentes e harmônicos: um freia o outro.', 'Objetivo começa com verbo.', 'Soberania no 1º; independência no 4º.'],
-  jogos: [
-    { id: 'zj-j1', tipo: 'liga', t: 'O que é cada um?', op: ['Forma de Estado', 'Forma de governo', 'Sistema de governo'], itens: [
-      { q: 'República', r: 1, e: 'O oposto é a monarquia.' }, { q: 'Presidencialismo', r: 2, e: 'O oposto é o parlamentarismo.' }, { q: 'Federação', r: 0, e: 'O oposto é o Estado unitário.' }] },
-    { id: 'zj-j2', tipo: 'liga', t: 'É fundamento?', op: ['É', 'Não é'], itens: [
-      { q: 'Defesa da paz', r: 1, e: 'É princípio internacional.' }, { q: 'Cidadania', r: 0, e: 'Está no art. 1º.' }] },
-    { id: 'zj-j3', tipo: 'liga', t: 'Função típica ou atípica?', op: ['Típica', 'Atípica'], itens: [
-      { q: 'O tribunal faz concurso', r: 1, e: 'Ele está administrando.' }, { q: 'O tribunal julga um crime', r: 0, e: 'Julgar é a sua função principal.' }] },
-    { id: 'zj-j4', tipo: 'liga', t: 'Erradicar ou reduzir?', op: ['Erradicar', 'Reduzir'], itens: [
-      { q: 'Desigualdades regionais', r: 1, e: 'O texto fala em reduzir.' }, { q: 'Pobreza', r: 0, e: 'O texto fala em erradicar.' }] },
-    { id: 'zj-j5', tipo: 'liga', t: 'Em qual artigo está?', op: ['1º: fundamento', '4º: internacional'], itens: [
-      { q: 'Independência nacional', r: 1, e: 'É relação internacional.' }, { q: 'Soberania', r: 0, e: 'É fundamento.' }] }
-  ],
+  jogos: [{ id: 'zj-j1' }, { id: 'zj-j2' }, { id: 'zj-j3' }, { id: 'zj-j4' }, { id: 'zj-j5' }],
   fonte: {
     a1: { r: 'CF, art. 1º', u: C, t: 'Artigo 1º A República Federativa do Brasil, formada pela <b>união indissolúvel</b> dos Estados e Municípios e do Distrito Federal, constitui-se em Estado Democrático de Direito e tem como <b>fundamentos</b>: I - a <b>soberania</b>; II - a <b>cidadania</b>; III - a <b>dignidade da pessoa humana</b>; IV - os <b>valores sociais do trabalho e da livre iniciativa</b>; V - o <b>pluralismo político</b>. Parágrafo único. Todo o poder emana do povo, que o exerce por meio de <b>representantes eleitos ou diretamente</b>, nos termos desta Constituição.' },
     a2: { r: 'CF, art. 2º', u: C, t: 'Artigo 2º São Poderes da União, <b>independentes e harmônicos</b> entre si, o Legislativo, o Executivo e o Judiciário.' },
@@ -84,8 +73,8 @@ centralAdd({
       alt: ['a quebra da separação dos Poderes;', 'a superioridade do Legislativo;', 'a função atípica de julgar;', 'a forma federativa de Estado;', 'o sistema de freios e contrapesos.'], gab: 4, com: 'Um Poder <b>controla</b> o outro.', ex: ['Os dois atos são previstos na Constituição.', 'Os Poderes são independentes e harmônicos.', 'Ninguém julgou no caso.', 'Ela trata da divisão entre os entes.', ''] },
     { id: 'zj-fgv03', b: 'FGV', tipo: 'ME', s: 'int', d: 3, k: 'zj-c12', l: ['a4'], pg: 'cc-cc', q: 'Um país vizinho escolheu, por votação livre, um novo modelo de governo. O Brasil declarou que respeita a escolha daquele povo. O princípio mais ligado a essa postura é:',
       alt: ['a concessão de asilo político;', 'o pluralismo político;', 'a autodeterminação dos povos;', 'o repúdio ao terrorismo;', 'a defesa do desenvolvimento nacional.'], gab: 2, com: 'Cada povo escolhe o <b>seu próprio</b> governo.', ex: ['Ela trata de pessoa perseguida.', 'Ele é fundamento interno da República.', '', 'O caso não trata de terrorismo.', 'Isso é objetivo da República.'] },
-    { id: 'zj-fgv04', b: 'FGV', tipo: 'ME', s: 'obj', d: 3, k: 'zj-c10', l: ['a3'], pg: '-cccc', q: 'Um professor pediu aos alunos um exemplo de objetivo fundamental da República. A resposta correta é:',
-      alt: ['garantir o desenvolvimento nacional;', 'a dignidade da pessoa humana;', 'a defesa da paz;', 'o pluralismo político;', 'a cidadania.'], gab: 0, com: 'Os objetivos começam com <b>verbo</b>.', ex: ['', 'Ela é fundamento.', 'Ela é princípio internacional.', 'Ele é fundamento.', 'Ela é fundamento.'] },
+    { id: 'zj-fgv04', b: 'FGV', tipo: 'ME', s: 'obj', d: 3, k: 'zj-c10', l: ['a3'], pg: '-cccc', q: 'A justificativa de um projeto de lei cita um objetivo fundamental da República, previsto no art. 3º da Constituição. O texto citou:',
+      alt: ['garantir o desenvolvimento nacional;', 'a dignidade da pessoa humana;', 'a defesa da paz;', 'o pluralismo político;', 'a cooperação entre os povos.'], gab: 0, com: 'Os objetivos começam com <b>verbo</b>.', ex: ['', 'É fundamento (art. 1º).', 'É princípio das relações internacionais (art. 4º).', 'É fundamento (art. 1º).', 'É princípio das relações internacionais (art. 4º).'] },
     { id: 'zj-fgv05', b: 'FGV', tipo: 'ME', s: 'int', d: 3, k: 'zj-c14', l: ['a4'], pg: 'ccc-c', q: 'O Brasil assinou um acordo para aproximar a cultura e a economia de povos da região. Segundo a Constituição, a integração que o país deve buscar é a dos povos:',
       alt: ['de todo o mundo;', 'da América do Norte;', 'de língua portuguesa;', 'da América Latina;', 'só dos países que fazem fronteira com o Brasil.'], gab: 3, com: 'Está no <b>parágrafo único</b> do art. 4º.', ex: ['O texto cita uma região certa.', 'O texto cita outra região.', 'O texto não usa esse critério.', '', 'O texto é mais amplo.'] },
     { id: 'zj-fgv06', b: 'FGV', tipo: 'ME', s: 'fun', d: 3, k: 'zj-c5', l: ['a1'], pg: 'c-ccc', q: 'Uma empresa defende que a livre iniciativa autoriza ignorar os direitos dos seus empregados. A tese está errada porque a Constituição:',

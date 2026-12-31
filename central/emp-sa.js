@@ -32,18 +32,7 @@ centralAdd({
       av: ['O <b>voto não está</b> nos direitos essenciais.', 'Ter a maioria e <b>não usar</b> não faz o controlador.', 'O administrador não responde por ato <b>regular</b> de gestão. Responde por <b>culpa ou dolo</b>, ou por <b>violar</b> a lei ou o estatuto.'] }
   ],
   bizus: ['Pagou a ação, acabou o risco.', 'Ordinária vota; preferencial tem vantagem.', 'Debênture é dívida; bônus é bilhete para comprar ação.', 'Conselho pensa; diretor assina.', 'Voto não é direito essencial.'],
-  jogos: [
-    { id: 'sn-j1', tipo: 'separa', t: 'Sobre a companhia, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'É sempre sociedade empresária', r: 0, e: 'O objeto não importa.' }, { q: 'O acionista responde com todos os seus bens', r: 1, e: 'O limite é o preço de emissão das ações.' }] },
-    { id: 'sn-j2', tipo: 'liga', t: 'Qual espécie de ação?', op: ['Ordinária', 'Preferencial'], itens: [
-      { q: 'Cada uma dá, em regra, um voto', r: 0, e: 'O voto é a marca da ordinária.' }, { q: 'Pode ter prioridade no dividendo', r: 1, e: 'É uma vantagem da preferencial.' }] },
-    { id: 'sn-j3', tipo: 'liga', t: 'Qual título?', op: ['Debênture', 'Bônus de subscrição', 'Parte beneficiária'], itens: [
-      { q: 'Dá direito de crédito contra a companhia', r: 0, e: 'É como um empréstimo dividido em títulos.' }, { q: 'Dá direito de subscrever ações', r: 1, e: 'O titular ainda paga o preço.' }, { q: 'Dá participação nos lucros anuais', r: 2, e: 'O limite é de 10% dos lucros.' }] },
-    { id: 'sn-j4', tipo: 'liga', t: 'Qual órgão?', op: ['Conselho de administração', 'Diretoria'], itens: [
-      { q: 'Representa a companhia', r: 1, e: 'A representação é privativa dos diretores.' }, { q: 'Fixa a orientação geral dos negócios', r: 0, e: 'É tarefa do conselho.' }] },
-    { id: 'sn-j5', tipo: 'separa', t: 'É direito essencial do acionista?', op: ['É', 'Não é'], itens: [
-      { q: 'Participar dos lucros', r: 0, e: 'Nem o estatuto pode tirá-lo.' }, { q: 'Votar', r: 1, e: 'Há ações sem voto.' }] }
-  ],
+  jogos: [{ id: 'sn-j1' }, { id: 'sn-j2' }, { id: 'sn-j3' }, { id: 'sn-j4' }, { id: 'sn-j5' }],
   fonte: {
     s1: { r: 'Lei 6.404/1976, arts. 1º, 2º, § 1º, e 4º (caput)', u: SA, t: 'Artigo 1º A companhia ou sociedade anônima terá o capital dividido em ações, e a responsabilidade dos sócios ou acionistas será <b>limitada ao preço de emissão das ações subscritas ou adquiridas</b>.<br>Artigo 2º […] § 1º <b>Qualquer que seja o objeto</b>, a companhia é <b>mercantil</b> e se rege pelas leis e usos do comércio.<br>Artigo 4º Para os efeitos desta Lei, a companhia é <b>aberta ou fechada</b> conforme os valores mobiliários de sua emissão estejam ou não <b>admitidos à negociação no mercado</b> de valores mobiliários.' },
     s80: { r: 'Lei 6.404/1976, art. 80 (caput)', u: SA, t: 'Artigo 80. A constituição da companhia depende do cumprimento dos seguintes requisitos preliminares:<br>I - subscrição, pelo menos por <b>2 (duas) pessoas</b>, de <b>todas as ações</b> em que se divide o capital social fixado no estatuto;<br>II - realização, como entrada, de <b>10% (dez por cento), no mínimo</b>, do preço de emissão das ações <b>subscritas em dinheiro</b>;<br>III - <b>depósito</b>, no Banco do Brasil S/A., ou em outro estabelecimento bancário autorizado pela Comissão de Valores Mobiliários, da parte do capital realizado em dinheiro.' },

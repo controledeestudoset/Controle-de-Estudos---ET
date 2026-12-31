@@ -35,18 +35,7 @@ centralAdd({
       av: ['<b>Grupo econômico</b>, sozinho, <b>não basta</b>.', '<b>Mudar ou ampliar</b> a atividade também não basta.', 'Basta <b>uma</b> das duas formas: desvio <b>ou</b> confusão.'] }
   ],
   bizus: ['Absolutamente incapaz: só o menor de 16.', 'Dos pais, cartório; sem juiz.', 'Personalidade não se vende nem se renuncia.', 'Associação junta gente; fundação junta bens.', 'Sem abuso, o sócio fica de fora.'],
-  jogos: [
-    { id: 'xp-j1', tipo: 'liga', t: 'Qual é a incapacidade?', op: ['Absoluta', 'Relativa'], itens: [
-      { q: 'Criança de 10 anos', r: 0, e: 'Tem menos de 16 anos.' }, { q: 'Jovem de 17 anos', r: 1, e: 'Está entre 16 e 18 anos.' }, { q: 'Pródigo', r: 1, e: 'Só alguns atos são limitados.' }] },
-    { id: 'xp-j2', tipo: 'liga', t: 'Emancipa o menor?', op: ['Emancipa', 'Não emancipa'], itens: [
-      { q: 'Casamento', r: 0, e: 'Está na lista da lei.' }, { q: 'Formatura no ensino médio', r: 1, e: 'A lei exige curso superior.' }] },
-    { id: 'xp-j3', tipo: 'liga', t: 'O ato é permitido?', op: ['Permitido', 'Pode ser proibido'], itens: [
-      { q: 'Doar o corpo à ciência para depois da morte', r: 0, e: 'A doação deve ser gratuita.' }, { q: 'Usar a foto de alguém em anúncio, sem autorização', r: 1, e: 'O uso é comercial.' }] },
-    { id: 'xp-j4', tipo: 'liga', t: 'Público ou privado?', op: ['Direito público', 'Direito privado'], itens: [
-      { q: 'Autarquia', r: 0, e: 'É de direito público interno.' }, { q: 'Partido político', r: 1, e: 'É de direito privado.' }] },
-    { id: 'xp-j5', tipo: 'liga', t: 'Permite desconsiderar?', op: ['Permite', 'Não basta'], itens: [
-      { q: 'Empresa paga sempre as contas pessoais do sócio', r: 0, e: 'Há confusão patrimonial.' }, { q: 'Empresa faz parte de um grupo econômico', r: 1, e: 'Falta provar o abuso.' }] }
-  ],
+  jogos: [{ id: 'xp-j1' }, { id: 'xp-j2' }, { id: 'xp-j3' }, { id: 'xp-j4' }, { id: 'xp-j5' }],
   fonte: {
     p1: { r: 'Código Civil, arts. 2º, 3º e 4º', u: C, t: 'Artigo 2º A personalidade civil da pessoa começa do <b>nascimento com vida</b>; mas a lei põe a salvo, desde a concepção, os direitos do <b>nascituro</b>.<br>Artigo 3º São <b>absolutamente incapazes</b> de exercer pessoalmente os atos da vida civil os <b>menores de 16 (dezesseis) anos</b>.<br>Artigo 4º São incapazes, <b>relativamente</b> a certos atos ou à maneira de os exercer:<br>I - os maiores de dezesseis e menores de dezoito anos;<br>II - os ébrios habituais e os viciados em tóxico;<br>III - aqueles que, por causa transitória ou permanente, <b>não puderem exprimir sua vontade</b>;<br>IV - os pródigos.' },
     p5: { r: 'Código Civil, art. 5º, parágrafo único', u: C, t: 'Artigo 5º […] Parágrafo único. Cessará, para os menores, a incapacidade:<br>I - pela concessão dos pais, ou de um deles na falta do outro, mediante <b>instrumento público</b>, <b>independentemente de homologação judicial</b>, ou por sentença do juiz, ouvido o tutor, se o menor tiver <b>dezesseis anos completos</b>;<br>II - pelo <b>casamento</b>;<br>III - pelo exercício de emprego público <b>efetivo</b>;<br>IV - pela colação de grau em curso de ensino <b>superior</b>;<br>V - pelo estabelecimento civil ou comercial, ou pela existência de relação de emprego, desde que, em função deles, o menor com dezesseis anos completos tenha <b>economia própria</b>.' },

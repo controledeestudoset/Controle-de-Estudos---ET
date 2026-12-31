@@ -29,18 +29,7 @@ centralAdd({
       av: ['O <b>primário</b> não tem juros.', '<b>Acima da linha</b> olha receitas e despesas. <b>Abaixo da linha</b>, a variação da <b>dívida</b>.', '<b>Lei de Wagner</b>: quando o país enriquece, o gasto público tende a crescer <b>mais que a renda</b>.'] }
   ],
   bizus: ['Usa mais: benefício. Pode mais: capacidade.', 'Regressivo: pesa mais em quem ganha menos.', 'Ramsey: menos elástico, mais imposto.', 'Laffer: imposto demais arrecada menos.', 'Primário não tem juros; nominal tem tudo.'],
-  jogos: [
-    { id: 'yi-j1', tipo: 'liga', t: 'Benefício ou capacidade?', op: ['Benefício', 'Capacidade'], itens: [
-      { q: 'Pedágio para quem usa a estrada', r: 0, e: 'Paga quem usa.' }, { q: 'Imposto maior para renda maior', r: 1, e: 'Paga mais quem pode mais.' }] },
-    { id: 'yi-j2', tipo: 'liga', t: 'Qual é o tributo?', op: ['Progressivo', 'Proporcional', 'Regressivo'], itens: [
-      { q: 'O pobre paga 8% da renda, e o rico, 2%', r: 2, e: 'A parte cai com a renda.' }, { q: 'Os dois pagam 5% da renda', r: 1, e: 'A parte não muda.' }, { q: 'O pobre paga 5% da renda, e o rico, 20%', r: 0, e: 'A parte sobe com a renda.' }] },
-    { id: 'yi-j3', tipo: 'liga', t: 'Por Ramsey, qual imposto?', op: ['Maior', 'Menor'], itens: [
-      { q: 'Remédio de uso contínuo', r: 0, e: 'A demanda reage pouco ao preço.' }, { q: 'Passeio de barco', r: 1, e: 'A demanda reage muito ao preço.' }] },
-    { id: 'yi-j4', tipo: 'liga', t: 'A alíquota subiu. A arrecadação:', op: ['Sobe', 'Cai'], itens: [
-      { q: 'Depois do ponto máximo', r: 1, e: 'A base encolhe mais do que a alíquota sobe.' }, { q: 'Antes do ponto máximo', r: 0, e: 'Ainda há espaço.' }] },
-    { id: 'yi-j5', tipo: 'liga', t: 'Qual deficit?', op: ['Primário', 'Operacional', 'Nominal'], itens: [
-      { q: 'Inclui juros reais e correção', r: 2, e: 'É o mais completo.' }, { q: 'Não inclui juros', r: 0, e: 'Só receitas e despesas não financeiras.' }, { q: 'Inclui só os juros reais', r: 1, e: 'Deixa de fora a correção.' }] }
-  ],
+  jogos: [{ id: 'yi-j1' }, { id: 'yi-j2' }, { id: 'yi-j3' }, { id: 'yi-j4' }, { id: 'yi-j5' }],
   fonte: {},
   lei: [],
   subs: [['pri', 'Princípios teóricos da tributação'], ['tip', 'Progressivo, proporcional e regressivo'], ['efi', 'Eficiência e tributação ótima'], ['laf', 'Curva de Laffer e inflação'], ['def', 'Gasto e deficit público']],

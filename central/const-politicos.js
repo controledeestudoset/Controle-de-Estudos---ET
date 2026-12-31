@@ -39,18 +39,7 @@ centralAdd({
       av: ['O partido nasce na lei <b>civil</b>. O TSE vem <b>depois</b>.', 'Deputado ou vereador que sai do partido perde o mandato, salvo <b>anuência</b> do partido ou <b>justa causa</b>.', 'Coligação é proibida só na eleição <b>proporcional</b>.'] }
   ],
   bizus: ['Plebiscito é antes; referendo é depois.', '35, 30, 21 e 18.', 'Mesmo cargo: não renuncia. Outro cargo: renuncia 6 meses antes.', 'Cassar, nunca; suspender ou perder, só no art. 15.', 'Coligação só na majoritária.'],
-  jogos: [
-    { id: 'zm-j1', tipo: 'liga', t: 'O voto é...?', op: ['Obrigatório', 'Facultativo', 'Proibido'], itens: [
-      { q: 'Pessoa de 75 anos', r: 1, e: 'Passou dos 70.' }, { q: 'Estrangeiro', r: 2, e: 'Ele não pode se alistar.' }, { q: 'Pessoa alfabetizada de 30 anos', r: 0, e: 'É a regra geral.' }] },
-    { id: 'zm-j2', tipo: 'liga', t: 'Qual a idade mínima?', op: ['35', '30', '21'], itens: [
-      { q: 'Governador', r: 1, e: 'O vice também.' }, { q: 'Prefeito', r: 2, e: 'É a mesma do deputado.' }, { q: 'Senador', r: 0, e: 'É a mesma do presidente.' }] },
-    { id: 'zm-j3', tipo: 'liga', t: 'Precisa renunciar 6 meses antes?', op: ['Precisa', 'Não precisa'], itens: [
-      { q: 'Governador que quer ser senador', r: 0, e: 'É outro cargo.' }, { q: 'Prefeito que tenta a reeleição', r: 1, e: 'É o mesmo cargo.' }] },
-    { id: 'zm-j4', tipo: 'liga', t: 'Perda ou suspensão?', op: ['Perda', 'Suspensão'], itens: [
-      { q: 'Condenação criminal final', r: 1, e: 'Dura enquanto durarem os efeitos.' }, { q: 'Naturalização cancelada', r: 0, e: 'A pessoa deixa de ser brasileira.' }] },
-    { id: 'zm-j5', tipo: 'liga', t: 'Pode haver coligação?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Para vereador', r: 1, e: 'A eleição é proporcional.' }, { q: 'Para prefeito', r: 0, e: 'A eleição é majoritária.' }] }
-  ],
+  jogos: [{ id: 'zm-j1' }, { id: 'zm-j2' }, { id: 'zm-j3' }, { id: 'zm-j4' }, { id: 'zm-j5' }],
   fonte: {
     v14: { r: 'CF, art. 14, caput e §§ 1º e 2º', u: C, t: 'Artigo 14. A soberania popular será exercida pelo sufrágio universal e pelo <b>voto direto e secreto, com valor igual para todos</b>, e, nos termos da lei, mediante: I - <b>plebiscito</b>; II - <b>referendo</b>; III - <b>iniciativa popular</b>. § 1º O alistamento eleitoral e o voto são: I - <b>obrigatórios</b> para os maiores de dezoito anos; II - <b>facultativos</b> para: a) os analfabetos; b) os maiores de setenta anos; c) os maiores de dezesseis e menores de dezoito anos. § 2º Não podem alistar-se como eleitores os <b>estrangeiros</b> e, durante o período do serviço militar obrigatório, os <b>conscritos</b>.' },
     e14: { r: 'CF, art. 14, §§ 3º, VI, 4º e 8º', u: C, t: 'VI - a idade mínima de: a) <b>trinta e cinco</b> anos para Presidente e Vice-Presidente da República e Senador; b) <b>trinta</b> anos para Governador e Vice-Governador de Estado e do Distrito Federal; c) <b>vinte e um</b> anos para Deputado Federal, Deputado Estadual ou Distrital, Prefeito, Vice-Prefeito e juiz de paz; d) <b>dezoito</b> anos para Vereador. § 4º São inelegíveis os <b>inalistáveis e os analfabetos</b>. […] § 8º O militar alistável é elegível, atendidas as seguintes condições: I - se contar <b>menos de dez anos</b> de serviço, deverá afastar-se da atividade; II - se contar <b>mais de dez anos</b> de serviço, será agregado pela autoridade superior e, se eleito, passará automaticamente, no ato da diplomação, para a inatividade.' },

@@ -31,18 +31,7 @@ centralAdd({
       av: ['Os três de 1% do FPM saem em <b>julho, setembro e dezembro</b>.', 'Quem calcula as cotas é o <b>Tribunal de Contas da União</b>.', 'A União, em regra, <b>não pode reter</b>. Mas pode condicionar a entrega ao pagamento de <b>seus créditos</b> e ao gasto mínimo em <b>saúde</b>.'] }
   ],
   bizus: ['Gosto local, governo local.', 'Base parada fica com a cidade.', 'Vertical: níveis diferentes. Horizontal: mesmo nível.', 'IPVA metade; ICMS um quarto.', 'FPE 21,5; FPM 25,5; regiões 3: soma 50.'],
-  jogos: [
-    { id: 'yj-j1', tipo: 'liga', t: 'Local ou central?', op: ['Local', 'Central'], itens: [
-      { q: 'Defesa das fronteiras', r: 1, e: 'Todo o país usa.' }, { q: 'Iluminação da praça', r: 0, e: 'O efeito fica no lugar.' }, { q: 'Controle da inflação', r: 1, e: 'É a função estabilizadora.' }] },
-    { id: 'yj-j2', tipo: 'liga', t: 'Quem deve cobrar?', op: ['Governo local', 'Governo central'], itens: [
-      { q: 'Tributo sobre a renda', r: 1, e: 'A renda se muda com facilidade.' }, { q: 'Tributo sobre a casa', r: 0, e: 'A casa não sai do lugar.' }] },
-    { id: 'yj-j3', tipo: 'liga', t: 'Vertical ou horizontal?', op: ['Vertical', 'Horizontal'], itens: [
-      { q: 'Um município rico e um pobre', r: 1, e: 'Os dois são do mesmo nível.' }, { q: 'A União e os municípios', r: 0, e: 'São níveis diferentes.' }] },
-    { id: 'yj-j4', tipo: 'liga', t: 'Quanto vai para o Município?', op: ['25%', '50%', '100%'], itens: [
-      { q: 'IPVA', r: 1, e: 'Metade.' }, { q: 'ICMS', r: 0, e: 'Um quarto.' }, { q: 'ITR que o Município fiscaliza e cobra', r: 2, e: 'Fica com tudo.' }] },
-    { id: 'yj-j5', tipo: 'liga', t: 'Qual é a parte?', op: ['3%', '21,5%', '25,5%'], itens: [
-      { q: 'Fundo dos Municípios, no total', r: 2, e: '22,5% mais três vezes 1%.' }, { q: 'Fundo dos Estados', r: 1, e: 'É a parte do FPE.' }, { q: 'Fundos das três regiões', r: 0, e: 'Norte, Nordeste e Centro-Oeste.' }] }
-  ],
+  jogos: [{ id: 'yj-j1' }, { id: 'yj-j2' }, { id: 'yj-j3' }, { id: 'yj-j4' }, { id: 'yj-j5' }],
   fonte: {
     a157: { r: 'CF, art. 157, I e II', u: C, t: 'Artigo 157. Pertencem aos Estados e ao Distrito Federal: I - o produto da arrecadação do imposto da União sobre <b>renda</b> e proventos de qualquer natureza, <b>incidente na fonte</b>, sobre rendimentos pagos, a qualquer título, por eles, suas autarquias e pelas fundações que instituírem e mantiverem; II - <b>vinte por cento</b> do produto da arrecadação do imposto que a União instituir no exercício da competência que lhe é atribuída pelo artigo 154, I.' },
     a158: { r: 'CF, art. 158, I a IV', u: C, t: 'Artigo 158. Pertencem aos Municípios: I - o produto da arrecadação do imposto da União sobre renda e proventos de qualquer natureza, <b>incidente na fonte</b>, sobre rendimentos pagos, a qualquer título, por eles, suas autarquias e pelas fundações que instituírem e mantiverem; II - <b>cinqüenta por cento</b> do produto da arrecadação do imposto da União sobre a <b>propriedade territorial rural</b>, relativamente aos imóveis neles situados, cabendo a <b>totalidade</b> na hipótese da opção a que se refere o artigo 153, § 4º, III; III - <b>50%</b> (cinquenta por cento) do produto da arrecadação do imposto do Estado sobre a propriedade de <b>veículos automotores</b> licenciados em seus territórios […]; IV - <b>25%</b> (vinte e cinco por cento): a) do produto da arrecadação do imposto do Estado sobre operações relativas à <b>circulação de mercadorias</b> e sobre prestações de serviços de transporte interestadual e intermunicipal e de comunicação; b) do produto da arrecadação do imposto previsto no artigo 156-A distribuída aos Estados.' },

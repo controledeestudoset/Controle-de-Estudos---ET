@@ -31,17 +31,13 @@ centralAdd({
   ],
   bizus: ['Bem público: dois “nãos”. Não rival e não excludente.', 'Negativa sobra; positiva falta.', 'Seleção vem antes; moral vem depois.', 'Uma rede só sai mais barata: monopólio natural.', 'ADE: Alocativa, Distributiva, Estabilizadora.'],
   jogos: [
-    { id: 'fm-j1', tipo: 'liga', t: 'Que tipo de bem?', op: ['Público', 'De clube', 'Recurso comum'], itens: [
-      { q: 'Defesa nacional', r: 0, e: 'Nem rival, nem excludente.' }, { q: 'Peixes em mar aberto', r: 2, e: 'Rival, mas sem como barrar.' }, { q: 'TV por assinatura', r: 1, e: 'Dá para barrar, mas um não tira do outro.' }] },
-    { id: 'fm-j2', tipo: 'separa', t: 'Externalidade positiva ou negativa?', op: ['Positiva', 'Negativa'], itens: [
-      { q: 'Vacina que protege os vizinhos', r: 0, e: 'Beneficia terceiros.' }, { q: 'Fumaça da fábrica', r: 1, e: 'Prejudica terceiros.' }, { q: 'O mercado produz de menos', r: 0, e: 'Quem decide ignora o ganho dos outros.' }] },
-    { id: 'fm-j3', tipo: 'separa', t: 'Seleção adversa ou risco moral?', op: ['Seleção adversa', 'Risco moral'], itens: [
-      { q: 'Segurado passa a dirigir sem cuidado', r: 1, e: 'É ação depois do contrato.' }, { q: 'Só carros ruins ficam à venda', r: 0, e: 'É qualidade oculta antes do contrato.' }, { q: 'Só doentes procuram o plano', r: 0, e: 'É característica oculta antes do contrato.' }] },
-    { id: 'fm-j4', tipo: 'separa', t: 'É típico de monopólio natural?', op: ['Sim', 'Não'], itens: [
-      { q: 'Rede de água e esgoto', r: 0, e: 'Duplicar a rede sairia mais caro.' }, { q: 'Padarias do bairro', r: 1, e: 'Várias podem concorrer.' }, { q: 'Custo médio que cai com a escala', r: 0, e: 'É a marca desse caso.' }] },
-    { id: 'fm-j5', tipo: 'liga', t: 'Que função do governo?', op: ['Alocativa', 'Distributiva', 'Estabilizadora'], itens: [
-      { q: 'Iluminação das ruas', r: 0, e: 'Oferece bem público.' }, { q: 'Obras para reduzir o desemprego na crise', r: 2, e: 'Busca segurar a economia.' }, { q: 'Transferência de renda aos pobres', r: 1, e: 'Melhora a divisão da renda.' }] }
-  ],
+    { id: 'fm-j1' },
+    { id: 'fm-j2' },
+    { id: 'fm-j3' },
+    { id: 'fm-j4' },
+    { id: 'fm-j5', itens: [
+      { q: 'Um imposto de renda progressivo, criado para reduzir desigualdades, expressa a função estabilizadora do governo.', gab: 'E', x: ['estabilizadora', 'distributiva'], com: 'A <b>estabilizadora</b> cuida de emprego, preços e crescimento.' },
+      { q: 'O aumento do gasto público para conter o desemprego em uma recessão expressa a função alocativa do governo.', gab: 'E', x: ['alocativa', 'estabilizadora'], com: 'A <b>alocativa</b> oferece bens e corrige falhas de mercado.' }] }],
   lei: [],
   subs: [['bem', 'Tipos de bens'], ['ext', 'Externalidades'], ['inf', 'Informação assimétrica'], ['mon', 'Monopólio natural e outras'], ['fun', 'Funções do governo']],
   tec: [],

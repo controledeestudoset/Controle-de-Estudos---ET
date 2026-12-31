@@ -30,17 +30,13 @@ centralAdd({
   ],
   bizus: ['Em cima vai a quantidade; embaixo, o preço.', 'Tem substituto? Tem fuga.', 'Elástica: preço e receita brigam. Inelástica: andam juntos.', 'Cruzada: “+” substitui, “−” acompanha.', 'Quem não consegue fugir paga o imposto.'],
   jogos: [
-    { id: 'el-j1', tipo: 'separa', t: 'O preço subiu 10%. Como é a demanda?', op: ['Elástica', 'Inelástica', 'Unitária'], itens: [
-      { q: 'A quantidade caiu 20%', r: 0, e: '20 ÷ 10 = 2.' }, { q: 'A quantidade caiu 3%', r: 1, e: '3 ÷ 10 = 0,3.' }, { q: 'A quantidade caiu 10%', r: 2, e: '10 ÷ 10 = 1.' }] },
-    { id: 'el-j2', tipo: 'separa', t: 'Isso deixa a demanda mais ou menos elástica?', op: ['Mais elástica', 'Menos elástica'], itens: [
-      { q: 'Muitos substitutos', r: 0, e: 'É fácil trocar.' }, { q: 'Bem essencial', r: 1, e: 'A pessoa precisa comprar.' }, { q: 'Mais tempo para se adaptar', r: 0, e: 'Dá para achar alternativas.' }] },
-    { id: 'el-j3', tipo: 'separa', t: 'O que ocorre com a receita total?', op: ['Sobe', 'Cai'], itens: [
-      { q: 'Demanda elástica, preço sobe', r: 1, e: 'A quantidade cai mais do que o preço sobe.' }, { q: 'Demanda inelástica, preço sobe', r: 0, e: 'Poucos deixam de comprar.' }, { q: 'Demanda elástica, preço cai', r: 0, e: 'Vende-se bem mais.' }] },
-    { id: 'el-j4', tipo: 'liga', t: 'O que o sinal indica?', op: ['Substitutos', 'Complementares', 'Bem inferior'], itens: [
-      { q: 'Elasticidade cruzada positiva', r: 0, e: 'Um toma o lugar do outro.' }, { q: 'Elasticidade cruzada negativa', r: 1, e: 'São usados juntos.' }, { q: 'Elasticidade-renda negativa', r: 2, e: 'Renda sobe, demanda cai.' }] },
-    { id: 'el-j5', tipo: 'separa', t: 'Quem suporta a maior parte do tributo?', op: ['Consumidor', 'Produtor'], itens: [
-      { q: 'Demanda menos elástica que a oferta', r: 0, e: 'O consumidor tem menos saída.' }, { q: 'Oferta menos elástica que a demanda', r: 1, e: 'O produtor tem menos saída.' }, { q: 'Demanda perfeitamente elástica', r: 1, e: 'O consumidor foge de qualquer aumento.' }] }
-  ],
+    { id: 'el-j1' },
+    { id: 'el-j2', itens: [
+      { q: 'Na curva de demanda linear, a inclinação é constante e, por isso, a elasticidade-preço também é constante.', gab: 'E', x: ['por isso, a elasticidade-preço também é constante', 'ainda assim, a elasticidade-preço varia de ponto a ponto'], com: 'Em cima, ela é <b>elástica</b>; embaixo, <b>inelástica</b>.' },
+      { q: 'Espera-se que a demanda por uma marca específica de sabão seja menos elástica ao preço do que a demanda por produtos de limpeza em geral.', gab: 'E', x: ['menos', 'mais'], com: 'Quanto mais <b>restrito</b> o mercado, mais substitutos próximos.' }] },
+    { id: 'el-j3' },
+    { id: 'el-j4' },
+    { id: 'el-j5' }],
   lei: [],
   subs: [['epd', 'Elasticidade-preço'], ['fat', 'O que influencia'], ['rec', 'Receita total'], ['out', 'Renda, cruzada e oferta'], ['trib', 'Incidência do tributo']],
   tec: [],

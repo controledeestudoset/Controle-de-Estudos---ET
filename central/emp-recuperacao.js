@@ -34,17 +34,13 @@ centralAdd({
   ],
   bizus: ['Mais de 2 anos de atividade, 5 anos sem repetir.', 'Fiduciário e leasing assistem de fora.', 'O dono fica; o administrador judicial fiscaliza.', '60 dias para o plano: perdeu, faliu.', 'Extrajudicial não mexe com o Fisco.'],
   jogos: [
-    { id: 'rj-j1', tipo: 'separa', t: 'O devedor pode pedir recuperação judicial?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Atividade regular há 4 anos, sem impedimentos', r: 0, e: 'Passa dos 2 anos.' }, { q: 'Atividade iniciada há 1 ano', r: 1, e: 'São exigidos mais de 2 anos.' }, { q: 'Obteve outra recuperação há 3 anos', r: 1, e: 'É preciso esperar 5 anos.' }] },
-    { id: 'rj-j2', tipo: 'separa', t: 'O crédito se submete à recuperação judicial?', op: ['Submete', 'Não submete'], itens: [
-      { q: 'Dívida com fornecedor, anterior ao pedido e ainda não vencida', r: 0, e: 'Basta existir na data do pedido.' }, { q: 'Banco com propriedade fiduciária de máquinas', r: 1, e: 'Art. 49, § 3º.' }, { q: 'Contrato de leasing', r: 1, e: 'O arrendador mercantil fica de fora.' }] },
-    { id: 'rj-j3', tipo: 'liga', t: 'Qual é o prazo?', op: ['30 dias', '60 dias', '180 dias'], itens: [
-      { q: 'Apresentar o plano', r: 1, e: 'É improrrogável.' }, { q: 'Suspensão das execuções', r: 2, e: 'Prorrogável uma única vez.' }, { q: 'Credor apresentar objeção ao plano', r: 0, e: 'Art. 55.' }] },
-    { id: 'rj-j4', tipo: 'liga', t: 'O que conta na votação da classe?', op: ['Só o número de credores', 'Valor e número de credores'], itens: [
-      { q: 'Classe trabalhista', r: 0, e: 'Não olha o valor.' }, { q: 'Classe com garantia real', r: 1, e: 'Precisa dos dois.' }, { q: 'Classe de ME e EPP', r: 0, e: 'Não olha o valor.' }, { q: 'Classe dos quirografários', r: 1, e: 'Precisa dos dois.' }] },
-    { id: 'rj-j5', tipo: 'separa', t: 'Vale para a recuperação extrajudicial?', op: ['Vale', 'Não vale'], itens: [
-      { q: 'Incluir créditos tributários', r: 1, e: 'Eles são excluídos.' }, { q: 'Incluir trabalhistas com negociação coletiva', r: 0, e: 'Exige o sindicato.' }, { q: 'Levar o plano ao juiz para homologação', r: 0, e: 'Arts. 162 e 163.' }] }
-  ],
+    { id: 'rj-j1', itens: [
+      { q: 'Para pedir recuperação judicial, o devedor deve exercer regularmente as atividades há mais de dois anos e não ter obtido outra recuperação judicial há menos de dois anos.', gab: 'E', x: ['há menos de dois anos', 'há menos de cinco anos'], com: 'São números diferentes: <b>2</b> de atividade e <b>5</b> desde a última.' },
+      { q: 'Os requisitos do pedido de recuperação judicial são alternativos, e o pedido também pode ser feito pelo cônjuge sobrevivente ou pelos herdeiros do devedor.', gab: 'E', x: ['alternativos', 'cumulativos'], com: 'Falta <b>um</b> requisito e o pedido não passa.' }] },
+    { id: 'rj-j2' },
+    { id: 'rj-j3' },
+    { id: 'rj-j4' },
+    { id: 'rj-j5' }],
   fonte: {
     a47: { r: 'Lei 11.101/2005, art. 47', u: LF, t: 'A recuperação judicial tem por objetivo viabilizar a superação da situação de <b>crise econômico-financeira</b> do devedor, a fim de permitir a manutenção da <b>fonte produtora</b>, do <b>emprego</b> dos trabalhadores e dos <b>interesses dos credores</b>, promovendo, assim, a <b>preservação da empresa</b> […].' },
     a48: { r: 'Lei 11.101/2005, art. 48', u: LF, t: 'Poderá requerer recuperação judicial o devedor que, no momento do pedido, exerça <b>regularmente</b> suas atividades há <b>mais de 2 (dois) anos</b> e que atenda aos seguintes requisitos, cumulativamente:<br>I – não ser falido […];<br>II – não ter, há <b>menos de 5 (cinco) anos</b>, obtido concessão de recuperação judicial; […]<br>IV – não ter sido <b>condenado</b> ou não ter, como administrador ou sócio controlador, pessoa condenada por qualquer dos <b>crimes previstos nesta Lei</b>.' },

@@ -29,18 +29,7 @@ centralAdd({
       av: ['Multiplica-se a <b>AIQ</b> por 1,5, e não o quartil.', 'O discrepante aparece como um <b>ponto</b> separado.', 'Com discrepantes, a haste para no <b>último dado dentro do limite</b>, e não no limite.'] }
   ],
   bizus: ['A média vai para o lado da cauda.', 'Segundo de Pearson: tem o 3 e a mediana.', 'Lepto é afilada; plati é achatada.', 'Na caixa, o traço é a mediana.', 'Uma vez e meia a caixa, para cada lado.'],
-  jogos: [
-    { id: 'wj-j1', tipo: 'liga', t: 'Qual é a assimetria?', op: ['Positiva', 'Negativa', 'Simétrica'], itens: [
-      { q: 'Média 12, mediana 10, moda 8', r: 0, e: 'A média é a maior.' }, { q: 'Média 6, mediana 7, moda 9', r: 1, e: 'A média é a menor.' }, { q: 'Média, mediana e moda iguais a 5', r: 2, e: 'As três são iguais.' }] },
-    { id: 'wj-j2', tipo: 'liga', t: 'O coeficiente deu isto. Para onde vai a cauda?', op: ['Direita', 'Esquerda'], itens: [
-      { q: '+0,8', r: 0, e: 'O sinal é positivo.' }, { q: '−0,3', r: 1, e: 'O sinal é negativo.' }] },
-    { id: 'wj-j3', tipo: 'liga', t: 'Qual é a curva?', op: ['Leptocúrtica', 'Platicúrtica'], itens: [
-      { q: 'Mais achatada que a normal', r: 1, e: 'Pense em prato, que é chato.' }, { q: 'Mais afilada que a normal', r: 0, e: 'Tem o pico mais alto.' }] },
-    { id: 'wj-j4', tipo: 'liga', t: 'O que é, no box plot?', op: ['Q1', 'Mediana', 'AIQ'], itens: [
-      { q: 'O traço dentro da caixa', r: 1, e: 'Divide os dados ao meio.' }, { q: 'O começo da caixa', r: 0, e: 'É o primeiro quartil.' }, { q: 'O tamanho da caixa', r: 2, e: 'É Q3 menos Q1.' }] },
-    { id: 'wj-j5', tipo: 'liga', t: 'Os limites são 10 e 50. É discrepante?', op: ['É', 'Não é'], itens: [
-      { q: '55', r: 0, e: 'Passou do limite superior.' }, { q: '12', r: 1, e: 'Está entre os limites.' }] }
-  ],
+  jogos: [{ id: 'wj-j1' }, { id: 'wj-j2' }, { id: 'wj-j3' }, { id: 'wj-j4' }, { id: 'wj-j5' }],
   fonte: {},
   lei: [],
   subs: [['ass', 'Assimetria e cauda'], ['coe', 'Coeficientes de assimetria'], ['cur', 'Curtose'], ['box', 'Box plot'], ['dis', 'Valores discrepantes']],

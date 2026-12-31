@@ -33,18 +33,7 @@ centralAdd({
       av: ['<b>Compensação:</b> dívidas <b>líquidas, vencidas e de coisas fungíveis</b>.', '<b>Novação</b> exige a <b>intenção de novar</b> e, em regra, acaba com as garantias da dívida antiga.', '<b>Confusão</b> é virar a mesma pessoa. <b>Compensação</b> são duas pessoas que se devem.'] }
   ],
   bizus: ['Sem culpa, resolve; com culpa, indeniza.', 'Solidariedade não se presume.', 'Crédito, notifica; dívida, consente.', 'Paga-se na casa do devedor.', 'Dação troca a coisa; novação troca a dívida.'],
-  jogos: [
-    { id: 'xo-j1', tipo: 'liga', t: 'A coisa certa se perdeu antes da entrega', op: ['Resolve a obrigação', 'Paga e indeniza'], itens: [
-      { q: 'Um raio destruiu a coisa', r: 0, e: 'Não houve culpa do devedor.' }, { q: 'O devedor a quebrou por descuido', r: 1, e: 'Houve culpa.' }] },
-    { id: 'xo-j2', tipo: 'liga', t: 'Virou perdas e danos', op: ['Continua', 'Acaba'], itens: [
-      { q: 'A solidariedade entre os credores', r: 0, e: 'Ela subsiste para todos os efeitos.' }, { q: 'A indivisibilidade', r: 1, e: 'Dinheiro pode ser dividido.' }] },
-    { id: 'xo-j3', tipo: 'liga', t: 'O que se exige da outra parte?', op: ['Notificação', 'Consentimento expresso'], itens: [
-      { q: 'Cessão de crédito', r: 0, e: 'O devedor precisa saber a quem pagar.' }, { q: 'Assunção de dívida', r: 1, e: 'O credor avalia o novo devedor.' }] },
-    { id: 'xo-j4', tipo: 'liga', t: 'O pagamento valeu?', op: ['Valeu', 'Credor pode recusar'], itens: [
-      { q: 'Pagou de boa-fé a quem parecia ser o credor', r: 0, e: 'É o credor putativo.' }, { q: 'Ofereceu coisa diferente, de maior valor', r: 1, e: 'O credor recebe o que foi combinado.' }] },
-    { id: 'xo-j5', tipo: 'liga', t: 'Como a dívida acabou?', op: ['Compensação', 'Confusão', 'Remissão'], itens: [
-      { q: 'Os dois deviam um ao outro', r: 0, e: 'As dívidas se abatem.' }, { q: 'O devedor herdou o crédito', r: 1, e: 'Virou credor de si mesmo.' }, { q: 'O credor perdoou, e o devedor aceitou', r: 2, e: 'Foi perdão da dívida.' }] }
-  ],
+  jogos: [{ id: 'xo-j1' }, { id: 'xo-j2' }, { id: 'xo-j3' }, { id: 'xo-j4' }, { id: 'xo-j5' }],
   fonte: {
     o234: { r: 'Código Civil, arts. 234, 243, 244 e 246', u: C, t: 'Artigo 234. Se, no caso do artigo antecedente, a coisa se perder, <b>sem culpa</b> do devedor, <b>antes da tradição</b>, ou pendente a condição suspensiva, fica <b>resolvida a obrigação</b> para ambas as partes; se a perda resultar de <b>culpa</b> do devedor, responderá este pelo <b>equivalente e mais perdas e danos</b>.<br>Artigo 243. A coisa incerta será indicada, ao menos, pelo <b>gênero e pela quantidade</b>.<br>Artigo 244. Nas coisas determinadas pelo gênero e pela quantidade, a <b>escolha pertence ao devedor</b>, se o contrário não resultar do título da obrigação; mas não poderá dar a coisa pior, nem será obrigado a prestar a melhor.<br>Artigo 246. <b>Antes da escolha</b>, não poderá o devedor alegar perda ou deterioração da coisa, <b>ainda que por força maior ou caso fortuito</b>.' },
     o249: { r: 'Código Civil, arts. 249 e 252, caput', u: C, t: 'Artigo 249. Se o fato puder ser executado por <b>terceiro</b>, será livre ao credor mandá-lo executar à custa do devedor, havendo recusa ou mora deste, sem prejuízo da indenização cabível.<br>Parágrafo único. Em caso de <b>urgência</b>, pode o credor, <b>independentemente de autorização judicial</b>, executar ou mandar executar o fato, sendo depois ressarcido.<br>Artigo 252. Nas obrigações <b>alternativas</b>, a escolha cabe ao <b>devedor</b>, se outra coisa não se estipulou.' },
@@ -153,7 +142,7 @@ centralAdd({
     { id: 'xo-fgv15', b: 'FGV', tipo: 'ME', s: 'tra', d: 2, k: 'xo-c13', l: ['o299'], pg: 'x-xxx', q: 'Um terceiro quer assumir a dívida de Rui. O credor recebeu prazo de dez dias para responder e ficou calado. A assunção:',
       alt: ['foi aceita, pelo silêncio;', 'foi recusada;', 'foi aceita, se a dívida for pequena;', 'depende de nova pergunta, sempre;', 'extinguiu a dívida.'], gab: 1, com: 'A lei exige consentimento <b>expresso</b>.', ex: ['O silêncio não é aceitação.', '', 'O valor não importa.', 'O silêncio já tem efeito.', 'A dívida continua.'] },
     { id: 'xo-fgv16', b: 'FGV', tipo: 'ME', s: 'pag', d: 2, k: 'xo-c14', l: ['o322'], pg: '-ccxx', q: 'Um contrato indicou Natal e Recife como lugares de pagamento. Quem escolhe entre os dois é:',
-      alt: ['o credor;', 'o juiz;', 'o devedor;', 'o fiador;', 'o primeiro que chegar.'], gab: 0, com: 'Se não houver lugar indicado, vale o domicílio do <b>devedor</b>.', ex: ['', 'A lei não prevê isso.', 'Aqui a escolha não é dele.', 'A lei não prevê isso.', 'A lei não prevê isso.'] },
+      alt: ['o credor;', 'o juiz;', 'o devedor;', 'o fiador;', 'os dois, sempre em comum acordo.'], gab: 0, com: 'Se não houver lugar indicado, vale o domicílio do <b>devedor</b>.', ex: ['', 'A lei não prevê isso.', 'Aqui a escolha não é dele.', 'A lei não prevê isso.', 'A lei já dá a escolha a um deles.'] },
     { id: 'xo-fgv17', b: 'FGV', tipo: 'ME', s: 'pag', d: 2, k: 'xo-c15', l: ['o305'], pg: 'xx-xx', q: 'De boa-fé, Lauro pagou a quem todos pensavam ser o herdeiro do credor. Depois, provou-se que o herdeiro era outro. O pagamento:',
       alt: ['é nulo, e Lauro paga de novo;', 'vale pela metade;', 'é válido, e Lauro está livre;', 'só vale se o juiz confirmar;', 'só vale se o valor for baixo.'], gab: 2, com: 'O herdeiro verdadeiro cobra de <b>quem recebeu</b>.', ex: ['A boa-fé o protege.', 'A lei não prevê isso.', '', 'A lei não exige isso.', 'O valor não importa.'] },
     { id: 'xo-fgv18', b: 'FGV', tipo: 'ME', s: 'pag', d: 2, k: 'xo-c16', l: ['o305'], pg: 'xxxx-', q: 'Com pena do vizinho, Mário pagou a dívida dele em seu próprio nome. A dívida tinha hipoteca. Mário:',

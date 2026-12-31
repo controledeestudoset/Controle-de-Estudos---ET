@@ -31,18 +31,7 @@ centralAdd({
       av: ['<b>Giffen</b>: preço e consumo andam <b>juntos</b>, porque o efeito renda vence.', 'Todo Giffen é inferior, mas <b>nem todo inferior é Giffen</b>.', '<b>Curva de Engel</b> liga a <b>renda</b> à quantidade, e não o preço.'] }
   ],
   bizus: ['Renda desloca; preço de um bem gira.', 'Curvas de indiferença nunca se cruzam.', 'Total no máximo, marginal no zero.', 'No ótimo, cada real rende igual.', 'Giffen: preço e consumo andam juntos.'],
-  jogos: [
-    { id: 'ya-j1', tipo: 'liga', t: 'O que acontece com a reta do orçamento?', op: ['Desloca em paralelo', 'Gira', 'Não muda'], itens: [
-      { q: 'A renda caiu', r: 0, e: 'Os preços são os mesmos.' }, { q: 'Só um bem ficou mais caro', r: 1, e: 'Muda um dos lados.' }, { q: 'Renda e preços dobraram', r: 2, e: 'O poder de compra é o mesmo.' }] },
-    { id: 'ya-j2', tipo: 'liga', t: 'Qual é a forma da curva?', op: ['Reta', 'Forma de L'], itens: [
-      { q: 'Duas marcas iguais para a pessoa', r: 0, e: 'São substitutos perfeitos.' }, { q: 'Parafuso e porca', r: 1, e: 'Um só serve com o outro.' }] },
-    { id: 'ya-j3', tipo: 'liga', t: 'Total ou marginal?', op: ['Total', 'Marginal'], itens: [
-      { q: 'Satisfação com o último copo de água', r: 1, e: 'Olha só a última unidade.' }, { q: 'Satisfação com todos os copos', r: 0, e: 'Soma tudo.' }] },
-    { id: 'ya-j4', tipo: 'liga', t: 'O que fazer?', op: ['Comprar mais A', 'Manter'], itens: [
-      { q: 'A rende 5 por real, e B rende 2', r: 0, e: 'O dinheiro rende mais em A.' }, { q: 'A e B rendem 3 por real', r: 1, e: 'É a melhor escolha.' }] },
-    { id: 'ya-j5', tipo: 'liga', t: 'O preço caiu. O consumo:', op: ['Sobe', 'Cai'], itens: [
-      { q: 'Bem normal', r: 0, e: 'Os dois efeitos ajudam.' }, { q: 'Bem de Giffen', r: 1, e: 'O efeito renda vence.' }] }
-  ],
+  jogos: [{ id: 'ya-j1' }, { id: 'ya-j2' }, { id: 'ya-j3' }, { id: 'ya-j4' }, { id: 'ya-j5' }],
   fonte: {},
   lei: [],
   subs: [['orc', 'Restrição orçamentária'], ['pre', 'Preferências e curvas de indiferença'], ['uti', 'Utilidade'], ['esc', 'A melhor escolha'], ['efe', 'Efeitos substituição e renda']],

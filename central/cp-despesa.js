@@ -34,18 +34,7 @@ centralAdd({
       av: ['<b>Processado</b> quer dizer liquidado, e não pago.', '<b>Despesa de exercícios anteriores</b> é outra coisa: precisa de <b>novo empenho</b>, com dotação do ano atual.', 'Pagar restos a pagar <b>não</b> é nova despesa orçamentária.'] }
   ],
   bizus: ['Juro corre; principal é capital.', 'CGME: categoria, grupo, modalidade, elemento.', 'Empenha, confere, paga.', 'Troca de bem não empobrece.', 'Conferiu e não pagou: processado.'],
-  jogos: [
-    { id: 'dq-j1', tipo: 'liga', t: 'Corrente ou de capital?', op: ['Corrente', 'De capital'], itens: [
-      { q: 'Juros da dívida', r: 0, e: 'É o grupo 2.' }, { q: 'Amortização da dívida', r: 1, e: 'É o grupo 6.' }] },
-    { id: 'dq-j2', tipo: 'liga', t: 'O que cada parte informa?', op: ['Modalidade', 'Elemento'], itens: [
-      { q: 'Se o gasto é direto ou por transferência', r: 0, e: 'Ex.: 90, aplicação direta.' }, { q: 'O objeto do gasto', r: 1, e: 'Ex.: 30, material de consumo.' }] },
-    { id: 'dq-j3', tipo: 'liga', t: 'Qual tipo de empenho?', op: ['Estimativo', 'Global'], itens: [
-      { q: 'Conta de luz', r: 0, e: 'O valor não é conhecido antes.' }, { q: 'Aluguel do ano', r: 1, e: 'O valor é certo e parcelado.' }] },
-    { id: 'dq-j4', tipo: 'liga', t: 'A situação líquida muda?', op: ['Diminui', 'Não muda'], itens: [
-      { q: 'Serviço de limpeza prestado', r: 0, e: 'O gasto é consumido.' }, { q: 'Compra de um veículo', r: 1, e: 'Um bem entra no lugar do dinheiro.' }] },
-    { id: 'dq-j5', tipo: 'liga', t: 'Processado ou não processado?', op: ['Processado', 'Não processado'], itens: [
-      { q: 'O material foi entregue e conferido, mas não pago', r: 0, e: 'Já houve liquidação.' }, { q: 'O material ainda não foi entregue', r: 1, e: 'Só houve o empenho.' }] }
-  ],
+  jogos: [{ id: 'dq-j1' }, { id: 'dq-j2' }, { id: 'dq-j3' }, { id: 'dq-j4' }, { id: 'dq-j5' }],
   fonte: {
     w12: { r: 'Lei 4.320/1964, art. 12, §§ 1º, 4º e 5º (trechos)', u: L, t: 'Artigo 12. […] § 1º Classificam-se como Despesas de <b>Custeio</b> as dotações para manutenção de serviços anteriormente criados, inclusive as destinadas a atender a obras de <b>conservação e adaptação</b> de bens imóveis. […]<br>§ 4º Classificam-se como <b>investimentos</b> as dotações para o planejamento e a <b>execução de obras</b>, inclusive as destinadas à aquisição de imóveis considerados <b>necessários à realização destas últimas</b> […].<br>§ 5º Classificam-se como <b>Inversões Financeiras</b> as dotações destinadas a: I - aquisição de imóveis, ou de bens de capital <b>já em utilização</b> […].' },
     w58: { r: 'Lei 4.320/1964, arts. 58 e 60 (caput e § 1º)', u: L, t: 'Artigo 58. O empenho de despesa é o ato emanado de <b>autoridade competente</b> que cria para o Estado <b>obrigação de pagamento pendente ou não de implemento de condição</b>.<br>Artigo 60. É <b>vedada a realização de despesa sem prévio empenho</b>.<br>§ 1º Em casos especiais previstos na legislação específica será dispensada a emissão da <b>nota</b> de empenho.' },

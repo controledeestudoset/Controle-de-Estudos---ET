@@ -33,19 +33,15 @@ centralAdd({
   ],
   bizus: ['PREscrição mata a PREtensão; DEcadência mata o DireIto.', 'Contra menor de 16 não corre nada.', 'Suspendeu, continua. Interrompeu, zera, uma vez só.', 'Alimentos 2, aluguel 3, tutela 4, dívida líquida 5.', 'Decadência da lei: o juiz vê. Do contrato: a parte avisa.'],
   jogos: [
-    { id: 'pd-j1', tipo: 'separa', t: 'Prescrição ou decadência?', op: ['Prescrição', 'Decadência'], itens: [
-      { q: 'Extingue a pretensão', r: 0, e: 'CC, art. 189.' }, { q: 'Pode ser fixada em contrato', r: 1, e: 'É a decadência convencional.' }, { q: 'Admite renúncia depois de consumada', r: 0, e: 'CC, art. 191.' }, { q: 'Em regra, não se interrompe', r: 1, e: 'CC, art. 207.' }] },
-    { id: 'pd-j2', tipo: 'separa', t: 'A prescrição corre?', op: ['Corre', 'Não corre'], itens: [
-      { q: 'Entre cônjuges casados', r: 1, e: 'CC, art. 197, I.' }, { q: 'Contra pessoa de 17 anos', r: 0, e: 'Relativamente incapaz não está protegido.' }, { q: 'Contra pessoa de 12 anos', r: 1, e: 'Absolutamente incapaz.' }, { q: 'Contra servidor no exterior a serviço da União', r: 1, e: 'CC, art. 198, II.' }] },
-    { id: 'pd-j3', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'A interrupção da prescrição poderá ocorrer [várias] vezes.', c: 'uma', e: 'Só poderá ocorrer uma vez (art. 202).' },
-      { q: 'A interrupção contra o principal devedor [não prejudica] o fiador.', c: 'prejudica', e: 'CC, art. 204, § 3º.' },
-      { q: 'Interrompida a prescrição, o prazo [continua].', c: 'recomeça', e: 'Continuar é o efeito da suspensão.' }] },
-    { id: 'pd-j4', tipo: 'liga', t: 'Qual é o prazo?', op: ['2 anos', '3 anos', '5 anos'], itens: [
-      { q: 'Aluguéis', r: 1, e: 'Art. 206, § 3º, I.' }, { q: 'Prestações alimentares', r: 0, e: 'Art. 206, § 2º.' }, { q: 'Dívida líquida em contrato escrito', r: 2, e: 'Art. 206, § 5º, I.' }, { q: 'Reparação civil', r: 1, e: 'Art. 206, § 3º, V.' }] },
-    { id: 'pd-j5', tipo: 'separa', t: 'O juiz pode reconhecer de ofício?', op: ['Deve', 'Não pode'], itens: [
-      { q: 'Decadência prevista em lei', r: 0, e: 'CC, art. 210.' }, { q: 'Decadência prevista em contrato', r: 1, e: 'CC, art. 211.' }] }
-  ],
+    { id: 'pd-j1' },
+    { id: 'pd-j2', itens: [
+      { q: 'Não corre prescrição contra os relativamente incapazes nem contra os ausentes do país em serviço público.', gab: 'E', x: ['relativamente', 'absolutamente'], com: 'Contra quem tem de <b>16 a 18 anos</b> a prescrição corre.' },
+      { q: 'Com o divórcio, passa a correr a prescrição das pretensões que um cônjuge tinha contra o outro.', gab: 'C', com: 'O impedimento só dura na <b>constância da sociedade conjugal</b>.' }] },
+    { id: 'pd-j3' },
+    { id: 'pd-j4', itens: [
+      { q: 'Prescreve em cinco anos a pretensão de reparação civil por dano causado fora de contrato.', gab: 'E', x: ['cinco', 'três'], com: 'Cinco anos é o prazo da <b>dívida líquida</b> em instrumento público ou particular.' },
+      { q: 'A pretensão relativa a prestações alimentares vencidas prescreve em três anos, mesmo prazo da relativa a aluguéis.', gab: 'E', x: ['três anos, mesmo prazo da relativa a aluguéis', 'dois anos, e a relativa a aluguéis, em três'], com: 'Alimentos: <b>2</b>. Aluguéis: <b>3</b>.' }] },
+    { id: 'pd-j5' }],
   fonte: {
     a189: { r: 'Código Civil, art. 189', u: CC, t: 'Violado o direito, nasce para o titular a pretensão, a qual <b>se extingue, pela prescrição</b>, nos prazos a que aludem os arts. 205 e 206.' },
     a191: { r: 'Código Civil, arts. 191 a 193', u: CC, t: 'Art. 191. A renúncia da prescrição pode ser <b>expressa ou tácita</b>, e só valerá, sendo feita, sem prejuízo de terceiro, <b>depois que a prescrição se consumar</b> […].<br>Art. 192. Os prazos de prescrição <b>não podem ser alterados por acordo</b> das partes.<br>Art. 193. A prescrição pode ser alegada em <b>qualquer grau de jurisdição</b>, pela parte a quem aproveita.' },

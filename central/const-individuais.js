@@ -32,32 +32,15 @@ centralAdd({
   ],
   bizus: ['Tratado vira emenda com 2 Casas, 2 turnos e 3/5.', 'Reunião: avisa, mas não pede.', 'Juiz só entra de dia; socorro entra a qualquer hora.', 'Desapropriou, paga antes. Requisitou, paga depois, se estragou.', 'RAÇÃO não prescreve: RAcismo e AÇÃO de grupos armados.'],
   jogos: [
-    { id: 'di-j1', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'As normas definidoras de direitos e garantias fundamentais têm aplicação [mediata].', c: 'imediata', e: 'CF, art. 5º, § 1º.' },
-      { q: 'O tratado de direitos humanos aprovado em dois turnos por [dois] quintos dos membros de cada Casa equivale a emenda.', c: 'três', e: 'O quórum é o das emendas: três quintos.' },
-      { q: 'Os direitos expressos na Constituição [excluem] outros decorrentes dos princípios por ela adotados.', c: 'não excluem', e: 'A lista é aberta (§ 2º).' }] },
-    { id: 'di-j2', tipo: 'separa', t: 'A Constituição permite?', op: ['Permite', 'Não permite'], itens: [
-      { q: 'Publicar crítica sem se identificar', r: 1, e: 'É vedado o anonimato.' },
-      { q: 'Reunião pacífica em praça, apenas com aviso prévio', r: 0, e: 'Não depende de autorização.' },
-      { q: 'Criar associação sem autorização do Estado', r: 0, e: 'A criação independe de autorização.' },
-      { q: 'Associação de caráter paramilitar', r: 1, e: 'É a única vedação expressa quanto ao tipo.' },
-      { q: 'Obrigar alguém a permanecer associado', r: 1, e: 'Ninguém pode ser compelido a se associar ou a ficar.' }] },
-    { id: 'di-j3', tipo: 'separa', t: 'Quando se pode entrar na casa sem consentimento?', op: ['A qualquer hora', 'Só durante o dia'], itens: [
-      { q: 'Flagrante delito', r: 0, e: 'Não há limite de horário.' },
-      { q: 'Cumprir mandado de busca', r: 1, e: 'Determinação judicial: só durante o dia.' },
-      { q: 'Prestar socorro a morador', r: 0, e: 'Socorro não espera amanhecer.' },
-      { q: 'Desastre', r: 0, e: 'Também sem limite de horário.' }] },
-    { id: 'di-j4', tipo: 'separa', t: 'Desapropriação ou requisição?', op: ['Desapropriação', 'Requisição'], itens: [
-      { q: 'Uso de galpão particular durante enchente', r: 1, e: 'Há iminente perigo público.' },
-      { q: 'Indenização prévia, em regra', r: 0, e: 'Justa, prévia e em dinheiro.' },
-      { q: 'Indenização posterior, se houver dano', r: 1, e: 'Sem dano, não há indenização.' },
-      { q: 'Tomada de terreno para construir escola', r: 0, e: 'Utilidade pública, com perda da propriedade.' }] },
-    { id: 'di-j5', tipo: 'separa', t: 'Imprescritível ou insuscetível de graça?', op: ['Imprescritível', 'Insuscetível de graça ou anistia'], itens: [
-      { q: 'Racismo', r: 0, e: 'Inafiançável e imprescritível.' },
-      { q: 'Tortura', r: 1, e: 'A CF não a declara imprescritível.' },
-      { q: 'Ação de grupos armados contra o Estado Democrático', r: 0, e: 'Inafiançável e imprescritível.' },
-      { q: 'Tráfico ilícito de drogas', r: 1, e: 'Junto com tortura, terrorismo e hediondos.' }] }
-  ],
+    { id: 'di-j1', itens: [
+      { q: 'Os tratados internacionais aprovados em cada Casa do Congresso Nacional, em dois turnos, por três quintos dos votos, equivalem a emendas constitucionais, qualquer que seja a matéria.', gab: 'E', x: ['qualquer que seja a matéria', 'desde que versem sobre direitos humanos'], com: 'O rito não basta: o <b>tema</b> também é requisito (art. 5º, § 3º).' },
+      { q: 'Embora o art. 5º mencione os estrangeiros residentes no país, a proteção dos direitos fundamentais alcança também o estrangeiro em trânsito pelo território nacional.', gab: 'C', com: 'O STF estende a proteção a quem está <b>de passagem</b>.' }] },
+    { id: 'di-j2' },
+    { id: 'di-j3' },
+    { id: 'di-j4', itens: [
+      { q: 'No caso de iminente perigo público, a autoridade competente pode usar propriedade particular, assegurada ao proprietário indenização prévia e em dinheiro.', gab: 'E', x: ['prévia e em dinheiro', 'ulterior, se houver dano'], com: '“Prévia e em dinheiro” é a regra da <b>desapropriação</b>. Aqui é <b>requisição</b>.' },
+      { q: 'A pequena propriedade rural trabalhada pela família não pode ser penhorada para pagamento de qualquer dívida do proprietário.', gab: 'E', x: ['qualquer dívida do proprietário', 'débitos decorrentes de sua atividade produtiva'], com: 'A proteção é ligada à dívida da <b>própria atividade produtiva</b>.' }] },
+    { id: 'di-j5' }],
   fonte: {
     p1: { r: 'CF, art. 5º, §§ 1º e 2º', u: CF, t: '§ 1º As normas definidoras dos direitos e garantias fundamentais têm <b>aplicação imediata</b>.<br>§ 2º Os direitos e garantias expressos nesta Constituição <b>não excluem outros</b> decorrentes do regime e dos princípios por ela adotados, ou dos tratados internacionais em que a República Federativa do Brasil seja parte.' },
     p3: { r: 'CF, art. 5º, § 3º', u: CF, t: 'Os tratados e convenções internacionais sobre <b>direitos humanos</b> que forem aprovados, em <b>cada Casa</b> do Congresso Nacional, em <b>dois turnos</b>, por <b>três quintos</b> dos votos dos respectivos membros, serão equivalentes às emendas constitucionais.' },

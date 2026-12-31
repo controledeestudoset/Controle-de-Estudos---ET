@@ -34,18 +34,7 @@ centralAdd({
       av: ['Duplicata <b>sem aceite</b> pode ser executada, com protesto e prova da entrega.', 'Protesto em <b>30 dias</b> do vencimento, para poder cobrar dos <b>endossantes</b>.', 'Uma duplicata <b>não pode</b> corresponder a mais de uma fatura.'] }
   ],
   bizus: ['Tem o papel, vale o escrito, cada um por si.', 'Nota promete; as outras mandam.', 'Endosso no verso, aval na frente.', 'Mesma praça, 30; outra, 60; depois, 6 meses.', 'Sem venda ou serviço, sem duplicata.'],
-  jogos: [
-    { id: 'tc-j1', tipo: 'liga', t: 'Qual princípio?', op: ['Cartularidade', 'Literalidade', 'Autonomia'], itens: [
-      { q: 'É preciso ter o documento', r: 0, e: 'O título é a prova do direito.' }, { q: 'Vale o que está escrito', r: 1, e: 'O texto define o direito.' }, { q: 'Uma obrigação não depende da outra', r: 2, e: 'Cada assinatura vale por si.' }] },
-    { id: 'tc-j2', tipo: 'liga', t: 'Ordem ou promessa?', op: ['Ordem de pagamento', 'Promessa de pagamento'], itens: [
-      { q: 'Cheque', r: 0, e: 'Ordem dada ao banco.' }, { q: 'Nota promissória', r: 1, e: 'O emitente promete pagar.' }] },
-    { id: 'tc-j3', tipo: 'liga', t: 'Endosso ou aval?', op: ['Endosso', 'Aval'], itens: [
-      { q: 'Transfere o título', r: 0, e: 'O crédito muda de dono.' }, { q: 'Garante o pagamento', r: 1, e: 'É uma garantia pessoal.' }] },
-    { id: 'tc-j4', tipo: 'separa', t: 'Sobre o cheque, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'É sempre pagável à vista', r: 0, e: 'Qualquer menção contrária não vale.' }, { q: 'O banco deve dar o aceite', r: 1, e: 'O cheque não admite aceite.' }] },
-    { id: 'tc-j5', tipo: 'separa', t: 'O comprador pode recusar a duplicata?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'A mercadoria chegou com defeito comprovado', r: 0, e: 'É motivo previsto em lei.' }, { q: 'Ele apenas mudou de ideia', r: 1, e: 'Não é motivo legal.' }] }
-  ],
+  jogos: [{ id: 'tc-j1' }, { id: 'tc-j2' }, { id: 'tc-j3' }, { id: 'tc-j4' }, { id: 'tc-j5' }],
   fonte: {
     t887: { r: 'Código Civil, arts. 887, 888 e 903', u: CC, t: 'Artigo 887. O título de crédito, <b>documento necessário</b> ao exercício do direito <b>literal e autônomo</b> nele contido, somente produz efeito quando preencha os requisitos da lei.<br>Artigo 888. A <b>omissão de qualquer requisito legal</b>, que tire ao escrito a sua validade como título de crédito, <b>não implica a invalidade do negócio jurídico</b> que lhe deu origem.<br>Artigo 903. <b>Salvo disposição diversa em lei especial</b>, regem-se os títulos de crédito pelo disposto neste Código.' },
     t897: { r: 'Código Civil, arts. 897, par. único, 898, § 1º, e 899, § 2º', u: CC, t: 'Artigo 897. […] Parágrafo único. É <b>vedado o aval parcial</b>.<br>Artigo 898. […] § 1º Para a validade do aval, dado no <b>anverso</b> do título, é suficiente a <b>simples assinatura</b> do avalista. […]<br>Artigo 899. […] § 2º <b>Subsiste a responsabilidade do avalista</b>, ainda que <b>nula</b> a obrigação daquele a quem se equipara, a menos que a nulidade decorra de <b>vício de forma</b>.' },

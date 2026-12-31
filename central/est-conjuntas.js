@@ -28,18 +28,7 @@ centralAdd({
       av: ['<b>Independentes</b>: nos dois casos, basta <b>somar</b> as variâncias.', 'Trocar metros por centímetros <b>não muda</b> a correlação.', 'Na diferença, V(Y) continua <b>somando</b>.'] }
   ],
   bizus: ['Marginal está na margem: é o total.', 'Condicional: célula dividida pelo total.', 'Independentes: a célula é o produto dos totais.', 'Média do produto menos produto das médias.', 'Correlação nunca passa de 1.'],
-  jogos: [
-    { id: 'ws-j1', tipo: 'liga', t: 'Conjunta ou marginal?', op: ['Conjunta', 'Marginal'], itens: [
-      { q: 'P(X = 1 e Y = 0)', r: 0, e: 'Fala das duas variáveis.' }, { q: 'P(X = 1)', r: 1, e: 'Fala de uma só: é o total.' }] },
-    { id: 'ws-j2', tipo: 'liga', t: 'A conjunta é 0,2. Quanto vale a condicional?', op: ['0,4', '0,8'], itens: [
-      { q: 'A marginal do que se sabe é 0,5', r: 0, e: '0,2 ÷ 0,5.' }, { q: 'A marginal do que se sabe é 0,25', r: 1, e: '0,2 ÷ 0,25.' }] },
-    { id: 'ws-j3', tipo: 'liga', t: 'As marginais são 0,5 e 0,4. É independente?', op: ['Pode ser', 'Não é'], itens: [
-      { q: 'A célula vale 0,2', r: 0, e: 'É o produto. Falta testar as outras células.' }, { q: 'A célula vale 0,3', r: 1, e: 'O produto seria 0,2.' }] },
-    { id: 'ws-j4', tipo: 'liga', t: 'Qual é o sinal esperado da covariância?', op: ['Positivo', 'Negativo'], itens: [
-      { q: 'Horas de estudo e nota', r: 0, e: 'Tendem a subir juntas.' }, { q: 'Preço e quantidade procurada', r: 1, e: 'Uma sobe, e a outra tende a cair.' }] },
-    { id: 'ws-j5', tipo: 'liga', t: 'O que indica a correlação?', op: ['Reta que sobe', 'Reta que desce', 'Sem relação linear'], itens: [
-      { q: '1', r: 0, e: 'Todos os pontos na reta crescente.' }, { q: '−1', r: 1, e: 'Todos os pontos na reta decrescente.' }, { q: '0', r: 2, e: 'Ainda pode haver outra relação.' }] }
-  ],
+  jogos: [{ id: 'ws-j1' }, { id: 'ws-j2' }, { id: 'ws-j3' }, { id: 'ws-j4' }, { id: 'ws-j5' }],
   fonte: {},
   lei: [],
   subs: [['tab', 'Tabela conjunta e marginais'], ['con', 'Condicional'], ['ind', 'Independência'], ['cov', 'Covariância'], ['cor', 'Correlação e variância da soma']],

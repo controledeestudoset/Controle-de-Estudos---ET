@@ -31,18 +31,15 @@ centralAdd({
   ],
   bizus: ['Interquartílica: só o miolo, sem os extremos.', 'Amostra perde um: divide por n − 1.', 'Média dos quadrados menos quadrado da média.', 'Somar não espalha; multiplicar espalha.', 'Comparou grupos diferentes? Desvio sobre média.'],
   jogos: [
-    { id: 'ds-j1', tipo: 'separa', t: 'Qual amplitude?', op: ['Total', 'Interquartílica'], itens: [
-      { q: 'Maior valor menos o menor', r: 0, e: 'Usa os dois extremos.' }, { q: 'Q3 menos Q1', r: 1, e: 'Usa os quartis.' }, { q: 'Quase não sofre com extremos', r: 1, e: 'Olha só os 50% centrais.' }] },
-    { id: 'ds-j2', tipo: 'liga', t: 'Dados 3, 3, 7, 7. Quanto vale?', op: ['5', '4', '2'], itens: [
-      { q: 'Média', r: 0, e: '20 ÷ 4.' }, { q: 'Variância populacional', r: 1, e: '16 ÷ 4.' }, { q: 'Desvio padrão populacional', r: 2, e: '√4.' }] },
-    { id: 'ds-j3', tipo: 'liga', t: 'Qual a variância populacional?', op: ['4', '9', '1'], itens: [
-      { q: 'Média dos quadrados 29, média 5', r: 0, e: '29 − 25.' }, { q: 'Média dos quadrados 25, média 4', r: 1, e: '25 − 16.' }, { q: 'Média dos quadrados 10, média 3', r: 2, e: '10 − 9.' }] },
-    { id: 'ds-j4', tipo: 'liga', t: 'Todos os valores são multiplicados por 3. O que acontece?', op: ['× 3', '× 9', 'Não muda'], itens: [
-      { q: 'Desvio padrão', r: 0, e: 'Acompanha o fator.' }, { q: 'Variância', r: 1, e: 'Fator ao quadrado.' }, { q: 'Coeficiente de variação', r: 2, e: 'Média e desvio crescem juntos.' }] },
-    { id: 'ds-j5', tipo: 'liga', t: 'Qual o coeficiente de variação?', op: ['10%', '20%', '50%'], itens: [
-      { q: 'Média 200, desvio 20', r: 0, e: '20 ÷ 200.' }, { q: 'Média 50, desvio 10', r: 1, e: '10 ÷ 50.' }, { q: 'Média 8, desvio 4', r: 2, e: '4 ÷ 8.' }] }
-  ],
+    { id: 'ds-j1', itens: [
+      { q: 'A inclusão de um valor muito maior que os demais tende a afetar mais a amplitude interquartílica do que a amplitude total.', gab: 'E', x: ['afetar mais', 'afetar menos'], com: 'A interquartílica olha só os <b>50% centrais</b>.' },
+      { q: 'Os valores 4, 9, 15 e 22 foram multiplicados por 3. A amplitude total passou de 18 para 21.', gab: 'E', x: ['21', '54'], com: 'Multiplicar todos por 3 <b>multiplica</b> a amplitude por 3.' }] },
+    { id: 'ds-j2' },
+    { id: 'ds-j3' },
+    { id: 'ds-j4' },
+    { id: 'ds-j5' }],
   lei: [],
+  blk: [['ds-c1'], ['ds-c2', 'ds-c3', 'ds-c8'], ['ds-c4'], ['ds-c5', 'ds-c6'], ['ds-c7']],
   subs: [['amp', 'Amplitudes'], ['var', 'Variância e desvio padrão'], ['prop', 'Somar e multiplicar os dados'], ['cv', 'Coeficiente de variação']],
   tec: [],
   cards: [

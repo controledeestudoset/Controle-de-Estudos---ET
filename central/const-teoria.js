@@ -37,18 +37,7 @@ centralAdd({
       av: ['Lei antiga incompatível é <b>revogada</b>, e não declarada inconstitucional.', '<b>Repristinação:</b> lei já revogada <b>não volta sozinha</b>. Só com previsão <b>expressa</b>.', 'Na interpretação <b>conforme</b>, quem tem vários sentidos é a <b>lei</b>, e não a Constituição.'] }
   ],
   bizus: ['Lassalle, poder real; Schmitt, decisão; Kelsen, norma.', 'A de 1988: promulgada, escrita, dogmática, rígida, analítica e formal.', 'Contida: a lei reduz. Limitada: a lei completa.', 'Originário cria sem limite; derivado reforma com limite.', 'Recepção olha o conteúdo, e não a forma.'],
-  jogos: [
-    { id: 'zi-j1', tipo: 'liga', t: 'De quem é a ideia?', op: ['Lassalle', 'Schmitt', 'Kelsen'], itens: [
-      { q: 'Decisão política fundamental', r: 1, e: 'É o sentido político.' }, { q: 'Norma superior às outras', r: 2, e: 'É o sentido jurídico.' }, { q: 'Fatores reais de poder', r: 0, e: 'É o sentido sociológico.' }] },
-    { id: 'zi-j2', tipo: 'liga', t: 'A Constituição de 1988 é assim?', op: ['É', 'Não é'], itens: [
-      { q: 'Outorgada', r: 1, e: 'Ela foi promulgada.' }, { q: 'Rígida', r: 0, e: 'A emenda é mais difícil que a lei.' }] },
-    { id: 'zi-j3', tipo: 'liga', t: 'Contida ou limitada?', op: ['Contida', 'Limitada'], itens: [
-      { q: 'Precisa de lei para funcionar por completo', r: 1, e: 'A lei completa.' }, { q: 'Vale já, mas a lei pode reduzir', r: 0, e: 'A lei restringe.' }] },
-    { id: 'zi-j4', tipo: 'liga', t: 'Originário ou derivado?', op: ['Originário', 'Derivado'], itens: [
-      { q: 'Aprovar uma emenda', r: 1, e: 'É o reformador.' }, { q: 'Fazer uma nova Constituição', r: 0, e: 'Inaugura a ordem jurídica.' }] },
-    { id: 'zi-j5', tipo: 'liga', t: 'O que ocorre com a norma antiga?', op: ['Continua', 'É revogada'], itens: [
-      { q: 'Lei com conteúdo contrário', r: 1, e: 'Não foi recepcionada.' }, { q: 'Lei com conteúdo compatível', r: 0, e: 'Foi recepcionada.' }] }
-  ],
+  jogos: [{ id: 'zi-j1' }, { id: 'zi-j2' }, { id: 'zi-j3' }, { id: 'zi-j4' }, { id: 'zi-j5' }],
   fonte: {
     p1: { r: 'CF, art. 5º, § 1º', u: C, t: '§ 1º As normas definidoras dos direitos e garantias fundamentais têm <b>aplicação imediata</b>.' },
     p60: { r: 'CF, art. 60, §§ 1º, 2º e 4º', u: C, t: '§ 1º A Constituição não poderá ser emendada na vigência de <b>intervenção federal, de estado de defesa ou de estado de sítio</b>. § 2º A proposta será discutida e votada em <b>cada Casa</b> do Congresso Nacional, em <b>dois turnos</b>, considerando-se aprovada se obtiver, em ambos, <b>três quintos</b> dos votos dos respectivos membros. […] § 4º Não será objeto de deliberação a proposta de emenda <b>tendente a abolir</b>: I - a forma federativa de Estado; II - o voto direto, secreto, universal e periódico; III - a separação dos Poderes; IV - os direitos e garantias individuais.' }

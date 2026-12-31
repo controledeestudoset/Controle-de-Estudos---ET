@@ -31,18 +31,7 @@ centralAdd({
       av: ['O R² <b>perde o sinal</b>. Para saber o sentido, olhe o <b>b</b>.', 'Relação entre variáveis não prova que uma <b>causa</b> a outra.', 'Correlação de −0,9 é <b>forte</b>, embora negativa.'] }
   ],
   bizus: ['ANOVA: pelo menos uma média difere.', 'F: grupos em cima, erro embaixo.', 'Resíduo: observado menos previsto.', 'Inclinação: covariância sobre variância de x.', 'R² é a correlação ao quadrado.'],
-  jogos: [
-    { id: 'wz-j1', tipo: 'liga', t: 'H₀ ou H₁ da ANOVA?', op: ['H₀', 'H₁'], itens: [
-      { q: 'Todas as médias são iguais', r: 0, e: 'A igualdade fica na nula.' }, { q: 'Pelo menos uma média é diferente', r: 1, e: 'Basta uma.' }] },
-    { id: 'wz-j2', tipo: 'liga', t: 'São 4 grupos e 24 elementos. Quantos graus?', op: ['3', '20', '23'], itens: [
-      { q: 'Grupos', r: 0, e: '4 − 1.' }, { q: 'Erro', r: 1, e: '24 − 4.' }, { q: 'Total', r: 2, e: '24 − 1.' }] },
-    { id: 'wz-j3', tipo: 'liga', t: 'Na reta y = 5 + 4x, quanto vale?', op: ['4', '5', '13'], itens: [
-      { q: 'O previsto para x = 0', r: 1, e: 'É o termo a.' }, { q: 'O previsto para x = 2', r: 2, e: '5 + 8.' }, { q: 'O aumento de y por unidade de x', r: 0, e: 'É o termo b.' }] },
-    { id: 'wz-j4', tipo: 'liga', t: 'Qual é o sinal do b?', op: ['Positivo', 'Negativo'], itens: [
-      { q: 'Covariância de 5', r: 0, e: 'O sinal é o mesmo.' }, { q: 'Correlação de −0,7', r: 1, e: 'O sinal é o mesmo.' }] },
-    { id: 'wz-j5', tipo: 'liga', t: 'Quanto vale o R²?', op: ['0,25', '0,49'], itens: [
-      { q: 'Correlação de 0,5', r: 0, e: '0,5 × 0,5.' }, { q: 'Correlação de −0,7', r: 1, e: 'O quadrado tira o sinal.' }] }
-  ],
+  jogos: [{ id: 'wz-j1' }, { id: 'wz-j2' }, { id: 'wz-j3' }, { id: 'wz-j4' }, { id: 'wz-j5' }],
   fonte: {},
   lei: [],
   subs: [['anv', 'ANOVA: comparar grupos'], ['tab', 'Tabela da ANOVA'], ['ret', 'Reta de regressão'], ['mmq', 'Mínimos quadrados'], ['aju', 'Qualidade do ajuste']],

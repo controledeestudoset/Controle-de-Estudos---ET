@@ -40,18 +40,7 @@ centralAdd({
       av: ['<b>Cerrado</b> e <b>Caatinga</b> não estão na lista do patrimônio nacional.', '<b>Empresa</b> também responde por dano ambiental.', '<b>Mineração</b> em terra indígena exige autorização do <b>Congresso</b>, ouvida a comunidade.'] }
   ],
   bizus: ['Estado empresário é exceção.', 'Urbano 250 m², rural 50 hectares, os dois em 5 anos.', 'Saúde: todos. Previdência: quem paga. Assistência: quem precisa.', 'Município: infantil. Estado: médio.', 'Terra indígena: posse deles, propriedade da União.'],
-  jogos: [
-    { id: 'zw-j1', tipo: 'liga', t: 'O planejamento do Estado é?', op: ['Obrigatório', 'Indicativo'], itens: [
-      { q: 'Para uma padaria', r: 1, e: 'O setor privado é livre.' }, { q: 'Para um ministério', r: 0, e: 'O setor público deve seguir.' }] },
-    { id: 'zw-j2', tipo: 'liga', t: 'Cabe usucapião especial?', op: ['Cabe', 'Não cabe'], itens: [
-      { q: 'Casa de 200 m², 5 anos, sem outro imóvel', r: 0, e: 'Está dentro dos 250 m².' }, { q: 'Terreno da prefeitura', r: 1, e: 'Imóvel público não se adquire assim.' }] },
-    { id: 'zw-j3', tipo: 'liga', t: 'Qual área da seguridade?', op: ['Saúde', 'Previdência', 'Assistência'], itens: [
-      { q: 'Aposentadoria', r: 1, e: 'Depende de contribuição.' }, { q: 'Vacina no posto', r: 0, e: 'É para todos.' }, { q: 'Salário mínimo ao idoso sem renda', r: 2, e: 'É para quem precisa.' }] },
-    { id: 'zw-j4', tipo: 'liga', t: 'Quem cuida primeiro?', op: ['Município', 'Estado'], itens: [
-      { q: 'Ensino médio', r: 1, e: 'É foco do estado, com o fundamental.' }, { q: 'Creche', r: 0, e: 'É educação infantil.' }] },
-    { id: 'zw-j5', tipo: 'liga', t: 'Na terra indígena, de quem é?', op: ['Da União', 'Dos indígenas'], itens: [
-      { q: 'A propriedade', r: 0, e: 'É bem da União.' }, { q: 'O uso dos rios e do solo', r: 1, e: 'O usufruto é exclusivo.' }] }
-  ],
+  jogos: [{ id: 'zw-j1' }, { id: 'zw-j2' }, { id: 'zw-j3' }, { id: 'zw-j4' }, { id: 'zw-j5' }],
   fonte: {
     o170: { r: 'CF, art. 170, caput e parágrafo único', u: C, t: 'Artigo 170. A ordem econômica, fundada na <b>valorização do trabalho humano</b> e na <b>livre iniciativa</b>, tem por fim assegurar a todos existência digna, conforme os ditames da justiça social […]. Parágrafo único. É assegurado a todos o livre exercício de qualquer atividade econômica, <b>independentemente de autorização</b> de órgãos públicos, <b>salvo nos casos previstos em lei</b>.' },
     o173: { r: 'CF, arts. 173, caput e § 2º, 174, caput, e 175, caput', u: C, t: 'Artigo 173. Ressalvados os casos previstos nesta Constituição, a exploração direta de atividade econômica pelo Estado só será permitida quando necessária aos imperativos da <b>segurança nacional</b> ou a <b>relevante interesse coletivo</b>, conforme definidos em lei. […] § 2º As empresas públicas e as sociedades de economia mista não poderão gozar de <b>privilégios fiscais</b> não extensivos às do setor privado. Artigo 174. […] planejamento, sendo este <b>determinante</b> para o setor público e <b>indicativo</b> para o setor privado. Artigo 175. Incumbe ao Poder Público, na forma da lei, diretamente ou sob regime de concessão ou permissão, <b>sempre através de licitação</b>, a prestação de serviços públicos.' },

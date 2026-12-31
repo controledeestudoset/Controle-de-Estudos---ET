@@ -34,17 +34,13 @@ centralAdd({
   ],
   bizus: ['Tinha, entrou, saiu, sobrou.', 'Recebida à esquerda, concedida à direita.', 'Inscreveu, entra; pagou, sai.', 'Resultado: o que sobrou menos o que havia.', 'Resultado é do BF; superavit é do BP.'],
   jogos: [
-    { id: 'bf-j1', tipo: 'separa', t: 'O Balanço Financeiro mostra?', op: ['Mostra', 'Não mostra'], itens: [
-      { q: 'Saldo de caixa do ano anterior', r: 0, e: 'Está do lado dos ingressos.' }, { q: 'Valor dos prédios públicos', r: 1, e: 'Está no Balanço Patrimonial.' }] },
-    { id: 'bf-j2', tipo: 'separa', t: 'É ingresso ou dispêndio?', op: ['Ingresso', 'Dispêndio'], itens: [
-      { q: 'Transferência financeira recebida', r: 0, e: 'O dinheiro entrou no órgão.' }, { q: 'Saldo para o exercício seguinte', r: 1, e: 'Fica nesse lado para fechar o total.' }, { q: 'Depósito em garantia recebido', r: 0, e: 'É recebimento extraorçamentário.' }] },
-    { id: 'bf-j3', tipo: 'liga', t: 'Para onde vai?', op: ['Ingresso extra', 'Dispêndio extra'], itens: [
-      { q: 'Restos a pagar inscritos no ano', r: 0, e: 'Compensam a despesa não paga.' }, { q: 'Restos a pagar de anos anteriores, pagos agora', r: 1, e: 'O dinheiro saiu.' }] },
-    { id: 'bf-j4', tipo: 'separa', t: 'O caixa era 30 e terminou em 45. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O resultado financeiro foi 15', r: 0, e: '45 − 30 = 15.' }, { q: 'O resultado financeiro foi 75', r: 1, e: 'Os saldos são subtraídos, e não somados.' }] },
-    { id: 'bf-j5', tipo: 'liga', t: 'Em qual balanço se apura?', op: ['Financeiro', 'Patrimonial', 'Orçamentário'], itens: [
-      { q: 'Superavit financeiro', r: 1, e: 'Ativo menos passivo financeiros.' }, { q: 'Resultado financeiro', r: 0, e: 'Variação do caixa no ano.' }, { q: 'Receita arrecadada menos despesa empenhada', r: 2, e: 'É o resultado orçamentário.' }] }
-  ],
+    { id: 'bf-j1', itens: [
+      { q: 'No balanço financeiro, o saldo em espécie vindo do exercício anterior aparece entre os dispêndios.', gab: 'E', x: ['dispêndios', 'ingressos'], com: 'O saldo que <b>passa</b> para o ano seguinte é que fica nos dispêndios.' },
+      { q: 'No balanço financeiro, a igualdade entre os totais de ingressos e de dispêndios indica resultado financeiro nulo no exercício.', gab: 'E', x: ['indica', 'não indica'], com: 'Os totais são iguais porque incluem os <b>saldos</b> inicial e final.' }] },
+    { id: 'bf-j2' },
+    { id: 'bf-j3' },
+    { id: 'bf-j4' },
+    { id: 'bf-j5' }],
   fonte: {
     l103: { r: 'Lei 4.320/1964, art. 103, caput', u: L43, t: 'O Balanço Financeiro demonstrará a <b>receita e a despesa orçamentárias</b> bem como os recebimentos e os pagamentos de natureza <b>extra-orçamentária</b>, conjugados com os <b>saldos em espécie</b> provenientes do exercício <b>anterior</b>, e os que se transferem para o exercício <b>seguinte</b>.' },
     l103p: { r: 'Lei 4.320/1964, art. 103, parágrafo único', u: L43, t: 'Os <b>Restos a Pagar</b> do exercício serão computados na <b>receita extra-orçamentária</b> para <b>compensar</b> sua inclusão na despesa orçamentária.' },

@@ -37,17 +37,15 @@ centralAdd({
   ],
   bizus: ['Orçamentário: o plano contra a realidade.', 'Inicial nasce na LOA e não muda.', 'Economia orçamentária: podia gastar e não empenhou.', 'Resultado: ARRECADOU menos EMPENHOU.', 'Sobra do ano passado paga conta, mas não vira receita.'],
   jogos: [
-    { id: 'bo-j1', tipo: 'separa', t: 'Pertence ao quadro principal ou ao de restos a pagar?', op: ['Principal', 'Restos a pagar'], itens: [
-      { q: 'Receitas previstas e realizadas', r: 0, e: 'É a comparação do ano.' }, { q: 'Despesas empenhadas em anos anteriores', r: 1, e: 'Têm quadros próprios.' }, { q: 'Dotação atualizada', r: 0, e: 'É coluna da despesa do exercício.' }] },
-    { id: 'bo-j2', tipo: 'separa', t: 'Muda durante o ano?', op: ['Não muda', 'Pode mudar'], itens: [
-      { q: 'Previsão inicial', r: 0, e: 'É a da LOA.' }, { q: 'Previsão atualizada', r: 1, e: 'Recebe a reestimativa.' }, { q: 'Receitas realizadas', r: 1, e: 'Crescem com a arrecadação.' }] },
-    { id: 'bo-j3', tipo: 'liga', t: 'O que é cada diferença?', op: ['Economia orçamentária', 'RP não processados', 'RP processados'], itens: [
-      { q: 'Dotação atualizada − empenhada', r: 0, e: 'Limite que não foi usado.' }, { q: 'Liquidada − paga', r: 2, e: 'A entrega já foi conferida.' }, { q: 'Empenhada − liquidada', r: 1, e: 'Falta conferir a entrega.' }] },
-    { id: 'bo-j4', tipo: 'separa', t: 'Superavit ou deficit orçamentário?', op: ['Superavit', 'Deficit'], itens: [
-      { q: 'Arrecadou 100 e empenhou 90', r: 0, e: 'Sobra de 10.' }, { q: 'Arrecadou 100, empenhou 110 e pagou 80', r: 1, e: 'Vale o empenho: 100 − 110.' }, { q: 'Aparece junto às receitas', r: 1, e: 'Para os dois lados fecharem.' }] },
-    { id: 'bo-j5', tipo: 'separa', t: 'De qual balanço sai?', op: ['Orçamentário', 'Patrimonial'], itens: [
-      { q: 'Superavit financeiro', r: 1, e: 'Ativo financeiro menos passivo financeiro.' }, { q: 'Superavit orçamentário', r: 0, e: 'Arrecadado menos empenhado.' }] }
-  ],
+    { id: 'bo-j1', itens: [
+      { q: 'Segundo a Lei nº 4.320/1964, pertencem ao exercício financeiro as receitas nele arrecadadas e as despesas nele pagas.', gab: 'E', x: ['pagas', 'legalmente empenhadas'], com: 'Receita pela <b>arrecadação</b>, despesa pelo <b>empenho</b>.' },
+      { q: 'No balanço orçamentário, a execução dos restos a pagar não processados aparece no quadro principal, somada às despesas do exercício.', gab: 'E', x: ['no quadro principal, somada às despesas do exercício', 'em quadro próprio, separada das despesas do exercício'], com: 'São despesas de <b>anos anteriores</b>.' }] },
+    { id: 'bo-j2', itens: [
+      { q: 'Reestimada a receita durante o exercício, altera-se a coluna da previsão inicial do balanço orçamentário.', gab: 'E', x: ['inicial', 'atualizada'], com: 'A <b>inicial</b> é a da LOA e não muda.' },
+      { q: 'No balanço orçamentário, são receitas realizadas as lançadas no exercício.', gab: 'E', x: ['lançadas', 'arrecadadas'], com: 'O lançamento é uma etapa <b>anterior</b> à arrecadação.' }] },
+    { id: 'bo-j3' },
+    { id: 'bo-j4' },
+    { id: 'bo-j5' }],
   fonte: {
     a102: { r: 'Lei 4.320/1964, art. 102', u: L4, t: 'O Balanço Orçamentário demonstrará as receitas e despesas <b>previstas em confronto com as realizadas</b>.' },
     a35: { r: 'Lei 4.320/1964, art. 35', u: L4, t: 'Pertencem ao exercício financeiro:<br>I - as receitas nêle <b>arrecadadas</b>;<br>II - as despesas nêle legalmente <b>empenhadas</b>.' },

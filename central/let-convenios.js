@@ -33,18 +33,7 @@ centralAdd({
       av: ['O quórum de 2/3 vale só para essa <b>regularização</b>. A regra geral continua a <b>unanimidade</b>.', 'São os <b>dois</b> quóruns juntos, e não um ou outro.', 'Quem <b>recebeu</b> a mercadoria também perde: o crédito fica ineficaz.'] }
   ],
   bizus: ['Benefício de ICMS: só com acordo.', 'Mudou o nome, reduziu o ônus? Precisa de convênio.', 'Dar: todos. Tirar: quatro quintos.', 'Quem cala, ratifica.', 'LC 160: dois terços do país e um terço de cada região.'],
-  jogos: [
-    { id: 'cz-j1', tipo: 'separa', t: 'Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Benefício de ICMS depende de deliberação dos Estados e do DF', r: 0, e: 'É regra da Constituição.' }, { q: 'O convênio dispensa a lei específica prevista na Constituição', r: 1, e: 'As duas exigências convivem.' }] },
-    { id: 'cz-j2', tipo: 'separa', t: 'Precisa de convênio?', op: ['Precisa', 'Não precisa'], itens: [
-      { q: 'Crédito presumido de ICMS', r: 0, e: 'Está na lista da LC 24.' }, { q: 'Redução da base de cálculo do ICMS', r: 0, e: 'Está na lista da LC 24.' }, { q: 'Aumento da alíquota interna', r: 1, e: 'Não é benefício fiscal.' }] },
-    { id: 'cz-j3', tipo: 'liga', t: 'Qual quórum?', op: ['Unanimidade', '4/5 dos presentes', 'Maioria das unidades'], itens: [
-      { q: 'Revogar benefício', r: 1, e: 'É mais fácil do que conceder.' }, { q: 'Conceder benefício', r: 0, e: 'Dos Estados representados.' }, { q: 'Realizar a reunião', r: 2, e: 'É o mínimo de presença.' }] },
-    { id: 'cz-j4', tipo: 'liga', t: 'Qual prazo?', op: ['10 dias', '15 dias', '30º dia'], itens: [
-      { q: 'Ratificar o convênio', r: 1, e: 'Contados da publicação no DOU.' }, { q: 'Entrar em vigor', r: 2, e: 'Após publicada a ratificação.' }, { q: 'Publicar o que foi decidido na reunião', r: 0, e: 'Contados do fim da reunião.' }] },
-    { id: 'cz-j5', tipo: 'separa', t: 'É da LC 24 ou da LC 160?', op: ['LC 24/1975', 'LC 160/2017'], itens: [
-      { q: 'Unanimidade para conceder', r: 0, e: 'É a regra geral.' }, { q: '2/3 das unidades e 1/3 de cada região', r: 1, e: 'É o quórum da regularização.' }, { q: 'Perdão de benefícios irregulares antigos', r: 1, e: 'Por meio de convênio.' }] }
-  ],
+  jogos: [{ id: 'cz-j1' }, { id: 'cz-j2' }, { id: 'cz-j3' }, { id: 'cz-j4' }, { id: 'cz-j5' }],
   fonte: {
     g: { r: 'CF, art. 155, § 2º, XII, “g”', u: CF, t: 'cabe à <b>lei complementar</b>: […]<br>g) regular a forma como, mediante <b>deliberação dos Estados e do Distrito Federal</b>, isenções, incentivos e benefícios fiscais serão <b>concedidos e revogados</b>.' },
     p6: { r: 'CF, art. 150, § 6º', u: CF, t: 'Qualquer subsídio ou isenção, redução de base de cálculo, concessão de crédito presumido, anistia ou remissão, relativos a impostos, taxas ou contribuições, só poderá ser concedido mediante <b>lei específica</b>, federal, estadual ou municipal, que regule exclusivamente as matérias acima enumeradas ou o correspondente tributo ou contribuição, <b>sem prejuízo do disposto no art. 155, § 2.º, XII, g</b>.' },
