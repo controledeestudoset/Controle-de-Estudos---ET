@@ -30,17 +30,13 @@ centralAdd({
   ],
   bizus: ['Interna recomenda; a administração decide.', 'Interna melhora; independente opina.', 'Fraude tem intenção. Aviso: escrito e reservado.', 'Observância olha o controle; substantivo olha o dado.', 'Parcial no tamanho, imparcial na atitude.'],
   jogos: [
-    { id: 'an-j1', tipo: 'separa', t: 'É papel da auditoria interna?', op: ['Sim', 'Não'], itens: [
-      { q: 'Recomendar melhorias nos controles', r: 0, e: 'É a finalidade dela.' }, { q: 'Executar as mudanças no lugar da administração', r: 1, e: 'Ela recomenda; a administração executa.' }] },
-    { id: 'an-j2', tipo: 'liga', t: 'Interna ou independente?', op: ['Interna', 'Independente'], itens: [
-      { q: 'Trabalho contínuo na própria empresa', r: 0, e: 'A interna é permanente.' }, { q: 'Opinião para o público sobre as demonstrações', r: 1, e: 'É a função da independente.' }] },
-    { id: 'an-j3', tipo: 'separa', t: 'Achou indício de fraude. Como avisar?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Por escrito e de forma reservada', r: 0, e: 'É a regra da NBC TI 01.' }, { q: 'Só por conversa, para não deixar registro', r: 1, e: 'O aviso é sempre por escrito.' }] },
-    { id: 'an-j4', tipo: 'liga', t: 'Observância ou substantivo?', op: ['Observância', 'Substantivo'], itens: [
-      { q: 'Ver se as compras têm a aprovação exigida', r: 0, e: 'Testa o controle.' }, { q: 'Recalcular o saldo de uma conta', r: 1, e: 'Testa a exatidão do dado.' }] },
-    { id: 'an-j5', tipo: 'separa', t: 'Sobre o relatório, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Pode haver relatório parcial em caso urgente', r: 0, e: 'Quando não dá para esperar o fim.' }, { q: 'Deve ser divulgado ao público em geral', r: 1, e: 'Vai para quem pediu. É confidencial.' }] }
-  ],
+    { id: 'an-j1', itens: [
+      { q: 'Ao identificar falha de controle, a auditoria interna deve corrigi-la diretamente, para agregar valor à organização.', gab: 'E', x: ['corrigi-la diretamente', 'recomendar a correção à administração'], com: 'Quem decide e executa é a <b>gestão</b>.' },
+      { q: 'O exame da auditoria interna limita-se aos registros contábeis.', gab: 'E', x: ['limita-se aos registros contábeis', 'alcança processos, controles internos e gestão de riscos'], com: 'Ela vai <b>além</b> da contabilidade.' }] },
+    { id: 'an-j2' },
+    { id: 'an-j3' },
+    { id: 'an-j4' },
+    { id: 'an-j5' }],
   fonte: {},
   lei: [],
   subs: [['fin', 'Finalidade'], ['dif', 'Interna e independente'], ['fra', 'Fraude e erro'], ['exe', 'Planejamento e testes'], ['rel', 'Relatório']],

@@ -35,18 +35,7 @@ centralAdd({
       av: ['A depreciação é somada porque reduziu o lucro <b>sem tirar dinheiro</b>. Ela não gera caixa.', '<b>Ganho</b> na venda de máquina é tirado: o valor recebido já está no investimento.', 'Ativo subiu, <b>diminui</b>; passivo subiu, <b>soma</b>.'] }
   ],
   bizus: ['Só mudou de bolso? Não entra na DFC.', 'Emprestei: investimento. Peguei emprestado: financiamento.', '2027: pagou, financia; recebeu, investe.', 'O método só muda o operacional.', 'Ativo subiu, caixa cai; passivo subiu, caixa sobe.'],
-  jogos: [
-    { id: 'jg-j1', tipo: 'liga', t: 'Entra na DFC?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Dinheiro do caixa para um equivalente de caixa', r: 1, e: 'Só mudou de lugar.' }, { q: 'Pagamento de salário', r: 0, e: 'O dinheiro saiu.' }] },
-    { id: 'jg-j2', tipo: 'liga', t: 'Qual atividade?', op: ['Operacional', 'Investimento', 'Financiamento'], itens: [
-      { q: 'Comprar uma máquina à vista', r: 1, e: 'É bem de longo prazo.' }, { q: 'Receber de clientes', r: 0, e: 'É o dia a dia.' }, { q: 'Emitir ações', r: 2, e: 'O dinheiro vem dos sócios.' }] },
-    { id: 'jg-j3', tipo: 'liga', t: 'Empresa comum, exercício de 2027', op: ['Investimento', 'Financiamento'], itens: [
-      { q: 'Juros pagos', r: 1, e: 'É o custo do dinheiro dos outros.' }, { q: 'Dividendos recebidos', r: 0, e: 'É o retorno do que foi investido.' }] },
-    { id: 'jg-j4', tipo: 'liga', t: 'Direto ou indireto?', op: ['Direto', 'Indireto'], itens: [
-      { q: 'Começa pelo lucro', r: 1, e: 'Depois faz os ajustes.' }, { q: 'Mostra o recebido de clientes', r: 0, e: 'Lista cada entrada.' }] },
-    { id: 'jg-j5', tipo: 'liga', t: 'No método indireto, soma ou subtrai?', op: ['Soma', 'Subtrai'], itens: [
-      { q: 'Estoques aumentaram', r: 1, e: 'O dinheiro ficou preso.' }, { q: 'Depreciação', r: 0, e: 'Reduziu o lucro sem sair do caixa.' }] }
-  ],
+  jogos: [{ id: 'jg-j1' }, { id: 'jg-j2' }, { id: 'jg-j3' }, { id: 'jg-j4' }, { id: 'jg-j5' }],
   fonte: {
     f176: { r: 'Lei 6.404/1976, art. 176, IV e § 6º', u: S, t: 'Ao fim de cada exercício social, a diretoria fará elaborar […]: IV – <b>demonstração dos fluxos de caixa</b>; […] § 6º A companhia <b>fechada</b> com patrimônio líquido, na data do balanço, <b>inferior a R$ 2.000.000,00</b> (dois milhões de reais) <b>não será obrigada</b> à elaboração e publicação da demonstração dos fluxos de caixa.' },
     f188: { r: 'Lei 6.404/1976, art. 188, I', u: S, t: 'I – demonstração dos fluxos de caixa – as alterações ocorridas, durante o exercício, no saldo de <b>caixa e equivalentes de caixa</b>, segregando-se essas alterações em, no mínimo, <b>3 (três) fluxos</b>: a) das <b>operações</b>; b) dos <b>financiamentos</b>; e c) dos <b>investimentos</b>;' }

@@ -36,18 +36,15 @@ centralAdd({
   ],
   bizus: ['Primário: o que se vê no produto. Transformação: o que o faz.', 'Inicial mais compras menos final.', 'CPP é o que gastou, pronto ou não.', 'Sobrou mais produto pela metade? CPA cai.', 'Inicial + entrou − final, três vezes seguidas.'],
   jogos: [
-    { id: 'ac-j1', tipo: 'liga', t: 'Em qual grupo entra?', op: ['Material direto', 'Mão de obra direta', 'Custo indireto'], itens: [
-      { q: 'Tecido da camisa', r: 0, e: 'Compõe o produto.' }, { q: 'Costureira da linha de produção', r: 1, e: 'Trabalha no produto.' }, { q: 'Aluguel da fábrica', r: 2, e: 'Atende a todos os produtos.' }] },
-    { id: 'ac-j2', tipo: 'liga', t: 'Qual é o consumo de material?', op: ['R$ 40', 'R$ 50', 'R$ 60'], itens: [
-      { q: 'Inicial 10, compras 45, final 5', r: 1, e: '10 + 45 − 5.' }, { q: 'Inicial 20, compras 50, final 10', r: 2, e: '20 + 50 − 10.' }, { q: 'Inicial 0, compras 55, final 15', r: 0, e: '55 − 15.' }] },
-    { id: 'ac-j3', tipo: 'liga', t: 'Com MD 40, MOD 30 e CIF 20, quanto dá?', op: ['50', '70', '90'], itens: [
-      { q: 'Custo primário', r: 1, e: '40 + 30.' }, { q: 'Custo de transformação', r: 0, e: '30 + 20.' }, { q: 'Custo de produção do período', r: 2, e: '40 + 30 + 20.' }] },
-    { id: 'ac-j4', tipo: 'liga', t: 'Comparado ao CPP, o CPA será…', op: ['Maior', 'Menor', 'Igual'], itens: [
-      { q: 'Estoque em elaboração subiu de 10 para 25', r: 1, e: 'Parte do gasto ficou em processo.' }, { q: 'Estoque em elaboração caiu de 30 para 10', r: 0, e: 'Terminou produção anterior.' }, { q: 'Estoque em elaboração ficou em 15', r: 2, e: 'Sem variação.' }] },
-    { id: 'ac-j5', tipo: 'liga', t: 'Qual é o CPV?', op: ['R$ 80', 'R$ 90', 'R$ 100'], itens: [
-      { q: 'Acabados: inicial 10, CPA 100, final 20', r: 1, e: '10 + 100 − 20.' }, { q: 'Acabados: inicial 30, CPA 90, final 20', r: 2, e: '30 + 90 − 20.' }, { q: 'Acabados: inicial 0, CPA 95, final 15', r: 0, e: '95 − 15.' }] }
-  ],
+    { id: 'ac-j1' },
+    { id: 'ac-j2' },
+    { id: 'ac-j3', itens: [
+      { q: 'Uma fábrica comprou R$ 60.000 de matéria-prima, consumiu R$ 50.000 e gastou R$ 30.000 com mão de obra direta e R$ 20.000 com custos indiretos. O custo de produção do período foi de R$ 110.000.', gab: 'E', x: ['R$ 110.000', 'R$ 100.000'], com: 'Entra o material <b>consumido</b>, e não o comprado: 50.000 + 30.000 + 20.000.' },
+      { q: 'O custo de produção do período corresponde ao custo dos produtos acabados no período.', gab: 'E', x: ['dos produtos acabados no período', 'dos fatores aplicados na produção do período, acabada ou não'], com: 'O custo do que ficou pronto é o da <b>produção acabada</b> (CPA).' }] },
+    { id: 'ac-j4' },
+    { id: 'ac-j5' }],
   lei: [],
+  blk: [['ac-c1', 'ac-c2', 'ac-c8'], ['ac-c3'], ['ac-c4'], ['ac-c5', 'ac-c7'], ['ac-c6']],
   subs: [['comp', 'Componentes e agrupamentos'], ['cpp', 'Consumo e CPP'], ['cpa', 'CPA'], ['cpv', 'CPV e lucro bruto']],
   tec: [],
   cards: [

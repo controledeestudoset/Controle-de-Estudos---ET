@@ -29,18 +29,7 @@ centralAdd({
       av: ['O Legislativo só refaz a conta se houver <b>erro ou omissão</b> técnica ou legal.', 'O ente que não cobra seus <b>impostos</b> não recebe transferência <b>voluntária</b>.', 'As metas de arrecadação são <b>bimestrais</b>, e não mensais.'] }
   ],
   bizus: ['Tributo é derivada; aluguel é originária.', 'Dívida e venda de bem: capital.', 'Pagou ao banco, está arrecadada.', 'Dinheiro emprestado não melhora o primário.', 'Três anos atrás, dois à frente.'],
-  jogos: [
-    { id: 'wr-j1', tipo: 'liga', t: 'Originária ou derivada?', op: ['Originária', 'Derivada'], itens: [
-      { q: 'Taxa de coleta de lixo', r: 1, e: 'É tributo, cobrado por força de lei.' }, { q: 'Aluguel de prédio público', r: 0, e: 'Vem do patrimônio do Estado.' }] },
-    { id: 'wr-j2', tipo: 'liga', t: 'Corrente ou de capital?', op: ['Corrente', 'De capital'], itens: [
-      { q: 'Empréstimo tomado em banco', r: 1, e: 'É operação de crédito.' }, { q: 'Imposto sobre serviços', r: 0, e: 'É receita tributária.' }] },
-    { id: 'wr-j3', tipo: 'liga', t: 'Qual é o estágio?', op: ['Lançamento', 'Arrecadação', 'Recolhimento'], itens: [
-      { q: 'A prefeitura calcula o IPTU de cada dono', r: 0, e: 'Identifica quem deve e quanto.' }, { q: 'O dono paga o boleto no banco', r: 1, e: 'O dinheiro foi entregue ao agente.' }, { q: 'O banco repassa o valor ao Tesouro', r: 2, e: 'O dinheiro chegou ao caixa único.' }] },
-    { id: 'wr-j4', tipo: 'liga', t: 'Entra no resultado primário?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Arrecadação de ICMS', r: 0, e: 'Tributo é receita primária.' }, { q: 'Dinheiro da emissão de títulos', r: 1, e: 'É receita financeira.' }] },
-    { id: 'wr-j5', tipo: 'liga', t: 'Quantos anos, na previsão?', op: ['2 anos', '3 anos'], itens: [
-      { q: 'Evolução passada', r: 1, e: 'São os três últimos anos.' }, { q: 'Projeção futura', r: 0, e: 'São os dois anos seguintes.' }] }
-  ],
+  jogos: [{ id: 'wr-j1' }, { id: 'wr-j2' }, { id: 'wr-j3' }, { id: 'wr-j4' }, { id: 'wr-j5' }],
   fonte: {
     l9: { r: 'Lei 4.320/1964, arts. 9º e 57', u: L, t: 'Artigo 9º Tributo é a receita <b>derivada</b> instituída pelas entidades de direito público, compreendendo os impostos, as taxas e contribuições […].<br>Artigo 57. Ressalvado o disposto no parágrafo único do artigo 3º desta lei serão classificadas como <b>receita orçamentária</b>, sob as rubricas próprias, tôdas as receitas arrecadadas, <b>inclusive as provenientes de operações de crédito, ainda que não previstas no Orçamento</b>.' },
     l11: { r: 'Lei 4.320/1964, art. 11, §§ 2º e 3º', u: L, t: 'Artigo 11 […] § 2º São <b>Receitas de Capital</b> as provenientes da realização de recursos financeiros oriundos de <b>constituição de dívidas</b>; da <b>conversão em espécie, de bens e direitos</b>; os recursos recebidos de outras pessoas de direito público ou privado <b>destinados a atender despesas classificáveis em Despesas de Capital</b> e, ainda, o superávit do Orçamento Corrente.<br>§ 3º O <b>superávit do Orçamento Corrente</b> […] <b>não constituirá item da receita orçamentária</b>.' },

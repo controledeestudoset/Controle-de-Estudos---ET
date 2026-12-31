@@ -32,18 +32,7 @@ centralAdd({
       av: ['Pode haver <b>mais de uma hipoteca</b> no mesmo imóvel.', 'No penhor rural, industrial, mercantil e de veículos, a coisa fica com o <b>devedor</b>.', 'Pagou uma parte? A garantia continua <b>inteira</b>, salvo se combinado o contrário.'] }
   ],
   bizus: ['Caseiro detém; inquilino possui.', 'Quem não registra não é dono.', 'Extraordinária dispensa título e boa-fé.', 'Usufruto não se vende; o exercício se cede.', 'O credor vende o bem, mas não fica com ele.'],
-  jogos: [
-    { id: 'xk-j1', tipo: 'liga', t: 'Tem posse?', op: ['Tem posse', 'É só detentor'], itens: [
-      { q: 'Inquilino', r: 0, e: 'Tem a posse direta.' }, { q: 'Caseiro', r: 1, e: 'Segue ordens do possuidor.' }] },
-    { id: 'xk-j2', tipo: 'liga', t: 'Quando vira dono?', op: ['Com o registro', 'Com a entrega'], itens: [
-      { q: 'Comprador de apartamento', r: 0, e: 'É imóvel.' }, { q: 'Comprador de geladeira', r: 1, e: 'É móvel.' }] },
-    { id: 'xk-j3', tipo: 'liga', t: 'Qual é a usucapião?', op: ['Extraordinária', 'Especial urbana', 'Familiar'], itens: [
-      { q: 'Sem título nem boa-fé, por 15 anos', r: 0, e: 'Só se exige o tempo de posse como dono.' }, { q: 'Casa de 200 m², 5 anos, sem outro imóvel', r: 1, e: 'O limite é de 250 m².' }, { q: 'O ex abandonou o lar há 2 anos', r: 2, e: 'É o prazo mais curto.' }] },
-    { id: 'xk-j4', tipo: 'liga', t: 'Qual é o direito?', op: ['Usufruto', 'Habitação', 'Servidão'], itens: [
-      { q: 'Usar e receber os aluguéis', r: 0, e: 'Inclui os frutos.' }, { q: 'Só morar com a família', r: 1, e: 'Não pode alugar.' }, { q: 'Passar pelo terreno vizinho', r: 2, e: 'Um prédio serve a outro.' }] },
-    { id: 'xk-j5', tipo: 'liga', t: 'Qual é a garantia?', op: ['Penhor', 'Hipoteca', 'Anticrese'], itens: [
-      { q: 'Joia entregue ao credor', r: 0, e: 'É coisa móvel.' }, { q: 'Casa que continua com o devedor', r: 1, e: 'O bem não é entregue.' }, { q: 'Imóvel entregue para o credor receber os aluguéis', r: 2, e: 'Os frutos abatem a dívida.' }] }
-  ],
+  jogos: [{ id: 'xk-j1' }, { id: 'xk-j2' }, { id: 'xk-j3' }, { id: 'xk-j4' }, { id: 'xk-j5' }],
   fonte: {
     k1196: { r: 'Código Civil, arts. 1.196, 1.197, 1.198, caput, 1.200 e 1.201, caput', u: C, t: 'Artigo 1.196. Considera-se <b>possuidor</b> todo aquele que tem de fato o exercício, pleno ou não, de <b>algum dos poderes inerentes à propriedade</b>.<br>Artigo 1.197. A posse <b>direta</b>, de pessoa que tem a coisa em seu poder, temporariamente, em virtude de direito pessoal, ou real, <b>não anula a indireta</b>, de quem aquela foi havida, podendo o possuidor direto defender a sua posse contra o indireto.<br>Artigo 1.198. Considera-se <b>detentor</b> aquele que, achando-se em relação de <b>dependência</b> para com outro, conserva a posse em nome deste e em <b>cumprimento de ordens</b> ou instruções suas.<br>Artigo 1.200. É <b>justa</b> a posse que não for violenta, clandestina ou precária.<br>Artigo 1.201. É de <b>boa-fé</b> a posse, se o possuidor <b>ignora o vício</b>, ou o obstáculo que impede a aquisição da coisa.' },
     k1219: { r: 'Código Civil, arts. 1.210, § 1º, 1.219 e 1.220', u: C, t: 'Artigo 1.210 […] § 1º O possuidor turbado, ou esbulhado, poderá manter-se ou restituir-se por sua <b>própria força, contanto que o faça logo</b>; os atos de defesa, ou de desforço, <b>não podem ir além do indispensável</b> à manutenção, ou restituição da posse.<br>Artigo 1.219. O possuidor de <b>boa-fé</b> tem direito à indenização das benfeitorias <b>necessárias e úteis</b>, bem como, quanto às voluptuárias, se não lhe forem pagas, a <b>levantá-las</b>, quando o puder sem detrimento da coisa, e poderá exercer o <b>direito de retenção</b> pelo valor das benfeitorias necessárias e úteis.<br>Artigo 1.220. Ao possuidor de <b>má-fé</b> serão ressarcidas <b>somente as benfeitorias necessárias</b>; não lhe assiste o direito de retenção pela importância destas, nem o de levantar as voluptuárias.' },

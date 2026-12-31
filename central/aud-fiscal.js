@@ -29,18 +29,7 @@ centralAdd({
       av: ['<b>Fornecedores</b>: pagamentos <b>posteriores</b> ao balanço ajudam a achar passivo oculto.', '<b>Caixa</b> se conta. <b>Banco</b> se confirma.', 'No <b>estoque</b>, o auditor <b>acompanha</b> o inventário.'] }
   ],
   bizus: ['Caixa nunca fica negativo.', 'Fictício está no papel; oculto está fora dele.', 'Depósito sem origem, depois de intimado: receita.', 'Inicial mais compras menos final.', 'Do livro ao papel: existe? Do papel ao livro: falta?'],
-  jogos: [
-    { id: 'fs-j1', tipo: 'separa', t: 'Sobre o saldo credor de caixa, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Faz presumir omissão de receita', r: 0, e: 'É hipótese prevista em lei.' }, { q: 'O contribuinte não pode se defender', r: 1, e: 'Ele pode provar o contrário.' }] },
-    { id: 'fs-j2', tipo: 'liga', t: 'Fictício ou oculto?', op: ['Passivo fictício', 'Passivo oculto'], itens: [
-      { q: 'Dívida paga que continua no balanço', r: 0, e: 'Está registrada, mas não existe mais.' }, { q: 'Dívida real que não foi registrada', r: 1, e: 'Existe, mas está fora do balanço.' }] },
-    { id: 'fs-j3', tipo: 'separa', t: 'Entra na conta de depósitos sem origem?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Transferência entre contas da própria empresa', r: 1, e: 'A lei manda excluir.' }, { q: 'Crédito que a empresa, intimada, não explicou', r: 0, e: 'A lei presume omissão.' }] },
-    { id: 'fs-j4', tipo: 'separa', t: 'Havia 10, entraram 20 e sobraram 5. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Saíram 25 unidades', r: 0, e: '10 + 20 − 5.' }, { q: 'Se há nota de 22 vendas, faltam 5', r: 1, e: 'Faltam 3: 25 − 22.' }] },
-    { id: 'fs-j5', tipo: 'liga', t: 'Qual teste combina?', op: ['Contagem física', 'Confirmação externa'], itens: [
-      { q: 'Dinheiro em caixa', r: 0, e: 'Conta-se o dinheiro.' }, { q: 'Saldo a receber de um cliente', r: 1, e: 'Pergunta-se ao cliente.' }] }
-  ],
+  jogos: [{ id: 'fs-j1' }, { id: 'fs-j2' }, { id: 'fs-j3' }, { id: 'fs-j4' }, { id: 'fs-j5' }],
   fonte: {
     d12: { r: 'Decreto-Lei 1.598/1977, art. 12, § 2º', u: DL, t: '§ 2º - O fato de a escrituração indicar <b>saldo credor de caixa</b> ou a manutenção, no passivo, de <b>obrigações já pagas</b>, autoriza <b>presunção de omissão</b> no registro de receita, <b>ressalvada ao contribuinte a prova da improcedência</b> da presunção.' },
     d13: { r: 'Decreto-Lei 1.598/1977, art. 12, § 3º', u: DL, t: '§ 3º - <b>Provada</b>, por indícios na escrituração do contribuinte ou qualquer outro elemento de prova, a omissão de receita, a autoridade tributária poderá <b>arbitrá-la</b> com base no valor dos <b>recursos de caixa fornecidos à empresa</b> por administradores, sócios da sociedade não anônima, titular da empresa individual, ou pelo acionista controlador da companhia, se a <b>efetividade da entrega</b> e a <b>origem dos recursos</b> não forem comprovadamente demonstradas.' },

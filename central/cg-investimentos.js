@@ -35,18 +35,7 @@ centralAdd({
       av: ['O dividendo só é <b>receita</b> no valor justo e no custo.', 'Controle <b>conjunto</b> também usa equivalência.', 'Ações compradas para <b>vender logo</b> não vão para Investimentos.'] }
   ],
   bizus: ['20% dos votos: influência presumida.', 'Lucro sobe, dividendo desce.', 'Papel, valor justo, preço: a cada degrau, um nome.', 'Coligada no prejuízo: a conta para no zero.', 'Na equivalência, dividendo não é receita.'],
-  jogos: [
-    { id: 'jq-j1', tipo: 'liga', t: 'Coligada ou controlada?', op: ['Coligada', 'Controlada'], itens: [
-      { q: 'A investidora elege a maioria dos administradores', r: 1, e: 'Ela manda na empresa.' }, { q: 'A investidora participa das decisões, sem mandar', r: 0, e: 'É influência significativa.' }] },
-    { id: 'jq-j2', tipo: 'liga', t: 'O investimento sobe ou desce?', op: ['Sobe', 'Desce'], itens: [
-      { q: 'A investida distribuiu dividendos', r: 1, e: 'O patrimônio dela diminuiu.' }, { q: 'A investida teve lucro', r: 0, e: 'A investidora reconhece a sua parte.' }] },
-    { id: 'jq-j3', tipo: 'liga', t: 'Mais-valia ou ágio?', op: ['Mais-valia', 'Ágio'], itens: [
-      { q: 'Pago pela esperança de lucro futuro', r: 1, e: 'É o que sobra do preço.' }, { q: 'O terreno da investida vale mais que no papel', r: 0, e: 'Vem de um bem que se identifica.' }] },
-    { id: 'jq-j4', tipo: 'liga', t: 'O lucro da venda para a investidora já conta?', op: ['Já conta', 'Ainda não'], itens: [
-      { q: 'A mercadoria está no estoque dela', r: 1, e: 'O lucro ainda não se realizou.' }, { q: 'Ela já vendeu tudo a clientes', r: 0, e: 'O lucro se realizou.' }] },
-    { id: 'jq-j5', tipo: 'liga', t: 'O dividendo é receita?', op: ['É receita', 'Reduz o investimento'], itens: [
-      { q: 'Investimento em coligada', r: 1, e: 'Usa a equivalência.' }, { q: 'Investimento sem influência', r: 0, e: 'Vai para o resultado.' }] }
-  ],
+  jogos: [{ id: 'jq-j1' }, { id: 'jq-j2' }, { id: 'jq-j3' }, { id: 'jq-j4' }, { id: 'jq-j5' }],
   fonte: {
     q243: { r: 'Lei 6.404/1976, art. 243, §§ 1º, 2º, 4º e 5º', u: S, t: '§ 1º São <b>coligadas</b> as sociedades nas quais a investidora tenha <b>influência significativa</b>. § 2º Considera-se <b>controlada</b> a sociedade na qual a controladora, diretamente ou através de outras controladas, é titular de direitos de sócio que lhe assegurem, de modo permanente, <b>preponderância nas deliberações sociais</b> e o poder de <b>eleger a maioria dos administradores</b>. […] § 4º Considera-se que há influência significativa quando a investidora detém ou exerce o poder de <b>participar nas decisões</b> das políticas financeira ou operacional da investida, <b>sem controlá-la</b>. § 5º É <b>presumida</b> influência significativa quando a investidora for titular de <b>20%</b> (vinte por cento) ou mais dos <b>votos</b> conferidos pelo capital da investida, sem controlá-la.' },
     q248: { r: 'Lei 6.404/1976, art. 248, caput, I e II', u: S, t: 'No balanço patrimonial da companhia, os investimentos em <b>coligadas</b> ou em <b>controladas</b> e em outras sociedades que façam parte de um <b>mesmo grupo</b> ou estejam sob <b>controle comum</b> serão avaliados pelo método da <b>equivalência patrimonial</b>, de acordo com as seguintes normas: I - o valor do patrimônio líquido da coligada ou da controlada será determinado com base em balanço patrimonial ou balancete de verificação levantado […] na mesma data, ou até <b>60 (sessenta) dias</b>, no máximo, antes da data do balanço da companhia; no valor de patrimônio líquido <b>não serão computados os resultados não realizados</b> decorrentes de negócios com a companhia […]; II - o valor do investimento será determinado mediante a aplicação, sobre o valor de patrimônio líquido […], da <b>porcentagem de participação</b> no capital da coligada ou controlada;' },

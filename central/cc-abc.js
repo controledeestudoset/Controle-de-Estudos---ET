@@ -34,17 +34,13 @@ centralAdd({
   ],
   bizus: ['Mudou o critério, mudou o custo.', 'Método direto: serviço não manda para serviço.', 'Produto gasta atividade; atividade gasta recurso.', 'Direcionador é a causa do custo.', 'Preço de cada vez, vezes o número de vezes.'],
   jogos: [
-    { id: 'dp-j1', tipo: 'separa', t: 'Indiretos de R$ 100. A usou 3 horas; B, 1 hora. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A recebe R$ 75', r: 0, e: '100 ÷ 4 = 25 por hora. 25 × 3.' }, { q: 'A e B recebem R$ 50 cada', r: 1, e: 'A usou mais horas.' }] },
-    { id: 'dp-j2', tipo: 'liga', t: 'Departamento de produção ou de serviços?', op: ['Produção', 'Serviços'], itens: [
-      { q: 'Montagem', r: 0, e: 'Atua no produto.' }, { q: 'Manutenção', r: 1, e: 'Apoia os outros.' }] },
-    { id: 'dp-j3', tipo: 'separa', t: 'Sobre o ABC, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Os produtos consomem atividades', r: 0, e: 'É a base do método.' }, { q: 'Ele é mais útil quando quase não há custo indireto', r: 1, e: 'É mais útil com indiretos altos.' }] },
-    { id: 'dp-j4', tipo: 'liga', t: 'Qual direcionador combina?', op: ['Nº de pedidos', 'Nº de preparações', 'Nº de lotes inspecionados'], itens: [
-      { q: 'Inspecionar', r: 2, e: 'Mais lotes, mais inspeção.' }, { q: 'Comprar materiais', r: 0, e: 'Mais pedidos, mais compras.' }, { q: 'Preparar máquinas', r: 1, e: 'Cada preparação gera custo.' }] },
-    { id: 'dp-j5', tipo: 'separa', t: 'Atividade de R$ 1.000, com 10 pedidos. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Cada pedido custa R$ 100', r: 0, e: '1.000 ÷ 10.' }, { q: 'Um produto com 4 pedidos recebe R$ 250', r: 1, e: 'Recebe R$ 400: 100 × 4.' }] }
-  ],
+    { id: 'dp-j1', itens: [
+      { q: 'Custos indiretos de R$ 90.000 são rateados por horas-máquina. Se o produto X usou 150 horas, e o Y, 300, cabem ao produto X R$ 45.000.', gab: 'E', x: ['R$ 45.000', 'R$ 30.000'], com: '90.000 ÷ 450 horas = R$ 200 por hora. 200 × 150 = <b>30.000</b>.' },
+      { q: 'A troca do critério de rateio altera o custo de cada produto e o custo total do período.', gab: 'E', x: ['o custo de cada produto e o custo total do período', 'o custo de cada produto, mas não o custo total do período'], com: 'O rateio só <b>divide</b> o mesmo total de outra forma.' }] },
+    { id: 'dp-j2' },
+    { id: 'dp-j3' },
+    { id: 'dp-j4' },
+    { id: 'dp-j5' }],
   fonte: {},
   lei: [],
   subs: [['rat', 'Rateio'], ['dep', 'Departamentalização'], ['abc', 'Lógica do ABC'], ['dir', 'Direcionadores'], ['cal', 'Cálculo e limites']],

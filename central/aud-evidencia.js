@@ -28,17 +28,13 @@ centralAdd({
   ],
   bizus: ['Suficiência é quantidade; adequação é qualidade.', 'De fora, direto, escrito e original: vale mais.', 'Observar é ver o outro fazer; reexecutar é o auditor fazer.', 'Controle: a tranca funciona? Substantivo: o valor está certo?', '60 dias para montar, 5 anos para guardar.'],
   jogos: [
-    { id: 'ev-j1', tipo: 'separa', t: 'É suficiência ou adequação?', op: ['Suficiência', 'Adequação'], itens: [
-      { q: 'Quantidade de evidência', r: 0, e: 'Responde a “quanto”.' }, { q: 'Relevância', r: 1, e: 'É parte da qualidade.' }, { q: 'Confiabilidade', r: 1, e: 'É parte da qualidade.' }] },
-    { id: 'ev-j2', tipo: 'separa', t: 'Em regra, é mais ou menos confiável?', op: ['Mais', 'Menos'], itens: [
-      { q: 'Resposta escrita do banco ao auditor', r: 0, e: 'Fonte externa e independente.' }, { q: 'Explicação oral do gerente', r: 1, e: 'É interna e sem documento.' }, { q: 'Contrato original', r: 0, e: 'Vale mais do que a cópia.' }] },
-    { id: 'ev-j3', tipo: 'liga', t: 'Que procedimento é?', op: ['Recálculo', 'Reexecução', 'Observação'], itens: [
-      { q: 'Refazer a conta da depreciação', r: 0, e: 'Confere a exatidão matemática.' }, { q: 'Refazer a conciliação que o setor fez', r: 1, e: 'Refaz um controle da entidade.' }, { q: 'Ver a equipe contar o estoque', r: 2, e: 'Outros executam; o auditor vê.' }] },
-    { id: 'ev-j4', tipo: 'separa', t: 'Teste de controle ou substantivo?', op: ['De controle', 'Substantivo'], itens: [
-      { q: 'Verificar se toda compra tem a aprovação exigida', r: 0, e: 'Testa se o controle funciona.' }, { q: 'Confirmar saldos com clientes', r: 1, e: 'Testa o valor registrado.' }, { q: 'Teste de detalhes de uma conta', r: 1, e: 'É tipo de procedimento substantivo.' }] },
-    { id: 'ev-j5', tipo: 'liga', t: 'Qual é o prazo usual?', op: ['60 dias', '5 anos'], itens: [
-      { q: 'Montar o arquivo final', r: 0, e: 'Contados da data do relatório.' }, { q: 'Guardar a documentação', r: 1, e: 'É o mínimo usual.' }] }
-  ],
+    { id: 'ev-j1' },
+    { id: 'ev-j2', itens: [
+      { q: 'A confiabilidade da evidência gerada internamente independe da efetividade dos controles internos da entidade.', gab: 'E', x: ['independe da', 'aumenta com a'], com: 'Controle fraco torna a informação interna <b>menos</b> confiável.' },
+      { q: 'A evidência obtida de fonte externa independente pode não ser confiável, se a fonte não conhecer o assunto.', gab: 'C', com: 'A regra geral tem <b>exceções</b>.' }] },
+    { id: 'ev-j3' },
+    { id: 'ev-j4' },
+    { id: 'ev-j5' }],
   lei: [],
   subs: [['evi', 'Suficiência e adequação'], ['conf', 'Confiabilidade'], ['proc', 'Procedimentos'], ['test', 'Testes de controle e substantivos'], ['pap', 'Papéis de trabalho']],
   tec: [],

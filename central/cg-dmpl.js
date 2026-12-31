@@ -37,18 +37,7 @@ centralAdd({
       av: ['O <b>INSS da empresa</b> vai para o <b>governo</b>, e não para os empregados. O <b>FGTS</b> vai para os empregados.', '<b>Aluguel</b> pago é remuneração de terceiros.', 'O lucro <b>retido</b> também é distribuição: fica com a empresa.'] }
   ],
   bizus: ['Na S.A., lucro acumulado termina em zero.', 'DLPA é uma coluna; DMPL é a tabela toda.', 'Trocou dentro do PL? O total não muda.', 'Receita, menos terceiros, menos depreciação, mais transferência.', 'Juro que pago, divido; juro que recebo, veio de fora.'],
-  jogos: [
-    { id: 'jh-j1', tipo: 'liga', t: 'É ajuste de exercício anterior?', op: ['É', 'Não é'], itens: [
-      { q: 'Venda que aumentou neste ano', r: 1, e: 'É fato do ano atual.' }, { q: 'Erro descoberto no balanço do ano passado', r: 0, e: 'É correção de erro anterior.' }] },
-    { id: 'jh-j2', tipo: 'liga', t: 'DLPA ou DMPL?', op: ['DLPA', 'DMPL'], itens: [
-      { q: 'Mostra a mudança do capital social', r: 1, e: 'O capital tem coluna própria.' }, { q: 'Mostra só os lucros acumulados', r: 0, e: 'É uma conta só.' }] },
-    { id: 'jh-j3', tipo: 'liga', t: 'O total do PL', op: ['Aumenta', 'Diminui', 'Não muda'], itens: [
-      { q: 'Reserva vira capital', r: 2, e: 'As duas contas são do PL.' }, { q: 'Dividendos declarados', r: 1, e: 'A empresa passa a dever aos sócios.' }, { q: 'Sócio põe dinheiro', r: 0, e: 'Entrou riqueza.' }] },
-    { id: 'jh-j4', tipo: 'liga', t: 'De onde vem na DVA?', op: ['Compra de terceiros', 'Transferência'], itens: [
-      { q: 'Receita de aplicação financeira', r: 1, e: 'A riqueza foi criada por outros.' }, { q: 'Conta de energia', r: 0, e: 'É insumo comprado.' }] },
-    { id: 'jh-j5', tipo: 'liga', t: 'Quem recebe a fatia?', op: ['Governo', 'Terceiros que financiam', 'Sócios'], itens: [
-      { q: 'Aluguel pago', r: 1, e: 'Fica junto dos juros.' }, { q: 'ICMS', r: 0, e: 'É imposto.' }, { q: 'Dividendo', r: 2, e: 'É a parte dos donos.' }] }
-  ],
+  jogos: [{ id: 'jh-j1' }, { id: 'jh-j2' }, { id: 'jh-j3' }, { id: 'jh-j4' }, { id: 'jh-j5' }],
   fonte: {
     h176: { r: 'Lei 6.404/1976, art. 176, II e V', u: S, t: 'Ao fim de cada exercício social, a diretoria fará elaborar, com base na escrituração mercantil da companhia, as seguintes demonstrações financeiras […]: II - demonstração dos <b>lucros ou prejuízos acumulados</b>; […] V – se <b>companhia aberta</b>, demonstração do <b>valor adicionado</b>.' },
     h186: { r: 'Lei 6.404/1976, art. 186', u: S, t: 'A demonstração de lucros ou prejuízos acumulados discriminará: I - o saldo do início do período, os ajustes de exercícios anteriores e a correção monetária do saldo inicial; II - as reversões de reservas e o lucro líquido do exercício; III - as transferências para reservas, os dividendos, a parcela dos lucros incorporada ao capital e o saldo ao fim do período. § 1º Como ajustes de exercícios anteriores serão considerados <b>apenas</b> os decorrentes de efeitos da <b>mudança de critério contábil</b>, ou da <b>retificação de erro</b> imputável a determinado exercício anterior, e que não possam ser atribuídos a fatos subseqüentes. § 2º A demonstração de lucros ou prejuízos acumulados deverá indicar o montante do <b>dividendo por ação</b> do capital social e <b>poderá ser incluída</b> na demonstração das mutações do patrimônio líquido, se elaborada e publicada pela companhia.' },

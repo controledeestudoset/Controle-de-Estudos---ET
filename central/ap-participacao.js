@@ -32,18 +32,7 @@ centralAdd({
       av: ['Orçamento participativo <b>complementa</b> a democracia representativa. <b>Não</b> tira a função do Legislativo.', '<b>Conselho gestor</b> pode <b>deliberar</b>. <b>Conselho de usuários</b> (Lei 13.460/2017) é só <b>consultivo</b>, sem remuneração.', 'Audiência é <b>debate em sessão</b>. Consulta é <b>opinião enviada</b>.'] }
   ],
   bizus: ['Ativa: o órgão publica. Passiva: você pede.', 'Diga quem é e o que quer; nunca o porquê.', '25, 15 e 5: do mais grave ao mais leve.', 'Governo aberto: mostrar, ouvir, responder e inovar.', 'Orçamento participativo soma; não substitui.'],
-  jogos: [
-    { id: 'tr-j1', tipo: 'separa', t: 'É transparência ativa ou passiva?', op: ['Ativa', 'Passiva'], itens: [
-      { q: 'Lista de contratos no site do órgão', r: 0, e: 'Ninguém precisou pedir.' }, { q: 'Resposta ao pedido de um cidadão', r: 1, e: 'Dependeu de pedido.' }] },
-    { id: 'tr-j2', tipo: 'liga', t: 'Qual prazo da LAI?', op: ['20 dias', '10 dias', '5 dias'], itens: [
-      { q: 'Responder ao pedido, sem prorrogar', r: 0, e: 'Se não for possível dar acesso imediato.' }, { q: 'Recorrer da negativa', r: 1, e: 'Contados da ciência.' }, { q: 'Autoridade superior decidir o recurso', r: 2, e: 'Art. 15, parágrafo único.' }] },
-    { id: 'tr-j3', tipo: 'liga', t: 'Qual o prazo máximo de sigilo?', op: ['25 anos', '15 anos', '5 anos'], itens: [
-      { q: 'Secreta', r: 1, e: 'É o grau do meio.' }, { q: 'Reservada', r: 2, e: 'É o grau mais leve.' }, { q: 'Ultrassecreta', r: 0, e: 'É o grau mais alto.' }] },
-    { id: 'tr-j4', tipo: 'separa', t: 'É princípio do governo aberto?', op: ['É', 'Não é'], itens: [
-      { q: 'Participação cidadã', r: 0, e: 'A sociedade ajuda a decidir.' }, { q: 'Sigilo como regra', r: 1, e: 'É o contrário: a regra é a publicidade.' }, { q: 'Tecnologia e inovação', r: 0, e: 'Facilita o acesso e a colaboração.' }] },
-    { id: 'tr-j5', tipo: 'liga', t: 'Qual forma de participação?', op: ['Orçamento participativo', 'Ouvidoria', 'Conselho gestor'], itens: [
-      { q: 'O bairro escolhe a obra prioritária', r: 0, e: 'Define prioridades de investimento.' }, { q: 'O usuário reclama do atendimento', r: 1, e: 'Recebe e trata manifestações.' }, { q: 'Governo e sociedade deliberam juntos sobre saúde', r: 2, e: 'Tem composição plural.' }] }
-  ],
+  jogos: [{ id: 'tr-j1' }, { id: 'tr-j2' }, { id: 'tr-j3' }, { id: 'tr-j4' }, { id: 'tr-j5' }],
   fonte: {
     l3: { r: 'Lei 12.527/2011, art. 3º, I e II', u: LAI, t: 'I - observância da <b>publicidade como preceito geral</b> e do <b>sigilo como exceção</b>;<br>II - divulgação de informações de interesse público, <b>independentemente de solicitações</b>;' },
     l8: { r: 'Lei 12.527/2011, art. 8º, caput e §§ 2º e 4º', u: LAI, t: 'É dever dos órgãos e entidades públicas promover, <b>independentemente de requerimentos</b>, a divulgação […] de informações de interesse coletivo ou geral por eles produzidas ou custodiadas.<br>§ 2º […] sendo <b>obrigatória</b> a divulgação em sítios oficiais da rede mundial de computadores (<b>internet</b>).<br>§ 4º Os Municípios com população de até <b>10.000 (dez mil) habitantes</b> ficam <b>dispensados</b> da divulgação obrigatória na internet a que se refere o § 2º, <b>mantida</b> a obrigatoriedade de divulgação, em <b>tempo real</b>, de informações relativas à <b>execução orçamentária e financeira</b> […].' },

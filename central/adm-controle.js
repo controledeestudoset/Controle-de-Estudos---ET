@@ -32,18 +32,7 @@ centralAdd({
       av: ['<b>Ato discricionário também pode ser controlado</b>, se for ilegal ou desproporcional. O que o juiz não troca é o <b>mérito</b>.', 'Empresa <b>não</b> propõe ação popular. O autor não paga custas, salvo <b>má-fé</b>.', 'Mandado de segurança não admite prova a <b>produzir</b>.'] }
   ],
   bizus: ['Interno: mesmo Poder. Externo: outro Poder.', 'Administração olha legalidade e mérito.', 'Quem faz o controle externo é o Congresso; o TCU ajuda.', 'Presidente: aprecia. Os demais: julga.', 'Juiz anula, mas não revoga ato de outro Poder.'],
-  jogos: [
-    { id: 'zg-j1', tipo: 'liga', t: 'Interno, externo ou popular?', op: ['Interno', 'Externo', 'Popular'], itens: [
-      { q: 'O Congresso fiscaliza um ministério', r: 1, e: 'É outro Poder.' }, { q: 'Um morador denuncia ao TCU', r: 2, e: 'É o povo que controla.' }, { q: 'A CGU fiscaliza um ministério', r: 0, e: 'Os dois são do Executivo.' }] },
-    { id: 'zg-j2', tipo: 'liga', t: 'Qual meio?', op: ['Representação', 'Reclamação'], itens: [
-      { q: 'Pedir um direito seu', r: 1, e: 'O interesse é próprio.' }, { q: 'Denunciar um desvio', r: 0, e: 'É a denúncia de irregularidade.' }] },
-    { id: 'zg-j3', tipo: 'liga', t: 'Quem faz?', op: ['Congresso', 'TCU'], itens: [
-      { q: 'Julga as contas do presidente', r: 0, e: 'O TCU só dá o parecer.' }, { q: 'Julga as contas do diretor de uma autarquia', r: 1, e: 'É a regra para os demais.' }] },
-    { id: 'zg-j4', tipo: 'liga', t: 'Quem susta primeiro?', op: ['Congresso', 'TCU'], itens: [
-      { q: 'Contrato ilegal', r: 0, e: 'A Constituição reserva ao Congresso.' }, { q: 'Ato ilegal não corrigido', r: 1, e: 'Ele susta e comunica.' }] },
-    { id: 'zg-j5', tipo: 'liga', t: 'Qual ação?', op: ['Habeas data', 'Mandado de segurança', 'Ação popular'], itens: [
-      { q: 'O cidadão quer anular a venda lesiva de um parque', r: 2, e: 'Protege o patrimônio público.' }, { q: 'Ver os próprios dados em um cadastro público', r: 0, e: 'São dados da pessoa.' }, { q: 'O órgão negou uma licença, e há prova pronta do direito', r: 1, e: 'O direito é líquido e certo.' }] }
-  ],
+  jogos: [{ id: 'zg-j1' }, { id: 'zg-j2' }, { id: 'zg-j3' }, { id: 'zg-j4' }, { id: 'zg-j5' }],
   fonte: {
     c70: { r: 'CF, art. 70, caput', u: C, t: 'Artigo 70. A fiscalização contábil, financeira, orçamentária, operacional e patrimonial da União e das entidades da administração direta e indireta, quanto à <b>legalidade, legitimidade, economicidade</b>, aplicação das subvenções e renúncia de receitas, será exercida pelo <b>Congresso Nacional</b>, mediante controle <b>externo</b>, e pelo sistema de controle <b>interno</b> de cada Poder.' },
     c71: { r: 'CF, art. 71, I a III', u: C, t: 'Artigo 71. O controle externo, a cargo do Congresso Nacional, será exercido com o <b>auxílio</b> do Tribunal de Contas da União, ao qual compete: I - <b>apreciar</b> as contas prestadas anualmente pelo Presidente da República, mediante <b>parecer prévio</b> que deverá ser elaborado em <b>sessenta dias</b> a contar de seu recebimento; II - <b>julgar</b> as contas dos administradores e demais responsáveis por dinheiros, bens e valores públicos […]; III - apreciar, para fins de <b>registro</b>, a legalidade dos atos de admissão de pessoal […], <b>excetuadas as nomeações para cargo de provimento em comissão</b>, bem como a das concessões de aposentadorias, reformas e pensões […]' },

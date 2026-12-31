@@ -31,18 +31,7 @@ centralAdd({
       av: ['O custo conjunto <b>já ocorreu</b> e não muda a decisão.', 'Pelo <b>volume</b>, divida pelos quilos. Pelo <b>valor de mercado</b>, divida pela venda.', 'O critério muda o custo de cada produto, mas <b>não</b> o total.'] }
   ],
   bizus: ['Encomenda é ordem; contínuo é processo.', 'Unidades vezes o percentual pronto.', 'PEPS conta só o trabalho do período.', 'Co recebe custo, sub reduz, sucata espera.', 'Custo conjunto não decide o futuro.'],
-  jogos: [
-    { id: 'pq-j1', tipo: 'liga', t: 'Ordem ou processo?', op: ['Por ordem', 'Por processo'], itens: [
-      { q: 'Móveis planejados para um cliente', r: 0, e: 'É encomenda.' }, { q: 'Produção contínua de açúcar', r: 1, e: 'Produto padronizado, sem parar.' }] },
-    { id: 'pq-j2', tipo: 'separa', t: 'Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: '40 unidades com 25% feito equivalem a 10 prontas', r: 0, e: '40 × 25%.' }, { q: '100 unidades com 80% feito equivalem a 100 prontas', r: 1, e: 'Equivalem a 80.' }] },
-    { id: 'pq-j3', tipo: 'liga', t: 'PEPS ou média?', op: ['PEPS', 'Média'], itens: [
-      { q: 'Soma o custo do estoque inicial ao do período', r: 1, e: 'Mistura os dois custos.' }, { q: 'Conta só o trabalho feito no período', r: 0, e: 'Separa o que já vinha pronto.' }] },
-    { id: 'pq-j4', tipo: 'liga', t: 'O que é?', op: ['Coproduto', 'Subproduto', 'Sucata'], itens: [
-      { q: 'Venda incerta, sem preço previsível', r: 2, e: 'Só vira receita na venda.' }, { q: 'Um dos produtos principais', r: 0, e: 'Recebe custo conjunto.' }, { q: 'Venda regular, de pouco valor', r: 1, e: 'Reduz o custo dos principais.' }] },
-    { id: 'pq-j5', tipo: 'separa', t: 'Custo conjunto de R$ 90. A: 1 kg. B: 2 kg. Pelo volume, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'B recebe R$ 60', r: 0, e: 'Tem 2 dos 3 kg.' }, { q: 'A recebe R$ 45', r: 1, e: 'Recebe R$ 30.' }] }
-  ],
+  jogos: [{ id: 'pq-j1' }, { id: 'pq-j2' }, { id: 'pq-j3' }, { id: 'pq-j4' }, { id: 'pq-j5' }],
   fonte: {},
   lei: [],
   subs: [['sis', 'Ordem e processo'], ['equ', 'Equivalente de produção'], ['ini', 'Com estoque inicial'], ['con', 'Coproduto, subproduto e sucata'], ['rat', 'Rateio do custo conjunto']],

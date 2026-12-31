@@ -29,18 +29,7 @@ centralAdd({
       av: ['Ocioso <b>normal</b> é custo indireto. Ocioso <b>anormal</b> é perda.', 'Greve longa e acidente <b>não</b> entram no custo do produto.', 'A pequena espera do dia a dia <b>não</b> é mão de obra direta.'] }
   ],
   bizus: ['Volta para você? Não é custo.', 'PEPS: o estoque fica com o preço novo.', 'Preço sobe, PEPS lucra mais.', 'Hora custa mais que o salário.', 'Parada normal é indireto; anormal é perda.'],
-  jogos: [
-    { id: 'mm-j1', tipo: 'separa', t: 'Entra no custo do material?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Tributo sem direito a crédito', r: 0, e: 'A empresa não o recupera.' }, { q: 'Tributo recuperável', r: 1, e: 'Volta para a empresa como crédito.' }, { q: 'Seguro do transporte da compra', r: 0, e: 'Foi preciso para o material chegar.' }] },
-    { id: 'mm-j2', tipo: 'liga', t: '10 un. a R$ 1 e, depois, 10 a R$ 3. Saíram 10. Qual o custo?', op: ['R$ 10', 'R$ 20'], itens: [
-      { q: 'Pela média ponderada', r: 1, e: 'Média de R$ 2: 10 × 2.' }, { q: 'Pelo PEPS', r: 0, e: 'Saem as 10 primeiras, de R$ 1.' }] },
-    { id: 'mm-j3', tipo: 'separa', t: 'Preços em alta. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O PEPS dá lucro maior que a média', r: 0, e: 'O custo sai mais barato.' }, { q: 'O CPC 16 permite o UEPS', r: 1, e: 'Só o PEPS e a média são aceitos, além do custo específico.' }] },
-    { id: 'mm-j4', tipo: 'separa', t: 'Mão de obra direta ou indireta?', op: ['Direta', 'Indireta'], itens: [
-      { q: 'Costureira, com tempo medido por peça', r: 0, e: 'Trabalha no produto.' }, { q: 'Faxineiro da fábrica', r: 1, e: 'Não atua em um produto certo.' }] },
-    { id: 'mm-j5', tipo: 'liga', t: 'Para onde vai o tempo ocioso?', op: ['Custo indireto', 'Resultado'], itens: [
-      { q: 'Quinze dias parados por enchente', r: 1, e: 'É anormal.' }, { q: 'Troca de turno e pequenos ajustes', r: 0, e: 'É normal.' }] }
-  ],
+  jogos: [{ id: 'mm-j1' }, { id: 'mm-j2' }, { id: 'mm-j3' }, { id: 'mm-j4' }, { id: 'mm-j5' }],
   fonte: {},
   lei: [],
   subs: [['aqu', 'Custo de aquisição'], ['cri', 'PEPS e média'], ['inf', 'Efeito dos preços e UEPS'], ['mod', 'Mão de obra direta'], ['oci', 'Tempo ocioso']],

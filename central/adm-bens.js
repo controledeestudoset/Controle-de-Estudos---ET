@@ -30,18 +30,7 @@ centralAdd({
       av: ['O <b>minério</b> do subsolo é da <b>União</b>, mesmo embaixo de terreno particular.', 'Água <b>subterrânea</b> é do estado. Mar e praias marítimas, da União.', 'Rio que fica <b>só</b> em um estado é dele. Banhou <b>mais de um</b>, é da União.'] }
   ],
   bizus: ['Uso comum: todos. Especial: serviço. Dominical: sem uso.', 'Afetado não se vende; dominical, sim.', 'Usucapião de bem público? Nunca.', 'Autorização e permissão são atos; concessão é contrato.', 'Terra devoluta: regra é do estado.'],
-  jogos: [
-    { id: 'zc-j1', tipo: 'liga', t: 'Qual tipo?', op: ['Uso comum', 'Uso especial', 'Dominical'], itens: [
-      { q: 'Hospital municipal', r: 1, e: 'Serve a um serviço.' }, { q: 'Praia', r: 0, e: 'Todos usam.' }, { q: 'Terreno do estado sem uso', r: 2, e: 'Não tem destinação pública.' }] },
-    { id: 'zc-j2', tipo: 'liga', t: 'Afetação ou desafetação?', op: ['Afetação', 'Desafetação'], itens: [
-      { q: 'Uma lei tira o uso público da rua', r: 1, e: 'O bem vira dominical.' }, { q: 'O terreno vazio vira creche', r: 0, e: 'Ganhou um uso público.' }] },
-    { id: 'zc-j3', tipo: 'liga', t: 'Qual proteção?', op: ['Impenhorabilidade', 'Imprescritibilidade', 'Não onerabilidade'], itens: [
-      { q: 'Não há usucapião', r: 1, e: 'O tempo não transfere o bem.' }, { q: 'Não serve de hipoteca', r: 2, e: 'Não pode ser garantia.' }, { q: 'Não é tomado por dívida', r: 0, e: 'Paga-se por precatório.' }] },
-    { id: 'zc-j4', tipo: 'liga', t: 'Qual forma de uso?', op: ['Autorização', 'Concessão'], itens: [
-      { q: 'Contrato com prazo longo', r: 1, e: 'É a forma mais firme.' }, { q: 'Ato para uma festa de rua', r: 0, e: 'O interesse é do particular.' }] },
-    { id: 'zc-j5', tipo: 'liga', t: 'União ou estado?', op: ['União', 'Estado'], itens: [
-      { q: 'Água subterrânea', r: 1, e: 'A Constituição inclui entre os bens dos estados.' }, { q: 'Rio que passa por três estados', r: 0, e: 'Banha mais de um estado.' }, { q: 'Ouro no subsolo de uma fazenda', r: 0, e: 'O minério é da União.' }] }
-  ],
+  jogos: [{ id: 'zc-j1' }, { id: 'zc-j2' }, { id: 'zc-j3' }, { id: 'zc-j4' }, { id: 'zc-j5' }],
   fonte: {
     b98: { r: 'Código Civil, arts. 98 e 99', u: B, t: 'Artigo 98. São públicos os bens do domínio nacional pertencentes às pessoas jurídicas de <b>direito público interno</b>; todos os outros são particulares, seja qual for a pessoa a que pertencerem. Artigo 99. São bens públicos: I - os de <b>uso comum do povo</b>, tais como rios, mares, estradas, ruas e praças; II - os de <b>uso especial</b>, tais como edifícios ou terrenos destinados a serviço ou estabelecimento da administração […]; III - os <b>dominicais</b>, que constituem o patrimônio das pessoas jurídicas de direito público […]' },
     b100: { r: 'Código Civil, arts. 100 e 101', u: B, t: 'Artigo 100. Os bens públicos de uso comum do povo e os de uso especial são <b>inalienáveis, enquanto conservarem a sua qualificação</b>, na forma que a lei determinar. Artigo 101. Os bens públicos <b>dominicais podem ser alienados</b>, observadas as exigências da lei.' },

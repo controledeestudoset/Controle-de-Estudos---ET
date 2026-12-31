@@ -32,18 +32,7 @@ centralAdd({
       av: ['Quem responde por <b>um</b> suprimento ainda pode receber outro. Por <b>dois</b>, não.', 'Devolução no <b>ano seguinte</b> é receita, e não anulação.', 'Não prestou contas? Abre-se a <b>tomada de contas</b>.'] }
   ],
   bizus: ['Processado passou pela liquidação.', 'Fim de mandato: sem caixa, sem dívida.', 'DEA: conta velha, empenho novo.', 'Adiantou? Já estava empenhado.', 'Dois suprimentos abertos, nada de terceiro.'],
-  jogos: [
-    { id: 'wt-j1', tipo: 'liga', t: 'Processado ou não processado?', op: ['Processado', 'Não processado'], itens: [
-      { q: 'Material entregue e conferido, sem pagamento', r: 0, e: 'A liquidação já ocorreu.' }, { q: 'Serviço empenhado, ainda não prestado', r: 1, e: 'Falta a liquidação.' }] },
-    { id: 'wt-j2', tipo: 'liga', t: 'Mandato até 31/12. O prefeito pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Contratar em agosto e pagar tudo em outubro', r: 0, e: 'A despesa cabe no mandato.' }, { q: 'Deixar parcela para janeiro, sem caixa', r: 1, e: 'É o que a LRF proíbe.' }] },
-    { id: 'wt-j3', tipo: 'liga', t: 'Restos a pagar ou DEA?', op: ['Restos a pagar', 'DEA'], itens: [
-      { q: 'Empenho do ano passado, ainda válido', r: 0, e: 'O empenho vem do ano anterior.' }, { q: 'Direito reconhecido só neste ano', r: 1, e: 'Exige empenho novo.' }] },
-    { id: 'wt-j4', tipo: 'liga', t: 'Cabe suprimento de fundos?', op: ['Cabe', 'Não cabe'], itens: [
-      { q: 'Conserto urgente do carro em viagem', r: 0, e: 'Exige pronto pagamento.' }, { q: 'Compra anual e planejada de papel', r: 1, e: 'Segue o caminho normal.' }] },
-    { id: 'wt-j5', tipo: 'liga', t: 'A sobra devolvida é…', op: ['Anulação de despesa', 'Receita orçamentária'], itens: [
-      { q: 'Devolvida no mesmo ano', r: 0, e: 'A despesa daquele ano diminui.' }, { q: 'Devolvida no ano seguinte', r: 1, e: 'O ano da despesa já fechou.' }] }
-  ],
+  jogos: [{ id: 'wt-j1' }, { id: 'wt-j2' }, { id: 'wt-j3' }, { id: 'wt-j4' }, { id: 'wt-j5' }],
   fonte: {
     d67: { r: 'Decreto 93.872/1986, art. 67', u: D, t: 'Artigo 67. Considerem-se Restos a Pagar as despesas <b>empenhadas e não pagas até 31 de dezembro</b>, distinguindo-se as despesas processadas das não processadas (Lei nº 4.320/64, art. 36).<br>§ 1º Entendem-se por processadas e não processadas, respectivamente, as despesas <b>liquidadas</b> e as <b>não liquidadas</b>, na forma prevista neste decreto.<br>§ 2º O registro dos Restos a Pagar far-se-á por <b>exercício e por credor</b>.' },
     d68: { r: 'Decreto 93.872/1986, art. 68, §§ 1º e 2º', u: D, t: 'Artigo 68 […] § 1º A inscrição prevista no caput como restos a pagar <b>não processados</b> fica condicionada à <b>indicação pelo ordenador de despesas</b>.<br>§ 2º Os restos a pagar inscritos na condição de não processados e que não forem liquidados serão <b>bloqueados</b> pela Secretaria do Tesouro Nacional do Ministério da Fazenda em <b>30 de junho do segundo ano subsequente</b> ao de sua inscrição […].' },

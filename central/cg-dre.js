@@ -40,18 +40,15 @@ centralAdd({
   ],
   bizus: ['Ganhou, entra. Recebeu? Tanto faz.', 'Desconto na nota: dedução. Desconto no boleto: despesa.', 'Frete de compra é custo; frete de venda é despesa.', 'DEAPF: cada um come do que o outro deixou.', 'DRA = DRE + ORA. Dinheiro de sócio não entra.'],
   jogos: [
-    { id: 'dr-j1', tipo: 'separa', t: 'Entra na DRE de dezembro?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Venda feita em dezembro para receber em março', r: 0, e: 'Receita ganha, mesmo sem recebimento.' }, { q: 'Adiantamento recebido por entrega futura', r: 1, e: 'É passivo até a entrega.' }, { q: 'Salário de dezembro pago em janeiro', r: 0, e: 'Despesa incorrida em dezembro.' }] },
-    { id: 'dr-j2', tipo: 'liga', t: 'Onde classificar?', op: ['Dedução da receita', 'Custo', 'Despesa'], itens: [
-      { q: 'Desconto incondicional', r: 0, e: 'Dado na própria nota.' }, { q: 'Desconto por pagamento antecipado do cliente', r: 2, e: 'É despesa financeira.' }, { q: 'Mercadoria entregue ao cliente', r: 1, e: 'É o CMV.' }, { q: 'ICMS sobre vendas', r: 0, e: 'Tributo sobre vendas.' }] },
-    { id: 'dr-j3', tipo: 'separa', t: 'Muda o lucro bruto?', op: ['Muda', 'Não muda'], itens: [
-      { q: 'Devolução de vendas', r: 0, e: 'Reduz a receita líquida.' }, { q: 'Salário da equipe administrativa', r: 1, e: 'Aparece depois do lucro bruto.' }, { q: 'Juros de empréstimo', r: 1, e: 'É despesa financeira.' }, { q: 'Aumento do CMV', r: 0, e: 'Reduz o lucro bruto.' }] },
-    { id: 'dr-j4', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'As participações são calculadas de forma sucessiva, começando pelos [empregados].', c: 'debenturistas', e: 'A ordem é DEAPF.' },
-      { q: 'Os prejuízos acumulados são deduzidos [depois] de qualquer participação.', c: 'antes', e: 'Lei 6.404, art. 189.' }] },
-    { id: 'dr-j5', tipo: 'liga', t: 'Aparece em quê?', op: ['Resultado do período', 'ORA', 'Nenhum dos dois'], itens: [
-      { q: 'Ajuste de conversão de operação no exterior', r: 1, e: 'É outro resultado abrangente.' }, { q: 'Aporte de capital dos sócios', r: 2, e: 'Transação com os sócios.' }, { q: 'Despesa de aluguel', r: 0, e: 'Vai para a DRE.' }] }
-  ],
+    { id: 'dr-j1', itens: [
+      { q: 'A comissão sobre vendas feitas em dezembro e paga em janeiro deve ser reconhecida como despesa de janeiro, quando ocorre o desembolso.', gab: 'E', x: ['de janeiro, quando ocorre o desembolso', 'de dezembro, quando ocorre a venda'], com: 'A despesa acompanha a <b>receita</b> que ajudou a gerar.' },
+      { q: 'Uma receita ganha no exercício entra na demonstração do resultado ainda que o cliente só pague no exercício seguinte.', gab: 'C', com: 'É a <b>competência</b>: o recebimento não importa.' }] },
+    { id: 'dr-j2' },
+    { id: 'dr-j3', itens: [
+      { q: 'O frete pago pela empresa para entregar a mercadoria vendida integra o custo da mercadoria vendida e reduz o lucro bruto.', gab: 'E', x: ['integra o custo da mercadoria vendida e reduz o lucro bruto', 'é despesa com vendas e não altera o lucro bruto'], com: 'O frete que entra no custo é o da <b>compra</b>.' },
+      { q: 'Com lucro bruto de R$ 90.000, despesas com vendas de R$ 20.000, administrativas de R$ 25.000 e financeiras de R$ 8.000, além de receitas financeiras de R$ 3.000, o resultado antes do imposto de renda é de R$ 37.000.', gab: 'E', x: ['R$ 37.000', 'R$ 40.000'], com: 'A despesa financeira entra <b>líquida</b>: 8.000 − 3.000 = 5.000. Então, 90.000 − 45.000 − 5.000 = 40.000.' }] },
+    { id: 'dr-j4' },
+    { id: 'dr-j5' }],
   fonte: {
     a187: { r: 'Lei 6.404/1976, art. 187, I e II', u: L, t: 'A demonstração do resultado do exercício discriminará:<br>I - a <b>receita bruta</b> das vendas e serviços, as <b>deduções</b> das vendas, os <b>abatimentos</b> e os <b>impostos</b>;<br>II - a <b>receita líquida</b> das vendas e serviços, o <b>custo</b> das mercadorias e serviços vendidos e o <b>lucro bruto</b>;' },
     a187b: { r: 'Lei 6.404/1976, art. 187, III a V', u: L, t: 'III - as despesas com as <b>vendas</b>, as despesas <b>financeiras, deduzidas das receitas</b>, as despesas <b>gerais e administrativas</b>, e outras despesas operacionais;<br>IV – o <b>lucro ou prejuízo operacional</b>, as outras receitas e as outras despesas;<br>V - o resultado do exercício <b>antes do Imposto sobre a Renda</b> e a provisão para o imposto;' },
@@ -61,6 +58,7 @@ centralAdd({
     a190: { r: 'Lei 6.404/1976, arts. 190 e 191', u: L, t: 'Art. 190. As participações estatutárias de empregados, administradores e partes beneficiárias serão determinadas, <b>sucessivamente e nessa ordem</b>, com base nos lucros que <b>remanescerem depois de deduzida a participação anteriormente calculada</b>.<br>Art. 191. <b>Lucro líquido</b> do exercício é o resultado do exercício que <b>remanescer depois de deduzidas as participações</b> de que trata o artigo 190.' }
   },
   lei: [['p1'], ['a187'], ['a187b'], ['a187c', 'a189', 'a190'], []],
+  blk: [['dr-c1', 'dr-c10', 'dr-c13', 'dr-c14'], ['dr-c2', 'dr-c3', 'dr-c4', 'dr-c5'], ['dr-c6'], ['dr-c7', 'dr-c8', 'dr-c12'], ['dr-c9', 'dr-c11']],
   subs: [['com', 'Competência'], ['est', 'Estrutura da DRE'], ['par', 'Participações'], ['dra', 'DRA']],
   tec: [],
   cards: [

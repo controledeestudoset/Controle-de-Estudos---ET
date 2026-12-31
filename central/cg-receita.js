@@ -34,18 +34,7 @@ centralAdd({
       av: ['Vale a <b>essência</b>, e não o nome do contrato.', 'No operacional, quem deprecia o bem é o <b>dono</b>.', 'No financeiro, o bem <b>sai</b> do balanço do dono e entra um valor a receber.'] }
   ],
   bizus: ['Entregou, reconheceu. Recebeu antes, deve.', 'Usa enquanto faz: receita aos poucos.', 'Intermediário só ganha a comissão.', 'Alugou para usar: ativo de um lado, passivo do outro.', 'Dono: quem ficou com o risco?'],
-  jogos: [
-    { id: 'jw-j1', tipo: 'liga', t: 'Já é receita?', op: ['Já é', 'Ainda não'], itens: [
-      { q: 'O cliente pagou, mas nada foi entregue', r: 1, e: 'É passivo.' }, { q: 'O produto foi entregue, e o cliente pagará depois', r: 0, e: 'O caixa não define a receita.' }] },
-    { id: 'jw-j2', tipo: 'liga', t: 'De uma vez ou aos poucos?', op: ['De uma vez', 'Aos poucos'], itens: [
-      { q: 'Limpeza mensal de escritório', r: 1, e: 'O cliente usa enquanto recebe.' }, { q: 'Venda de uma geladeira', r: 0, e: 'O controle passa na entrega.' }] },
-    { id: 'jw-j3', tipo: 'liga', t: 'Entra na receita?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Valor que o intermediário repassa ao dono', r: 1, e: 'Só a comissão é dele.' }, { q: 'Comissão do intermediário', r: 0, e: 'É o ganho dele.' }] },
-    { id: 'jw-j4', tipo: 'liga', t: 'Aluguel: o que fazer?', op: ['Balanço', 'Só despesa'], itens: [
-      { q: 'Contrato de 10 meses, com a dispensa', r: 1, e: 'É de curto prazo.' }, { q: 'Loja alugada por 5 anos', r: 0, e: 'Tem direito de uso e passivo.' }] },
-    { id: 'jw-j5', tipo: 'liga', t: 'Para o dono do bem', op: ['Financeiro', 'Operacional'], itens: [
-      { q: 'Aluguel de carro por 2 dias', r: 1, e: 'Os riscos ficam com o dono.' }, { q: 'O bem passa ao usuário no fim', r: 0, e: 'É quase uma venda a prazo.' }] }
-  ],
+  jogos: [{ id: 'jw-j1' }, { id: 'jw-j2' }, { id: 'jw-j3' }, { id: 'jw-j4' }, { id: 'jw-j5' }],
   fonte: {
     w187: { r: 'Lei 6.404/1976, art. 187, § 1º', u: S, t: '§ 1º Na determinação do resultado do exercício serão computados: a) as <b>receitas e os rendimentos ganhos</b> no período, <b>independentemente da sua realização em moeda</b>; e b) os custos, despesas, encargos e perdas, pagos ou <b>incorridos</b>, correspondentes a essas receitas e rendimentos.' },
     w179: { r: 'Lei 6.404/1976, art. 179, IV', u: S, t: 'IV – no ativo <b>imobilizado</b>: os direitos que tenham por objeto bens corpóreos destinados à manutenção das atividades da companhia ou da empresa ou exercidos com essa finalidade, <b>inclusive</b> os decorrentes de operações que transfiram à companhia os <b>benefícios, riscos e controle</b> desses bens;' }

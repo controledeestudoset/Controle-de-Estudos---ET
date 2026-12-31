@@ -34,18 +34,7 @@ centralAdd({
       av: ['Pagar salário do mês passado é <b>permutativo</b>: a despesa já foi lançada.', 'Pagar dividendo já declarado <b>não</b> reduz o PL de novo.', 'Adiantamento de cliente não é receita: surge uma <b>obrigação</b>.'] }
   ],
   bizus: ['Mudou o patrimônio? É fato.', 'Permutativo: o PL fica parado.', 'Só receita ou só despesa: modificativo.', 'Juro ou desconto no pagamento: misto.', 'Pagar o que já foi lançado é permuta.'],
-  jogos: [
-    { id: 'jb-j1', tipo: 'liga', t: 'Ato ou fato?', op: ['Ato', 'Fato'], itens: [
-      { q: 'Incêndio no estoque', r: 1, e: 'O patrimônio diminuiu.' }, { q: 'Assinar a contratação de um vendedor', r: 0, e: 'Ainda não há salário a pagar.' }] },
-    { id: 'jb-j2', tipo: 'liga', t: 'O PL muda?', op: ['Muda', 'Não muda'], itens: [
-      { q: 'Comprar mercadoria a prazo', r: 1, e: 'Sobem ativo e passivo.' }, { q: 'Registrar a conta de luz do mês', r: 0, e: 'É despesa.' }] },
-    { id: 'jb-j3', tipo: 'liga', t: 'Aumentativo ou diminutivo?', op: ['Aumentativo', 'Diminutivo'], itens: [
-      { q: 'Declarar dividendo', r: 1, e: 'O PL cai.' }, { q: 'Sócio integraliza capital', r: 0, e: 'O PL sobe.' }] },
-    { id: 'jb-j4', tipo: 'liga', t: 'Qual misto?', op: ['Aumentativo', 'Diminutivo'], itens: [
-      { q: 'Pagar conta com juros', r: 1, e: 'Os juros são despesa.' }, { q: 'Pagar conta com desconto', r: 0, e: 'O desconto obtido é receita.' }] },
-    { id: 'jb-j5', tipo: 'liga', t: 'Classifique', op: ['Permutativo', 'Modificativo', 'Misto'], itens: [
-      { q: 'Pagar salário do mês passado', r: 0, e: 'A despesa já estava lançada.' }, { q: 'Vender carro com lucro', r: 2, e: 'Há troca e ganho.' }, { q: 'Lançar o salário do mês', r: 1, e: 'Só despesa e obrigação.' }] }
-  ],
+  jogos: [{ id: 'jb-j1' }, { id: 'jb-j2' }, { id: 'jb-j3' }, { id: 'jb-j4' }, { id: 'jb-j5' }],
   fonte: {},
   lei: [],
   subs: [['ato', 'Ato ou fato'], ['per', 'Fato permutativo'], ['mod', 'Fato modificativo'], ['mis', 'Fato misto'], ['cla', 'Como classificar']],

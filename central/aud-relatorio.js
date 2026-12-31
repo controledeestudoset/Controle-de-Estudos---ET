@@ -31,18 +31,13 @@ centralAdd({
   ],
   bizus: ['Modificada tem três: ressalva, adversa e abstenção.', 'Com prova e espalhado: ADVERSA. Sem prova e espalhado: ABSTENÇÃO.', 'Primeiro pede para retirar; renunciar é o fim da fila.', 'Ênfase Está nas demonstrações; Outros está fOra.', '“Possíveis” efeitos: faltou evidência.'],
   jogos: [
-    { id: 'op-j1', tipo: 'separa', t: 'Opinião modificada ou não?', op: ['Modificada', 'Não modificada'], itens: [
-      { q: 'Opinião com ressalva', r: 0, e: 'NBC TA 705.' }, { q: 'Opinião sem ressalva, com parágrafo de ênfase', r: 1, e: 'A ênfase não afeta a opinião.' }, { q: 'Abstenção de opinião', r: 0, e: 'É um dos três tipos.' }, { q: 'Opinião adversa', r: 0, e: 'É um dos três tipos.' }] },
-    { id: 'op-j2', tipo: 'liga', t: 'Qual opinião?', op: ['Com ressalva', 'Adversa', 'Abstenção'], itens: [
-      { q: 'Distorção relevante e generalizada, com evidência', r: 1, e: 'Há prova do problema.' }, { q: 'Distorção relevante, só nos estoques e sem ser parcela substancial', r: 0, e: 'Não é generalizada.' }, { q: 'Sem evidência, efeitos possíveis generalizados', r: 2, e: 'Não há base para opinar.' }, { q: 'Sem evidência, efeitos possíveis não generalizados', r: 0, e: 'A ressalva também cabe aqui.' }] },
-    { id: 'op-j3', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'Diante da limitação, a primeira providência do auditor é [renunciar ao trabalho].', c: 'solicitar que a administração a retire', e: 'NBC TA 705, item 11.' },
-      { q: 'Se a renúncia não for praticável, o auditor deve emitir [ressalva] quando os efeitos possíveis forem generalizados.', c: 'abstenção', e: 'NBC TA 705, item 13(b)(ii).' }] },
-    { id: 'op-j4', tipo: 'separa', t: 'Ênfase ou outros assuntos?', op: ['Ênfase', 'Outros assuntos'], itens: [
-      { q: 'Assunto divulgado em nota explicativa', r: 0, e: 'Refere-se ao que está nas demonstrações.' }, { q: 'Assunto não divulgado nas demonstrações, útil para entender a auditoria', r: 1, e: 'NBC TA 706, item 7(b).' }, { q: 'Incerteza sobre litígio excepcional, bem divulgada', r: 0, e: 'Exemplo da própria norma.' }] },
-    { id: 'op-j5', tipo: 'separa', t: 'Qual frase usar na ressalva?', op: ['Exceto pelos efeitos', 'Exceto pelos possíveis efeitos'], itens: [
-      { q: 'O auditor constatou erro relevante em uma conta', r: 0, e: 'O efeito é conhecido.' }, { q: 'O auditor não conseguiu evidência sobre uma conta', r: 1, e: 'O efeito é só possível.' }] }
-  ],
+    { id: 'op-j1', itens: [
+      { q: 'A abstenção de opinião, por não conter uma conclusão do auditor, não é considerada opinião modificada.', gab: 'E', x: ['não é', 'é'], com: 'São três modificadas: <b>ressalva</b>, <b>adversa</b> e <b>abstenção</b>.' },
+      { q: 'Havendo distorção relevante, mas não generalizada, o auditor deve emitir opinião adversa.', gab: 'E', x: ['adversa', 'com ressalva'], com: 'A <b>adversa</b> exige efeito relevante <b>e</b> generalizado.' }] },
+    { id: 'op-j2' },
+    { id: 'op-j3' },
+    { id: 'op-j4' },
+    { id: 'op-j5' }],
   fonte: {
     n5: { r: 'NBC TA 705, item 5(b)', u: N + '705.pdf', t: '<b>Opinião modificada</b> compreende “Opinião com ressalva”, “Opinião adversa” ou “Abstenção de opinião” sobre as demonstrações contábeis.' },
     n5a: { r: 'NBC TA 705, item 5(a)', u: N + '705.pdf', t: 'Efeitos <b>generalizados</b> sobre as demonstrações contábeis são aqueles que, no julgamento do auditor:<br>(i) <b>não estão restritos</b> aos elementos, contas ou itens específicos das demonstrações contábeis;<br>(ii) se estiverem restritos, representam ou poderiam representar <b>parcela substancial</b> das demonstrações contábeis; ou<br>(iii) em relação às divulgações, são <b>fundamentais para o entendimento</b> das demonstrações contábeis pelos usuários;' },
@@ -56,6 +51,7 @@ centralAdd({
     r23: { r: 'NBC TA 700, itens 20, 21 e 23', u: N + '700.pdf', t: '20. O relatório do auditor deve ser <b>por escrito</b>.<br>21. O relatório do auditor deve ter título que indique claramente que é o relatório do <b>auditor independente</b>.<br>23. A <b>primeira seção</b> do relatório do auditor deve incluir a opinião do auditor independente e deve ter “<b>Opinião</b>” como título.' }
   },
   lei: [['n5'], ['n7', 'n8', 'n5a'], ['n11', 'n13'], ['e7', 'ea7'], ['r23', 'n17']],
+  blk: [['op-c1'], ['op-c2', 'op-c3', 'op-c9'], ['op-c6'], ['op-c4', 'op-c5'], ['op-c7', 'op-c8']],
   subs: [['tipo', 'Tipos de opinião'], ['lim', 'Limitação ao trabalho'], ['enf', 'Ênfase e outros assuntos'], ['forma', 'Forma do relatório']],
   tec: [],
   cards: [

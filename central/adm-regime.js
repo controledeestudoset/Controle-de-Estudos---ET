@@ -35,18 +35,7 @@ centralAdd({
       av: ['A anulação <b>atinge direitos de alguém</b>? É preciso ouvir essa pessoa antes.', '<b>Ilegal</b> se anula. <b>Inconveniente</b> se revoga.', 'Ministério sobre autarquia é <b>tutela</b>, e não autotutela.'] }
   ],
   bizus: ['Supremacia dá poder; indisponibilidade dá limite.', 'LIMPE está escrito no art. 37.', 'Adequado, necessário e na medida.', 'Pode mudar de ideia, mas só para a frente.', 'Autotutela: meus atos. Tutela: as entidades.'],
-  jogos: [
-    { id: 'yu-j1', tipo: 'liga', t: 'Qual pilar?', op: ['Supremacia', 'Indisponibilidade'], itens: [
-      { q: 'O agente não pode vender um terreno público como quiser', r: 1, e: 'É um limite: o bem não é dele.' }, { q: 'O poder público desapropria um terreno', r: 0, e: 'É um poder sobre o particular.' }] },
-    { id: 'yu-j2', tipo: 'liga', t: 'Qual princípio foi ferido?', op: ['Impessoalidade', 'Publicidade', 'Eficiência'], itens: [
-      { q: 'A placa da obra traz o nome do prefeito', r: 0, e: 'É promoção pessoal.' }, { q: 'O órgão esconde um contrato comum', r: 1, e: 'O ato deveria ser aberto.' }, { q: 'O posto gasta muito e atende mal', r: 2, e: 'O resultado é ruim.' }] },
-    { id: 'yu-j3', tipo: 'liga', t: 'Qual teste da proporcionalidade?', op: ['Adequação', 'Necessidade'], itens: [
-      { q: 'Havia uma medida mais leve?', r: 1, e: 'Compara os meios.' }, { q: 'A medida resolve o problema?', r: 0, e: 'Vê se o meio serve.' }] },
-    { id: 'yu-j4', tipo: 'liga', t: 'A Administração pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Mudar a interpretação para casos futuros', r: 0, e: 'Vale para a frente.' }, { q: 'Aplicar a nova interpretação a casos antigos', r: 1, e: 'A lei proíbe.' }] },
-    { id: 'yu-j5', tipo: 'liga', t: 'Autotutela ou tutela?', op: ['Autotutela', 'Tutela'], itens: [
-      { q: 'O ministério fiscaliza uma autarquia', r: 1, e: 'São pessoas diferentes.' }, { q: 'O órgão anula a própria portaria', r: 0, e: 'É o próprio ato.' }] }
-  ],
+  jogos: [{ id: 'yu-j1' }, { id: 'yu-j2' }, { id: 'yu-j3' }, { id: 'yu-j4' }, { id: 'yu-j5' }],
   fonte: {
     c37: { r: 'CF, art. 37, caput', u: C, t: 'Artigo 37. A administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de <b>legalidade, impessoalidade, moralidade, publicidade e eficiência</b> […]' },
     c37p1: { r: 'CF, art. 37, § 1º', u: C, t: '§ 1º A publicidade dos atos, programas, obras, serviços e campanhas dos órgãos públicos deverá ter caráter <b>educativo, informativo ou de orientação social</b>, dela não podendo constar nomes, símbolos ou imagens que caracterizem <b>promoção pessoal</b> de autoridades ou servidores públicos.' },
@@ -124,7 +113,7 @@ centralAdd({
       alt: ['certo, pois o que não é proibido é permitido;', 'certo, se o valor for baixo;', 'errado, pois só o prefeito pode criar taxa por ordem escrita;', 'errado, pois o agente público precisa de lei que permita;', 'certo, se os usuários concordarem.'], gab: 3, com: 'Para a Administração, o silêncio da lei é <b>proibição</b>.', ex: ['Essa regra vale para o particular.', 'O valor não supre a falta de lei.', 'Nem o prefeito pode criar taxa sem lei.', '', 'A concordância não supre a falta de lei.'] },
     { id: 'yu-fgv10', b: 'FGV', tipo: 'ME', s: 'exp', d: 3, k: 'yu-c4', pg: 'xx-xx', q: 'Um ato respeitou a letra da lei, mas feriu a moralidade e a impessoalidade. Um juiz o anulou. À luz da juridicidade, a anulação é:',
       alt: ['errada, pois só a lei escrita vincula o administrador;', 'errada, pois princípio serve apenas para interpretar;', 'correta, pois o administrador se sujeita à lei e aos princípios;', 'correta, pois todo ato administrativo pode ser anulado sem motivo;', 'errada, pois só a própria Administração pode anular.'], gab: 2, com: 'Juridicidade é a legalidade <b>ampliada</b>.', ex: ['Os princípios também vinculam.', 'O princípio tem força obrigatória.', '', 'A anulação exige ilegalidade.', 'O Judiciário também pode anular.'] },
-    { id: 'yu-fgv11', b: 'FGV', tipo: 'ME', s: 'raz', d: 3, k: 'yu-c8', l: ['c37', 'p2'], pg: 'xxxx-', q: 'Uma aluna procura onde a razoabilidade aparece escrita como princípio da Administração Pública federal. Ela deve consultar:',
+    { id: 'yu-fgv11', b: 'FGV', tipo: 'ME', s: 'raz', d: 3, k: 'yu-c8', l: ['c37', 'p2'], pg: 'xxxx-', q: 'Um recurso administrativo federal invoca o princípio da razoabilidade e precisa indicar o texto que o prevê de forma expressa. Deve citar:',
       alt: ['o caput do art. 37 da Constituição, onde ela é o sexto princípio;', 'o caput do art. 5º da Constituição;', 'apenas as decisões dos tribunais;', 'nenhum texto, pois ela só existe na doutrina;', 'a Lei 9.784, que cuida do processo administrativo federal.'], gab: 4, com: 'No caput do art. 37 estão só os cinco do <b>LIMPE</b>.', ex: ['O caput traz cinco princípios, e ela não está entre eles.', 'O texto não a cita como princípio da Administração.', 'Há previsão em lei.', 'Há previsão em lei.', ''] },
     { id: 'yu-fgv12', b: 'FGV', tipo: 'ME', s: 'raz', d: 2, k: 'yu-c9', l: ['p2u'], pg: '-xxxx', q: 'Um órgão negou uma licença e escreveu apenas: "indefiro". A dona do pedido quer saber o que faltou. Faltou:',
       alt: ['a indicação dos fatos e do direito que justificam a decisão;', 'a autorização do Judiciário;', 'a assinatura de duas testemunhas;', 'a concordância da interessada;', 'a publicação em jornal particular.'], gab: 0, com: 'Isso é a <b>motivação</b>, que permite entender e contestar a decisão.', ex: ['', 'O órgão decide sem essa autorização.', 'A lei não exige testemunhas.', 'A decisão não depende da concordância.', 'Isso não é exigido.'] },

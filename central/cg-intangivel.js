@@ -31,18 +31,7 @@ centralAdd({
       av: ['A mesma <b>marca</b> é ativo quando comprada e despesa quando criada dentro.', 'O ágio comprado aparece na compra de outro <b>negócio</b>. Pelas normas contábeis, <b>não</b> se amortiza.', 'Ágio <b>criado dentro</b> não é registrado.'] }
   ],
   bizus: ['Separa ou tem contrato? É identificável.', 'Curso e propaganda: despesa.', 'Pesquisa é despesa; desenvolvimento pode ser ativo.', 'Indefinida: não amortiza, mas testa todo ano.', 'Marca da casa não vai para o balanço.'],
-  jogos: [
-    { id: 'jl-j1', tipo: 'liga', t: 'É intangível da empresa?', op: ['É', 'Não é'], itens: [
-      { q: 'Funcionários talentosos', r: 1, e: 'A empresa não controla as pessoas.' }, { q: 'Patente comprada', r: 0, e: 'É um direito controlado.' }] },
-    { id: 'jl-j2', tipo: 'liga', t: 'Entra no custo do software?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Curso para os usuários', r: 1, e: 'É despesa.' }, { q: 'Imposto não recuperável', r: 0, e: 'Faz parte do preço pago.' }] },
-    { id: 'jl-j3', tipo: 'liga', t: 'Pesquisa ou desenvolvimento?', op: ['Pesquisa', 'Desenvolvimento'], itens: [
-      { q: 'Construir e testar um protótipo', r: 1, e: 'Aplica o que já se descobriu.' }, { q: 'Procurar um conhecimento novo', r: 0, e: 'Ainda não há produto.' }] },
-    { id: 'jl-j4', tipo: 'liga', t: 'Amortiza?', op: ['Amortiza', 'Não amortiza'], itens: [
-      { q: 'Marca com vida útil indefinida', r: 1, e: 'Faz o teste todo ano.' }, { q: 'Licença de 5 anos', r: 0, e: 'Tem prazo certo.' }] },
-    { id: 'jl-j5', tipo: 'liga', t: 'Ativo ou despesa?', op: ['Ativo', 'Despesa'], itens: [
-      { q: 'Marca criada pela própria empresa', r: 1, e: 'Não se separa do negócio.' }, { q: 'Marca comprada de outra empresa', r: 0, e: 'Tem custo conhecido.' }] }
-  ],
+  jogos: [{ id: 'jl-j1' }, { id: 'jl-j2' }, { id: 'jl-j3' }, { id: 'jl-j4' }, { id: 'jl-j5' }],
   fonte: {
     l179: { r: 'Lei 6.404/1976, art. 179, VI', u: S, t: 'VI – no <b>intangível</b>: os direitos que tenham por objeto <b>bens incorpóreos</b> destinados à manutenção da companhia ou exercidos com essa finalidade, inclusive o <b>fundo de comércio adquirido</b>.' },
     l183: { r: 'Lei 6.404/1976, art. 183, VII e § 2º, b', u: S, t: 'VII – os direitos classificados no intangível, pelo <b>custo incorrido na aquisição deduzido</b> do saldo da respectiva conta de <b>amortização</b>; […] § 2º […] b) <b>amortização</b>, quando corresponder à perda do valor do capital aplicado na aquisição de direitos da propriedade industrial ou comercial e quaisquer outros com existência ou exercício de <b>duração limitada</b>, ou cujo objeto sejam bens de utilização por <b>prazo legal ou contratualmente limitado</b>;' }

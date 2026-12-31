@@ -30,17 +30,13 @@ centralAdd({
   ],
   bizus: ['Auditor dá confiança, não garantia.', 'Empresa faz; auditor opina.', 'Razoável é alto, mas não é 100%.', 'Cético desconfia do dado, não acusa a pessoa.', 'Tem de ser e parecer independente.'],
   jogos: [
-    { id: 'ag-j1', tipo: 'separa', t: 'É objetivo da auditoria independente?', op: ['Sim', 'Não'], itens: [
-      { q: 'Aumentar a confiança nas demonstrações', r: 0, e: 'É o objetivo central.' }, { q: 'Garantir que a empresa não vai falir', r: 1, e: 'O auditor não garante o futuro.' }] },
-    { id: 'ag-j2', tipo: 'liga', t: 'Quem faz?', op: ['Administração', 'Auditor'], itens: [
-      { q: 'Elaborar as demonstrações', r: 0, e: 'Os números são da empresa.' }, { q: 'Emitir a opinião', r: 1, e: 'É o resultado da auditoria.' }] },
-    { id: 'ag-j3', tipo: 'separa', t: 'Sobre a segurança razoável, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'É um nível elevado de segurança', r: 0, e: 'Alto, mas não total.' }, { q: 'Zera o risco de auditoria', r: 1, e: 'O risco cai, mas não some.' }] },
-    { id: 'ag-j4', tipo: 'liga', t: 'Ceticismo ou julgamento?', op: ['Ceticismo', 'Julgamento'], itens: [
-      { q: 'Questionar um documento estranho', r: 0, e: 'É ficar alerta.' }, { q: 'Decidir o valor da materialidade', r: 1, e: 'Usa experiência e conhecimento.' }] },
-    { id: 'ag-j5', tipo: 'liga', t: 'Qual princípio?', op: ['Integridade', 'Objetividade', 'Confidencialidade'], itens: [
-      { q: 'Não revelar dados do cliente', r: 2, e: 'É o sigilo.' }, { q: 'Ser honesto e direto', r: 0, e: 'É a integridade.' }, { q: 'Não se deixar levar por conflito de interesse', r: 1, e: 'É a objetividade.' }] }
-  ],
+    { id: 'ag-j1' },
+    { id: 'ag-j2', itens: [
+      { q: 'A responsabilidade pela elaboração das demonstrações contábeis é dividida entre a administração e o auditor.', gab: 'E', x: ['dividida entre a administração e o auditor', 'da administração, e o auditor apenas expressa opinião sobre elas'], com: 'A auditoria <b>não transfere</b> essa responsabilidade.' },
+      { q: 'Manter os controles internos necessários à elaboração das demonstrações é responsabilidade do auditor independente.', gab: 'E', x: ['do auditor independente', 'da administração'], com: 'O auditor <b>avalia</b> o controle para planejar os seus testes.' }] },
+    { id: 'ag-j3' },
+    { id: 'ag-j4' },
+    { id: 'ag-j5' }],
   fonte: {},
   lei: [],
   subs: [['obj', 'Objetivo da auditoria'], ['res', 'Responsabilidades'], ['seg', 'Segurança razoável'], ['cet', 'Ceticismo e julgamento'], ['eti', 'Princípios éticos']],

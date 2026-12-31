@@ -34,17 +34,13 @@ centralAdd({
   ],
   bizus: ['Sem dolo, sem improbidade.', 'Herdeiro herda a dívida, não a pena.', 'Ganhou: 9. Perdeu o erário: 10. Está na lista: 11.', '14, 12 e 4: quanto menor o ganho, menor a pena.', 'Oito anos do fato; no recomeço, oito de novo.'],
   jogos: [
-    { id: 'im-j1', tipo: 'separa', t: 'Pode ser improbidade?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Servidor desvia verba de propósito', r: 0, e: 'Há dolo e resultado ilícito.' }, { q: 'Servidor erra um cálculo por descuido', r: 1, e: 'Culpa não basta.' }, { q: 'Prefeito assina ato de rotina, sem fim ilícito', r: 1, e: 'Lei 8.429, art. 1º, § 3º.' }] },
-    { id: 'im-j2', tipo: 'separa', t: 'Está sujeito a todas as sanções?', op: ['Está', 'Só repara'], itens: [
-      { q: 'Mesário sem remuneração que age com dolo', r: 0, e: 'É agente público para a lei.' }, { q: 'Herdeiro de quem causou o dano', r: 1, e: 'Até o limite da herança.' }, { q: 'Empresário que concorre dolosamente', r: 0, e: 'Lei 8.429, art. 3º.' }] },
-    { id: 'im-j3', tipo: 'liga', t: 'Qual espécie?', op: ['Enriquecimento', 'Prejuízo ao erário', 'Princípios'], itens: [
-      { q: 'Receber dinheiro para omitir ato de ofício', r: 0, e: 'Art. 9º, X.' }, { q: 'Nomear o irmão para cargo em comissão', r: 2, e: 'Art. 11, XI.' }, { q: 'Permitir a venda de bem público abaixo do preço de mercado', r: 1, e: 'Art. 10, IV.' }, { q: 'Usar carro oficial em proveito próprio', r: 0, e: 'Art. 9º, XII.' }] },
-    { id: 'im-j4', tipo: 'liga', t: 'Qual é o limite?', op: ['14 anos', '12 anos', '4 anos'], itens: [
-      { q: 'Direitos políticos, no prejuízo ao erário', r: 1, e: 'Art. 12, II.' }, { q: 'Proibição de contratar, contra os princípios', r: 2, e: 'Art. 12, III.' }, { q: 'Direitos políticos, no enriquecimento ilícito', r: 0, e: 'Art. 12, I.' }] },
-    { id: 'im-j5', tipo: 'separa', t: 'Depois do STF em 2026, vale?', op: ['Vale', 'Não vale'], itens: [
-      { q: 'Prescrição geral de oito anos', r: 0, e: 'Art. 23, caput.' }, { q: 'Prazo recomeça pela metade após a interrupção', r: 1, e: 'Declarado inconstitucional.' }, { q: 'Exigência de dolo', r: 0, e: 'Confirmada pelo STF.' }, { q: 'Absolvição criminal encerra sempre a ação', r: 1, e: 'Só em situações excepcionais.' }] }
-  ],
+    { id: 'im-j1' },
+    { id: 'im-j2' },
+    { id: 'im-j3', itens: [
+      { q: 'O agente que permite a terceiro usar, em obra particular, máquina do ente público, com perda patrimonial efetiva, pratica ato que importa enriquecimento ilícito.', gab: 'E', x: ['importa enriquecimento ilícito', 'causa prejuízo ao erário'], com: 'Usar em <b>proveito próprio</b>: art. 9º. Permitir que <b>outro</b> use: art. 10.' },
+      { q: 'As condutas que atentam contra os princípios da administração pública constam de rol taxativo, ao passo que os róis do enriquecimento ilícito e do prejuízo ao erário são exemplificativos.', gab: 'C', com: 'A mudança no art. 11 veio com a <b>Lei nº 14.230/2021</b>.' }] },
+    { id: 'im-j4' },
+    { id: 'im-j5' }],
   fonte: {
     cf: { r: 'CF, art. 37, § 4º', u: CF, t: 'Os atos de improbidade administrativa importarão a <b>suspensão dos direitos políticos</b>, a <b>perda da função pública</b>, a <b>indisponibilidade dos bens</b> e o <b>ressarcimento ao erário</b>, na forma e gradação previstas em lei, <b>sem prejuízo da ação penal</b> cabível.' },
     a1: { r: 'Lei 8.429/1992, art. 1º, §§ 1º a 4º', u: L, t: '§ 1º Consideram-se atos de improbidade administrativa as <b>condutas dolosas</b> tipificadas nos arts. 9º, 10 e 11 desta Lei, ressalvados tipos previstos em leis especiais.<br>§ 2º Considera-se dolo a <b>vontade livre e consciente de alcançar o resultado ilícito</b> tipificado nos arts. 9º, 10 e 11 desta Lei, <b>não bastando a voluntariedade</b> do agente.<br>§ 3º O <b>mero exercício da função</b> ou desempenho de competências públicas, sem comprovação de ato doloso com fim ilícito, <b>afasta a responsabilidade</b> por ato de improbidade administrativa.<br>§ 4º Aplicam-se ao sistema da improbidade disciplinado nesta Lei os princípios constitucionais do <b>direito administrativo sancionador</b>.' },

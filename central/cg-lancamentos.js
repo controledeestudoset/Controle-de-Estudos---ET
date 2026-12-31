@@ -41,18 +41,7 @@ centralAdd({
       av: ['Errou só a <b>conta</b>? É transferência, e não complementação.', 'Complementação também serve para <b>reduzir</b> o valor.', 'O erro não é apagado: corrige-se com <b>outro lançamento</b>.'] }
   ],
   bizus: ['Ativo e despesa crescem no débito.', 'Fórmulas: 11, 1V, V1, VV.', 'Diário por data, Razão por conta.', 'Balancete fechado não prova que está certo.', 'Conta errada, transfere; valor errado, complementa.'],
-  jogos: [
-    { id: 'ja-j1', tipo: 'liga', t: 'Aumenta com débito ou crédito?', op: ['Débito', 'Crédito'], itens: [
-      { q: 'Fornecedores', r: 1, e: 'É passivo.' }, { q: 'Estoques', r: 0, e: 'É ativo.' }] },
-    { id: 'ja-j2', tipo: 'liga', t: 'Qual fórmula?', op: ['1ª', '2ª', '3ª'], itens: [
-      { q: 'Um débito e dois créditos', r: 1, e: 'Vários no crédito.' }, { q: 'Dois débitos e um crédito', r: 2, e: 'Vários no débito.' }, { q: 'Um débito e um crédito', r: 0, e: 'É a mais simples.' }] },
-    { id: 'ja-j3', tipo: 'liga', t: 'Qual livro?', op: ['Diário', 'Razão'], itens: [
-      { q: 'Mostra o movimento de cada conta', r: 1, e: 'Organiza por conta.' }, { q: 'Mostra as operações dia a dia', r: 0, e: 'Organiza por data.' }] },
-    { id: 'ja-j4', tipo: 'liga', t: 'O balancete mostra?', op: ['Mostra', 'Não mostra'], itens: [
-      { q: 'Venda que ninguém registrou', r: 1, e: 'Débito e crédito continuam iguais.' }, { q: 'Débito de 80 com crédito de 800', r: 0, e: 'Os totais ficam diferentes.' }] },
-    { id: 'ja-j5', tipo: 'liga', t: 'Como corrigir?', op: ['Transferência', 'Complementação'], itens: [
-      { q: 'Lançou 70 em vez de 700', r: 1, e: 'Falta valor na conta certa.' }, { q: 'Debitou Móveis em vez de Veículos', r: 0, e: 'A conta estava errada.' }] }
-  ],
+  jogos: [{ id: 'ja-j1' }, { id: 'ja-j2' }, { id: 'ja-j3' }, { id: 'ja-j4' }, { id: 'ja-j5' }],
   fonte: {
     v1179: { r: 'Código Civil, arts. 1.179, caput e § 2º, 1.180, caput, e 1.182', u: V, t: 'Artigo 1.179. O empresário e a sociedade empresária são <b>obrigados a seguir um sistema de contabilidade</b>, mecanizado ou não, com base na escrituração uniforme de seus livros […], e a levantar anualmente o balanço patrimonial e o de resultado econômico. […] § 2º É <b>dispensado</b> das exigências deste artigo o <b>pequeno empresário</b> […]. Artigo 1.180. Além dos demais livros exigidos por lei, é <b>indispensável o Diário</b>, que pode ser substituído por fichas no caso de escrituração mecanizada ou eletrônica. […] Artigo 1.182. […] a escrituração ficará sob a responsabilidade de <b>contabilista legalmente habilitado</b>, salvo se nenhum houver na localidade.' },
     v1183: { r: 'Código Civil, arts. 1.183 e 1.184, caput e § 1º', u: V, t: 'Artigo 1.183. A escrituração será feita em <b>idioma e moeda corrente nacionais</b> e em forma contábil, por <b>ordem cronológica</b> de dia, mês e ano, <b>sem</b> intervalos em branco, nem entrelinhas, borrões, <b>rasuras</b>, emendas ou transportes para as margens. Parágrafo único. É <b>permitido o uso de código</b> de números ou de abreviaturas, que constem de livro próprio, regularmente autenticado. Artigo 1.184. No Diário serão lançadas, com individuação, clareza e caracterização do documento respectivo, <b>dia a dia</b> […], todas as operações relativas ao exercício da empresa. § 1º Admite-se a escrituração <b>resumida</b> do Diário, com totais que não excedam o período de <b>trinta dias</b> […], desde que utilizados livros auxiliares […]' },
@@ -140,8 +129,8 @@ centralAdd({
       alt: ['passivo e receita.', 'ativo e despesa.', 'patrimônio líquido e despesa.', 'ativo e receita.', 'passivo e patrimônio líquido.'], gab: 1, com: 'As outras aumentam com <b>crédito</b>.', ex: ['As duas aumentam com crédito.', '', 'O patrimônio líquido aumenta com crédito.', 'A receita aumenta com crédito.', 'Os dois aumentam com crédito.'] },
     { id: 'ja-fcc10', b: 'FCC', tipo: 'ME', s: 'lan', d: 2, k: 'ja-c4', pg: '-cccc', q: 'A compra de um móvel, com parte em dinheiro e parte a prazo, em um só lançamento, é de',
       alt: ['segunda fórmula.', 'terceira fórmula.', 'primeira fórmula.', 'quarta fórmula.', 'fórmula mista.'], gab: 0, com: 'Há <b>um</b> débito em Móveis e <b>dois</b> créditos.', ex: ['', 'Ela tem vários débitos.', 'Ela tem só um crédito.', 'Ela tem vários débitos.', 'Esse nome não existe.'] },
-    { id: 'ja-fcc11', b: 'FCC', tipo: 'ME', s: 'liv', d: 2, k: 'ja-c9', l: ['v1183'], pg: 'xxx-x', q: 'A escrituração resumida do Diário é admitida, com totais que não excedam trinta dias, desde que',
-      alt: ['o juiz autorize.', 'a empresa tenha prejuízo.', 'não haja vendas a prazo.', 'sejam utilizados livros auxiliares.', 'a empresa seja pública.'], gab: 3, com: 'Eles registram as operações de forma <b>individual</b>.', ex: ['O Código não exige isso.', 'O Código não exige isso.', 'O Código não exige isso.', '', 'O Código não exige isso.'] },
+    { id: 'ja-fcc11', b: 'FCC', tipo: 'ME', s: 'liv', d: 2, k: 'ja-c9', l: ['v1183'], pg: 'ccc-c', q: 'A escrituração resumida do Diário é admitida, com totais que não excedam trinta dias, desde que',
+      alt: ['haja autorização da Junta Comercial.', 'a empresa seja de pequeno porte.', 'não haja vendas a prazo.', 'sejam utilizados livros auxiliares.', 'as demonstrações sejam auditadas.'], gab: 3, com: 'Eles registram as operações de forma <b>individual</b>.', ex: ['O Código Civil não pede essa autorização.', 'A regra não depende do porte.', 'A regra não depende da forma de venda.', '', 'A auditoria não é condição.'] },
     { id: 'ja-fcc12', b: 'FCC', tipo: 'ME', s: 'bal', d: 2, k: 'ja-c11', pg: '-xxxx', q: 'O balancete de verificação não revela o erro de',
       alt: ['debitar a conta errada pelo valor certo.', 'lançar débito maior que o crédito.', 'lançar só o débito.', 'somar mal uma das colunas.', 'lançar só o crédito.'], gab: 0, com: 'Os totais continuam <b>iguais</b>.', ex: ['', 'Os totais ficam diferentes.', 'Os totais ficam diferentes.', 'As colunas ficam diferentes.', 'Os totais ficam diferentes.'] },
     { id: 'ja-fcc13', b: 'FCC', tipo: 'ME', s: 'cor', d: 1, k: 'ja-c13', pg: 'c-ccc', q: 'O lançamento que leva o valor da conta errada para a conta certa é',

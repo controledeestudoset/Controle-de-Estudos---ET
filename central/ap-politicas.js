@@ -29,17 +29,15 @@ centralAdd({
   ],
   bizus: ['O ciclo é mapa, e não trilho.', 'RE-distribuir é tirar de um e dar a outro.', 'Incremental é passo pequeno.', 'Quem está na rua também decide.', 'Eficácia: meta. Eficiência: meio. Efetividade: mudança.'],
   jogos: [
-    { id: 'pp-j1', tipo: 'liga', t: 'Que fase do ciclo?', op: ['Agenda', 'Formulação', 'Implementação'], itens: [
-      { q: 'O tema ganha atenção do governo', r: 0, e: 'O problema entra na pauta.' }, { q: 'Equipes atendem a população', r: 2, e: 'A política saiu do papel.' }, { q: 'Desenham-se as alternativas', r: 1, e: 'Vem antes da decisão.' }] },
-    { id: 'pp-j2', tipo: 'liga', t: 'Que tipo de política?', op: ['Distributiva', 'Redistributiva', 'Regulatória'], itens: [
-      { q: 'Proibição de fumar em local fechado', r: 2, e: 'Fixa regra de conduta.' }, { q: 'Reforma agrária', r: 1, e: 'Um grupo perde e outro ganha.' }, { q: 'Ponte para um Município', r: 0, e: 'Benefício local e custo espalhado.' }] },
-    { id: 'pp-j3', tipo: 'liga', t: 'Que modelo de decisão?', op: ['Incremental', 'Racional', 'Lata de lixo'], itens: [
-      { q: 'Pequeno ajuste no programa atual', r: 0, e: 'É o passo a passo.' }, { q: 'Análise de todas as alternativas', r: 1, e: 'Busca a melhor opção.' }, { q: 'Solução pronta em busca de problema', r: 2, e: 'A decisão surge do encontro casual.' }] },
-    { id: 'pp-j4', tipo: 'separa', t: 'É de cima para baixo ou de baixo para cima?', op: ['De cima para baixo', 'De baixo para cima'], itens: [
-      { q: 'A ponta só cumpre o plano da cúpula', r: 0, e: 'Decisão separada da execução.' }, { q: 'Professores adaptam o programa à escola', r: 1, e: 'Quem executa também molda.' }] },
-    { id: 'pp-j5', tipo: 'liga', t: 'Qual critério de avaliação?', op: ['Eficácia', 'Eficiência', 'Efetividade'], itens: [
-      { q: 'Cumpriu a meta de atendimentos', r: 0, e: 'Compara o feito com o previsto.' }, { q: 'Reduziu a mortalidade', r: 2, e: 'Mudou a realidade.' }, { q: 'Fez o mesmo com menos dinheiro', r: 1, e: 'Usou melhor os recursos.' }] }
-  ],
+    { id: 'pp-j1', itens: [
+      { q: 'O desenho das alternativas para enfrentar um problema público ocorre na fase de tomada de decisão.', gab: 'E', x: ['tomada de decisão', 'formulação'], com: 'Na <b>decisão</b>, escolhe-se uma das alternativas já desenhadas.' },
+      { q: 'O ciclo de políticas públicas é um modelo de análise, pois, na prática, as fases podem se misturar ou ocorrer fora de ordem.', gab: 'C', com: 'A banca costuma dizer que a sequência é <b>obrigatória</b>.' }] },
+    { id: 'pp-j2' },
+    { id: 'pp-j3' },
+    { id: 'pp-j4', itens: [
+      { q: 'O burocrata de nível de rua, por atuar na ponta da execução, não tem margem de decisão sobre a política pública.', gab: 'E', x: ['não tem', 'tem'], com: 'É a ideia central de <b>Lipsky</b>: quem atende também decide.' },
+      { q: 'O modelo de implementação de cima para baixo reconhece que quem executa a política a adapta à realidade.', gab: 'E', x: ['de cima para baixo', 'de baixo para cima'], com: 'No <b>top-down</b>, a cúpula decide e a ponta cumpre.' }] },
+    { id: 'pp-j5' }],
   fonte: {
     p16: { r: 'CF, art. 37, § 16 (EC 109/2021)', u: CF, t: 'Os órgãos e entidades da administração pública, individual ou conjuntamente, <b>devem realizar avaliação das políticas públicas</b>, inclusive com <b>divulgação</b> do objeto a ser avaliado e dos <b>resultados alcançados</b>, na forma da lei.' }
   },

@@ -37,18 +37,7 @@ centralAdd({
       av: ['<b>Patrocinada</b> tem tarifa e governo. <b>Administrativa</b>, só governo.', 'Na empresa da parceria, o governo <b>não pode</b> ter a maioria do capital votante.', 'Os 35 anos já <b>incluem</b> a prorrogação.'] }
   ],
   bizus: ['A empresa executa; o Estado continua dono do serviço.', 'Dívida não corta na sexta nem na véspera de feriado.', 'Permissão: pessoa física pode; vínculo precário.', 'Encampou, tem lei e paga antes. Caducou, a culpa é dela.', 'Patrocinada: usuário e governo. Administrativa: só governo.'],
-  jogos: [
-    { id: 'za-j1', tipo: 'liga', t: 'Geral ou individual?', op: ['Geral', 'Individual'], itens: [
-      { q: 'Telefone', r: 1, e: 'Dá para medir o uso.' }, { q: 'Policiamento das ruas', r: 0, e: 'Atende a todos, sem medida.' }] },
-    { id: 'za-j2', tipo: 'liga', t: 'O corte por dívida pode começar?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Na terça-feira comum, com aviso', r: 0, e: 'É dia útil e houve aviso.' }, { q: 'Na sexta-feira', r: 1, e: 'A lei proíbe.' }] },
-    { id: 'za-j3', tipo: 'liga', t: 'Concessão ou permissão?', op: ['Concessão', 'Permissão'], itens: [
-      { q: 'Aceita pessoa física', r: 1, e: 'A concessão exige empresa ou consórcio.' }, { q: 'Exige concorrência ou diálogo competitivo', r: 0, e: 'Está na definição da lei.' }] },
-    { id: 'za-j4', tipo: 'liga', t: 'Qual o nome?', op: ['Encampação', 'Caducidade', 'Rescisão'], itens: [
-      { q: 'O governo não cumpre, e a empresa vai à Justiça', r: 2, e: 'A iniciativa é da empresa.' }, { q: 'A empresa presta mal o serviço', r: 1, e: 'A culpa é dela.' }, { q: 'O governo retoma por interesse público', r: 0, e: 'Exige lei e indenização prévia.' }] },
-    { id: 'za-j5', tipo: 'liga', t: 'Qual concessão?', op: ['Comum', 'Patrocinada', 'Administrativa'], itens: [
-      { q: 'Pedágio + dinheiro do governo', r: 1, e: 'Os dois pagam.' }, { q: 'Presídio pago só pelo governo', r: 2, e: 'A Administração é a usuária.' }, { q: 'Só pedágio', r: 0, e: 'Não é PPP.' }] }
-  ],
+  jogos: [{ id: 'za-j1' }, { id: 'za-j2' }, { id: 'za-j3' }, { id: 'za-j4' }, { id: 'za-j5' }],
   fonte: {
     c175: { r: 'CF, art. 175, caput', u: C, t: 'Artigo 175. Incumbe ao Poder Público, na forma da lei, diretamente ou sob regime de concessão ou permissão, <b>sempre através de licitação</b>, a prestação de serviços públicos.' },
     l2: { r: 'Lei 8.987/1995, art. 2º, II e IV', u: L, t: 'II - <b>concessão</b> de serviço público: a delegação de sua prestação, feita pelo poder concedente, mediante licitação, na modalidade <b>concorrência ou diálogo competitivo</b>, a <b>pessoa jurídica ou consórcio de empresas</b> que demonstre capacidade para seu desempenho, por sua conta e risco e por <b>prazo determinado</b>; […] IV - <b>permissão</b> de serviço público: a delegação, <b>a título precário</b>, mediante licitação, da prestação de serviços públicos, feita pelo poder concedente à <b>pessoa física ou jurídica</b> que demonstre capacidade para seu desempenho, por sua conta e risco.' },

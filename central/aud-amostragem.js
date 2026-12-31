@@ -26,18 +26,7 @@ centralAdd({
       av: ['<b>Tolerável</b> sobe, amostra <b>diminui</b>. <b>Esperada</b> sobe, amostra <b>aumenta</b>.', 'População já <b>grande</b>: aumentar mais quase <b>não muda</b> a amostra.', 'Documento perdido, sem como testar? Conta como <b>desvio</b> ou <b>distorção</b>.'] }
   ],
   bizus: ['Amostra fala pela população.', 'Estatística: sorteio e probabilidade, juntos.', 'Sistemática tem intervalo; bloco vem em fila.', 'Eficácia é opinião; eficiência é trabalho.', 'Tolerável sobe, amostra desce.'],
-  jogos: [
-    { id: 'as-j1', tipo: 'liga', t: 'O que é?', op: ['População', 'Unidade de amostragem', 'Anomalia'], itens: [
-      { q: 'Todas as notas do ano', r: 0, e: 'É o conjunto completo.' }, { q: 'Uma nota do ano', r: 1, e: 'É um item do conjunto.' }, { q: 'Erro único, que não representa o resto', r: 2, e: 'É um ponto fora da curva.' }] },
-    { id: 'as-j2', tipo: 'separa', t: 'Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A amostragem estatística usa probabilidade', r: 0, e: 'E também seleção aleatória.' }, { q: 'A não estatística é proibida', r: 1, e: 'As duas são aceitas.' }] },
-    { id: 'as-j3', tipo: 'liga', t: 'Qual método?', op: ['Sistemática', 'Bloco', 'Aleatória'], itens: [
-      { q: 'Uma nota a cada 20', r: 0, e: 'Há intervalo fixo.' }, { q: 'Todas as notas de março, em sequência', r: 1, e: 'São itens seguidos.' }, { q: 'Notas sorteadas por computador', r: 2, e: 'Usa números aleatórios.' }] },
-    { id: 'as-j4', tipo: 'liga', t: 'O engano prejudica o quê?', op: ['Eficácia', 'Eficiência'], itens: [
-      { q: 'Não viu uma distorção que existia', r: 0, e: 'Pode levar à opinião errada.' }, { q: 'Viu distorção onde não havia', r: 1, e: 'Gera trabalho a mais.' }] },
-    { id: 'as-j5', tipo: 'liga', t: 'A amostra aumenta ou diminui?', op: ['Aumenta', 'Diminui'], itens: [
-      { q: 'O auditor quer mais segurança', r: 0, e: 'Mais certeza, mais itens.' }, { q: 'A distorção tolerável subiu', r: 1, e: 'Aceita mais erro, testa menos.' }] }
-  ],
+  jogos: [{ id: 'as-j1' }, { id: 'as-j2' }, { id: 'as-j3' }, { id: 'as-j4' }, { id: 'as-j5' }],
   fonte: {},
   lei: [],
   subs: [['con', 'Conceitos'], ['abo', 'Estatística ou não'], ['met', 'Métodos de seleção'], ['ris', 'Riscos'], ['tam', 'Tamanho e resultado']],

@@ -34,18 +34,7 @@ centralAdd({
       av: ['Nem toda reserva de lucros entra no teto: <b>três</b> ficam fora.', 'Reserva de capital só paga dividendo de ação <b>preferencial</b> com essa vantagem.', 'No prejuízo, a reserva de capital vem <b>depois</b> das de lucros.'] }
   ],
   bizus: ['Veio de investidor: capital. Veio do lucro: lucros.', 'Legal: 5% do lucro, até 20% do capital.', 'Contingência é perda futura; lucro a realizar é dinheiro futuro.', 'Estatuto calado: metade do lucro ajustado.', 'Fora do teto: contingências, incentivos e a realizar.'],
-  jogos: [
-    { id: 'jp-j1', tipo: 'liga', t: 'Qual reserva?', op: ['De capital', 'De lucros'], itens: [
-      { q: 'Reserva legal', r: 1, e: 'Sai do lucro líquido.' }, { q: 'Ágio na emissão de ações', r: 0, e: 'Foi pago por investidores.' }] },
-    { id: 'jp-j2', tipo: 'liga', t: 'A reserva legal pode ser usada?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Para pagar dividendos', r: 1, e: 'A lei só permite dois usos.' }, { q: 'Para cobrir prejuízo', r: 0, e: 'É um dos dois usos.' }] },
-    { id: 'jp-j3', tipo: 'liga', t: 'Qual reserva de lucros?', op: ['Contingências', 'Lucros a realizar', 'Retenção'], itens: [
-      { q: 'Lucro que ainda não virou dinheiro', r: 1, e: 'Fica para o dividendo futuro.' }, { q: 'Perda futura provável', r: 0, e: 'Protege o lucro de outro ano.' }, { q: 'Investimento previsto em orçamento', r: 2, e: 'A assembleia aprova o orçamento.' }] },
-    { id: 'jp-j4', tipo: 'liga', t: 'Na base do dividendo, soma ou subtrai?', op: ['Soma', 'Subtrai'], itens: [
-      { q: 'Reserva legal formada no ano', r: 1, e: 'Sai antes do dividendo.' }, { q: 'Reversão de contingência antiga', r: 0, e: 'O lucro volta para a conta.' }] },
-    { id: 'jp-j5', tipo: 'liga', t: 'Entra no teto do capital social?', op: ['Entra', 'Fica fora'], itens: [
-      { q: 'Reserva de incentivos fiscais', r: 1, e: 'É uma das três exceções.' }, { q: 'Reserva estatutária', r: 0, e: 'Conta para o limite.' }] }
-  ],
+  jogos: [{ id: 'jp-j1' }, { id: 'jp-j2' }, { id: 'jp-j3' }, { id: 'jp-j4' }, { id: 'jp-j5' }],
   fonte: {
     p182: { r: 'Lei 6.404/1976, art. 182, §§ 1º e 4º', u: S, t: '§ 1º Serão classificadas como <b>reservas de capital</b> as contas que registrarem: a) a contribuição do subscritor de ações que <b>ultrapassar o valor nominal</b> […]; b) o produto da alienação de <b>partes beneficiárias</b> e <b>bônus de subscrição</b>; […] § 4º Serão classificados como <b>reservas de lucros</b> as contas constituídas pela <b>apropriação de lucros</b> da companhia.' },
     p193: { r: 'Lei 6.404/1976, art. 193', u: S, t: 'Do lucro líquido do exercício, <b>5%</b> (cinco por cento) serão aplicados, <b>antes de qualquer outra destinação</b>, na constituição da reserva legal, que não excederá de <b>20%</b> (vinte por cento) do capital social. § 1º A companhia <b>poderá deixar</b> de constituir a reserva legal no exercício em que o saldo dessa reserva, acrescido do montante das reservas de capital […], exceder de <b>30%</b> (trinta por cento) do capital social. § 2º A reserva legal tem por fim assegurar a integridade do capital social e <b>somente</b> poderá ser utilizada para <b>compensar prejuízos ou aumentar o capital</b>.' },
@@ -145,7 +134,7 @@ centralAdd({
     { id: 'jp-fcc12', b: 'FCC', tipo: 'ME', s: 'out', d: 2, k: 'jp-c7', l: ['p195'], pg: 'xx-xx', q: 'A reserva de lucros a realizar pode ser formada quando',
       alt: ['houver prejuízo.', 'a reserva legal estiver no limite.', 'o dividendo obrigatório ultrapassar a parcela realizada do lucro líquido.', 'houver doação do governo.', 'o capital não estiver realizado.'], gab: 2, com: 'O lucro existe, mas ainda <b>não virou dinheiro</b>.', ex: ['É preciso haver lucro.', 'Os temas não se ligam.', '', 'Isso cabe a outra reserva.', 'Os temas não se ligam.'] },
     { id: 'jp-fcc13', b: 'FCC', tipo: 'ME', s: 'out', d: 1, k: 'jp-c8', l: ['p195'], pg: '-cccc', q: 'A retenção de parcela do lucro líquido deve estar prevista em',
-      alt: ['orçamento de capital aprovado pela assembleia geral.', 'contrato com os empregados.', 'lei municipal.', 'parecer do contador.', 'nota explicativa, apenas.'], gab: 0, com: 'O orçamento mostra <b>para que</b> o dinheiro será usado.', ex: ['', 'A lei não exige isso.', 'A lei não exige isso.', 'A lei não exige isso.', 'A nota não substitui o orçamento.'] },
+      alt: ['orçamento de capital aprovado pela assembleia geral.', 'parecer do conselho fiscal, apenas.', 'proposta da diretoria, sem deliberação da assembleia.', 'contrato com os credores.', 'nota explicativa, apenas.'], gab: 0, com: 'O orçamento mostra <b>para que</b> o dinheiro será usado.', ex: ['', 'O conselho fiscal opina, mas não aprova a retenção.', 'A assembleia precisa aprovar.', 'O credor não delibera sobre o lucro.', 'A nota só informa o que já foi decidido.'] },
     { id: 'jp-fcc14', b: 'FCC', tipo: 'ME', s: 'div', d: 3, k: 'jp-c12', l: ['p202'], pg: 'ccc-c', q: 'Quando o estatuto é omisso e a assembleia o altera para tratar do dividendo obrigatório, este não pode ser inferior a',
       alt: ['5% do lucro líquido.', '10% do capital.', '50% do lucro líquido.', '25% do lucro líquido ajustado.', '30% das reservas.'], gab: 3, com: 'Sem alterar o estatuto, valeria a <b>metade</b> do lucro ajustado.', ex: ['Esse é o percentual da reserva legal.', 'A lei não usa esse critério.', 'Isso vale para o estatuto que continua omisso.', '', 'A lei não usa esse critério.'] },
     { id: 'jp-fcc15', b: 'FCC', tipo: 'ME', s: 'lim', d: 2, k: 'jp-c14', l: ['p199'], pg: 'x-xxx', q: 'Não entram no limite das reservas de lucros em relação ao capital social as reservas',

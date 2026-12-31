@@ -29,18 +29,7 @@ centralAdd({
       av: ['É <b>proibido</b> descentralizar crédito para pagar <b>sentença judicial</b>.', 'Até <b>R$ 243.535,08</b>, o TED é dispensável.', 'O orçamento de <b>investimento das estatais</b> não está nessa regra.'] }
   ],
   bizus: ['Cota boa acompanha a arrecadação.', 'Crédito autoriza; recurso paga.', 'Provisão fica em casa; destaque sai.', 'Destaque puxa repasse; provisão, sub-repasse.', 'TED é acordo entre federais.'],
-  jogos: [
-    { id: 'wx-j1', tipo: 'liga', t: 'Sobre as cotas: certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'São trimestrais', r: 0, e: 'É o que diz a Lei 4.320.' }, { q: 'Não mudam durante o ano', r: 1, e: 'Elas podem ser alteradas.' }] },
-    { id: 'wx-j2', tipo: 'liga', t: 'Lado orçamentário ou financeiro?', op: ['Orçamentário', 'Financeiro'], itens: [
-      { q: 'Crédito', r: 0, e: 'É a autorização para gastar.' }, { q: 'Recurso', r: 1, e: 'É o dinheiro.' }] },
-    { id: 'wx-j3', tipo: 'liga', t: 'Provisão ou destaque?', op: ['Provisão', 'Destaque'], itens: [
-      { q: 'De um ministério para outro', r: 1, e: 'Saiu do órgão.' }, { q: 'Entre unidades do mesmo ministério', r: 0, e: 'Ficou no órgão.' }] },
-    { id: 'wx-j4', tipo: 'liga', t: 'Qual é o par em dinheiro?', op: ['Cota', 'Repasse', 'Sub-repasse'], itens: [
-      { q: 'Destaque', r: 1, e: 'Os dois vão para fora do órgão.' }, { q: 'Provisão', r: 2, e: 'Os dois ficam no mesmo órgão.' }, { q: 'Dotação', r: 0, e: 'É o primeiro passo.' }] },
-    { id: 'wx-j5', tipo: 'liga', t: 'Pode descentralizar por essa regra?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Pesquisa de interesse de dois órgãos federais', r: 0, e: 'É interesse recíproco.' }, { q: 'Pagamento de sentença judicial', r: 1, e: 'O decreto proíbe.' }] }
-  ],
+  jogos: [{ id: 'wx-j1' }, { id: 'wx-j2' }, { id: 'wx-j3' }, { id: 'wx-j4' }, { id: 'wx-j5' }],
   fonte: {
     l47: { r: 'Lei 4.320/1964, arts. 47 a 50', u: L, t: 'Artigo 47. Imediatamente após a promulgação da Lei de Orçamento e com base nos limites nela fixados, o Poder Executivo aprovará um quadro de <b>cotas trimestrais</b> da despesa que cada unidade orçamentária fica autorizada a utilizar.<br>Artigo 48. A fixação das cotas a que se refere o artigo anterior atenderá aos seguintes objetivos: a) assegurar às unidades orçamentárias, <b>em tempo útil</b>, a soma de recursos necessários e suficientes a melhor execução do seu programa anual de trabalho; b) manter, durante o exercício, na medida do possível, o <b>equilíbrio entre a receita arrecadada e a despesa realizada</b>, de modo a reduzir ao mínimo eventuais insuficiências de tesouraria.<br>Artigo 49. A programação da despesa orçamentária […] levará em conta os <b>créditos adicionais e as operações extra-orçamentárias</b>.<br>Artigo 50. As cotas trimestrais <b>poderão ser alteradas durante o exercício</b>, observados o limite da dotação e o comportamento da execução orçamentária.' },
     t2: { r: 'Decreto 10.426/2020, arts. 1º, parágrafo único, e 2º, I', u: T, t: 'Artigo 1º […] Parágrafo único. A descentralização de créditos de que trata este Decreto configura <b>delegação de competência</b> para a unidade descentralizada promover a execução de programas, projetos ou atividades previstos no orçamento da unidade descentralizadora.<br>Artigo 2º […] I - termo de execução descentralizada - <b>TED</b> - instrumento por meio do qual a descentralização de créditos entre órgãos e entidades integrantes dos <b>Orçamentos Fiscal e da Seguridade Social da União</b> é ajustada, com vistas à execução de programas, de projetos e de atividades, nos termos estabelecidos no <b>plano de trabalho</b> e observada a classificação funcional programática; […]' },

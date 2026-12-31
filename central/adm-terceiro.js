@@ -34,18 +34,7 @@ centralAdd({
       av: ['<b>Colaboração</b> parte da Administração. <b>Fomento</b> parte da OSC.', 'No <b>acordo de cooperação</b> não há repasse de dinheiro.', 'A lei <b>não se aplica</b> aos contratos de gestão com <b>OS</b> nem aos termos de parceria com <b>OSCIP</b> que cumpram as leis próprias.'] }
   ],
   bizus: ['Terceiro setor ajuda o Estado, mas não é Estado.', 'Sistema S: sem concurso, com TCU.', 'OS: gestão e escolha do governo.', 'OSCIP: parceria e direito de quem cumpre.', 'Colaboração: o governo propõe. Fomento: a OSC propõe.'],
-  jogos: [
-    { id: 'yw-j1', tipo: 'liga', t: 'Qual setor?', op: ['Primeiro', 'Segundo', 'Terceiro'], itens: [
-      { q: 'Uma padaria', r: 1, e: 'Busca lucro.' }, { q: 'Uma associação que atende crianças de graça', r: 2, e: 'É privada e sem fins lucrativos.' }, { q: 'Uma prefeitura', r: 0, e: 'É o Estado.' }] },
-    { id: 'yw-j2', tipo: 'liga', t: 'O Sistema S é obrigado?', op: ['Sim', 'Não'], itens: [
-      { q: 'A fazer concurso público', r: 1, e: 'Basta seleção objetiva.' }, { q: 'A prestar contas ao TCU', r: 0, e: 'Recebe contribuições obrigatórias.' }] },
-    { id: 'yw-j3', tipo: 'liga', t: 'A OS pode receber?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Servidor cedido', r: 0, e: 'A origem continua pagando.' }, { q: 'Lucro para dividir entre os sócios', r: 1, e: 'Ela não tem fins lucrativos.' }] },
-    { id: 'yw-j4', tipo: 'liga', t: 'OS ou OSCIP?', op: ['OS', 'OSCIP'], itens: [
-      { q: 'Termo de parceria', r: 1, e: 'É o acordo da OSCIP.' }, { q: 'Contrato de gestão', r: 0, e: 'É o acordo da OS.' }, { q: 'Título dado pelo Ministério da Justiça', r: 1, e: 'É ato vinculado.' }] },
-    { id: 'yw-j5', tipo: 'liga', t: 'Qual instrumento?', op: ['Colaboração', 'Fomento', 'Cooperação'], itens: [
-      { q: 'A OSC propõe, e há dinheiro', r: 1, e: 'A iniciativa é da entidade.' }, { q: 'Não há dinheiro', r: 2, e: 'É o acordo de cooperação.' }, { q: 'O governo propõe, e há dinheiro', r: 0, e: 'A iniciativa é do governo.' }] }
-  ],
+  jogos: [{ id: 'yw-j1' }, { id: 'yw-j2' }, { id: 'yw-j3' }, { id: 'yw-j4' }, { id: 'yw-j5' }],
   fonte: {
     o1: { r: 'Lei 9.637/1998, arts. 1º e 2º, II', u: O, t: 'Artigo 1º O Poder Executivo <b>poderá qualificar</b> como organizações sociais pessoas jurídicas de direito privado, <b>sem fins lucrativos</b>, cujas atividades sejam dirigidas ao ensino, à pesquisa científica, ao desenvolvimento tecnológico, à proteção e preservação do meio ambiente, à cultura e à saúde […]. Artigo 2º […] II - haver aprovação, quanto à <b>conveniência e oportunidade</b> de sua qualificação como organização social, do Ministro ou titular de órgão supervisor […]' },
     o5: { r: 'Lei 9.637/1998, art. 5º', u: O, t: 'Artigo 5º Para os efeitos desta Lei, entende-se por <b>contrato de gestão</b> o instrumento firmado entre o Poder Público e a entidade qualificada como organização social, com vistas à formação de <b>parceria</b> entre as partes para fomento e execução de atividades relativas às áreas relacionadas no artigo 1º.' },

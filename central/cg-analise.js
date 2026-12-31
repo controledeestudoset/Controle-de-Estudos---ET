@@ -33,18 +33,7 @@ centralAdd({
       av: ['Cada prazo tem seu divisor: <b>custo das vendas</b>, <b>vendas</b> e <b>compras</b>.', 'O pagamento é <b>subtraído</b>: prazo maior com fornecedor ajuda.', '<b>Giro</b> é o inverso do prazo: 360 ÷ 40 dias = <b>9</b> vezes. <b>Capital circulante líquido</b> é AC <b>−</b> PC.'] }
   ],
   bizus: ['Vertical pesa; horizontal compara anos.', 'Seca é sem estoque.', 'Composição: quanto da dívida vence logo.', 'Margem vezes giro dá o retorno do ativo.', 'Financeiro é o operacional menos o prazo do fornecedor.'],
-  jogos: [
-    { id: 'jx-j1', tipo: 'liga', t: 'Vertical ou horizontal?', op: ['Vertical', 'Horizontal'], itens: [
-      { q: 'As vendas subiram 8% em um ano', r: 1, e: 'Compara dois períodos.' }, { q: 'O estoque é 30% do ativo', r: 0, e: 'Mostra o peso da conta.' }] },
-    { id: 'jx-j2', tipo: 'liga', t: 'Qual liquidez?', op: ['Imediata', 'Seca', 'Geral'], itens: [
-      { q: 'Tira os estoques', r: 1, e: 'Não depende de vender.' }, { q: 'Só usa o disponível', r: 0, e: 'É a mais exigente.' }, { q: 'Inclui o longo prazo', r: 2, e: 'Olha as dívidas todas.' }] },
-    { id: 'jx-j3', tipo: 'liga', t: 'Divide por quê?', op: ['Ativo', 'Patrimônio líquido'], itens: [
-      { q: 'Grau de endividamento', r: 1, e: 'Terceiros contra sócios.' }, { q: 'Endividamento geral', r: 0, e: 'Parte do ativo que é de terceiros.' }] },
-    { id: 'jx-j4', tipo: 'liga', t: 'Margem ou giro?', op: ['Margem', 'Giro'], itens: [
-      { q: 'Vende muito com poucos bens', r: 1, e: 'O ativo trabalha rápido.' }, { q: 'Ganha muito em cada venda', r: 0, e: 'Sobra mais lucro por real vendido.' }] },
-    { id: 'jx-j5', tipo: 'liga', t: 'O ciclo financeiro sobe ou desce?', op: ['Sobe', 'Desce'], itens: [
-      { q: 'O fornecedor deu mais prazo', r: 1, e: 'O dinheiro sai mais tarde.' }, { q: 'O cliente demora mais a pagar', r: 0, e: 'O dinheiro entra mais tarde.' }] }
-  ],
+  jogos: [{ id: 'jx-j1' }, { id: 'jx-j2' }, { id: 'jx-j3' }, { id: 'jx-j4' }, { id: 'jx-j5' }],
   fonte: {},
   lei: [],
   subs: [['avh', 'Vertical e horizontal'], ['liq', 'Liquidez'], ['end', 'Endividamento'], ['ren', 'Rentabilidade'], ['pra', 'Prazos e ciclos']],

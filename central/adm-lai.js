@@ -36,18 +36,7 @@ centralAdd({
       av: ['O prazo conta da <b>produção</b> da informação, e não da classificação. Quando acaba, ela fica pública <b>automaticamente</b>.', 'Só a <b>ultrassecreta</b> se renova, e <b>uma vez</b>.', 'Os 100 anos são do <b>dado pessoal</b>, e não de um grau de sigilo.'] }
   ],
   bizus: ['Publicidade é regra; sigilo é exceção.', 'Ativa: sem pedido. Passiva: com pedido.', 'Pedido: 20 dias, mais 10.', 'Recorre em 10, decide em 5.', 'Ultra 25, secreta 15, reservada 5.'],
-  jogos: [
-    { id: 'zh-j1', tipo: 'liga', t: 'A lei se aplica?', op: ['Toda', 'Só em parte'], itens: [
-      { q: 'ONG que recebeu verba pública', r: 1, e: 'Só sobre a verba recebida.' }, { q: 'Tribunal de Contas', r: 0, e: 'Está na lista da lei.' }] },
-    { id: 'zh-j2', tipo: 'liga', t: 'Ativa ou passiva?', op: ['Ativa', 'Passiva'], itens: [
-      { q: 'Resposta a um pedido por e-mail', r: 1, e: 'Houve pedido.' }, { q: 'Contratos publicados no site', r: 0, e: 'Ninguém precisou pedir.' }] },
-    { id: 'zh-j3', tipo: 'liga', t: 'O órgão pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Cobrar o custo das cópias', r: 0, e: 'A lei permite o ressarcimento.' }, { q: 'Perguntar o motivo do pedido', r: 1, e: 'Essa exigência é proibida.' }] },
-    { id: 'zh-j4', tipo: 'liga', t: 'Qual o prazo?', op: ['10 dias', '5 dias'], itens: [
-      { q: 'O superior decide o recurso', r: 1, e: 'É o prazo da autoridade.' }, { q: 'A pessoa entra com o recurso', r: 0, e: 'Conta da ciência da negativa.' }] },
-    { id: 'zh-j5', tipo: 'liga', t: 'Até quantos anos?', op: ['5', '15', '25'], itens: [
-      { q: 'Secreta', r: 1, e: 'É o grau do meio.' }, { q: 'Reservada', r: 0, e: 'É o grau mais baixo.' }, { q: 'Ultrassecreta', r: 2, e: 'É o grau mais alto.' }] }
-  ],
+  jogos: [{ id: 'zh-j1' }, { id: 'zh-j2' }, { id: 'zh-j3' }, { id: 'zh-j4' }, { id: 'zh-j5' }],
   fonte: {
     c33: { r: 'CF, art. 5º, XXXIII', u: C, t: 'XXXIII - todos têm direito a receber dos órgãos públicos informações de seu <b>interesse particular, ou de interesse coletivo ou geral</b>, que serão prestadas no prazo da lei, sob pena de responsabilidade, ressalvadas aquelas cujo <b>sigilo</b> seja imprescindível à <b>segurança da sociedade e do Estado</b>;' },
     l1: { r: 'Lei 12.527/2011, arts. 1º, parágrafo único, e 2º', u: L, t: 'Parágrafo único. Subordinam-se ao regime desta Lei: I - os órgãos públicos integrantes da administração direta dos Poderes Executivo, Legislativo, incluindo as <b>Cortes de Contas</b>, e Judiciário e do <b>Ministério Público</b>; II - as autarquias, as fundações públicas, as empresas públicas, as sociedades de economia mista […]. Artigo 2º Aplicam-se as disposições desta Lei, no que couber, às <b>entidades privadas sem fins lucrativos que recebam</b> […] recursos públicos […]. Parágrafo único. A publicidade […] refere-se à <b>parcela dos recursos públicos recebidos</b> e à sua destinação […]' },

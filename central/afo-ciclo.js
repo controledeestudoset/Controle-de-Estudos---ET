@@ -31,17 +31,13 @@ centralAdd({
   ],
   bizus: ['Elabora, aprova, executa, controla.', 'LDO em abril; LOA em agosto.', 'Pessoal, dívida e repasse: não anule.', 'Faltou receita, limite o empenho.', 'Base zero: ninguém tem gasto garantido.'],
   jogos: [
-    { id: 'wc-j1', tipo: 'liga', t: 'Qual é a etapa?', op: ['Elaboração', 'Aprovação', 'Controle'], itens: [
-      { q: 'O Executivo junta as propostas dos órgãos', r: 0, e: 'Ainda é a montagem do projeto.' }, { q: 'O Congresso vota as emendas', r: 1, e: 'É o papel do Legislativo.' }, { q: 'O Tribunal de Contas examina os gastos', r: 2, e: 'É a verificação do que foi feito.' }] },
-    { id: 'wc-j2', tipo: 'liga', t: 'Qual é o prazo de envio, na União?', op: ['15 de abril', '31 de agosto'], itens: [
-      { q: 'Projeto da LDO', r: 0, e: 'Oito meses e meio antes do fim do exercício.' }, { q: 'Projeto da LOA', r: 1, e: 'Quatro meses antes do fim do exercício.' }] },
-    { id: 'wc-j3', tipo: 'liga', t: 'A emenda pode anular esta dotação?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Salários de servidores', r: 1, e: 'Pessoal e encargos ficam de fora.' }, { q: 'Compra de veículos', r: 0, e: 'Não está entre as proibidas.' }] },
-    { id: 'wc-j4', tipo: 'liga', t: 'Que controle é esse?', op: ['Prévio', 'Concomitante', 'Subsequente'], itens: [
-      { q: 'Exame durante a obra', r: 1, e: 'Ocorre junto com a execução.' }, { q: 'Exame antes do gasto', r: 0, e: 'Vem antes.' }, { q: 'Exame das contas do ano encerrado', r: 2, e: 'Vem depois.' }] },
-    { id: 'wc-j5', tipo: 'liga', t: 'Qual é a técnica?', op: ['Tradicional', 'Base zero', 'Programa'], itens: [
-      { q: '“Mesmo gasto do ano passado, mais 5%”', r: 0, e: 'Repete o ano anterior.' }, { q: '“Justifique tudo de novo”', r: 1, e: 'Nenhum gasto está garantido.' }, { q: '“Meta: vacinar mil crianças”', r: 2, e: 'Liga o gasto a uma meta.' }] }
-  ],
+    { id: 'wc-j1', itens: [
+      { q: 'O ciclo orçamentário coincide com o exercício financeiro, pois vai da elaboração da proposta ao controle e à avaliação.', gab: 'E', x: ['coincide com o exercício financeiro', 'é mais longo que o exercício financeiro'], com: 'O <b>exercício</b> é que coincide com o ano civil.' },
+      { q: 'Embora a iniciativa do projeto de lei orçamentária seja do Poder Executivo, a execução do orçamento cabe a todos os Poderes, cada um quanto às suas dotações.', gab: 'C', com: 'A banca costuma dizer que só o Executivo executa.' }] },
+    { id: 'wc-j2' },
+    { id: 'wc-j3' },
+    { id: 'wc-j4' },
+    { id: 'wc-j5' }],
   fonte: {
     c166a: { r: 'Constituição, art. 166, §§ 1º, I, 2º, 4º, 5º e 8º', u: CF, t: 'Artigo 166 […] § 1º Caberá a uma <b>Comissão mista permanente de Senadores e Deputados</b>: I - examinar e emitir <b>parecer</b> sobre os projetos referidos neste artigo e sobre as contas apresentadas anualmente pelo Presidente da República; […]<br>§ 2º As emendas serão apresentadas na Comissão mista, que sobre elas emitirá parecer, e apreciadas, na forma regimental, pelo <b>Plenário das duas Casas</b> do Congresso Nacional.<br>§ 4º As emendas ao projeto de lei de diretrizes orçamentárias não poderão ser aprovadas quando <b>incompatíveis com o plano plurianual</b>.<br>§ 5º O Presidente da República poderá enviar mensagem ao Congresso Nacional para propor modificação nos projetos a que se refere este artigo <b>enquanto não iniciada a votação, na Comissão mista</b>, da parte cuja alteração é proposta.<br>§ 8º Os recursos que, em decorrência de veto, emenda ou rejeição do projeto de lei orçamentária anual, <b>ficarem sem despesas correspondentes</b> poderão ser utilizados, conforme o caso, mediante <b>créditos especiais ou suplementares</b>, com prévia e específica autorização legislativa.' },
     c166b: { r: 'Constituição, art. 166, §§ 3º, I e II, e 9º', u: CF, t: 'Artigo 166 […] § 3º As emendas ao projeto de lei do orçamento anual ou aos projetos que o modifiquem somente podem ser aprovadas caso: I - sejam <b>compatíveis</b> com o plano plurianual e com a lei de diretrizes orçamentárias; II - indiquem os recursos necessários, admitidos apenas os provenientes de <b>anulação de despesa, excluídas</b> as que incidam sobre: a) dotações para <b>pessoal e seus encargos</b>; b) <b>serviço da dívida</b>; c) <b>transferências tributárias constitucionais</b> para Estados, Municípios e Distrito Federal; […]<br>§ 9º As emendas individuais ao projeto de lei orçamentária serão aprovadas no limite de <b>2% (dois por cento) da receita corrente líquida</b> do exercício anterior ao do encaminhamento do projeto, observado que a <b>metade</b> desse percentual será destinada a ações e serviços públicos de <b>saúde</b>.' },

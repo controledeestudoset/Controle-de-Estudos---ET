@@ -32,17 +32,13 @@ centralAdd({
   ],
   bizus: ['Patrimonialismo: o que é do povo vira do rei.', 'Burocracia olha o CAMINHO; gerencialismo olha a CHEGADA.', 'Contribuinte, cliente, cidadão: três fases, em ordem.', 'DASP organiza; o DL 200 descentraliza.', 'Publicizar não é vender: é passar ao público não estatal.'],
   jogos: [
-    { id: 'mo-j1', tipo: 'liga', t: 'Qual modelo?', op: ['Patrimonialista', 'Burocrático', 'Gerencial'], itens: [
-      { q: 'Cargo público dado como favor', r: 0, e: 'Confusão entre público e privado.' }, { q: 'Regras escritas e carreira por mérito', r: 1, e: 'Autoridade racional-legal.' }, { q: 'Metas e avaliação de resultados', r: 2, e: 'O foco é o resultado.' }] },
-    { id: 'mo-j2', tipo: 'separa', t: 'Característica ou disfunção da burocracia?', op: ['Característica', 'Disfunção'], itens: [
-      { q: 'Impessoalidade', r: 0, e: 'Decide o cargo, e não a pessoa.' }, { q: 'Apego exagerado à regra', r: 1, e: 'A regra vira um fim em si mesma.' }, { q: 'Profissionalismo', r: 0, e: 'Mérito e especialização.' }, { q: 'Excesso de papel', r: 1, e: 'É um desvio do modelo.' }] },
-    { id: 'mo-j3', tipo: 'liga', t: 'Como a fase vê o público?', op: ['Contribuinte', 'Cliente', 'Cidadão'], itens: [
-      { q: 'Consumerismo', r: 1, e: 'Ênfase na qualidade.' }, { q: 'Serviço orientado ao público', r: 2, e: 'Equidade e participação.' }, { q: 'Gerencialismo puro', r: 0, e: 'Fazer mais com menos.' }] },
-    { id: 'mo-j4', tipo: 'liga', t: 'De qual momento?', op: ['DASP', 'Decreto-Lei 200', 'Desburocratização'], itens: [
-      { q: 'Centralização e padronização', r: 0, e: 'Reforma burocrática dos anos 1930.' }, { q: 'Descentralização para a administração indireta', r: 1, e: 'Reforma de 1967.' }, { q: 'Programa lançado em 1979', r: 2, e: 'Menos formalidade para o usuário.' }] },
-    { id: 'mo-j5', tipo: 'liga', t: 'Qual setor do Plano Diretor?', op: ['Núcleo estratégico', 'Atividades exclusivas', 'Não exclusivos'], itens: [
-      { q: 'Fiscalização tributária', r: 1, e: 'Envolve poder de Estado.' }, { q: 'Hospitais e universidades', r: 2, e: 'O setor privado também atua.' }, { q: 'Definição das políticas públicas', r: 0, e: 'Onde se tomam as decisões centrais.' }] }
-  ],
+    { id: 'mo-j1', itens: [
+      { q: 'A administração gerencial surgiu como reação ao patrimonialismo, para separar o público do privado e combater o nepotismo.', gab: 'E', x: ['gerencial', 'burocrática'], com: 'A <b>gerencial</b> veio depois, para dar mais eficiência.' },
+      { q: 'Com a adoção dos modelos burocrático e gerencial, as práticas patrimonialistas foram superadas na administração brasileira.', gab: 'E', x: ['foram superadas', 'diminuíram, mas não desapareceram'], com: 'Os modelos se <b>somam</b>: um não apaga o outro.' }] },
+    { id: 'mo-j2' },
+    { id: 'mo-j3' },
+    { id: 'mo-j4' },
+    { id: 'mo-j5' }],
   fonte: {
     a37: { r: 'CF, art. 37, caput', u: CF, t: 'A administração pública direta e indireta de qualquer dos Poderes da União, dos Estados, do Distrito Federal e dos Municípios obedecerá aos princípios de legalidade, <b>impessoalidade</b>, <b>moralidade</b>, publicidade e <b>eficiência</b> […].' },
     p8: { r: 'CF, art. 37, § 8º (EC 19/1998)', u: CF, t: 'A <b>autonomia gerencial, orçamentária e financeira</b> dos órgãos e entidades da administração direta e indireta poderá ser <b>ampliada mediante contrato</b>, a ser firmado entre seus administradores e o poder público, que tenha por objeto a fixação de <b>metas de desempenho</b> para o órgão ou entidade […].' },
@@ -51,6 +47,7 @@ centralAdd({
     d10: { r: 'Decreto-Lei 200/1967, art. 10, caput e § 1º', u: DL, t: 'A execução das atividades da Administração Federal deverá ser <b>amplamente descentralizada</b>.<br>§ 1º A descentralização será posta em prática em três planos principais:<br>a) <b>dentro dos quadros</b> da Administração Federal, distinguindo-se claramente o nível de direção do de execução;<br>b) da Administração Federal para a das <b>unidades federadas</b>, quando estejam devidamente aparelhadas e mediante <b>convênio</b>;<br>c) da Administração Federal para a <b>órbita privada</b>, mediante <b>contratos ou concessões</b>.' }
   },
   lei: [[], [], [], ['d6', 'd10'], ['a37', 'p8', 'a41']],
+  blk: [['mo-c1'], ['mo-c2', 'mo-c3'], ['mo-c4', 'mo-c5'], ['mo-c6', 'mo-c7'], ['mo-c8', 'mo-c9']],
   subs: [['mod', 'Os três modelos'], ['ger', 'Fases do gerencialismo'], ['bra', 'Reformas no Brasil'], ['pdr', 'Plano Diretor e EC 19']],
   tec: [],
   cards: [

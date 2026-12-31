@@ -26,18 +26,7 @@ centralAdd({
       av: ['O empenho não passa do <b>crédito concedido</b>.', 'A lei pode dispensar a <b>nota</b> de empenho em casos especiais. O <b>empenho</b>, não.', 'Aluguel do ano é <b>global</b>. Conta de luz é <b>estimativa</b>.'] }
   ],
   bizus: ['Institucional: quem. Funcional: onde.', 'Projeto acaba; atividade continua.', 'Novo é investimento; pronto é inversão.', 'Empenha, liquida, paga.', 'Dispensa-se a nota, não o empenho.'],
-  jogos: [
-    { id: 'wd-j1', tipo: 'liga', t: 'Qual é a classificação?', op: ['Institucional', 'Funcional'], itens: [
-      { q: 'Ministério da Educação', r: 0, e: 'Mostra quem gasta.' }, { q: 'Área de Educação', r: 1, e: 'Mostra em que assunto se gasta.' }] },
-    { id: 'wd-j2', tipo: 'liga', t: 'Que ação é essa?', op: ['Projeto', 'Atividade', 'Operação especial'], itens: [
-      { q: 'Construir uma ponte', r: 0, e: 'Tem fim e cria algo.' }, { q: 'Manter o posto de saúde aberto', r: 1, e: 'É contínua.' }, { q: 'Amortizar a dívida', r: 2, e: 'Não gera produto nem serviço.' }] },
-    { id: 'wd-j3', tipo: 'liga', t: 'Investimento ou inversão?', op: ['Investimento', 'Inversão financeira'], itens: [
-      { q: 'Comprar prédio já em uso', r: 1, e: 'O bem já existia.' }, { q: 'Construir um prédio', r: 0, e: 'Cria um bem novo.' }] },
-    { id: 'wd-j4', tipo: 'liga', t: 'Qual é o estágio?', op: ['Empenho', 'Liquidação', 'Pagamento'], itens: [
-      { q: 'Conferir se o material chegou', r: 1, e: 'Verifica o direito do credor.' }, { q: 'Criar a obrigação de pagar', r: 0, e: 'Vem antes de tudo.' }, { q: 'Transferir o dinheiro ao credor', r: 2, e: 'É o último passo.' }] },
-    { id: 'wd-j5', tipo: 'liga', t: 'Qual é o tipo de empenho?', op: ['Ordinário', 'Estimativa', 'Global'], itens: [
-      { q: 'Conta de água', r: 1, e: 'O valor muda a cada mês.' }, { q: 'Contrato de vigilância com 12 parcelas certas', r: 2, e: 'Valor certo e parcelado.' }, { q: 'Uma cadeira, paga de uma vez', r: 0, e: 'Valor certo e pagamento único.' }] }
-  ],
+  jogos: [{ id: 'wd-j1' }, { id: 'wd-j2' }, { id: 'wd-j3' }, { id: 'wd-j4' }, { id: 'wd-j5' }],
   fonte: {
     d12: { r: 'Lei 4.320/1964, art. 12, §§ 1º, 4º, 5º, I, e 6º', u: L, t: 'Artigo 12 […] § 1º Classificam-se como <b>Despesas de Custeio</b> as dotações para <b>manutenção de serviços</b> anteriormente criados, inclusive as destinadas a atender a obras de conservação e adaptação de bens imóveis.<br>§ 4º Classificam-se como <b>investimentos</b> as dotações para o planejamento e a execução de <b>obras</b>, inclusive as destinadas à aquisição de imóveis considerados <b>necessários à realização destas</b> últimas, bem como para […] aquisição de instalações, <b>equipamentos e material permanente</b> […].<br>§ 5º Classificam-se como <b>Inversões Financeiras</b> as dotações destinadas a: I - aquisição de imóveis, ou de bens de capital <b>já em utilização</b>; […]<br>§ 6º São <b>Transferências de Capital</b> […] as dotações para <b>amortização da dívida pública</b>.' },
     d60: { r: 'Lei 4.320/1964, arts. 58, 59, caput, e 60', u: L, t: 'Artigo 58. O <b>empenho</b> de despesa é o ato emanado de autoridade competente que <b>cria para o Estado obrigação de pagamento</b> pendente ou não de implemento de condição.<br>Artigo 59 - O empenho da despesa <b>não poderá exceder o limite dos créditos concedidos</b>.<br>Artigo 60. É <b>vedada a realização de despesa sem prévio empenho</b>.<br>§ 1º Em casos especiais previstos na legislação específica será dispensada a emissão da <b>nota</b> de empenho.<br>§ 2º Será feito por <b>estimativa</b> o empenho da despesa cujo montante não se possa determinar.<br>§ 3º É permitido o empenho <b>global</b> de despesas contratuais e outras, <b>sujeitas a parcelamento</b>.' },

@@ -33,18 +33,7 @@ centralAdd({
       av: ['Não esqueça de somar a parte dos <b>não controladores</b>.', 'Ela pode ser medida pelo <b>valor justo</b> ou pela <b>proporção</b> nos ativos líquidos. No exemplo, 25% de 400.000.', 'Use os ativos a <b>valor justo</b>, e não os do papel.'] }
   ],
   bizus: ['Poder, retorno e a ligação entre os dois.', 'O grupo não vende nem deve para si mesmo.', 'Soma 100% e destaca a parte dos outros.', 'Advogado da compra é despesa.', 'Pago, mais não controladores, menos valor justo.'],
-  jogos: [
-    { id: 'jr-j1', tipo: 'liga', t: 'Consolida ou não?', op: ['Consolida', 'Uma linha só'], itens: [
-      { q: 'Coligada', r: 1, e: 'Usa a equivalência.' }, { q: 'Controlada', r: 0, e: 'Soma linha por linha.' }] },
-    { id: 'jr-j2', tipo: 'liga', t: 'Elimina na consolidação?', op: ['Elimina', 'Mantém'], itens: [
-      { q: 'Venda da controlada para um cliente de fora', r: 1, e: 'É venda do grupo.' }, { q: 'Empréstimo da controladora para a controlada', r: 0, e: 'O grupo não deve a si mesmo.' }] },
-    { id: 'jr-j3', tipo: 'liga', t: 'Onde fica a parte dos não controladores?', op: ['Patrimônio líquido', 'Passivo'], itens: [
-      { q: 'No balanço consolidado', r: 0, e: 'Eles são sócios, e não credores.' }, { q: 'Empréstimo bancário do grupo', r: 1, e: 'É dívida com alguém de fora.' }] },
-    { id: 'jr-j4', tipo: 'liga', t: 'Na compra de um negócio', op: ['Ativo', 'Despesa'], itens: [
-      { q: 'Honorários do consultor da compra', r: 1, e: 'Não fazem parte do preço.' }, { q: 'Marca criada pela empresa comprada', r: 0, e: 'Para quem compra, tem valor justo.' }] },
-    { id: 'jr-j5', tipo: 'liga', t: 'O que surge?', op: ['Ágio', 'Compra vantajosa'], itens: [
-      { q: 'Pagou menos que o valor justo', r: 1, e: 'O ganho vai para o resultado.' }, { q: 'Pagou mais que o valor justo', r: 0, e: 'Fica no ativo.' }] }
-  ],
+  jogos: [{ id: 'jr-j1' }, { id: 'jr-j2' }, { id: 'jr-j3' }, { id: 'jr-j4' }, { id: 'jr-j5' }],
   fonte: {
     r249: { r: 'Lei 6.404/1976, art. 249', u: S, t: 'A companhia <b>aberta</b> que tiver mais de <b>30%</b> (trinta por cento) do valor do seu <b>patrimônio líquido</b> representado por investimentos em sociedades <b>controladas</b> deverá elaborar e divulgar, juntamente com suas demonstrações financeiras, <b>demonstrações consolidadas</b> nos termos do artigo 250.' },
     r250: { r: 'Lei 6.404/1976, art. 250, caput, I a III e § 1º', u: S, t: 'Das demonstrações financeiras consolidadas serão <b>excluídas</b>: I - as <b>participações</b> de uma sociedade em outra; II - os <b>saldos</b> de quaisquer contas entre as sociedades; III – as parcelas dos <b>resultados</b> do exercício, dos lucros ou prejuízos acumulados e do custo de estoques ou do ativo não circulante que corresponderem a resultados, <b>ainda não realizados</b>, de negócios entre as sociedades. § 1º A participação dos acionistas <b>não controladores</b> no patrimônio líquido e no lucro do exercício será <b>destacada</b>, respectivamente, no balanço patrimonial e na demonstração do resultado do exercício.' }

@@ -40,17 +40,13 @@ centralAdd({
   ],
   bizus: ['Contábil maior que recuperável: perda.', 'Vender ou usar: fica o maior.', 'Depois da perda, refaça a depreciação.', 'Ágio e vida indefinida: teste todo ano.', 'Ágio cai primeiro e nunca volta.'],
   jogos: [
-    { id: 'jk-j1', tipo: 'liga', t: 'Há perda?', op: ['Há', 'Não há'], itens: [
-      { q: 'Contábil de 20 e recuperável de 25', r: 1, e: 'O bem rende mais do que vale no balanço.' }, { q: 'Contábil de 20 e recuperável de 15', r: 0, e: 'A perda é de 5.' }] },
-    { id: 'jk-j2', tipo: 'liga', t: 'Entra no valor em uso?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Juros do empréstimo', r: 1, e: 'O financiamento fica de fora.' }, { q: 'Venda do bem no fim da vida útil', r: 0, e: 'É caixa que o bem vai gerar.' }] },
-    { id: 'jk-j3', tipo: 'liga', t: 'O que acontece depois da perda?', op: ['Verdade', 'Mentira'], itens: [
-      { q: 'A perda vai para reserva de capital', r: 1, e: 'Vai para o resultado.' }, { q: 'A depreciação é refeita', r: 0, e: 'Usa o novo valor e o tempo que resta.' }] },
-    { id: 'jk-j4', tipo: 'liga', t: 'Quando testar?', op: ['Todo ano', 'Só com sinal'], itens: [
-      { q: 'Caminhão de entrega', r: 1, e: 'Tem vida útil definida.' }, { q: 'Marca com vida útil indefinida', r: 0, e: 'Dispensa sinal.' }] },
-    { id: 'jk-j5', tipo: 'liga', t: 'A perda pode ser revertida?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Ágio', r: 1, e: 'É a exceção.' }, { q: 'Máquina', r: 0, e: 'Dentro do limite.' }] }
-  ],
+    { id: 'jk-j1', itens: [
+      { q: 'Se o valor recuperável de um ativo superar o seu valor contábil, a empresa deve reconhecer um ganho pela diferença.', gab: 'E', x: ['reconhecer um ganho pela diferença', 'manter o valor contábil, sem reconhecer ganho'], com: 'O teste serve para achar <b>perda</b>.' },
+      { q: 'Um equipamento tem valor contábil de R$ 80.000, valor em uso de R$ 70.000 e valor justo líquido de despesas de venda de R$ 65.000. A perda por desvalorização é de R$ 15.000.', gab: 'E', x: ['R$ 15.000', 'R$ 10.000'], com: 'O recuperável é o <b>maior</b> entre os dois: 70.000. Perda: 80.000 − 70.000.' }] },
+    { id: 'jk-j2' },
+    { id: 'jk-j3' },
+    { id: 'jk-j4' },
+    { id: 'jk-j5' }],
   fonte: {
     k183: { r: 'Lei 6.404/1976, art. 183, § 3º', u: S, t: '§ 3º A companhia <b>deverá</b> efetuar, <b>periodicamente</b>, análise sobre a <b>recuperação dos valores</b> registrados no <b>imobilizado</b> e no <b>intangível</b>, a fim de que sejam: I – registradas as <b>perdas de valor</b> do capital aplicado quando houver decisão de <b>interromper</b> os empreendimentos ou atividades a que se destinavam ou quando comprovado que <b>não poderão produzir resultados suficientes</b> para recuperação desse valor; ou II – revisados e ajustados os critérios utilizados para determinação da <b>vida útil</b> econômica estimada e para cálculo da depreciação, exaustão e amortização.' }
   },

@@ -28,17 +28,17 @@ centralAdd({
   ],
   bizus: ['Estratégia é o mapa; plano é o roteiro.', 'Planejamento só termina quando a auditoria termina.', 'Inerente e controle são da empresa; detecção é do auditor.', 'Risco da empresa sobe, detecção aceitável desce.', 'Materialidade para execução é a margem de segurança.'],
   jogos: [
-    { id: 'pa-j1', tipo: 'separa', t: 'É da estratégia ou do plano?', op: ['Estratégia global', 'Plano de auditoria'], itens: [
-      { q: 'Alcance, época e direção', r: 0, e: 'É a visão geral.' }, { q: 'Natureza, época e extensão dos procedimentos', r: 1, e: 'É o detalhe do trabalho.' }] },
-    { id: 'pa-j2', tipo: 'separa', t: 'Certo ou errado sobre o planejamento?', op: ['Certo', 'Errado'], itens: [
-      { q: 'É contínuo e iterativo', r: 0, e: 'Vai até o fim do trabalho.' }, { q: 'Não pode mudar depois de aprovado', r: 1, e: 'Deve ser atualizado quando necessário.' }, { q: 'Mudança significativa é documentada', r: 0, e: 'Com os motivos.' }] },
-    { id: 'pa-j3', tipo: 'liga', t: 'Qual risco?', op: ['Inerente', 'De controle', 'De detecção'], itens: [
-      { q: 'O teste do auditor não achou o erro', r: 2, e: 'Depende dos procedimentos.' }, { q: 'Cálculo complexo, mais sujeito a erro', r: 0, e: 'Vem da natureza da conta.' }, { q: 'A conferência interna falhou', r: 1, e: 'O controle não evitou o erro.' }] },
-    { id: 'pa-j4', tipo: 'separa', t: 'Risco da empresa subiu. O que acontece?', op: ['Aumenta', 'Diminui'], itens: [
-      { q: 'Risco de detecção aceitável', r: 1, e: 'A relação é inversa.' }, { q: 'Quantidade de evidência necessária', r: 0, e: 'É preciso testar mais.' }] },
-    { id: 'pa-j5', tipo: 'separa', t: 'Certo ou errado sobre materialidade?', op: ['Certo', 'Errado'], itens: [
-      { q: 'É questão de julgamento profissional', r: 0, e: 'A norma não impõe percentual.' }, { q: 'A de execução é maior que a global', r: 1, e: 'É menor, por segurança.' }, { q: 'Pode ser revista durante a auditoria', r: 0, e: 'Se surgir informação nova.' }] }
-  ],
+    { id: 'pa-j1', itens: [
+      { q: 'A natureza, a época e a extensão dos procedimentos são definidas na estratégia global.', gab: 'E', x: ['na estratégia global', 'no plano de auditoria'], com: 'A <b>estratégia</b> trata de alcance, época e direção.' },
+      { q: 'Elaborado o plano de auditoria, a estratégia global não pode mais ser alterada.', gab: 'E', x: ['não pode mais ser alterada', 'ainda pode ser alterada'], com: 'Os dois se <b>influenciam</b> durante o trabalho.' }] },
+    { id: 'pa-j2', itens: [
+      { q: 'O planejamento da auditoria é fase isolada, encerrada antes do início dos testes.', gab: 'E', x: ['fase isolada, encerrada antes do início dos testes', 'processo contínuo e iterativo, que segue até o fim do trabalho'], com: 'O que se descobre nos testes pode <b>mudar o plano</b>.' },
+      { q: 'Se o auditor discutir o planejamento com a administração, a responsabilidade pela estratégia e pelo plano passa a ser de ambos.', gab: 'E', x: ['passa a ser de ambos', 'continua sendo do auditor'], com: 'Conversar pode. <b>Dividir a responsabilidade</b>, não.' }] },
+    { id: 'pa-j3', itens: [
+      { q: 'O risco de auditoria é o de o auditor apontar distorção relevante que não existe.', gab: 'E', x: ['apontar distorção relevante que não existe', 'expressar opinião inadequada quando há distorção relevante'], com: 'O caso contrário fica <b>fora</b> do conceito da norma.' },
+      { q: 'O risco de distorção relevante, formado pelos riscos inerente e de controle, existe independentemente da auditoria.', gab: 'C', com: 'Só o risco de <b>detecção</b> depende do auditor.' }] },
+    { id: 'pa-j4' },
+    { id: 'pa-j5' }],
   fonte: {
     p7: { r: 'NBC TA 300 (R1), item 7', u: N, t: 'O auditor deve estabelecer uma <b>estratégia global</b> de auditoria que defina o <b>alcance, a época e a direção</b> da auditoria, para <b>orientar o desenvolvimento do plano</b> de auditoria.' },
     p10: { r: 'NBC TA 300 (R1), itens 5 e 10', u: N, t: '5. O <b>sócio do trabalho</b> e outros <b>membros-chave</b> da equipe de trabalho devem ser envolvidos no planejamento da auditoria […].<br>10. O auditor <b>deve atualizar e alterar</b> a estratégia global de auditoria e o plano de auditoria <b>sempre que necessário</b> no curso da auditoria.' },

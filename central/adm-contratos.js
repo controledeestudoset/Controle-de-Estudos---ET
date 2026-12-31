@@ -40,18 +40,7 @@ centralAdd({
       av: ['<b>Impedimento</b> vale no ente que puniu. <b>Inidoneidade</b>, em <b>todos</b>.', '<b>Previdenciária</b> é solidária; <b>trabalhista</b>, subsidiária. A banca inverte.', 'Só a <b>multa</b> pode ser somada às outras sanções.'] }
   ],
   bizus: ['Muda o serviço sozinha; o dinheiro, só com acordo.', 'A Administração exige garantia; a empresa escolhe qual.', '25 para mais ou menos; reforma soma até 50.', 'Três meses parado, dois sem pagar: cabe extinguir.', 'Previdenciária: solidária. Trabalhista: subsidiária.'],
-  jogos: [
-    { id: 'yz-j1', tipo: 'liga', t: 'A Administração pode sozinha?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Reduzir a margem de lucro da empresa', r: 1, e: 'A parte do dinheiro exige acordo.' }, { q: 'Adequar o projeto da obra', r: 0, e: 'É alteração unilateral.' }] },
-    { id: 'yz-j2', tipo: 'liga', t: 'Quem decide?', op: ['Administração', 'Empresa'], itens: [
-      { q: 'O tipo de garantia', r: 1, e: 'Ela escolhe a modalidade.' }, { q: 'Exigir ou não a garantia', r: 0, e: 'Precisa constar do edital.' }] },
-    { id: 'yz-j3', tipo: 'liga', t: 'Qual o limite de aumento?', op: ['25%', '50%'], itens: [
-      { q: 'Reforma de um edifício', r: 1, e: 'É a exceção.' }, { q: 'Compra de cadeiras', r: 0, e: 'É a regra.' }] },
-    { id: 'yz-j4', tipo: 'liga', t: 'Qual forma de extinção?', op: ['Unilateral', 'Consensual', 'Por terceiro'], itens: [
-      { q: 'Sentença do juiz', r: 2, e: 'Um terceiro decide.' }, { q: 'Ato escrito da Administração', r: 0, e: 'Ela decide sozinha.' }, { q: 'Mediação entre as partes', r: 1, e: 'É um acordo.' }] },
-    { id: 'yz-j5', tipo: 'liga', t: 'Impedimento ou inidoneidade?', op: ['Impedimento', 'Inidoneidade'], itens: [
-      { q: 'Vale em todo o país', r: 1, e: 'Alcança todos os entes.' }, { q: 'Vale só no ente que puniu', r: 0, e: 'Dura até três anos.' }] }
-  ],
+  jogos: [{ id: 'yz-j1' }, { id: 'yz-j2' }, { id: 'yz-j3' }, { id: 'yz-j4' }, { id: 'yz-j5' }],
   fonte: {
     l104: { r: 'Lei 14.133/2021, art. 104', u: L, t: 'Artigo 104. O regime jurídico dos contratos instituído por esta Lei confere à Administração, em relação a eles, as prerrogativas de: I - <b>modificá-los</b>, unilateralmente […]; II - <b>extingui-los</b>, unilateralmente, nos casos especificados nesta Lei; III - <b>fiscalizar</b> sua execução; IV - aplicar <b>sanções</b> […]; V - <b>ocupar provisoriamente</b> bens móveis e imóveis […]. § 1º As cláusulas <b>econômico-financeiras</b> e monetárias dos contratos <b>não poderão ser alteradas sem prévia concordância</b> do contratado.' },
     l95: { r: 'Lei 14.133/2021, art. 95', u: L, t: 'Artigo 95. O instrumento de contrato é <b>obrigatório</b>, salvo nas seguintes hipóteses, em que a Administração poderá substituí-lo por outro instrumento hábil, como carta-contrato, <b>nota de empenho</b> de despesa […]: I - dispensa de licitação em razão de <b>valor</b>; II - compras com <b>entrega imediata e integral</b> dos bens adquiridos e dos quais não resultem obrigações futuras […]. § 2º É <b>nulo</b> e de nenhum efeito o contrato <b>verbal</b> com a Administração, salvo o de pequenas compras ou o de prestação de serviços de pronto pagamento […]' },

@@ -38,17 +38,13 @@ centralAdd({
   ],
   bizus: ['Tenho = devo + sobra.', 'Ativo e despesa andam juntos no débito.', 'Retificadora mora no grupo, mas com o sinal trocado.', 'Emprestou ao diretor: longo prazo, mesmo que vença amanhã.', 'Adiantei, tenho a receber. Recebi adiantado, devo entregar.'],
   jogos: [
-    { id: 'pc-j1', tipo: 'liga', t: 'Qual é o PL?', op: ['30', '0', '−20'], itens: [
-      { q: 'Ativo 100 e passivo 70', r: 0, e: '100 − 70.' }, { q: 'Ativo 80 e passivo 100', r: 2, e: 'Passivo a descoberto.' }, { q: 'Ativo 50 e passivo 50', r: 1, e: 'Situação nula.' }] },
-    { id: 'pc-j2', tipo: 'separa', t: 'Natureza devedora ou credora?', op: ['Devedora', 'Credora'], itens: [
-      { q: 'Caixa', r: 0, e: 'Ativo.' }, { q: 'Fornecedores', r: 1, e: 'Passivo.' }, { q: 'Capital social', r: 1, e: 'PL.' }, { q: 'Despesa de salários', r: 0, e: 'Despesa aumenta a débito.' }, { q: 'Receita de vendas', r: 1, e: 'Receita aumenta a crédito.' }] },
-    { id: 'pc-j3', tipo: 'liga', t: 'Retifica qual grupo?', op: ['Ativo', 'Passivo', 'PL'], itens: [
-      { q: 'Depreciação acumulada', r: 0, e: 'Reduz o imobilizado.' }, { q: 'Ações em tesouraria', r: 2, e: 'Dedução do PL.' }, { q: 'Juros a transcorrer sobre empréstimo obtido', r: 1, e: 'Reduz a dívida registrada.' }, { q: 'Capital a realizar', r: 2, e: 'Parte ainda não entregue pelos sócios.' }] },
-    { id: 'pc-j4', tipo: 'liga', t: 'Em que grupo do ativo não circulante fica?', op: ['Investimentos', 'Imobilizado', 'Intangível'], itens: [
-      { q: 'Máquina usada na produção', r: 1, e: 'Bem corpóreo em uso.' }, { q: 'Marca adquirida', r: 2, e: 'Bem incorpóreo.' }, { q: 'Participação permanente em outra empresa', r: 0, e: 'Não se destina à atividade.' }] },
-    { id: 'pc-j5', tipo: 'separa', t: 'Ativo ou passivo?', op: ['Ativo', 'Passivo'], itens: [
-      { q: 'Adiantamento de clientes', r: 1, e: 'Falta entregar.' }, { q: 'Adiantamento a fornecedores', r: 0, e: 'Falta receber.' }, { q: 'Seguros a vencer', r: 0, e: 'Despesa antecipada.' }, { q: 'Duplicatas a pagar', r: 1, e: 'Obrigação.' }] }
-  ],
+    { id: 'pc-j1' },
+    { id: 'pc-j2', itens: [
+      { q: 'No encerramento do exercício, são zerados os saldos das contas de receita, de despesa e de patrimônio líquido.', gab: 'E', x: ['de receita, de despesa e de patrimônio líquido', 'de receita e de despesa, apenas'], com: 'O patrimônio líquido é conta <b>patrimonial</b>: o saldo passa para o ano seguinte.' },
+      { q: 'As despesas reduzem o patrimônio líquido, mas suas contas aumentam a débito, assim como as contas do ativo.', gab: 'C', com: 'A natureza da despesa é <b>devedora</b>.' }] },
+    { id: 'pc-j3' },
+    { id: 'pc-j4' },
+    { id: 'pc-j5' }],
   fonte: {
     a178: { r: 'Lei 6.404/1976, art. 178, §§ 1º e 2º', u: LS, t: '§ 1º No ativo, as contas serão dispostas em <b>ordem decrescente de grau de liquidez</b> […], nos seguintes grupos:<br>I – ativo circulante; e<br>II – ativo não circulante, composto por ativo <b>realizável a longo prazo, investimentos, imobilizado e intangível</b>.<br>§ 2º No passivo, as contas serão classificadas nos seguintes grupos:<br>I – passivo circulante;<br>II – passivo não circulante; e<br>III – patrimônio líquido, dividido em capital social, reservas de capital, ajustes de avaliação patrimonial, reservas de lucros, <b>ações em tesouraria e prejuízos acumulados</b>.' },
     a179: { r: 'Lei 6.404/1976, art. 179, I e II', u: LS, t: 'I - no ativo circulante: as disponibilidades, os direitos realizáveis no curso do <b>exercício social subseqüente</b> e as aplicações de recursos em <b>despesas do exercício seguinte</b>;<br>II - no ativo realizável a longo prazo: os direitos realizáveis após o término do exercício seguinte, assim como os derivados de vendas, adiantamentos ou <b>empréstimos a sociedades coligadas ou controladas</b> (artigo 243), <b>diretores, acionistas</b> ou participantes no lucro da companhia, que <b>não constituírem negócios usuais</b> na exploração do objeto da companhia;' },
@@ -58,6 +54,7 @@ centralAdd({
     a182: { r: 'Lei 6.404/1976, art. 182, § 5º', u: LS, t: 'As ações em tesouraria deverão ser destacadas no balanço como <b>dedução</b> da conta do <b>patrimônio líquido</b> que registrar a origem dos recursos aplicados na sua aquisição.' }
   },
   lei: [[], [], ['a182'], ['a178', 'a179', 'a179b', 'a179p', 'a180'], []],
+  blk: [['pc-c1', 'pc-c2', 'pc-c9', 'pc-c10', 'pc-c14', 'pc-c16'], ['pc-c3', 'pc-c11'], ['pc-c4', 'pc-c15'], ['pc-c6', 'pc-c8', 'pc-c13', 'pc-c17'], ['pc-c5', 'pc-c7', 'pc-c12']],
   subs: [['eq', 'Equação e situação líquida'], ['nat', 'Natureza e retificadoras'], ['grup', 'Grupos do balanço']],
   tec: [],
   cards: [

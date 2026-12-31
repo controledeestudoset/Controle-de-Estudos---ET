@@ -39,18 +39,7 @@ centralAdd({
       av: ['Quem tem competência também pode abusar: é o <b>desvio</b> de finalidade.', '<b>Omissão</b>, quando a lei obriga a agir, também pode ser abuso.', 'Remover servidor para punir é <b>desvio</b>, e não excesso.'] }
   ],
   bizus: ['Discricionário escolhe dentro da lei.', 'Hierárquico organiza; disciplinar pune.', 'Decreto comum detalha, mas não inova.', 'Ordem de polícia não se delega.', 'Excesso: competência. Desvio: finalidade.'],
-  jogos: [
-    { id: 'yx-j1', tipo: 'liga', t: 'Vinculado ou discricionário?', op: ['Vinculado', 'Discricionário'], itens: [
-      { q: 'A lei dá opções ao agente', r: 1, e: 'Ele avalia conveniência e oportunidade.' }, { q: 'Cumpriu os requisitos, tem direito', r: 0, e: 'Só há uma saída.' }] },
-    { id: 'yx-j2', tipo: 'liga', t: 'Qual poder?', op: ['Hierárquico', 'Disciplinar'], itens: [
-      { q: 'Suspender um servidor por falta', r: 1, e: 'É punição.' }, { q: 'Redistribuir tarefas na equipe', r: 0, e: 'É organização.' }] },
-    { id: 'yx-j3', tipo: 'liga', t: 'O decreto pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Extinguir um cargo vago', r: 0, e: 'É tema de decreto autônomo.' }, { q: 'Criar um novo ministério', r: 1, e: 'Criar órgão exige lei.' }] },
-    { id: 'yx-j4', tipo: 'liga', t: 'Qual fase da polícia?', op: ['Consentimento', 'Fiscalização', 'Sanção'], itens: [
-      { q: 'Conceder o alvará', r: 0, e: 'É a permissão do Estado.' }, { q: 'Vistoriar a cozinha', r: 1, e: 'É a verificação.' }, { q: 'Interditar o restaurante', r: 2, e: 'É a resposta à infração.' }] },
-    { id: 'yx-j5', tipo: 'liga', t: 'Excesso ou desvio?', op: ['Excesso', 'Desvio'], itens: [
-      { q: 'Desapropriar para prejudicar um inimigo', r: 1, e: 'O objetivo está errado.' }, { q: 'Aplicar pena acima da sua competência', r: 0, e: 'Foi além do que podia.' }] }
-  ],
+  jogos: [{ id: 'yx-j1' }, { id: 'yx-j2' }, { id: 'yx-j3' }, { id: 'yx-j4' }, { id: 'yx-j5' }],
   fonte: {
     c84: { r: 'CF, art. 84, IV e VI', u: C, t: 'IV - sancionar, promulgar e fazer publicar as leis, bem como expedir <b>decretos e regulamentos para sua fiel execução</b>; […] VI - dispor, mediante decreto, sobre: a) <b>organização e funcionamento</b> da administração federal, quando não implicar aumento de despesa nem criação ou extinção de órgãos públicos; b) extinção de funções ou cargos públicos, <b>quando vagos</b>;' },
     c49: { r: 'CF, art. 49, V', u: C, t: 'V - <b>sustar os atos normativos</b> do Poder Executivo que exorbitem do poder regulamentar ou dos limites de delegação legislativa;' },

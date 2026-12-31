@@ -36,18 +36,17 @@ centralAdd({
   ],
   bizus: ['Só o custo FIXO separa os métodos.', 'Absorve tudo da fábrica; divide pelo que PRODUZIU.', 'No variável, o fixo vai inteiro para o resultado.', 'Sobrou estoque, sobrou lucro na absorção.', 'Absorção para fora; variável para dentro.'],
   jogos: [
-    { id: 'ab-j1', tipo: 'liga', t: 'O gasto entra no estoque em qual método?', op: ['Nos dois', 'Só na absorção', 'Em nenhum'], itens: [
-      { q: 'Matéria-prima', r: 0, e: 'É custo variável.' }, { q: 'Aluguel da fábrica', r: 1, e: 'É custo fixo de produção.' }, { q: 'Comissão do vendedor', r: 2, e: 'É despesa, ainda que variável.' }] },
-    { id: 'ab-j2', tipo: 'liga', t: 'Qual é o custo unitário por absorção?', op: ['R$ 15', 'R$ 20', 'R$ 25'], itens: [
-      { q: 'Variável 10, fixos 5.000, produção 1.000', r: 0, e: '10 + 5.' }, { q: 'Variável 15, fixos 20.000, produção 2.000', r: 2, e: '15 + 10.' }, { q: 'Variável 12, fixos 4.000, produção 500', r: 1, e: '12 + 8.' }] },
-    { id: 'ab-j3', tipo: 'liga', t: 'Qual é o estoque final pelo custeio variável?', op: ['R$ 1.000', 'R$ 2.000', 'R$ 3.000'], itens: [
-      { q: 'Sobram 100 unidades; custo variável 20 e fixo unitário 10', r: 1, e: '100 × 20.' }, { q: 'Sobram 50 unidades; custo variável 20 e comissão 5', r: 0, e: '50 × 20. A comissão fica fora.' }, { q: 'Sobram 300 unidades; custo variável 10', r: 2, e: '300 × 10.' }] },
-    { id: 'ab-j4', tipo: 'liga', t: 'Sem estoque inicial: qual lucro é maior?', op: ['Absorção', 'Variável', 'São iguais'], itens: [
-      { q: 'Produziu 500 e vendeu 400', r: 0, e: 'Parte do fixo ficou no estoque.' }, { q: 'Produziu 500 e vendeu 500', r: 2, e: 'Não sobrou estoque.' }, { q: 'Produziu 900 e vendeu 100', r: 0, e: 'Sobrou muito estoque.' }] },
-    { id: 'ab-j5', tipo: 'separa', t: 'De qual método se fala?', op: ['Absorção', 'Variável'], itens: [
-      { q: 'É o aceito nas demonstrações externas', r: 0, e: 'O estoque inclui os fixos de produção.' }, { q: 'Destaca a margem de contribuição', r: 1, e: 'Separa variáveis e fixos.' }, { q: 'Exige ratear custos fixos entre os produtos', r: 0, e: 'O variável evita esse rateio.' }] }
-  ],
+    { id: 'ab-j1' },
+    { id: 'ab-j2' },
+    { id: 'ab-j3', itens: [
+      { q: 'Uma fábrica produziu 1.000 unidades e vendeu 800, a R$ 50 cada, com custo variável unitário de R$ 20 e custos fixos de R$ 15.000. Sem outros gastos, o lucro pelo custeio variável foi de R$ 12.000.', gab: 'E', x: ['R$ 12.000', 'R$ 9.000'], com: '800 × 30 = 24.000, menos os fixos <b>inteiros</b> (15.000). Os 12.000 são do custeio por absorção.' },
+      { q: 'No custeio variável, a comissão sobre vendas reduz a margem de contribuição, mas não compõe o custo do estoque final.', gab: 'C', com: 'Ela é <b>despesa</b> variável, e não custo de produção.' }] },
+    { id: 'ab-j4' },
+    { id: 'ab-j5', itens: [
+      { q: 'Sem aumento das vendas, produzir mais tende a elevar o lucro apurado pelo custeio variável, pois parte dos custos fixos fica no estoque.', gab: 'E', x: ['variável', 'por absorção'], com: 'No <b>variável</b>, o lucro acompanha as vendas.' },
+      { q: 'Por não levar os custos fixos de produção ao estoque, o custeio variável é o exigido para as demonstrações contábeis externas.', gab: 'E', x: ['é o exigido', 'não é aceito'], com: 'O uso dele é <b>gerencial</b>.' }] }],
   lei: [],
+  blk: [['ab-c1', 'ab-c6'], ['ab-c2'], ['ab-c3'], ['ab-c4', 'ab-c5', 'ab-c8'], ['ab-c7']],
   subs: [['conc', 'Conceitos'], ['calc', 'Custo, estoque e lucro'], ['dif', 'Diferença entre os métodos']],
   tec: [],
   cards: [

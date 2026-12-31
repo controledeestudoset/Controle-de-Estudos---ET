@@ -35,18 +35,7 @@ centralAdd({
       av: ['<b>Não há hierarquia</b> entre o ministério e a autarquia. O recurso ao ministério (<b>hierárquico impróprio</b>) só existe se a <b>lei</b> previr.', 'O consórcio de <b>direito público</b> integra a administração <b>indireta de todos</b> os entes consorciados.', 'A <b>União</b> só entra se também entrarem os <b>estados</b> onde ficam os municípios participantes.'] }
   ],
   bizus: ['Concentração: órgão. Centralização: entidade.', 'Autarquia a lei cria; as outras a lei autoriza.', 'Reguladora tem mandato; executiva tem contrato de gestão.', 'Mista é sempre S.A.', 'Ministério e autarquia: vínculo, sem hierarquia.'],
-  jogos: [
-    { id: 'yv-j1', tipo: 'liga', t: 'Desconcentração ou descentralização?', op: ['Desconcentração', 'Descentralização'], itens: [
-      { q: 'O estado cria uma nova secretaria', r: 0, e: 'Secretaria é órgão.' }, { q: 'O estado cria uma autarquia de trânsito', r: 1, e: 'Autarquia é outra pessoa.' }] },
-    { id: 'yv-j2', tipo: 'liga', t: 'A lei cria ou autoriza?', op: ['Cria', 'Autoriza'], itens: [
-      { q: 'Empresa pública', r: 1, e: 'Depois, é preciso o registro.' }, { q: 'Autarquia', r: 0, e: 'Ela nasce com a lei.' }] },
-    { id: 'yv-j3', tipo: 'liga', t: 'Reguladora ou executiva?', op: ['Reguladora', 'Executiva'], itens: [
-      { q: 'Autarquia que assinou contrato de gestão e ganhou o título', r: 1, e: 'É uma qualificação.' }, { q: 'Autarquia cujos diretores têm mandato fixo', r: 0, e: 'É o regime especial.' }] },
-    { id: 'yv-j4', tipo: 'liga', t: 'Empresa pública ou economia mista?', op: ['Empresa pública', 'Economia mista'], itens: [
-      { q: 'Tem sócios particulares', r: 1, e: 'O capital é misto.' }, { q: 'Pode ser limitada', r: 0, e: 'Aceita qualquer forma.' }] },
-    { id: 'yv-j5', tipo: 'liga', t: 'Hierarquia ou vinculação?', op: ['Hierarquia', 'Vinculação'], itens: [
-      { q: 'Ministério e uma secretaria dele', r: 0, e: 'São da mesma pessoa.' }, { q: 'Ministério e uma fundação pública', r: 1, e: 'São pessoas diferentes.' }] }
-  ],
+  jogos: [{ id: 'yv-j1' }, { id: 'yv-j2' }, { id: 'yv-j3' }, { id: 'yv-j4' }, { id: 'yv-j5' }],
   fonte: {
     c19: { r: 'CF, art. 37, XIX e XX', u: C, t: 'XIX - somente por <b>lei específica</b> poderá ser <b>criada autarquia</b> e <b>autorizada</b> a instituição de empresa pública, de sociedade de economia mista e de fundação, cabendo à <b>lei complementar</b>, neste último caso, definir as áreas de sua atuação; XX - depende de <b>autorização legislativa</b>, em cada caso, a criação de <b>subsidiárias</b> das entidades mencionadas no inciso anterior, assim como a participação de qualquer delas em empresa privada;' },
     c8: { r: 'CF, art. 37, § 8º', u: C, t: '§ 8º A autonomia gerencial, orçamentária e financeira dos órgãos e entidades da administração direta e indireta poderá ser ampliada mediante <b>contrato</b>, a ser firmado entre seus administradores e o poder público, que tenha por objeto a fixação de <b>metas de desempenho</b> […]' },

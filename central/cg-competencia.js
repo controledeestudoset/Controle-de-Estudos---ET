@@ -51,18 +51,7 @@ centralAdd({
       av: ['Comprar <b>estoque</b> não é despesa. Ele vira custo quando é <b>vendido</b>.', 'Adiantamento dado a <b>fornecedor</b> é ativo, e não despesa.', 'Nas alternativas, quase sempre aparece o resultado pelo <b>caixa</b>. Confira qual regime foi pedido.'] }
   ],
   bizus: ['Competência olha o fato; caixa olha o dinheiro.', 'Paguei antes, ativo; recebi antes, passivo.', 'Pagar no mês seguinte não é nova despesa.', 'Resultado credor é lucro.', 'Empréstimo não é receita.'],
-  jogos: [
-    { id: 'jc-j1', tipo: 'liga', t: 'Aula dada em maio e paga em junho', op: ['Maio', 'Junho'], itens: [
-      { q: 'Receita pelo caixa', r: 1, e: 'O dinheiro entrou em junho.' }, { q: 'Receita pela competência', r: 0, e: 'O serviço foi feito em maio.' }] },
-    { id: 'jc-j2', tipo: 'liga', t: 'Ativo ou passivo?', op: ['Ativo', 'Passivo'], itens: [
-      { q: 'Cliente pagou antes da entrega', r: 1, e: 'A empresa deve a entrega.' }, { q: 'Empresa pagou o seguro do ano', r: 0, e: 'Tem direito à cobertura.' }] },
-    { id: 'jc-j3', tipo: 'liga', t: 'O que ocorre em julho, com o salário de junho?', op: ['Nova despesa', 'Baixa da obrigação'], itens: [
-      { q: 'Pagar o salário de junho', r: 1, e: 'A despesa ficou em junho.' }, { q: 'Lançar o salário de julho', r: 0, e: 'É outro mês de trabalho.' }] },
-    { id: 'jc-j4', tipo: 'liga', t: 'É zerada no encerramento?', op: ['É', 'Não é'], itens: [
-      { q: 'Estoques', r: 1, e: 'É conta do balanço.' }, { q: 'Receita de vendas', r: 0, e: 'É conta de resultado.' }] },
-    { id: 'jc-j5', tipo: 'liga', t: 'É receita ou despesa do período?', op: ['Sim', 'Não'], itens: [
-      { q: 'Empréstimo recebido do banco', r: 1, e: 'Sobe o caixa e surge a dívida.' }, { q: 'Depreciação do mês', r: 0, e: 'É despesa sem saída de dinheiro.' }] }
-  ],
+  jogos: [{ id: 'jc-j1' }, { id: 'jc-j2' }, { id: 'jc-j3' }, { id: 'jc-j4' }, { id: 'jc-j5' }],
   fonte: {
     s177: { r: 'Lei 6.404/1976, art. 177, caput', u: S, t: 'Artigo 177. A escrituração da companhia será mantida em registros permanentes […], devendo observar métodos ou critérios contábeis uniformes no tempo e registrar as mutações patrimoniais segundo o <b>regime de competência</b>.' },
     s187: { r: 'Lei 6.404/1976, art. 187, § 1º', u: S, t: '§ 1º Na determinação do resultado do exercício serão computados: a) as receitas e os rendimentos <b>ganhos</b> no período, <b>independentemente da sua realização em moeda</b>; e b) os custos, despesas, encargos e perdas, <b>pagos ou incorridos</b>, correspondentes a essas receitas e rendimentos.' },

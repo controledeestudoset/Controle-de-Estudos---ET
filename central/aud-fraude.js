@@ -33,18 +33,7 @@ centralAdd({
       av: ['Envolve a <b>administração</b>? Vai à <b>governança</b>.', 'Autoridade externa só quando lei, regulamento ou ética <b>exige</b>.', 'Não se comunica quando lei ou regulamento <b>proíbe</b>.'] }
   ],
   bizus: ['Tem intenção? É fraude.', 'Quem previne é a empresa.', 'Motivo, chance e desculpa.', 'Contra fraude, surpresa.', 'Chefe envolvido? Suba para a governança.'],
-  jogos: [
-    { id: 'fr-j1', tipo: 'liga', t: 'Fraude ou erro?', op: ['Fraude', 'Erro'], itens: [
-      { q: 'Nota falsa para esconder um desvio', r: 0, e: 'Há intenção.' }, { q: 'Soma errada por desatenção', r: 1, e: 'Não há intenção.' }] },
-    { id: 'fr-j2', tipo: 'separa', t: 'Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A empresa é a primeira responsável por prevenir fraudes', r: 0, e: 'É da administração e da governança.' }, { q: 'Fraude é mais fácil de detectar que erro', r: 1, e: 'É mais difícil: ela é escondida.' }] },
-    { id: 'fr-j3', tipo: 'liga', t: 'Qual fator de risco?', op: ['Pressão', 'Oportunidade', 'Racionalização'], itens: [
-      { q: '“Todo mundo faz isso”', r: 2, e: 'É a desculpa.' }, { q: 'Meta quase impossível', r: 0, e: 'É o motivo.' }, { q: 'Uma pessoa só controla o caixa', r: 1, e: 'É a chance.' }] },
-    { id: 'fr-j4', tipo: 'separa', t: 'O que o auditor faz?', op: ['Faz', 'Não faz'], itens: [
-      { q: 'Muda os testes para surpreender', r: 0, e: 'É a imprevisibilidade.' }, { q: 'Dispensa testes se confia na diretoria', r: 1, e: 'O risco de burla existe em toda empresa.' }] },
-    { id: 'fr-j5', tipo: 'liga', t: 'A quem comunicar?', op: ['Governança', 'Autoridade externa'], itens: [
-      { q: 'Suspeita sobre o diretor-presidente', r: 0, e: 'Envolve a administração.' }, { q: 'Caso em que a lei exige aviso ao regulador', r: 1, e: 'A lei exige.' }] }
-  ],
+  jogos: [{ id: 'fr-j1' }, { id: 'fr-j2' }, { id: 'fr-j3' }, { id: 'fr-j4' }, { id: 'fr-j5' }],
   fonte: {
     n3: { r: 'NBC TA 240 (R2), item 3 (trecho)', u: NF, t: '3. A <b>responsabilidade primária</b> pela prevenção e detecção de fraude é da <b>administração</b> e dos <b>responsáveis pela governança</b> da entidade.' },
     n4: { r: 'NBC TA 240 (R2), itens 4 e 5', u: NF, t: '4. As distorções nas demonstrações contábeis podem originar-se de fraude ou erro. O fator distintivo entre fraude e erro está no fato de ser <b>intencional ou não intencional</b> a ação subjacente que resulta em distorção nas demonstrações contábeis.<br>5. Dois tipos de distorções intencionais são pertinentes para o auditor - distorções decorrentes de <b>informações financeiras fraudulentas</b> e da <b>apropriação indevida de ativos</b> […].' },

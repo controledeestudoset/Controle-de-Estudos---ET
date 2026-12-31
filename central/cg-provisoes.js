@@ -35,18 +35,7 @@ centralAdd({
       av: ['<b>Prejuízo futuro</b> não gera provisão: a obrigação ainda não existe.', '<b>Reserva</b> para contingências fica no PL. <b>Provisão</b> fica no passivo.', 'Só <b>decidir</b> fechar a fábrica não basta.'] }
   ],
   bizus: ['Aconteceu, é provável, dá para estimar: provisão.', 'Provável registra; possível conta; remota esquece.', 'Ganho só entra se for praticamente certo.', 'Muitos itens: valor esperado.', 'Prejuízo futuro não é provisão.'],
-  jogos: [
-    { id: 'jn-j1', tipo: 'liga', t: 'Conta a pagar ou provisão?', op: ['Conta a pagar', 'Provisão'], itens: [
-      { q: 'Valor de um processo ainda sem decisão', r: 1, e: 'O valor é incerto.' }, { q: 'Boleto de fornecedor com data e valor', r: 0, e: 'Tudo é certo.' }] },
-    { id: 'jn-j2', tipo: 'liga', t: 'Chance de ter de pagar', op: ['Registra', 'Só nota', 'Nada'], itens: [
-      { q: 'Remota', r: 2, e: 'Nem nota é preciso.' }, { q: 'Provável, com valor estimado', r: 0, e: 'É provisão.' }, { q: 'Possível', r: 1, e: 'Só se divulga.' }] },
-    { id: 'jn-j3', tipo: 'liga', t: 'Chance de receber', op: ['Registra', 'Só nota'], itens: [
-      { q: 'Provável', r: 1, e: 'Para ganho, ainda não basta.' }, { q: 'Praticamente certa', r: 0, e: 'Deixou de ser contingente.' }] },
-    { id: 'jn-j4', tipo: 'liga', t: 'O que fazer com a provisão?', op: ['Aumentar', 'Reverter'], itens: [
-      { q: 'Não é mais provável pagar', r: 1, e: 'A obrigação não se sustenta.' }, { q: 'A estimativa subiu', r: 0, e: 'Vale a melhor estimativa atual.' }] },
-    { id: 'jn-j5', tipo: 'liga', t: 'Tem provisão?', op: ['Tem', 'Não tem'], itens: [
-      { q: 'Prejuízo previsto para o ano que vem', r: 1, e: 'Não vem de fato passado.' }, { q: 'Garantia de produtos já vendidos', r: 0, e: 'A venda já ocorreu.' }] }
-  ],
+  jogos: [{ id: 'jn-j1' }, { id: 'jn-j2' }, { id: 'jn-j3' }, { id: 'jn-j4' }, { id: 'jn-j5' }],
   fonte: {
     n184: { r: 'Lei 6.404/1976, art. 184, I e III', u: S, t: 'No balanço, os elementos do passivo serão avaliados de acordo com os seguintes critérios: I - as <b>obrigações, encargos e riscos, conhecidos ou calculáveis</b>, inclusive Imposto sobre a Renda a pagar com base no resultado do exercício, serão computados pelo valor <b>atualizado até a data do balanço</b>; […] III – as obrigações, os encargos e os riscos classificados no passivo não circulante serão ajustados ao seu <b>valor presente</b>, sendo os demais ajustados quando houver efeito relevante.' },
     n195: { r: 'Lei 6.404/1976, art. 195', u: S, t: 'A assembléia-geral poderá, por proposta dos órgãos da administração, destinar <b>parte do lucro líquido</b> à formação de reserva com a finalidade de compensar, em <b>exercício futuro</b>, a diminuição do lucro decorrente de <b>perda julgada provável</b>, cujo valor possa ser estimado. […] § 2º A reserva será <b>revertida</b> no exercício em que deixarem de existir as razões que justificaram a sua constituição ou em que ocorrer a perda.' }

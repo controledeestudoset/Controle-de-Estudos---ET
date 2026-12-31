@@ -41,18 +41,7 @@ centralAdd({
       av: ['<b>Droga ou trabalho escravo</b>: não se paga <b>nada</b>.', 'Na reforma agrária, as <b>benfeitorias</b> úteis e necessárias são pagas em <b>dinheiro</b>. Não atinge a propriedade <b>produtiva</b>, nem a pequena e a média de quem só tem ela.', 'Urbano: até <b>10 anos</b>. Agrária: até <b>20</b>.'] }
   ],
   bizus: ['Limitação é para todos; servidão é para um.', 'Requisição: perigo agora, paga depois e se houver dano.', 'Tombado: pode vender, não pode demolir.', 'Utilidade, 5 anos; social, 2 anos.', 'Cidade 10, campo 20, droga zero.'],
-  jogos: [
-    { id: 'zd-j1', tipo: 'liga', t: 'O dono perde o bem?', op: ['Perde', 'Não perde'], itens: [
-      { q: 'Tombamento', r: 1, e: 'É forma restritiva.' }, { q: 'Desapropriação', r: 0, e: 'É a forma supressiva.' }] },
-    { id: 'zd-j2', tipo: 'liga', t: 'Qual a intervenção?', op: ['Servidão', 'Requisição', 'Ocupação'], itens: [
-      { q: 'Usar barcos particulares em uma enchente', r: 1, e: 'Há perigo iminente.' }, { q: 'Passar um gasoduto pelo terreno', r: 0, e: 'É uso duradouro para um serviço.' }, { q: 'Guardar material da obra ao lado', r: 2, e: 'É apoio temporário.' }] },
-    { id: 'zd-j3', tipo: 'liga', t: 'O dono do bem tombado pode?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Demolir a casa', r: 1, e: 'É proibido em qualquer caso.' }, { q: 'Vender a casa', r: 0, e: 'O bem particular pode ser vendido.' }] },
-    { id: 'zd-j4', tipo: 'liga', t: 'O decreto vale por quanto tempo?', op: ['5 anos', '2 anos'], itens: [
-      { q: 'Interesse social', r: 1, e: 'Está na Lei 4.132/1962.' }, { q: 'Utilidade pública', r: 0, e: 'Está no Decreto-Lei 3.365/1941.' }] },
-    { id: 'zd-j5', tipo: 'liga', t: 'Como se paga?', op: ['Dinheiro', 'Títulos', 'Não se paga'], itens: [
-      { q: 'Terra com plantação de maconha', r: 2, e: 'Não há indenização.' }, { q: 'Terreno para um hospital', r: 0, e: 'É a regra geral.' }, { q: 'Fazenda improdutiva para reforma agrária', r: 1, e: 'São títulos da dívida agrária.' }] }
-  ],
+  jogos: [{ id: 'zd-j1' }, { id: 'zd-j2' }, { id: 'zd-j3' }, { id: 'zd-j4' }, { id: 'zd-j5' }],
   fonte: {
     c5: { r: 'CF, art. 5º, XXIII a XXV', u: C, t: 'XXIII - a propriedade atenderá a sua <b>função social</b>; XXIV - a lei estabelecerá o procedimento para desapropriação por necessidade ou utilidade pública, ou por interesse social, mediante <b>justa e prévia indenização em dinheiro</b>, ressalvados os casos previstos nesta Constituição; XXV - no caso de <b>iminente perigo público</b>, a autoridade competente poderá usar de propriedade particular, assegurada ao proprietário indenização <b>ulterior, se houver dano</b>;' },
     c182: { r: 'CF, art. 182, § 4º', u: C, t: '§ 4º É facultado ao Poder Público <b>municipal</b> […] exigir […] do proprietário do solo urbano não edificado, subutilizado ou não utilizado, que promova seu adequado aproveitamento, sob pena, <b>sucessivamente</b>, de: I - parcelamento ou edificação compulsórios; II - imposto sobre a propriedade predial e territorial urbana <b>progressivo no tempo</b>; III - desapropriação com pagamento mediante <b>títulos da dívida pública</b> […], com prazo de resgate de até <b>dez anos</b> […]' },

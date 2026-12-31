@@ -30,23 +30,20 @@ centralAdd({
   ],
   bizus: ['GovernaBILIDADE: haBILIDADE política, apoio.', 'GovernANÇA: a máquina que avANÇA e entrega.', 'Vertical é voto. Horizontal é órgão com órgão.', 'Mecanismos: LEC – Liderança, Estratégia, Controle.', 'Principal é o dono; agente é quem cuida.'],
   jogos: [
-    { id: 'gv-j1', tipo: 'separa', t: 'Isso é problema de governabilidade?', op: ['Sim', 'Não'], itens: [
-      { q: 'Governo sem apoio no Legislativo', r: 0, e: 'Falta sustentação política.' }, { q: 'Perda de legitimidade perante a sociedade', r: 0, e: 'É a base do apoio.' }, { q: 'Falta de sistema para pagar benefícios', r: 1, e: 'É falha de execução: governança.' }] },
-    { id: 'gv-j2', tipo: 'separa', t: 'Governabilidade ou governança?', op: ['Governabilidade', 'Governança'], itens: [
-      { q: 'Capacidade técnica e financeira', r: 1, e: 'É a parte instrumental.' }, { q: 'Condições políticas do poder', r: 0, e: 'É a dimensão política.' }, { q: 'Implementar bem as políticas', r: 1, e: 'É fazer acontecer.' }] },
-    { id: 'gv-j3', tipo: 'separa', t: 'Qual tipo de accountability?', op: ['Vertical', 'Horizontal', 'Societal'], itens: [
-      { q: 'Eleição', r: 0, e: 'O cidadão julga pelo voto.' }, { q: 'Tribunal de contas julga contas', r: 1, e: 'Órgão do Estado controla outro.' }, { q: 'Associação denuncia irregularidade', r: 2, e: 'A sociedade organizada pressiona.' }] },
-    { id: 'gv-j4', tipo: 'separa', t: 'No Decreto 9.203/2017, é princípio ou mecanismo?', op: ['Princípio', 'Mecanismo'], itens: [
-      { q: 'Integridade', r: 0, e: 'Art. 3º, II.' }, { q: 'Liderança', r: 1, e: 'Art. 5º, I.' }, { q: 'Melhoria regulatória', r: 0, e: 'Art. 3º, IV.' }] },
-    { id: 'gv-j5', tipo: 'liga', t: 'Quem é quem no problema de agência?', op: ['Principal', 'Agente'], itens: [
-      { q: 'O cidadão', r: 0, e: 'É o dono do interesse.' }, { q: 'O gestor público', r: 1, e: 'Age em nome do cidadão.' }, { q: 'Quem tem mais informação', r: 1, e: 'Daí a assimetria de informação.' }] }
-  ],
+    { id: 'gv-j1', itens: [
+      { q: 'A dificuldade do governo para formar maioria parlamentar e aprovar seus projetos revela crise de governança.', gab: 'E', x: ['governança', 'governabilidade'], com: 'Falta <b>apoio político</b>, e não capacidade técnica.' },
+      { q: 'A falta de pessoal qualificado e de recursos para executar políticas já aprovadas revela deficiência de governabilidade.', gab: 'E', x: ['governabilidade', 'governança'], com: 'A <b>governança</b> é a capacidade de executar.' }] },
+    { id: 'gv-j2' },
+    { id: 'gv-j3' },
+    { id: 'gv-j4' },
+    { id: 'gv-j5' }],
   fonte: {
     g2: { r: 'Decreto 9.203/2017, art. 2º, I', u: DG, t: 'governança pública - conjunto de mecanismos de <b>liderança, estratégia e controle</b> postos em prática para <b>avaliar, direcionar e monitorar</b> a gestão, com vistas à condução de políticas públicas e à prestação de serviços de interesse da sociedade;' },
     g3: { r: 'Decreto 9.203/2017, art. 3º', u: DG, t: 'São princípios da governança pública:<br>I - <b>capacidade de resposta</b>;<br>II - <b>integridade</b>;<br>III - <b>confiabilidade</b>;<br>IV - <b>melhoria regulatória</b>;<br>V - <b>prestação de contas e responsabilidade</b>; e<br>VI - <b>transparência</b>.' },
     g5: { r: 'Decreto 9.203/2017, art. 5º', u: DG, t: 'São mecanismos para o exercício da governança pública:<br>I - <b>liderança</b>, que compreende conjunto de práticas de natureza <b>humana ou comportamental</b> exercida nos principais cargos das organizações […];<br>II - <b>estratégia</b>, que compreende a definição de diretrizes, objetivos, planos e ações, além de critérios de priorização e alinhamento […]; e<br>III - <b>controle</b>, que compreende processos estruturados para <b>mitigar os possíveis riscos</b> […].' }
   },
   lei: [[], [], [], ['g2', 'g3', 'g5'], []],
+  blk: [['gv-c1'], ['gv-c2'], ['gv-c3', 'gv-c4', 'gv-c5', 'gv-c6'], ['gv-c7', 'gv-c8', 'gv-c9'], ['gv-c10', 'gv-c11']],
   subs: [['gov', 'Governabilidade e governança'], ['acc', 'Accountability'], ['dec', 'Decreto 9.203/2017'], ['rede', 'Agência e redes']],
   tec: [],
   cards: [

@@ -34,18 +34,7 @@ centralAdd({
       av: ['A vítima <b>não</b> processa o servidor direto (STF). A ação é contra o <b>Estado</b> ou a <b>empresa</b> prestadora.', 'O regresso exige <b>dolo ou culpa</b> do servidor.', 'No cartório, quem responde de forma objetiva é o <b>Estado</b>.'] }
   ],
   bizus: ['Risco administrativo aceita defesa; integral, não.', 'Conduta, dano e nexo: culpa não entra.', 'Culpa exclusiva afasta; concorrente reduz.', 'Preso e aluno: o Estado cuida e responde.', 'Vítima cobra do Estado; Estado cobra do servidor culpado.'],
-  jogos: [
-    { id: 'zf-j1', tipo: 'liga', t: 'Risco administrativo ou integral?', op: ['Administrativo', 'Integral'], itens: [
-      { q: 'Dano nuclear', r: 1, e: 'É exceção.' }, { q: 'Batida de uma viatura', r: 0, e: 'É a regra.' }] },
-    { id: 'zf-j2', tipo: 'liga', t: 'A responsabilidade é objetiva?', op: ['Sim', 'Não'], itens: [
-      { q: 'Banco estatal que compete no mercado', r: 1, e: 'Explora atividade econômica.' }, { q: 'Concessionária de energia', r: 0, e: 'Presta serviço público.' }] },
-    { id: 'zf-j3', tipo: 'liga', t: 'O Estado paga?', op: ['Paga tudo', 'Paga menos', 'Não paga'], itens: [
-      { q: 'A culpa foi só da vítima', r: 2, e: 'Rompe o nexo.' }, { q: 'Os dois tiveram culpa', r: 1, e: 'O valor diminui.' }, { q: 'A culpa foi só do agente', r: 0, e: 'Não há o que descontar.' }] },
-    { id: 'zf-j4', tipo: 'liga', t: 'Omissão genérica ou específica?', op: ['Genérica', 'Específica'], itens: [
-      { q: 'Aluno ferido dentro da escola', r: 1, e: 'O Estado devia protegê-lo.' }, { q: 'Alagamento por falta de limpeza', r: 0, e: 'É preciso provar a falha.' }] },
-    { id: 'zf-j5', tipo: 'liga', t: 'Precisa provar culpa?', op: ['Precisa', 'Não precisa'], itens: [
-      { q: 'O Estado cobra do servidor', r: 0, e: 'É a ação de regresso.' }, { q: 'A vítima cobra do Estado por uma ação dele', r: 1, e: 'É objetiva.' }] }
-  ],
+  jogos: [{ id: 'zf-j1' }, { id: 'zf-j2' }, { id: 'zf-j3' }, { id: 'zf-j4' }, { id: 'zf-j5' }],
   fonte: {
     c6: { r: 'CF, art. 37, § 6º', u: C, t: '§ 6º As pessoas jurídicas de <b>direito público</b> e as de direito privado <b>prestadoras de serviços públicos</b> responderão pelos danos que seus agentes, <b>nessa qualidade</b>, causarem a terceiros, assegurado o direito de <b>regresso</b> contra o responsável nos casos de <b>dolo ou culpa</b>.' },
     c75: { r: 'CF, art. 5º, LXXV', u: C, t: 'LXXV - o Estado indenizará o condenado por <b>erro judiciário</b>, assim como o que ficar preso <b>além do tempo fixado na sentença</b>;' },

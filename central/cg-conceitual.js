@@ -31,18 +31,7 @@ centralAdd({
       av: ['<b>Custo corrente</b> é valor atual, apesar da palavra “custo”.', 'Para o <b>passivo</b>, fala-se em <b>valor de cumprimento</b>, e não em valor em uso.', 'Atender à definição não basta: a informação também deve ser <b>relevante</b> e <b>fiel</b>.'] }
   ],
   bizus: ['Usuário principal é quem põe dinheiro.', 'Fundamentais: Relevância e Representação, os dois R.', 'Melhoria: compara, verifica, chega a tempo, entende.', 'Ativo se controla; não precisa ser dono.', 'Valor atual: justo, em uso, corrente.'],
-  jogos: [
-    { id: 'jd-j1', tipo: 'liga', t: 'É usuário principal?', op: ['É', 'Não é'], itens: [
-      { q: 'O diretor da empresa', r: 1, e: 'Ele já tem acesso às informações.' }, { q: 'Um banco que pode emprestar', r: 0, e: 'É credor em potencial.' }] },
-    { id: 'jd-j2', tipo: 'liga', t: 'Relevância ou fidelidade?', op: ['Relevância', 'Representação fidedigna'], itens: [
-      { q: 'Neutra', r: 1, e: 'Sem puxar para um lado.' }, { q: 'Valor preditivo', r: 0, e: 'Ajuda a prever.' }] },
-    { id: 'jd-j3', tipo: 'liga', t: 'Fundamental ou de melhoria?', op: ['Fundamental', 'De melhoria'], itens: [
-      { q: 'Tempestividade', r: 1, e: 'Chegar a tempo melhora a informação.' }, { q: 'Relevância', r: 0, e: 'É um dos dois R.' }] },
-    { id: 'jd-j4', tipo: 'liga', t: 'É passivo hoje?', op: ['É', 'Não é'], itens: [
-      { q: 'Plano de comprar um caminhão', r: 1, e: 'Ainda não há obrigação.' }, { q: 'Mercadoria recebida e não paga', r: 0, e: 'O evento já aconteceu.' }] },
-    { id: 'jd-j5', tipo: 'liga', t: 'Qual medida?', op: ['Custo histórico', 'Valor justo', 'Valor em uso'], itens: [
-      { q: 'O preço de venda no mercado', r: 1, e: 'É o preço de saída.' }, { q: 'O preço pago na compra', r: 0, e: 'Vem da transação.' }, { q: 'O caixa que o bem vai gerar no uso', r: 2, e: 'Depende da própria empresa.' }] }
-  ],
+  jogos: [{ id: 'jd-j1' }, { id: 'jd-j2' }, { id: 'jd-j3' }, { id: 'jd-j4' }, { id: 'jd-j5' }],
   fonte: {},
   lei: [],
   subs: [['obj', 'Para que serve'], ['fun', 'Qualidades fundamentais'], ['mel', 'Qualidades de melhoria'], ['ele', 'Os cinco elementos'], ['med', 'Reconhecer e medir']],

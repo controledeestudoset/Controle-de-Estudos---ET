@@ -37,18 +37,15 @@ centralAdd({
   ],
   bizus: ['O que manda é a FINALIDADE do bem.', 'Recupera? Sai do custo. Não recupera? Fica no custo.', 'Preço subindo: PEPS dá Pouco custo e Polpudo lucro.', 'CMV: tinha + comprou − sobrou.', 'Custo ou VRL: o MENOR, item a item.'],
   jogos: [
-    { id: 'es-j1', tipo: 'separa', t: 'É estoque?', op: ['É estoque', 'Não é'], itens: [
-      { q: 'Apartamentos à venda por construtora', r: 0, e: 'São mantidos para venda.' }, { q: 'Caminhão usado na entrega', r: 1, e: 'É imobilizado: serve ao uso.' }, { q: 'Tecido na fábrica de roupas', r: 0, e: 'É material a ser transformado.' }] },
-    { id: 'es-j2', tipo: 'separa', t: 'Entra no custo da mercadoria?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Frete pago na compra', r: 0, e: 'Traz o estoque ao local atual.' }, { q: 'ICMS recuperável', r: 1, e: 'Vira crédito perante o Fisco.' }, { q: 'Comissão do vendedor', r: 1, e: 'É despesa de comercialização.' }, { q: 'Imposto de importação', r: 0, e: 'Não é recuperável.' }] },
-    { id: 'es-j3', tipo: 'separa', t: 'Com preços em alta, qual critério dá…', op: ['PEPS', 'Custo médio'], itens: [
-      { q: 'O maior estoque final', r: 0, e: 'Sobram as compras mais caras.' }, { q: 'O maior custo da venda', r: 1, e: 'O PEPS baixa primeiro as unidades mais baratas.' }, { q: 'O maior lucro bruto', r: 0, e: 'O custo da venda é menor.' }] },
-    { id: 'es-j4', tipo: 'separa', t: 'Permanente ou periódico?', op: ['Permanente', 'Periódico'], itens: [
-      { q: 'CMV registrado a cada venda', r: 0, e: 'O controle é contínuo.' }, { q: 'CMV apurado após a contagem final', r: 1, e: 'Depende do inventário físico.' }] },
-    { id: 'es-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'Os estoques são mensurados pelo custo ou pelo valor realizável líquido, dos dois o [maior].', c: 'menor', e: 'NBC TG 16, item 9.' },
-      { q: 'A reversão da perda de estoque é limitada [ao valor de mercado].', c: 'à redução original', e: 'NBC TG 16, item 33.' }] }
-  ],
+    { id: 'es-j1', itens: [
+      { q: 'O terreno mantido por uma incorporadora para revenda no curso normal dos negócios é classificado como investimento, por ser bem imóvel.', gab: 'E', x: ['investimento, por ser bem imóvel', 'estoque, pela finalidade de venda'], com: 'O que decide é a <b>finalidade</b>, e não o tipo de bem.' },
+      { q: 'Um lote com custo de R$ 50.000 e valor realizável líquido de R$ 46.000 deve aparecer no balanço por R$ 50.000.', gab: 'E', x: ['por R$ 50.000', 'por R$ 46.000'], com: 'Vale o <b>menor</b> dos dois valores.' }] },
+    { id: 'es-j2' },
+    { id: 'es-j3' },
+    { id: 'es-j4', itens: [
+      { q: 'Com estoque inicial de R$ 40.000, compras de R$ 150.000, devoluções de compras de R$ 10.000, fretes sobre compras de R$ 5.000 e estoque final de R$ 60.000, o CMV é de R$ 130.000.', gab: 'E', x: ['R$ 130.000', 'R$ 125.000'], com: 'Compras líquidas: 150.000 − 10.000 + 5.000 = 145.000. CMV: 40.000 + 145.000 − 60.000 = <b>125.000</b>.' },
+      { q: 'Mantidos o estoque inicial e as compras, superavaliar o estoque final aumenta o lucro bruto do período.', gab: 'C', com: 'Estoque final maior dá CMV <b>menor</b>.' }] },
+    { id: 'es-j5' }],
   fonte: {
     i6: { r: 'NBC TG 16 (R2), itens 6 e 9', u: N, t: '<i>Estoques</i> são ativos:<br>(a) <b>mantidos para venda</b> no curso normal dos negócios;<br>(b) em <b>processo de produção</b> para venda; ou<br>(c) na forma de <b>materiais ou suprimentos</b> a serem consumidos ou transformados no processo de produção ou na prestação de serviços.<br>9. Os estoques objeto desta Norma devem ser mensurados pelo valor de <b>custo</b> ou pelo <b>valor realizável líquido</b>, dos dois o <b>menor</b>.' },
     s183: { r: 'Lei 6.404/1976, art. 183, § 4º', u: S, t: 'Os estoques de mercadorias <b>fungíveis</b> destinadas à venda poderão ser avaliados pelo <b>valor de mercado</b>, quando esse for o <b>costume mercantil</b> aceito pela técnica contábil.' },

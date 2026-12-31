@@ -37,18 +37,7 @@ centralAdd({
       av: ['<b>Tios e primos</b> não estão na ordem dos alimentos: para nos irmãos.', 'O casamento de quem <b>paga</b> não acaba com o dever.', 'O bem de família protege contra dívidas <b>posteriores</b>, menos tributos do imóvel e condomínio.'] }
   ],
   bizus: ['Impedido não pode; suspenso não deve.', 'Silêncio no regime? Comunhão parcial.', 'União estável não tem prazo mínimo.', 'Sem acordo, guarda compartilhada.', 'Alimentos: necessidade de um, recursos do outro.'],
-  jogos: [
-    { id: 'xf-j1', tipo: 'liga', t: 'Impedimento ou causa suspensiva?', op: ['Impedimento', 'Causa suspensiva'], itens: [
-      { q: 'Irmãos querem casar', r: 0, e: 'Não podem casar.' }, { q: 'Divorciado sem partilha decidida', r: 1, e: 'Não deve casar ainda.' }] },
-    { id: 'xf-j2', tipo: 'liga', t: 'Comunhão parcial: entra na divisão?', op: ['Entra', 'Fica fora'], itens: [
-      { q: 'Carro comprado durante o casamento', r: 0, e: 'Foi comprado na constância do casamento.' }, { q: 'Casa herdada só por um deles', r: 1, e: 'Herança de um só não se divide.' }] },
-    { id: 'xf-j3', tipo: 'liga', t: 'Impede a união estável?', op: ['Impede', 'Não impede'], itens: [
-      { q: 'Um deles é casado e vive com o cônjuge', r: 0, e: 'Falta a separação de fato.' }, { q: 'Eles convivem há menos de 5 anos', r: 1, e: 'A lei não fixa prazo.' }] },
-    { id: 'xf-j4', tipo: 'liga', t: 'Qual é a guarda?', op: ['Compartilhada', 'Unilateral'], itens: [
-      { q: 'Pais aptos, sem acordo', r: 0, e: 'É a regra da lei.' }, { q: 'O pai declarou ao juiz que não quer a guarda', r: 1, e: 'É uma das exceções.' }] },
-    { id: 'xf-j5', tipo: 'liga', t: 'O dever de alimentos continua?', op: ['Continua', 'Acaba'], itens: [
-      { q: 'O devedor casou de novo', r: 0, e: 'O novo casamento não extingue a obrigação.' }, { q: 'A credora casou de novo', r: 1, e: 'O dever cessa.' }] }
-  ],
+  jogos: [{ id: 'xf-j1' }, { id: 'xf-j2' }, { id: 'xf-j3' }, { id: 'xf-j4' }, { id: 'xf-j5' }],
   fonte: {
     f1517: { r: 'Código Civil, arts. 1.517, caput, 1.520, 1.521, IV e VI, 1.523, III, e 1.548, II', u: C, t: 'Artigo 1.517. O homem e a mulher com <b>dezesseis anos</b> podem casar, exigindo-se <b>autorização de ambos os pais</b>, ou de seus representantes legais, enquanto não atingida a maioridade civil.<br>Artigo 1.520. <b>Não será permitido, em qualquer caso</b>, o casamento de quem não atingiu a idade núbil, observado o disposto no art. 1.517 deste Código.<br>Artigo 1.521. <b>Não podem casar</b>: […] IV - os <b>irmãos</b>, unilaterais ou bilaterais, e demais colaterais, até o terceiro grau inclusive; […] VI - as <b>pessoas casadas</b>; […]<br>Artigo 1.523. <b>Não devem casar</b>: […] III - o <b>divorciado</b>, enquanto não houver sido homologada ou decidida a <b>partilha</b> dos bens do casal; […]<br>Artigo 1.548. É <b>nulo</b> o casamento contraído: […] II - por infringência de <b>impedimento</b>.' },
     f1640: { r: 'Código Civil, arts. 1.639, § 2º, 1.640, 1.641 e 1.647, I e III', u: C, t: 'Artigo 1.639 […] § 2º É admissível <b>alteração do regime de bens</b>, mediante <b>autorização judicial</b> em pedido motivado de <b>ambos</b> os cônjuges […].<br>Artigo 1.640. <b>Não havendo convenção</b>, ou sendo ela nula ou ineficaz, vigorará, quanto aos bens entre os cônjuges, o regime da <b>comunhão parcial</b>. Parágrafo único. […] fazendo-se o <b>pacto antenupcial por escritura pública</b>, nas demais escolhas.<br>Artigo 1.641. É <b>obrigatório</b> o regime da separação de bens no casamento: I - das pessoas que o contraírem com inobservância das <b>causas suspensivas</b> […]; II - da pessoa <b>maior de 70 (setenta) anos</b>; III - de todos os que dependerem, para casar, de suprimento judicial.<br>Artigo 1.647. […] nenhum dos cônjuges pode, <b>sem autorização do outro, exceto no regime da separação absoluta</b>: I - alienar ou gravar de ônus real os bens <b>imóveis</b>; […] III - prestar <b>fiança ou aval</b>; […]' },

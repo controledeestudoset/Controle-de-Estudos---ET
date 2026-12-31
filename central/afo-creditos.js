@@ -33,18 +33,19 @@ centralAdd({
   ],
   bizus: ['Suplementar REFORÇA, especial CRIA, extraordinário SOCORRE.', 'Lei autoriza, decreto abre. Na urgência, abre e avisa.', 'SEAO: Superavit, Excesso, Anulação, Operação de crédito.', 'De setembro em diante, especial e extraordinário podem renascer.', 'Superavit é sobra do ANO PASSADO; excesso é sobra DESTE ano.'],
   jogos: [
-    { id: 'cd-j1', tipo: 'liga', t: 'Qual crédito?', op: ['Suplementar', 'Especial', 'Extraordinário'], itens: [
-      { q: 'Socorro a vítimas de um terremoto', r: 2, e: 'Imprevisível e urgente.' }, { q: 'Reforço da verba de combustível', r: 0, e: 'A dotação já existe.' }, { q: 'Construção de creche não prevista na LOA', r: 1, e: 'Não há dotação específica.' }] },
-    { id: 'cd-j2', tipo: 'separa', t: 'Precisa de autorização legislativa prévia?', op: ['Precisa', 'Não precisa'], itens: [
-      { q: 'Especial', r: 0, e: 'CF, art. 167, V.' }, { q: 'Extraordinário', r: 1, e: 'A urgência não permite esperar.' }, { q: 'Suplementar', r: 0, e: 'Pode vir na própria LOA.' }] },
-    { id: 'cd-j3', tipo: 'separa', t: 'É fonte para abrir crédito?', op: ['É fonte', 'Não é'], itens: [
-      { q: 'Anulação de dotação', r: 0, e: 'Lei 4.320, art. 43, § 1º, III.' }, { q: 'Venda futura ainda não autorizada', r: 1, e: 'O recurso precisa estar disponível.' }, { q: 'Excesso de arrecadação', r: 0, e: 'Lei 4.320, art. 43, § 1º, II.' }, { q: 'Superavit do ativo permanente', r: 1, e: 'O superavit é o financeiro.' }] },
-    { id: 'cd-j4', tipo: 'separa', t: 'Pode ser reaberto no ano seguinte?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Especial autorizado em outubro', r: 0, e: 'Está nos últimos quatro meses.' }, { q: 'Suplementar autorizado em dezembro', r: 1, e: 'Suplementar não é reaberto.' }, { q: 'Especial autorizado em maio', r: 1, e: 'Fora dos últimos quatro meses.' }, { q: 'Extraordinário aberto em novembro', r: 0, e: 'Está nos últimos quatro meses.' }] },
-    { id: 'cd-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'O superavit financeiro é apurado no balanço [orçamentário] do exercício anterior.', c: 'patrimonial', e: 'Lei 4.320, art. 43, § 1º, I.' },
-      { q: 'Do excesso de arrecadação deduzem-se os créditos [especiais] abertos no exercício.', c: 'extraordinários', e: 'Lei 4.320, art. 43, § 4º.' }] }
-  ],
+    { id: 'cd-j1', itens: [
+      { q: 'Para atender a despesa urgente, mas previsível, sem dotação específica na lei orçamentária, o crédito adequado é o extraordinário.', gab: 'E', x: ['extraordinário', 'especial'], com: 'O extraordinário exige urgência <b>e</b> imprevisibilidade.' },
+      { q: 'Esgotada a dotação de um programa já previsto na lei orçamentária, o reforço deve ser feito por crédito especial.', gab: 'E', x: ['especial', 'suplementar'], com: 'O <b>especial</b> é para despesa sem dotação específica.' }] },
+    { id: 'cd-j2', itens: [
+      { q: 'Segundo a Constituição, a União abre crédito extraordinário por decreto, com imediato conhecimento ao Poder Legislativo.', gab: 'E', x: ['decreto, com imediato conhecimento ao Poder Legislativo', 'medida provisória'], com: 'O <b>decreto</b> é a resposta quando o enunciado cita a Lei nº 4.320/1964.' },
+      { q: 'Os créditos suplementares e especiais são autorizados e abertos por lei.', gab: 'E', x: ['autorizados e abertos por lei', 'autorizados por lei e abertos por decreto'], com: 'São <b>dois atos</b> diferentes.' }] },
+    { id: 'cd-j3', itens: [
+      { q: 'É fonte para a abertura de créditos suplementares e especiais o superavit orçamentário apurado no balanço patrimonial do exercício anterior.', gab: 'E', x: ['orçamentário', 'financeiro'], com: 'A palavra trocada é a pegadinha preferida nesse ponto.' },
+      { q: 'A abertura de crédito extraordinário depende da indicação da fonte de recursos.', gab: 'E', x: ['depende', 'independe'], com: 'A exigência vale para o <b>suplementar</b> e o <b>especial</b>.' }] },
+    { id: 'cd-j4', itens: [
+      { q: 'O crédito suplementar autorizado por ato promulgado em novembro pode ser reaberto no exercício seguinte, no limite do seu saldo.', gab: 'E', x: ['suplementar', 'especial'], com: 'O <b>suplementar</b> se junta à dotação que reforçou e termina com o ano.' },
+      { q: 'O crédito especial autorizado por lei promulgada em julho e aberto em outubro pode ser reaberto no exercício seguinte, no limite do seu saldo.', gab: 'E', x: ['pode', 'não pode'], com: 'Conta a data da <b>promulgação</b> do ato de autorização: últimos quatro meses do ano.' }] },
+    { id: 'cd-j5' }],
   fonte: {
     a40: { r: 'Lei 4.320/1964, arts. 40 e 41', u: L4, t: 'Art. 40. São créditos adicionais as autorizações de despesas <b>não computadas ou insuficientemente dotadas</b> na Lei de Orçamento.<br>Art. 41. Os créditos adicionais classificam-se em:<br>I - <b>suplementares</b>, os destinados a <b>refôrço</b> de dotação orçamentária;<br>II - <b>especiais</b>, os destinados a despesas para as quais <b>não haja dotação orçamentária específica</b>;<br>III - <b>extraordinários</b>, os destinados a despesas <b>urgentes e imprevistas</b>, em caso de guerra, comoção intestina ou calamidade pública.' },
     a42: { r: 'Lei 4.320/1964, arts. 42 e 44', u: L4, t: 'Art. 42. Os créditos <b>suplementares e especiais</b> serão <b>autorizados por lei e abertos por decreto</b> executivo.<br>Art. 44. Os créditos <b>extraordinários</b> serão abertos por <b>decreto</b> do Poder Executivo, que dêles dará <b>imediato conhecimento</b> ao Poder Legislativo.' },

@@ -31,18 +31,15 @@ centralAdd({
   ],
   bizus: ['PPA tem DOM; LDO tem MP; LOA tem dinheiro.', 'Capital e suas consequências: PPA.', 'Meta e risco fiscal moram na LDO.', 'Seguridade social = SPA: Saúde, Previdência e Assistência.', 'Não se tira de PDT: Pessoal, Dívida e Transferências.'],
   jogos: [
-    { id: 'pl-j1', tipo: 'liga', t: 'Em qual lei está?', op: ['PPA', 'LDO', 'LOA'], itens: [
-      { q: 'Diretrizes, objetivos e metas', r: 0, e: 'CF, art. 165, § 1º.' }, { q: 'Metas e prioridades', r: 1, e: 'CF, art. 165, § 2º.' }, { q: 'Previsão da receita e fixação da despesa', r: 2, e: 'CF, art. 165, § 8º.' }] },
-    { id: 'pl-j2', tipo: 'separa', t: 'Está entre as despesas do PPA?', op: ['Está', 'Não está'], itens: [
-      { q: 'Construção de hospital em três anos', r: 0, e: 'É despesa de capital.' }, { q: 'Manutenção do hospital construído', r: 0, e: 'É despesa decorrente da de capital.' }, { q: 'Compra avulsa de café', r: 1, e: 'É despesa corrente comum, da LOA.' }] },
-    { id: 'pl-j3', tipo: 'separa', t: 'Qual anexo da LDO?', op: ['Metas Fiscais', 'Riscos Fiscais'], itens: [
-      { q: 'Resultado primário', r: 0, e: 'LRF, art. 4º, § 1º.' }, { q: 'Passivos contingentes', r: 1, e: 'LRF, art. 4º, § 3º.' }, { q: 'Estimativa da renúncia de receita', r: 0, e: 'LRF, art. 4º, § 2º, V.' }] },
-    { id: 'pl-j4', tipo: 'liga', t: 'Qual orçamento da LOA?', op: ['Fiscal', 'Investimento', 'Seguridade social'], itens: [
-      { q: 'Despesas de um tribunal', r: 0, e: 'Abrange os três Poderes.' }, { q: 'Obra de estatal com maioria do capital votante da União', r: 1, e: 'CF, art. 165, § 5º, II.' }, { q: 'Benefícios da previdência', r: 2, e: 'Saúde, previdência e assistência.' }] },
-    { id: 'pl-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'O projeto da LOA da União é enviado até [oito meses e meio] antes do fim do exercício.', c: 'quatro meses', e: 'ADCT, art. 35, § 2º, III.' },
-      { q: 'A emenda à LOA só admite recursos provenientes de [excesso de arrecadação].', c: 'anulação de despesa', e: 'CF, art. 166, § 3º, II.' }] }
-  ],
+    { id: 'pl-j1', itens: [
+      { q: 'O plano plurianual estabelece diretrizes, objetivos e prioridades da administração para as despesas de capital e para os programas de duração continuada.', gab: 'E', x: ['prioridades', 'metas'], com: '“Metas e <b>prioridades</b>” é da <b>LDO</b>.' },
+      { q: 'Cabe à lei ordinária dispor sobre a vigência, os prazos, a elaboração e a organização do PPA, da LDO e da LOA.', gab: 'E', x: ['ordinária', 'complementar'], com: 'PPA, LDO e LOA são leis <b>ordinárias</b>. A norma geral sobre elas é que é complementar.' }] },
+    { id: 'pl-j2' },
+    { id: 'pl-j3', itens: [
+      { q: 'O Anexo de Metas Fiscais avalia os passivos contingentes e informa as providências a tomar, caso eles se concretizem.', gab: 'E', x: ['Metas', 'Riscos'], com: 'O de <b>Metas</b> traz receitas, despesas, resultados e dívida.' },
+      { q: 'Por dispor sobre alterações na legislação tributária, a LDO pode majorar tributos.', gab: 'E', x: ['pode majorar tributos', 'orienta essas alterações, mas não pode majorar tributos'], com: 'Aumento de tributo exige <b>lei própria</b>.' }] },
+    { id: 'pl-j4' },
+    { id: 'pl-j5' }],
   fonte: {
     c165: { r: 'CF, art. 165, caput e § 4º', u: CF, t: 'Leis de iniciativa do <b>Poder Executivo</b> estabelecerão:<br>I - o plano plurianual;<br>II - as diretrizes orçamentárias;<br>III - os orçamentos anuais.<br>§ 4º Os planos e programas nacionais, regionais e setoriais previstos nesta Constituição serão elaborados <b>em consonância com o plano plurianual</b> e apreciados pelo Congresso Nacional.' },
     c1651: { r: 'CF, art. 165, § 1º', u: CF, t: 'A lei que instituir o plano plurianual estabelecerá, de forma <b>regionalizada</b>, as <b>diretrizes, objetivos e metas</b> da administração pública federal para as <b>despesas de capital e outras delas decorrentes</b> e para as relativas aos <b>programas de duração continuada</b>.' },

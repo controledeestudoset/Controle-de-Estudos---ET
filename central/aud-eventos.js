@@ -30,18 +30,7 @@ centralAdd({
       av: ['Incerteza <b>bem divulgada</b> não muda a opinião.', '<b>Mal divulgada</b>: ressalva ou adversa.', 'Base <b>inapropriada</b>: sempre <b>adversa</b>.'] }
   ],
   bizus: ['Até assinar, procura. Depois, só reage.', 'Já existia? Ajusta. Nasceu depois? Divulga.', 'Discute, determina, pergunta.', 'Doze meses contados da aprovação.', 'Contou bem? Opinião limpa. Base errada? Adversa.'],
-  jogos: [
-    { id: 'sq-j1', tipo: 'separa', t: 'O auditor precisa procurar eventos?', op: ['Sim', 'Não'], itens: [
-      { q: 'Entre a data do balanço e a do relatório', r: 0, e: 'Aplica procedimentos.' }, { q: 'Depois de divulgadas as demonstrações', r: 1, e: 'Só age se souber de fato relevante.' }] },
-    { id: 'sq-j2', tipo: 'liga', t: 'Balanço em 31/12. Ajusta ou divulga?', op: ['Ajusta', 'Divulga'], itens: [
-      { q: 'Enchente relevante em janeiro', r: 1, e: 'Surgiu depois.' }, { q: 'Cliente que já estava quebrado em dezembro', r: 0, e: 'A condição já existia.' }] },
-    { id: 'sq-j3', tipo: 'separa', t: 'Fato novo após a assinatura. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Discutir com a administração', r: 0, e: 'É o primeiro passo.' }, { q: 'O auditor corrige as demonstrações', r: 1, e: 'Quem altera é a administração.' }] },
-    { id: 'sq-j4', tipo: 'separa', t: 'Sobre continuidade, certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A avaliação deve cobrir ao menos 12 meses', r: 0, e: 'Contados da aprovação.' }, { q: 'O auditor garante que a empresa não fechará', r: 1, e: 'O relatório não é garantia.' }] },
-    { id: 'sq-j5', tipo: 'liga', t: 'Qual opinião?', op: ['Não modificada', 'Ressalva ou adversa', 'Adversa'], itens: [
-      { q: 'Incerteza relevante bem divulgada', r: 0, e: 'Entra uma seção própria.' }, { q: 'Incerteza relevante mal divulgada', r: 1, e: 'A divulgação falhou.' }, { q: 'Base de continuidade inapropriada', r: 2, e: 'A base toda está errada.' }] }
-  ],
+  jogos: [{ id: 'sq-j1' }, { id: 'sq-j2' }, { id: 'sq-j3' }, { id: 'sq-j4' }, { id: 'sq-j5' }],
   fonte: {
     c2: { r: 'NBC TA 570 (R1), item 2 (trecho)', u: NC, t: '2. De acordo com a base contábil de continuidade operacional, as demonstrações contábeis são elaboradas com base no pressuposto de que a entidade está operando e <b>continuará a operar em futuro previsível</b>. As demonstrações contábeis para fins gerais são elaboradas utilizando-se a base contábil de continuidade operacional, a menos que a administração <b>pretenda liquidar a entidade ou interromper as operações</b>, ou não tenha nenhuma alternativa realista além dessas. […]' },
     c6: { r: 'NBC TA 570 (R1), itens 6 e 7 (trechos)', u: NC, t: '6. As responsabilidades do auditor são as de obter evidência de auditoria suficiente e apropriada com relação à, e concluir sobre a, <b>adequação do uso, pela administração, da base contábil de continuidade operacional</b> […], e concluir […] se existe <b>incerteza relevante</b> […].<br>7. […] Consequentemente, a ausência de uma referência a uma incerteza relevante […] no relatório do auditor <b>não pode ser considerada garantia</b> da capacidade de continuidade operacional da entidade.' },

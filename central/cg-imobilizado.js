@@ -36,18 +36,7 @@ centralAdd({
       av: ['Mudou a estimativa? Vale <b>daqui para a frente</b>. Não se refaz o passado.', 'Compare o preço de venda com o valor <b>contábil</b>, e não com o custo.', 'Bem <b>totalmente depreciado</b> e em uso <b>continua</b> no balanço.'] }
   ],
   bizus: ['Pronto para usar? Até aí é custo.', 'Rotina é despesa; melhoria é ativo.', 'Parado também deprecia.', 'Soma dos dígitos: o primeiro ano leva mais.', 'Mudou a estimativa? Só daqui para a frente.'],
-  jogos: [
-    { id: 'ji-j1', tipo: 'liga', t: 'Entra no custo da máquina?', op: ['Entra', 'Não entra'], itens: [
-      { q: 'Treinamento de quem vai usar', r: 1, e: 'É despesa.' }, { q: 'Frete até a fábrica', r: 0, e: 'Sem ele, a máquina não chega.' }] },
-    { id: 'ji-j2', tipo: 'liga', t: 'Despesa ou imobilizado?', op: ['Despesa', 'Imobilizado'], itens: [
-      { q: 'Motor novo que dobra a vida útil', r: 1, e: 'Traz benefício futuro.' }, { q: 'Troca de óleo', r: 0, e: 'É rotina.' }] },
-    { id: 'ji-j3', tipo: 'liga', t: 'Deprecia?', op: ['Deprecia', 'Não deprecia'], itens: [
-      { q: 'Terreno', r: 1, e: 'Em regra, não tem fim de vida útil.' }, { q: 'Máquina parada', r: 0, e: 'Parar de usar não interrompe.' }] },
-    { id: 'ji-j4', tipo: 'liga', t: 'Qual método?', op: ['Linear', 'Soma dos dígitos', 'Unidades produzidas'], itens: [
-      { q: 'O primeiro ano leva a maior parte', r: 1, e: 'No modo decrescente.' }, { q: 'Valor igual todo ano', r: 0, e: 'É constante.' }, { q: 'Pode ser zero se nada foi feito', r: 2, e: 'Depende do uso.' }] },
-    { id: 'ji-j5', tipo: 'liga', t: 'Valor contábil de 10.000: ganho ou perda?', op: ['Ganho', 'Perda'], itens: [
-      { q: 'Vendido por 8.000', r: 1, e: 'Recebeu menos que o valor contábil.' }, { q: 'Vendido por 13.000', r: 0, e: 'Recebeu 3.000 a mais.' }] }
-  ],
+  jogos: [{ id: 'ji-j1' }, { id: 'ji-j2' }, { id: 'ji-j3' }, { id: 'ji-j4' }, { id: 'ji-j5' }],
   fonte: {
     i179: { r: 'Lei 6.404/1976, art. 179, IV', u: S, t: 'IV – no ativo <b>imobilizado</b>: os direitos que tenham por objeto <b>bens corpóreos</b> destinados à <b>manutenção das atividades</b> da companhia ou da empresa ou exercidos com essa finalidade, inclusive os decorrentes de operações que transfiram à companhia os <b>benefícios, riscos e controle</b> desses bens;' },
     i183: { r: 'Lei 6.404/1976, art. 183, V e § 2º', u: S, t: 'V - os direitos classificados no imobilizado, pelo <b>custo de aquisição, deduzido</b> do saldo da respectiva conta de depreciação, amortização ou exaustão; […] § 2º A diminuição do valor dos elementos dos ativos imobilizado e intangível será registrada periodicamente nas contas de: a) <b>depreciação</b>, quando corresponder à perda do valor dos direitos que têm por objeto <b>bens físicos</b> sujeitos a desgaste ou perda de utilidade por <b>uso, ação da natureza ou obsolescência</b>; b) <b>amortização</b>, quando corresponder à perda do valor do capital aplicado na aquisição de <b>direitos</b> da propriedade industrial ou comercial e quaisquer outros com existência ou exercício de <b>duração limitada</b> […]; c) <b>exaustão</b>, quando corresponder à perda do valor, decorrente da sua <b>exploração</b>, de direitos cujo objeto sejam recursos <b>minerais ou florestais</b> […]' },

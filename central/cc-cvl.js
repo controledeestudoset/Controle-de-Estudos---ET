@@ -34,18 +34,17 @@ centralAdd({
   ],
   bizus: ['MC é o que sobra para pagar os fixos.', 'Fixo em cima, margem embaixo.', 'Econômico soma o lucro; financeiro tira a depreciação.', 'Segurança: quanto posso cair, sobre o que vendo hoje.', 'Perto do equilíbrio, a alavancagem dispara.'],
   jogos: [
-    { id: 'cv-j1', tipo: 'liga', t: 'Qual é a MC unitária?', op: ['R$ 15', 'R$ 20', 'R$ 25'], itens: [
-      { q: 'Preço 50, custo variável 25, comissão 5', r: 1, e: '50 − 25 − 5.' }, { q: 'Preço 40, variáveis 25, fixo unitário 10', r: 0, e: '40 − 25. O fixo fica fora.' }, { q: 'Preço 100, variáveis 75', r: 2, e: '100 − 75.' }] },
-    { id: 'cv-j2', tipo: 'liga', t: 'Qual é o ponto de equilíbrio?', op: ['500', '1.000', '2.000'], itens: [
-      { q: 'Fixos 10.000 e MC 20', r: 0, e: '10.000 ÷ 20.' }, { q: 'Fixos 30.000 e MC 15', r: 2, e: '30.000 ÷ 15.' }, { q: 'Fixos 12.000, preço 30 e variáveis 18', r: 1, e: '12.000 ÷ 12.' }] },
-    { id: 'cv-j3', tipo: 'liga', t: 'Qual ponto de equilíbrio?', op: ['Contábil', 'Econômico', 'Financeiro'], itens: [
-      { q: 'Inclui o lucro desejado', r: 1, e: 'Soma o lucro aos fixos.' }, { q: 'Exclui a depreciação', r: 2, e: 'Ela não sai do caixa.' }, { q: 'Resultado contábil igual a zero', r: 0, e: 'Cobre só os fixos.' }] },
-    { id: 'cv-j4', tipo: 'liga', t: 'Qual é a margem de segurança?', op: ['10%', '20%', '25%'], itens: [
-      { q: 'Vende 1.000 e o PE é 800', r: 1, e: '200 ÷ 1.000.' }, { q: 'Vende 400 e o PE é 300', r: 2, e: '100 ÷ 400.' }, { q: 'Vende 2.000 e o PE é 1.800', r: 0, e: '200 ÷ 2.000.' }] },
-    { id: 'cv-j5', tipo: 'liga', t: 'Quanto o lucro sobe se as vendas subirem 10%?', op: ['20%', '40%', '50%'], itens: [
-      { q: 'GAO igual a 2', r: 0, e: '10% × 2.' }, { q: 'MC total 80 e lucro 20', r: 1, e: 'GAO 4.' }, { q: 'Margem de segurança de 20%', r: 2, e: 'GAO = 1 ÷ 0,20 = 5.' }] }
-  ],
+    { id: 'cv-j1', itens: [
+      { q: 'Um produto é vendido por R$ 120, com matéria-prima de R$ 50, comissão de 10% do preço e custo fixo unitário de R$ 18. A margem de contribuição unitária é de R$ 40.', gab: 'E', x: ['R$ 40', 'R$ 58'], com: '120 − 50 − 12 = <b>58</b>. O custo fixo fica fora.' },
+      { q: 'Uma empresa pode ter margem de contribuição total positiva e, ainda assim, apurar prejuízo no período.', gab: 'C', com: 'Basta que a margem não cubra os <b>gastos fixos</b>.' }] },
+    { id: 'cv-j2' },
+    { id: 'cv-j3' },
+    { id: 'cv-j4', itens: [
+      { q: 'A empresa que vende 5.000 unidades e tem ponto de equilíbrio de 4.000 unidades tem margem de segurança de 25%.', gab: 'E', x: ['25%', '20%'], com: 'Divida pelas vendas <b>atuais</b>: 1.000 ÷ 5.000.' },
+      { q: 'Mantidas as vendas e a margem de contribuição unitária, a redução dos custos fixos diminui o ponto de equilíbrio e aumenta a margem de segurança.', gab: 'C', com: 'Com o equilíbrio mais baixo, sobra mais <b>folga</b> até o prejuízo.' }] },
+    { id: 'cv-j5' }],
   lei: [],
+  blk: [['cv-c1'], ['cv-c2', 'cv-c8'], ['cv-c3', 'cv-c4'], ['cv-c5'], ['cv-c6', 'cv-c7']],
   subs: [['mc', 'Margem de contribuição'], ['pe', 'Ponto de equilíbrio'], ['ms', 'Segurança e alavancagem']],
   tec: [],
   cards: [

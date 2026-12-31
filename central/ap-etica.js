@@ -32,17 +32,13 @@ centralAdd({
   ],
   bizus: ['Moral é o costume; ética é pensar o costume.', 'Legal não é sinônimo de honesto.', 'Comissão de Ética: só censura.', 'Segredo do cargo: proibido usar para sempre.', 'Direito político se perde ou se suspende; nunca se cassa.'],
   jogos: [
-    { id: 'et-j1', tipo: 'liga', t: 'É ética ou moral?', op: ['Ética', 'Moral'], itens: [
-      { q: 'Reflexão sobre o que torna uma conduta correta', r: 0, e: 'É pensar a conduta.' }, { q: 'Costumes aceitos por um grupo em certa época', r: 1, e: 'Muda com o lugar e o tempo.' }] },
-    { id: 'et-j2', tipo: 'separa', t: 'Está de acordo com o Código de Ética?', op: ['De acordo', 'Contra'], itens: [
-      { q: 'Dizer a verdade, mesmo que ela desagrade à Administração', r: 0, e: 'Regra VIII.' }, { q: 'Deixar o público esperando em longas filas', r: 1, e: 'Causa grave dano moral.' }] },
-    { id: 'et-j3', tipo: 'separa', t: 'É dever ou é vedado?', op: ['Dever', 'Vedado'], itens: [
-      { q: 'Encobrir o erro do colega por amizade', r: 1, e: 'É conivência.' }, { q: 'Denunciar pressão por vantagem indevida', r: 0, e: 'Inclui a pressão do chefe.' }, { q: 'Levar para casa um processo sem autorização', r: 1, e: 'Só com autorização legal.' }] },
-    { id: 'et-j4', tipo: 'liga', t: 'Depois de deixar o cargo, por quanto tempo é proibido?', op: ['A qualquer tempo', '6 meses'], itens: [
-      { q: 'Usar informação privilegiada', r: 0, e: 'Não há prazo que libere.' }, { q: 'Trabalhar para empresa com quem teve relação relevante no cargo', r: 1, e: 'Salvo autorização.' }] },
-    { id: 'et-j5', tipo: 'liga', t: 'Que tipo de direito?', op: ['Civil', 'Político', 'Social'], itens: [
-      { q: 'Votar', r: 1, e: 'Participa do poder.' }, { q: 'Ir e vir', r: 0, e: 'É liberdade individual.' }, { q: 'Ter escola pública', r: 2, e: 'Exige ação do Estado.' }] }
-  ],
+    { id: 'et-j1', itens: [
+      { q: 'As regras e os costumes que variam conforme o grupo e a época correspondem à ética.', gab: 'E', x: ['ética', 'moral'], com: 'A <b>ética</b> é a reflexão sobre a conduta e tende ao universal.' },
+      { q: 'O ato do servidor praticado conforme a lei é, por isso, eticamente correto.', gab: 'E', x: ['é, por isso, eticamente correto', 'pode, ainda assim, ser eticamente reprovável'], com: 'O servidor também decide entre o <b>honesto</b> e o <b>desonesto</b>.' }] },
+    { id: 'et-j2' },
+    { id: 'et-j3' },
+    { id: 'et-j4' },
+    { id: 'et-j5' }],
   fonte: {
     e2: { r: 'Decreto 1.171/1994, anexo, II e III', u: DE, t: 'II - O servidor público não poderá jamais desprezar o <b>elemento ético</b> de sua conduta. Assim, não terá que decidir somente entre o legal e o ilegal […], mas <b>principalmente entre o honesto e o desonesto</b> […].<br>III - A moralidade da Administração Pública <b>não se limita à distinção entre o bem e o mal</b>, devendo ser acrescida da idéia de que <b>o fim é sempre o bem comum</b>. O <b>equilíbrio entre a legalidade e a finalidade</b>, na conduta do servidor público, é que poderá consolidar a moralidade do ato administrativo.' },
     e6: { r: 'Decreto 1.171/1994, anexo, VI a VIII (trechos)', u: DE, t: 'VI - […] os fatos e atos verificados na conduta do dia-a-dia em sua <b>vida privada</b> poderão <b>acrescer ou diminuir</b> o seu bom conceito na vida funcional.<br>VII - Salvo os casos de segurança nacional, investigações policiais ou interesse superior do Estado e da Administração Pública, a serem preservados em <b>processo previamente declarado sigiloso</b> […], a <b>publicidade</b> de qualquer ato administrativo constitui requisito de <b>eficácia e moralidade</b> […].<br>VIII - Toda pessoa tem <b>direito à verdade</b>. O servidor não pode omiti-la ou falseá-la, <b>ainda que contrária</b> aos interesses da própria pessoa interessada ou da Administração Pública.' },

@@ -34,18 +34,7 @@ centralAdd({
       av: ['A prioridade é o nível <b>1</b>. O 3 é o último recurso.', 'Item <b>idêntico</b> em mercado ativo é nível 1. Item <b>parecido</b> é nível 2.', '<b>Custo da venda</b> não reduz o valor justo. O <b>transporte</b> reduz, se o lugar faz parte do item.'] }
   ],
   bizus: ['Sem contrato, não é instrumento financeiro.', 'Receber; receber e vender; negociar.', 'Juro vai sempre para o resultado.', 'Risco subiu muito: olhe a vida toda.', 'Nível 1: idêntico. Nível 3: estimado.'],
-  jogos: [
-    { id: 'jt-j1', tipo: 'liga', t: 'É instrumento financeiro?', op: ['É', 'Não é'], itens: [
-      { q: 'Imposto a pagar', r: 1, e: 'Vem da lei, e não de contrato.' }, { q: 'Contas a receber de clientes', r: 0, e: 'É direito de receber dinheiro.' }] },
-    { id: 'jt-j2', tipo: 'liga', t: 'Qual gaveta?', op: ['Custo amortizado', 'Outros resultados', 'Resultado'], itens: [
-      { q: 'Título para receber juros e também vender', r: 1, e: 'O plano tem os dois objetivos.' }, { q: 'Título para receber até o fim', r: 0, e: 'O preço de mercado não importa.' }, { q: 'Título para negociar', r: 2, e: 'O ganho está na variação do preço.' }] },
-    { id: 'jt-j3', tipo: 'liga', t: 'Ativo a valor justo pelo resultado', op: ['Resultado', 'Patrimônio líquido'], itens: [
-      { q: 'O preço subiu', r: 0, e: 'O ganho aparece na hora.' }, { q: 'O mesmo, se fosse por outros resultados abrangentes', r: 1, e: 'Espera no patrimônio líquido.' }] },
-    { id: 'jt-j4', tipo: 'liga', t: 'Que perda olhar?', op: ['12 meses', 'Vida toda'], itens: [
-      { q: 'O risco do cliente subiu muito', r: 1, e: 'A estimativa fica mais ampla.' }, { q: 'O risco segue como no início', r: 0, e: 'Basta o próximo ano.' }] },
-    { id: 'jt-j5', tipo: 'liga', t: 'Que nível?', op: ['Nível 1', 'Nível 2', 'Nível 3'], itens: [
-      { q: 'Projeção feita pela própria empresa', r: 2, e: 'O mercado não mostra esse dado.' }, { q: 'Cotação da mesma ação na bolsa', r: 0, e: 'Item idêntico, mercado ativo.' }, { q: 'Preço de um título parecido', r: 1, e: 'Dá para observar, mas não é idêntico.' }] }
-  ],
+  jogos: [{ id: 'jt-j1' }, { id: 'jt-j2' }, { id: 'jt-j3' }, { id: 'jt-j4' }, { id: 'jt-j5' }],
   fonte: {
     s183: { r: 'Lei 6.404/1976, art. 183, I', u: S, t: 'I - as aplicações em <b>instrumentos financeiros</b>, inclusive <b>derivativos</b>, e em direitos e títulos de créditos, classificados no ativo circulante ou no realizável a longo prazo: a) pelo seu <b>valor justo</b>, quando se tratar de aplicações destinadas à <b>negociação</b> ou <b>disponíveis para venda</b>; e b) pelo valor de <b>custo de aquisição</b> ou valor de emissão, <b>atualizado</b> conforme disposições legais ou contratuais, ajustado ao valor provável de realização, quando este for inferior, no caso das <b>demais</b> aplicações e os direitos e títulos de crédito;' },
     s183b: { r: 'Lei 6.404/1976, art. 183, § 1º, d', u: S, t: 'd) dos instrumentos financeiros, o valor que pode se obter em um <b>mercado ativo</b>, decorrente de transação <b>não compulsória</b> realizada entre partes <b>independentes</b>; e, na ausência de um mercado ativo para um determinado instrumento financeiro: 1) o valor que se pode obter em um mercado ativo com a negociação de <b>outro instrumento</b> financeiro de natureza, prazo e risco <b>similares</b>; 2) o <b>valor presente</b> líquido dos fluxos de caixa futuros […]; ou 3) o valor obtido por meio de <b>modelos matemático-estatísticos</b> de precificação […]' }

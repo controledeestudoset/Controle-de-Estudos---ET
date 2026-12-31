@@ -31,18 +31,17 @@ centralAdd({
   ],
   bizus: ['Unidade é UM; universalidade é TUDO.', 'Na LOA cabe SUPLEMENTAR e operação de crédito. Só.', 'Bruto não desconta; específico não mistura.', 'Não vinculação é de IMPOSTO. Taxa pode ter destino certo.', 'Especial e extraordinário atravessam o ano se nascerem de setembro em diante.'],
   jogos: [
-    { id: 'po-j1', tipo: 'liga', t: 'Qual princípio?', op: ['Unidade', 'Universalidade', 'Anualidade'], itens: [
-      { q: 'Cada ente tem uma só lei orçamentária', r: 0, e: 'Um documento por exercício.' }, { q: 'Todas as receitas e despesas entram na LOA', r: 1, e: 'Todo o conteúdo.' }, { q: 'O orçamento vale para um exercício', r: 2, e: 'Que coincide com o ano civil.' }] },
-    { id: 'po-j2', tipo: 'separa', t: 'Pode estar na LOA?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Autorização para créditos suplementares', r: 0, e: 'Exceção à exclusividade.' }, { q: 'Autorização para créditos especiais', r: 1, e: 'Exige lei específica.' }, { q: 'Criação de cargos públicos', r: 1, e: 'Matéria estranha ao orçamento.' }, { q: 'Autorização para operação de crédito por antecipação de receita', r: 0, e: 'Exceção à exclusividade.' }] },
-    { id: 'po-j3', tipo: 'separa', t: 'Orçamento bruto ou especificação?', op: ['Orçamento bruto', 'Especificação'], itens: [
-      { q: 'Registrar a receita já sem a cota dos Municípios', r: 0, e: 'Violação: há dedução.' }, { q: 'Dotação única para pessoal, material e obras', r: 1, e: 'Violação: é dotação global.' }, { q: 'Receitas e despesas pelos totais', r: 0, e: 'Sem deduções.' }] },
-    { id: 'po-j4', tipo: 'separa', t: 'A receita pode ser vinculada?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Impostos para o ensino', r: 0, e: 'Exceção constitucional.' }, { q: 'Impostos para fundo de pavimentação', r: 1, e: 'Não está nas exceções.' }, { q: 'Taxa para custear a fiscalização que a motiva', r: 0, e: 'A vedação só alcança impostos.' }, { q: 'Impostos para a administração tributária', r: 0, e: 'Exceção constitucional.' }] },
-    { id: 'po-j5', tipo: 'caca', t: 'Ache a palavra que a banca trocou', itens: [
-      { q: 'Os créditos [suplementares] autorizados em novembro podem ser reabertos no exercício seguinte.', c: 'especiais', e: 'Suplementar termina com o exercício.' },
-      { q: 'A reabertura exige promulgação nos últimos [três] meses do exercício.', c: 'quatro', e: 'CF, art. 167, § 2º.' }] }
-  ],
+    { id: 'po-j1', itens: [
+      { q: 'A divisão da lei orçamentária em orçamentos fiscal, de investimento e da seguridade social constitui exceção ao princípio da unidade.', gab: 'E', x: ['constitui exceção ao', 'é compatível com o'], com: 'São três partes de <b>uma única</b> lei.' },
+      { q: 'Deixar fora da lei orçamentária uma receita que o ente vai arrecadar ofende o princípio da unidade.', gab: 'E', x: ['unidade', 'universalidade'], com: 'Universalidade é ter <b>todas</b> as receitas e despesas.' }] },
+    { id: 'po-j2', itens: [
+      { q: 'O princípio da exclusividade admite que a lei orçamentária autorize a abertura de créditos suplementares e especiais.', gab: 'E', x: ['suplementares e especiais', 'suplementares, mas não especiais'], com: 'O crédito <b>especial</b> depende de lei específica.' },
+      { q: 'A autorização para operação de crédito por antecipação de receita, por ser estranha ao orçamento, não pode constar da lei orçamentária.', gab: 'E', x: ['estranha ao orçamento, não pode', 'ressalvada pela Constituição, pode'], com: 'O art. 165, § 8º, diz “<b>ainda que</b> por antecipação de receita”.' }] },
+    { id: 'po-j3', itens: [
+      { q: 'O estado que arrecada imposto do qual parte pertence aos municípios deve registrar em seu orçamento apenas a parcela que lhe cabe.', gab: 'E', x: ['apenas a parcela que lhe cabe', 'a receita total e, como despesa, a cota dos municípios'], com: 'Registrar só o líquido fere o <b>orçamento bruto</b>.' },
+      { q: 'A proibição de dotação global para atender indiferentemente a várias despesas decorre do princípio do orçamento bruto.', gab: 'E', x: ['do orçamento bruto', 'da especificação'], com: '<b>Bruto</b> é não descontar. <b>Especificação</b> é detalhar.' }] },
+    { id: 'po-j4' },
+    { id: 'po-j5' }],
   fonte: {
     a2: { r: 'Lei 4.320/1964, art. 2º', u: L4, t: 'A Lei do Orçamento conterá a discriminação da receita e despesa de forma a evidenciar a política econômica financeira e o programa de trabalho do Govêrno, obedecidos os princípios de <b>unidade universalidade e anualidade</b>.' },
     a34: { r: 'Lei 4.320/1964, art. 34', u: L4, t: 'O exercício financeiro coincidirá com o <b>ano civil</b>.' },
@@ -55,6 +54,7 @@ centralAdd({
     p2: { r: 'CF, art. 167, § 2º', u: CF, t: 'Os créditos <b>especiais e extraordinários</b> terão vigência no exercício financeiro em que forem autorizados, salvo se o ato de autorização for promulgado nos <b>últimos quatro meses</b> daquele exercício, caso em que, <b>reabertos nos limites de seus saldos</b>, serão incorporados ao orçamento do exercício financeiro subseqüente.' }
   },
   lei: [['a2', 'p5', 'a34'], ['p8'], ['a6', 'a5', 'a20'], ['iv'], ['p2']],
+  blk: [['po-c1', 'po-c2', 'po-c9', 'po-c11'], ['po-c3'], ['po-c4', 'po-c5', 'po-c10'], ['po-c6', 'po-c7'], ['po-c8']],
   subs: [['uua', 'Unidade, universalidade e anualidade'], ['excl', 'Exclusividade'], ['bruto', 'Orçamento bruto e especificação'], ['vinc', 'Não vinculação']],
   tec: [],
   cards: [

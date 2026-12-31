@@ -32,18 +32,7 @@ centralAdd({
       av: ['O controle interno comprova a legalidade <b>e</b> avalia os resultados quanto à <b>eficácia e eficiência</b> (CF, art. 74, II).', 'Os órgãos <b>devem</b> avaliar as políticas públicas e <b>divulgar</b> os resultados (CF, art. 37, § 16).', 'Monitorar é <b>contínuo</b>. Avaliar é em <b>momentos definidos</b>.'] }
   ],
   bizus: ['Mais liberdade em troca de metas.', 'Eficiência: meios. Eficácia: metas. Efetividade: mudança.', 'Indicador é a régua; meta é a marca.', 'BSC traduz a estratégia; PDCA gira a melhoria.', 'Monitorar é sempre; avaliar é em momentos.'],
-  jogos: [
-    { id: 'rs-j1', tipo: 'separa', t: 'Contrato de desempenho: certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'Dá mais autonomia em troca de metas', r: 0, e: 'É a ideia central.' }, { q: 'Pode durar 10 anos', r: 1, e: 'O limite é de 5 anos.' }] },
-    { id: 'rs-j2', tipo: 'liga', t: 'Qual dimensão?', op: ['Eficiência', 'Eficácia', 'Efetividade'], itens: [
-      { q: 'Atendeu mais gente com a mesma equipe', r: 0, e: 'Bom uso dos meios.' }, { q: 'Construiu as 10 escolas prometidas', r: 1, e: 'Cumpriu a meta.' }, { q: 'O analfabetismo caiu na região', r: 2, e: 'Mudou a realidade.' }] },
-    { id: 'rs-j3', tipo: 'liga', t: 'Qual tipo de indicador?', op: ['Insumo', 'Produto', 'Impacto'], itens: [
-      { q: 'Dinheiro gasto na obra', r: 0, e: 'É recurso usado.' }, { q: 'Quilômetros de estrada entregues', r: 1, e: 'É a entrega.' }, { q: 'Crescimento econômico da região', r: 2, e: 'É efeito amplo e duradouro.' }] },
-    { id: 'rs-j4', tipo: 'liga', t: 'Qual ferramenta?', op: ['BSC', 'PDCA', 'APO'], itens: [
-      { q: 'Quatro perspectivas e mapa estratégico', r: 0, e: 'Traduz a estratégia.' }, { q: 'Planejar, executar, verificar e agir', r: 1, e: 'É um ciclo de melhoria.' }, { q: 'Chefe e equipe definem juntos os objetivos', r: 2, e: 'É a marca da APO.' }] },
-    { id: 'rs-j5', tipo: 'separa', t: 'É monitorar ou avaliar?', op: ['Monitorar', 'Avaliar'], itens: [
-      { q: 'Olhar o painel de metas toda semana', r: 0, e: 'É acompanhamento contínuo.' }, { q: 'Estudar, ao fim do programa, se ele deu certo', r: 1, e: 'É julgamento em momento definido.' }] }
-  ],
+  jogos: [{ id: 'rs-j1' }, { id: 'rs-j2' }, { id: 'rs-j3' }, { id: 'rs-j4' }, { id: 'rs-j5' }],
   fonte: {
     c8: { r: 'CF, art. 37, § 8º', u: CF, t: 'A <b>autonomia gerencial, orçamentária e financeira</b> dos órgãos e entidades da administração <b>direta e indireta</b> poderá ser ampliada mediante <b>contrato</b>, a ser firmado entre seus administradores e o poder público, que tenha por objeto a fixação de <b>metas de desempenho</b> para o órgão ou entidade […].' },
     c16: { r: 'CF, art. 37, § 16', u: CF, t: 'Os órgãos e entidades da administração pública, individual ou conjuntamente, <b>devem realizar avaliação das políticas públicas</b>, inclusive com <b>divulgação</b> do objeto a ser avaliado e dos resultados alcançados, na forma da lei.' },

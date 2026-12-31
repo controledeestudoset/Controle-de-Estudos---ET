@@ -29,18 +29,7 @@ centralAdd({
       av: ['A <b>mão de obra direta está nos dois</b>. Por isso, <b>não some</b> um com o outro.', 'Transformação <b>não inclui</b> o material direto.', 'Primário <b>não inclui</b> custo indireto.'] }
   ],
   bizus: ['Desembolso é pagar; gasto é se comprometer.', 'Na fábrica, custo; fora dela, despesa.', 'Mediu, é direto; rateou, é indireto.', 'Fixo cai por unidade; variável fica igual.', 'A mão de obra direta está nos dois.'],
-  jogos: [
-    { id: 'gt-j1', tipo: 'liga', t: 'Como se chama?', op: ['Investimento', 'Custo', 'Perda'], itens: [
-      { q: 'Matéria-prima destruída por inundação', r: 2, e: 'Consumo anormal.' }, { q: 'Matéria-prima usada na produção', r: 1, e: 'Serviu para produzir.' }, { q: 'Matéria-prima comprada e guardada', r: 0, e: 'Está no ativo.' }] },
-    { id: 'gt-j2', tipo: 'separa', t: 'É custo ou despesa?', op: ['Custo', 'Despesa'], itens: [
-      { q: 'Seguro do prédio da fábrica', r: 0, e: 'Serve à produção.' }, { q: 'Propaganda', r: 1, e: 'Serve à venda.' }] },
-    { id: 'gt-j3', tipo: 'separa', t: 'Fábrica com vários produtos. Direto ou indireto?', op: ['Direto', 'Indireto'], itens: [
-      { q: 'Tecido medido para cada camisa', r: 0, e: 'Há medida objetiva.' }, { q: 'Vigilância da fábrica', r: 1, e: 'Precisa de rateio.' }] },
-    { id: 'gt-j4', tipo: 'separa', t: 'A produção aumentou. O valor muda?', op: ['Muda', 'Não muda'], itens: [
-      { q: 'Custo fixo total', r: 1, e: 'Não depende do volume.' }, { q: 'Custo variável total', r: 0, e: 'Sobe com o volume.' }, { q: 'Custo fixo por unidade', r: 0, e: 'Cai: divide-se por mais unidades.' }] },
-    { id: 'gt-j5', tipo: 'separa', t: 'Material 50, mão de obra direta 30, indiretos 20. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'O custo primário é 80', r: 0, e: '50 + 30.' }, { q: 'O custo de transformação é 70', r: 1, e: 'É 50: 30 + 20.' }] }
-  ],
+  jogos: [{ id: 'gt-j1' }, { id: 'gt-j2' }, { id: 'gt-j3' }, { id: 'gt-j4' }, { id: 'gt-j5' }],
   fonte: {},
   lei: [],
   subs: [['gas', 'Gasto e destinos'], ['cus', 'Custo, despesa e perda'], ['dir', 'Direto e indireto'], ['fix', 'Fixo e variável'], ['tra', 'Primário e de transformação']],

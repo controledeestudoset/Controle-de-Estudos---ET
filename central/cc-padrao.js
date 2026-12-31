@@ -33,17 +33,13 @@ centralAdd({
   ],
   bizus: ['Ideal é sonho; corrente é meta.', 'Muda um, segura o outro no padrão.', 'Mista: só quando os dois mudam.', 'Faltou recurso? Margem por recurso.', 'Só decide o custo que muda.'],
   jogos: [
-    { id: 'vq-j1', tipo: 'liga', t: 'Qual custo-padrão?', op: ['Ideal', 'Corrente', 'Estimado'], itens: [
-      { q: 'Meta possível para o próximo período', r: 1, e: 'Aceita falhas que ainda não dá para eliminar.' }, { q: 'Média dos períodos passados', r: 2, e: 'Olha para trás.' }, { q: 'Eficiência máxima', r: 0, e: 'Não admite falhas.' }] },
-    { id: 'vq-j2', tipo: 'separa', t: 'Padrão: 5 kg a R$ 2. Real: 6 kg a R$ 2. Certo ou errado?', op: ['Certo', 'Errado'], itens: [
-      { q: 'A variação de quantidade é de R$ 2', r: 0, e: '1 kg × R$ 2.' }, { q: 'A variação de preço é de R$ 2', r: 1, e: 'É zero: o preço não mudou.' }] },
-    { id: 'vq-j3', tipo: 'separa', t: 'Favorável ou desfavorável?', op: ['Favorável', 'Desfavorável'], itens: [
-      { q: 'Pagou menos pelo material do que o padrão', r: 0, e: 'Gastou menos.' }, { q: 'Usou mais horas do que o padrão', r: 1, e: 'Gastou mais.' }] },
-    { id: 'vq-j4', tipo: 'separa', t: 'Faltam horas. X: margem de 50 em 5 horas. Y: margem de 30 em 1 hora. Qual primeiro?', op: ['X', 'Y'], itens: [
-      { q: 'Com as horas limitadas', r: 1, e: '30 por hora, contra 10.' }, { q: 'Se não houvesse limite de horas', r: 0, e: 'Margem por unidade maior: 50.' }] },
-    { id: 'vq-j5', tipo: 'separa', t: 'Para decidir se compra ou fabrica, o custo importa?', op: ['Importa', 'Não importa'], itens: [
-      { q: 'Matéria-prima que deixará de ser usada', r: 0, e: 'Muda com a decisão.' }, { q: 'Aluguel da fábrica, que continuará igual', r: 1, e: 'Existe nos dois casos.' }] }
-  ],
+    { id: 'vq-j1', itens: [
+      { q: 'O custo-padrão corrente supõe a melhor eficiência possível, sem considerar as falhas que a empresa ainda não consegue eliminar.', gab: 'E', x: ['corrente', 'ideal'], com: 'O <b>corrente</b> é difícil, mas possível, porque aceita essas falhas.' },
+      { q: 'O custo padrão corrente toma por base a média dos períodos passados, sem apurar se houve ineficiência.', gab: 'E', x: ['padrão corrente', 'estimado'], com: 'O padrão parte do que o custo <b>deveria ser</b>.' }] },
+    { id: 'vq-j2' },
+    { id: 'vq-j3' },
+    { id: 'vq-j4' },
+    { id: 'vq-j5' }],
   fonte: {},
   lei: [],
   subs: [['pad', 'Tipos de custo-padrão'], ['var', 'Quantidade e preço'], ['mis', 'Sinal e variação mista'], ['lim', 'Fator limitante'], ['pre', 'Preço e decisões']],

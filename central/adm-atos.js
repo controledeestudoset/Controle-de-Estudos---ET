@@ -31,31 +31,13 @@ centralAdd({
   ],
   bizus: ['COMFIFOMOB: competência, finalidade, forma, motivo e objeto.', 'PATI: presunção, autoexecutoriedade, tipicidade e imperatividade.', 'O mérito mora no MOtivo e no OBjeto.', 'Ilegal, anula. Inconveniente, revoga. O juiz não revoga ato da Administração.', 'Cassação: culpa sua. Caducidade: culpa da lei.'],
   jogos: [
-    { id: 'at-j1', tipo: 'liga', t: 'Qual elemento tem o vício?', op: ['Competência', 'Finalidade', 'Forma', 'Motivo', 'Objeto'], itens: [
-      { q: 'Remover servidor para puni-lo', r: 1, e: 'Desvio de finalidade: a remoção não é punição.' },
-      { q: 'Multar por infração que não aconteceu', r: 3, e: 'O fato que fundamenta o ato não existe.' },
-      { q: 'Agente pratica ato fora de suas atribuições', r: 0, e: 'Vício de competência.' },
-      { q: 'Ato verbal quando a lei exige escrito', r: 2, e: 'Formalidade indispensável omitida.' },
-      { q: 'Aplicar penalidade que a lei não prevê', r: 4, e: 'O resultado viola a lei.' }] },
-    { id: 'at-j2', tipo: 'liga', t: 'Qual atributo aparece?', op: ['Presunção de legitimidade', 'Autoexecutoriedade', 'Imperatividade'], itens: [
-      { q: 'O ato vale até que se prove o contrário', r: 0, e: 'Presente em todos os atos.' },
-      { q: 'A Administração interdita o local sem ordem judicial', r: 1, e: 'Executa por seus próprios meios.' },
-      { q: 'Obrigação imposta mesmo sem concordância', r: 2, e: 'Imposição unilateral.' }] },
-    { id: 'at-j3', tipo: 'separa', t: 'Há margem de escolha?', op: ['Em regra, vinculado', 'Pode ser discricionário'], itens: [
-      { q: 'Competência', r: 0, e: 'A lei define quem pode agir.' },
-      { q: 'Motivo', r: 1, e: 'Integra o mérito.' },
-      { q: 'Finalidade', r: 0, e: 'Sempre o interesse público.' },
-      { q: 'Objeto', r: 1, e: 'Integra o mérito.' }] },
-    { id: 'at-j4', tipo: 'separa', t: 'Anular ou revogar?', op: ['Anular', 'Revogar'], itens: [
-      { q: 'Ato praticado com desvio de finalidade', r: 0, e: 'É ilegal.' },
-      { q: 'Ato válido que deixou de ser oportuno', r: 1, e: 'Juízo de conveniência.' },
-      { q: 'O Judiciário pode fazer quando o ato é ilegal', r: 0, e: 'O controle judicial é de legalidade.' },
-      { q: 'Efeitos só dali para a frente', r: 1, e: 'Revogação: ex nunc.' }] },
-    { id: 'at-j5', tipo: 'liga', t: 'Qual forma de extinção?', op: ['Cassação', 'Caducidade', 'Contraposição'], itens: [
-      { q: 'O titular do alvará descumpriu as condições', r: 0, e: 'Descumprimento pelo beneficiário.' },
-      { q: 'Lei nova proibiu a atividade autorizada', r: 1, e: 'Incompatibilidade com a lei posterior.' },
-      { q: 'A exoneração encerrou os efeitos da nomeação', r: 2, e: 'Ato posterior de efeito oposto.' }] }
-  ],
+    { id: 'at-j1' },
+    { id: 'at-j2' },
+    { id: 'at-j3' },
+    { id: 'at-j4' },
+    { id: 'at-j5', itens: [
+      { q: 'A extinção de licença de funcionamento porque lei posterior passou a proibir a atividade naquele local é exemplo de cassação.', gab: 'E', x: ['cassação', 'caducidade'], com: '<b>Cassação</b> exige falta do beneficiário. Aqui, foi a <b>lei nova</b>.' },
+      { q: 'A exoneração de servidor extingue os efeitos do ato de nomeação por revogação.', gab: 'E', x: ['revogação', 'contraposição'], com: 'É um ato novo com <b>efeito oposto</b> ao do anterior.' }] }],
   fonte: {
     a12: { r: 'Lei 9.784/1999, arts. 11 e 12', u: PA, t: 'Art. 11. A competência é <b>irrenunciável</b> e se exerce pelos órgãos administrativos a que foi atribuída como própria, salvo os casos de <b>delegação e avocação</b> legalmente admitidos.<br>Art. 12. Um órgão administrativo e seu titular poderão, se não houver impedimento legal, delegar <b>parte</b> da sua competência a outros órgãos ou titulares, <b>ainda que estes não lhe sejam hierarquicamente subordinados</b> […].' },
     a13: { r: 'Lei 9.784/1999, art. 13', u: PA, t: '<b>Não podem</b> ser objeto de delegação:<br>I - a edição de <b>atos de caráter normativo</b>;<br>II - a <b>decisão de recursos</b> administrativos;<br>III - as matérias de <b>competência exclusiva</b> do órgão ou autoridade.' },
@@ -68,6 +50,7 @@ centralAdd({
     s473: { r: 'Súmula 473/STF', u: SF + 'base=30&sumula=1602', t: 'A administração pode <b>anular</b> seus próprios atos, quando eivados de vícios que os tornam ilegais, porque deles não se originam direitos; ou <b>revogá-los</b>, por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos, e ressalvada, em todos os casos, a apreciação judicial.' }
   },
   lei: [['a12', 'a13', 'l2'], [], ['a50'], ['a53', 'a54', 'a55', 's473', 's346'], []],
+  blk: [['at-c1', 'at-c2', 'at-c13', 'at-c14'], ['at-c3', 'at-c4', 'at-c12'], ['at-c5', 'at-c6', 'at-c11'], ['at-c7', 'at-c8', 'at-c9'], ['at-c10']],
   subs: [['elem', 'Elementos'], ['atr', 'Atributos'], ['disc', 'Discricionariedade e motivação'], ['ext', 'Extinção e convalidação']],
   tec: [],
   cards: [

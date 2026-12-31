@@ -39,18 +39,7 @@ centralAdd({
       av: ['O <b>recurso</b> pode piorar a situação. A <b>revisão</b>, não.', 'O recurso, em regra, <b>não suspende</b> a decisão.', 'Fora do prazo, não é julgado, mas o órgão <b>pode rever</b> o ato ilegal por conta própria.'] }
   ],
   bizus: ['Lei federal; nos demais, só se faltar lei própria.', 'CENORA não se delega.', 'Silêncio na intimação não é confissão.', 'Parecer pode virar motivo do ato.', 'Recurso pode piorar; revisão não.'],
-  jogos: [
-    { id: 'yy-j1', tipo: 'liga', t: 'A lei se aplica diretamente?', op: ['Sim', 'Não'], itens: [
-      { q: 'Tribunal federal, ao cuidar das férias dos servidores', r: 0, e: 'É função administrativa.' }, { q: 'Município que tem lei própria', r: 1, e: 'Ele segue a sua lei.' }] },
-    { id: 'yy-j2', tipo: 'liga', t: 'Impedimento ou suspeição?', op: ['Impedimento', 'Suspeição'], itens: [
-      { q: 'O servidor é inimigo notório do interessado', r: 1, e: 'É relação pessoal.' }, { q: 'O servidor processa o interessado na Justiça', r: 0, e: 'É litígio.' }] },
-    { id: 'yy-j3', tipo: 'liga', t: 'Qual o prazo?', op: ['3 dias úteis', '5 dias', '10 dias'], itens: [
-      { q: 'Alegações finais', r: 2, e: 'É o prazo máximo.' }, { q: 'Aviso para comparecer', r: 0, e: 'É a antecedência mínima.' }, { q: 'Atos em geral', r: 1, e: 'Pode ir até o dobro.' }] },
-    { id: 'yy-j4', tipo: 'liga', t: 'Cabe decisão coordenada?', op: ['Cabe', 'Não cabe'], itens: [
-      { q: 'Licitação', r: 1, e: 'A lei exclui.' }, { q: 'Tema relevante com quatro órgãos em desacordo', r: 0, e: 'São três ou mais.' }] },
-    { id: 'yy-j5', tipo: 'liga', t: 'Recurso ou revisão?', op: ['Recurso', 'Revisão'], itens: [
-      { q: 'A qualquer tempo, com fato novo', r: 1, e: 'Vale para sanções.' }, { q: 'Em dez dias, contra a decisão', r: 0, e: 'É o prazo comum.' }] }
-  ],
+  jogos: [{ id: 'yy-j1' }, { id: 'yy-j2' }, { id: 'yy-j3' }, { id: 'yy-j4' }, { id: 'yy-j5' }],
   fonte: {
     p1: { r: 'Lei 9.784/1999, arts. 1º, § 1º, e 69', u: P, t: '§ 1º Os preceitos desta Lei também se aplicam aos órgãos dos Poderes <b>Legislativo e Judiciário da União</b>, quando no desempenho de <b>função administrativa</b>. […] Artigo 69. Os processos administrativos específicos continuarão a reger-se por lei própria, aplicando-se-lhes apenas <b>subsidiariamente</b> os preceitos desta Lei.' },
     p5: { r: 'Lei 9.784/1999, arts. 5º, 6º, p. único, e 9º', u: P, t: 'Artigo 5º O processo administrativo pode iniciar-se <b>de ofício ou a pedido</b> de interessado. […] Parágrafo único. É vedada à Administração a <b>recusa imotivada</b> de recebimento de documentos […]. Artigo 9º São legitimados como interessados no processo administrativo: […] II - aqueles que, <b>sem terem iniciado o processo</b>, têm direitos ou interesses que possam ser afetados pela decisão a ser adotada; III - as organizações e associações representativas, no tocante a direitos e interesses <b>coletivos</b>; […]' },

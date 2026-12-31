@@ -34,17 +34,15 @@ centralAdd({
   ],
   bizus: ['Adesão com dúvida? Ganha quem aderiu.', 'Mudou a proposta, virou proposta nova.', 'Móvel, 30 dias; imóvel, 1 ano.', 'Excluir a evicção não apaga, sozinho, o preço.', 'Expressa opera sozinha; tácita passa pelo juiz.'],
   jogos: [
-    { id: 'ct-j1', tipo: 'separa', t: 'A cláusula ou o contrato é permitido?', op: ['Permitido', 'Proibido'], itens: [
-      { q: 'Contrato atípico, sem modelo na lei', r: 0, e: 'Art. 425, respeitadas as normas gerais.' }, { q: 'Venda da herança que se espera receber do pai vivo', r: 1, e: 'Não se contrata herança de pessoa viva.' }, { q: 'Renúncia antecipada do aderente a direito natural do negócio', r: 1, e: 'É nula no contrato de adesão.' }] },
-    { id: 'ct-j2', tipo: 'liga', t: 'O que aconteceu?', op: ['Contrato formado', 'Nova proposta', 'Proposta sem força'], itens: [
-      { q: 'Aceitou pedindo 10% de desconto', r: 1, e: 'Aceitação com modificação.' }, { q: 'Por telefone, sem prazo, disse que pensaria', r: 2, e: 'Quem fala por telefone é presente e deveria aceitar na hora.' }, { q: 'Dentro do prazo, expediu a aceitação sem mudanças', r: 0, e: 'Entre ausentes, em regra, basta a expedição.' }] },
-    { id: 'ct-j3', tipo: 'liga', t: 'Qual o prazo para reclamar do defeito oculto?', op: ['30 dias', '180 dias', '1 ano'], itens: [
-      { q: 'Bicicleta entregue hoje, regra geral', r: 0, e: 'Móvel.' }, { q: 'Casa entregue hoje, regra geral', r: 2, e: 'Imóvel.' }, { q: 'Limite máximo para móvel com defeito que só aparece depois', r: 1, e: 'Art. 445, § 1º.' }] },
-    { id: 'ct-j4', tipo: 'separa', t: 'O comprador que perdeu a coisa pode reclamar da evicção?', op: ['Pode', 'Não pode'], itens: [
-      { q: 'Comprou em hasta pública', r: 0, e: 'A garantia subsiste.' }, { q: 'Sabia que a coisa era de outra pessoa', r: 1, e: 'Art. 457.' }, { q: 'Comprou sem saber de nada', r: 0, e: 'É a regra do contrato oneroso.' }] },
-    { id: 'ct-j5', tipo: 'liga', t: 'Como o contrato terminou?', op: ['Distrato', 'Resilição unilateral', 'Resolução'], itens: [
-      { q: 'Os dois combinam encerrar', r: 0, e: 'Acordo das partes.' }, { q: 'O locador, autorizado por lei, denuncia o contrato', r: 1, e: 'Vontade de um só.' }, { q: 'Uma parte não paga, e a outra pede o fim do contrato', r: 2, e: 'Houve inadimplemento.' }] }
-  ],
+    { id: 'ct-j1', itens: [
+      { q: 'No contrato de adesão, é nula a cláusula de renúncia antecipada do aderente a direito resultante da natureza do negócio, ainda que redigida em destaque.', gab: 'C', com: 'O destaque <b>não salva</b> a cláusula (art. 424).' },
+      { q: 'Os contratos civis e empresariais presumem-se paritários e simétricos, presunção que não admite prova em contrário.', gab: 'E', x: ['não admite prova em contrário', 'pode ser afastada por elementos concretos'], com: 'A presunção é <b>relativa</b> (art. 421-A).' }] },
+    { id: 'ct-j2', itens: [
+      { q: 'Em regra, o contrato entre ausentes torna-se perfeito quando a aceitação chega ao proponente.', gab: 'E', x: ['chega ao proponente', 'é expedida'], com: 'A regra é a <b>expedição</b> (art. 434), com exceções na lei.' },
+      { q: 'A aceitação manifestada dentro do prazo, mas com modificações, importa nova proposta.', gab: 'C', com: 'Quem aceita mudando os termos passa a ser <b>proponente</b>.' }] },
+    { id: 'ct-j3' },
+    { id: 'ct-j4' },
+    { id: 'ct-j5' }],
   fonte: {
     a421: { r: 'Código Civil, arts. 421 e 422', u: CC, t: 'Art. 421. A liberdade contratual será exercida nos limites da <b>função social</b> do contrato.<br>Parágrafo único. Nas relações contratuais privadas, prevalecerão o princípio da <b>intervenção mínima</b> e a <b>excepcionalidade da revisão contratual</b>.<br>Art. 422. Os contratantes são obrigados a guardar, assim na <b>conclusão</b> do contrato, como em sua <b>execução</b>, os princípios de probidade e boa-fé.' },
     a423: { r: 'Código Civil, arts. 423, 424 e 426', u: CC, t: 'Art. 423. Quando houver no contrato de adesão cláusulas <b>ambíguas ou contraditórias</b>, dever-se-á adotar a interpretação <b>mais favorável ao aderente</b>.<br>Art. 424. Nos contratos de adesão, são <b>nulas</b> as cláusulas que estipulem a <b>renúncia antecipada</b> do aderente a direito resultante da natureza do negócio.<br>Art. 426. Não pode ser objeto de contrato a <b>herança de pessoa viva</b>.' },
@@ -157,10 +155,10 @@ centralAdd({
       alt: ['o valor recebido, com perdas e danos.', 'só metade do valor.', 'só as despesas do contrato.', 'o valor recebido, mais as despesas do contrato.', 'o dobro do valor.'], gab: 3, com: 'As <b>perdas e danos</b> são para quem conhecia o vício.', ex: ['Isso vale para quem conhecia o vício.', 'A lei não prevê isso.', 'O valor também é devolvido.', '', 'A lei não prevê isso.'] },
     { id: 'ct-fcc14', b: 'FCC', tipo: 'ME', s: 'fim', d: 1, k: 'ct-c8', l: ['a472'], pg: 'ix-xx', q: 'A cláusula resolutiva expressa e a tácita, respectivamente,',
       alt: ['depende de interpelação judicial e opera de pleno direito.', 'operam de pleno direito, as duas.', 'opera de pleno direito e depende de interpelação judicial.', 'dependem de interpelação judicial, as duas.', 'são nulas, as duas.'], gab: 2, com: 'A tácita está em <b>todo contrato bilateral</b>.', ex: ['A ordem está trocada.', 'A tácita depende do juiz.', '', 'A expressa não depende.', 'As duas são válidas.'] },
-    { id: 'ct-fcc15', b: 'FCC', tipo: 'ME', s: 'fim', d: 2, k: 'ct-c11', l: ['a475'], pg: 'xxxx-', q: 'Quem, em contrato bilateral, ainda não cumpriu a sua obrigação',
-      alt: ['pode exigir a do outro, com multa.', 'pode ficar com o que recebeu.', 'é dono da coisa.', 'pode mudar o preço.', 'não pode exigir o cumprimento da obrigação do outro.'], gab: 4, com: 'O outro se defende com a exceção de <b>contrato não cumprido</b>.', ex: ['Ele precisa cumprir antes.', 'A lei não prevê isso.', 'A lei não prevê isso.', 'A lei não prevê isso.', ''] },
-    { id: 'ct-fcc16', b: 'FCC', tipo: 'ME', s: 'vic', d: 1, k: 'ct-c13', l: ['a441'], pg: 'xxx-x', q: 'Em vez de rejeitar a coisa com vício oculto, pode o adquirente',
-      alt: ['exigir duas coisas novas.', 'ficar com ela de graça.', 'vendê-la ao vendedor com lucro.', 'reclamar abatimento no preço.', 'pedir a prisão do vendedor.'], gab: 3, com: 'As duas saídas têm o <b>mesmo prazo</b>.', ex: ['A lei não prevê isso.', 'A lei não prevê isso.', 'A lei não prevê isso.', '', 'A lei não prevê isso.'] }
+    { id: 'ct-fcc15', b: 'FCC', tipo: 'ME', s: 'fim', d: 2, k: 'ct-c11', l: ['a475'], pg: 'cccc-', q: 'Quem, em contrato bilateral, ainda não cumpriu a sua obrigação',
+      alt: ['pode exigir a do outro, desde que o notifique.', 'pode exigir a do outro, se oferecer garantia.', 'pode exigir a do outro, com abatimento.', 'pode pedir a resolução por culpa do outro.', 'não pode exigir o cumprimento da obrigação do outro.'], gab: 4, com: 'O outro se defende com a exceção de <b>contrato não cumprido</b>.', ex: ['A notificação não substitui o cumprimento.', 'A garantia trata de outro caso: a perda de patrimônio do contratante.', 'O abatimento é solução dos vícios ocultos.', 'Quem não cumpriu não pode acusar o outro de descumprir.', ''] },
+    { id: 'ct-fcc16', b: 'FCC', tipo: 'ME', s: 'vic', d: 1, k: 'ct-c13', l: ['a441'], pg: 'ccc-c', q: 'Em vez de rejeitar a coisa com vício oculto, pode o adquirente',
+      alt: ['exigir a troca por outra coisa nova.', 'exigir a devolução do preço em dobro.', 'suspender o pagamento sem prazo.', 'reclamar abatimento no preço.', 'exigir perdas e danos, ainda que o vendedor ignorasse o vício.'], gab: 3, com: 'As duas saídas têm o <b>mesmo prazo</b>.', ex: ['O Código Civil dá duas opções: rejeitar a coisa ou pedir abatimento.', 'A devolução em dobro não é a solução do vício oculto.', 'A lei dá prazo para reclamar, e não a suspensão.', '', 'As perdas e danos exigem que o vendedor conhecesse o vício.'] }
   ]
 });
 })();
